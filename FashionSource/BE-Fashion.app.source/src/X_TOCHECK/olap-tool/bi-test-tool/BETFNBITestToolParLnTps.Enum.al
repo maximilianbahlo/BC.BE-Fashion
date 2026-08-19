@@ -3,6 +3,9 @@
 /// </summary>
 enum 5079253 "BET FN BI Test Tool Par Ln Tps"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
 
     /// <summary>

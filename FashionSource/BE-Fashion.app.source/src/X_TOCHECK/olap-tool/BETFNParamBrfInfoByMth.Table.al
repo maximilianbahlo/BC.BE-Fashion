@@ -4,6 +4,9 @@
 /// </summary>
 table 5407610 "BET FN Param Brf Info By Mth"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Caption = 'Parameter Brief Info by Months';
     DataClassification = CustomerContent;
     Access = Public;

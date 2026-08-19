@@ -4,6 +4,9 @@
 /// </summary>
 enum 5079251 "BET FN Param Sales Ord An SK"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
 
     /// <summary>

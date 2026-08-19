@@ -4,6 +4,9 @@
 /// </summary>
 page 5407802 "BET FN OLAP Setup Wizard"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Caption = 'BE-OLAP Setup Guide';
     PageType = NavigatePage;
     SourceTable = "BET FN OLAP Setup";
@@ -155,6 +158,9 @@ page 5407802 "BET FN OLAP Setup Wizard"
                 Enabled = FinishActionEnabled;
                 Image = Approve;
                 InFooterBar = true;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
                 trigger OnAction()
                 var
                     GuidedExperience: Codeunit "Guided Experience";

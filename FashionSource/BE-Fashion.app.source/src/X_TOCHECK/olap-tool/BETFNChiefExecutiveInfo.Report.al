@@ -4,8 +4,11 @@
 /// </summary>
 report 5407616 "BET FN Chief Executive Info"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ChiefExecutiveInfo.rdlc';
     Caption = 'Chief Executive Info';

@@ -4,10 +4,13 @@
 /// </summary>
 report 5407621 "BET FN Net Sales Daily Analy"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     // OLAP CLI 23.02.16 Objekt angelegt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NetSalesDailyAnalysis.rdlc';
 

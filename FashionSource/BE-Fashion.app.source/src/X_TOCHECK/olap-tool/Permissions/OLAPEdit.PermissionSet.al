@@ -6,6 +6,10 @@ permissionset 5138635 "OLAP - Edit"
     Access = Public;
     Caption = 'FN OLAP Tool, Edit', MaxLength = 30;
     IncludedPermissionSets = "OLAP - View";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
+
     Permissions =
         tabledata "BET FN BI Test Tool Parameter" = RIMD,
         tabledata "BET FN BI Test Tool Results" = RIMD,

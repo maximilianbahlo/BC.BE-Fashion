@@ -4,9 +4,12 @@
 /// </summary>
 report 5407615 "BET FN Sales Order Analysis"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesOrderAnalysis.rdlc';
 

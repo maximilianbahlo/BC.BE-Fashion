@@ -4,9 +4,12 @@
 /// </summary>
 page 5407618 "BET FN BI Test Tool"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'BI Test Tool';
     PageType = Card;
     SourceTable = "BET FN BI Test Tool Parameter";

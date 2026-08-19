@@ -4,6 +4,9 @@
 enum 5079250 "BET FN Brief Inf Dyn Filt Typ"
 {
     Access = Public;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     /// <summary>
     /// Value Detail for Grouping Options.

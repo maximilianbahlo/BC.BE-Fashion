@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5232699 "BET FN OLAP Setup Wizard"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
     Permissions = tabledata "BET FN OLAP Setup" = m;
 

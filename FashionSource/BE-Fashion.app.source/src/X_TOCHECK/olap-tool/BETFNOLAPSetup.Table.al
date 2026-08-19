@@ -4,6 +4,9 @@
 /// </summary>
 table 5407609 "BET FN OLAP Setup"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Caption = 'OLAP Setup';
     DataClassification = CustomerContent;
     LookupPageId = "BET FN OLAP Setup List";

@@ -4,6 +4,9 @@
 /// </summary>
 table 5407659 "BET FN Results Dly Sales Cmpsn"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     Caption = 'Results Daily Sales Comparison';
     DataClassification = CustomerContent;

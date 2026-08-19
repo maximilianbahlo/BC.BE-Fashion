@@ -4,6 +4,9 @@
 /// </summary>
 table 5407644 "BET FN BI Test Tool Results"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     //                   10             Brand                     Marke                     Code10
     //                   11             Item Category Code        Artikelkategorie Code     Code10
     //                   12             Main Waregroup            Hauptwarengruppe          Code10

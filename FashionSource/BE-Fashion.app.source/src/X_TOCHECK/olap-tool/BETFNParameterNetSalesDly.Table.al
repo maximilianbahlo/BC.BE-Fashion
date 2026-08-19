@@ -4,6 +4,9 @@
 /// </summary>
 table 5407662 "BET FN Parameter Net Sales Dly"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     Caption = 'Param. Net Sales Daily';
     DataClassification = CustomerContent;

@@ -4,6 +4,9 @@
 /// </summary>
 table 5407616 "BET FN Parameter Brf Info Dyn"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Caption = 'Parameter Brief Info Dynamic';
     DataClassification = CustomerContent;
     Access = Public;

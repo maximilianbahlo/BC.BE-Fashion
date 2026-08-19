@@ -4,6 +4,9 @@
 /// </summary>
 table 5407647 "BET FN Param Chief Exectv Info"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     Caption = 'Param. Chief Executive Info';
     DataClassification = CustomerContent;

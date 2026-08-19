@@ -4,6 +4,9 @@
 /// </summary>
 page 5407616 "BET FN BI Test Tool CardPart 2"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Caption = 'Comparison Inventory, Order and Key Figures';
     PageType = CardPart;
     SourceTable = "BET FN BI Test Tool Results";

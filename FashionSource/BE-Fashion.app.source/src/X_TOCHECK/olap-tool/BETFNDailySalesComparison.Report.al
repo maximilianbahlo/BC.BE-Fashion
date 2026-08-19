@@ -5,11 +5,14 @@
 report 5407618 "BET FN Daily Sales Comparison"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DailySalesComparison.rdlc';
     Caption = 'Daily Sales Comparison';
     Extensible = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Permissions = tabledata "BET FN OLAP Setup" = r,
         tabledata "BET FN Param Dly Sales Cmpsn" = rmi,
         tabledata "BET FN Results Dly Sales Cmpsn" = d,
