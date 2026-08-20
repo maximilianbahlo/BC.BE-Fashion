@@ -52,7 +52,8 @@ codeunit 5407565 "Use Cancel Entries" implements "I Register Feature Key", "I Fe
             if LegacyFeatureKey.Enabled = LegacyFeatureKey.Enabled::Enabled then
                 exit(true);
 
-        exit(UseCancelEntriesUpgrade.Run());
+        UseCancelEntriesUpgrade.Run();
+        exit(true);
     end;
 
     procedure RollbackData(): Boolean
