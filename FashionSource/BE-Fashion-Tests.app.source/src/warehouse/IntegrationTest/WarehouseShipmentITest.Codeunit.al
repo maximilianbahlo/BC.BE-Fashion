@@ -33,6 +33,7 @@ codeunit 92060 "Warehouse Shipment ITest"
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibraryInventory: Codeunit "Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
+        LibraryResource: Codeunit "Library - Resource";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
@@ -484,6 +485,9 @@ codeunit 92060 "Warehouse Shipment ITest"
         SalesLine.FindFirst();
         SalesLine.Validate(Quantity, 0);
         SalesLine.Modify();
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Resource, LibraryResource.CreateResourceNo(), 1);
+        SalesLine.Validate("Unit Price", 1);
+        SalesLine.Modify();
         LibrarySales.ReleaseSalesDocument(SalesHeader);
 
         LibraryVariableStorage.Enqueue(NoEligibleSalesItemLinesMsg);
@@ -645,49 +649,34 @@ codeunit 92060 "Warehouse Shipment ITest"
     var
         Location: Record Location;
         SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
         WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
-        FirstSourceLineNo: Integer;
-        SecondSourceLineNo: Integer;
-        SalesLineCountErr: Label 'Expected exactly 2 item sales lines for sales order %1.', Comment = '%1';
+        WarehouseShipmentCountBefore: Integer;
+        WarehouseShipmentCountAfter: Integer;
     begin
         Initialize();
         Location.Get(GetDefaultShipmentLocationCode());
-        SalesScenario.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '', 2);
-
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange(Type, SalesLine.Type::Item);
-        Assert.RecordCount(SalesLine, 2);
-        SalesLine.FindFirst();
-        FirstSourceLineNo := SalesLine."Line No.";
-        SalesLine.FindLast();
-        SecondSourceLineNo := SalesLine."Line No.";
-        if FirstSourceLineNo = SecondSourceLineNo then
-            Error(SalesLineCountErr, SalesHeader."No.");
-
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
         WhseShipmentScenario.CreateInventory(SalesHeader);
         LibrarySales.ReleaseSalesDocument(SalesHeader);
-        WhseShipmentScenario.CreateWhseShipmentFromSO(SalesHeader);
 
-        WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
-        WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
-        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
-        WarehouseShipmentLine.SetRange("Source Line No.", SecondSourceLineNo);
-        WarehouseShipmentLine.FindFirst();
-        WarehouseShipmentLine.Delete();
-
-        WarehouseShipmentLine.SetRange("Source Line No.", FirstSourceLineNo);
-        Assert.RecordIsNotEmpty(WarehouseShipmentLine);
-        WarehouseShipmentLine.SetRange("Source Line No.", SecondSourceLineNo);
-        Assert.RecordIsEmpty(WarehouseShipmentLine);
+        WarehouseShipmentHeader.SetRange("BET FN Source Type", Database::"Sales Line");
+        WarehouseShipmentHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
+        WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
+        WarehouseShipmentCountBefore := WarehouseShipmentHeader.Count();
 
         WarehouseShipmentITest.ConfigureNoWhseShipmentTestScenario(false, false, true);
         BindSubscription(WarehouseShipmentITest);
         LibraryVariableStorage.Enqueue(NoWhseShipmentCreatedMsg);
         ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.SetRange("BET FN Source Type", Database::"Sales Line");
+        WarehouseShipmentHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
+        WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
+        WarehouseShipmentCountAfter := WarehouseShipmentHeader.Count();
+        Assert.AreEqual(WarehouseShipmentCountBefore, WarehouseShipmentCountAfter, 'The number of warehouse shipments must not change.');
     end;
 
     internal procedure ConfigureNoWhseShipmentTestAction(CoveredQuantities_P: Boolean; QuantityChanged_P: Boolean)
@@ -723,16 +712,27 @@ codeunit 92060 "Warehouse Shipment ITest"
     var
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        SourceLineNo: Integer;
     begin
         case NoWhseShipmentTestAction of
             NoWhseShipmentTestAction::CoveredQuantities:
                 begin
+                    PickingProposalLine_LT.FindFirst();
                     SalesHeader.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.");
-                    WhseShipmentScenario.CreateWhseShipmentFromSO(SalesHeader);
+                    PickingProposalLine_LT."To Delete" := true;
+                    PickingProposalLine_LT.Modify();
+                    NoWhseShipmentTestAction := NoWhseShipmentTestAction::None;
+                    CreateWarehouseShipmentForSalesOrder(SalesHeader, WarehouseShipmentHeader);
+                    PickingProposalLine_LT."To Delete" := false;
+                    PickingProposalLine_LT.Modify();
                 end;
             NoWhseShipmentTestAction::QuantityChanged:
                 begin
+                    PickingProposalLine_LT.FindFirst();
+                    SalesHeader.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.");
+                    LibrarySales.ReopenSalesDocument(SalesHeader);
                     SalesLine.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.", PickingProposalLine_LT."Source Line No.");
                     SalesLine.Validate(Quantity, 0);
                     SalesLine.Modify();
@@ -748,56 +748,85 @@ codeunit 92060 "Warehouse Shipment ITest"
             NoWhseShipmentTestAction::PartialWarehouseShipment:
                 begin
                     NoWhseShipmentTestAction := NoWhseShipmentTestAction::None;
+                    PickingProposalLine_LT.FindFirst();
+                    SourceLineNo := PickingProposalLine_LT."Source Line No.";
                     SalesHeader.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.");
-                    WhseShipmentScenario.CreateWhseShipmentFromSO(SalesHeader);
+                    PickingProposalLine_LT."To Delete" := true;
+                    PickingProposalLine_LT.Modify();
+                    CreateWarehouseShipmentForSalesOrder(SalesHeader, WarehouseShipmentHeader);
+                    PickingProposalLine_LT."To Delete" := false;
+                    PickingProposalLine_LT.Modify();
                     WarehouseShipmentLine.Reset();
                     WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
                     WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
                     WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
-                    WarehouseShipmentLine.SetRange("Source Line No.", PickingProposalLine_LT."Source Line No.");
+                    WarehouseShipmentLine.SetRange("Source Line No.", SourceLineNo);
                     WarehouseShipmentLine.FindFirst();
+                    WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
+                    WarehouseShipmentHeader."BET FN Allocation Document No" := PickingProposalHeader_PT."No.";
+                    WarehouseShipmentHeader.Modify();
                     WarehouseShipmentLine.Validate(Quantity, WarehouseShipmentLine.Quantity / 2);
                     WarehouseShipmentLine.Modify();
                 end;
             NoWhseShipmentTestAction::NoWhseShipmentCreated:
-                if PickingProposalLine_LT.FindSet() then
-                    repeat
-                        WarehouseShipmentLine.Reset();
-                        WarehouseShipmentLine.SetRange("Source Type", PickingProposalLine_LT."Source Type");
-                        WarehouseShipmentLine.SetRange("Source Subtype", PickingProposalLine_LT."Source Subtype");
-                        WarehouseShipmentLine.SetRange("Source No.", PickingProposalLine_LT."Source No.");
-                        WarehouseShipmentLine.SetRange("Source Line No.", PickingProposalLine_LT."Source Line No.");
-                        if WarehouseShipmentLine.IsEmpty() then begin
-                            SalesLine.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.", PickingProposalLine_LT."Source Line No.");
-                            SalesLine.Validate(Quantity, 0);
-                            SalesLine.Modify();
-                        end;
-                    until PickingProposalLine_LT.Next() = 0;
+                begin
+                    PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
+                    if PickingProposalLine_LT.FindFirst() then begin
+                        PickingProposalLine_LT."Qty. not allocated" := 1;
+                        PickingProposalLine_LT.Modify();
+                    end;
+                end;
         end;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Picking Proposal Mgt", OnBeforeReQtyToAllocate, '', false, false)]
+    local procedure OnBeforeReQtyToAllocate(var SalesLine: Record "Sales Line"; var QuantityToShip: Decimal; var DecimalBuffer: Decimal; var IsHandled: Boolean)
+    begin
+        if NoWhseShipmentTestAction <> NoWhseShipmentTestAction::NoWhseShipmentCreated then
+            exit;
+
+        QuantityToShip := 0;
+        IsHandled := true;
+    end;
+
+    local procedure CreateWarehouseShipmentForSalesOrder(SalesHeader: Record "Sales Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        Bin: Record Bin;
+        Location: Record Location;
+        SalesLine: Record "Sales Line";
+        WarehouseSourceFilter: Record "Warehouse Source Filter";
+        WhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
+    begin
+        Location.Get(SalesHeader."Location Code");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.FindFirst();
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        LibraryWarehouse.CreateWarehouseShipmentHeader(WarehouseShipmentHeader);
+        WarehouseShipmentHeader.Validate("Location Code", Location.Code);
+        if Location."Bin Mandatory" then begin
+            LibraryWarehouse.FindBin(Bin, Location.Code, '', 2);
+            WarehouseShipmentHeader.Validate("Bin Code", Bin.Code);
+        end;
+        WarehouseShipmentHeader.Modify(true);
+        LibraryWarehouse.CreateWarehouseSourceFilter(WarehouseSourceFilter, WarehouseSourceFilter.Type::Outbound);
+        WarehouseSourceFilter.Validate("Source No. Filter", SalesHeader."No.");
+        WarehouseSourceFilter.Modify();
+        LibraryWarehouse.GetSourceDocumentsShipment(WarehouseShipmentHeader, WarehouseSourceFilter, SalesHeader."Location Code");
+        WhseShptHdrFuncs.FillWhseShpmtHeaderFields_FN(WarehouseShipmentHeader, SalesLine);
+        WarehouseShipmentHeader."BET FN Destination Type" := WarehouseShipmentHeader."BET FN Destination Type"::Customer;
+        WarehouseShipmentHeader."BET FN Destination No" := SalesLine."Sell-to Customer No.";
+        WarehouseShipmentHeader.Modify();
     end;
 
     local procedure ExecuteNoWhseShipmentTestAction(var WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest"; var BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt"; SalesHeader: Record "Sales Header")
-    var
-        FailureText: Text;
-    begin
-        if not TryExecuteNoWhseShipmentTestAction(BETFNPickingProposalMgt, SalesHeader) then begin
-            FailureText := GetLastErrorText();
-            WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(false, false);
-            LibraryVariableStorage.Clear();
-            UnbindSubscription(WarehouseShipmentITest);
-            Error(FailureText);
-        end;
-
-        WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(false, false);
-        LibraryVariableStorage.Clear();
-        UnbindSubscription(WarehouseShipmentITest);
-    end;
-
-    [TryFunction]
-    local procedure TryExecuteNoWhseShipmentTestAction(var BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt"; SalesHeader: Record "Sales Header")
     begin
         BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader, true, false, false);
         LibraryVariableStorage.AssertEmpty();
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(false, false);
+        LibraryVariableStorage.Clear();
+        UnbindSubscription(WarehouseShipmentITest);
     end;
 
     /// <summary>
