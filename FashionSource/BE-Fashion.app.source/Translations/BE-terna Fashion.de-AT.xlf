@@ -156831,6 +156831,102 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assgd - Field Shop Class Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3581987987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shop Classes Assigned</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 2031888843" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calculate lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType CalculateLinesTxt</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 2769099790" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do You want to refill table %1 for\ \ %2 \ \ before calculation?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType RefillTable2Qst</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 1908777700" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do You want to refill table %1 before calculation?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType RefillTableQst</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 918378481" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1: %2</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType TextLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item Category Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 1037119892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Category Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 870702173 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item Category Description.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 870702173 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Category Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 1867681923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the location is active.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Active - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 1867681923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Active</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Location Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 2161572060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 2381808730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Turnover</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Turnover - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 244220465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Shop Class Code.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Shop Class Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3581987987 - Field 244220465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shop Class Code</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Shop Class Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1459422555 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shop Class</source>
           <target>Filialklasse</target>
@@ -175755,6 +175851,54 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Carriage Funcs - Method ClearUserOnPickingCarriage - NamedType RemoveUserQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 2212418408" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because all eligible quantities are already covered by warehouse shipments.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil alle berechtigten Mengen bereits durch Warenausgänge abgedeckt sind.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType CoveredByWhseShipmentsMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 1644566792" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because all open item lines have shipment dates after work date %1.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil alle offenen Autragszeilen ein Warenausgangsdatum nach dem Arbeitsdatum %1 haben.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Work Date</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType FutureSalesItemLinesMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 2739829118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because no eligible picking proposal lines were found.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil keine berechtigten Komm.-vorschlagszeilen gefunden wurden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType NoEligiblePreselectionMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 1970239599" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because the sales order has no open item lines.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil der Auftrag keine offenen Zeilen hat.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType NoEligibleSalesItemLinesMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 996372775" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because no free quantity could be allocated.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil keine freie Menge zugeordnet werden konnte.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType NoFreeAvailabilityMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 2004108635" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType NoWhseShipmentCreatedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 797470548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because the sales order quantity changed during processing.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil sich die Auftragsmenge während der Bearbeitung geändert hat.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType QuantityChangedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - NamedType 4233821042" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No warehouse shipment was created because no allocated line meets the shipment threshold.</source>
+          <target state="translated">Es wurde kein Warenausgang erstellt, weil keine zugeordnete Zeile den Versandschwellenwert erreicht.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - NamedType ThresholdMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 4055776506 - NamedType 2745267479" size-unit="char" translate="yes" xml:space="preserve">
           <source>Line already exists</source>
           <target>Zeile bereits vorhanden</target>
@@ -175821,23 +175965,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreatePreselectionOrder - NamedType SalesOrderLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2760511460 - Method 4198301218 - NamedType 1406072515" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2760511460 - Method 2564130987 - NamedType 1406072515" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creating Whse. Shipments</source>
-          <target>Errichte Warenausgänge</target>
+          <target state="translated">Errichte Warenausgänge</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShipments - NamedType CreatingWhseShipmentsLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShipmentsInternal - NamedType CreatingWhseShipmentsLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2760511460 - Method 4198301218 - NamedType 828103912" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2760511460 - Method 2564130987 - NamedType 828103912" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order %1, Item %2, Location %3</source>
-          <target>Auftrag %1, Artikel %2, Lagerort %3</target>
+          <target state="translated">Auftrag %1, Artikel %2, Lagerort %3</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShipments - NamedType OrderItemLocationLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShipmentsInternal - NamedType OrderItemLocationLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2760511460 - Method 4198301218 - NamedType 1735243696" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 2760511460 - Method 2564130987 - NamedType 1735243696" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status must be "Preselection created" or "Allocated".</source>
-          <target>Status muss Vorauswahl erstellt / zugeteilt sein.</target>
+          <target state="translated">Status muss Vorauswahl erstellt / zugeteilt sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShipments - NamedType StatusMustBePresetErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShipmentsInternal - NamedType StatusMustBePresetErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 4018164585 - NamedType 3426469282" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to create the whs. shipments for %1 lines?</source>
@@ -175910,12 +176054,6 @@
           <target>Es existieren verschiedene Warenausgangsdaten in den VK-Zeilen. Dadurch wurden mehrere Warenausgänge erstellt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method PickProposalFromSingleOrderInternal - NamedType MultipleWhseShipmentsCreatedMsg</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2760511460 - Method 2760596116 - NamedType 2632022084" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No whs. shipment created.</source>
-          <target>Es konnte kein Warenausgang erstellt werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method PickProposalFromSingleOrderInternal - NamedType NoWHSShipmentCreatedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 2760596116 - NamedType 67225099" size-unit="char" translate="yes" xml:space="preserve">
           <source>Started directly from sales order %1.</source>
@@ -179528,6 +179666,18 @@
           <target>Unerwarteter Wert %1 im Feld „BET FN Return Type“ beim Upgrade von Option auf Enum.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Upgrade Management - Method ChangeReturnTypesToEnum - NamedType UnexpectedReturnTypeValueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 765400692 - Method 3952489118 - NamedType 464852709" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cannot transfer %1 record(s) from %2 to %3. Field "%4" exceeds max length %5 for these keys: %6</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1=count,%2=source table,%3=target table,%4=field caption,%5=max length,%6=list of keys</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Upgrade Management - Method TransferShopClassAssgdToNewTable - NamedType TooLongLocationCodeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 765400692 - Method 3952489118 - NamedType 1944123090" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1|%2</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1=Location Code,%2=Item Category Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Upgrade Management - Method TransferShopClassAssgdToNewTable - NamedType KeyTokenLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 765400692 - Method 500162287 - NamedType 3811684500" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unexpected Option Value: %1</source>
@@ -258183,6 +258333,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assgd - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3581987987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shop Classes Assigned</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3581987987 - Action 2305133150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculate Shop Classes</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Action CalcOverall - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3581987987 - Action 2305133150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculate Shop Classes</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Action CalcOverall - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3581987987 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Process</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Action Category_Process - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1459422555 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shop Classes</source>
           <target>Filialklassen</target>
@@ -284330,6 +284504,18 @@
           <target>Scanfeld</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN ScanField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1384723794 - Control 1412373714 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
+          <source>Specifies whether Scan fields are shown.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Show Scan Fields - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1384723794 - Control 1412373714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
+          <source>Show Scan Fields</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Show Scan Fields - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3272639460 - Action 476201248 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3595318222">
           <source>Sales Value Entries</source>
