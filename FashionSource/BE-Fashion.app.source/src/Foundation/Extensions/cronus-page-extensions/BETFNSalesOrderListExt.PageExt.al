@@ -130,7 +130,7 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                     BETFNLicenseCheckMgt.CheckLicense();
 
                     Clear(BETFNPickingProposalMgt);
-                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(Rec, true, false, true); // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
+                    BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(Rec, true, false, true); // ShowWhseShipment,ReleaseWhsShipment,AskConfirm
                 end;
             }
         }

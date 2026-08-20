@@ -4,6 +4,7 @@ using Microsoft.Warehouse.Setup;
 using BeTerna.Fashion.Test.Sales;
 using System.TestLibraries.Utilities;
 using Microsoft.Inventory.Location;
+using Microsoft.Inventory.Item;
 using Microsoft.Sales.Document;
 using Microsoft.Sales.History;
 using Microsoft.Sales.Customer;
@@ -21,6 +22,7 @@ codeunit 92060 "Warehouse Shipment ITest"
     Subtype = Test;
     TestPermissions = Disabled;
     TestType = IntegrationTest;
+    EventSubscriberInstance = Manual;
 
     var
         WarehouseEmployee: Record "Warehouse Employee";
@@ -29,12 +31,22 @@ codeunit 92060 "Warehouse Shipment ITest"
         SalesScenario: Codeunit "SalesScenario";
         WhseShipmentScenario: Codeunit "WhseShipmentScenario";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibraryInventory: Codeunit "Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         DefaultShipmentLocationCode: Code[10];
         DefaultBinMandatoryShipmentLocationCode: Code[10];
+        FutureOnlyMessageTokenLbl: Label 'all open item lines have shipment dates after work date', Locked = true;
+        NoEligibleSalesItemLinesMsg: Label 'No warehouse shipment was created because the sales order has no open item lines.', Locked = true;
+        NoFreeAvailabilityMsg: Label 'No warehouse shipment was created because no free quantity could be allocated.', Locked = true;
+        CoveredByWhseShipmentsMsg: Label 'No warehouse shipment was created because all eligible quantities are already covered by warehouse shipments.', Locked = true;
+        QuantityChangedMsg: Label 'No warehouse shipment was created because the sales order quantity changed during processing.', Locked = true;
+        ThresholdMsg: Label 'No warehouse shipment was created because no allocated line meets the shipment threshold.', Locked = true;
+        NoEligiblePreselectionMsg: Label 'No warehouse shipment was created because no eligible picking proposal lines were found.', Locked = true;
+        NoWhseShipmentCreatedMsg: Label 'No warehouse shipment was created.', Locked = true;
+        NoWhseShipmentTestAction: Option None,CoveredQuantities,QuantityChanged,Threshold,NoEligiblePreselection,NoWhseShipmentCreated,PartialWarehouseShipment;
         isInitialized: Boolean;
 
     [Test]
@@ -427,13 +439,382 @@ codeunit 92060 "Warehouse Shipment ITest"
         LibrarySales.SetStockoutWarning(true);
     end;
 
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_FutureOnlyShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        // [FEATURE] [Sales] [FN WHS]
+        // [SCENARIO] Creating a picking proposal for future-only sales lines shows one no-shipment reason.
+
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate("Shipment Date", WorkDate() + 1);
+        SalesLine.Modify();
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        LibraryVariableStorage.Enqueue(FutureOnlyMessageTokenLbl);
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader, true, false, false);
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_NoEligibleSalesItemLinesShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate(Quantity, 0);
+        SalesLine.Modify();
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        LibraryVariableStorage.Enqueue(NoEligibleSalesItemLinesMsg);
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader, true, false, false);
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_NoFreeAvailabilityShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        LibraryVariableStorage.Enqueue(NoFreeAvailabilityMsg);
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader, true, false, false);
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_EligibleQuantitiesCoveredShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(true, false);
+        BindSubscription(WarehouseShipmentITest);
+        LibraryVariableStorage.Enqueue(CoveredByWhseShipmentsMsg);
+        ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+    end;
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_OrderQuantityChangedShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(false, true);
+        BindSubscription(WarehouseShipmentITest);
+        LibraryVariableStorage.Enqueue(QuantityChangedMsg);
+        ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+    end;
+
+    [Test]
+    procedure CreateWhseShipmentFromSalesOrderPage_DifferentUnitOfMeasureCreatesRemainingQuantity()
+    var
+        Item: Record Item;
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        Item.Get(SalesLine."No.");
+        LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure, Item."No.", 10);
+        SalesLine.Validate("Unit of Measure Code", ItemUnitOfMeasure.Code);
+        SalesLine.Validate(Quantity, 2);
+        SalesLine.Modify();
+
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        WarehouseShipmentITest.ConfigurePartialWarehouseShipmentTestAction();
+        BindSubscription(WarehouseShipmentITest);
+        ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+
+        WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+        WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
+        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        WarehouseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+        WarehouseShipmentLine.FindFirst();
+        WarehouseShipmentLine.TestField("Qty. Outstanding (Base)", 20);
+    end;
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_ThresholdShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate(Quantity, 2);
+        SalesLine.Modify();
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestScenario(true, false, false);
+        BindSubscription(WarehouseShipmentITest);
+        LibraryVariableStorage.Enqueue(ThresholdMsg);
+        ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+    end;
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_NoEligiblePreselectionShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestScenario(false, true, false);
+        BindSubscription(WarehouseShipmentITest);
+        LibraryVariableStorage.Enqueue(NoEligiblePreselectionMsg);
+        ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+    end;
+
+    [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
+    procedure CreateWhseShipmentFromSalesOrderPage_NoWhseShipmentCreatedShowsNoShipmentReason()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+        WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest";
+        FirstSourceLineNo: Integer;
+        SecondSourceLineNo: Integer;
+        SalesLineCountErr: Label 'Expected exactly 2 item sales lines for sales order %1.', Comment = '%1';
+    begin
+        Initialize();
+        Location.Get(GetDefaultShipmentLocationCode());
+        SalesScenario.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '', 2);
+
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        Assert.RecordCount(SalesLine, 2);
+        SalesLine.FindFirst();
+        FirstSourceLineNo := SalesLine."Line No.";
+        SalesLine.FindLast();
+        SecondSourceLineNo := SalesLine."Line No.";
+        if FirstSourceLineNo = SecondSourceLineNo then
+            Error(SalesLineCountErr, SalesHeader."No.");
+
+        WhseShipmentScenario.CreateInventory(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        WhseShipmentScenario.CreateWhseShipmentFromSO(SalesHeader);
+
+        WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+        WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
+        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        WarehouseShipmentLine.SetRange("Source Line No.", SecondSourceLineNo);
+        WarehouseShipmentLine.FindFirst();
+        WarehouseShipmentLine.Delete();
+
+        WarehouseShipmentLine.SetRange("Source Line No.", FirstSourceLineNo);
+        Assert.RecordIsNotEmpty(WarehouseShipmentLine);
+        WarehouseShipmentLine.SetRange("Source Line No.", SecondSourceLineNo);
+        Assert.RecordIsEmpty(WarehouseShipmentLine);
+
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestScenario(false, false, true);
+        BindSubscription(WarehouseShipmentITest);
+        LibraryVariableStorage.Enqueue(NoWhseShipmentCreatedMsg);
+        ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
+    end;
+
+    internal procedure ConfigureNoWhseShipmentTestAction(CoveredQuantities_P: Boolean; QuantityChanged_P: Boolean)
+    begin
+        NoWhseShipmentTestAction := NoWhseShipmentTestAction::None;
+        if CoveredQuantities_P then
+            NoWhseShipmentTestAction := NoWhseShipmentTestAction::CoveredQuantities
+        else
+            if QuantityChanged_P then
+                NoWhseShipmentTestAction := NoWhseShipmentTestAction::QuantityChanged;
+    end;
+
+    internal procedure ConfigurePartialWarehouseShipmentTestAction()
+    begin
+        NoWhseShipmentTestAction := NoWhseShipmentTestAction::PartialWarehouseShipment;
+    end;
+
+    internal procedure ConfigureNoWhseShipmentTestScenario(Threshold_P: Boolean; NoEligiblePreselection_P: Boolean; NoWhseShipmentCreated_P: Boolean)
+    begin
+        NoWhseShipmentTestAction := NoWhseShipmentTestAction::None;
+        if Threshold_P then
+            NoWhseShipmentTestAction := NoWhseShipmentTestAction::Threshold
+        else
+            if NoEligiblePreselection_P then
+                NoWhseShipmentTestAction := NoWhseShipmentTestAction::NoEligiblePreselection
+            else
+                if NoWhseShipmentCreated_P then
+                    NoWhseShipmentTestAction := NoWhseShipmentTestAction::NoWhseShipmentCreated;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Picking Proposal Mgt", OnCreateWhseShipmentsOnBeforeFindPickPropLines, '', false, false)]
+    local procedure OnCreateWhseShipmentsOnBeforeFindPickPropLines(var PickingProposalLine_LT: Record "BET FN Picking Proposal Line"; var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg")
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        case NoWhseShipmentTestAction of
+            NoWhseShipmentTestAction::CoveredQuantities:
+                begin
+                    SalesHeader.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.");
+                    WhseShipmentScenario.CreateWhseShipmentFromSO(SalesHeader);
+                end;
+            NoWhseShipmentTestAction::QuantityChanged:
+                begin
+                    SalesLine.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.", PickingProposalLine_LT."Source Line No.");
+                    SalesLine.Validate(Quantity, 0);
+                    SalesLine.Modify();
+                end;
+            NoWhseShipmentTestAction::Threshold:
+                begin
+                    PickingProposalHeader_PT."Use Threshold Value" := true;
+                    PickingProposalHeader_PT."Threshold Value" := 100;
+                    PickingProposalHeader_PT.Modify();
+                end;
+            NoWhseShipmentTestAction::NoEligiblePreselection:
+                PickingProposalLine_LT.DeleteAll();
+            NoWhseShipmentTestAction::PartialWarehouseShipment:
+                begin
+                    NoWhseShipmentTestAction := NoWhseShipmentTestAction::None;
+                    SalesHeader.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.");
+                    WhseShipmentScenario.CreateWhseShipmentFromSO(SalesHeader);
+                    WarehouseShipmentLine.Reset();
+                    WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+                    WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
+                    WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+                    WarehouseShipmentLine.SetRange("Source Line No.", PickingProposalLine_LT."Source Line No.");
+                    WarehouseShipmentLine.FindFirst();
+                    WarehouseShipmentLine.Validate(Quantity, WarehouseShipmentLine.Quantity / 2);
+                    WarehouseShipmentLine.Modify();
+                end;
+            NoWhseShipmentTestAction::NoWhseShipmentCreated:
+                if PickingProposalLine_LT.FindSet() then
+                    repeat
+                        WarehouseShipmentLine.Reset();
+                        WarehouseShipmentLine.SetRange("Source Type", PickingProposalLine_LT."Source Type");
+                        WarehouseShipmentLine.SetRange("Source Subtype", PickingProposalLine_LT."Source Subtype");
+                        WarehouseShipmentLine.SetRange("Source No.", PickingProposalLine_LT."Source No.");
+                        WarehouseShipmentLine.SetRange("Source Line No.", PickingProposalLine_LT."Source Line No.");
+                        if WarehouseShipmentLine.IsEmpty() then begin
+                            SalesLine.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.", PickingProposalLine_LT."Source Line No.");
+                            SalesLine.Validate(Quantity, 0);
+                            SalesLine.Modify();
+                        end;
+                    until PickingProposalLine_LT.Next() = 0;
+        end;
+    end;
+
+    local procedure ExecuteNoWhseShipmentTestAction(var WarehouseShipmentITest: Codeunit "Warehouse Shipment ITest"; var BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt"; SalesHeader: Record "Sales Header")
+    var
+        FailureText: Text;
+    begin
+        if not TryExecuteNoWhseShipmentTestAction(BETFNPickingProposalMgt, SalesHeader) then begin
+            FailureText := GetLastErrorText();
+            WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(false, false);
+            LibraryVariableStorage.Clear();
+            UnbindSubscription(WarehouseShipmentITest);
+            Error(FailureText);
+        end;
+
+        WarehouseShipmentITest.ConfigureNoWhseShipmentTestAction(false, false);
+        LibraryVariableStorage.Clear();
+        UnbindSubscription(WarehouseShipmentITest);
+    end;
+
+    [TryFunction]
+    local procedure TryExecuteNoWhseShipmentTestAction(var BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt"; SalesHeader: Record "Sales Header")
+    begin
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrderFromSalesOrderPage(SalesHeader, true, false, false);
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
     /// <summary>
     /// Returns true for confirm
     /// </summary>
+    /// <param name="_Question">Text</param>
+    /// <param name="Reply">Boolean</param>
     [ConfirmHandler]
     procedure ConfirmHandlerTrue(_Question: Text; var Reply: Boolean)
     begin
         Reply := true;
+    end;
+
+    [MessageHandler]
+    procedure NoWhseShipmentMessageHandler(Message: Text[1024])
+    begin
+        Assert.ExpectedMessage(LibraryVariableStorage.DequeueText(), Message);
     end;
 
     local procedure CreateReleasedWarehouseShipmentScenario(var SalesHeader: Record "Sales Header"; var Location: Record Location)
@@ -523,5 +904,4 @@ codeunit 92060 "Warehouse Shipment ITest"
     end;
 
 }
-
 

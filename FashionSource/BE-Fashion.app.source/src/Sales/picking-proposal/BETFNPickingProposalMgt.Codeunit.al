@@ -27,6 +27,14 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         SkipAskConfirm_G: Boolean;
         PercentValueToCreateWhseShipment_G: Decimal;
+        CoveredByWhseShipmentsMsg: Label 'No warehouse shipment was created because all eligible quantities are already covered by warehouse shipments.';
+        NoFreeAvailabilityMsg: Label 'No warehouse shipment was created because no free quantity could be allocated.';
+        ThresholdMsg: Label 'No warehouse shipment was created because no allocated line meets the shipment threshold.';
+        QuantityChangedMsg: Label 'No warehouse shipment was created because the sales order quantity changed during processing.';
+        NoEligiblePreselectionMsg: Label 'No warehouse shipment was created because no eligible picking proposal lines were found.';
+        NoWhseShipmentCreatedMsg: Label 'No warehouse shipment was created.';
+        NoEligibleSalesItemLinesMsg: Label 'No warehouse shipment was created because the sales order has no open item lines.';
+        FutureSalesItemLinesMsg: Label 'No warehouse shipment was created because all open item lines have shipment dates after work date %1.', Comment = '%1 = Work Date';
 
     procedure GetQuantityToAllocate(var SalesLine_PT: Record "Sales Line"): Decimal
     var
@@ -436,22 +444,37 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure CreateWhseShipments(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg"; FilteredByAggregation_P: Boolean; var CreatedWhseShpmtHeader_PT: Record "Warehouse Shipment Header"; var CheckedCustomer_PT: Record Customer; FilterAllocationDocNo_P: Boolean)
     var
+        NoWhseShipmentCreatedMessage_L: Text;
+    begin
+        CreateWhseShipmentsInternal(PickingProposalHeader_PT, PickingProposalAggregation_PT, FilteredByAggregation_P, CreatedWhseShpmtHeader_PT, FilterAllocationDocNo_P, NoWhseShipmentCreatedMessage_L);
+    end;
+
+    local procedure CreateWhseShipmentsInternal(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg"; FilteredByAggregation_P: Boolean; var CreatedWhseShpmtHeader_PT: Record "Warehouse Shipment Header"; FilterAllocationDocNo_P: Boolean; var NoWhseShipmentCreatedMessage_P: Text)
+    var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        PickingProposalLineFact_LT: Record "BET FN Picking Proposal Line";
+        RelevantPickingProposalLineFact_LT: Record "BET FN Picking Proposal Line";
+        RelevantNonZeroQuantityPickingProposalLineFact_LT: Record "BET FN Picking Proposal Line";
         Location_LT: Record Location;
         SalesLine_LT: Record "Sales Line";
         WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
         SalesWarehouseMgt: Codeunit "Sales Warehouse Mgt.";
+        UoMMgt: Codeunit "Unit of Measure Management";
         AllocationDocumentNo_L: Code[20];
         DecimalBuffer_L: Decimal;
         QuantityToShip_L: Decimal;
         SalesLineCorrQty_L: Decimal;
         WhseShpmtLineCorrQty_L: Decimal;
+        WhseShpmtLineOutstandingQty: Decimal;
         Window_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
         UpdateIterations_L: Integer;
+        ProcessableProposalLineExists_L: Boolean;
+        AllProcessableProposalLinesCoveredByWhseShipment_L: Boolean;
+        AllProcessableProposalLineQuantitiesChanged_L: Boolean;
         CreatingWhseShipmentsLbl: Label 'Creating Whse. Shipments';
         OrderItemLocationLbl: Label 'Order %1, Item %2, Location %3', Comment = '%1 %2 %3';
         StatusMustBePresetErr: Label 'Status must be "Preselection created" or "Allocated".';
@@ -482,18 +505,30 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end else
             UpdateIterations_L := 100;
 
+        PickingProposalLine_LT.SetRange("To Process", true);
+        OnCreateWhseShipmentsOnBeforeFindPickPropLines(PickingProposalLine_LT, PickingProposalHeader_PT, PickingProposalAggregation_PT);
+
+        PickingProposalLineFact_LT.CopyFilters(PickingProposalLine_LT);
+        RelevantPickingProposalLineFact_LT.CopyFilters(PickingProposalLineFact_LT);
+        RelevantPickingProposalLineFact_LT.SetRange("To Process", true);
+        RelevantNonZeroQuantityPickingProposalLineFact_LT.CopyFilters(RelevantPickingProposalLineFact_LT);
+        RelevantNonZeroQuantityPickingProposalLineFact_LT.SetFilter(Quantity, '<>%1', 0);
+
+        PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
+
         if PickingProposalHeader_PT."Use Threshold Value" then
             PickingProposalLine_LT.SetFilter("Delivery Accuracy Item/Colour", '>=%1', PickingProposalHeader_PT."Threshold Value");
 
-        PickingProposalLine_LT.SetRange("To Process", true);
-        PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
-        OnCreateWhseShipmentsOnBeforeFindPickPropLines(PickingProposalLine_LT, PickingProposalHeader_PT, PickingProposalAggregation_PT);
         if PickingProposalLine_LT.FindSet(true) then begin
             Window_L.Open(CreatingWhseShipmentsLbl + ' ' + WindowText_L + '\@1@@@@@@@@@@@@@@@@@@@@');
             Count_L := PickingProposalLine_LT.Count();
+            ProcessableProposalLineExists_L := true;
+            AllProcessableProposalLinesCoveredByWhseShipment_L := true;
+            AllProcessableProposalLineQuantitiesChanged_L := true;
             repeat
                 SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
                   PickingProposalLine_LT."Source Line No.");
+                SalesLine_LT.TestField("Qty. per Unit of Measure");
                 SalesLine_LT.TestField("BET FN Block Order", false);
                 BETFNICDSShipmentMgt.TestStatusReleasedForICDS(SalesLine_LT);
                 if Location_LT.Get(SalesLine_LT."Location Code") then
@@ -507,6 +542,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
                 OnAfterFilterWhseShpmtLineSource(SalesLine_LT, WhseShpmtLine_LT);
                 WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+                WhseShpmtLineOutstandingQty := Round(
+                    WhseShpmtLine_LT."Qty. Outstanding (Base)" / SalesLine_LT."Qty. per Unit of Measure",
+                    UoMMgt.QtyRndPrecision());
 
                 QuantityToShip_L := PickingProposalLine_LT.Quantity;
 
@@ -524,13 +562,18 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 end;
 
                 SalesLineCorrQty_L := PickingProposalLine_LT."Source Quantity" - SalesLine_LT."Outstanding Quantity";
-                WhseShpmtLineCorrQty_L := WhseShpmtLine_LT."Qty. Outstanding (Base)" - PickingProposalLine_LT."Outst. Qty. in Whse. Shipment";
+                WhseShpmtLineCorrQty_L := WhseShpmtLineOutstandingQty - PickingProposalLine_LT."Outst. Qty. in Whse. Shipment";
 
                 if SalesLineCorrQty_L > 0 then
                     QuantityToShip_L := QuantityToShip_L - SalesLineCorrQty_L;
 
                 if WhseShpmtLineCorrQty_L > 0 then
                     QuantityToShip_L := QuantityToShip_L - WhseShpmtLineCorrQty_L;
+
+                if WhseShpmtLineOutstandingQty < PickingProposalLine_LT.Quantity then
+                    AllProcessableProposalLinesCoveredByWhseShipment_L := false;
+                if SalesLine_LT."Outstanding Quantity" = PickingProposalLine_LT."Source Quantity" then
+                    AllProcessableProposalLineQuantitiesChanged_L := false;
 
                 if QuantityToShip_L <> 0 then begin
                     OnBeforeFindWhseShipmentHeader(PickingProposalLine_LT, PickingProposalHeader_PT);
@@ -601,6 +644,27 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
             PickingProposalLine_LT.ModifyAll(Finished, true);
         end;
+
+        if CreatedWhseShpmtHeader_PT.IsEmpty() and (NoWhseShipmentCreatedMessage_P = '') then
+            if ProcessableProposalLineExists_L then begin
+                if AllProcessableProposalLinesCoveredByWhseShipment_L then
+                    NoWhseShipmentCreatedMessage_P := CoveredByWhseShipmentsMsg
+                else
+                    if AllProcessableProposalLineQuantitiesChanged_L then
+                        NoWhseShipmentCreatedMessage_P := QuantityChangedMsg
+                    else
+                        NoWhseShipmentCreatedMessage_P := NoWhseShipmentCreatedMsg;
+            end else
+                if not RelevantPickingProposalLineFact_LT.IsEmpty() and RelevantNonZeroQuantityPickingProposalLineFact_LT.IsEmpty() then
+                    NoWhseShipmentCreatedMessage_P := NoFreeAvailabilityMsg
+                else
+                    if PickingProposalHeader_PT."Use Threshold Value" and not RelevantNonZeroQuantityPickingProposalLineFact_LT.IsEmpty() then
+                        NoWhseShipmentCreatedMessage_P := ThresholdMsg
+                    else
+                        if PickingProposalLineFact_LT.IsEmpty() then
+                            NoWhseShipmentCreatedMessage_P := NoEligiblePreselectionMsg
+                        else
+                            NoWhseShipmentCreatedMessage_P := NoWhseShipmentCreatedMsg;
 
         OnAfterCreateWhseShipments(PickingProposalHeader_PT, CreatedWhseShpmtHeader_PT);
     end;
@@ -1955,7 +2019,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
         PickingProposalPresFilter_LT: Record "BET FN Picking Prpsl Pres Fltr";
-        TempCustomer_LTT: Record Customer temporary;
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
         TempWhseShpmtHeader_LTT: Record "Warehouse Shipment Header" temporary;
@@ -1967,11 +2030,13 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WarehouseShipment_LF: Page "Warehouse Shipment";
         WhseShipmentLines: Page "Whse. Shipment Lines";
         AllocationBlocked_L: Boolean;
+        OpenSalesItemLineExists_L: Boolean;
+        EligibleSalesItemLineExists_L: Boolean;
         NextLineNo_L: Integer;
+        NoWhseShipmentCreatedMessage_L: Text;
         WhseShipmentNoFilter: Text;
         AllocationBlockedMsg: Label 'Allocation is blocked for sales order %1 due to customer block reason %2. Picking proposal was created but no warehouse shipment.', Comment = '%1 = Sales Order No., %2 = Block Reason Code';
         MultipleWhseShipmentsCreatedMsg: Label 'There are different shipment dates in the sales order lines; therefore, several warehouse shipment documents have been created.';
-        NoWHSShipmentCreatedErr: Label 'No whs. shipment created.';
         StartedFromOrderTxt: Label 'Started directly from sales order %1.', Comment = '%1';
     begin
         //von Auftragsmaske aufrufen
@@ -2001,8 +2066,15 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        OpenSalesItemLineExists_L := not SalesLine_LT.IsEmpty();
         if ApplyShipmentDateWorkDateFilter_P then
             SalesLine_LT.SetFilter("Shipment Date", '..%1', WorkDate());
+        EligibleSalesItemLineExists_L := not SalesLine_LT.IsEmpty();
+        if not EligibleSalesItemLineExists_L then
+            if ApplyShipmentDateWorkDateFilter_P and OpenSalesItemLineExists_L then
+                NoWhseShipmentCreatedMessage_L := StrSubstNo(FutureSalesItemLinesMsg, WorkDate())
+            else
+                NoWhseShipmentCreatedMessage_L := NoEligibleSalesItemLinesMsg;
 
         NextLineNo_L := 0;
         Clear(PickingProposalMgt_LC);
@@ -2026,8 +2098,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             exit;
         end;
 
-        PickingProposalMgt_LC.CreateWhseShipments(PickingProposalHeader_LT, PickingProposalAggregation_LT, false,
-                                                  TempWhseShpmtHeader_LTT, TempCustomer_LTT, true);
+        CreateWhseShipmentsInternal(PickingProposalHeader_LT, PickingProposalAggregation_LT, false,
+            TempWhseShpmtHeader_LTT, true, NoWhseShipmentCreatedMessage_L);
 
         TempWhseShpmtHeader_LTT.Reset();
         if TempWhseShpmtHeader_LTT.FindFirst() then begin
@@ -2056,9 +2128,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalHeader_LT.Modify();
         end else begin
             PickingProposalHeader_LT.Get(PickingProposalHeader_LT."No.");
-            PickingProposalHeader_LT.Delete(true);
             if ShowWhseShipments_P then
-                Message(NoWHSShipmentCreatedErr);
+                Message(NoWhseShipmentCreatedMessage_L);
+            PickingProposalHeader_LT.Delete(true);
         end;
 
         if ReleaseWhseShipments_P then begin
@@ -2102,7 +2174,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
     end;
 
-    local procedure BuildWhseShipmentNoFilter(TempWhseShpmtHeader_PT: Record "Warehouse Shipment Header" temporary): Text
+    local procedure BuildWhseShipmentNoFilter(var TempWhseShpmtHeader_PT: Record "Warehouse Shipment Header" temporary): Text
     var
         WhseShipmentNoFilter_L: TextBuilder;
     begin
