@@ -110,15 +110,19 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS StgCnt. Import"; Rec."ABS StgCnt. Import")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                     field("ABS StgCnt. Import Archive"; Rec."ABS StgCnt. Import Archive")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                     field("ABS StgCnt. Export"; Rec."ABS StgCnt. Export")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                     field("ABS StgCnt. Export Archive"; Rec."ABS StgCnt. Export Archive")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                 }
                 group("Test System")
@@ -153,15 +157,19 @@ page 5079440 "BET FN EDI Setup"
                     }
                     field("ABS StgCnt. Import Test"; Rec."ABS StgCnt. Import Test")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                     field("ABS StgCnt. Imp. Archive Test"; Rec."ABS StgCnt. Imp. Archive Test")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                     field("ABS StgCnt. Export Test"; Rec."ABS StgCnt. Export Test")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                     field("ABS StgCnt. Exp. Archive Test"; Rec."ABS StgCnt. Exp. Archive Test")
                     {
+                        InstructionalText = 'container or container/subfolder', Comment = 'Example format for an Azure Blob Storage container with an optional subfolder.';
                     }
                 }
                 group("ABS Encoding")

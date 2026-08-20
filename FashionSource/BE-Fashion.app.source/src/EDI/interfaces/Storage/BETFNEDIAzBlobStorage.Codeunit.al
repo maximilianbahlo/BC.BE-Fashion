@@ -246,7 +246,7 @@
         this.DeconstructURI(Path, StorageAccount, StorageContainer);
         ABSBlobClient := this.GetStorageContainerClient(StorageAccount, StorageContainer);
         StorageBaseURL := this.CreateURI(StorageAccount, StorageContainer, '');
-        this.ListBlobs(ABSBlobClient, StorageBaseURL, NameValueBuffer);
+        this.ListBlobs(ABSBlobClient, StorageBaseURL, '', NameValueBuffer);
     end;
 
     /// <summary>
@@ -309,14 +309,15 @@
     procedure ReadImportDirectory(var NameValueBuffer: Record "Name/Value Buffer" temporary)
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
+        BlobPrefix: Text;
         StorageAccount: Text;
         StorageBaseURL: Text;
         StorageContainer: Text;
     begin
         ABSBlobClient := this.GetImportStorageContainerClient();
-        this.GetImportStorageContainer(StorageAccount, StorageContainer);
+        this.GetImportStorageContainer(StorageAccount, StorageContainer, BlobPrefix);
         StorageBaseURL := this.CreateURI(StorageAccount, StorageContainer, '');
-        this.ListBlobs(ABSBlobClient, StorageBaseURL, NameValueBuffer);
+        this.ListBlobs(ABSBlobClient, StorageBaseURL, BlobPrefix, NameValueBuffer);
     end;
 
     /// <summary>
@@ -705,7 +706,9 @@
         exit(ABSBlobClient);
     end;
 
-    local procedure GetImportStorageContainer(var StorageAccount: Text; var StorageContainer: Text)
+    local procedure GetImportStorageContainer(var StorageAccount: Text; var StorageContainer: Text; var BlobPrefix: Text)
+    var
+        SeparatorPosition: Integer;
     begin
         this.GetEDISetup();
         this.GetFashionSetup();
@@ -716,18 +719,28 @@
             StorageAccount := this.BETFNEDISetup."ABS StgAcc.";
             StorageContainer := this.BETFNEDISetup."ABS StgCnt. Import";
         end;
+
+        SeparatorPosition := StrPos(StorageContainer, '/');
+        if SeparatorPosition = 0 then
+            exit;
+
+        BlobPrefix := CopyStr(StorageContainer, SeparatorPosition + 1);
+        StorageContainer := CopyStr(StorageContainer, 1, SeparatorPosition - 1);
+        if not BlobPrefix.EndsWith('/') then
+            BlobPrefix += '/';
     end;
 
     local procedure GetImportStorageContainerClient(): Codeunit "ABS Blob Client"
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
         StorageServiceAuthorization: Interface "Storage Service Authorization";
+        BlobPrefix: Text;
         StorageAccount: Text;
         StorageContainer: Text;
     begin
         // ABS Storage Container Import
         StorageServiceAuthorization := this.GetAuth();
-        this.GetImportStorageContainer(StorageAccount, StorageContainer);
+        this.GetImportStorageContainer(StorageAccount, StorageContainer, BlobPrefix);
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         exit(ABSBlobClient);
     end;
@@ -744,14 +757,20 @@
         exit(ABSBlobClient);
     end;
 
-    local procedure ListBlobs(ABSBlobClient: Codeunit "ABS Blob Client"; StorageBaseURL: Text; var NameValueBuffer: Record "Name/Value Buffer" temporary)
+    local procedure ListBlobs(ABSBlobClient: Codeunit "ABS Blob Client"; StorageBaseURL: Text; BlobPrefix: Text; var NameValueBuffer: Record "Name/Value Buffer" temporary)
     var
         TempContainerContent: Record "ABS Container Content" temporary;
         ABSOperationResponse: Codeunit "ABS Operation Response";
+        ABSOptionalParameters: Codeunit "ABS Optional Parameters";
         ErrorInfo: ErrorInfo;
         i: Integer;
     begin
-        ABSOperationResponse := ABSBlobClient.ListBlobs(TempContainerContent);
+        if BlobPrefix = '' then
+            ABSOperationResponse := ABSBlobClient.ListBlobs(TempContainerContent)
+        else begin
+            ABSOptionalParameters.Prefix(BlobPrefix);
+            ABSOperationResponse := ABSBlobClient.ListBlobs(TempContainerContent, ABSOptionalParameters);
+        end;
         if (not ABSOperationResponse.IsSuccessful()) then begin
             ErrorInfo.Message(ABSOperationResponse.GetError());
             Error(ErrorInfo);
