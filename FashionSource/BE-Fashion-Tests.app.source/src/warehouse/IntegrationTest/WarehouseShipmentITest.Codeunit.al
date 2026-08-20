@@ -556,6 +556,7 @@ codeunit 92060 "Warehouse Shipment ITest"
     end;
 
     [Test]
+    [HandlerFunctions('NoWhseShipmentMessageHandler')]
     procedure CreateWhseShipmentFromSalesOrderPage_DifferentUnitOfMeasureCreatesRemainingQuantity()
     var
         Item: Record Item;
@@ -577,6 +578,7 @@ codeunit 92060 "Warehouse Shipment ITest"
         Item.Get(SalesLine."No.");
         LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure, Item."No.", 10);
         SalesLine.Validate("Unit of Measure Code", ItemUnitOfMeasure.Code);
+        SalesLine.Validate("Unit Price", 10);
         SalesLine.Validate(Quantity, 2);
         SalesLine.Modify();
 
@@ -585,6 +587,7 @@ codeunit 92060 "Warehouse Shipment ITest"
 
         WarehouseShipmentITest.ConfigurePartialWarehouseShipmentTestAction();
         BindSubscription(WarehouseShipmentITest);
+        LibraryVariableStorage.Enqueue(NoWhseShipmentCreatedMsg);
         ExecuteNoWhseShipmentTestAction(WarehouseShipmentITest, BETFNPickingProposalMgt, SalesHeader);
 
         WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
