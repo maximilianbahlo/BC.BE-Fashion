@@ -12,7 +12,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         tabledata "BET FN Distribution Line Purch" = rmid,
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Lot Line" = r,
+        tabledata "BET FN Shop Class Assigned" = r,
+#pragma warning disable AL0432
         tabledata "BET FN Shop Class Assgd" = r,
+#pragma warning restore AL0432
         tabledata "BET FN Shop Classification" = r,
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata "BET FN Sizes Assigned" = r,
@@ -115,7 +118,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 xSizeRun_L := PurchLine_LT."BET FN Size Run";
             until PurchLine_LT.Next() = 0;
 
-        OnAfterCreateDistribHeaderFromPurchOrder(PurchHead_PT)
+        OnAfterCreateDistribHeaderFromPurchOrder(PurchHead_PT);
     end;
 
     /// <summary>
@@ -1360,7 +1363,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         BranchRankLine_LT: Record "BET FN Branch Ranking Lines";
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
-        ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";
+#pragma warning disable AL0432
+        ShopClassAssgdLegacy_LT: Record "BET FN Shop Class Assgd";
+#pragma warning restore AL0432
+        ShopClassesAssigned_LT: Record "BET FN Shop Class Assigned";
         ShopClass_LT: Record "BET FN Shop Classification";
         TEMPShopClass_LTT: Record "BET FN Shop Classification" temporary;
         Item_LT: Record Item;
@@ -1392,7 +1398,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     ShopClassesAssigned_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
                     if ShopClassesAssigned_LT.FindSet(false) then
                         repeat
-#pragma warning disable PC0013
                             Location_LT.Get(ShopClassesAssigned_LT."Location Code");
                             if Location_LT."BET FN Active" then begin
                                 ShopClassesAssigned_LT.TestField("Shop Class Code");
@@ -1405,7 +1410,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                 end;
                             end;
                         until ShopClassesAssigned_LT.Next() = 0;
-#pragma warning restore PC0013
 
 
                     TEMPShopClass_LTT.Reset();
@@ -1436,7 +1440,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         ShopClassesAssigned_LT.SetRange("Shop Class Code", TEMPShopClass_LTT.Code);
                         if ShopClassesAssigned_LT.FindSet(false) then
                             repeat
-#pragma warning disable PC0013
                                 Location_LT.Get(ShopClassesAssigned_LT."Location Code");
                                 if not Location_LT."BET FN Active" then begin
                                     if not TEMPLocation_PTT.Get(Location_LT.Code) then begin
@@ -1444,11 +1447,15 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                         TEMPLocation_PTT := Location_LT;
                                         TEMPLocation_PTT.Insert();
                                     end;
-#pragma warning restore PC0013
                                 end else begin
                                     // Filiale
                                     IsHandled := false;
-                                    OnCreateBranchLines_BeforeCreateShopClassLocationLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, ShopClassesAssigned_LT, Location_LT, IsHandled);
+                                    Clear(ShopClassAssgdLegacy_LT);
+                                    ShopClassAssgdLegacy_LT.TransferFields(ShopClassesAssigned_LT);
+                                    OnCreateBranchLines_BeforeCreateShopClassLocationLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, ShopClassAssgdLegacy_LT, Location_LT, IsHandled);
+
+                                    if not IsHandled then
+                                        OnCreateBranchLines_BeforeCreateShopClassBranchLine(DistributionHeader_PT, LineNo_P, BelongsTo_P, ShopClassesAssigned_LT, Location_LT, IsHandled);
 
                                     if not IsHandled then begin
                                         CreateLine(DistributionHeader_PT, DistributionLine_LT."Line Type"::Branch, LineNo_P, BelongsTo_P);
@@ -2807,7 +2814,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnCreateBranchLines_BeforeCreateShopClassLocationLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; BETFNShopClassAssgd: Record "BET FN Shop Class Assgd"; Location: Record Location; var IsHandled: Boolean)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateBranchLines_BeforeCreateShopClassBranchLine(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var LineNo: Integer; BelongsTo: Integer; BETFNShopClassAssgd: Record "BET FN Shop Class Assigned"; Location: Record Location; var IsHandled: Boolean)
     begin
     end;
 

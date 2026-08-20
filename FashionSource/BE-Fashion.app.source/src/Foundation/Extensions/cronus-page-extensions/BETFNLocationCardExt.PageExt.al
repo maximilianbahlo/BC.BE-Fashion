@@ -369,7 +369,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 ToolTip = 'Shop Classes';
                 Enabled = Rec."BET FN Shop";
                 Image = BOMLevel;
-                RunObject = page "BET FN Shop Class Assgd";
+                RunObject = page "BET FN Shop Class Assigned";
                 RunPageLink = "Location Code" = field(Code);
             }
             action("BET FN Actions")

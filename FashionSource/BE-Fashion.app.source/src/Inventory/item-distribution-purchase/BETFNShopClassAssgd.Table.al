@@ -12,6 +12,9 @@ table 5079314 "BET FN Shop Class Assgd"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48479. Pending removal - Reason: Field "Location Code" Should be Code[10] instead of Code[20]. Use Table "BET FN Shop Class Assigned" instead.';
+    ObsoleteTag = '28.4';
     Permissions = tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Shop Class Assgd" = rmid,
         tabledata "BET FN Shop Classification" = r,
@@ -82,6 +85,7 @@ table 5079314 "BET FN Shop Class Assgd"
     /// </summary>
     /// <param name="LocFilter_P">Text.</param>
     /// <param name="CatFilter_P">Text.</param>
+    [Obsolete('#48479. Pending removal -  Field "Location Code" Should be Code[10] instead of Code[20]. Use Table "BET FN Shop Class Assigned" instead.', '28.4')]
     procedure CalcTurnoverDistribution(LocFilter_P: Text; CatFilter_P: Text)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -227,7 +231,9 @@ table 5079314 "BET FN Shop Class Assgd"
             ItemCategory_LT.FindSet(true);
             repeat
 
+#pragma warning disable AL0432
                 CreateClassification(ItemCategory_LT.Code);
+#pragma warning restore AL0432
 
             until ItemCategory_LT.Next() = 0;
         end;
@@ -236,6 +242,7 @@ table 5079314 "BET FN Shop Class Assgd"
         DialogMgt_LC.CloseDialog();
     end;
 
+    [Obsolete('#48479. Pending removal -  Field "Location Code" Should be Code[10] instead of Code[20]. Use Table "BET FN Shop Class Assigned" instead.', '28.4')]
     local procedure CreateClassification(ItemCatCode_P: Code[20])
     var
         ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";

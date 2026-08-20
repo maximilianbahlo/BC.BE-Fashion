@@ -207,7 +207,7 @@ table 5079310 "BET FN Distribution Line Purch"
         field(24; "Shop Class Code"; Code[10])
         {
             Caption = 'Filialklassencode';
-            TableRelation = if ("Line Type" = const(Branch)) "BET FN Shop Class Assgd"."Shop Class Code" where("Location Code" = field("Location Code"))
+            TableRelation = if ("Line Type" = const(Branch)) "BET FN Shop Class Assigned"."Shop Class Code" where("Location Code" = field("Location Code"))
             else
             if ("Line Type" = const("Shop Class Proposal")) "BET FN Shop Classification".Code;
             ToolTip = 'Specifies the Shop Class Code.';

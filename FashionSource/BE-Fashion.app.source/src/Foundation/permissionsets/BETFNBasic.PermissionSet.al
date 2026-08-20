@@ -504,6 +504,7 @@ permissionset 5079201 "BET FN Basic"
         tabledata "BET FN Shipping Station" = RIDM,
         tabledata "BET FN Shipping Unit" = RIMD,
         tabledata "BET FN Shop Class Assgd" = RIMD,
+        tabledata "BET FN Shop Class Assigned" = RIMD,
         tabledata "BET FN Shop Classification" = RIMD,
         tabledata "BET FN Shpg Stations Rel Rpt" = RIDM,
         tabledata "BET FN Size Run Group" = RIMD,

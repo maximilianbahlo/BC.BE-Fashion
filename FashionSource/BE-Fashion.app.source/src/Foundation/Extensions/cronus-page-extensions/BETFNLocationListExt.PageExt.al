@@ -153,7 +153,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 Image = BOMLevel;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
-                RunObject = page "BET FN Shop Class Assgd";
+                RunObject = page "BET FN Shop Class Assigned";
                 RunPageLink = "Location Code" = field(Code);
             }
             #region [location-attributes]

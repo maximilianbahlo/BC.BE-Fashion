@@ -4,6 +4,9 @@
 /// </summary>
 page 5079317 "BET FN Shop Class Assgd"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#48479. Pending removal - Reason: Field "Location Code" Should be Code[10] instead of Code[20]. Use Page "BET FN Shop Class Assigned" instead.';
+    ObsoleteTag = '28.4';
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Shop Classes Assigned';
@@ -42,13 +45,18 @@ page 5079317 "BET FN Shop Class Assgd"
         {
             action(CalcOverall)
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#48479. Pending removal - Reason: Field "Location Code" Should be Code[10] instead of Code[20]. Use Page "BET FN Shop Class Assigned" instead.';
+                ObsoleteTag = '28.4';
                 Caption = 'Recalculate Shop Classes';
                 ToolTip = 'Recalculate Shop Classes';
                 Image = CalculateHierarchy;
 
                 trigger OnAction()
                 begin
+#pragma warning disable AL0432
                     Rec.CalcTurnoverDistribution(Rec.GetFilter("Location Code"), Rec.GetFilter("Item Category Code"));
+#pragma warning restore AL0432
                 end;
             }
         }

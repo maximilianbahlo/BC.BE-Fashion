@@ -11,6 +11,9 @@ permissionset 5079391 "LSD - View"
         tabledata "BET FN Distribution Entry" = R,
         tabledata "BET FN Distribution Hdr Purch" = R,
         tabledata "BET FN Distribution Line Purch" = R,
+#pragma warning disable AL0432
         tabledata "BET FN Shop Class Assgd" = R,
+#pragma warning restore AL0432
+        tabledata "BET FN Shop Class Assigned" = R,
         tabledata "BET FN Shop Classification" = R;
 }

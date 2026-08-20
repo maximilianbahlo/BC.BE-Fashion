@@ -54,7 +54,9 @@
         tabledata "Sales Header Archive" = rm,
         tabledata "Sales Invoice Header" = r,
         tabledata "Vendor" = rm,
-        tabledata "Warehouse Receipt Header" = rm;
+        tabledata "Warehouse Receipt Header" = rm,
+        tabledata "BET FN Shop Class Assgd" = r,
+        tabledata "BET FN Shop Class Assigned" = rim;
 
     trigger OnUpgradePerCompany()
     var
@@ -467,6 +469,12 @@
             UpgradeTagMgt.SetUpgradeTag(GetUpgradeCreateWhseShipStartAtTag());
         end;
 
+        //Change Code length of field "Location Code" in Shop Class Assigned Table
+        //Copy existing Table in new, adjusted one
+        if not UpgradeTagMgt.HasUpgradeTag(GetTransferShopClassAssgdToNewTableTag()) then begin
+            TransferShopClassAssgdToNewTable();
+            UpgradeTagMgt.SetUpgradeTag(GetTransferShopClassAssgdToNewTableTag());
+        end;
         if not UpgradeTagMgt.HasUpgradeTag(GetWhseReceiptBookCleanupUpgradeTag()) then begin
             UpgradeWhseReceiptBookCleanup();
             UpgradeTagMgt.SetUpgradeTag(GetWhseReceiptBookCleanupUpgradeTag());
@@ -1941,6 +1949,61 @@
             until BETFNStandardUnitCost.Next() = 0;
     end;
     #endregion AdjustCodeLengthStandardUnitCost
+
+    #region TransferShopClassAssgdToNewTable
+    local procedure GetTransferShopClassAssgdToNewTableTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-5079433-TransferShopClassAssgdToNewTable-20260805');
+    end;
+
+    internal procedure TransferShopClassAssgdToNewTable()
+    var
+        BETFNShopClassAssgd: Record "BET FN Shop Class Assgd";
+        BETFNShopClassAssigned: Record "BET FN Shop Class Assigned";
+        NewLocationCode: Code[10];
+        InvalidLocationCodeRows: Text;
+        InvalidLocationCodeCount: Integer;
+        TooLongLocationCodeErr: Label 'Cannot transfer %1 record(s) from %2 to %3. Field "%4" exceeds max length %5 for these keys: %6', Comment = '%1=count,%2=source table,%3=target table,%4=field caption,%5=max length,%6=list of keys';
+        KeyTokenLbl: Label '%1|%2', Comment = '%1=Location Code,%2=Item Category Code';
+    begin
+        if BETFNShopClassAssgd.FindSet() then
+            repeat
+                if StrLen(BETFNShopClassAssgd."Location Code") <= MaxStrLen(BETFNShopClassAssigned."Location Code") then begin
+                    Evaluate(NewLocationCode, Format(BETFNShopClassAssgd."Location Code"));
+
+                    if BETFNShopClassAssigned.Get(NewLocationCode, BETFNShopClassAssgd."Item Category Code") then begin
+                        BETFNShopClassAssigned."Shop Class Code" := BETFNShopClassAssgd."Shop Class Code";
+                        BETFNShopClassAssigned."Location Turnover" := BETFNShopClassAssgd."Location Turnover";
+                        BETFNShopClassAssigned.Modify(false);
+                    end else begin
+                        BETFNShopClassAssigned.Init();
+                        BETFNShopClassAssigned.Validate("Location Code", NewLocationCode);
+                        BETFNShopClassAssigned.Validate("Item Category Code", BETFNShopClassAssgd."Item Category Code");
+                        BETFNShopClassAssigned."Shop Class Code" := BETFNShopClassAssgd."Shop Class Code";
+                        BETFNShopClassAssigned."Location Turnover" := BETFNShopClassAssgd."Location Turnover";
+                        BETFNShopClassAssigned.Insert(false);
+                    end;
+                end else begin
+                    InvalidLocationCodeCount += 1;
+                    if InvalidLocationCodeRows <> '' then
+                        InvalidLocationCodeRows += ', ';
+                    InvalidLocationCodeRows += StrSubstNo(KeyTokenLbl, BETFNShopClassAssgd."Location Code", BETFNShopClassAssgd."Item Category Code");
+                end;
+            until BETFNShopClassAssgd.Next() = 0;
+
+        if InvalidLocationCodeCount > 0 then
+            Error(
+                TooLongLocationCodeErr,
+                InvalidLocationCodeCount,
+                BETFNShopClassAssgd.TableCaption(),
+                BETFNShopClassAssigned.TableCaption(),
+                BETFNShopClassAssigned.FieldCaption("Location Code"),
+                MaxStrLen(BETFNShopClassAssigned."Location Code"),
+                InvalidLocationCodeRows);
+    end;
+
+    #endregion TransferShopClassAssgdToNewTable
 
     #region ShippingStation
     local procedure CreateShippingStationFeatureKey()
@@ -3544,6 +3607,7 @@
         PerCompanyUpgradeTags.Add(GetShippingCostTypeOfCalculationEnumTag());
         PerCompanyUpgradeTags.Add(GetSalesBonusCalculationTag());
         PerCompanyUpgradeTags.Add(GetUpgradeCreateWhseShipStartAtTag());
+        PerCompanyUpgradeTags.Add(GetTransferShopClassAssgdToNewTableTag());
         PerCompanyUpgradeTags.Add(GetWhseReceiptBookCleanupUpgradeTag());
     end;
 }
