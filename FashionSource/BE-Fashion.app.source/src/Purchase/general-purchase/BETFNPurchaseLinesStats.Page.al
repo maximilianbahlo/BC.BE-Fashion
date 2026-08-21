@@ -5,7 +5,7 @@
 page 5232543 "BET FN Purchase Lines Stats"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     Caption = 'Purchase Lines Statistic';
     PageType = Card;
     Extensible = true;

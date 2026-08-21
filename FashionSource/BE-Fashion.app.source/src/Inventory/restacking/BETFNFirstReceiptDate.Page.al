@@ -5,7 +5,7 @@ page 5594126 "BET FN First Receipt Date"
 {
     PageType = List;
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = History;
     SourceTable = "BET FN First Receipt Date";
     Caption = 'First Receipt Date';
     Extensible = true;

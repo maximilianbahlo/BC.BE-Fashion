@@ -11,7 +11,7 @@ page 5138680 "BET FN Colour Position Matrix"
     //                             - "1.Emphasize" .. "10.Emphasize" -> Emphasize1_G .. Emphasize10_G
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = true;
     Caption = 'Colour Position Matrix';
     PageType = List;

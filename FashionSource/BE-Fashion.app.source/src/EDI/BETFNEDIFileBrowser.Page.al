@@ -4,6 +4,7 @@
 /// </summary>
 page 5079441 "BET FN EDI File Browser"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'EDI File Browser';
     InsertAllowed = false;

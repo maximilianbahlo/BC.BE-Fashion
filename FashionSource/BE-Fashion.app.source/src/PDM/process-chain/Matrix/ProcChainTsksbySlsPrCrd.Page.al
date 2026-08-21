@@ -11,7 +11,7 @@ page 5407798 "Proc Chain Tsks by SlsPr Crd"
     Caption = 'Process Chain Tasks by Responsible Person';
     PageType = Card;
     SourceTable = "Company Information";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     InsertAllowed = false;
     DeleteAllowed = false;
     Editable = true;

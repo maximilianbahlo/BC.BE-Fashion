@@ -6,7 +6,7 @@ page 5407813 "BET FN EDI Ptnr ItemHrchyConv"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EDI Partner Item Hierarchy Conversions';
     DelayedInsert = true;
     PageType = List;

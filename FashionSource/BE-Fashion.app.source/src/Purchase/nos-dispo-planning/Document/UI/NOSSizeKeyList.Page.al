@@ -2,6 +2,7 @@ namespace BeTerna.Fashion.Purchasing.DispoNOSPlanning.Document;
 
 page 5594143 "NOS Size Key List"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     PageType = List;
     ApplicationArea = All;
     UsageCategory = Lists;

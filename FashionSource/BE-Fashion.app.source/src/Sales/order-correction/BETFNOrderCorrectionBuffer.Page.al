@@ -5,7 +5,7 @@
 page 5079233 "BET FN Order Correction Buffer"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Order Correction Buffer';
     InsertAllowed = false;
     PageType = List;

@@ -4,6 +4,7 @@
 /// </summary>
 page 5079366 "BET FN Keep In Stock Qty Lt"
 {
+    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Keep in Stock Quantity List';

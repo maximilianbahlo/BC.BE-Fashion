@@ -4,6 +4,7 @@
 /// </summary>
 page 5079292 "BET FN Distribution Ln Ord Lt"
 {
+    AccessByPermission = tabledata "BET FN Distribution Hdr Sale" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Distribution Line Order List';

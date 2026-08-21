@@ -4,6 +4,7 @@
 /// </summary>
 page 5138727 "BET FN Target Group"
 {
+    AccessByPermission = tabledata "BET FN PDM Setup" = R;
     ApplicationArea = All;
     Caption = 'Target Group';
     PageType = List;

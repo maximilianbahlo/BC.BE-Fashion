@@ -4,7 +4,7 @@
 /// </summary>
 page 5232707 "BET FN Control Lines EDI"
 {
-
+    AccessByPermission = tabledata "BET FN Control Line" = R;
     ApplicationArea = All;
     Caption = 'Control Lines EDI';
     Editable = false;

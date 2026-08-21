@@ -6,7 +6,7 @@
 page 5138647 "BET FN Plng Doc Lvl Buf Edit"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Planning Document Level';
     DeleteAllowed = false;
     Editable = true;

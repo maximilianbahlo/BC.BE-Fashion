@@ -5,7 +5,7 @@
 page 5138642 "BET FN Planning Document D Ref"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Planning Doc. Date Ref.';
     DeleteAllowed = false;
     InsertAllowed = false;

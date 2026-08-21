@@ -62,6 +62,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 Caption = 'New';
                 action("Replenishment Document")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = RI;
                     ApplicationArea = All;
                     Caption = 'Replenishment Document';
                     Image = NewDocument;
@@ -80,6 +81,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Price Management")
                 {
+                    AccessByPermission = tabledata "BET FN Price Mgt Header" = RI;
                     ApplicationArea = All;
                     Caption = 'Price Management';
                     Image = NewDocument;
@@ -153,6 +155,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
         {
             action("Control Lines WWS")
             {
+                AccessByPermission = tabledata "BET FN Control Line" = R;
                 ApplicationArea = All;
                 Caption = 'Control Lines WWS';
                 RunObject = page "BET FN Control Lines WWS";
@@ -182,6 +185,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
             }
             action("Price Notification Worksheet")
             {
+                AccessByPermission = tabledata "BET FN Price Notif. Entry" = R;
                 ApplicationArea = All;
                 Caption = 'Price Notifications';
                 RunObject = page "BET FN Price Notifications";
@@ -189,6 +193,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
             }
             action(RestackingRequests)
             {
+                AccessByPermission = tabledata "BET FN Restacking Header" = R;
                 ApplicationArea = All;
                 Caption = 'Restacking Requests';
                 RunObject = page "BET FN Restacking Scan Reqs.";
@@ -196,6 +201,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
             }
             action(PullBackRequests)
             {
+                AccessByPermission = tabledata "BET FN Pull Back Header" = R;
                 ApplicationArea = All;
                 Caption = 'Pull Back Requests';
                 RunObject = page "BET FN Pull Back Scan Req.s";
@@ -203,6 +209,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
             }
             action("Label Print Jobs")
             {
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = R;
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = page "BET FN Label Print Jobs";
@@ -210,6 +217,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
             }
             action("Price Management2")
             {
+                AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
                 ApplicationArea = All;
                 Caption = 'Price Management';
                 ToolTip = 'Price Management.';
@@ -268,6 +276,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action(Models)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Models';
                     RunObject = page "BET FN Model List";
@@ -302,6 +311,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Posted Price Management")
                 {
+                    AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Price Management';
                     RunObject = page "BET FN Posted Price Mgt Lt";
@@ -309,6 +319,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Package Archive")
                 {
+                    AccessByPermission = tabledata "BET FN Package Header" = R;
                     ApplicationArea = All;
                     Caption = 'Package Archive';
                     RunObject = page "BET FN Package Archive List";
@@ -321,6 +332,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
 
                 action("Control Lines WWS2")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS.';
@@ -328,6 +340,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Control Lines EDI")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
@@ -335,6 +348,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Control Lines IC")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
@@ -342,6 +356,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Control Lines NAS")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
@@ -349,6 +364,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Control Lines FICO")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
@@ -356,6 +372,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
                 action("Controll Line Company Setup")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';

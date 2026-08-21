@@ -6,7 +6,7 @@
 page 5079356 "BET FN Stocktaking Depr Div Lt"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Stockt. Depr. Division';
     CardPageId = "BET FN Stocktaking Depr Div";
     DataCaptionFields = "No.", Description;

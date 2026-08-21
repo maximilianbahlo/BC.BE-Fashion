@@ -5,6 +5,7 @@
 /// </summary>
 page 5079350 "BET FN Stocktaking Depr Lt"
 {
+    AccessByPermission = tabledata "BET FN Stocktaking Depr" = R;
     ApplicationArea = All;
     Caption = 'Stocktaking Depreciation List';
     CardPageId = "BET FN Stocktaking Depr Crd";

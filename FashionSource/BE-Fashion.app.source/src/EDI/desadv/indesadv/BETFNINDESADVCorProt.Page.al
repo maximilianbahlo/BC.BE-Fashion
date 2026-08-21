@@ -12,7 +12,7 @@ page 5079430 "BET FN IN DESADV Cor Prot"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN IN DESADV Cor Prot";
-    UsageCategory = Lists;
+    UsageCategory = None;
     Extensible = true;
 
     layout

@@ -5,7 +5,7 @@
 page 5407790 "BET FN EDI Ptnr INVRPT Doc Typ"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EDI Partner INVRPT Doc. Types';
     DelayedInsert = true;
     PageType = List;

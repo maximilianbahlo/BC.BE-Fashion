@@ -8,7 +8,7 @@ page 5138654 "BET FN Scenario"
     Caption = 'Scenario';
     PageType = Card;
     SourceTable = "BET FN Scenario";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
 
     layout

@@ -7,7 +7,7 @@ page 5407625 "BET FN Advanced Invt Info"
     // Übernommen aus Schoeffel
 
     ApplicationArea = All;
-    UsageCategory = Tasks;
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'Advanced Inventory Information';
     DataCaptionExpression = AdvancedInventoryInformationLbl;
     DeleteAllowed = false;

@@ -4,6 +4,7 @@
 /// </summary>
 page 5079456 "BET FN IN PRICAT NewVendItemNo"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'IN PRICAT New Vendor Item No.';

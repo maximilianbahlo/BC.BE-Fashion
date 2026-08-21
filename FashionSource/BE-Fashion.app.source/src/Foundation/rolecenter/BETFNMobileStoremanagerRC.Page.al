@@ -52,6 +52,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action("Item Requests")
             {
+                AccessByPermission = tabledata "BET FN Item Request Header" = R;
                 ApplicationArea = All;
                 Caption = 'Item Requests';
                 ToolTip = 'Opens the item request list.';
@@ -100,6 +101,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action("Price Notification Worksheet")
             {
+                AccessByPermission = tabledata "BET FN Price Notif. Entry" = R;
                 ApplicationArea = All;
                 Caption = 'Price Notifications';
                 RunObject = page "BET FN Price Notifications";
@@ -108,6 +110,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action(RestackingRequests)
             {
+                AccessByPermission = tabledata "BET FN Restacking Header" = R;
                 ApplicationArea = All;
                 Caption = 'Restacking Requests';
                 ToolTip = 'Restacking Requests.';
@@ -116,6 +119,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action(PullBackRequests)
             {
+                AccessByPermission = tabledata "BET FN Pull Back Header" = R;
                 ApplicationArea = All;
                 Caption = 'Pull Back Requests';
                 ToolTip = 'Pull Back Requests.';
@@ -124,6 +128,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action("Price Management2")
             {
+                AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
                 ApplicationArea = All;
                 Caption = 'Price Managements';
                 ToolTip = 'Price Managements.';

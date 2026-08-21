@@ -4,6 +4,7 @@
 /// </summary>
 page 5138633 "BET FN Planning Entries DWH"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Planning Entries (DWH)';

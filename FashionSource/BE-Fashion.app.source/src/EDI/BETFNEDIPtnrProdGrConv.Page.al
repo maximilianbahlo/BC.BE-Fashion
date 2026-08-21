@@ -6,7 +6,7 @@ page 5407814 "BET FN EDI Ptnr ProdGrConv"
 {
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EDI Product Group Conversions';
     DelayedInsert = true;
     PageType = List;

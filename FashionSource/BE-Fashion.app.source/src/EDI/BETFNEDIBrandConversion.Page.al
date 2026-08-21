@@ -4,6 +4,7 @@
 /// </summary>
 page 5079449 "BET FN EDI Brand Conversion"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'EDI Brand Conversion';
     PageType = List;

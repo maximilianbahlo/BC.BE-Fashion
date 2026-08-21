@@ -157,6 +157,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("PDM Setup")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'PDM Setup';
                     ToolTip = 'PDM Setup';
@@ -181,6 +182,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Providing Setup")
                 {
+                    AccessByPermission = tabledata "BET FN Providing Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Providing Setup';
                     ToolTip = 'Providing Setup';
@@ -189,6 +191,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Quality Check Setup")
                 {
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Quality Check Setup';
                     ToolTip = 'Quality Check Setup';
@@ -347,6 +350,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Image = SNInfo;
                 action(Models)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Models';
                     ToolTip = 'Models';
@@ -402,6 +406,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Sales Bonus Item")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Bonus" = R;
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Item';
                     ToolTip = 'Sales Bonus Item';
@@ -477,6 +482,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Price Class")
                 {
+                    AccessByPermission = tabledata "BET FN Price Classification" = R;
                     ApplicationArea = All;
                     Caption = 'Price Class';
                     ToolTip = 'Price Class';
@@ -484,6 +490,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Rounded Prices List")
                 {
+                    AccessByPermission = tabledata "BET FN Rounded Prices Header" = R;
                     ApplicationArea = All;
                     Caption = 'Rounded Prices List';
                     ToolTip = 'Rounded Prices List';
@@ -491,6 +498,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Sales Bonus Codes")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Bonus" = R;
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Codes';
                     ToolTip = 'Sales Bonus Codes';
@@ -600,6 +608,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Visible = false;
                 action(Collection)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Collections';
                     ToolTip = 'Collections';
@@ -607,6 +616,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Models List")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Models';
                     ToolTip = 'Models';
@@ -614,6 +624,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Calculations List")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Calculations';
                     ToolTip = 'Calculations';
@@ -621,6 +632,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Ingredient List")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     ToolTip = 'Ingredients.';
@@ -628,6 +640,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Production BOM List (Base)")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Production BOM List (Base)';
                     ToolTip = 'Production BOM List (Base)';
@@ -635,6 +648,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Routing List")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Routings';
                     ToolTip = 'Routings';
@@ -642,6 +656,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Employees)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Employees';
                     ToolTip = 'Employees';
@@ -655,6 +670,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Visible = false;
                 action("Washing Labels2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Washing Labels';
                     ToolTip = 'Washing Labels.';
@@ -662,6 +678,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Sample Types2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Sample Types';
                     ToolTip = 'Sample Types.';
@@ -691,6 +708,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Admeasurement Scale Templates2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Admeasurement Scale Templates';
                     ToolTip = 'Admeasurement Scale Templates.';
@@ -698,6 +716,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Admeas. Column Template2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Admeas. Column Template';
                     ToolTip = 'Admeas. Column Template.';
@@ -705,6 +724,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Property Groups2")
                 {
+                    AccessByPermission = tabledata "BET FN Property Definition" = R;
                     ApplicationArea = All;
                     Caption = 'Property Groups';
                     ToolTip = 'Property Groups.';
@@ -712,6 +732,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Properties2)
                 {
+                    AccessByPermission = tabledata "BET FN Property Definition" = R;
                     ApplicationArea = All;
                     Caption = 'Properties';
                     ToolTip = 'Properties.';
@@ -719,6 +740,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Property Template2")
                 {
+                    AccessByPermission = tabledata "BET FN Property Definition" = R;
                     ApplicationArea = All;
                     Caption = 'Property Template';
                     ToolTip = 'Property Template.';
@@ -726,6 +748,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Material Class2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Material Class';
                     ToolTip = 'Material Class.';
@@ -733,6 +756,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Ingredient Content2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Ingredient Content';
                     ToolTip = 'Ingredient Content.';
@@ -740,6 +764,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Material2)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Materials';
                     ToolTip = 'Materials.';
@@ -747,6 +772,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Accessory Classes2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Accessory Classes';
                     ToolTip = 'Accessory Classes.';
@@ -754,6 +780,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Accessories2)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Accessories';
                     ToolTip = 'Accessories.';
@@ -761,6 +788,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Property Text Classes2")
                 {
+                    AccessByPermission = tabledata "BET FN Property Definition" = R;
                     ApplicationArea = All;
                     Caption = 'Property Text Classes';
                     ToolTip = 'Property Text Classes.';
@@ -768,6 +796,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Property Text2")
                 {
+                    AccessByPermission = tabledata "BET FN Property Definition" = R;
                     ApplicationArea = All;
                     Caption = 'Property Text';
                     ToolTip = 'Property Text.';
@@ -786,6 +815,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Program2)
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Program';
                     ToolTip = 'Program.';
@@ -793,6 +823,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Target Groups2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Target Groups';
                     ToolTip = 'Target Groups.';
@@ -800,6 +831,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Price Level2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Price Level';
                     ToolTip = 'Price Level.';
@@ -807,6 +839,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Calculation Templates2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Calculation Templates';
                     ToolTip = 'Calculation Templates.';
@@ -814,6 +847,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Label Type2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Label Type';
                     ToolTip = 'Label Type.';
@@ -821,6 +855,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Status Colours2")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Status Colours';
                     ToolTip = 'Status Colours.';
@@ -848,6 +883,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Collections List")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Collections';
                     ToolTip = 'Collections';
@@ -855,6 +891,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Retail Campaign")
                 {
+                    AccessByPermission = tabledata "BET FN Retail Action Assigned" = R;
                     ApplicationArea = All;
                     Caption = 'Retail Campaigns';
                     ToolTip = 'Retail Campaigns';
@@ -862,6 +899,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Order Proposals")
                 {
+                    AccessByPermission = tabledata "BET FN Order Proposal Header" = R;
                     ApplicationArea = All;
                     Caption = 'Order Proposals';
                     ToolTip = 'Order Proposals';
@@ -897,6 +935,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Component Providings")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
                     ApplicationArea = All;
                     Caption = 'Component Providings';
                     ToolTip = 'Component Providings';
@@ -959,6 +998,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Deficiency Template List")
                 {
+                    AccessByPermission = tabledata "BET FN Deficiency Header" = R;
                     ApplicationArea = All;
                     Caption = 'Deficiency Templates';
                     ToolTip = 'Deficiency Templates';
@@ -966,6 +1006,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Deficiency Tasks")
                 {
+                    AccessByPermission = tabledata "BET FN Deficiency Header" = R;
                     ApplicationArea = All;
                     Caption = 'Deficiency Tasks';
                     ToolTip = 'Deficiency Tasks';
@@ -999,6 +1040,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Advices)
                 {
+                    AccessByPermission = tabledata "BET FN Advice Header" = R;
                     ApplicationArea = All;
                     Caption = 'Advices';
                     ToolTip = 'Advices.';
@@ -1027,6 +1069,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Deficiency List")
                 {
+                    AccessByPermission = tabledata "BET FN Deficiency Header" = R;
                     ApplicationArea = All;
                     Caption = 'Deficiencies';
                     ToolTip = 'Deficiencies';
@@ -1034,6 +1077,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Retail Action List")
                 {
+                    AccessByPermission = tabledata "BET FN Retail Action Assigned" = R;
                     ApplicationArea = All;
                     Caption = 'Retail Action';
                     ToolTip = 'Retail Action.';
@@ -1047,6 +1091,7 @@ page 5232620 "BET FN Fashion Role Center"
 
                 action("Posted Advices")
                 {
+                    AccessByPermission = tabledata "BET FN Advice Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Advices';
                     ToolTip = 'Posted Advices.';
@@ -1138,6 +1183,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Commission Calculation")
                 {
+                    AccessByPermission = tabledata "BET FN Commission" = R;
                     ApplicationArea = All;
                     Caption = 'Commission Calculation';
                     ToolTip = 'Commission Calculation';
@@ -1161,6 +1207,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Correction Document List")
                 {
+                    AccessByPermission = tabledata "BET FN Order Correction Header" = R;
                     ApplicationArea = All;
                     Caption = 'Correction Documents';
                     ToolTip = 'Correction Documents';
@@ -1175,6 +1222,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Collective Invoice Lists")
                 {
+                    AccessByPermission = tabledata "BET FN Collective Inv Lt Hdr" = R;
                     ApplicationArea = All;
                     Caption = 'Collective Invoices';
                     ToolTip = 'Collective Invoices';
@@ -1203,6 +1251,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Agents)
                 {
+                    AccessByPermission = tabledata "BET FN Agent" = R;
                     ApplicationArea = All;
                     Caption = 'Agents';
                     ToolTip = 'Agents';
@@ -1210,6 +1259,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Commission)
                 {
+                    AccessByPermission = tabledata "BET FN Commission" = R;
                     ApplicationArea = All;
                     Caption = 'Commission';
                     ToolTip = 'Commission';
@@ -1280,6 +1330,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Type of Send Invoices")
                 {
+                    AccessByPermission = tabledata "BET FN Type Of Send Document" = R;
                     ApplicationArea = All;
                     Caption = 'Type of Send Invoices';
                     ToolTip = 'Type of Send Invoices';
@@ -1287,6 +1338,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Picking Proposal Batch Setup List")
                 {
+                    AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
                     ApplicationArea = All;
                     Caption = 'Picking Proposal Batch Setup List';
                     ToolTip = 'Picking Proposal Batch Setup List';
@@ -1334,6 +1386,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Posted Order Correction List")
                 {
+                    AccessByPermission = tabledata "BET FN Order Correction Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Order Corrections';
                     ToolTip = 'Posted Order Corrections';
@@ -1355,6 +1408,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Commission Entries")
                 {
+                    AccessByPermission = tabledata "BET FN Commission" = R;
                     ApplicationArea = All;
                     Caption = 'Commission Entries';
                     ToolTip = 'Commission Entries';
@@ -1389,6 +1443,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Retail Actions")
                 {
+                    AccessByPermission = tabledata "BET FN Retail Action Assigned" = R;
                     ApplicationArea = All;
                     Caption = 'Retail Actions';
                     ToolTip = 'Retail Actions';
@@ -1451,6 +1506,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Image = ResourcePlanning;
                 action("Label Print Jobs")
                 {
+                    AccessByPermission = tabledata "BET FN Label Print Job Header" = R;
                     ApplicationArea = All;
                     Caption = 'Label Print Jobs';
                     RunObject = page "BET FN Label Print Jobs";
@@ -1458,6 +1514,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Item Distribution List")
                 {
+                    AccessByPermission = tabledata "BET FN Distribution Hdr Purch" = R;
                     ApplicationArea = All;
                     Caption = 'Item Distributions';
                     ToolTip = 'Item Distributions';
@@ -1465,6 +1522,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Restacking List")
                 {
+                    AccessByPermission = tabledata "BET FN Restacking Header" = R;
                     ApplicationArea = All;
                     Caption = 'Restackings';
                     ToolTip = 'Restackings';
@@ -1472,6 +1530,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Pull Back List")
                 {
+                    AccessByPermission = tabledata "BET FN Pull Back Header" = R;
                     ApplicationArea = All;
                     Caption = 'Pull Backs';
                     ToolTip = 'Pull Backs';
@@ -1479,6 +1538,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("NOS Proposal List")
                 {
+                    AccessByPermission = tabledata "BET FN NOS Proposal Header" = R;
                     ApplicationArea = All;
                     Caption = 'NOS Proposals';
                     ToolTip = 'NOS Proposals';
@@ -1486,6 +1546,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Keep on Stock Quantity")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
                     ApplicationArea = All;
                     Caption = 'Keep on Stock Quantity';
                     ToolTip = 'Keep on Stock Quantity';
@@ -1493,6 +1554,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("NOS Correction Factor")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
                     ApplicationArea = All;
                     Caption = 'NOS Correction Factor';
                     ToolTip = 'NOS Correction Factor';
@@ -1500,6 +1562,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("NOS Sales Entry to Replenish")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
                     ApplicationArea = All;
                     Caption = 'NOS Sales Entry to Replenish';
                     ToolTip = 'NOS Sales Entry to Replenish';
@@ -1507,6 +1570,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("NOS Replenishment")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
                     ApplicationArea = All;
                     Caption = 'NOS Replenishments';
                     ToolTip = 'NOS Replenishments';
@@ -1521,6 +1585,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Price Management")
                 {
+                    AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
                     ApplicationArea = All;
                     Caption = 'Price Managements';
                     ToolTip = 'Price Managements';
@@ -1528,6 +1593,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Posted Price Management")
                 {
+                    AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Price Managements';
                     ToolTip = 'Posted Price Managements';
@@ -1547,6 +1613,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Advice2)
                 {
+                    AccessByPermission = tabledata "BET FN Advice Header" = R;
                     ApplicationArea = All;
                     Caption = 'Advices';
                     ToolTip = 'Advices.';
@@ -1554,6 +1621,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Picking Proposal List")
                 {
+                    AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
                     ApplicationArea = All;
                     Caption = 'Picking Proposals';
                     ToolTip = 'Picking Proposals.';
@@ -1568,6 +1636,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action(Packages)
                 {
+                    AccessByPermission = tabledata "BET FN Package Header" = R;
                     ApplicationArea = All;
                     Caption = 'Packages';
                     ToolTip = 'Packages.';
@@ -1597,6 +1666,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Quality Checks2")
                 {
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Quality Checks';
                     ToolTip = 'Quality Checks.';
@@ -1613,6 +1683,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Image = Confirm;
                 action("Phys. Inventory Management")
                 {
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Management';
                     ToolTip = 'Phys. Inventory Management';
@@ -1620,6 +1691,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Phys. Inventory Order List")
                 {
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Orders';
                     ToolTip = 'Phys. Inventory Orders';
@@ -1627,6 +1699,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Phys. Inventory Recording List")
                 {
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Recordings';
                     ToolTip = 'Phys. Inventory Recordings';
@@ -1634,6 +1707,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Posted Phys. Inventory Management")
                 {
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Inventory Managements';
                     ToolTip = 'Posted Phys. Inventory Managements';
@@ -1641,6 +1715,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Posted Phys. Invt. Order List")
                 {
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Invt. Orders';
                     ToolTip = 'Posted Phys. Invt. Orders';
@@ -1648,6 +1723,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Posted Phys. Inventory Recording List")
                 {
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Inventory Recordings';
                     ToolTip = 'Posted Phys. Inventory Recordings';
@@ -1661,6 +1737,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Visible = false;
                 action("EDI File Browser")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'EDI File Browser';
                     ToolTip = 'EDI File Browser';
@@ -1668,6 +1745,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN PRICAT List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN PRICATs';
                     ToolTip = 'IN PRICATs';
@@ -1675,6 +1753,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN ORDRSP List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN ORDRSPs';
                     ToolTip = 'IN ORDRSPs';
@@ -1682,6 +1761,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN DESADV List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN DESADVs';
                     ToolTip = 'IN DESADVs';
@@ -1689,6 +1769,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN INVOIC List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN INVOICs';
                     ToolTip = 'IN INVOICs';
@@ -1696,6 +1777,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT ORDERS List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT ORDERs';
                     ToolTip = 'OUT ORDERs';
@@ -1703,6 +1785,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT INVRPT List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT INVRPTs';
                     ToolTip = 'OUT INVRPTs';
@@ -1710,6 +1793,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT SLSRPT List")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT SLSRPTs';
                     ToolTip = 'OUT SLSRPTs';
@@ -1724,6 +1808,7 @@ page 5232620 "BET FN Fashion Role Center"
 
                 action("EDI File Browser2")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'EDI File Browser';
                     ToolTip = 'EDI File Browser.';
@@ -1731,6 +1816,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN ORDERS")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN ORDERs';
                     ToolTip = 'IN ORDERs';
@@ -1738,6 +1824,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN INVRPT")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN INVRPTs';
                     ToolTip = 'IN INVRPTs';
@@ -1745,6 +1832,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("IN SLSRPT")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'IN SLSRPTs';
                     ToolTip = 'IN SLSRPTs';
@@ -1752,6 +1840,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT PRICAT")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT PRICATs';
                     ToolTip = 'OUT PRICATs';
@@ -1759,6 +1848,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT ORDRSP")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT ORDRSPs';
                     ToolTip = 'OUT ORDRSPs';
@@ -1766,6 +1856,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT DESADV")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT DESADVs';
                     ToolTip = 'OUT DESADVs';
@@ -1773,6 +1864,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("OUT INVOIC")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
                     ApplicationArea = All;
                     Caption = 'OUT INVOICs';
                     ToolTip = 'OUT INVOICs';
@@ -1855,6 +1947,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Image = ResourcePlanning;
                 action("Planning Documents")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Planning Documents';
                     ToolTip = 'Planning Documents';
@@ -1862,6 +1955,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Setup Layout")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Setup Layout';
                     ToolTip = 'Setup Layout.';
@@ -1869,6 +1963,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Setup Planning Levels")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Setup Planning Levels';
                     ToolTip = 'Setup Planning Levels.';
@@ -1876,6 +1971,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Setup Fiscal Year")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Setup Fiscal Year';
                     ToolTip = 'Setup Fiscal Year.';
@@ -1883,6 +1979,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Setup Planning Types")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Setup Planning Types';
                     ToolTip = 'Setup Planning Types.';
@@ -1890,6 +1987,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Setup Export Field References")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Setup Export Field References';
                     ToolTip = 'Setup Export Field References.';
@@ -1897,6 +1995,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Planning Entries")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'Planning Entries';
                     ToolTip = 'Planning Entries.';
@@ -1904,6 +2003,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("NOS Planning")
                 {
+                    AccessByPermission = tabledata "BET FN Planning Setup" = R;
                     ApplicationArea = All;
                     Caption = 'NOS Planning';
                     ToolTip = 'NOS Planning.';
@@ -2075,6 +2175,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Caption = 'NAS Job Queues';
                 action("Control Lines NAS")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     ToolTip = 'Control Lines NAS';
@@ -2100,6 +2201,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS';
@@ -2107,6 +2209,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Control Lines EDI")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     ToolTip = 'Control Lines EDI';
@@ -2114,6 +2217,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Control Lines IC")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     ToolTip = 'Control Lines IC';
@@ -2121,6 +2225,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Control Lines NAS2")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     ToolTip = 'Control Lines NAS.';
@@ -2128,6 +2233,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Control Lines FICO")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     ToolTip = 'Control Lines FICO';
@@ -2135,6 +2241,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
                 action("Controll Line Company Setup2")
                 {
+                    AccessByPermission = tabledata "BET FN Control Line" = R;
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';

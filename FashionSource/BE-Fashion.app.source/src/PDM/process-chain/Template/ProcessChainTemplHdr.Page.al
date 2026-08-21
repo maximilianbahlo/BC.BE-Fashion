@@ -1,10 +1,12 @@
 namespace BeTerna.PDM.ProcessChain.Template;
+using BeTerna.PDM.ProcessChain.Document;
 /// <summary>
 /// [PDM]
 /// Modules: [ProcessChain] 
 /// </summary>
 page 5407648 "Process Chain Templ Hdr"
 {
+    AccessByPermission = tabledata "Process Chain Hdr" = R;
     ApplicationArea = All;
     Caption = 'Process Chain Templates';
     PageType = List;

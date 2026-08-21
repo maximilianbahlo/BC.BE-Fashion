@@ -4,6 +4,7 @@
 /// </summary>
 page 5079390 "BET FN Consignment Invoice Ent"
 {
+    AccessByPermission = tabledata "BET FN Vendor Consgt Condition" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Consignment Invoice Entry';

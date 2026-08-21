@@ -4,6 +4,7 @@
 /// </summary>
 page 5232704 "BET FN Control Line Co Setup"
 {
+    AccessByPermission = tabledata "BET FN Control Line" = R;
     ApplicationArea = All;
     Caption = 'Controll Line Company Setup';
     PageType = List;

@@ -5,7 +5,7 @@
 page 5232638 "BET FN Advanced Text Mgt"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Text Management';
     DataCaptionExpression = Caption();
     PageType = List;

@@ -4,10 +4,8 @@
 /// </summary>
 page 5232644 "BET FN Replenishment Statistic"
 {
-    // Fashion NOS
-
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Replenishment Statistic';
     DeleteAllowed = false;
     Editable = false;

@@ -8,7 +8,7 @@ page 5407606 "BET FN Currency Plan Document"
     PageType = Card;
     SourceTable = "BET FN Currency Plan Header";
     ApplicationArea = All;
-    UsageCategory = Documents;
+    UsageCategory = None;
     Extensible = true;
 
     layout

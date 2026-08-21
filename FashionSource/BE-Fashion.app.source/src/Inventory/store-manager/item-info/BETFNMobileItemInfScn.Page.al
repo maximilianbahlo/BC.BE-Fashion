@@ -8,7 +8,7 @@ page 5232692 "BET FN Mobile Item Inf Scn"
     ApplicationArea = All;
     SourceTable = "BET FN Mobile Item Inf Scn";
     SourceTableTemporary = true;
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Caption = 'Item Information';
     Extensible = true;
     Permissions = tabledata "BET FN Mobile Item Inf Scn" = r;

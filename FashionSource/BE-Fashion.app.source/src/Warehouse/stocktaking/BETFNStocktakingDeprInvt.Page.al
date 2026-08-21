@@ -6,7 +6,7 @@
 page 5079353 "BET FN Stocktaking Depr Invt"
 {
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Stockt. Depr. Inventory';
     DataCaptionFields = "No.";
     Editable = false;

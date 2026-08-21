@@ -6,7 +6,7 @@ page 5232700 "BET FN Posted Grat Doc"
 {
 
     ApplicationArea = All;
-    UsageCategory = History;
+    UsageCategory = None;
     Caption = 'Posted Gratification Document';
     DataCaptionFields = "No.", Description;
     DeleteAllowed = false;

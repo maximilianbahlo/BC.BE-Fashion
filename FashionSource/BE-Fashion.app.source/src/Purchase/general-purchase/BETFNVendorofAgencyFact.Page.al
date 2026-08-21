@@ -4,7 +4,7 @@ page 5407630 "BET FN Vendor of Agency Fact."
     Caption = 'Vendor of Agency or Factory';
     PageType = List;
     SourceTable = Vendor;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Editable = false;
     CardPageId = "Vendor Card";
     Extensible = true;

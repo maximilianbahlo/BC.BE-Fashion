@@ -4,6 +4,7 @@
 /// </summary>
 page 5232572 "BET FN Posted Order Cor Lt"
 {
+    AccessByPermission = tabledata "BET FN Order Correction Header" = R;
     ApplicationArea = All;
     Caption = 'Posted Order Corrections';
     CardPageId = "BET FN Posted Order Correction";

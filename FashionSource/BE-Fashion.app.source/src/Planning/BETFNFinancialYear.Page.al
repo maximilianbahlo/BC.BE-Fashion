@@ -4,6 +4,7 @@
 /// </summary>
 page 5138648 "BET FN Financial Year"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Financial Year';

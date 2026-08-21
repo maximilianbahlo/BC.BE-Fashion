@@ -4,8 +4,7 @@
 /// </summary>
 page 5079365 "BET FN NOS Sales Ent To Rplnsh"
 {
-    // Fashion NOS
-
+    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
     ApplicationArea = All;
     Caption = 'NOS Default Quantities to Replenish';
     Editable = false;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5232709 "BET FN Control Lines IC"
 {
-
+    AccessByPermission = tabledata "BET FN Control Line" = R;
     ApplicationArea = All;
     Caption = 'Control Lines IC';
     Editable = false;

@@ -1,5 +1,6 @@
 page 5407581 "BET FN Plan. Dim. Assign."
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     Caption = 'Planning Dimension Assignment';
     PageType = List;

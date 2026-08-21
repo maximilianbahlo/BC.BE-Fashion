@@ -4,6 +4,7 @@
 /// </summary>
 page 5138641 "BET FN Planning Export Fld Ref"
 {
+    AccessByPermission = tabledata "BET FN Planning Setup" = R;
     ApplicationArea = All;
     Caption = 'Planning Export Fieldreference';
     DelayedInsert = true;

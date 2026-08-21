@@ -4,6 +4,7 @@
 /// </summary>
 page 5079465 "BET FN IN PRICAT Existing EAN"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'IN PRICAT Existing EAN';
     DeleteAllowed = false;

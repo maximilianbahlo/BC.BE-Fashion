@@ -4,6 +4,7 @@
 /// </summary>
 page 5594095 "BET FN Deficiency Task"
 {
+    AccessByPermission = tabledata "BET FN Deficiency Header" = R;
     ApplicationArea = All;
     Caption = 'Deficiency Task';
     PageType = List;

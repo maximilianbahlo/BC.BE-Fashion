@@ -4,7 +4,7 @@
 /// </summary>
 page 5407859 "BET FN Campaign Location Sched"
 {
-
+    AccessByPermission = tabledata "BET FN Retail Action Assigned" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Campaign Location Schedule';

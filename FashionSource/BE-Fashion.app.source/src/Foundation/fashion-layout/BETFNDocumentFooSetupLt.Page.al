@@ -4,6 +4,7 @@
 /// </summary>
 page 5407828 "BET FN Document Foo Setup Lt"
 {
+    AccessByPermission = tabledata "BET FN Document Footer Setup" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Document Footer Setup List';

@@ -5,7 +5,7 @@
 page 5232534 "BET FN Warehouse Doc Stats"
 {
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     Caption = 'Whse. Doc. Statistics';
     Editable = false;
     PageType = Card;

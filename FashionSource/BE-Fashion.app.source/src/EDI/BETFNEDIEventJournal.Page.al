@@ -4,7 +4,7 @@
 /// </summary>
 page 5079499 "BET FN EDI Event Journal"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'EDI Event Journal';
     DeleteAllowed = false;

@@ -4,6 +4,7 @@
 /// </summary>
 page 5079327 "BET FN Commission Calcu Lt"
 {
+    AccessByPermission = tabledata "BET FN Commission" = R;
     ApplicationArea = All;
     Caption = 'Commission Calculation List';
     CardPageId = "BET FN Commission Calculation";

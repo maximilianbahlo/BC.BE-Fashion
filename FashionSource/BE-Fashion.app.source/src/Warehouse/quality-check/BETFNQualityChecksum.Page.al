@@ -4,6 +4,7 @@
 /// </summary>
 page 5232670 "BET FN Quality Checksum"
 {
+    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
     ApplicationArea = All;
     Caption = 'Quality Checks';
     CardPageId = "BET FN Quality Check";

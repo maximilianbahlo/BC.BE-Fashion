@@ -4,6 +4,7 @@
 /// </summary>
 page 5407532 "BET FN Physical Invt D Arch"
 {
+    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Phys. Inventory Date Archive';

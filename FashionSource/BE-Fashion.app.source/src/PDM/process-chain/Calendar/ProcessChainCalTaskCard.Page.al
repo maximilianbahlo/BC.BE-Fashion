@@ -16,7 +16,7 @@ page 5407800 "Process Chain Cal Task Card"
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Extensible = true;
     layout
     {

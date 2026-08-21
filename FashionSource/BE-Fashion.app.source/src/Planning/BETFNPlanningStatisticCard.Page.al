@@ -11,7 +11,7 @@ page 5138664 "BET FN Planning Statistic Card"
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Planning Statistic";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "BET FN Planning Statistic" = r;
 

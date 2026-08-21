@@ -5,7 +5,7 @@ page 5594127 "BET FN Last Receipt Date"
 {
     PageType = List;
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = History;
     SourceTable = "BET FN Last Receipt Date";
     Caption = 'Last Receipt Date';
     Extensible = true;

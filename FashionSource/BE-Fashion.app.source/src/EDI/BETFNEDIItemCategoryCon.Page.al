@@ -4,7 +4,7 @@
 /// </summary>
 page 5407629 "BET FN EDI Item Category Con"
 {
-
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'EDI Item Category Conversion';
     PageType = List;

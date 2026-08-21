@@ -4,6 +4,7 @@
 /// </summary>
 page 5079446 "BET FN EDI Season Conversion"
 {
+    AccessByPermission = tabledata "BET FN EDI Setup" = R;
     ApplicationArea = All;
     Caption = 'EDI Season Conversion';
     PageType = List;

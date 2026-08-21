@@ -4,6 +4,7 @@
 /// </summary>
 page 5079225 "BET FN NOS Correction Factor"
 {
+    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
     ApplicationArea = All;
     Caption = 'NOS Correction Factor';
     PageType = List;

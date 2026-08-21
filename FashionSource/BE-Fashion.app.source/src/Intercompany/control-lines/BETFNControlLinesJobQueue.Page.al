@@ -4,7 +4,7 @@
 /// </summary>
 page 5232705 "BET FN Control Lines Job Queue"
 {
-
+    AccessByPermission = tabledata "BET FN Control Line" = R;
     ApplicationArea = All;
     Caption = 'Control Lines Job Queue';
     Editable = false;
