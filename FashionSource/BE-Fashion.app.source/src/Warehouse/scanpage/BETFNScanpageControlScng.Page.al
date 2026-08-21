@@ -795,13 +795,13 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     end;
 
-    local procedure CheckEanQty(ItemReference: Record "Item Reference"; AddQty_P: Integer): Boolean
+    local procedure CheckGTINQty(ItemReference: Record "Item Reference"; AddQty_P: Integer): Boolean
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         QtyPackage_L: Decimal;
         QtyWhSpt_L: Decimal;
         NoShipLineTxt: Label 'No Ship. Line for %2 %1', Comment = '%1 %2';
-        QtyExceededTxt: Label 'Qty. exceeded %1 (max. %2) EAN %3', Comment = '%1 %2 %3';
+        QtyExceededTxt: Label 'Qty. exceeded %1 (max. %2) GTIN %3', Comment = '%1 %2 %3';
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
         WarehouseShipmentLine_LT.SetRange("No.", this.WarehouseShipmentHeader."No.");
@@ -823,7 +823,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         QtyPackage_L += AddQty_P;
         if QtyPackage_L > QtyWhSpt_L then
-            this.SetError(StrSubstNo(QtyExceededTxt, QtyPackage_L, QtyWhSpt_L, ItemReference."Item No."));
+            this.SetError(StrSubstNo(QtyExceededTxt, QtyPackage_L, QtyWhSpt_L, ItemReference."Reference No."));
 
         exit(QtyPackage_L <= QtyWhSpt_L);
     end;
@@ -1459,7 +1459,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         this.ClearValues(2);
                         exit;
                     end;
-                    if not this.CheckEanQty(ItemReferenceGTIN2, this.Multiplier_G) then begin
+                    if not this.CheckGTINQty(ItemReferenceGTIN2, this.Multiplier_G) then begin
                         this.ClearValues(2);
                         exit;
                     end;
