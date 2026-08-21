@@ -85,19 +85,5 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
             }
         }
     }
-
-    trigger OnAfterGetRecord()
-    var
-        Colour_LT: Record "BET FN Colour";
-    begin
-        if not Rec.Picture.HasValue() then begin
-            Colour_LT.Reset();
-            if Colour_LT.Get(Rec."Colour Code") then begin
-                Rec.Validate("RGB Value (Red)", Colour_LT."RGB Value (Red)");
-                Rec.Validate("RGB Value (Green)", Colour_LT."RGB Value (Green)");
-                Rec.Validate("RGB Value (Blue)", Colour_LT."RGB Value (Blue)");
-            end;
-        end;
-    end;
 }
 
