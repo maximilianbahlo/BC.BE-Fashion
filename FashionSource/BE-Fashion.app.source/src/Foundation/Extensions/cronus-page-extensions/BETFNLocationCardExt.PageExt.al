@@ -364,6 +364,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
                 group("BET FN Location Groups")
                 {
+                    Caption = 'Location Groups';
                     field("BET FN Available Loc Gr Purch"; Rec."BET FN Available Loc Gr Purch")
                     {
                         ApplicationArea = All;
