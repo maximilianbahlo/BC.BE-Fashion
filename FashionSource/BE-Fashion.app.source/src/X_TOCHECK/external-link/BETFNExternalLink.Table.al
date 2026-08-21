@@ -4,6 +4,9 @@
 /// </summary>
 table 5407840 "BET FN External Link"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49903 Pending removal - has no references to other processes within Fashion (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     Caption = 'External Link';
     LookupPageId = "BET FN External Links";

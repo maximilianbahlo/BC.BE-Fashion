@@ -7,7 +7,9 @@ permissionset 5079296 "Integration - View"
     Access = Public;
     Permissions =
         tabledata "BET FN Attachment Type" = R,
+#pragma warning disable AL0432
         tabledata "BET FN External Link" = R,
+#pragma warning restore AL0432,
         tabledata "BET FN Fashion Doc Src Tabs" = R,
         tabledata "BET FN Fashion Doc Typ Assgd" = R,
         tabledata "BET FN Fashion Document" = R,

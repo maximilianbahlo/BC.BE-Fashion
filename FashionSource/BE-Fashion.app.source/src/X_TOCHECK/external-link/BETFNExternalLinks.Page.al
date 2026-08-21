@@ -4,6 +4,9 @@
 /// </summary>
 page 5407861 "BET FN External Links"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49903 Pending removal - has no references to other processes within Fashion (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
 
     ApplicationArea = All;
     UsageCategory = Lists;

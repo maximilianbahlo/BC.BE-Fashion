@@ -4,6 +4,10 @@
 /// </summary>
 codeunit 5407859 "BET FN External Link Mgt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49903 Pending removal - has no references to other processes within Fashion (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
+
     Access = Public;
     Permissions = tabledata "BET FN External Link" = r;
 
