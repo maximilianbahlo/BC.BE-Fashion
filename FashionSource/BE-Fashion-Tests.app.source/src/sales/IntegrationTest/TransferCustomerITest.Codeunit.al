@@ -815,7 +815,6 @@ codeunit 92020 "Transfer Customer ITest"
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check sales shipment and sales invoice.
         Initialize();
-        BETFNHelpersSetup.DisableDefaultBinLength();
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
@@ -862,9 +861,6 @@ codeunit 92020 "Transfer Customer ITest"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
-
-        // teardown
-        BETFNHelpersSetup.SetDefBinLengthToMax();
     end;
 
     [Test]
@@ -888,7 +884,6 @@ codeunit 92020 "Transfer Customer ITest"
         // [FEATURE] [Sales] [transfer-customer] [innercompany-posting]
         // [SCENARIO] Post Innercompany-transfer with full warehouse. Check created entries. FN Ticket #1543 Bug #13297.
         Initialize();
-        BETFNHelpersSetup.DisableDefaultBinLength();
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
@@ -963,9 +958,6 @@ codeunit 92020 "Transfer Customer ITest"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
-
-        // teardown
-        BETFNHelpersSetup.SetDefBinLengthToMax();
     end;
 
     [Test]

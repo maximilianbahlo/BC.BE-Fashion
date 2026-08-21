@@ -4,15 +4,9 @@
 /// </summary>
 codeunit 5232642 "BET FN T7354BinEH"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+    ObsoleteTag = '28.4';
     Access = Public;
-
-    [EventSubscriber(ObjectType::Table, Database::Bin, OnBeforeValidateEvent, Code, false, false)]
-    local procedure OnBeforeValidateCode(var Rec: Record Bin; var xRec: Record Bin; CurrFieldNo: Integer)
-    var
-        WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
-    begin
-        // [general-whs]
-        WHSGoodDataMgt_LC.CreateBinDescription(Rec);
-    end;
 }
 

@@ -6,54 +6,56 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
 {
     layout
     {
-        addafter(Code)
+        addafter(Name)
         {
             field("BET FN Description"; Rec."BET FN Description")
             {
                 ApplicationArea = All;
             }
-            field("BET FN Attached To Company"; Rec."BET FN Attached To Company")
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
         }
         addlast(Control1)
         {
+            field("BET FN Attached To Company"; Rec."BET FN Attached To Company")
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
             field("BET FN Name 2"; Rec."Name 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Name 2.';
+                ToolTip = 'Specifies the name 2 of the location.';
                 Visible = false;
             }
             field("BET FN Address"; Rec.Address)
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Address.';
             }
             field("BET FN Address 2"; Rec."Address 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Address 2.';
+                Visible = false;
             }
             field("BET FN Post Code"; Rec."Post Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Post Code.';
+                Visible = false;
             }
             field("BET FN City"; Rec.City)
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the City.';
             }
             field("BET FN Country/Region Code"; Rec."Country/Region Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Country/Region Code.';
+                Visible = false;
             }
             field("BET FN Direct Shipment"; Rec."BET FN Direct Shipment")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Active"; Rec."BET FN Active")
             {
@@ -62,80 +64,151 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Shop"; Rec."BET FN Shop")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Moved to new factbox (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Main Warehouse"; Rec."BET FN Main Warehouse")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Moved to new factbox (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Require Receive"; Rec."Require Receive")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Require Shipment"; Rec."Require Shipment")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Advice Location"; Rec."BET FN Advice Location")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the location is an advice location.';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Moved to new factbox (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Advice Def Target Loc"; Rec."BET FN Advice Def Target Loc")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Use As In-Transit"; Rec."Use As In-Transit")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Moved to new factbox (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Location Price Group"; Rec."BET FN Location Price Group")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Allow SalesInv ItemShpt"; Rec."BET FN Allow SalesInv ItemShpt")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Allow SalesCrM ItemShpt"; Rec."BET FN Allow SalesCrM ItemShpt")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Allow PurchInv ItemShpt"; Rec."BET FN Allow PurchInv ItemShpt")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Allow PurchCrM ItemShpt"; Rec."BET FN Allow PurchCrM ItemShpt")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
                 ApplicationArea = All;
-                Style = Strong;
-                StyleExpr = true;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Posting Not Allowed"; Rec."BET FN Posting Not Allowed")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Trans With Inv Cr Memo"; Rec."BET FN Trans With Inv Cr Memo")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Buying From Vendor No"; Rec."BET FN Buying From Vendor No")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Sell To Customer No"; Rec."BET FN Sell To Customer No")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#37876 Pending removal - Unnecessary in list page (will be removed in 30.4)';
+                ObsoleteTag = '28.4';
             }
         }
         addlast(factboxes)
         {
+            part("BET FN Location Details"; "BET FN Location Details")
+            {
+                ApplicationArea = Basic, Suite;
+                SubPageLink = Code = field(Code);
+            }
             part("BET FN Location Attr Factbox"; "BET FN Location Attr Factbox")
             {
                 ApplicationArea = Basic, Suite;
+                Visible = false;
             }
         }
     }
@@ -148,11 +221,8 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             {
                 ApplicationArea = All;
                 Caption = 'Shop Classes';
-                ToolTip = 'Shop Classes';
-                Enabled = Rec."BET FN Shop";
+                ToolTip = 'View or edit the location''s shop classes per item category that help to specify the classification of goods.';
                 Image = BOMLevel;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
                 RunObject = page "BET FN Shop Class Assigned";
                 RunPageLink = "Location Code" = field(Code);
             }
@@ -160,6 +230,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             group("BET FN Location Attributes")
             {
                 Image = NewWarehouse;
+                Caption = 'Location Attributes';
 
                 action("BET FN Attributes")
                 {
@@ -238,9 +309,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Clear Attributes Filter';
                     Image = RemoveFilterLines;
-                    //Promoted = true;
-                    //PromotedCategory = Category10;
-                    //PromotedOnly = true;
                     ToolTip = 'Remove the filter for specific Location attributes.';
 
                     trigger OnAction()
@@ -256,6 +324,24 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             #endregion [location-attributes]
         }
     }
+
+    views
+    {
+        addlast
+        {
+            view("BET FN Main Warehouses")
+            {
+                Caption = 'Main Warehouses';
+                Filters = where("BET FN Main Warehouse" = const(true));
+            }
+            view("BET FN Shops")
+            {
+                Caption = 'Shops';
+                Filters = where("BET FN Shop" = const(true));
+            }
+        }
+    }
+
     trigger OnAfterGetCurrRecord()
     begin
         CurrPage."BET FN Location Attr Factbox".Page.LoadLocationAttributesData(Rec.Code);

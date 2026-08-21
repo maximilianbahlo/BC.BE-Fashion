@@ -21,8 +21,8 @@ table 5232650 "BET FN BE Warehouse Setup"
         }
         field(10; "Fashion Whse. Entry Posting"; Boolean)
         {
-            Caption = 'Fashion Whse. Entry Posting';
-            ToolTip = 'Specifies if "Fashion Warehouse Entry Posting" is used.';
+            Caption = 'Delayed Bin Entry Creation';
+            ToolTip = 'Specifies whether the creation of bin entries is delayed in item posting processes. So the bin entries will be created after all item ledger entries are created. This is useful to avoid blocking in the warehouse entries.';
         }
         field(11; "Unique Bin Code"; Boolean)
         {
@@ -37,82 +37,82 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'Registering Date Type in Bin Content';
             OptionCaption = 'First Entry,Last Entry';
             OptionMembers = "First Entry","Last Entry";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(20; "Field Length Bin Level 1"; Integer)
         {
             Caption = 'Field Length Level 1 (District)';
             ToolTip = 'Specifies the Field Length Bin Level 1.';
-            trigger OnValidate()
-            begin
-                FieldLengthBinLevel(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(21; "Field Length Bin Level 2"; Integer)
         {
             Caption = 'Field Length Level 2 (Street)';
             ToolTip = 'Specifies the Field Length Bin Level 2.';
-            trigger OnValidate()
-            begin
-                FieldLengthBinLevel(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(22; "Field Length Bin Level 3"; Integer)
         {
             Caption = 'Field Length Level 3 (House)';
             ToolTip = 'Specifies the Field Length Bin Level 3.';
-            trigger OnValidate()
-            begin
-                FieldLengthBinLevel(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(23; "Field Length Bin Level 4"; Integer)
         {
             Caption = 'Field Length Level 4 (Floor)';
             ToolTip = 'Specifies the Field Length Bin Level 4.';
-            trigger OnValidate()
-            begin
-                FieldLengthBinLevel(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(24; "Field Length Bin Level 5"; Integer)
         {
             Caption = 'Field Length Level 5 (Flat)';
             ToolTip = 'Specifies the Field Length Bin Level 5.';
-            trigger OnValidate()
-            begin
-                FieldLengthBinLevel(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(25; "Field Length Bin Level 6"; Integer)
         {
             Caption = 'Field Length Level 6';
             ToolTip = 'Specifies the Field Length Bin Level 6.';
-            trigger OnValidate()
-            begin
-                FieldLengthBinLevel(Rec);
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(30; "MDE Whse. J. Template"; Code[10])
         {
-            Caption = 'MDE Whse. J. Template';
+            Caption = 'Whse. Journal Template';
             TableRelation = "Warehouse Journal Template";
-            ToolTip = 'Specifies the MDE Warehouse Journal Template.';
+            ToolTip = 'Specifies the Warehouse Journal Template for take and place actions with the MDE.';
         }
         field(31; "MDE Whse. J. Batch Name"; Code[10])
         {
-            Caption = 'MDE Whse. J. Batch Name';
+            Caption = 'Whse. Journal Batch Name';
             TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("MDE Whse. J. Template"));
-            ToolTip = 'Specifies the MDE Warehouse Journal Batch Name.';
+            ToolTip = 'Specifies the Warehouse Journal Batch Name for take and place actions with the MDE.';
         }
         field(120; "Show Message or Error in Page"; Boolean)
         {
             Caption = 'Show Message or Error in Page';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
-#pragma warning disable LC0086
+
         field(121; "Style Expression Empty Text"; Text[30])
         {
             Caption = 'Style Expression Empty Text';
-            ValuesAllowed = 'Standard', 'StandardAccent', 'Strong', 'StrongAccent', 'Attention', 'AttentionAccent', 'Favorable', 'Unfavorable', 'Ambiguous', 'Subordinate';
+            //ValuesAllowed = 'Standard', 'StandardAccent', 'Strong', 'StrongAccent', 'Attention', 'AttentionAccent', 'Favorable', 'Unfavorable', 'Ambiguous', 'Subordinate';
             ObsoleteState = Pending;
             ObsoleteReason = '#48404. Pending removal - Replaced by enum-based style field (Removed in 31.0)';
             ObsoleteTag = '28.0';
@@ -121,123 +121,154 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(122; "Style Expression Entered Text"; Text[30])
         {
             Caption = 'Style Expression Entered Text';
-            ValuesAllowed = 'Standard', 'StandardAccent', 'Strong', 'StrongAccent', 'Attention', 'AttentionAccent', 'Favorable', 'Unfavorable', 'Ambiguous', 'Subordinate';
+            //ValuesAllowed = 'Standard', 'StandardAccent', 'Strong', 'StrongAccent', 'Attention', 'AttentionAccent', 'Favorable', 'Unfavorable', 'Ambiguous', 'Subordinate';
             ObsoleteState = Pending;
             ObsoleteReason = '#48404. Pending removal - Replaced by enum-based style field (Removed in 31.0)';
             ObsoleteTag = '28.0';
         }
-#pragma warning restore LC0086
+
         field(123; "Phone Client Control Size"; Decimal)
         {
             Caption = 'Phone Client Control Size';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
 
         field(500; "Date Filter"; Date)
         {
-
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(501; "Location Filter"; Code[10])
         {
-
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(502; "MDE Picking max. No. of Whse."; Integer)
         {
             Caption = 'MDE Picking max. No. of Whse.';
             InitValue = 10;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(503; "MDE Picking scan diff. Values"; Boolean)
         {
             Caption = 'MDE Picking scan diff. Values';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(504; "Whse. Repl. max. Lines per D."; Integer)
         {
             BlankZero = true;
             Caption = 'Whse. Repl. max. Lines per D.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(505; "Whse. Repl. max. Qty. per D."; Decimal)
         {
             BlankZero = true;
             Caption = 'Whse. Repl. max. Qty. per D.';
             DecimalPlaces = 0 : 2;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(506; "Whse. Repl. Nos."; Code[20])
         {
             Caption = 'Whse. Repl. Nos.';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(507; "MDE Whs. Re. max. No. of Whse."; Integer)
         {
             Caption = 'MDE Whse. Activity Replenishment max. No. of Whse.';
             InitValue = 10;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(508; "Max.Permitted Weight Deviation"; Decimal)
         {
-            Caption = 'Max.Permitted Weight Deviation %';
+            Caption = 'Max. Weight Deviation';
             InitValue = 100;
             MaxValue = 100;
             MinValue = 0;
-            ToolTip = 'Specifies the Maximum Permitted Weight Deviation.';
+            DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the maximum permitted weight deviation (in %) between the calculated and actual weight.';
         }
         field(509; "Weight Shipment No Weight Che."; Boolean)
         {
-            Caption = 'Weight Shipment non Weight Check';
-            ToolTip = 'Weight Shipment No. Weight Che.';
+            Caption = 'No Weight Check';
+            ToolTip = 'Specifies that no Weight Input is needed in the Whse. Shipment Scanpage.';
         }
         field(510; "Inventory Posting - MDE Nos."; Code[20])
         {
             Caption = 'Inventory Posting - MDE Nos.';
             TableRelation = "No. Series".Code;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(511; "MDE 2 Ste Pick - max. Docs s."; Integer)
         {
             Caption = 'MDE 2 Ste Pick - max. Docs shown';
             InitValue = 10;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#37876 Pending removal - Not useful anymore (will be removed in 30.4)';
+            ObsoleteTag = '28.4';
         }
         field(512; "MDE Disable Sound Feedback"; Boolean)
         {
-            Caption = 'MDE Disable Sound Feedback';
-            ToolTip = 'Specifies that a sound feedback should appear after scanning.';
+            Caption = 'Disable Sound Feedback';
+            ToolTip = 'Specifies that a sound feedback is disabled during the MDE scan process.';
         }
         field(800; "Scan Code Weight"; Code[20])
         {
             Caption = 'Scan Code Weight';
-            ToolTip = 'Specifies the Scan Code Weight.';
+            ToolTip = 'Specifies the Scan Code that can be scanned in the Whse. Shipment Scanpage to enter the weight mode.';
         }
 
         field(801; "Play Conf. Sound"; Boolean)
         {
-            Caption = 'Play Conf. Sound';
+            Caption = 'Confirmation Sound';
             DataClassification = SystemMetadata;
-            ToolTip = 'Play confirm sound on Main Scan Page, when Barcode was sucessfully processed';
+            ToolTip = 'Specifies that a confirm sound will be played on the Whse. Shipment Scanpage, when the scan was successfully processed.';
         }
 
         field(802; "Play Error Sound"; Boolean)
         {
-            Caption = 'Play Error Sound';
+            Caption = 'Error Sound';
             DataClassification = SystemMetadata;
-            ToolTip = 'Play sound in case of error scan in Main Scan Page';
+            ToolTip = 'Specifies that an error sound will be played on the Whse. Shipment Scanpage in case of an error scan.';
         }
-
 
         #region [pmde]
         field(32; "Phys. Invt. W. T. Name"; Code[10])
         {
-            Caption = 'Phys. Invt. Whse. Tmpl. Name';
+            Caption = 'Whse. Journal Template';
             TableRelation = "Warehouse Journal Template" where(Type = const("Physical Inventory"));
-            ToolTip = 'Specifies the Physical Inventory Warehouse Template Name.';
+            ToolTip = 'Specifies the Warehouse Journal Template for physical inventory recordings with the MDE.';
         }
         field(33; "Phys. Invt. W. B. Name"; Code[10])
         {
-            Caption = 'Phys. Invt. Whse. Jnl. Batch Name';
+            Caption = 'Whse. Journal Batch Name';
             TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Phys. Invt. W. T. Name"));
-            ToolTip = 'Specifies the Physical Inventory Warehouse Batch Name.';
+            ToolTip = 'Specifies the Warehouse Journal Batch Name for physical inventory recordings with the MDE.';
         }
         field(34; "Item Jnl. Template Name"; Code[10])
         {
@@ -261,62 +292,62 @@ table 5232650 "BET FN BE Warehouse Setup"
         }
         field(36; "Whse. Cor. J. Template"; Code[10])
         {
-            Caption = 'Whse. Correction J. Template';
+            Caption = 'Whse. Journal Template';
             TableRelation = "Warehouse Journal Template";
-            ToolTip = 'Specifies the Warehouse Correction Journal Template.';
+            ToolTip = 'Specifies the Warehouse Correction Journal Template for the automatic bin posting after item posting from the item journal line or logistic corrections.';
         }
         field(37; "Whse. Cor. J. Batch Name"; Code[10])
         {
-            Caption = 'MDE Whse. J. Batch Name';
+            Caption = 'Whse. Journal Batch Name';
             TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Whse. Cor. J. Template"));
-            ToolTip = 'Specifies the Warehouse Correction Journal Batch Name.';
+            ToolTip = 'Specifies the Warehouse Correction Journal Batch Name for the automatic bin posting after item posting from the item journal line or logistic corrections.';
         }
         field(38; "Main ScanPage enable Ident No."; Boolean)
         {
-            Caption = 'Main ScanPage enable Ident No.';
-            ToolTip = 'Specifies if Ident Nos. can be scanned.';
+            Caption = 'Ident No.';
+            ToolTip = 'Specifies if Ident Nos. can be scanned in the Whse. Shipment Scanpage.';
         }
         field(39; "Main ScanPage enable Ref. No."; Boolean)
         {
-            Caption = 'Main ScanPage enable Reference No.';
-            ToolTip = 'Specifies if Reference Nos. can be scanned.';
+            Caption = 'Reference No.';
+            ToolTip = 'Specifies if Reference Nos. can be scanned in the Whse. Shipment Scanpage.';
         }
         field(40; "Main ScanPage Default ShipUnit"; Code[10])
         {
-            Caption = 'Main ScanPage Default Shipping Unit';
+            Caption = 'Default Shipping Unit';
             TableRelation = "BET FN Shipping Unit";
-            ToolTip = 'Specifies if Shipping Unit has to be scanned (if empty) or is preset if the process does not require to distinguish between different shipping units.';
+            ToolTip = 'Specifies the default Shipping Unit if there are no different shipping units used in the Whse. Shipment Scanpage.';
         }
         field(41; "ShipScanPage Print Pack.DefLbl"; Boolean)
         {
-            Caption = 'Shipment ScanPage print Package Default Label';
-            ToolTip = 'Specifies if Default Label for Packages is automatically printed when a new package is created by the scanning process in the Whse. Shipment Scanpage (Main Scanpage).';
+            Caption = 'Print Package Default Label';
+            ToolTip = 'Specifies if Default Label for Packages is automatically printed when a new package is created by the scanning process in the Whse. Shipment Scanpage.';
         }
         field(42; "ShipScanPage select open Pack."; Boolean)
         {
-            Caption = 'Shipment ScanPage automatically reselect the last open package if a Whse. Shipment is scanned';
-            ToolTip = 'Shipment ScanPage automatically reselect the last open package if a Whse. Shipment is scanned. This is especially helpful if you reopen the scanpage to continue the work on a Whse. Shipment or you want to prevent the unintended creation of new packages if you do not have a bacode on your packages to reopen the latest open package for this Whse. Shipment.';
+            Caption = 'Reselect last open package';
+            ToolTip = 'Specifies that the last opened package will automatically be reselected if a Whse. Shipment is scanned. This is especially helpful if you reopen the Whse. Shipment Scanpage to continue the work on a Whse. Shipment or you want to prevent the unintended creation of new packages if you do not have a barcode on your packages to reopen the latest open package for this Whse. Shipment.';
         }
         field(600; "Mulit Order Max.No.Of.Pos.Whse"; Integer)
         {
-            Caption = 'Mulit Order Max. No. Of. Positiones in Whse. Shipments';
-            ToolTip = 'Specifies the Multi Order Maximum Number of Pos Warehouse.';
+            Caption = 'Max. No. of Positions Whse. Shipments';
+            ToolTip = 'Specifies the maximum number of positions of Whse. Shipments that will be used in the multi order warehouse pick.';
         }
         field(601; "Mulit Order Max.No.Of.Qty.Whse"; Integer)
         {
-            Caption = 'Mulit Order Max. No. Of. Quantity in Whse. Shipments';
-            ToolTip = 'Specifies the Multi Order Maximum Number of Quantity Warehouse.';
+            Caption = 'Max. Quantity Whse. Shipments';
+            ToolTip = 'Specifies the maximum quantity in the warehouse shipments that will be used in the multi order warehouse pick.';
         }
         field(602; "MDE Default Shipping Unit"; Code[10])
         {
-            Caption = 'MDE Default Shipping Unit';
+            Caption = 'Default Shipping Unit';
             TableRelation = "BET FN Shipping Unit";
-            ToolTip = 'Specifies the MDE Default Shipping Unit.';
+            ToolTip = 'Specifies the default Shipping Unit for the MDE picking process.';
         }
         field(603; "Activate One Item Orders"; Boolean)
         {
             Caption = 'Activate One Item Orders';
-            ToolTip = 'Specifies whether to activate one item orders.';
+            ToolTip = 'Specifies that one item orders will be separately picked in the one item warehouse pick. Otherwise, the one item orders will be picked together with the multi item orders in the multi order warehouse pick.';
             trigger OnValidate()
             begin
                 if "Activate One Item Orders" then
@@ -328,36 +359,35 @@ table 5232650 "BET FN BE Warehouse Setup"
         field(604; "No. of. Order per Pick"; Integer)
         {
             Caption = 'No. of. Order per Pick';
-            ToolTip = 'Specifies the number of order per pick.';
+            ToolTip = 'Specifies the number of one item sales orders that will be picked in one iteration.';
         }
         field(605; "No.of.Whse. Activity(Single)"; Integer)
         {
-            Caption = 'No.of.Whse. Activity(Single)';
-            ToolTip = 'Specifies the number of warehouse activity (single).';
+            Caption = 'No. of. Whse. Activities';
+            ToolTip = 'Specifies the number of warehouse activities for the single warehouse pick.';
         }
         field(606; "No.of.Whse. Activity(Multi)"; Integer)
         {
-            Caption = 'No.of.Whse. Activity(Multi)';
-            ToolTip = 'Specifies the number of warehouse activity (multi).';
+            Caption = 'No. of. Whse. Activities';
+            ToolTip = 'Specifies the number of warehouse activities for the multi warehouse pick.';
         }
         field(607; "No.of.Whse. Activity(One Item)"; Integer)
         {
-            Caption = 'No.of.Whse. Activity(One Item)';
-            ToolTip = 'Specifies the number of warehouse activity (one item).';
+            Caption = 'No. of. Whse. Activities';
+            ToolTip = 'Specifies the number of warehouse activities for the one item warehouse pick.';
         }
 
         field(608; "MDE Error as Confirm"; Boolean)
         {
-            Caption = 'MDE Error as Confirm';
-            ToolTip = 'Show Errors during MDE Process as confirm message';
+            Caption = 'Error as Confirm';
+            ToolTip = 'Specifies that errors during the MDE process will be shown as a confirm message to avoid unnoticed error handling during the scan process.';
         }
 
         field(609; "Skip SumWhseRegDocument"; Boolean)
         {
-            Caption = 'Skip Summarize Whse. Registered Document';
-            ToolTip = 'Specifies the value of the Skip Summarize Whse. Registered Document field.', Comment = '%';
+            Caption = 'No Registered Whse. Document Summary';
+            ToolTip = 'Specifies that every registered warehouse document will be created as a separate document and no summary of registered warehouse documents will be created.';
         }
-
         #endregion [pmde]
     }
 
@@ -369,14 +399,11 @@ table 5232650 "BET FN BE Warehouse Setup"
         }
     }
 
-    fieldgroups
-    {
-    }
-
     /// <summary>
     /// FieldLengthBinLevel.
     /// </summary>
     /// <param name="BEWarehouseSetup_PT">Record "BET FN BE Warehouse Setup".</param>
+    [Obsolete('#37876 Pending removal - Not useful anymore (will be removed in 30.4)', '28.4')]
     procedure FieldLengthBinLevel(BEWarehouseSetup_PT: Record "BET FN BE Warehouse Setup")
     var
         Bin_LT: Record Bin;

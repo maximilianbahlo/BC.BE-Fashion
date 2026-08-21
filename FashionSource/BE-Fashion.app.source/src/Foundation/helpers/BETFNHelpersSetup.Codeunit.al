@@ -381,6 +381,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// DisableDefaultBinLength.
     /// </summary>
+    [Obsolete('#37876 Pending removal - Not useful anymore (will be removed in 30.4)', '28.4')]
     procedure DisableDefaultBinLength()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -484,6 +485,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// <summary>
     /// SetDefBinLengthToMax.
     /// </summary>
+    [Obsolete('#37876 Pending removal - Not useful anymore (will be removed in 30.4)', '28.4')]
     procedure SetDefBinLengthToMax()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";

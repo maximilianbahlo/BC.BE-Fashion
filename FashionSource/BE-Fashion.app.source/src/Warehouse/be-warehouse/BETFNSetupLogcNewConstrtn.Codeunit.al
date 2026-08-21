@@ -28,6 +28,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     /// <summary>
     /// 00-ScanLogistiktSetupEinricht.
     /// </summary>
+    [Obsolete('#37876 Pending removal - Not useful anymore (will be removed in 30.4)', '28.4')]
     procedure "00-ScanLogistiktSetupEinricht"()
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -40,7 +41,6 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         end;
 
         BEWarehouseSetup_LT."Fashion Whse. Entry Posting" := true;
-        BEWarehouseSetup_LT."Registering Date Type in Bin C" := BEWarehouseSetup_LT."Registering Date Type in Bin C"::"Last Entry";
         BEWarehouseSetup_LT."Field Length Bin Level 1" := 0;
         BEWarehouseSetup_LT."Field Length Bin Level 2" := 2;
         BEWarehouseSetup_LT."Field Length Bin Level 3" := 2;
@@ -494,6 +494,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     /// <summary>
     /// 50-StellplätzeErrichten.
     /// </summary>
+    [Obsolete('#37876 Pending removal - Not useful anymore (will be removed in 30.4)', '28.4')]
     procedure "50-StellplätzeErrichten"()
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";

@@ -517,7 +517,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Availability Location Group Sales Order';
             TableRelation = "BET FN Location Group";
-            ToolTip = 'Specifies the Location Group that is used to calculate the sales order quantities.';
+            ToolTip = 'Specifies the Location Group that is used to extend the locations shown in the sales matrix. Otherwise only the location of the current sales order line is shown.';
         }
         field(5232705; "BET FN Loc Gr Fltr Ut Cst Calc"; Code[10])
         {

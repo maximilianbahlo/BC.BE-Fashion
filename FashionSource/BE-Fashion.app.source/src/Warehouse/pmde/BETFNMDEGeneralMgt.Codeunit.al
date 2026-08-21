@@ -513,7 +513,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             BETFNPickingType::"Multi Order":
                 NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Multi)";
             BETFNPickingType::"One Item Order":
-                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Single)";
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(One Item)";
         end;
 
         if InputBarcode <> '' then begin
@@ -643,7 +643,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             BETFNPickingType::"Multi Order":
                 NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Multi)";
             BETFNPickingType::"One Item Order":
-                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(Single)";
+                NoOfDocumentsAllowed := BETFNBEWarehouseSetup."No.of.Whse. Activity(One Item)";
         end;
 
         WarehouseActivityHeader.Reset();
