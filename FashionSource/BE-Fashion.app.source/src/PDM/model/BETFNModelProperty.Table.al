@@ -114,11 +114,14 @@ table 5138680 "BET FN Model Property"
                 then begin
                     ModelProperty_LT.Reset();
                     ModelProperty_LT.SetRange("Item No.", "Item No.");
-                    ModelProperty_LT.SetFilter("Line No.", '<%1', "Line No.");
                     ModelProperty_LT.SetRange(Headline, true);
-                    ModelProperty_LT.FindLast();      // es muss eine Headline über der aktuellen Beschreibungszeile existieren!
-                    Type := ModelProperty_LT.Type;
-                    "Headline Pos. No." := ModelProperty_LT."Line No.";
+                    if "Line No." > 0 then
+                        ModelProperty_LT.SetFilter("Line No.", '<%1', "Line No.");
+                    if ModelProperty_LT.FindLast() then begin
+                        Type := ModelProperty_LT.Type;
+                        "Headline Pos. No." := ModelProperty_LT."Line No.";
+                    end else
+                        Error(NoHeadlineFoundErr);
                 end;
             end;
         }
@@ -227,6 +230,11 @@ table 5138680 "BET FN Model Property"
     fieldgroups
     {
     }
+    trigger OnInsert()
+    begin
+        if Headline and ("Headline Pos. No." = 0) then
+            "Headline Pos. No." := "Line No.";
+    end;
 
     trigger OnDelete()
     var
@@ -249,6 +257,8 @@ table 5138680 "BET FN Model Property"
         Error(RenameNotAllowedErr);
     end;
 
+    var
+        NoHeadlineFoundErr: Label 'No headline found above this line. Please add a headline first.';
 
     /// <summary>
     /// GetTemplate.
@@ -262,30 +272,30 @@ table 5138680 "BET FN Model Property"
     begin
         ModPropTemplLine_LT.Reset();
         ModPropTemplLine_LT.SetRange(Code, ModPropTempl_PT.Code);
-        if ModPropTemplLine_LT.Find('-') then begin
-            ModProp_LT.Reset();
-            ModProp_LT.SetRange(ModProp_LT."Item No.", "Item No.");
-            if not ModProp_LT.IsEmpty() then
-                ModProp_LT.DeleteAll(true);
-            NextLine_L := 0;
-            repeat
-                NextLine_L := NextLine_L + 10000;
-                ModProp_LT.Init();
-                ModProp_LT."Item No." := "Item No.";
-                ModProp_LT."Line No." := NextLine_L;
-                ModProp_LT.Type := ModPropTemplLine_LT.Type;
-                ModProp_LT.Property := ModPropTemplLine_LT.Property;
-                ModProp_LT."Property Group" := ModPropTemplLine_LT."Property Group";
-                ModPropTemplLine_LT.CalcFields("Property Group Description", "Property Group Description 2",
-                "Property Class");
-                ModProp_LT."Property Group Description" := ModPropTemplLine_LT."Property Group Description";
-                ModProp_LT."Property Group Description 2" := ModPropTemplLine_LT."Property Group Description 2";
-                ModProp_LT."Property Class" := ModPropTemplLine_LT."Property Class";
-                ModProp_LT.Headline := true;
-                ModProp_LT."Headline Pos. No." := NextLine_L;
-                ModProp_LT.Insert();
-            until ModPropTemplLine_LT.Next() = 0;
-        end;
+        if not ModPropTemplLine_LT.Find('-') then
+            exit;
+        ModProp_LT.Reset();
+        ModProp_LT.SetRange(ModProp_LT."Item No.", "Item No.");
+        if not ModProp_LT.IsEmpty() then
+            ModProp_LT.DeleteAll(true);
+        NextLine_L := 0;
+        repeat
+            NextLine_L := NextLine_L + 10000;
+            ModProp_LT.Init();
+            ModProp_LT."Item No." := "Item No.";
+            ModProp_LT."Line No." := NextLine_L;
+            ModProp_LT.Type := ModPropTemplLine_LT.Type;
+            ModProp_LT.Property := ModPropTemplLine_LT.Property;
+            ModProp_LT."Property Group" := ModPropTemplLine_LT."Property Group";
+            ModPropTemplLine_LT.CalcFields("Property Group Description", "Property Group Description 2",
+            "Property Class");
+            ModProp_LT."Property Group Description" := ModPropTemplLine_LT."Property Group Description";
+            ModProp_LT."Property Group Description 2" := ModPropTemplLine_LT."Property Group Description 2";
+            ModProp_LT."Property Class" := ModPropTemplLine_LT."Property Class";
+            ModProp_LT.Headline := true;
+            ModProp_LT."Headline Pos. No." := NextLine_L;
+            ModProp_LT.Insert();
+        until ModPropTemplLine_LT.Next() = 0;
     end;
 
     /// <summary>
@@ -307,135 +317,136 @@ table 5138680 "BET FN Model Property"
         NosLines_L: Integer;
     begin
         ModelProp_PT.TestField(Headline);
-        if xModelProp_PT.Value <> ModelProp_PT.Value then begin
-            // 1. Löschen alte Einträge
-            ModelProp_LT.Reset();
-            ModelProp_LT.SetRange("Item No.", ModelProp_PT."Item No.");
-            ModelProp_LT.SetRange("Headline Pos. No.", ModelProp_PT."Headline Pos. No.");
-            ModelProp_LT.SetRange(Headline, false);
-            if not ModelProp_LT.IsEmpty() then
-                ModelProp_LT.DeleteAll();
-            if ModelProp_PT.Value = '' then begin
-                ModelProp_PT.Description := '';
-                ModelProp_PT."Description 2" := '';
-            end;
+        if xModelProp_PT.Value = ModelProp_PT.Value then
+            exit;
+        // 1. Delete old entries
+        ModelProp_LT.Reset();
+        ModelProp_LT.SetRange("Item No.", ModelProp_PT."Item No.");
+        ModelProp_LT.SetRange("Headline Pos. No.", ModelProp_PT."Headline Pos. No.");
+        ModelProp_LT.SetRange(Headline, false);
+        if not ModelProp_LT.IsEmpty() then
+            ModelProp_LT.DeleteAll();
+        if ModelProp_PT.Value = '' then begin
+            ModelProp_PT.Description := '';
+            ModelProp_PT."Description 2" := '';
+        end;
 
-            // 2. Nächste Zeile suchen
-            ModelProp_LT.Reset();
-            ModelProp_LT.SetRange("Item No.", ModelProp_PT."Item No.");
-            ModelProp_LT.SetFilter("Line No.", '>%1', ModelProp_PT."Line No.");
-            if ModelProp_LT.FindFirst() then
-                NextLineExists_L := ModelProp_LT."Line No."
-            else
-                NextLineExists_L := 0;
+        // 2. Find next line
+        ModelProp_LT.Reset();
+        ModelProp_LT.SetRange("Item No.", ModelProp_PT."Item No.");
+        ModelProp_LT.SetFilter("Line No.", '>%1', ModelProp_PT."Line No.");
+        if ModelProp_LT.FindFirst() then
+            NextLineExists_L := ModelProp_LT."Line No."
+        else
+            NextLineExists_L := 0;
 
-            case ModelProp_PT.Type of
-                ModelProp_PT.Type::Material:
-                    begin
-                        if Material_LT.Get(ModelProp_PT.Value) then begin
-                            ModelProp_PT.Description := Material_LT.Description;
-                            ModelProp_PT."Description 2" := Material_LT."Function";
-                        end;
-                        MatDescr_LT.Reset();
-                        MatDescr_LT.SetRange(Type, MatDescr_LT.Type::Material);
-                        MatDescr_LT.SetRange("Source Code", Value);
-                        if MatDescr_LT.Find('-') then begin
-                            NosLines_L := MatDescr_LT.Count();
-                            if NextLineExists_L = 0 then
-                                StepWide_L := 10000
-                            else
-                                StepWide_L := Round((NextLineExists_L - ModelProp_PT."Line No.") / (NosLines_L + 1), 1.0, '<');
-
-                            LineNo_L := ModelProp_PT."Line No.";
-                            ModelProp_LT.Reset();
-                            repeat
-                                ModelProp_LT.Init();
-                                ModelProp_LT.TransferFields(ModelProp_PT);
-                                LineNo_L := LineNo_L + StepWide_L;
-                                ModelProp_LT."Line No." := LineNo_L;
-                                ModelProp_LT.Headline := false;
-                                ModelProp_LT.Description := MatDescr_LT.Text;
-                                ModelProp_LT."Description 2" := '';
-                                ModelProp_LT.Property := '';
-                                ModelProp_LT.Value := '';
-                                ModelProp_LT."Property Group" := '';
-                                ModelProp_LT."Property Group Description" := '';
-                                ModelProp_LT."Property Group Description 2" := '';
-                                ModelProp_LT."Property Class" := '';
-                                ModelProp_LT.Insert();
-                            until MatDescr_LT.Next() = 0;
-                        end;
+        case ModelProp_PT.Type of
+            ModelProp_PT.Type::Material:
+                begin
+                    if Material_LT.Get(ModelProp_PT.Value) then begin
+                        ModelProp_PT.Description := Material_LT.Description;
+                        ModelProp_PT."Description 2" := Material_LT."Function";
                     end;
-                ModelProp_PT.Type::Accessoire:
-                    begin
-                        if Acc_LT.Get(ModelProp_PT.Value) then begin
-                            ModelProp_PT.Description := Acc_LT.Description;
-                            ModelProp_PT."Description 2" := Acc_LT."Description 2";
-                        end;
-                        MatDescr_LT.Reset();
-                        MatDescr_LT.SetRange(Type, MatDescr_LT.Type::Accessoire);
-                        MatDescr_LT.SetRange("Source Code", Value);
-                        if MatDescr_LT.Find('-') then begin
-                            NosLines_L := MatDescr_LT.Count();
-                            if NextLineExists_L = 0 then
-                                StepWide_L := 10000
-                            else
-                                StepWide_L := Round((NextLineExists_L - ModelProp_PT."Line No.") / (NosLines_L + 1), 1.0, '<');
+                    MatDescr_LT.Reset();
+                    MatDescr_LT.SetRange(Type, MatDescr_LT.Type::Material);
+                    MatDescr_LT.SetRange("Source Code", Value);
+                    if MatDescr_LT.Find('-') then begin
+                        NosLines_L := MatDescr_LT.Count();
+                        if NextLineExists_L = 0 then
+                            StepWide_L := 10000
+                        else
+                            StepWide_L := Round((NextLineExists_L - ModelProp_PT."Line No.") / (NosLines_L + 1), 1.0, '<');
 
-                            LineNo_L := ModelProp_PT."Line No.";
-                            ModelProp_LT.Reset();
-                            repeat
-                                ModelProp_LT.Init();
-                                ModelProp_LT.TransferFields(ModelProp_PT);
-                                LineNo_L := LineNo_L + StepWide_L;
-                                ModelProp_LT."Line No." := LineNo_L;
-                                ModelProp_LT.Headline := false;
-                                ModelProp_LT.Description := MatDescr_LT.Text;
-                                ModelProp_LT."Description 2" := '';
-                                ModelProp_LT.Property := '';
-                                ModelProp_LT.Value := '';
-                                ModelProp_LT."Property Group" := '';
-                                ModelProp_LT."Property Group Description" := '';
-                                ModelProp_LT."Property Group Description 2" := '';
-                                ModelProp_LT."Property Class" := '';
-                                ModelProp_LT.Insert();
-                            until MatDescr_LT.Next() = 0;
-                        end;
+                        LineNo_L := ModelProp_PT."Line No.";
+                        ModelProp_LT.Reset();
+                        repeat
+                            ModelProp_LT.Init();
+                            ModelProp_LT.TransferFields(ModelProp_PT);
+                            LineNo_L := LineNo_L + StepWide_L;
+                            ModelProp_LT."Line No." := LineNo_L;
+                            ModelProp_LT.Headline := false;
+                            ModelProp_LT.Description := MatDescr_LT.Text;
+                            ModelProp_LT."Description 2" := '';
+                            ModelProp_LT.Property := '';
+                            ModelProp_LT.Value := '';
+                            ModelProp_LT."Property Group" := '';
+                            ModelProp_LT."Property Group Description" := '';
+                            ModelProp_LT."Property Group Description 2" := '';
+                            ModelProp_LT."Property Class" := '';
+                            ModelProp_LT.Insert();
+                        until MatDescr_LT.Next() = 0;
                     end;
-                ModelProp_PT.Type::Text:
-                    begin
-                        if PropTextHead_LT.Get(ModelProp_PT.Value) then
-                            ModelProp_PT.Description := PropTextHead_LT.Description2;
-                        MatDescr_LT.Reset();
-                        PropTextLine_LT.SetRange("Text Code", Value);
-                        if PropTextLine_LT.Find('-') then begin
-                            NosLines_L := PropTextLine_LT.Count();
-                            if NextLineExists_L = 0 then
-                                StepWide_L := 10000
-                            else
-                                StepWide_L := Round((NextLineExists_L - ModelProp_PT."Line No.") / (NosLines_L + 1), 1.0, '<');
+                end;
+            ModelProp_PT.Type::Accessoire:
+                begin
+                    if Acc_LT.Get(ModelProp_PT.Value) then begin
+                        ModelProp_PT.Description := Acc_LT.Description;
+                        ModelProp_PT."Description 2" := Acc_LT."Description 2";
+                    end;
+                    MatDescr_LT.Reset();
+                    MatDescr_LT.SetRange(Type, MatDescr_LT.Type::Accessoire);
+                    MatDescr_LT.SetRange("Source Code", Value);
+                    if MatDescr_LT.Find('-') then begin
+                        NosLines_L := MatDescr_LT.Count();
+                        if NextLineExists_L = 0 then
+                            StepWide_L := 10000
+                        else
+                            StepWide_L := Round((NextLineExists_L - ModelProp_PT."Line No.") / (NosLines_L + 1), 1.0, '<');
 
-                            LineNo_L := ModelProp_PT."Line No.";
-                            ModelProp_LT.Reset();
-                            repeat
-                                ModelProp_LT.Init();
-                                ModelProp_LT.TransferFields(ModelProp_PT);
-                                LineNo_L := LineNo_L + StepWide_L;
-                                ModelProp_LT."Line No." := LineNo_L;
-                                ModelProp_LT.Headline := false;
-                                ModelProp_LT.Description := PropTextLine_LT.Text2;
-                                ModelProp_LT."Description 2" := '';
-                                ModelProp_LT.Property := '';
-                                ModelProp_LT.Value := '';
-                                ModelProp_LT."Property Group" := '';
-                                ModelProp_LT."Property Group Description" := '';
-                                ModelProp_LT."Property Group Description 2" := '';
-                                ModelProp_LT."Property Class" := '';
-                                ModelProp_LT.Insert();
-                            until PropTextLine_LT.Next() = 0;
-                        end;
+                        LineNo_L := ModelProp_PT."Line No.";
+                        ModelProp_LT.Reset();
+                        repeat
+                            ModelProp_LT.Init();
+                            ModelProp_LT.TransferFields(ModelProp_PT);
+                            LineNo_L := LineNo_L + StepWide_L;
+                            ModelProp_LT."Line No." := LineNo_L;
+                            ModelProp_LT.Headline := false;
+                            ModelProp_LT.Description := MatDescr_LT.Text;
+                            ModelProp_LT."Description 2" := '';
+                            ModelProp_LT.Property := '';
+                            ModelProp_LT.Value := '';
+                            ModelProp_LT."Property Group" := '';
+                            ModelProp_LT."Property Group Description" := '';
+                            ModelProp_LT."Property Group Description 2" := '';
+                            ModelProp_LT."Property Class" := '';
+                            ModelProp_LT.Insert();
+                        until MatDescr_LT.Next() = 0;
                     end;
-            end;
+                end;
+            ModelProp_PT.Type::Text:
+                begin
+                    if PropTextHead_LT.Get(ModelProp_PT.Value) then
+                        ModelProp_PT.Description := PropTextHead_LT.Description2;
+
+                    PropTextLine_LT.Reset();
+                    PropTextLine_LT.SetRange("Text Code", ModelProp_PT.Value);
+                    if PropTextLine_LT.Find('-') then begin
+                        NosLines_L := PropTextLine_LT.Count();
+                        if NextLineExists_L = 0 then
+                            StepWide_L := 10000
+                        else
+                            StepWide_L := Round((NextLineExists_L - ModelProp_PT."Line No.") / (NosLines_L + 1), 1.0, '<');
+
+                        LineNo_L := ModelProp_PT."Line No.";
+                        ModelProp_LT.Reset();
+                        repeat
+                            ModelProp_LT.Init();
+                            ModelProp_LT.TransferFields(ModelProp_PT);
+                            LineNo_L := LineNo_L + StepWide_L;
+                            ModelProp_LT."Line No." := LineNo_L;
+                            ModelProp_LT.Headline := false;
+                            ModelProp_LT.Description := PropTextLine_LT.Text2;
+                            ModelProp_LT."Description 2" := '';
+                            ModelProp_LT.Property := '';
+                            ModelProp_LT.Value := '';
+                            ModelProp_LT."Property Group" := '';
+                            ModelProp_LT."Property Group Description" := '';
+                            ModelProp_LT."Property Group Description 2" := '';
+                            ModelProp_LT."Property Class" := '';
+                            ModelProp_LT.Insert();
+                        until PropTextLine_LT.Next() = 0;
+                    end;
+                end;
         end;
     end;
 }

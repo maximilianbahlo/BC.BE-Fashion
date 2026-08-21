@@ -6,7 +6,6 @@ page 5138713 "BET FN Property Text Class"
 {
     AccessByPermission = tabledata "BET FN Property Definition" = R;
     ApplicationArea = All;
-    AutoSplitKey = true;
     Caption = 'Property Text Class';
     PageType = List;
     PopulateAllFields = true;
