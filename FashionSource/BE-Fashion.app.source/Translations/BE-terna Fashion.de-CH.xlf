@@ -1103,7 +1103,7 @@
         </trans-unit>
         <trans-unit id="Page 4214878299 - Action 3798568075 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View a list of ongoing purchase orders for the item.</source>
-          <target>Zeigt eine Liste laufender Bestellungen für den Artikel an</target>
+          <target state="translated">Zeigt eine Liste laufender Bestellungen für den Artikel an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page Visual Doc. Overview - Action PurchOrders - Property ToolTip</note>
         </trans-unit>
@@ -23512,14 +23512,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Method FieldLengthBinLevel - NamedType MaxNumberErr</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1329603135 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether to activate one item orders.</source>
-          <target>Gibt an, ob Ein-Artikel-Aufträge aktiviert werden sollen.</target>
+          <source>Specifies that one item orders will be separately picked in the one item warehouse pick. Otherwise, the one item orders will be picked together with the multi item orders in the multi order warehouse pick.</source>
+          <target state="translated">Gibt an, dass Ein-Artikel Aufträge separat kommissioniert werden in einer Ein-Artikel Kommissionierung. Andernfalls würden Ein-Artikel Aufträge zusammen mit Multiorder Aufträgen in der Multi Kommissionierung landen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Activate One Item Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1329603135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activate One Item Orders</source>
-          <target>Aktiviere Ein Artikel Aufträge</target>
+          <target state="translated">Aktiviere Ein-Artikel Aufträge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Activate One Item Orders - Property Caption</note>
         </trans-unit>
@@ -23530,14 +23530,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Date Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 428405193 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if "Fashion Warehouse Entry Posting" is used.</source>
-          <target>Gibt an, ob "Fashion Warehouse Post/buchen" verwendet wird.</target>
+          <source>Specifies whether the creation of bin entries is delayed in item posting processes. So the bin entries will be created after all item ledger entries are created. This is useful to avoid blocking in the warehouse entries.</source>
+          <target state="translated">Gibt an, ob die Erstellung von Lagerplatzposten im Artikelbuchungsprozess verzögert wird. Somit werden die Lagerplatzposten erst erstellt, nachdem alle Artikelposten einer Buchung errichtet wurden. Dies kann hilfreich sein, um Sperrverhalten in den Lagerplatzposten zu vermeiden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Fashion Whse. Entry Posting - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 428405193 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Fashion Whse. Entry Posting</source>
-          <target>Fashion Lagerplatzposten Buchung im Stapel am Ende der Buchungsfunktionen im Stapel</target>
+          <source>Delayed Bin Entry Creation</source>
+          <target state="translated">Nachgelagerte Lagerplatzpostenerstellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Fashion Whse. Entry Posting - Property Caption</note>
         </trans-unit>
@@ -23626,50 +23626,50 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Location Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3590946860 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Shipping Unit has to be scanned (if empty) or is preset if the process does not require to distinguish between different shipping units.</source>
-          <target>Gibt an, ob das Versandeinheit gescannt werden muss (wenn es leer ist) oder ist voreingestellt, wenn der Prozess keine Unterscheidung zwischen verschiedenen Versandeinheiten erfordert.</target>
+          <source>Specifies the default Shipping Unit if there are no different shipping units used in the Whse. Shipment Scanpage.</source>
+          <target state="translated">Gibt die Standard Versandeinheit vor, sofern keine anderen Versandeinheiten in Versandmaske verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Main ScanPage Default ShipUnit - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3590946860 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Main ScanPage Default Shipping Unit</source>
-          <target>Haupt-Scanmaske Vorgabe Versandeinheit</target>
+          <source>Default Shipping Unit</source>
+          <target state="translated">Vorgabe Versandeinheit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Main ScanPage Default ShipUnit - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2209961397 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Ident Nos. can be scanned.</source>
-          <target>Gibt an, ob Einzelidentnr. gescannt werden können.</target>
+          <source>Specifies if Ident Nos. can be scanned in the Whse. Shipment Scanpage.</source>
+          <target state="translated">Gibt an, ob Einzelidentnummern in der Versandmaske gescannt werden können.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Main ScanPage enable Ident No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2209961397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Main ScanPage enable Ident No.</source>
-          <target>Haupt-Scanmaske aktiviere Identnummern</target>
+          <source>Ident No.</source>
+          <target state="translated">Identnummern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Main ScanPage enable Ident No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3801809114 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Reference Nos. can be scanned.</source>
-          <target>Gibt an, ob Artikelreferenz-Nr. gescannt werden können.</target>
+          <source>Specifies if Reference Nos. can be scanned in the Whse. Shipment Scanpage.</source>
+          <target state="translated">Gibt an, ob Artikelreferenznummern in der Versandmaske gescannt werden können.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Main ScanPage enable Ref. No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3801809114 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Main ScanPage enable Reference No.</source>
-          <target>Haupt-Scanmaske aktiviere Artikelreferenz-Nr.</target>
+          <source>Reference No.</source>
+          <target state="translated">Referenznummern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Main ScanPage enable Ref. No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2659499389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Maximum Permitted Weight Deviation.</source>
-          <target>Gibt die maximal zulässige Gewichtsabweichung an.</target>
+          <source>Specifies the maximum permitted weight deviation (in %) between the calculated and actual weight.</source>
+          <target state="translated">Gibt die maximal zulässige Gewichtsabweichung (in %) zwischen berechnetem und gemessenem Gewicht an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Max.Permitted Weight Deviation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2659499389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Max.Permitted Weight Deviation %</source>
-          <target>Max. zulässige Gewichtsabw. %</target>
+          <source>Max. Weight Deviation</source>
+          <target state="translated">Maximale Gewichtsabweichung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Max.Permitted Weight Deviation - Property Caption</note>
         </trans-unit>
@@ -23680,38 +23680,38 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE 2 Ste Pick - max. Docs s. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1512320917 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the MDE Default Shipping Unit.</source>
-          <target>Gibt 'MDE Vorgabe Versandeinheit' an.</target>
+          <source>Specifies the default Shipping Unit for the MDE picking process.</source>
+          <target state="translated">Gibt die Standard Versandeinheit für den MDE-Kommissionierprozess an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Default Shipping Unit - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1512320917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Default Shipping Unit</source>
-          <target>MDE Vorgabe Versandeinheit</target>
+          <source>Default Shipping Unit</source>
+          <target state="translated">Vorgabe Versandeinheit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Default Shipping Unit - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1343236006 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies that a sound feedback should appear after scanning.</source>
-          <target>Gibt an, dass nach dem Scannen eine akustische Rückmeldung ausgegeben werden soll.</target>
+          <source>Specifies that a sound feedback is disabled during the MDE scan process.</source>
+          <target state="translated">Gibt an, dass akustische Rückmeldungen während des MDE-Scanprozesses deaktiviert sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Disable Sound Feedback - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1343236006 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Disable Sound Feedback</source>
-          <target>MDE Sound-Feedback deaktivieren</target>
+          <source>Disable Sound Feedback</source>
+          <target state="translated">Akustische Rückmeldungen deaktivieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Disable Sound Feedback - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3120215080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Errors during MDE Process as confirm message</source>
-          <target>Fehler während des MDE Scanprozesses als confirm anzeigen, um unbemerktes Bestätigen durch den Scan zu verhindern</target>
+          <source>Specifies that errors during the MDE process will be shown as a confirm message to avoid unnoticed error handling during the scan process.</source>
+          <target state="translated">Gibt an, ob Fehler während des MDE Scanprozesses als Rückfrage angezeigt werden, um unbemerktes Fehlverhalten durch den Scan zu verhindern.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Error as Confirm - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3120215080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Error as Confirm</source>
-          <target>MDE Fehler als confirm</target>
+          <source>Error as Confirm</source>
+          <target state="translated">Fehler mit Rückfrage</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Error as Confirm - Property Caption</note>
         </trans-unit>
@@ -23734,56 +23734,56 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Whs. Re. max. No. of Whse. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 72945416 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the MDE Warehouse Journal Batch Name.</source>
-          <target>Gibt den Stapelnamen des MDE Warehouse Journals an.</target>
+          <source>Specifies the Warehouse Journal Batch Name for take and place actions with the MDE.</source>
+          <target state="translated">Gibt den Logistik Buch.-Blattnamen für Entnahmen und Einlagerungen mit dem MDE an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Whse. J. Batch Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 72945416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Whse. J. Batch Name</source>
-          <target>MDE Logistik Buch.-Blatt Name</target>
+          <source>Whse. Journal Batch Name</source>
+          <target state="translated">Logistik Buch.-Blattname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Whse. J. Batch Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1338679865 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the MDE Warehouse Journal Template.</source>
-          <target>Gibt die Vorlage des MDE Warehouse. an.</target>
+          <source>Specifies the Warehouse Journal Template for take and place actions with the MDE.</source>
+          <target state="translated">Gibt die Logistik Buch.-Blattvorlage für Entnahmen und Einlagerungen mit dem MDE an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Whse. J. Template - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1338679865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Whse. J. Template</source>
-          <target>MDE Logistik Buch.-Blatt Vorlage</target>
+          <source>Whse. Journal Template</source>
+          <target state="translated">Logistik Buch.-Blattvorlage</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field MDE Whse. J. Template - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 4000569354 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Multi Order Maximum Number of Pos Warehouse.</source>
-          <target>Gibt 'Multi-Order Max. Anzahl Pos. im WA' an.</target>
+          <source>Specifies the maximum number of positions of Whse. Shipments that will be used in the multi order warehouse pick.</source>
+          <target state="translated">Gibt die maximale Anzahl an Warenausgangspositionen an, die bei der Multiorder Kommissionierung verwendet werden darf.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Mulit Order Max.No.Of.Pos.Whse - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 4000569354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mulit Order Max. No. Of. Positiones in Whse. Shipments</source>
-          <target>Multi Order:max. Anzahl Positionen im WA</target>
+          <source>Max. No. of Positions Whse. Shipments</source>
+          <target state="translated">Max. Anzahl Positionen Warenausgang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Mulit Order Max.No.Of.Pos.Whse - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1584715474 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Multi Order Maximum Number of Quantity Warehouse.</source>
-          <target>Gibt 'Multi-Order Max. Anzahl Menge im WA' an.</target>
+          <source>Specifies the maximum quantity in the warehouse shipments that will be used in the multi order warehouse pick.</source>
+          <target state="translated">Gibt die maximale Menge aus den Warenausgängen an, die bei der Multiorder Kommissionierung verwendet werden darf.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Mulit Order Max.No.Of.Qty.Whse - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1584715474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Mulit Order Max. No. Of. Quantity in Whse. Shipments</source>
-          <target>Multi Order:max. Anzahl Menge im WA</target>
+          <source>Max. Quantity Whse. Shipments</source>
+          <target state="translated">Maximalmenge Warenausgang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Mulit Order Max.No.Of.Qty.Whse - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2059705196 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of order per pick.</source>
-          <target>Gibt 'Anzahl Aufträge je Kommissionierung' an.</target>
+          <source>Specifies the number of one item sales orders that will be picked in one iteration.</source>
+          <target state="translated">Gibt die Anzahl der Ein-Artikel Aufträge an, die pro Durchlauf kommissioniert werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No. of. Order per Pick - Property ToolTip</note>
         </trans-unit>
@@ -23794,38 +23794,38 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No. of. Order per Pick - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 269484702 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of warehouse activity (multi).</source>
-          <target>Gibt 'Anzahl KOM-Belege (Ein-Multi)' an.</target>
+          <source>Specifies the number of warehouse activities for the multi warehouse pick.</source>
+          <target state="translated">Gibt die Anzahl der Kommissionierungen für die Multi Kommissionierung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No.of.Whse. Activity(Multi) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 269484702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No.of.Whse. Activity(Multi)</source>
-          <target>Anzahl KOM-Belege (Multi)</target>
+          <source>No. of. Whse. Activities</source>
+          <target state="translated">Anzahl Kommissionierbelege</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No.of.Whse. Activity(Multi) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2814154358 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of warehouse activity (one item).</source>
-          <target>Gibt 'Anzahl KOM-Belege (Ein Artikel)' an.</target>
+          <source>Specifies the number of warehouse activities for the one item warehouse pick.</source>
+          <target state="translated">Gibt die Anzahl der Kommissionierungen für die Ein-Artikel Kommissionierung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No.of.Whse. Activity(One Item) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2814154358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No.of.Whse. Activity(One Item)</source>
-          <target>Anzahl KOM-Belege (Ein Artikel)</target>
+          <source>No. of. Whse. Activities</source>
+          <target state="translated">Anzahl Kommissionierbelege</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No.of.Whse. Activity(One Item) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3315739043 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of warehouse activity (single).</source>
-          <target>Gibt 'Anzahl KOM-Belege (Einzel)' an.</target>
+          <source>Specifies the number of warehouse activities for the single warehouse pick.</source>
+          <target state="translated">Gibt die Anzahl der Kommissionierungen für die Einzel Kommissionierung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No.of.Whse. Activity(Single) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 3315739043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No.of.Whse. Activity(Single)</source>
-          <target>Anzahl KOM-Belege (Einzel)</target>
+          <source>No. of. Whse. Activities</source>
+          <target state="translated">Anzahl Kommissionierbelege</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field No.of.Whse. Activity(Single) - Property Caption</note>
         </trans-unit>
@@ -23836,50 +23836,50 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Phone Client Control Size - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 961536567 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Physical Inventory Warehouse Batch Name.</source>
-          <target>Gibt 'Inventur Log. Buchbl. Name' an.</target>
+          <source>Specifies the Warehouse Journal Batch Name for physical inventory recordings with the MDE.</source>
+          <target state="translated">Gibt den Logistik Buch.-Blattnamen für die Inventurerfassungen mit dem MDE an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Phys. Invt. W. B. Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 961536567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Phys. Invt. Whse. Jnl. Batch Name</source>
-          <target>Inventur Log. Buchbl. Name</target>
+          <source>Whse. Journal Batch Name</source>
+          <target state="translated">Logistik Buch.-Blattname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Phys. Invt. W. B. Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1839434301 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Physical Inventory Warehouse Template Name.</source>
-          <target>Gibt 'Inventur Log. Buchbl. Vorlagenname' an.</target>
+          <source>Specifies the Warehouse Journal Template for physical inventory recordings with the MDE.</source>
+          <target state="translated">Gibt die Logistik Buch.-Blattvorlage für die Inventurerfassungen am MDE an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Phys. Invt. W. T. Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1839434301 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Phys. Invt. Whse. Tmpl. Name</source>
-          <target>Inventur Log. Buchbl. Vorlagenname</target>
+          <source>Whse. Journal Template</source>
+          <target state="translated">Logistik Buch.-Blattvorlage</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Phys. Invt. W. T. Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2951802551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Play confirm sound on Main Scan Page, when Barcode was sucessfully processed</source>
-          <target>Bestätigungston in Versandmaske abspielen, wenn der gescannte Barcode erfolgreich verarbeitet wurde</target>
+          <source>Specifies that a confirm sound will be played on the Whse. Shipment Scanpage, when the scan was successfully processed.</source>
+          <target state="translated">Gibt an, dass ein Bestätigungston in der Versandmaske abgespielt wird, wenn der Scan erfolgreich verarbeitet wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Play Conf. Sound - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2951802551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Play Conf. Sound</source>
-          <target>Bestätigungston Scan Versandmaske</target>
+          <source>Confirmation Sound</source>
+          <target state="translated">Bestätigungston</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Play Conf. Sound - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2936357481 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Play sound in case of error scan in Main Scan Page</source>
-          <target>Fehlerton in Versandmaske abspielen, wenn der gescannte Barcode nicht erfolgreich verarbeitet werden konnte</target>
+          <source>Specifies that an error sound will be played on the Whse. Shipment Scanpage in case of an error scan.</source>
+          <target state="translated">Gibt an, dass ein Fehlerton in der Versandmaske abgespielt wird, wenn der Scan nicht erfolgreich verarbeitet wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Play Error Sound - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2936357481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Play Error Sound</source>
-          <target>Fehlerton Scan Versandmaske</target>
+          <source>Error Sound</source>
+          <target state="translated">Fehlerton</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Play Error Sound - Property Caption</note>
         </trans-unit>
@@ -23902,38 +23902,38 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Registering Date Type in Bin C - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 264410646 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Scan Code Weight.</source>
-          <target>Gibt 'Scan Code Gewicht' an.</target>
+          <source>Specifies the Scan Code that can be scanned in the Whse. Shipment Scanpage to enter the weight mode.</source>
+          <target state="translated">Gibt den Scancode an, der in der Versandmaske eingegeben werden kann, um in den Gewichtsmodus zu wechseln.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Scan Code Weight - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 264410646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Code Weight</source>
-          <target>Scan Code Gewicht</target>
+          <target state="translated">Scancode Gewicht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Scan Code Weight - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 4090098855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Default Label for Packages is automatically printed when a new package is created by the scanning process in the Whse. Shipment Scanpage (Main Scanpage).</source>
-          <target>Legt fest, ob das Standardetikett für Pakete automatisch gedruckt wird, wenn ein neues Paket durch den Scanvorgang auf der Wareneingang-Scanmaske erstellt wurde (Hauptscanpage).</target>
+          <source>Specifies if Default Label for Packages is automatically printed when a new package is created by the scanning process in the Whse. Shipment Scanpage.</source>
+          <target state="translated">Gibt an, ob das Standardetikett für Pakete automatisch gedruckt wird, wenn ein neues Paket durch den Scanvorgang in der Versandmaske erstellt wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field ShipScanPage Print Pack.DefLbl - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 4090098855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipment ScanPage print Package Default Label</source>
-          <target>Lieferung-Scanmaske drucke Standard Packet Etikettentyp</target>
+          <source>Print Package Default Label</source>
+          <target state="translated">Drucke Standardetikett für Pakete</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field ShipScanPage Print Pack.DefLbl - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1047262207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipment ScanPage automatically reselect the last open package if a Whse. Shipment is scanned. This is especially helpful if you reopen the scanpage to continue the work on a Whse. Shipment or you want to prevent the unintended creation of new packages if you do not have a bacode on your packages to reopen the latest open package for this Whse. Shipment.</source>
-          <target>Lieferung Scanmaske wählt automatisch das zuletzt geöffnete Paket erneut aus, wenn ein Wareneingang gescannt wird. Dies ist besonders hilfreich, wenn Sie die Scanmaske erneut öffnen, um die Arbeit an einem Wareneingang fortzusetzen, oder wenn Sie die unbeabsichtigte Erstellung neuer Pakete verhindern wollen, wenn Sie keinen Barcode auf Ihren Paketen haben, um das zuletzt geöffnete Paket für diesen Wareneingang.</target>
+          <source>Specifies that the last opened package will automatically be reselected if a Whse. Shipment is scanned. This is especially helpful if you reopen the Whse. Shipment Scanpage to continue the work on a Whse. Shipment or you want to prevent the unintended creation of new packages if you do not have a barcode on your packages to reopen the latest open package for this Whse. Shipment.</source>
+          <target state="translated">Gibt an, dass beim Warenausgangsscan automatisch das zuletzt geöffnete Paket erneut ausgewählt wird. Dies ist besonders hilfreich, wenn Sie die Versandmaske erneut öffnen, um die Arbeit an einem Warenausgang fortzusetzen oder wenn Sie die unbeabsichtigte Erstellung neuer Pakete verhindern wollen, falls Sie keinen Barcode auf Ihren Paketen haben, um das letzte Paket für diesen Warenausgang wieder zu öffnen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field ShipScanPage select open Pack. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1047262207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipment ScanPage automatically reselect the last open package if a Whse. Shipment is scanned</source>
-          <target>Lieferung Scanmaske wählt automatisch das zuletzt geöffnete Paket erneut aus, wenn eine Wareneingang Sendung gescannt wird</target>
+          <source>Reselect last open package</source>
+          <target state="translated">Letztes Paket wiederverwenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field ShipScanPage select open Pack. - Property Caption</note>
         </trans-unit>
@@ -23944,14 +23944,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Show Message or Error in Page - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1993031880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the value of the Skip Summarize Whse. Registered Document field.</source>
-          <target>Gibt an, ob die registrierten Lagerbelege nicht zusammengefasst werden sollen.</target>
-          <note from="Developer" annotates="general" priority="2">%</note>
+          <source>Specifies that every registered warehouse document will be created as a separate document and no summary of registered warehouse documents will be created.</source>
+          <target state="translated">Gibt an, dass jede registrierte Lageraktivität als separater registrierter Beleg errichtet wird und keine zusammengefasste registrierte Lageraktivität erstellt werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Skip SumWhseRegDocument - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1993031880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skip Summarize Whse. Registered Document</source>
-          <target>Reg. Lagerbelege überspringen</target>
+          <source>No Registered Whse. Document Summary</source>
+          <target state="translated">Keine zusammengefassten reg. Lageraktivitäten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Skip SumWhseRegDocument - Property Caption</note>
         </trans-unit>
@@ -23980,38 +23980,38 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Unique Bin Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2251224515 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Weight Shipment No. Weight Che.</source>
-          <target>Waage Versand Prozess - Keine Gewichtsprüfung</target>
+          <source>Specifies that no Weight Input is needed in the Whse. Shipment Scanpage.</source>
+          <target state="translated">Gibt an, dass keine Gewichtseingabe in der Versandmaske benötigt wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Weight Shipment No Weight Che. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2251224515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Weight Shipment non Weight Check</source>
-          <target>Waage Versand Prozess - Keine Gewichtsprüfung</target>
+          <source>No Weight Check</source>
+          <target state="translated">Keine Gewichtsprüfung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Weight Shipment No Weight Che. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 4292633052 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Warehouse Correction Journal Batch Name.</source>
-          <target>Gibt 'Lagerkorrektur Buch.-Blattname' an.</target>
+          <source>Specifies the Warehouse Correction Journal Batch Name for the automatic bin posting after item posting from the item journal line or logistic corrections.</source>
+          <target state="translated">Gibt den Logistik Buch.-Blattnamen an, der für die Lagerkorrektur und die automatische Lagerplatzbuchung nach der Artikelbuchung verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Whse. Cor. J. Batch Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 4292633052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Whse. J. Batch Name</source>
-          <target>MDE Logistik Buch.-Blatt Name</target>
+          <source>Whse. Journal Batch Name</source>
+          <target state="translated">Logistik Buch.-Blattname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Whse. Cor. J. Batch Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2941691725 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Warehouse Correction Journal Template.</source>
-          <target>Gibt 'Lagerkorrektur Buch.-Blattvorlage' an.</target>
+          <source>Specifies the Warehouse Correction Journal Template for the automatic bin posting after item posting from the item journal line or logistic corrections.</source>
+          <target state="translated">Gibt die Logistik Buch.-Blattvorlage an, der für die Lagerkorrektur und die automatische Lagerplatzbuchung nach der Artikelbuchung verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Whse. Cor. J. Template - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 2941691725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Whse. Correction J. Template</source>
-          <target>Lagerkorrektur Buch.-Blatt Vorlage</target>
+          <source>Whse. Journal Template</source>
+          <target state="translated">Logistik Buch.-Blattvorlage</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Whse. Cor. J. Template - Property Caption</note>
         </trans-unit>
@@ -91805,7 +91805,7 @@
         </trans-unit>
         <trans-unit id="Table 2317011906 - Field 551913019 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Single Order,Multi Order,One Item Order,,,,,,,Total</source>
-          <target>Einzelauftrag,Multi Auftrag,Ein Artikel Auftrag,,,,,,,Gesamt</target>
+          <target state="translated">Einzelauftrag,Multi Auftrag,Ein-Artikel Auftrag,,,,,,,Gesamt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Control Line - Field Picking Type - Property OptionCaption</note>
         </trans-unit>
@@ -91991,7 +91991,7 @@
         </trans-unit>
         <trans-unit id="Table 3711838504 - Field 1921283983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Whse.OneItem Picks (assigned)</source>
-          <target>Kommissionierungen Ein Artikel (zugewiesen)</target>
+          <target state="translated">Kommissionierungen Ein-Artikel (zugewiesen)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Cue - Field Whse.OneItem Picks (assigned) - Property Caption</note>
         </trans-unit>
@@ -92003,7 +92003,7 @@
         </trans-unit>
         <trans-unit id="Table 3711838504 - Field 1527828608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Whse.OneItemPicks (unsigned)</source>
-          <target>Kommissionierungen Ein Artikel (nicht zugewiesen)</target>
+          <target state="translated">Kommissionierungen Ein-Artikel (nicht zugewiesen)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Cue - Field Whse.OneItemPicks (unsigned) - Property Caption</note>
         </trans-unit>
@@ -92597,7 +92597,7 @@
         </trans-unit>
         <trans-unit id="Table 1070760040 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source> ,Put-away from Receipt,Free Put-away,Free Take,Picking,Phys. Inventory,,,Removal,,Warehouse Correction,,Scan Whse. Receipt,Multi Picking,One Item Picking</source>
-          <target> ,Einlagerung aus WE,Freie Einlagerung,Freie Entnahme,Kommissionierung,Inventur,,,Bruch,,Lagerkorrektur,,Scann Wareneingang,Multi Kommissionierung,Ein Artikel Kommissionierung</target>
+          <target state="translated"> ,Einlagerung aus WE,Freie Einlagerung,Freie Entnahme,Kommissionierung,Inventur,,,Bruch,,Lagerkorrektur,,Scann Wareneingang,Multi Kommissionierung,Ein-Artikel Kommissionierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Process - Field Type - Property OptionCaption</note>
         </trans-unit>
@@ -94868,6 +94868,12 @@
           <target>Modelleigenschaften</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Property - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 35735285 - NamedType 2414513552" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No headline found above this line. Please add a headline first.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Property - NamedType NoHeadlineFoundErr</note>
         </trans-unit>
         <trans-unit id="Table 35735285 - Method 804474859 - NamedType 3435470116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rename not allowed.</source>
@@ -113939,7 +113945,7 @@
         </trans-unit>
         <trans-unit id="Table 3891975079 - Field 1878130204 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multi Order,One Item Order</source>
-          <target>Multi Auftrag,Ein Artikel Auftrag</target>
+          <target state="translated">Multi Auftrag,Ein-Artikel Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Carriage Header - Field Type - Property OptionCaption</note>
         </trans-unit>
@@ -156833,97 +156839,97 @@
         </trans-unit>
         <trans-unit id="Table 3581987987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shop Classes Assigned</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialklassen zugeordnet</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 2031888843" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeilen berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType CalculateLinesTxt</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 2769099790" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do You want to refill table %1 for\ \ %2 \ \ before calculation?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Möchten Sie die Tabelle %1 für\ \ %2 \ \ vor der Berechnung neu befüllen?</target>
           <note from="Developer" annotates="general" priority="2">%1, %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType RefillTable2Qst</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 1908777700" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do You want to refill table %1 before calculation?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Möchten Sie die Tabelle %1 vor der Berechnung neu befüllen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType RefillTableQst</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Method 1460827864 - NamedType 918378481" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1: %2</source>
-          <target state="needs-translation"/>
+          <target state="translated">%1: %2</target>
           <note from="Developer" annotates="general" priority="2">%1, %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Method CalcTurnoverDistribution - NamedType TextLbl</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 1037119892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Artikelkategoriencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 1037119892 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Code</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelkategoriencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 870702173 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Item Category Description.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Artikelkategorienbeschreibung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Description - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 870702173 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Category Description</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelkategorienbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Item Category Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 1867681923 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the location is active.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob der Lagerort aktiv ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Active - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 1867681923 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Active</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort aktiv</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Active - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Location Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Lagerortcode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 2161572060 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Code</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerortcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 2381808730 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Turnover</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerortumsatz</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Location Turnover - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 244220465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Shop Class Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Filialklassencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Shop Class Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3581987987 - Field 244220465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shop Class Code</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialklassencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Shop Class Assigned - Field Shop Class Code - Property Caption</note>
         </trans-unit>
@@ -170561,7 +170567,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1772030025 - NamedType 3618771218" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item number not found. Please specify a item.</source>
-          <target>Artikelnr. wurde nicht gefunden. Bitte ein Artikel angeben.</target>
+          <target state="translated">Artikelnr. wurde nicht gefunden. Bitte einen Artikel angeben.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Generic Matrix Mgt - NamedType ItemNoisEmptyErr</note>
         </trans-unit>
@@ -179123,7 +179129,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3944794171 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please Scan Items first!</source>
-          <target>Bitte scannen Sie zuerst ein Artikel!</target>
+          <target state="translated">Bitte scannen Sie zuerst einen Artikel!</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPhysInvRecording - NamedType NotScannedErr</note>
         </trans-unit>
@@ -179135,7 +179141,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2992365329 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please Scan Items first!</source>
-          <target>Bitte scannen Sie zuerst ein Artikel!</target>
+          <target state="translated">Bitte scannen Sie zuerst einen Artikel!</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPurchaseHeaderReturnOrder - NamedType NotScannedErr</note>
         </trans-unit>
@@ -179153,7 +179159,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2665389597 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please Scan Items first!</source>
-          <target>Bitte scannen Sie zuerst ein Artikel!</target>
+          <target state="translated">Bitte scannen Sie zuerst einen Artikel!</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferHeader - NamedType NotScannedErr</note>
         </trans-unit>
@@ -179177,7 +179183,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3580422204 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please Scan Items first!</source>
-          <target>Bitte scannen Sie zuerst ein Artikel!</target>
+          <target state="translated">Bitte scannen Sie zuerst einen Artikel!</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferReceipt - NamedType NotScannedErr</note>
         </trans-unit>
@@ -179189,7 +179195,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2969698362 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please Scan Items first!</source>
-          <target>Bitte scannen Sie zuerst ein Artikel!</target>
+          <target state="translated">Bitte scannen Sie zuerst einen Artikel!</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocWarehouseReceipt - NamedType NotScannedErr</note>
         </trans-unit>
@@ -179669,13 +179675,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 765400692 - Method 3952489118 - NamedType 464852709" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cannot transfer %1 record(s) from %2 to %3. Field "%4" exceeds max length %5 for these keys: %6</source>
-          <target state="needs-translation"/>
+          <target state="translated">%1 Datensätze können nicht von %2 nach %3 übertragen werden. Das Feld "%4" überschreitet die maximale Länge von %5 für diesen Schlüssel: %6.</target>
           <note from="Developer" annotates="general" priority="2">%1=count,%2=source table,%3=target table,%4=field caption,%5=max length,%6=list of keys</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Upgrade Management - Method TransferShopClassAssgdToNewTable - NamedType TooLongLocationCodeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 765400692 - Method 3952489118 - NamedType 1944123090" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1|%2</source>
-          <target state="needs-translation"/>
+          <target state="translated">%1|%2</target>
           <note from="Developer" annotates="general" priority="2">%1=Location Code,%2=Item Category Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Upgrade Management - Method TransferShopClassAssgdToNewTable - NamedType KeyTokenLbl</note>
         </trans-unit>
@@ -183363,18 +183369,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Warehouse Correction - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 4292633052 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Correction Journal Batch Name</source>
-          <target>Gibt 'Lagerkorrektur Buch.-Blattname' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Whse. Cor. J. Batch Name - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 2941691725 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Warehouse Correction Journal Template</source>
-          <target>Gibt 'Lagerkorrektur Buch.-Blattvorlage' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Whse. Cor. J. Template - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2227637354 - Control 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. Series</source>
           <target>Nummernserie</target>
@@ -183388,34 +183382,52 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Phone MDE Setups - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2227637354 - Control 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Inventory</source>
+          <source>Physical Inventory</source>
           <target state="translated">Inventur</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Inventory - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 72945416 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Warehouse Journal Batch Name</source>
-          <target>MDE Buch.-Blattname</target>
+        <trans-unit id="Page 2227637354 - Control 2572552670 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control MDE Whse. J. Batch Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control MDE General - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 1338679865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Warehouse Journal Template</source>
-          <target>MDE Buch.-Blattvorlagennam</target>
+        <trans-unit id="Page 2227637354 - Control 1809198981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Take and Place</source>
+          <target state="translated">Entnahme und Einlagerung</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control MDE Whse. J. Template - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Take and Place - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 961536567 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Physical Inventory Warehouse Batch Name</source>
-          <target>Inventur Log. Buchbl. Name</target>
+        <trans-unit id="Page 2227637354 - Control 3917681961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment</source>
+          <target state="translated">Versand</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Phys. Invt. W. B. Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Weight / Shipment - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 1839434301 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Physical Inventory Warehouse Template Name</source>
-          <target>Inventur Log. Buchbl. Vorlagenname</target>
+        <trans-unit id="Page 2227637354 - Control 3820220526 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Package</source>
+          <target state="translated">Paket</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Phys. Invt. W. T. Name - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Package - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2227637354 - Control 3057561964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scale</source>
+          <target state="translated">Waage</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Scale - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2227637354 - Control 2506660018 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Shipment General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2227637354 - Control 2539915386 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse Pick</source>
+          <target state="translated">Kommissionierung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Whse. Pick - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2227637354 - Control 3990454563 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Multi</source>
@@ -183423,89 +183435,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Multi - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 4000569354 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Multi Order Maximum No. of Pos. Warehouse</source>
-          <target>Multi-Order Max. Anzahl Pos. im WA</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Mulit Order Max.No.Of.Pos.Whse - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 1584715474 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Multi Order Maximum No. of Quantity Warehouse</source>
-          <target>Multi-Order Max. Anzahl Menge im WA</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Mulit Order Max.No.Of.Qty.Whse - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 269484702 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No. of Warehouse Activity</source>
-          <target>Anzahl KOM-Belege (Multi)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control No.of.Whse. Activity(Multi) - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2227637354 - Control 2204563289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>One Item Order</source>
-          <target>Ein Artikel Auftrag</target>
+          <source>One Item</source>
+          <target state="translated">Ein-Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control One Item Order - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 1329603135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Activate One Item Orders</source>
-          <target>Aktiviere Ein Artikel Aufträge</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Activate One Item Orders - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 2059705196 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No. of Order per Pick</source>
-          <target>Anzahl Aufträge je Kommissionierung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control No. of. Order per Pick - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 2814154358 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No. of Warehouse Activities (One Item)</source>
-          <target>Anzahl KOM-Belege (Ein Artikel)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control No.of.Whse. Activity(One Item) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2227637354 - Control 1466290454 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Single</source>
           <target>Einzel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Single - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 1512320917 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>MDE Default Shipping Unit</source>
-          <target>MDE Vorgabe Versandeinheit</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control MDE Default Shipping Unit - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 3315739043 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No. of Warehouse Activity (Single)</source>
-          <target>Anzahl KOM-Belege (Einzel)</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control No.of.Whse. Activity(Single) - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 3917681961 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Weight / Shipment</source>
-          <target>Waage / Versand</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Weight / Shipment - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 2659499389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Max. Permitted Weight Deviation</source>
-          <target>Max. zulässige Gewichtsabw.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Max.Permitted Weight Deviation - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 264410646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Scan Code Weight</source>
-          <target>Scan Code Gewicht</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Scan Code Weight - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2227637354 - Control 2251224515 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Weight Shipment No. Weight Che.</source>
-          <target>Waage Versand Prozess - Keine Gewichtsprüfung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Weight Shipment No Weight Che. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 463509775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-terna Fashion Contact Information</source>
@@ -196204,8 +196144,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Error Codes - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3669178919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Error Codes Assgined Archive</source>
-          <target>EDI Fehlercodes zugeordnet Archiv</target>
+          <source>EDI Error Codes Assigned Archive</source>
+          <target state="translated">EDI Fehlercodes zugeordnet Archiv</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Error Codes  Arch - Property Caption</note>
         </trans-unit>
@@ -198543,6 +198484,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key IS - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2094884389 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Export - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 4217330707 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Export Archive - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2300924630 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2287133300 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import Archive - Property InstructionalText</note>
+        </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please enter the Blob shared access token. The token is generated on azure and needs the following permissions: Read, Add, Create, Write, Delete and List.</source>
           <target>Bitte Shared Access Signature eingeben. Die Shared Access Signatur braucht die folgenden Berechtigungen: Lesezugriff, Hinzufügen, Erstellen, Schreiben, Löschen und Liste.</target>
@@ -198584,6 +198549,30 @@
           <target>Az Shared Key Test</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test IS - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2160226828 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Exp. Archive Test - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 1935918791 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Export Test - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 2307936211 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Imp. Archive Test - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 1224846736 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>container or container/subfolder</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">Example format for an Azure Blob Storage container with an optional subfolder.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS StgCnt. Import Test - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>General</source>
@@ -219891,6 +219880,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Location Attribute - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2263383456 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location Details</source>
+          <target state="translated">Lagerortdetails</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Location Details - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2263383456 - Control 4105281732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Location Details - Control GroupName - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3404219339 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Group</source>
           <target>Lagerortgruppen</target>
@@ -222491,7 +222492,7 @@
         </trans-unit>
         <trans-unit id="Page 607840967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>MDE One Item Whse. Activities</source>
-          <target>MDE Ein Artikel Kommissionierungen</target>
+          <target state="translated">MDE Ein-Artikel Kommissionierungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE One Item WhseActivs - Property Caption</note>
         </trans-unit>
@@ -222899,7 +222900,7 @@
         </trans-unit>
         <trans-unit id="Page 1796352413 - Control 387604892 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the picture for container. Only for Multi Orders or One Item Orders.</source>
-          <target>Gibt die aktuelle "Behälterfarbe" an. Nur bei Multi Aufträge oder Ein Artikel Aufträgen.</target>
+          <target state="translated">Gibt die aktuelle "Behälterfarbe" an. Nur bei Multi Aufträgen oder Ein-Artikel Aufträgen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Package Statistic - Control PictureForContainer - Property ToolTip</note>
         </trans-unit>
@@ -223805,7 +223806,7 @@
         </trans-unit>
         <trans-unit id="Page 629333771 - NamedType 182367939" size-unit="char" translate="yes" xml:space="preserve">
           <source/>
-          <target/>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Picking Stats Info - NamedType EmptyLineLbl</note>
         </trans-unit>
@@ -225281,7 +225282,7 @@
         </trans-unit>
         <trans-unit id="Page 1945197519 - Control 3614269002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Item</source>
-          <target>Ein Artikel</target>
+          <target state="translated">Ein-Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - Control Ein Artikel - Property Caption</note>
         </trans-unit>
@@ -225311,7 +225312,7 @@
         </trans-unit>
         <trans-unit id="Page 1945197519 - Action 4217490251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Item</source>
-          <target>Ein Artikel</target>
+          <target state="translated">Ein-Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - Action One Item - Property Caption</note>
         </trans-unit>
@@ -225347,7 +225348,7 @@
         </trans-unit>
         <trans-unit id="Page 1945197519 - Control 3348424911 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Item</source>
-          <target>Ein Artikel</target>
+          <target state="translated">Ein-Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - Control MDEOneItem - Property Caption</note>
         </trans-unit>
@@ -225383,7 +225384,7 @@
         </trans-unit>
         <trans-unit id="Page 1945197519 - Action 1501109059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Item</source>
-          <target>Ein Artikel</target>
+          <target state="translated">Ein-Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Whse Pick Activs - Action MDE Picking One Item Orders - Property Caption</note>
         </trans-unit>
@@ -254357,7 +254358,7 @@
         </trans-unit>
         <trans-unit id="Page 99457761 - Control 952536585 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> - Repack One Item Orders</source>
-          <target> - Umpacken Ein Artikel Aufträge</target>
+          <target state="translated"> - Umpacken Ein-Artikel Aufträge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage - Control  - Repack One Item Orders - Property Caption</note>
         </trans-unit>
@@ -254501,13 +254502,13 @@
         </trans-unit>
         <trans-unit id="Page 99457761 - Action 3625053536 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Repack One Item Orders.</source>
-          <target>Umpacken Ein Artikel Aufträge</target>
+          <target state="translated">Umpacken Ein-Artikel Aufträge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage - Action Repack &amp;One Item Orders - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 99457761 - Action 3625053536 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Repack One Item Orders</source>
-          <target>Umpacken Ein Artikel Aufträge</target>
+          <target state="translated">Umpacken Ein-Artikel Aufträge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage - Action Repack &amp;One Item Orders - Property Caption</note>
         </trans-unit>
@@ -254667,23 +254668,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckCreateReservationEntry - NamedType SrcLnNotFoundErr</note>
         </trans-unit>
-        <trans-unit id="Page 525245755 - Method 4212611452 - NamedType 1923682039" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No Ship. Line for %2 %1</source>
-          <target>Keine WA-Zeile für %2 %1</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckEanQty - NamedType NoShipLineTxt</note>
-        </trans-unit>
-        <trans-unit id="Page 525245755 - Method 4212611452 - NamedType 2191469785" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Qty. exceeded %1 (max. %2) EAN %3</source>
-          <target>Menge überschritten %1 (max. %2) EAN %3.</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckEanQty - NamedType QtyExceededTxt</note>
-        </trans-unit>
         <trans-unit id="Page 525245755 - Method 1090240607 - NamedType 908974354" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size %1 not found</source>
           <target>Größe %1 nicht gefunden</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckGetSize - NamedType SizeNotFoundTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Method 3706501650 - NamedType 1923682039" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Ship. Line for %2 %1</source>
+          <target state="translated">Keine Lieferzeile für %2 %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckGTINQty - NamedType NoShipLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Method 3706501650 - NamedType 2191469785" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. exceeded %1 (max. %2) GTIN %3</source>
+          <target state="translated">Menge überschritten %1 (max. %2) GTIN %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckGTINQty - NamedType QtyExceededTxt</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Method 2909245308 - NamedType 1923682039" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Ship. Line for %2 %1</source>
@@ -257405,7 +257406,7 @@
         </trans-unit>
         <trans-unit id="Page 2728787861 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Page Repack One Item Order</source>
-          <target>Scan Umpacken Ein Artikel Aufträge</target>
+          <target state="translated">Scan Umpacken Ein-Artikel Aufträge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scnp Repack One ItemOrd - Property Caption</note>
         </trans-unit>
@@ -258335,25 +258336,25 @@
         </trans-unit>
         <trans-unit id="Page 3581987987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shop Classes Assigned</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialklassen zugeordnet</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3581987987 - Action 2305133150 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recalculate Shop Classes</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialklassen neu berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Action CalcOverall - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3581987987 - Action 2305133150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recalculate Shop Classes</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filialklassen neu berechnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Action CalcOverall - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3581987987 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verarbeitung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Shop Class Assigned - Action Category_Process - Property Caption</note>
         </trans-unit>
@@ -284507,13 +284508,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1384723794 - Control 1412373714 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
           <source>Specifies whether Scan fields are shown.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Scanfelder angezeigt werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Show Scan Fields - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1384723794 - Control 1412373714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
           <source>Show Scan Fields</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanfelder einblenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Show Scan Fields - Property Caption</note>
         </trans-unit>
@@ -285016,8 +285017,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Job Queue Entry Crd Ext - Control BET FN Notify On Success - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Action 2628490721 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Opening Times</source>
-          <target>Öffnungszeiten</target>
+          <source>View or edit the location's opening times that help to specify the accessibility of the shop.</source>
+          <target state="translated">Zeigt oder bearbeitet die Öffnungszeiten des Lagerortes, um die Erreichbarkeit des Ladengeschäfts zu bestimmen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN &amp;Opening Times - Property ToolTip</note>
         </trans-unit>
@@ -285028,8 +285029,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN &amp;Opening Times - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Action 95378322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Actions</source>
-          <target>Aktionen</target>
+          <source>View or edit the location's campaigns and define their starting and ending dates.</source>
+          <target state="translated">Zeigt oder bearbeitet Informationen über die Kampagnen des Lagerortes und bestimmt deren Start- und Enddatum.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Actions - Property ToolTip</note>
         </trans-unit>
@@ -285064,8 +285065,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Location Attribute Categories - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Action 2274898573 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Replenishment</source>
-          <target>Beschaffung</target>
+          <source>View or edit the location's replenishment settings that help to specify whether the shop's items should be replenished.</source>
+          <target state="translated">Zeigt oder bearbeitet die Nachsortiereinstellungen des Lagerortes, um festzustellen, ob die Artikel des Ladengeschäfts nachsortiert werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Replenishment - Property ToolTip</note>
         </trans-unit>
@@ -285076,8 +285077,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Replenishment - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Action 261163473 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Sales Areas</source>
-          <target>Verkaufsflächen</target>
+          <source>View or edit the location's sales areas that help to specify the areas of the shop.</source>
+          <target state="translated">Zeigt oder bearbeitet die Verkaufsflächen des Lagerortes, um die Flächennutzung des Ladengeschäfts zu bestimmen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Sales Areas - Property ToolTip</note>
         </trans-unit>
@@ -285088,8 +285089,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Sales Areas - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Action 1459422555 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Shop Classes</source>
-          <target>Filialklassen</target>
+          <source>View or edit the location's shop classes per item category that help to specify the classification of goods.</source>
+          <target state="translated">Zeigt oder bearbeitet die Filialklassen pro Artikelkategorie des Lagerortes, was die Klassifizierung der Waren unterstützt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Shop Classification - Property ToolTip</note>
         </trans-unit>
@@ -285099,23 +285100,149 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Shop Classification - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 117673333 - Control 2300175739 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Specifies the County.</source>
-          <target>Gibt 'Absender Bundesregion' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN County - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 117673333 - Control 2968594238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>Availability</source>
-          <target>Verfügbarkeit</target>
+          <source>FN Availability</source>
+          <target state="translated">FN Verfügbarkeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN BE.Logistik - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 636382170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Zone Group Inventory</source>
+          <target state="translated">Zonengruppe Bestand</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Available Invt Zn Gr - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 3406483286 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Location Groups</source>
+          <target state="translated">Lagerortgruppen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Location Groups - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 1563302754 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Assembly Order Ingredient</source>
+          <target state="translated">Montage Zutat</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Avail Loc Gr Ingred - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 1728441101 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Production Order Model</source>
+          <target state="translated">Produktion Modell</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Avail Loc Gr Prod Model - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 49585496 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Sales Order Matrix</source>
+          <target state="translated">Verkaufsmatrix</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Avail Loc Gr Sales Ord - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 2038186905 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Production Order Ingredient</source>
+          <target state="translated">Produktion Zutat</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Avail LocGr Prod Ingred - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 229034118 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Inventory</source>
+          <target state="translated">Bestand</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Available Loc Gr Invt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 2532283150 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Assembly Order Model</source>
+          <target state="translated">Montage Modell</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Available Loc Gr Mdl - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 1493853805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Purchase</source>
+          <target state="translated">Einkauf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Available Loc Gr Purch - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 81733401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Sales</source>
+          <target state="translated">Verkauf</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Available Loc Gr Sales - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
           <source>BE-terna Fashion</source>
           <target>BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN BeFashion - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 1142205537 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Allow Item Shipment</source>
+          <target state="translated">Erlaube Artikellieferung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Allow Item Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 3228670844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Purchase Credit Memo</source>
+          <target state="translated">Einkaufsgutschrift</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Allow PurchCrM ItemShpt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 4054393695 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Purchase Invoice</source>
+          <target state="translated">Einkaufsrechnung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Allow PurchInv ItemShpt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 906974472 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Sales Credit Memo</source>
+          <target state="translated">Verkaufsgutschrift</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Allow SalesCrM ItemShpt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 3423372595 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Sales Invoice</source>
+          <target state="translated">Verkaufsrechnung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Allow SalesInv ItemShpt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 3066249847 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 1368129170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Location Type</source>
+          <target state="translated">Lagerortart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Location Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 126909327 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Merchandise Management</source>
+          <target state="translated">Warensteuerung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Merchandise Management - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 2601432293 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Pricing</source>
+          <target state="translated">Preisgestaltung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Pricing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 3088870457 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Transfer Adjustment</source>
+          <target state="translated">Umlagerungsausgleich</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Transfer Adjustment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 472367866 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Warehouse</source>
+          <target state="translated">Logistik</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Warehouse - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 1056348814 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>FN Modules</source>
+          <target state="translated">FN Module</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Modules - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Control 206675837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
           <source>EDI</source>
@@ -285134,6 +285261,18 @@
           <target>Lagerortattribut</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Location Attribute - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 752385840 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Others</source>
+          <target state="translated">Sonstige</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Others - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3707506703 - Action 2768190123 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
+          <source>Location Attributes</source>
+          <target state="translated">Lagerortattribute</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Action BET FN Location Attributes - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3707506703 - Action 2486691424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
           <source>View or edit the location's attributes that help to describe the location.</source>
@@ -285184,8 +285323,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Action BET FN Location Attribute Categories - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3707506703 - Action 1459422555 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Shop Classes</source>
-          <target>Filialklassen</target>
+          <source>View or edit the location's shop classes per item category that help to specify the classification of goods.</source>
+          <target state="translated">Zeigt oder bearbeitet die Filialklassen pro Artikelkategorie des Lagerortes, was die Klassifizierung der Waren unterstützt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Action BET FN Shop Classification - Property ToolTip</note>
         </trans-unit>
@@ -285195,47 +285334,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Action BET FN Shop Classification - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3707506703 - Control 3524973415 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies the Address.</source>
-          <target>Gibt 'Absender Adresse' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN Address - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3707506703 - Control 3399657545 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies the Address 2.</source>
-          <target>Gibt 'Absender Adresse 2' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN Address 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3707506703 - Control 4210907582 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies if the location is an advice location.</source>
-          <target>Gibt an, ob der Lagerort ein Avislagerort ist.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN Advice Location - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3707506703 - Control 2531180512 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies the City.</source>
-          <target>Gibt 'Ort' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN City - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3707506703 - Control 237959675 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies the Country/Region Code.</source>
-          <target>Gibt 'EU-Länder-/Regionscode' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN Country/Region Code - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="PageExtension 3707506703 - Control 334548706 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies the Name 2.</source>
-          <target>Gibt 'Absender Name 2' an.</target>
+          <source>Specifies the name 2 of the location.</source>
+          <target state="translated">Gibt den erweiterten Namen des Lagerortes an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN Name 2 - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3707506703 - Control 3007913578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
-          <source>Specifies the Post Code.</source>
-          <target>Gibt 'Absender PLZ-Code' an.</target>
+        <trans-unit id="PageExtension 3707506703 - View 2990628674 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
+          <source>Main Warehouses</source>
+          <target state="translated">Zentralläger</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - Control BET FN Post Code - Property ToolTip</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - View BET FN Main Warehouses - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3707506703 - View 2796980936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 105083977">
+          <source>Shops</source>
+          <target state="translated">Ladengeschäfte</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location List Ext - View BET FN Shops - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 3987768931 - Action 3859009727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3637581363">
           <source>Prepare to count inventory by creating a recording document to capture the quantities.</source>
@@ -296698,8 +296813,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Avail Loc Gr Prod Model - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2788112969 - Field 49585496 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Specifies the Location Group that is used to calculate the sales order quantities.</source>
-          <target>Gibt die Lagerortgruppe an, die zum Berechnen der Verkaufsauftragsmengen verwendet wird.</target>
+          <source>Specifies the Location Group that is used to extend the locations shown in the sales matrix. Otherwise only the location of the current sales order line is shown.</source>
+          <target state="translated">Gibt die Lagerortgruppe an, die zum Erweitern der Lagerorte verwendet wird, welche in der Verkaufsmatrix dargestellt werden sollen. Andernfalls würde nur der Lagerort der aktuellen Verkaufsauftragszeile abgebildet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Avail Loc Gr Sales Ord - Property ToolTip</note>
         </trans-unit>
@@ -296951,7 +297066,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2788112969 - Field 1018318797 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Location Category Code</source>
-          <target>&gt;Lagerortkategorie Code</target>
+          <target state="translated">Lagerortkategorie Code</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Location Category Code - Property Caption</note>
         </trans-unit>
@@ -300563,7 +300678,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 3684843598 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>Single Order,Multi Order,One Item Order</source>
-          <target>Einzelauftrag,Multi Auftrag,Ein Artikel Auftrag</target>
+          <target state="translated">Einzelauftrag,Multi Auftrag,Ein-Artikel Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Picking Type - Property OptionCaption</note>
         </trans-unit>
@@ -306671,7 +306786,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3713812637 - Field 3684843598 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3202955982">
           <source>Single Order,Multi Order,One Item Order</source>
-          <target>Einzelauftrag,Multi Auftrag,Ein Artikel Auftrag</target>
+          <target state="translated">Einzelauftrag,Multi Auftrag,Ein-Artikel Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Regd Whse Actl Hdr Ext - Field BET FN Picking Type - Property OptionCaption</note>
         </trans-unit>
@@ -317057,7 +317172,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3372701684 - Field 3684843598 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809570257">
           <source>Single Order,Multi Order,One Order Item</source>
-          <target>Einzelauftrag,Multi Auftrag,Ein Artikel Auftrag</target>
+          <target state="translated">Einzelauftrag,Multi Auftrag,Ein-Artikel Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Activ Hdr Ext - Field BET FN Picking Type - Property OptionCaption</note>
         </trans-unit>
@@ -318743,7 +318858,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 988468914 - Field 3684843598 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
           <source>Single Order,Multi Order,One Item Order</source>
-          <target>Einzelauftrag,Multi Auftrag,Ein Artikel Auftrag</target>
+          <target state="translated">Einzelauftrag,Multi Auftrag,Ein-Artikel Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Picking Type - Property OptionCaption</note>
         </trans-unit>
@@ -321491,7 +321606,7 @@
         </trans-unit>
         <trans-unit id="Enum 343450792 - EnumValue 2628063652 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Item Picking</source>
-          <target>Ein Artikel Kommissionierung</target>
+          <target state="translated">Ein-Artikel Kommissionierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN MDE Process Type - EnumValue One Item Picking - Property Caption</note>
         </trans-unit>
@@ -321881,7 +321996,7 @@
         </trans-unit>
         <trans-unit id="Enum 3684843598 - EnumValue 2204563289 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>One Item Order</source>
-          <target>Ein Artikel Auftrag</target>
+          <target state="translated">Ein-Artikel Auftrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Picking Type - EnumValue One Item Order - Property Caption</note>
         </trans-unit>

@@ -94869,6 +94869,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Property - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 35735285 - NamedType 2414513552" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No headline found above this line. Please add a headline first.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Model Property - NamedType NoHeadlineFoundErr</note>
+        </trans-unit>
         <trans-unit id="Table 35735285 - Method 804474859 - NamedType 3435470116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rename not allowed.</source>
           <target>Umbenennen nicht erlaubt.</target>
@@ -196138,8 +196144,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Error Codes - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3669178919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>EDI Error Codes Assgined Archive</source>
-          <target>EDI Fehlercodes zugeordnet Archiv</target>
+          <source>EDI Error Codes Assigned Archive</source>
+          <target state="translated">EDI Fehlercodes zugeordnet Archiv</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Error Codes  Arch - Property Caption</note>
         </trans-unit>
@@ -223799,7 +223806,7 @@
         </trans-unit>
         <trans-unit id="Page 629333771 - NamedType 182367939" size-unit="char" translate="yes" xml:space="preserve">
           <source/>
-          <target state="needs-translation"></target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Picking Stats Info - NamedType EmptyLineLbl</note>
         </trans-unit>
@@ -254661,23 +254668,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckCreateReservationEntry - NamedType SrcLnNotFoundErr</note>
         </trans-unit>
-        <trans-unit id="Page 525245755 - Method 4212611452 - NamedType 1923682039" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No Ship. Line for %2 %1</source>
-          <target>Keine WA-Zeile für %2 %1</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckEanQty - NamedType NoShipLineTxt</note>
-        </trans-unit>
-        <trans-unit id="Page 525245755 - Method 4212611452 - NamedType 2191469785" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Qty. exceeded %1 (max. %2) EAN %3</source>
-          <target state="translated">Menge überschritten %1 (max. %2) EAN %3</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckEanQty - NamedType QtyExceededTxt</note>
-        </trans-unit>
         <trans-unit id="Page 525245755 - Method 1090240607 - NamedType 908974354" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size %1 not found</source>
           <target>Größe %1 nicht gefunden</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckGetSize - NamedType SizeNotFoundTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Method 3706501650 - NamedType 1923682039" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Ship. Line for %2 %1</source>
+          <target state="translated">Keine Lieferzeile für %2 %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckGTINQty - NamedType NoShipLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Page 525245755 - Method 3706501650 - NamedType 2191469785" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. exceeded %1 (max. %2) GTIN %3</source>
+          <target state="translated">Menge überschritten %1 (max. %2) GTIN %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Method CheckGTINQty - NamedType QtyExceededTxt</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Method 2909245308 - NamedType 1923682039" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Ship. Line for %2 %1</source>
