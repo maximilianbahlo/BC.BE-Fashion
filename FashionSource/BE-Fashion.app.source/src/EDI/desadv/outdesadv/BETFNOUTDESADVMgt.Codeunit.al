@@ -860,7 +860,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         Weight_L: Decimal;
         NextLineNo_L: Integer;
-        NextVERPACLineNo_L: Integer;
+        HierarchicalIDNo: Integer;
         NoOfVerpac_L: Integer;
     begin
         PackageHeaderArchive_PT.SetCurrentKey("Posted Ship. No.");
@@ -878,11 +878,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         NoOfVerpac_L := PackageHeaderArchive_PT.Count();
 
         if EDIPartner_PT."SendPackageData" = EDIPartner_PT."SendPackageData"::Basic then begin
+            HierarchicalIDNo := 1; //incremented for every VERPAC line as long as no hierachy structure is needed. FN uses only package level
             VERPACLine_LT.Init();
             VERPACLine_LT."Document No." := OUTDESADVHeader_PT."No.";
             VERPACLine_LT."Line No." := NextLineNo_L;
             VERPACLine_LT."Record Key" := 'VERPAC';
-            VERPACLine_LT."Hierarchical ID No." := Format(NoOfVerpac_L);
+            VERPACLine_LT."Hierarchical ID No." := Format(HierarchicalIDNo);
             VERPACLine_LT."No. of packages per hierarchy" := Format(NoOfVerpac_L);
             VERPACLine_LT."Packing Type" := 'PK';
             VERPACLine_LT."Total Net Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Net Weight"));
@@ -900,19 +901,19 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             exit;
         end;
 
-        NextVERPACLineNo_L := 1;
         repeat
 
             //VERPAC Satz schreiben
             NextLineNo_L := NextLineNo_L + 10000;
+            HierarchicalIDNo += 1;
+            NoOfVerpac_L := 1; //FN uses only package level, so this is always 1.
 
             VERPACLine_LT.Init();
             VERPACLine_LT."Document No." := OUTDESADVHeader_PT."No.";
             VERPACLine_LT."Line No." := NextLineNo_L;
             VERPACLine_LT."Record Key" := 'VERPAC';
-            VERPACLine_LT."Hierarchical ID No." := Format(NoOfVerpac_L);
-            VERPACLine_LT."No. of packages per hierarchy" := Format(NextVERPACLineNo_L);
-            NextVERPACLineNo_L += 1;
+            VERPACLine_LT."Hierarchical ID No." := Format(HierarchicalIDNo);
+            VERPACLine_LT."No. of packages per hierarchy" := Format(NoOfVerpac_L);
             VERPACLine_LT."Packing Type" := 'PK';
             VERPACLine_LT."Total Net Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Net Weight"));
             VERPACLine_LT."Total Gross Weight" := CopyStr(EDIMgt_LC.ConvertInternalPrice(Weight_L), 1, MaxStrLen(VERPACLine_LT."Total Gross Weight"));
