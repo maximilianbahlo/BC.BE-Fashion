@@ -285072,7 +285072,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Action 2274898573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
           <source>Replenishment</source>
-          <target>Beschaffung</target>
+          <target state="translated">Nachsortierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Action BET FN Replenishment - Property Caption</note>
         </trans-unit>
