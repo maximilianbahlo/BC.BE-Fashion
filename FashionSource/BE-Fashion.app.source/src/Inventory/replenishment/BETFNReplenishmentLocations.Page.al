@@ -7,7 +7,7 @@ page 5232643 "BET FN Replenishment Locations"
     // Fashion NOS
 
     ApplicationArea = All;
-    UsageCategory = None;
+    UsageCategory = Lists;
     Caption = 'Replenishment Locations';
     PageType = List;
     SourceTable = "BET FN Replenishment Locations";
