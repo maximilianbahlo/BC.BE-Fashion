@@ -7,7 +7,9 @@ query 5407542 "BET FN Sales Order Statistic"
     Caption = 'Sales Order Statistic';
     Access = Public;
     Permissions = tabledata "Sales Header" = r;
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#49670 Pending removal - This query is only used by obsolete objects and is no longer required.';
+    ObsoleteTag = '28.4';
     elements
     {
         dataitem(Sales_Header;
