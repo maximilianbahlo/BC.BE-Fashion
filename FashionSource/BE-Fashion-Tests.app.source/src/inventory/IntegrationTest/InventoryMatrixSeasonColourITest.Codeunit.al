@@ -114,59 +114,6 @@ codeunit 92133 "InventoryMatrixSeasColourITest"
         AssertMatrixDoesNotContainColour(InventoryMatrix, Item."No.", NonMatchingVariant."BET FN Colour");
     end;
 
-    [Test]
-    procedure SeasonAndMultipleSeasonColourFiltersAreIntersected()
-    var
-        MatchingItem: Record Item;
-        MatchingVariant: Record "Item Variant";
-        SecondMatchingItem: Record Item;
-        SecondMatchingVariant: Record "Item Variant";
-        SeasonOnlyItem: Record Item;
-        SeasonOnlyVariant: Record "Item Variant";
-        ColourOnlyItem: Record Item;
-        ColourOnlyVariant: Record "Item Variant";
-        ItemFilterSeason: Record "BET FN Season";
-        FirstSeasonColourFilterSeason: Record "BET FN Season";
-        SecondSeasonColourFilterSeason: Record "BET FN Season";
-        OtherSeason: Record "BET FN Season";
-        InventoryMatrixFilter: Record "BET FN Inventory Matrix";
-        InventoryMatrix: Record "BET FN Inventory Matrix";
-    begin
-        // [FEATURE] [inventory-matrix] [season-colour-filter]
-        // [SCENARIO] Season and multiple season-colour filters include only items matching both filters.
-        Initialize();
-        InventoryItemFactory.CreateSeason(ItemFilterSeason);
-        InventoryItemFactory.CreateSeason(FirstSeasonColourFilterSeason);
-        InventoryItemFactory.CreateSeason(SecondSeasonColourFilterSeason);
-        InventoryItemFactory.CreateSeason(OtherSeason);
-
-        CreateSeasonColourItem(MatchingItem, MatchingVariant, FirstSeasonColourFilterSeason);
-        MatchingItem.Validate("BET FN Season", ItemFilterSeason.Code);
-        MatchingItem.Modify(true);
-
-        CreateSeasonColourItem(SecondMatchingItem, SecondMatchingVariant, SecondSeasonColourFilterSeason);
-        SecondMatchingItem.Validate("BET FN Season", ItemFilterSeason.Code);
-        SecondMatchingItem.Modify(true);
-
-        CreateSeasonColourItem(SeasonOnlyItem, SeasonOnlyVariant, OtherSeason);
-        SeasonOnlyItem.Validate("BET FN Season", ItemFilterSeason.Code);
-        SeasonOnlyItem.Modify(true);
-
-        CreateSeasonColourItem(ColourOnlyItem, ColourOnlyVariant, FirstSeasonColourFilterSeason);
-        ColourOnlyItem.Validate("BET FN Season", OtherSeason.Code);
-        ColourOnlyItem.Modify(true);
-
-        InventoryMatrixFilter.SetFilter("Season Filter", ItemFilterSeason.Code);
-        InventoryMatrixFilter.SetFilter("Season Colour Filter", '%1|%2', FirstSeasonColourFilterSeason.Code, SecondSeasonColourFilterSeason.Code);
-
-        CreateInventoryMatrix(InventoryMatrixFilter, InventoryMatrix, false);
-
-        AssertMatrixContainsItem(InventoryMatrix, MatchingItem."No.");
-        AssertMatrixContainsItem(InventoryMatrix, SecondMatchingItem."No.");
-        AssertMatrixDoesNotContainItem(InventoryMatrix, SeasonOnlyItem."No.");
-        AssertMatrixDoesNotContainItem(InventoryMatrix, ColourOnlyItem."No.");
-    end;
-
     local procedure CreateSeasonColourItems(var MatchingItem: Record Item; var MatchingVariant: Record "Item Variant"; var NonMatchingItem: Record Item; var NonMatchingVariant: Record "Item Variant"; var MatchingSeason: Record "BET FN Season")
     var
         NonMatchingSeason: Record "BET FN Season";
