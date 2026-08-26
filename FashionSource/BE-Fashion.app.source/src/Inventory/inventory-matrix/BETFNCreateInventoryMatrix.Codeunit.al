@@ -8,6 +8,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     Permissions = tabledata "BET FN Colours Assigned" = r,
         tabledata "BET FN Inventory Matrix" = rmid,
         tabledata "BET FN Keep In Stock Qties" = rmid,
+        tabledata "BET FN Season Colour" = r,
         tabledata "BET FN Sizes Assigned" = r,
         tabledata "Company" = r,
         tabledata "Item" = r,
@@ -38,6 +39,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Item_LT: Record Item;
         Location_LT: Record Location;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        TempBETFNSeasonColour: Record "BET FN Season Colour" temporary;
         TempBETFNItemVariantStructureSizeRun: Record "BET FN Item Variant Structure" temporary;
         TempBETFNItemVariantStructureColour: Record "BET FN Item Variant Structure" temporary;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -48,6 +50,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Index_L: Integer;
         NextLineNo_L: Integer;
         IsHandled: Boolean;
+        ColourBelongsToSeasonColourFilter_L: Boolean;
         ChooseValuesLbl: Label 'Choose values to show.';
         CreateInventoryMatrixLbl: Label 'Create Inventory Matrix               \';
         ItemsLbl: Label 'Items:';
@@ -81,6 +84,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Item_LT.SetFilter("Vendor No.", InventoryMatrixFilter_PT.GetFilter("Vendor Filter"));
         Item_LT.SetFilter("BET FN Season", InventoryMatrixFilter_PT.GetFilter("Season Filter"));
 
+        this.SetItemFilterForSeasonColour(Item_LT, InventoryMatrixFilter_PT, TempBETFNSeasonColour);
         this.OnAfterSetItemFilters(Item_LT, InventoryMatrixFilter_PT);
 
         if not Item_LT.Find('-') then
@@ -140,7 +144,12 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                     this.CurrSizeLineNo_G := InventoryMatrix_PT."Line No.";
 
                                     repeat
-                                        if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter()) then begin
+                                        ColourBelongsToSeasonColourFilter_L := this.CheckIfItemColourBelongsToSeasonColourFilter(
+                                            TempBETFNItemVariantStructureColour."Item No.",
+                                            TempBETFNItemVariantStructureColour."Colour Code",
+                                            TempBETFNSeasonColour);
+                                        if ColourBelongsToSeasonColourFilter_L and
+                                            this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter()) then begin
                                             // allgemein über alle Lagerorte
                                             if InventoryMatrixFilter_PT.GetFilter("Location Filter") = '' then begin
                                                 if ShowPurchase_P then
@@ -219,7 +228,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                 // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
                                                 // D.h. inaktive Transitlager werden übersprungen
                                                 if this.CheckLocation(Location_LT) then
-                                                    if this.CheckIfItemHasInventoryEx(
+                                                    if ColourBelongsToSeasonColourFilter_L and
+                                                        this.CheckIfItemHasInventoryEx(
                                                         InventoryMatrixFilter_PT,
                                                         Item_LT."No.",
                                                         '',
@@ -314,6 +324,47 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
         until Item_LT.Next() = 0;
         Window_L.Close();
+    end;
+
+    local procedure SetItemFilterForSeasonColour(var Item_PT: Record Item; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var TempSeasonColour_PT: Record "BET FN Season Colour" temporary)
+    var
+        SeasonColour_LT: Record "BET FN Season Colour";
+        SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
+        RecRef_L: RecordRef;
+    begin
+        if InventoryMatrixFilter_PT.GetFilter("Season Colour Filter") = '' then
+            exit;
+
+        SeasonColour_LT.SetCurrentKey("Season Code");
+        SeasonColour_LT.SetFilter("Season Code", InventoryMatrixFilter_PT.GetFilter("Season Colour Filter"));
+        RecRef_L.GetTable(SeasonColour_LT);
+        if SeasonColour_LT.IsEmpty() then begin
+            Item_PT.SetRange("No.", '');
+            exit;
+        end;
+
+        if SeasonColour_LT.FindSet(false) then
+            repeat
+                TempSeasonColour_PT := SeasonColour_LT;
+                TempSeasonColour_PT.Insert();
+            until SeasonColour_LT.Next() = 0;
+
+        if Item_PT.GetFilter("No.") = '' then
+            Item_PT.SetFilter("No.", SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, SeasonColour_LT.FieldNo("Item No.")))
+        else
+            Item_PT.SetFilter("No.", '(' + Item_PT.GetFilter("No.") + ')&(' +
+                SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, SeasonColour_LT.FieldNo("Item No.")) + ')');
+    end;
+
+    local procedure CheckIfItemColourBelongsToSeasonColourFilter(ItemNo_P: Code[20]; ColourCode_P: Code[35]; var TempSeasonColour_PT: Record "BET FN Season Colour" temporary): Boolean
+    begin
+        TempSeasonColour_PT.Reset();
+        if TempSeasonColour_PT.IsEmpty() then
+            exit(true);
+
+        TempSeasonColour_PT.SetRange("Item No.", ItemNo_P);
+        TempSeasonColour_PT.SetRange("Colour Code", ColourCode_P);
+        exit(not TempSeasonColour_PT.IsEmpty());
     end;
 
     procedure CreateSizeLine(Item_PT: Record Item; SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; var Sizes_P: array[40] of Code[10])

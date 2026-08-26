@@ -344,6 +344,42 @@ page 5079316 "BET FN Inventory Matrix"
                             CompanyFilterGOnAfterValidate();
                         end;
                     }
+                    field("Season Colour Filter"; SeasonColourFilterGlobal)
+                    {
+                        ToolTip = 'Specifies the seasons used to filter items by their season colour assignments.';
+                        Caption = 'Season Colour Filter';
+                        Importance = Additional;
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            BETFNSeason: Record "BET FN Season";
+                            BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+                            BETFNSeasons: Page "BET FN Season";
+                        begin
+                            BETFNSeasons.LookupMode(true);
+                            if BETFNSeasons.RunModal() <> Action::LookupOK then
+                                exit(false);
+
+                            BETFNSeasons.SetSelectionFilter(BETFNSeason);
+                            SeasonColourFilterGlobal := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNSeason, BETFNSeason.FieldNo(Code)), 1, 250);
+                            if SeasonColourFilterGlobal = '' then
+                                if BETFNSeason.FindFirst() then
+                                    SeasonColourFilterGlobal := BETFNSeason.Code;
+
+                            Rec.SetFilter("Season Colour Filter", SeasonColourFilterGlobal);
+                            SeasonColourFilterGlobal := CopyStr(Rec.GetFilter("Season Colour Filter"), 1, 250);
+                            Text := SeasonColourFilterGlobal;
+                            exit(true);
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                            Rec.SetFilter("Season Colour Filter", SeasonColourFilterGlobal);
+                            SeasonColourFilterGlobal := CopyStr(Rec.GetFilter("Season Colour Filter"), 1, 250);
+                        end;
+                    }
                     field("Items With Inventory Only"; ItemsWithInventoryOnlyGlobal)
                     {
                         ToolTip = 'Specifies if only items with inventory will be shown.';
@@ -834,6 +870,9 @@ page 5079316 "BET FN Inventory Matrix"
         if Rec.GetFilter("Location Filter") <> '' then
             SetLocationFilter(CopyStr(Rec.GetFilter("Location Filter"), 1, 250));
 
+        if Rec.GetFilter("Season Colour Filter") <> '' then
+            SeasonColourFilterGlobal := CopyStr(Rec.GetFilter("Season Colour Filter"), 1, 250);
+
         if Rec.GetFilter("Size Run Filter") <> '' then
             SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
 
@@ -915,6 +954,7 @@ page 5079316 "BET FN Inventory Matrix"
         LocationFilterGlobal: Code[250];
         MainWaregroupFilterGlobal: Code[250];
         SeasonFilterGlobal: Code[250];
+        SeasonColourFilterGlobal: Code[250];
         SizeRunFilterGlobal: Code[250];
         VendorFilterGlobal: Code[250];
         CompanyFilterGlobal: Text;

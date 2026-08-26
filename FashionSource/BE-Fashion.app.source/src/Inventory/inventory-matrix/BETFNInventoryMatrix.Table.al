@@ -413,6 +413,12 @@ table 5079315 "BET FN Inventory Matrix"
             FieldClass = FlowFilter;
             TableRelation = "BET FN Season";
         }
+        field(1018; "Season Colour Filter"; Code[250])
+        {
+            Caption = 'Season Colour Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Season";
+        }
         field(1016; "Company Filter"; Text[250])
         {
 
