@@ -70,6 +70,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         Location: Record Location;
         TransitLocation_LT: Record Location;
         ReplenishmentFromLocation: Record Location;
+        TransferRoute: Record "Transfer Route";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
@@ -170,18 +171,19 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                     InventoryQty_L := 0;
 
                                 //Phys. Inventory In-Transit for Replenishment Location
-                                TransitLocation_LT.Get(TempReplenishmentLineBuffer_LTT."Location Code");
-                                if TransitLocation_LT."BET FN Allocated Transtloc" <> '' then begin
+                                if TransferRoute.Get(TempReplenishmentLineBuffer_LTT."Replenishment from Location", TempReplenishmentLineBuffer_LTT."Location Code") and
+                                    TransitLocation_LT.Get(TransferRoute."In-Transit Code")
+                                then begin
                                     if TransitLocation_LT."BET FN Attached To Company" <> '' then
                                         CompanyName_L := TransitLocation_LT."BET FN Attached To Company"
                                     else
                                         CompanyName_L := CompanyName();
 
-                                    ConsiderAvailability := ReplenishmentHeader_PT."Consider Availability" and TransitLocation_LT."BET FN Main Warehouse";
+                                    ConsiderAvailability := false;
 
                                     QtyInTransit_L := GetInventoryQtyEx(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                       TempReplenishmentLineBuffer_LTT."Variant Code",
-                                                                      TransitLocation_LT."BET FN Allocated Transtloc",
+                                                                      TransitLocation_LT.Code,
                                                                       CompanyName_L,
                                                                       ConsiderAvailability);
 

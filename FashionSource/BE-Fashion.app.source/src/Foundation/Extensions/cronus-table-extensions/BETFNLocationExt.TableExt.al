@@ -113,6 +113,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Allocated Transit Location';
             TableRelation = Location;
             ToolTip = 'Specifies the transit location used to calculate quantities in transit for this location (for example, in replenishment/availability calculations).';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#49671 Pending removal - deprecated, use standard transfer routes instead (will be removed in [30.4])';
+            ObsoleteTag = '28.4';
         }
         #endregion [nos]
         field(5079351; "BET FN Location Price Group"; Code[10])
