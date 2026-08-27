@@ -104,7 +104,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Direct Shipment';
-            ToolTip = 'Determines whether purchase orders should be delivered directly to the storage location. This is a prerequisite for re-sorting via purchase orders with direct delivery to the storage location.';
+            ToolTip = 'Determines whether purchase orders should be delivered directly to the store location. This is a prerequisite for replenishment purchase orders with direct delivery to the store location.';
         }
         #region [nos]
         field(5079350; "BET FN Allocated Transtloc"; Code[10])
