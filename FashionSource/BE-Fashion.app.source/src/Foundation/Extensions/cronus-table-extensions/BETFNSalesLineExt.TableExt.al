@@ -1096,7 +1096,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 IsHandled: Boolean;
                 InvalidDataErr: Label 'Invalid %1.', Comment = '%1: Rec.FieldCaption("BET FN Qty. to Cancel")';
             begin
+                IsHandled := false;
+#pragma warning disable AL0432
                 OnBeforeOnValidateQtytoCancel_BETFN(SalesLine, IsHandled);
+#pragma warning restore AL0432
+                OnBeforeOnValidateQtyCancel_BETFN(Rec, IsHandled);
                 if IsHandled then
                     exit;
 
@@ -1111,6 +1115,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     Rec.TestField(Type, Rec.Type::Item);
                     Rec.TestField("BET FN Cancel Reason Code");
 
+                    // Make a note of the current Rec to restore certain values after the cancellation, since these values are modified during validation
                     SalesLine := Rec;
 
                     BETFNCancelMgt.CreateSalesCancelEntry(Rec."Document Type",
@@ -1135,7 +1140,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 Rec."BET FN Qty. to Cancel" := 0;
                 Rec."BET FN Cancel Reason Code" := '';
 
+#pragma warning disable AL0432
                 OnAfterOnValidateQtytoCancel_BETFN(SalesLine);
+#pragma warning restore AL0432
+                OnAfterOnValidateQtyCancel_BETFN(SalesLine, Rec);
             end;
         }
         field(5407835; "BET FN Quantity Canceled"; Decimal)
@@ -1311,13 +1319,25 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     begin
     end;
 
+    [Obsolete('#50091 Pending removal - will be removed in [30.0] - Use OnBeforeOnValidateQtyCancel_BETFN instead', '28.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnValidateQtytoCancel_BETFN(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('#50091 Pending removal - will be removed in [30.0] - Use OnAfterOnValidateQtyCancel_BETFN instead', '28.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterOnValidateQtytoCancel_BETFN(SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnValidateQtyCancel_BETFN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnValidateQtyCancel_BETFN(SalesLineSave: Record "Sales Line"; var SalesLine: Record "Sales Line")
     begin
     end;
 }

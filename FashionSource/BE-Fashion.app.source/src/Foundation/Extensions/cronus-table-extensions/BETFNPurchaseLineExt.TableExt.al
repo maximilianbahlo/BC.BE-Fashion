@@ -1283,7 +1283,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 IsHandled: Boolean;
                 InvalidDataErr: Label 'Invalid %1.', Comment = '%1: Rec.FieldCaption("BET FN Qty. to Cancel")';
             begin
+                IsHandled := false;
+#pragma warning disable AL0432
                 OnBeforeOnValidateQtytoCancel_BETFN(PurchaseLine, IsHandled);
+#pragma warning restore AL0432
+                OnBeforeOnValidateQtyCancel_BETFN(Rec, IsHandled);
                 if IsHandled then
                     exit;
 
@@ -1318,7 +1322,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                     Rec."BET FN Cancel Reason Code" := '';
                 end;
 
+#pragma warning disable AL0432
                 OnAfterOnValidateQtytoCancel_BETFN(PurchaseLine);
+#pragma warning restore AL0432
+                OnAfterOnValidateQtyCancel_BETFN(PurchaseLine, Rec);
             end;
 
         }
@@ -1487,13 +1494,26 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         BETFNPurchaseLineFunctions.GetPurchHeader_BETFN(PurchaseHeader, PurchaseLine);
     end;
 
+    [Obsolete('#50091 Pending removal - will be removed in [30.0] - Use OnBeforeOnValidateQtyCancel_BETFN instead', '28.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnValidateQtytoCancel_BETFN(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
+
+    [Obsolete('#50091 Pending removal - will be removed in [30.0] - Use OnAfterOnValidateQtyCancel_BETFN instead', '28.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterOnValidateQtytoCancel_BETFN(PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnValidateQtyCancel_BETFN(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnValidateQtyCancel_BETFN(PurchaseLineSave: Record "Purchase Line"; var PurchaseLine: Record "Purchase Line")
     begin
     end;
 
