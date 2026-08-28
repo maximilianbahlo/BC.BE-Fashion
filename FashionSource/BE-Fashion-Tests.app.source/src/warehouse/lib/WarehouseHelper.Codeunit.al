@@ -378,16 +378,10 @@ codeunit 92057 WarehouseHelper
 
     procedure CreateMDERandomBinCode(): Code[20]
     var
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BinCodeBuffer: Code[20];
     begin
-        BETFNBEWarehouseSetup.Get();
-        BinCodeBuffer := CopyStr(LibraryRandom.RandText(BETFNBEWarehouseSetup."Field Length Bin Level 1"
-                                                + BETFNBEWarehouseSetup."Field Length Bin Level 2"
-                                                + BETFNBEWarehouseSetup."Field Length Bin Level 3"
-                                                + BETFNBEWarehouseSetup."Field Length Bin Level 4"
-                                                + BETFNBEWarehouseSetup."Field Length Bin Level 5"
-                                                + BETFNBEWarehouseSetup."Field Length Bin Level 6"), 1, MaxStrLen(BinCodeBuffer));
+        // "Field Length Bin Level 1-6" on "BET FN BE Warehouse Setup" are pending removal (#37876); size directly by the buffer's own length instead.
+        BinCodeBuffer := CopyStr(LibraryRandom.RandText(MaxStrLen(BinCodeBuffer)), 1, MaxStrLen(BinCodeBuffer));
         exit(BinCodeBuffer);
     end;
 
