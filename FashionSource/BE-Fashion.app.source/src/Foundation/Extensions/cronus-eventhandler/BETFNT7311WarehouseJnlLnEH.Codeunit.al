@@ -26,6 +26,10 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
 
         // [cronus-object-functions] fill fn fields.
         WhseJnlLineFunctions_LC.FillFNFieldsOnWhseJnlLineFromItem(Rec, xRec, CurrFieldNo, Item);
+
+        // [cronus-object-functions] Get() item variant, size run, size or colour if only one of them exists for the item.
+        if CurrFieldNo = Rec.FieldNo("Item No.") then
+            WhseJnlLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]

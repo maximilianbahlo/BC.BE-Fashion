@@ -67,8 +67,12 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
-        // Bei Ergänzungen in diesem Subscriber muss geprüft werden, ob diese in codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH" 
+        // Bei Ergänzungen in diesem Subscriber muss geprüft werden, ob diese in codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         // OnBeforeItemJnlPostLine_FN() nachgezogen werden müssen.
+
+        // [cronus-object-functions] Get() item variant, size run, size or colour if only one of them exists for the item.
+        if CurrFieldNo = Rec.FieldNo("Item No.") then
+            ItemJournalLineFunctions_LC.GetSingleFashionAttributes_FN(Rec);
 
         // [cronus-object-functions] Get EAN.
         ItemJournalLineFunctions_LC.GetGTIN(Rec);

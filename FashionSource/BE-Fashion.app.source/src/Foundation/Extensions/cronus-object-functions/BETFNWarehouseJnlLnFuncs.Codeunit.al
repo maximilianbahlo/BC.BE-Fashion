@@ -70,6 +70,44 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     end;
 
     /// <summary>
+    /// GetSingleFashionAttributes_FN.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    procedure GetSingleFashionAttributes_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line")
+    var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        // Get() item variant, size run, size or colour if only one of them exists for the item
+        if WarehouseJournalLine_PT."Item No." = '' then
+            exit;
+
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetRange("Item No.", WarehouseJournalLine_PT."Item No.");
+        if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
+            WarehouseJournalLine_PT.Validate("Variant Code", ItemVariant_LT.Code)
+        else begin
+            ColoursAssigned_LT.Reset();
+            ColoursAssigned_LT.SetRange("Item No.", WarehouseJournalLine_PT."Item No.");
+            if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then
+                WarehouseJournalLine_PT.Validate("BET FN Colour", ColoursAssigned_LT."Colour Code");
+
+            SizeRunsAssigned_LT.Reset();
+            SizeRunsAssigned_LT.SetRange("Item No.", WarehouseJournalLine_PT."Item No.");
+            if SizeRunsAssigned_LT.Find('-') and (SizeRunsAssigned_LT.Next() = 0) then begin
+                WarehouseJournalLine_PT.Validate("BET FN Size Run", SizeRunsAssigned_LT."Size Run");
+
+                SizesAssigned_LT.Reset();
+                SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
+                if SizesAssigned_LT.Find('-') and (SizesAssigned_LT.Next() = 0) then
+                    WarehouseJournalLine_PT.Validate("BET FN Size", SizesAssigned_LT.Size);
+            end;
+        end;
+    end;
+
+    /// <summary>
     /// VerifyFashionAttributes_FN.
     /// </summary>
     /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
