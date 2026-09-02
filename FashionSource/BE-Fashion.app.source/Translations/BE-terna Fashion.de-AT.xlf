@@ -82407,6 +82407,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2488649014 - Field 889046239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colour Filter</source>
+          <target state="translated">Filter Saisonfarbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Season Colour Filter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2488649014 - Field 510793543 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season Filter</source>
           <target>Saisonfilter</target>
@@ -115295,13 +115301,13 @@
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 1722090531 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indicates whether the "Allocation Proposal" function has already been executed for this line. To verify whether quantities have actually been allocated, check the "Allocable Quantity", "Not Allocable Quantity" and "Not complete Allocated" fields</source>
-          <target state="translated">Gibt 'Zugeteilt' an.</target>
+          <target state="translated">Gibt an, ob für diese Zeile die Funktion "Zuteilung vorschlagen" bereits ausgeführt wurde. Ob tatsächlich Mengen zugeteilt wurden, ergibt sich u.a. aus den Feldern "Zuteilbare Menge", "Nicht zuteilbare Menge" und "Nicht komplett zugeteilt"</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Allocated - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 1722090531 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation Proposal</source>
-          <target state="translated">Zuteilung vorschlagen</target>
+          <target state="translated">Zuteilung vorgeschlagen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Allocated - Property Caption</note>
         </trans-unit>
@@ -115733,13 +115739,13 @@
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 2998108710 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Indicates whether the "Create Warehouse Shipments" function has already been executed for this line. To verify whether warehouse shipment documents were actually created, use the "Warehouse Shipments" action on the document header or check the list of warehouse shipments directly.</source>
-          <target state="translated">Gibt 'Warenausgang erstellt' an.</target>
+          <target state="translated">Gibt an, ob für diese Zeile die Funktion "Warenausgänge errichten" bereits ausgeführt wurde. Ob tatsächlich Warenausgangsbelege erzeugt wurden, kann ggf. über die Aktion "Warenausgänge" am Belegkopf oder direkt in der Liste der Warenausgänge geprüft werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Whs. Shipment created - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 1196892077 - Field 2998108710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Function "Create Warehouse Shipments" executed</source>
-          <target state="translated">Warenausgänge errichten ausführen</target>
+          <target state="translated">Funktion "Warenausgänge errichten" ausgeführt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Presel - Field Whs. Shipment created - Property Caption</note>
         </trans-unit>
@@ -196146,7 +196152,6 @@
         <trans-unit id="Page 3669178919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Error Codes Assigned Archive</source>
           <target state="translated">EDI Fehlercodes zugeordnet Archiv</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Error Codes  Arch - Property Caption</note>
         </trans-unit>
@@ -213069,6 +213074,18 @@
           <target>Hauptwarengruppenfilter</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Main Waregroup Filter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 889046239 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the seasons used to filter items by their season colour assignments.</source>
+          <target state="translated">Gibt die Saisons an, die zum Filtern von Artikeln nach ihren Saison-Farbzuordnungen verwendet werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Season Colour Filter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 889046239 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colour Filter</source>
+          <target state="translated">Filter Saisonfarbe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Season Colour Filter - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 510793543 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Season Filter.</source>
@@ -296981,8 +296998,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2788112969 - Field 277071258 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
-          <source>Determines whether purchase orders should be delivered directly to the storage location. This is a prerequisite for re-sorting via purchase orders with direct delivery to the storage location.</source>
-          <target>Legt fest, ob Bestellungen direkt an den Lagerplatz geliefert werden sollen. Dies ist eine Voraussetzung für die Umsortierung über Bestellungen mit Direktlieferung an den Lagerplatz.</target>
+          <source>Determines whether purchase orders should be delivered directly to the store location. This is a prerequisite for replenishment purchase orders with direct delivery to the store location.</source>
+          <target state="translated">Bestimmt, ob Einkaufsbestellungen direkt an den Lagerort geliefert werden sollen. Voraussetzung für Nachsortierungen über Einkaufsbestellungen durch den Lieferanten mit Lieferung an diesen Lagerort.</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Direct Shipment - Property ToolTip</note>
         </trans-unit>
@@ -320145,6 +320163,24 @@
           <target>Einkaufspreis am Verkaufsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Calc Method Fixed Price - EnumValue Purchase Price on Sales Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3768039526 - EnumValue 2632124822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Date</source>
+          <target state="translated">Bestelldatum</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Commission Date Type - EnumValue Order Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3768039526 - EnumValue 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Date</source>
+          <target state="translated">Buchungsdatum</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Commission Date Type - EnumValue Posting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3768039526 - EnumValue 4112852368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment Date</source>
+          <target state="translated">Warenausgangsdatum</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Commission Date Type - EnumValue Shipment Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3939291493 - EnumValue 3377994650 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Completion Outbound</source>
