@@ -379,13 +379,14 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure TraceSalesLineValidates(SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line"; FieldNo_P: Integer)
     var
+        SalesLineCheck: Record "Sales Line";
         RecRef_LRR: RecordRef;
         xRecRef_LRR: RecordRef;
     begin
         if not (SalesLine_PT."Document Type" in [SalesLine_PT."Document Type"::Order, SalesLine_PT."Document Type"::"Return Order"]) then
             exit;
 
-        if SalesLine_PT."Line No." <> 0 then begin
+        if SalesLineCheck.GetBySystemId(SalesLine_PT.SystemId) then begin
             RecRef_LRR.GetTable(SalesLine_PT);
             xRecRef_LRR.GetTable(xSalesLine_PT);
             case xSalesLine_PT.Type of
