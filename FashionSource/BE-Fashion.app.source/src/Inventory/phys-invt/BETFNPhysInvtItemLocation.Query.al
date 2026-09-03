@@ -20,6 +20,9 @@ query 5407545 "BET FN Phys Invt Item Location"
             filter(ItemNo_Filter; "Item No.")
             {
             }
+            filter(VariantCode_Filter; "Variant Code")
+            {
+            }
             column(ItemNo; "Item No.")
             {
             }
@@ -57,6 +60,15 @@ query 5407545 "BET FN Phys Invt Item Location"
                 }
                 column(ItemCategoryCode; "Item Category Code")
                 {
+                }
+                dataitem(ItemVariant; "Item Variant")
+                {
+                    DataItemLink = "Item No." = Value_Entry."Item No.", Code = Value_Entry."Variant Code";
+                    SqlJoinType = LeftOuterJoin;
+
+                    filter(VariantBlocked_Filter; Blocked)
+                    {
+                    }
                 }
             }
         }

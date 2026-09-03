@@ -95,6 +95,7 @@ report 5079218 "BET FN CalcPhysInvtOrderLines"
                             Window.Close();
 
                         Clear(PhysInventoryMgt);
+                        PhysInventoryMgt.SetCalcQtyExpected(CalcQtyExpected);
                         PhysInventoryMgt.CalcPhysInvOrderByQuery(PhysInvtOrderHeader, Item);
 
                         HideValidationDialog := true; // otherwise, an error will occur in OnPostDataItem()

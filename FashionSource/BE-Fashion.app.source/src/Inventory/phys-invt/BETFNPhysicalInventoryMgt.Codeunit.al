@@ -23,6 +23,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        CalcQtyExpected: Boolean;
         CalledByScheduler_G: Boolean;
         HideDialog_G: Boolean;
         DifferenceDocumentLineAndDocumentNoErr: Label '%1 in Document Line differs from %1 in Document Header', Comment = '%1';
@@ -1405,6 +1406,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         HideDialog_G := NewHideDialog_P;
     end;
 
+    internal procedure SetCalcQtyExpected(NewCalcQtyExpected: Boolean)
+    begin
+        CalcQtyExpected := NewCalcQtyExpected;
+    end;
+
     procedure CalcPhysInvOrderByQuery(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var Item_PT: Record Item)
     var
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
@@ -1436,9 +1442,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
         Clear(PhysInventoryItemLocation_LQ);
         PhysInventoryItemLocation_LQ.SetFilter(ItemNo_Filter, Item_PT.GetFilter("No."));
+        PhysInventoryItemLocation_LQ.SetFilter(VariantCode_Filter, Item_PT.GetFilter("Variant Filter"));
         PhysInventoryItemLocation_LQ.SetFilter(ItemNo2_Filter, Item_PT.GetFilter("No. 2"));
         PhysInventoryItemLocation_LQ.SetFilter(ItemCategoryCode_Filter, Item_PT.GetFilter("Item Category Code"));
         PhysInventoryItemLocation_LQ.SetFilter(Blocked_Filter, Item_PT.GetFilter(Blocked));
+        PhysInventoryItemLocation_LQ.SetFilter(VariantBlocked_Filter, Item_PT.GetFilter(Blocked));
         PhysInventoryItemLocation_LQ.SetRange(LocationCode_Filter, PhysInventoryOrderHeader_PT."Location Code");
         PhysInventoryItemLocation_LQ.SetRange(PostingDate_Filter, 0D, PhysInventoryOrderHeader_PT."Posting Date");
         PhysInventoryItemLocation_LQ.Open();
@@ -1472,6 +1480,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 Dia_L.Update(1, PhysInventoryItemLocation_LQ.ItemNo2 + '-' + PhysInventoryItemLocation_LQ.Colour + '-' + PhysInventoryItemLocation_LQ.Size);
         end;
 
+        CalcQtyExpected := false;
         if GuiAllowed() then
             Dia_L.Close();
     end;
@@ -1527,6 +1536,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         DimensionManagement.AddDimSource(DimSource, Database::Item, PhysInvtOrderLine_LT."Item No.", true);
         PhysInvtOrderLine_LT.CreateDim(DimSource);
         PhysInvtOrderLine_LT.Insert(true);
+
+        if CalcQtyExpected then
+            PhysInvtOrderLine_LT.CalcQtyAndTrackLinesExpected();
+        OnCreateNewPhysInvtOrderLineFromQuery_OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine_LT, CalcQtyExpected);
+        PhysInvtOrderLine_LT.Modify(false);
         NextLineNo_P += 100;
     end;
 
@@ -1598,6 +1612,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInventoryItemLocation_PQ: Query "BET FN Phys Invt Item Location"; var NextLineNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateNewPhysInvtOrderLineFromQuery_OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; IsCalcQtyExpected: Boolean)
     begin
     end;
 
