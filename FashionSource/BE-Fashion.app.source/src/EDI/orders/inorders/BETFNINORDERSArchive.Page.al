@@ -266,6 +266,13 @@ page 5407784 "BET FN IN ORDERS Archive"
                 Caption = 'Processing';
                 field("Transfer Customer"; Rec."Transfer Customer")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48036 Pending removal - replaced by field "Transf./ Shadow Loc. Customer" (will be removed in 30.2)';
+                    ObsoleteTag = '28.2';
+                }
+                field("Transf./ Shadow Loc. Customer"; Rec."Transf./ Shadow Loc. Customer")
+                {
                 }
                 field("No Sales Order Relase"; Rec."No Sales Order Relase")
                 {

@@ -30,6 +30,13 @@ page 5407783 "BET FN EDI Partner IN Ords Typ"
                 }
                 field("Transfer Customer"; Rec."Transfer Customer")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#48036 Pending removal - replaced by field "Transf./ Shadow Loc. Customer" (will be removed in 30.2)';
+                    ObsoleteTag = '28.2';
+                }
+                field("Transf./ Shadow Loc. Customer"; Rec."Transf./ Shadow Loc. Customer")
+                {
                 }
                 field("Preorder Order Type (variable)"; Rec."Preorder Order Type (variable)")
                 {

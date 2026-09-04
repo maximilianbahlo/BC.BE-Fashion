@@ -161,6 +161,9 @@ table 5079456 "BET FN IN ORDERS Header"
         {
             Caption = 'Transfer Customer';
             ToolTip = 'Specifies if the customer is a transfer customer.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48036 Pending removal - replaced by field "Transf./ Shadow Loc. Customer" (will be removed in 30.2)';
+            ObsoleteTag = '28.2';
         }
         field(111; "No Sales Order Relase"; Boolean)
         {
@@ -361,6 +364,11 @@ table 5079456 "BET FN IN ORDERS Header"
         field(10005; "Manual Archived"; Boolean)
         {
             Caption = 'Manual Archived';
+        }
+        field(10006; "Transf./ Shadow Loc. Customer"; Boolean)
+        {
+            Caption = 'Transf./ Shadow Loc. Customer';
+            ToolTip = 'Specifies if the customer is a transfer customer or a Shadow Location Customer.';
         }
     }
 

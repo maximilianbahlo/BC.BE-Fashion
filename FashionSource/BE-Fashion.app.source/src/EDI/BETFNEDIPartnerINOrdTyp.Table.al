@@ -37,6 +37,9 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
         {
             Caption = 'Transfer Customer';
             ToolTip = 'Specifies if Customer is a Transfer Customer.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#48036 Pending removal - replaced by field "Transf./ Shadow Loc. Customer" (will be removed in version 30.2)';
+            ObsoleteTag = '28.2';
         }
         field(5; "Preorder Order Type (variable)"; Code[10])
         {
@@ -53,6 +56,11 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
         {
             Caption = 'No Sales Order Relase';
             ToolTip = 'Specifies if Sales Orders will be released.';
+        }
+        field(12; "Transf./ Shadow Loc. Customer"; Boolean)
+        {
+            Caption = 'Transf./ Shadow Loc. Customer';
+            ToolTip = 'Specifies if Customer is a Transfer Customer or a Shadow Location Customer.';
         }
     }
 

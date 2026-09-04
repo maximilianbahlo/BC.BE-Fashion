@@ -141,7 +141,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         end;
     end;
 
-    procedure GetEDIPartnerOrderTypeFromINOrderType(EDIPartnerCode_P: Code[10]; INORDERSOrderType_P: Code[10]; OrderDate_P: Date; ShipmentDate_P: Date; var TransferCustomer_P: Boolean; var NoSalesOrderRelease_P: Boolean): Code[10]
+    procedure GetEDIPartnerOrderTypeFromINOrderType(EDIPartnerCode_P: Code[10]; INORDERSOrderType_P: Code[10]; OrderDate_P: Date; ShipmentDate_P: Date; var TransferOrShadowLocCustomer_P: Boolean; var NoSalesOrderRelease_P: Boolean): Code[10]
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
@@ -151,7 +151,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
             exit('');
 
         if EDIPartnerINORDERTypes_LT.Get(EDIPartnerCode_P, INORDERSOrderType_P) then begin
-            TransferCustomer_P := EDIPartnerINORDERTypes_LT."Transfer Customer";
+            TransferOrShadowLocCustomer_P := EDIPartnerINORDERTypes_LT."Transf./ Shadow Loc. Customer";
             NoSalesOrderRelease_P := EDIPartnerINORDERTypes_LT."No Sales Order Relase";
             if Format(EDIPartnerINORDERTypes_LT."Preorder Date Calculation") <> '' then begin
                 if ShipmentDate_P >= CalcDate(EDIPartnerINORDERTypes_LT."Preorder Date Calculation", OrderDate_P) then

@@ -366,6 +366,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIPartnerCode_L: Code[10];
         EDIPartnerOrderType_L: Code[10];
         DateBuffer_L: Date;
+        CustomerFound_L: Boolean;
+        CustomerEmptyOrNotFoundErr: Label '%1 %2 is empty or cannot be found.', Comment = '%1, %2';
         EDIPartnerBlockedErr: Label 'EDI Partner %1 is blocked for processing IN ORDERS.', Comment = '%1';
         EmptyOrNotFoundErr: Label '%1 in %2 %3 is empty or cannot be found.', Comment = '%1, %2, %3';
         NoEdiPartnerFoundErr: Label 'No EDI Partner for %1 %2 found.', Comment = '%1, %2';
@@ -450,7 +452,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                                                                                         INORDERSHeader_PT."Order Type Code",
                                                                                         INORDERSHeader_PT."Order Date (internal)",
                                                                                         INORDERSHeader_PT."First Delivery Date (internal)",
-                                                                                        INORDERSHeader_PT."Transfer Customer",
+                                                                                        INORDERSHeader_PT."Transf./ Shadow Loc. Customer",
                                                                                         INORDERSHeader_PT."No Sales Order Relase");
         if EDIPartnerOrderType_L <> '' then
             INORDERSHeader_PT."Order Type (variable)" := EDIPartnerOrderType_L
@@ -474,14 +476,29 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Currency Code"));
         end;
 
-        //Wenn Umlagerungsdebitor dann muss auf Customer der Lagerort hinterlegt sein
-        //statt: if INORDERSHeader_PT."Transfer Customer" and (not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) or (Customer_LT."Transfer Cust. Location Code" = '') then begin
-        if INORDERSHeader_PT."Transfer Customer" then
-            if not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.") or (Customer_LT."BET FN Transfer Cust Loc Code" = '') then begin
+        //Wenn Umlagerungs-/ Schattenlagerdebitor, dann muss am Customer der Lagerort hinterlegt sein
+        if INORDERSHeader_PT."Transf./ Shadow Loc. Customer" then begin
+            CustomerFound_L := Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.");
+
+            if not CustomerFound_L then begin
                 INORDERSHeader_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(EmptyOrNotFoundErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.TableCaption(), Customer_LT."No.");
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Currency Code"));
-            end;
+                ErrorText_L := StrSubstNo(CustomerEmptyOrNotFoundErr, INORDERSHeader_PT.FieldCaption("Sell-to Customer No."), INORDERSHeader_PT."Sell-to Customer No.");
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Sell-to Customer No."));
+            end else
+                if Customer_LT."BET FN Transfer Customer" then begin
+                    if Customer_LT."BET FN Transfer Cust Loc Code" = '' then begin
+                        INORDERSHeader_PT."Has Error" := true;
+                        ErrorText_L := StrSubstNo(EmptyOrNotFoundErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.TableCaption(), Customer_LT."No.");
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Transf./ Shadow Loc. Customer"));
+                    end;
+                end else
+                    if Customer_LT."BET FN Shadow Loc Customer" then
+                        if Customer_LT."BET FN Shadow Location Code" = '' then begin
+                            INORDERSHeader_PT."Has Error" := true;
+                            ErrorText_L := StrSubstNo(EmptyOrNotFoundErr, Customer_LT.FieldCaption("BET FN Shadow Location Code"), Customer_LT.TableCaption(), Customer_LT."No.");
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INORDERSHeader_PT.FieldCaption("Transf./ Shadow Loc. Customer"));
+                        end;
+        end;
 
         this.OnAfterCheckINORDERSHeaderOnBeforeModify(INORDERSHeader_PT);
 
@@ -855,14 +872,29 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         IsHandled := false;
         OnCreateSalesHeaderFromINORDERSBeforeTransferCustomer(SalesHeader_PT, INORDERSHeader_PT, IsHandled);
         if not IsHandled then
-            if SalesHeader_PT."BET FN Transfer Customer" <> INORDERSHeader_PT."Transfer Customer" then begin
-                SalesHeader_PT."BET FN Transfer Customer" := INORDERSHeader_PT."Transfer Customer";
-                if SalesHeader_PT."BET FN Transfer Customer" then begin
-                    Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.");
-                    SalesHeader_PT."BET FN Transfer Cust Loc Code" := Customer_LT."BET FN Transfer Cust Loc Code";
-                end else
+            if (not INORDERSHeader_PT."Transf./ Shadow Loc. Customer") or
+               (SalesHeader_PT."BET FN Transfer Customer" <> INORDERSHeader_PT."Transf./ Shadow Loc. Customer") or
+               (SalesHeader_PT."BET FN Shadow Loc Customer" <> INORDERSHeader_PT."Transf./ Shadow Loc. Customer") then
+                if not INORDERSHeader_PT."Transf./ Shadow Loc. Customer" then begin //EDI Order Type says No transfer and/or shadow  
+                    SalesHeader_PT."BET FN Transfer Customer" := false;
                     SalesHeader_PT."BET FN Transfer Cust Loc Code" := '';
-            end;
+                    SalesHeader_PT."BET FN Shadow Loc Customer" := false;
+                    SalesHeader_PT."BET FN Shadow Location Code" := '';
+                end else begin
+                    Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.");
+
+                    SalesHeader_PT."BET FN Transfer Customer" := Customer_LT."BET FN Transfer Customer";
+                    if SalesHeader_PT."BET FN Transfer Customer" then
+                        SalesHeader_PT."BET FN Transfer Cust Loc Code" := Customer_LT."BET FN Transfer Cust Loc Code"
+                    else
+                        SalesHeader_PT."BET FN Transfer Cust Loc Code" := '';
+
+                    SalesHeader_PT."BET FN Shadow Loc Customer" := Customer_LT."BET FN Shadow Loc Customer";
+                    if SalesHeader_PT."BET FN Shadow Loc Customer" then
+                        SalesHeader_PT."BET FN Shadow Location Code" := Customer_LT."BET FN Shadow Location Code"
+                    else
+                        SalesHeader_PT."BET FN Shadow Location Code" := '';
+                end;
 
         SalesHeader_PT."BET FN Order Type Variable" := INORDERSHeader_PT."Order Type (variable)";
 
