@@ -2048,6 +2048,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             Error(AlreadyInPackageErr, IdentificationCard."No.", BETFNPackageLine."Document No.");
 
         WarehouseShipmentLine2.Reset();
+        WarehouseShipmentLine2.SetRange("No.", this.WarehouseShipmentHeader."No.");
         WarehouseShipmentLine2.SetRange("Item No.", IdentificationCard."Item No.");
         WarehouseShipmentLine2.SetRange("Variant Code", IdentificationCard."Variant Code");
         WarehouseShipmentLine2.SetFilter("Qty. Outstanding", '>%1', 0);
