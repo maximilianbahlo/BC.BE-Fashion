@@ -16,6 +16,11 @@
             "id": "PC0025",
             "action": "Warning",
             "justification": "[modified from Info] ODataKeyFields should use SystemId"
+        },
+        {
+            "id": "PC0038",
+            "action": "None",
+            "justification": "Modified from Info: Not all code paths return a value"
         }
     ]
 }
