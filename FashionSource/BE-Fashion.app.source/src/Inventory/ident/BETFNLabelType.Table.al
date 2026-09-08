@@ -47,6 +47,11 @@ table 5079245 "BET FN Label Type"
         {
             Caption = 'Process';
             ToolTip = 'Specifies the Process.';
+            trigger OnValidate()
+            begin
+                if "Label Type Process" = "Label Type Process"::"Text output" then
+                    TestField("Report ID", 0);
+            end;
         }
         #region [label-print-job]
         field(6; "Report ID"; Integer)
@@ -54,6 +59,13 @@ table 5079245 "BET FN Label Type"
             Caption = 'Report ID';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
             ToolTip = 'Specifies the report id that is used to print the label.';
+            trigger OnValidate()
+            var
+                ReportIdCannotBeSpecifiedForProcessErr: Label 'Report ID cannot be specified when Process is %1.', Comment = '%1';
+            begin
+                if ("Report ID" <> 0) and ("Label Type Process" = "Label Type Process"::"Text output") then
+                    Error(ReportIdCannotBeSpecifiedForProcessErr, Format("Label Type Process"));
+            end;
         }
         field(7; "Report Caption"; Text[250])
         {
