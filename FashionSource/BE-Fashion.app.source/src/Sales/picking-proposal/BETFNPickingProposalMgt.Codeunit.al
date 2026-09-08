@@ -1617,6 +1617,31 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Dialog_L.Close();
     end;
 
+    procedure StartAllocationWithPreselectAll(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"): Boolean
+    var
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+        IsHandled: Boolean;
+        NoAllocationLinesMsg: Label 'No lines are eligible for allocation.';
+    begin
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        PickingProposalPreselection_LT.SetRange(Allocated, false);
+        PickingProposalPreselection_LT.SetRange("Block Allocation", false);
+
+        OnBeforeCallAllocationProposalAll(PickingProposalHeader_PT, PickingProposalPreselection_LT, IsHandled);
+        if IsHandled then
+            exit;
+
+        if PickingProposalPreselection_LT.IsEmpty() then begin
+            Message(NoAllocationLinesMsg);
+            exit;
+        end;
+
+        StartAllocationWithPreselect(PickingProposalHeader_PT, PickingProposalPreselection_LT);
+        OnAfterCallAllocationProposalAll(PickingProposalHeader_PT, PickingProposalPreselection_LT);
+        exit(true);
+    end;
+
     procedure DeleteAllocationFromPreselect(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
@@ -1693,6 +1718,33 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end;
 
         Dialog_L.Close();
+    end;
+
+    procedure CreateWhseShptWithPreselectionAll(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"): Boolean
+    var
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+        IsHandled: Boolean;
+        NoWarehouseShipmentLinesMsg: Label 'No lines are eligible for warehouse shipment creation.';
+    begin
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Whs. Shipment created", false);
+        PickingProposalPreselection_LT.SetRange(Allocated, true);
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        PickingProposalPreselection_LT.SetRange("Block Allocation", false);
+        PickingProposalPreselection_LT.SetRange("Is Block Order", false);
+
+        OnBeforeCallCreateWhseShipmentAll(PickingProposalHeader_PT, PickingProposalPreselection_LT, IsHandled);
+        if IsHandled then
+            exit;
+
+        if PickingProposalPreselection_LT.IsEmpty() then begin
+            Message(NoWarehouseShipmentLinesMsg);
+            exit;
+        end;
+
+        CreateWhseShptWithPreselection(PickingProposalHeader_PT, PickingProposalPreselection_LT);
+        OnAfterCallCreateWhseShipmentAll(PickingProposalHeader_PT, PickingProposalPreselection_LT);
+        exit(true);
     end;
 
     procedure PreselectionSetAllocated(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
@@ -2920,6 +2972,26 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterModifyPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallAllocationProposalAll(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCallAllocationProposalAll(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallCreateWhseShipmentAll(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCallCreateWhseShipmentAll(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var PickingProposalPreselection: Record "BET FN Picking Proposal Presel")
     begin
     end;
 

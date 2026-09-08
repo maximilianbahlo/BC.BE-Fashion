@@ -222,6 +222,33 @@ page 5232717 "BET FN Picking Proposal"
                         CurrPage.Update(false);
                     end;
                 }
+                separator(Action1119402002)
+                {
+                }
+                action("Allocation Proposal (all lines)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Allocation Proposal (all lines)';
+                    ToolTip = 'Allocation Proposal for all lines';
+                    Image = AutofillQtyToHandle;
+
+                    trigger OnAction()
+                    begin
+                        CallAllocationProposalAll();
+                    end;
+                }
+                action("Create Warehouse Shipments (all lines)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create Warehouse Shipments (all lines)';
+                    ToolTip = 'Create Warehouse Shipments for all lines';
+                    Image = NewWarehouseShipment;
+
+                    trigger OnAction()
+                    begin
+                        CallCreateWhseShipmentAll();
+                    end;
+                }
                 separator(Action1119402001)
                 {
                 }
@@ -248,6 +275,12 @@ page 5232717 "BET FN Picking Proposal"
                 {
                 }
                 actionref("Set Filters_Promoted"; "Set Filters")
+                {
+                }
+                actionref("Allocation Proposal (all lines)_Promoted"; "Allocation Proposal (all lines)")
+                {
+                }
+                actionref("Create Warehouse Shipments (all lines)_Promoted"; "Create Warehouse Shipments (all lines)")
                 {
                 }
                 actionref(Finish_Promoted; Finish)
@@ -343,6 +376,18 @@ page 5232717 "BET FN Picking Proposal"
     begin
         PickingProposalMgt.FillItemPickingStatistic(TempBETFNPickStatisticsBuf, Rec, true);
         Page.RunModal(Page::"BET FN Pick Statistics Buf", TempBETFNPickStatisticsBuf);
+    end;
+
+    local procedure CallAllocationProposalAll()
+    begin
+        if PickingProposalMgt_GC.StartAllocationWithPreselectAll(Rec) then
+            CurrPage.Update(false);
+    end;
+
+    local procedure CallCreateWhseShipmentAll()
+    begin
+        if PickingProposalMgt_GC.CreateWhseShptWithPreselectionAll(Rec) then
+            CurrPage.Update(false);
     end;
 
     [IntegrationEvent(false, false)]
