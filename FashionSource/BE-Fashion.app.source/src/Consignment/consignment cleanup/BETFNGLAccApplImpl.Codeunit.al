@@ -72,7 +72,7 @@
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.ReadIsolation := IsolationLevel::UpdLock;
+        PurchaseLine.ReadIsolation(IsolationLevel::UpdLock);
 
         if PurchaseLine.FindLast() then
             LineNo := PurchaseLine."Line No." + 10000

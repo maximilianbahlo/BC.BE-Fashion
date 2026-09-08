@@ -31,7 +31,7 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
     begin
         Recordref.GetTable(TempAvailabilityParameter);
         FieldRef := Recordref.Field(FieldNo);
-        FieldRef.Value := Value;
+        FieldRef.Value(Value);
         FieldRef.SetFilter(Value);
         Recordref.SetTable(TempAvailabilityParameter);
     end;

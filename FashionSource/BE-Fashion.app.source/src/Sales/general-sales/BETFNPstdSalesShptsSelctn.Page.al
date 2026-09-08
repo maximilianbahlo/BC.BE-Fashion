@@ -347,7 +347,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 var
                     PostedSalesShipmentUpdate: Page "Posted Sales Shipment - Update";
                 begin
-                    PostedSalesShipmentUpdate.LookupMode := true;
+                    PostedSalesShipmentUpdate.LookupMode(true);
                     PostedSalesShipmentUpdate.SetRec(Rec);
                     PostedSalesShipmentUpdate.RunModal();
                 end;

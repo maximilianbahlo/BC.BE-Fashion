@@ -665,7 +665,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         if Indentation = 0 then
             exit;
 
-        SumComLine_LT.ReadIsolation := SumComLine_LT.ReadIsolation::UpdLock;
+        SumComLine_LT.ReadIsolation(SumComLine_LT.ReadIsolation::UpdLock);
         SumComLine_LT.Get("Document No.", "Attached to Sum Line No.");
         case FieldNo_P of
             FieldNo("Commission %"):

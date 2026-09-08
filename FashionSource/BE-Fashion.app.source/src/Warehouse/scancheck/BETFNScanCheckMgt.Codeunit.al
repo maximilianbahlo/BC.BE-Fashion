@@ -155,7 +155,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             //  [pull-back]
             Database::"BET FN Pull Back Scan Request":
                 begin
-                    BETFNPullBackHeader.ReadIsolation := BETFNPullBackHeader.ReadIsolation::UpdLock;
+                    BETFNPullBackHeader.ReadIsolation(BETFNPullBackHeader.ReadIsolation::UpdLock);
 
                     if BETFNPullBackHeader.Get(BETFNScanCheckHeader."Origin Source No.") then
                         BETFNScanCheckHeader."Add new Lines allowed" := not BETFNPullBackHeader."Scan allow only this Items";
@@ -487,7 +487,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             //  [pull-back]
             Database::"BET FN Pull Back Scan Request":
                 begin
-                    BETFNBETFNPullBackHeader.ReadIsolation := BETFNBETFNPullBackHeader.ReadIsolation::UpdLock;
+                    BETFNBETFNPullBackHeader.ReadIsolation(BETFNBETFNPullBackHeader.ReadIsolation::UpdLock);
 
                     if BETFNBETFNPullBackHeader.Get(BETFNScanCheckHeader."Origin Source No.") then
                         BETFNScanCheckHeader."Add new Lines allowed" := not BETFNBETFNPullBackHeader."Scan allow only this Items";
@@ -1107,7 +1107,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if PurchaseHeader.Get(GetPurchaseHeaderTypeFromSourceSubType(BETFNScanCheckHeader), BETFNScanCheckHeader."Source No.") and Item.Get(ItemNo) then
                     if Item."Vendor No." <> PurchaseHeader."Buy-from Vendor No." then begin
                         Notification.Message(StrSubstNo(ItemNotFromVendorMsg, ItemNo, Item."Vendor No.", Item."Vendor Item No.", PurchaseHeader."Buy-from Vendor No."));
-                        Notification.Scope := NotificationScope::LocalScope;
+                        Notification.Scope(NotificationScope::LocalScope);
                         Notification.Send()
                     end;
             else begin
@@ -1460,8 +1460,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         else
             BETFNScanCheckHeader."Approval Reason" := CopyStr(BETFNScanCheckHeader."Approval Reason" + ' ; ' + Reason, 1, MaxStrLen(BETFNScanCheckHeader."Approval Reason"));
 
-        Notification.Message := StrSubstNo(NeedApprovalNotificationLbl, BETFNScanCheckHeader."Document No.", BETFNScanCheckHeader."Approval Reason");
-        Notification.Scope := NotificationScope::LocalScope;
+        Notification.Message(StrSubstNo(NeedApprovalNotificationLbl, BETFNScanCheckHeader."Document No.", BETFNScanCheckHeader."Approval Reason"));
+        Notification.Scope(NotificationScope::LocalScope);
         Notification.Send();
     end;
 
@@ -1604,7 +1604,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Clear(DialogMgt);
         DialogMgt.OpenDialog(BETFNScanCheckLine.Count(), ProcessLineTxt);
 
-        TransferHeader.ReadIsolation := TransferHeader.ReadIsolation::UpdLock;
+        TransferHeader.ReadIsolation(TransferHeader.ReadIsolation::UpdLock);
         TransferHeader.Get(BETFNScanCheckLine."Source ID");
 
         if TransferHeader.Status <> TransferHeader.Status::Open then
@@ -1616,7 +1616,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
             // Get needed transfer line
             TransferLine.Reset();
-            TransferLine.ReadIsolation := TransferLine.ReadIsolation::UpdLock;
+            TransferLine.ReadIsolation(TransferLine.ReadIsolation::UpdLock);
             TransferLine.SetRange("Derived From Line No.", 0);
             TransferLine.SetRange("Document No.", BETFNScanCheckLine."Source ID");
             TransferLine.SetRange("Item No.", BETFNScanCheckLine."Item No.");
@@ -1998,7 +1998,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Clear(BETFNDialogMgt);
         BETFNDialogMgt.OpenDialog(BETFNScanCheckLine.Count(), ProcessLineTxt);
 
-        PurchaseHeader.ReadIsolation := PurchaseHeader.ReadIsolation::UpdLock;
+        PurchaseHeader.ReadIsolation(PurchaseHeader.ReadIsolation::UpdLock);
         PurchaseHeader.Get(PurchaseHeader."Document Type"::"Return Order", BETFNScanCheckLine."Source ID");
         if PurchaseHeader.Status <> PurchaseHeader.Status::Open then begin
             PurchaseHeader.Validate(Status, PurchaseHeader.Status::Open);
@@ -2009,7 +2009,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             QtyToAssign := BETFNScanCheckLine."Qty. Recorded";
 
             PurchaseLine.Reset();
-            PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+            PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
             PurchaseLine.SetRange("Document No.", BETFNScanCheckLine."Source ID");
             PurchaseLine.SetRange("Document Type", GetPurchaseHeaderTypeFromSourceSubType(BETFNScanCheckHeader));
             PurchaseLine.SetRange("No.", BETFNScanCheckLine."Item No.");
@@ -2237,7 +2237,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", BETFNScanCheckLine."Source ID");
-        TransferLine.ReadIsolation := TransferLine.ReadIsolation::UpdLock;
+        TransferLine.ReadIsolation(TransferLine.ReadIsolation::UpdLock);
 
         if TransferLine.FindLast() then
             NextLineNo := TransferLine."Line No." + 10000
@@ -2282,7 +2282,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             exit;
 
         // Find source of Warehouse Receipt
-        WarehouseReceiptHeader.ReadIsolation := WarehouseReceiptHeader.ReadIsolation::UpdLock;
+        WarehouseReceiptHeader.ReadIsolation(WarehouseReceiptHeader.ReadIsolation::UpdLock);
         WarehouseReceiptHeader.Get(BETFNScanCheckLine."Source ID");
 
         case WarehouseReceiptHeader."BET FN Source Type" of
@@ -2306,7 +2306,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         // Find last Warehouse Receipt line 
         WarehouseReceiptLine.Reset();
-        WarehouseReceiptLine.ReadIsolation := WarehouseReceiptLine.ReadIsolation::UpdLock;
+        WarehouseReceiptLine.ReadIsolation(WarehouseReceiptLine.ReadIsolation::UpdLock);
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
         WarehouseReceiptLine.FindLast();
 
@@ -2396,7 +2396,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             PurchaseHeader."Document Type"::"Return Order":
                 begin
                     PurchaseLine.Reset();
-                    PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+                    PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
                     PurchaseLine.SetRange("Document No.", BETFNScanCheckLine."Source ID");
                     PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::"Return Order");
 
@@ -2471,9 +2471,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if BETFNScanCheckSourceTable.Get(DatabaseId) then
             exit(true);
 
-        ErrorInfo.Title := TitleLbl;
-        ErrorInfo.Message := Text.StrSubstNo(SourceTableNotFoundErr, DatabaseId);
-        ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
+        ErrorInfo.Title(TitleLbl);
+        ErrorInfo.Message(Text.StrSubstNo(SourceTableNotFoundErr, DatabaseId));
+        ErrorInfo.DetailedMessage(ErrorInfo.Callstack());
         ErrorInfo.PageNo(PageManagement.GetPageID(BETFNScanCheckSourceTable));
         ErrorInfo.AddNavigationAction(ActionLbl);
         Error(ErrorInfo);
@@ -2551,10 +2551,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             exit(false);
 
         if ShowError then begin
-            ErrorInfo.Title := ScanDocExistsErr;
-            ErrorInfo.Message := StrSubstNo(ReasonForErrLbl, DocumentNo);
+            ErrorInfo.Title(ScanDocExistsErr);
+            ErrorInfo.Message(StrSubstNo(ReasonForErrLbl, DocumentNo));
             BETFNScanCheckHeader.FindFirst();
-            ErrorInfo.SystemId := BETFNScanCheckHeader.SystemId;
+            ErrorInfo.SystemId(BETFNScanCheckHeader.SystemId);
             ErrorInfo.AddAction('Open Scan', Codeunit::"BET FN Scan Check Mgt", 'OpenScanCheckByError');
             ErrorInfo.AddAction('Delete Scan', Codeunit::"BET FN Scan Check Mgt", 'DeleteScanCheckByError');
             Error(ErrorInfo)
@@ -2572,7 +2572,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             // [pull-back]
             Database::"BET FN Pull Back Scan Request":
                 begin
-                    BETFNPullBackScanRequest.ReadIsolation := BETFNPullBackScanRequest.ReadIsolation::UpdLock;
+                    BETFNPullBackScanRequest.ReadIsolation(BETFNPullBackScanRequest.ReadIsolation::UpdLock);
                     BETFNPullBackScanRequest.Get(BETFNScanCheckHeader."Origin Source No.", BETFNScanCheckHeader."Document Location Code");
                     BETFNPullBackScanRequest.Validate("Shipped Quantity", BETFNPullBackScanRequest."Shipped Quantity" + BETFNScanCheckHeader."Qty. Recorded");
                     BETFNPullBackScanRequest.Modify();
@@ -2584,7 +2584,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     BETFNRestackingScanRequest.SetRange("Sub Document No.", BETFNScanCheckHeader."Origin Source No.");
                     BETFNRestackingScanRequest.SetRange("From Location Code", BETFNScanCheckHeader."Document Location Code");
                     BETFNRestackingScanRequest.SetRange("To Location Code", BETFNScanCheckHeader."New Document Location Code");
-                    BETFNRestackingScanRequest.ReadIsolation := BETFNRestackingScanRequest.ReadIsolation::UpdLock;
+                    BETFNRestackingScanRequest.ReadIsolation(BETFNRestackingScanRequest.ReadIsolation::UpdLock);
                     BETFNRestackingScanRequest.FindFirst();
 
                     BETFNRestackingScanRequest.Validate("Shipped Quantity", BETFNRestackingScanRequest."Shipped Quantity" + BETFNScanCheckHeader."Qty. Recorded");

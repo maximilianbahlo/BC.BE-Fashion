@@ -143,10 +143,10 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
         case SourceDocumentType_G of
             SourceDocumentType_G::"Pull Back Document":
-                CurrPage.Caption := PullBackRequestLbl;
+                CurrPage.Caption(PullBackRequestLbl);
 
             SourceDocumentType_G::"Restacking Document":
-                CurrPage.Caption := RestackingRequestLbl;
+                CurrPage.Caption(RestackingRequestLbl);
 
             else
                 Error(InvalidSourceTypeErr, SourceDocumentType_G);

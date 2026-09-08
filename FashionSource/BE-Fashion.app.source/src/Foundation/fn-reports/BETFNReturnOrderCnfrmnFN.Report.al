@@ -1335,7 +1335,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
             begin
                 Customer_GT.Get("Sell-to Customer No.");
                 "Language Code" := Customer_GT."Language Code";
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
 
                 //CompanyInfo.Get(); FN TB: wird schon im OnInitReport gemacht
 

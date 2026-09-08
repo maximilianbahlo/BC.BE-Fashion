@@ -83,7 +83,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                             EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
 
                             repeat
-                                OUTORDRSPHeader_LT.ReadIsolation := OUTORDRSPHeader_LT.ReadIsolation::UpdLock;
+                                OUTORDRSPHeader_LT.ReadIsolation(OUTORDRSPHeader_LT.ReadIsolation::UpdLock);
                                 OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeaderTemp_LTT."No.");
 
                                 if WriteStatus then begin
@@ -153,7 +153,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDRSPHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
 
-                    OUTORDRSPHeader_LT.ReadIsolation := OUTORDRSPHeader_LT.ReadIsolation::UpdLock;
+                    OUTORDRSPHeader_LT.ReadIsolation(OUTORDRSPHeader_LT.ReadIsolation::UpdLock);
                     OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeader_GTT."No.");
                     if WriteStatus then begin
                         OUTORDRSPHeader_LT."File created" := true;
@@ -190,7 +190,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger(), StartTime);
 
                 repeat
-                    OUTORDRSPHeader_LT.ReadIsolation := OUTORDRSPHeader_LT.ReadIsolation::UpdLock;
+                    OUTORDRSPHeader_LT.ReadIsolation(OUTORDRSPHeader_LT.ReadIsolation::UpdLock);
                     OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeaderTemp_LTT."No.");
                     if WriteStatus then begin
                         OUTORDRSPHeader_LT."File created" := true;

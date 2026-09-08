@@ -302,7 +302,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionHeader_LT.SetRange("Applies to Document No.", DocNo_P);
         CommissionHeader_LT.SetRange(Status, CommissionHeader_LT.Status::"in Invoice/Credit Memo");
 
-        CommissionHeader_LT.ReadIsolation := CommissionHeader_LT.ReadIsolation::UpdLock;
+        CommissionHeader_LT.ReadIsolation(CommissionHeader_LT.ReadIsolation::UpdLock);
 
         if CommissionHeader_LT.FindFirst() then begin
             CommissionHeader_LT.Status := CommissionHeader_LT.Status::closed;

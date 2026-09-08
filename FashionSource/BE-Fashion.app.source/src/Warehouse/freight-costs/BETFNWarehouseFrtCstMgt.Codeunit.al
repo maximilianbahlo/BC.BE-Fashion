@@ -167,7 +167,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         //Aufruf T37
         //Menge in Rechnung auf Frachtkosten setzen
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) then begin
-            PostedWhseAdditionalCosts_LT.ReadIsolation := PostedWhseAdditionalCosts_LT.ReadIsolation::UpdLock;
+            PostedWhseAdditionalCosts_LT.ReadIsolation(PostedWhseAdditionalCosts_LT.ReadIsolation::UpdLock);
 
             if PostedWhseAdditionalCosts_LT.Get(SalesLine_PT."BET FN Posted Whse Shpt No", SalesLine_PT."BET FN Post Whse Shpt FrtCstLn") then begin
                 PostedWhseAdditionalCosts_LT.Validate("Quantity in Invoice", PostedWhseAdditionalCosts_LT."Quantity in Invoice" - SalesLine_PT.Quantity);

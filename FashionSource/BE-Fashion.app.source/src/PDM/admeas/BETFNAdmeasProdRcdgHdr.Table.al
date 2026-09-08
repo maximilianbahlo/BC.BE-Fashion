@@ -247,14 +247,14 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
                         BETFNAdmeasurementScaleLn."Line Type"::Admeasurement:
                             begin
                                 FieldRefDest := RecordRefDest.Field(i + 200);
-                                FieldRefDest.Value := CodeBuffer;
+                                FieldRefDest.Value(CodeBuffer);
                             end;
                         BETFNAdmeasurementScaleLn."Line Type"::Size:
                             begin
                                 FieldRefDest := RecordRefDest.Field(i);
-                                FieldRefDest.Value := CodeBuffer;
+                                FieldRefDest.Value(CodeBuffer);
                                 FieldRefDest := RecordRefDest.Field(i + 200);
-                                FieldRefDest.Value := CodeBuffer;
+                                FieldRefDest.Value(CodeBuffer);
                             end;
                     end;
                 end;

@@ -203,7 +203,7 @@ table 5138689 "BET FN Admeasurement Scale"
             BETFNAdmeasurementScale.SetRange("Item No.", "Item No.");
             BETFNAdmeasurementScale.SetRange("Size Run", "Size Run");
             BETFNAdmeasurementScale.SetFilter("No.", '<>%1', "No.");
-            BETFNAdmeasurementScale.ReadIsolation := ReadIsolation::UpdLock;
+            BETFNAdmeasurementScale.ReadIsolation(ReadIsolation::UpdLock);
 
             if BETFNAdmeasurementScale.FindLast() then begin
                 BETFNAdmeasurementScale."Active Version" := true;

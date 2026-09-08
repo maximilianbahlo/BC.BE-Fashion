@@ -1444,7 +1444,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INORDRSPHeader_LT.FieldNo("No."));
 
-                            INORDRSPHeader_LT.ReadIsolation := INORDRSPHeader_LT.ReadIsolation::UpdLock;
+                            INORDRSPHeader_LT.ReadIsolation(INORDRSPHeader_LT.ReadIsolation::UpdLock);
                             INORDRSPHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INORDRSPHeader_LT.TestField("Document created", false);
 
@@ -1466,7 +1466,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                             FieldRef2_LFR := RecRefToMove_PTR.Field(INORDRSPLine_LT.FieldNo("Line No."));
                             Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
 
-                            INORDRSPLine_LT.ReadIsolation := INORDRSPLine_LT.ReadIsolation::UpdLock;
+                            INORDRSPLine_LT.ReadIsolation(INORDRSPLine_LT.ReadIsolation::UpdLock);
                             INORDRSPLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
 
                             INORDRSPHeader_LT.Get(INORDRSPLine_LT."Document No.");
@@ -1481,7 +1481,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INDESADVHeader_LT.FieldNo("No."));
 
-                            INDESADVHeader_LT.ReadIsolation := INDESADVHeader_LT.ReadIsolation::UpdLock;
+                            INDESADVHeader_LT.ReadIsolation(INDESADVHeader_LT.ReadIsolation::UpdLock);
                             INDESADVHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INDESADVHeader_LT.TestField("Document created", false);
 
@@ -1502,7 +1502,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                             FieldRef2_LFR := RecRefToMove_PTR.Field(INDESADVLine_LT.FieldNo("Line No."));
                             Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
 
-                            INDESADVLine_LT.ReadIsolation := INDESADVLine_LT.ReadIsolation::UpdLock;
+                            INDESADVLine_LT.ReadIsolation(INDESADVLine_LT.ReadIsolation::UpdLock);
                             INDESADVLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
 
                             INDESADVHeader_LT.Get(INDESADVLine_LT."Document No.");
@@ -1516,7 +1516,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INPRICATHeader_LT.TableName():
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INPRICATHeader_LT.FieldNo("No."));
-                            INPRICATHeader_LT.ReadIsolation := INPRICATHeader_LT.ReadIsolation::UpdLock;
+                            INPRICATHeader_LT.ReadIsolation(INPRICATHeader_LT.ReadIsolation::UpdLock);
                             INPRICATHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                             INPRICATLine_LT.Reset();
@@ -1531,7 +1531,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INSLSRPTHeader_LT.TableName():
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INSLSRPTHeader_LT.FieldNo("No."));
-                            INSLSRPTHeader_LT.ReadIsolation := INSLSRPTHeader_LT.ReadIsolation::UpdLock;
+                            INSLSRPTHeader_LT.ReadIsolation(INSLSRPTHeader_LT.ReadIsolation::UpdLock);
                             INSLSRPTHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INSLSRPTHeader_LT.TestField("Document created", false);
 
@@ -1552,7 +1552,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                             FieldRef2_LFR := RecRefToMove_PTR.Field(INSLSRPTLine_LT.FieldNo("Line No."));
                             Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
 
-                            INSLSRPTLine_LT.ReadIsolation := INSLSRPTLine_LT.ReadIsolation::UpdLock;
+                            INSLSRPTLine_LT.ReadIsolation(INSLSRPTLine_LT.ReadIsolation::UpdLock);
                             INSLSRPTLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
 
                             INSLSRPTHeader_LT.Get(INSLSRPTLine_LT."Document No.");
@@ -1567,7 +1567,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVRPTHeader_LT.FieldNo("No."));
 
-                            ININVRPTHeader_LT.ReadIsolation := ININVRPTHeader_LT.ReadIsolation::UpdLock;
+                            ININVRPTHeader_LT.ReadIsolation(ININVRPTHeader_LT.ReadIsolation::UpdLock);
                             ININVRPTHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             ININVRPTHeader_LT.TestField("Document created", false);
 
@@ -1588,7 +1588,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                             FieldRef2_LFR := RecRefToMove_PTR.Field(ININVRPTLine_LT.FieldNo("Line No."));
                             Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
 
-                            ININVRPTLine_LT.ReadIsolation := ININVOICLine_LT.ReadIsolation::UpdLock;
+                            ININVRPTLine_LT.ReadIsolation(ININVOICLine_LT.ReadIsolation::UpdLock);
                             ININVRPTLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
 
                             ININVRPTHeader_LT.Get(ININVRPTLine_LT."Document No.");
@@ -1603,7 +1603,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVOICHeader_LT.FieldNo("No."));
 
-                            ININVOICHeader_LT.ReadIsolation := ININVOICHeader_LT.ReadIsolation::UpdLock;
+                            ININVOICHeader_LT.ReadIsolation(ININVOICHeader_LT.ReadIsolation::UpdLock);
                             ININVOICHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             ININVOICHeader_LT.TestField("Document created", false);
 
@@ -1624,7 +1624,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                             FieldRef2_LFR := RecRefToMove_PTR.Field(ININVOICLine_LT.FieldNo("Line No."));
                             Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
 
-                            ININVOICLine_LT.ReadIsolation := ININVOICLine_LT.ReadIsolation::UpdLock;
+                            ININVOICLine_LT.ReadIsolation(ININVOICLine_LT.ReadIsolation::UpdLock);
                             ININVOICLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
 
                             ININVOICHeader_LT.Get(ININVOICLine_LT."Document No.");
@@ -1639,7 +1639,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INORDERSHeader_LT.FieldNo("No."));
 
-                            INORDERSHeader_LT.ReadIsolation := INORDERSHeader_LT.ReadIsolation::UpdLock;
+                            INORDERSHeader_LT.ReadIsolation(INORDERSHeader_LT.ReadIsolation::UpdLock);
                             INORDERSHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INORDERSHeader_LT.TestField("Document created", false);
 

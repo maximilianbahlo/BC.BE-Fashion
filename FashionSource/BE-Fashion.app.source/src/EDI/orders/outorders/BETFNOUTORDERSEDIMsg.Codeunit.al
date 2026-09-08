@@ -158,7 +158,7 @@
         BETFNOUTORDERSHeader."File Name" := '';
         BETFNOUTORDERSHeader.Modify();
 
-        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
+        BETFNEDIExportHandler.ReadIsolation(BETFNEDIExportHandler.ReadIsolation::UpdLock);
         BETFNEDIExportHandler.Get(BETFNOUTORDERSHeader."Export Entry No.");
         BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
         BETFNEDIExportHandler.Modify();

@@ -1887,7 +1887,7 @@ report 5079320 "BET FN Purchase Order Fashion"
             begin
                 Vendor_GT.Get("Buy-from Vendor No.");
                 "Language Code" := Vendor_GT."Language Code";
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 FormatAddressFields("Purchase Header");
                 FormatDocumentFields("Purchase Header");
                 // if RespCenter.Get("Responsibility Center") then begin

@@ -1310,7 +1310,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 if not Customer_GT.Get("Sell-to Customer No.") then
                     Clear(Customer_GT);
                 "Language Code" := Customer_GT."Language Code";
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 FormatAddressFields("Sales Shipment Header");
                 FormatDocumentFields("Sales Shipment Header");
                 // if RespCenter.Get("Responsibility Center") then begin

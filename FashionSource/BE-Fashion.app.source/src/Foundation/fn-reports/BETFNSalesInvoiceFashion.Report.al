@@ -2165,7 +2165,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     Clear(Cust);
                 "Language Code" := Cust."Language Code";
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 FormatAddressFields("Sales Invoice Header");
                 FormatDocumentFields("Sales Invoice Header");
                 // if RespCenter.Get("Responsibility Center") then begin

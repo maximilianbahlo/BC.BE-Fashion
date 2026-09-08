@@ -67,7 +67,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 end;
         end;
         OnAfterFilterSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
-        SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
+        SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
 
         if SalesLine_LT.FindFirst() then begin
             if not IsCancel_P then begin
@@ -103,7 +103,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
 
-            SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
+            SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
 
             if SalesLine_LT.FindLast() then
                 NextLineNo_L := SalesLine_LT."Line No." + 10000
@@ -195,7 +195,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         OnAfterFilterTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L);
 
-        TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
+        TransferLine_LT.ReadIsolation(TransferLine_LT.ReadIsolation::UpdLock);
 
         if TransferLine_LT.FindFirst() then begin
             IsHandled := false;
@@ -229,7 +229,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
                 TransferLine_LT.Reset();
                 TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
-                TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
+                TransferLine_LT.ReadIsolation(TransferLine_LT.ReadIsolation::UpdLock);
 
                 if TransferLine_LT.FindLast() then
                     NextLineNo_L := TransferLine_LT."Line No." + 10000
@@ -323,7 +323,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         OnAfterFilterPurchaseLine(PurchaseLine_LT, PurchHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
 
-        PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+        PurchaseLine_LT.ReadIsolation(PurchaseLine_LT.ReadIsolation::UpdLock);
         if PurchaseLine_LT.FindFirst() then begin
             if not IsCancel_P then
                 PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity + 1)
@@ -352,7 +352,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PurchaseLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
             PurchaseLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
             PurchaseLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
-            PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+            PurchaseLine_LT.ReadIsolation(PurchaseLine_LT.ReadIsolation::UpdLock);
 
             if PurchaseLine_LT.FindLast() then
                 NextLineNo_L := PurchaseLine_LT."Line No." + 10000
@@ -508,7 +508,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         OnAfterFilterItemJournalLine(ItemJournalLine_LT, ItemJournalLine_PT, Barcode_P, ItemNo_L, VariantCode_L, LocationCode_P, PostingDate_P, DocumentNo_P, EntryType_P);
 
-        ItemJournalLine_LT.ReadIsolation := ItemJournalLine_LT.ReadIsolation::UpdLock;
+        ItemJournalLine_LT.ReadIsolation(ItemJournalLine_LT.ReadIsolation::UpdLock);
 
         if ItemJournalLine_LT.FindFirst() then begin
             if not IsCancel_P then
@@ -537,7 +537,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             ItemJournalLine_LT.Reset();
             ItemJournalLine_LT.SetRange("Journal Template Name", ItemJournalLine_PT."Journal Template Name");
             ItemJournalLine_LT.SetRange("Journal Batch Name", ItemJournalLine_PT."Journal Batch Name");
-            ItemJournalLine_LT.ReadIsolation := ItemJournalLine_LT.ReadIsolation::UpdLock;
+            ItemJournalLine_LT.ReadIsolation(ItemJournalLine_LT.ReadIsolation::UpdLock);
 
             if ItemJournalLine_LT.FindLast() then
                 NextLineNo_L := ItemJournalLine_LT."Line No." + 10000
@@ -621,7 +621,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         OnAfterFilterPhysInvtRecordLine(PhysInvtRecordingLine_LT, PhysInvtRecordingHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
 
-        PhysInvtRecordingLine_LT.ReadIsolation := PhysInvtRecordingLine_LT.ReadIsolation::UpdLock;
+        PhysInvtRecordingLine_LT.ReadIsolation(PhysInvtRecordingLine_LT.ReadIsolation::UpdLock);
 
         if PhysInvtRecordingLine_LT.FindFirst() then begin
             if not IsCancel_P then
@@ -645,7 +645,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             PhysInvtRecordingLine_LT.Reset();
             PhysInvtRecordingLine_LT.SetRange("Order No.", PhysInvtRecordingHeader_PT."Order No.");
             PhysInvtRecordingLine_LT.SetRange("Recording No.", PhysInvtRecordingHeader_PT."Recording No.");
-            PhysInvtRecordingLine_LT.ReadIsolation := PhysInvtRecordingLine_LT.ReadIsolation::UpdLock;
+            PhysInvtRecordingLine_LT.ReadIsolation(PhysInvtRecordingLine_LT.ReadIsolation::UpdLock);
 
             if PhysInvtRecordingLine_LT.FindLast() then
                 NextLineNo_L := PhysInvtRecordingLine_LT."Line No." + 10000

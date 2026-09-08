@@ -107,7 +107,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."Shipment No." <> '') and (SalesLine_PT."Shipment Line No." <> 0) then begin
-            SalesShipmentLine_LT.ReadIsolation := SalesShipmentLine_LT.ReadIsolation::UpdLock;
+            SalesShipmentLine_LT.ReadIsolation(SalesShipmentLine_LT.ReadIsolation::UpdLock);
 
             if SalesShipmentLine_LT.Get(SalesLine_PT."Shipment No.", SalesLine_PT."Shipment Line No.") then begin
                 SalesShipmentLine_LT.Validate("BET FN Quantity In Invoice", SalesShipmentLine_LT."BET FN Quantity In Invoice" - SalesLine_PT.Quantity);
@@ -130,7 +130,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."Shipment No." <> '') and (SalesLine_PT."Shipment Line No." <> 0) then begin
-            SalesShipmentLine_LT.ReadIsolation := SalesShipmentLine_LT.ReadIsolation::UpdLock;
+            SalesShipmentLine_LT.ReadIsolation(SalesShipmentLine_LT.ReadIsolation::UpdLock);
 
             if SalesShipmentLine_LT.Get(SalesLine_PT."Shipment No.", SalesLine_PT."Shipment Line No.") then begin
                 if SalesShipmentLine_LT.Quantity < 0 then begin
@@ -162,7 +162,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         ReturnReceiptLine_LT: Record "Return Receipt Line";
     begin
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Credit Memo") and (SalesLine_PT."Return Receipt No." <> '') and (SalesLine_PT."Return Receipt Line No." <> 0) then begin
-            ReturnReceiptLine_LT.ReadIsolation := ReturnReceiptLine_LT.ReadIsolation::UpdLock;
+            ReturnReceiptLine_LT.ReadIsolation(ReturnReceiptLine_LT.ReadIsolation::UpdLock);
 
             if ReturnReceiptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.") then begin
                 ReturnReceiptLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnReceiptLine_LT."BET FN Quantity In Cr Memo" - SalesLine_PT.Quantity);
@@ -185,7 +185,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         ReturnReceiptLine_LT: Record "Return Receipt Line";
     begin
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Credit Memo") and (SalesLine_PT."Return Receipt No." <> '') and (SalesLine_PT."Return Receipt Line No." <> 0) then begin
-            ReturnReceiptLine_LT.ReadIsolation := ReturnReceiptLine_LT.ReadIsolation::UpdLock;
+            ReturnReceiptLine_LT.ReadIsolation(ReturnReceiptLine_LT.ReadIsolation::UpdLock);
 
             if ReturnReceiptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.") then begin
                 if ReturnReceiptLine_LT.Quantity < 0 then begin
@@ -217,7 +217,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         PurchaseReceiptLine_LT: Record "Purch. Rcpt. Line";
     begin
         if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) then begin
-            PurchaseReceiptLine_LT.ReadIsolation := PurchaseReceiptLine_LT.ReadIsolation::UpdLock;
+            PurchaseReceiptLine_LT.ReadIsolation(PurchaseReceiptLine_LT.ReadIsolation::UpdLock);
 
             if PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
                 PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - PurchaseLine_PT.Quantity);
@@ -242,7 +242,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         CannotChargeMoreErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
     begin
         if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) then begin
-            PurchaseReceiptLine_LT.ReadIsolation := PurchaseReceiptLine_LT.ReadIsolation::UpdLock;
+            PurchaseReceiptLine_LT.ReadIsolation(PurchaseReceiptLine_LT.ReadIsolation::UpdLock);
 
             if PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
                 if PurchaseReceiptLine_LT.Quantity < 0 then begin
@@ -274,7 +274,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         ReturnShipmentLine_LT: Record "Return Shipment Line";
     begin
         if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) then begin
-            ReturnShipmentLine_LT.ReadIsolation := ReturnShipmentLine_LT.ReadIsolation::UpdLock;
+            ReturnShipmentLine_LT.ReadIsolation(ReturnShipmentLine_LT.ReadIsolation::UpdLock);
 
             if ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
                 ReturnShipmentLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - PurchaseLine_PT.Quantity);
@@ -297,7 +297,7 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         ReturnShipmentLine_LT: Record "Return Shipment Line";
     begin
         if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) then begin
-            ReturnShipmentLine_LT.ReadIsolation := ReturnShipmentLine_LT.ReadIsolation::UpdLock;
+            ReturnShipmentLine_LT.ReadIsolation(ReturnShipmentLine_LT.ReadIsolation::UpdLock);
 
             if ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
                 if ReturnShipmentLine_LT.Quantity < 0 then begin

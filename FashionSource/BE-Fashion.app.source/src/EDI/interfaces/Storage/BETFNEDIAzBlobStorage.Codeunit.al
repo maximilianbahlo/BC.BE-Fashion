@@ -467,7 +467,7 @@
         SPNotification: Notification;
         ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' ');
+        SPNotification.Message(StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' '));
         SPNotification.Send();
     end;
 
@@ -476,7 +476,7 @@
         SPNotification: Notification;
         ContainerFoundMsg: Label 'Connection to az container %1 successful.', Comment = '%1: name of container';
     begin
-        SPNotification.Message := StrSubstNo(ContainerFoundMsg, FieldCaption);
+        SPNotification.Message(StrSubstNo(ContainerFoundMsg, FieldCaption));
         SPNotification.Send();
     end;
 
@@ -583,9 +583,8 @@
         ErrorMsg: Label 'Connection to az container %1 not deleted.', Comment = '%1: name of container';
     begin
         if Successful then
-            SPNotification.Message := StrSubstNo(SuccessMsg, FieldCaption).Replace('\\', ' ')
-        else
-            SPNotification.Message := StrSubstNo(ErrorMsg, FieldCaption).Replace('\\', ' ');
+            SPNotification.Message(StrSubstNo(SuccessMsg, FieldCaption).Replace('\\', ' ')) else
+            SPNotification.Message(StrSubstNo(ErrorMsg, FieldCaption).Replace('\\', ' '));
         SPNotification.Send();
     end;
 

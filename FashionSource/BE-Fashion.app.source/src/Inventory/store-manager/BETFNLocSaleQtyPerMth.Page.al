@@ -60,8 +60,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
             LocationCode := WarehouseEmployee."Location Code";
             Rec.Get(LocationCode);
         end else begin
-            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
-            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Message(StrSubstNo(NoDefaultLocationLbl, UserId()));
+            MyNotification.Scope(NotificationScope::LocalScope);
             MyNotification.Send();
         end;
     end;

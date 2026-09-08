@@ -165,7 +165,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             OnBeforePostSourceDocument(WarehouseShipmentLineGlobal, PurchHeader, SalesHeader, TransHeader, ServiceHeader);
             PostSourceDocument(WarehouseShipmentLineGlobal);
 
-            WarehouseShipmentLineGlobal.ReadIsolation := WarehouseShipmentLineGlobal.ReadIsolation::UpdLock;
+            WarehouseShipmentLineGlobal.ReadIsolation(WarehouseShipmentLineGlobal.ReadIsolation::UpdLock);
 
             if WarehouseShipmentLineGlobal.FindLast() then; // TODO - refactor // WTF
             WarehouseShipmentLineGlobal.SetRange("Source Type");
@@ -217,26 +217,26 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         case WarehouseShipmentLineGlobal."Source Type" of
             Database::"Sales Line":
                 begin
-                    SalesHeader.ReadIsolation := SalesHeader.ReadIsolation::UpdLock;
+                    SalesHeader.ReadIsolation(SalesHeader.ReadIsolation::UpdLock);
                     SalesHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := SalesHeader;
                 end;
             Database::"Purchase Line":
                 begin
                     // Return Order
-                    PurchHeader.ReadIsolation := PurchHeader.ReadIsolation::UpdLock;
+                    PurchHeader.ReadIsolation(PurchHeader.ReadIsolation::UpdLock);
                     PurchHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := PurchHeader;
                 end;
             Database::"Transfer Line":
                 begin
-                    TransHeader.ReadIsolation := TransHeader.ReadIsolation::UpdLock;
+                    TransHeader.ReadIsolation(TransHeader.ReadIsolation::UpdLock);
                     TransHeader.Get(WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := TransHeader;
                 end;
             Database::"Service Line":
                 begin
-                    ServiceHeader.ReadIsolation := ServiceHeader.ReadIsolation();
+                    ServiceHeader.ReadIsolation(ServiceHeader.ReadIsolation::UpdLock);
                     ServiceHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := ServiceHeader;
                 end;

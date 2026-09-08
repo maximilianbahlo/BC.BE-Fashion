@@ -59,7 +59,7 @@ page 5407859 "BET FN Campaign Location Sched"
                                 begin
                                     AreaRecord.Reset();
                                     Clear(Areas);
-                                    Areas.LookupMode := true;
+                                    Areas.LookupMode(true);
                                     Areas.SetTableView(AreaRecord);
                                     if Areas.RunModal() = Action::LookupOK then
                                         FilterString_G := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(AreaRecord, AreaRecord.FieldNo(Code)), 1, MaxStrLen(FilterString_G));
@@ -71,7 +71,7 @@ page 5407859 "BET FN Campaign Location Sched"
                                 begin
                                     BETFNLocationGroup.Reset();
                                     Clear(BETFNLocationGroupPage);
-                                    BETFNLocationGroupPage.LookupMode := true;
+                                    BETFNLocationGroupPage.LookupMode(true);
                                     BETFNLocationGroupPage.SetTableView(BETFNLocationGroup);
                                     if BETFNLocationGroupPage.RunModal() = Action::LookupOK then
                                         FilterString_G := CopyStr(BETFNSelctnFltrMgtFuncs.GetSelectionFilter(BETFNLocationGroup, BETFNLocationGroup.FieldNo(Code)), 1, MaxStrLen(FilterString_G));
@@ -190,7 +190,7 @@ page 5407859 "BET FN Campaign Location Sched"
             FilterOption_P::" ":
                 begin
                     Clear(LocationList_LF);
-                    LocationList_LF.LookupMode := true;
+                    LocationList_LF.LookupMode(true);
                     LocationList_LF.SetTableView(Location_LT);
                     if LocationList_LF.RunModal() = Action::LookupOK then begin
                         Location2_LT.SetFilter(Code, LocationList_LF.GetSelectionFilter());

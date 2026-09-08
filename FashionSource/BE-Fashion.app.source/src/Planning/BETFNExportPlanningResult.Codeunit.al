@@ -37,7 +37,7 @@ codeunit 5138638 "BET FN Export Planning Result"
             exit;
 
         PlanEntry_LT.Reset();
-        PlanEntry_LT.ReadIsolation := PlanEntry_LT.ReadIsolation::UpdLock;
+        PlanEntry_LT.ReadIsolation(PlanEntry_LT.ReadIsolation::UpdLock);
 
         if PlanEntry_LT.FindLast() then
             LastEntry_L := PlanEntry_LT."Entry No."
@@ -232,7 +232,7 @@ codeunit 5138638 "BET FN Export Planning Result"
         // ---------- Datumsfeld
         FREntry_L := RREntry_P.Field(PlanSetup_LT."Date Field in Export Table");
         FRCube_L := RRCube_L.Field(PlanCube_PT.FieldNo(PlanCube_PT.Date));
-        FREntry_L.Value := FRCube_L.Value();
+        FREntry_L.Value(FRCube_L.Value());
 
         // ---------- Saison
         if PlanSetup_LT."Export Season" then begin

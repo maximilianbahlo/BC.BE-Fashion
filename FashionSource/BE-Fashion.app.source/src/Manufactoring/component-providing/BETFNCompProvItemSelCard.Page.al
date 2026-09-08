@@ -142,9 +142,8 @@ page 5594087 "BET FN Comp.Prov.ItemSel. Card"
         ReplaceItemLbl: Label 'Replace Item';
     begin
         if ReplaceItem then
-            CurrPage.Caption := ReplaceItemLbl
-        else
-            CurrPage.Caption := AddItemLbl;
+            CurrPage.Caption(ReplaceItemLbl) else
+            CurrPage.Caption(AddItemLbl);
     end;
 }
 

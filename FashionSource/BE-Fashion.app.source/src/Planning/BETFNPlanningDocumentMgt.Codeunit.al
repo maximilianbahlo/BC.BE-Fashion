@@ -646,18 +646,18 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             FR1_L := RR1_L.Field(FieldNoVar_L);
             FR2_L := RR2_L.Field(FieldNoVar_L);
             while Format(FR2_L.Value()) <> '' do begin
-                FR1_L.Value := FR2_L.Value();
+                FR1_L.Value(FR2_L.Value());
                 FR1_L := RR1_L.Field(FieldNoVar_L + 1);
                 FR2_L := RR2_L.Field(FieldNoVar_L + 1);
-                FR1_L.Value := FR2_L.Value();
+                FR1_L.Value(FR2_L.Value());
                 FieldNoVar_L := FieldNoVar_L + 10;
                 FR1_L := RR1_L.Field(FieldNoVar_L);
                 FR2_L := RR2_L.Field(FieldNoVar_L);
             end;
             FR1_L := RR1_L.Field(FieldNoVar_L);
-            FR1_L.Value := IndexCode_P;
+            FR1_L.Value(IndexCode_P);
             FR1_L := RR1_L.Field(FieldNoVar_L + 1);
-            FR1_L.Value := IndexDescription_P;
+            FR1_L.Value(IndexDescription_P);
             RR1_L.Modify();
             RR1_L.Close();
             RR2_L.Close();
@@ -1255,7 +1255,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     //### alle Datensätze des Views mit denen des Cubes vergleichen...
                                     //### wenn Daten gleich, dann aktualisiere View-Timestamp mit Beleg-Timestamp,
                                     //### sonst kennzeichne View als unaktuell (To Update = true)
-                                    PlanView2_LT.ReadIsolation := PlanView2_LT.ReadIsolation::UpdLock;
+                                    PlanView2_LT.ReadIsolation(PlanView2_LT.ReadIsolation::UpdLock);
                                     PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
                                     if not PlanCube_LT.IsEmpty() then    //### Cube ist aktueller als View: View markieren
@@ -1358,7 +1358,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 else
                     PlanStat_LT.SetRange(DateFilter, 0D);
 
-                PlanView2_LT.ReadIsolation := PlanView2_LT.ReadIsolation::UpdLock;
+                PlanView2_LT.ReadIsolation(PlanView2_LT.ReadIsolation::UpdLock);
                 PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
                 PlanStat_LT.CalcFields("Plan VK Umsatz"
@@ -1850,9 +1850,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         OnBeforeShowPlanDocLevels(PlanDoc_PT, IsHandled);
         if not IsHandled then begin
             PlanDocLevel_LT.Reset();
-            PlanDocLevel_LT.FilterGroup := 2;
+            PlanDocLevel_LT.FilterGroup(2);
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-            PlanDocLevel_LT.FilterGroup := 0;
+            PlanDocLevel_LT.FilterGroup(0);
             Page.RunModal(Page::"BET FN Planning Document Lvls", PlanDocLevel_LT);
         end;
     end;

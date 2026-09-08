@@ -770,7 +770,7 @@ report 5079409 "BET FN Picking Document FN"
 
     local procedure SetPrinted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
-        WarehouseShipmentHeader_PT.ReadIsolation := "Warehouse Shipment Header".ReadIsolation::UpdLock;
+        WarehouseShipmentHeader_PT.ReadIsolation("Warehouse Shipment Header".ReadIsolation::UpdLock);
         WarehouseShipmentHeader_PT.Get(WarehouseShipmentHeader_PT."No.");
 
         if not WarehouseShipmentHeader_PT."BET FN Picking List Printed" then begin

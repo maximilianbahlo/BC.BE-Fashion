@@ -1340,7 +1340,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                   TempAMLineAvail_LTT.Colour, TempAMLineAvail_LTT."Line No.");
                                 RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                 FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
-                                FieldRefWrite_LFR.Value := Format(Amount_L);
+                                FieldRefWrite_LFR.Value(Format(Amount_L));
                                 RecRefWrite_LTR.Modify();
 
                                 ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);
@@ -1353,7 +1353,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                   TempAMLinePrev_LTT.Colour, TempAMLinePrev_LTT."Line No.");
                                 RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                 FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
-                                FieldRefWrite_LFR.Value := Format(PrevAmount_L);
+                                FieldRefWrite_LFR.Value(Format(PrevAmount_L));
                                 RecRefWrite_LTR.Modify();
 
                                 ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);
@@ -1460,7 +1460,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                       TempAMLineAvail_LTT.Colour, TempAMLineAvail_LTT."Line No.");
                                     RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                     FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
-                                    FieldRefWrite_LFR.Value := Format(RemainingAmount_L);
+                                    FieldRefWrite_LFR.Value(Format(RemainingAmount_L));
                                     RecRefWrite_LTR.Modify();
 
                                     ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);
@@ -1479,7 +1479,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                       TempAMLinePrev_LTT.Colour, TempAMLinePrev_LTT."Line No.");
                                     RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                     FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
-                                    FieldRefWrite_LFR.Value := Format(PrevAmount_L);
+                                    FieldRefWrite_LFR.Value(Format(PrevAmount_L));
                                     RecRefWrite_LTR.Modify();
 
                                     ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);
@@ -1516,7 +1516,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                           TempAMLineAvail_LTT.Colour, TempAMLineAvail_LTT."Line No.");
                                         RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                         FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
-                                        FieldRefWrite_LFR.Value := Format(RemainingAmount_L);
+                                        FieldRefWrite_LFR.Value(Format(RemainingAmount_L));
                                         RecRefWrite_LTR.Modify();
 
                                         ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);
@@ -1535,7 +1535,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                           TempAMLineNext_LTT.Colour, TempAMLineNext_LTT."Line No.");
                                         RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                         FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
-                                        FieldRefWrite_LFR.Value := Format(NextAmount_L);
+                                        FieldRefWrite_LFR.Value(Format(NextAmount_L));
                                         RecRefWrite_LTR.Modify();
 
                                         ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);

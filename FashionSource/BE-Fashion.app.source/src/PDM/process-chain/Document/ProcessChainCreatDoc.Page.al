@@ -178,7 +178,7 @@ page 5407734 "Process Chain Creat Doc"
     begin
         // Page is editable as long as no target document has been created yet
         // Status check will be performed when creating the document
-        CurrPage.Editable := (Rec."Target No." = '');
+        CurrPage.Editable((Rec."Target No." = ''));
 
         IsItemNoEditable := false;
         if ProcessChainHdr.Get(Rec."Document No.") then

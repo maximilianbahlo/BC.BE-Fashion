@@ -414,8 +414,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         DistrQty_L := Round(InvQty_L * (DistributionHeader_PT."Distribute %" / 100), 1, '<');
                         HoldQty_L := InvQty_L - DistrQty_L;
 
-                        DistrFieldRef_LFR.Value := Format(DistrQty_L);
-                        HoldFieldRef_LFR.Value := Format(HoldQty_L);
+                        DistrFieldRef_LFR.Value(Format(DistrQty_L));
+                        HoldFieldRef_LFR.Value(Format(HoldQty_L));
                     end;
                 end;
 
@@ -490,11 +490,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
             if (Size_L <> '') and (Evaluate(Qty_L, QtyTxt_L)) then begin
                 if (Qty_L * DistributionLine_PT."Numbers Of Qty. Proposal") <> 0 then
-                    DistrFieldRef_LFR.Value := Format(Qty_L * DistributionLine_PT."Numbers Of Qty. Proposal")
-                else
-                    DistrFieldRef_LFR.Value := '';
+                    DistrFieldRef_LFR.Value(Format(Qty_L * DistributionLine_PT."Numbers Of Qty. Proposal")) else
+                    DistrFieldRef_LFR.Value('');
             end else
-                DistrFieldRef_LFR.Value := '';
+                DistrFieldRef_LFR.Value('');
         end;
 
         DistrRecordRef_LRR.Modify();
@@ -670,12 +669,11 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                 QtyHold_L := 0;
 
                             if (QtyInventory_L - QtyHold_L - Summary_L[i - BranchLine_LT.FieldNo("Field 1") + 1]) >= 0 then
-                                RestFieldRef_LFR.Value := Format(QtyInventory_L - QtyHold_L - Summary_L[i - BranchLine_LT.FieldNo("Field 1") + 1])
-                            else
+                                RestFieldRef_LFR.Value(Format(QtyInventory_L - QtyHold_L - Summary_L[i - BranchLine_LT.FieldNo("Field 1") + 1])) else
                                 if QtyInventory_L >= 0 then
                                     Error(NotEnoughInventoryErr);
                         end else
-                            RestFieldRef_LFR.Value := '';
+                            RestFieldRef_LFR.Value('');
 
                     end;
                     RestRecordRef_LRR.Modify();
@@ -746,16 +744,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     RestQuantity_L := 0;
 
                 if (RestQuantity_L + OldQuantity_L - NewQuantity_L) <> 0 then
-                    RestFieldRef_LFR.Value := Format(RestQuantity_L + OldQuantity_L - NewQuantity_L)
-                else
-                    RestFieldRef_LFR.Value := '';
+                    RestFieldRef_LFR.Value(Format(RestQuantity_L + OldQuantity_L - NewQuantity_L)) else
+                    RestFieldRef_LFR.Value('');
 
                 RestFieldRef_LFR := RestRecordRef_LRR.Field(RestLine_LT.FieldNo("Minus Qty."));
 
                 if RestQuantity_L + OldQuantity_L - NewQuantity_L < 0 then
                     if DistribHead_LT."Allocation Type" <> DistribHead_LT."Allocation Type"::Inventory then
-                        RestFieldRef_LFR.Value := true
-                    else
+                        RestFieldRef_LFR.Value(true) else
                         Error(QuantityMustBeMoreThanZeroErr);
             end;
             RestRecordRef_LRR.Modify();
@@ -830,9 +826,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                 if WholeRestQty_L[i - BranchLine_LT.FieldNo("Field 1") + 1] > 0 then begin
                                     BranchQty_L := Round(WholeRestQty_L[i - BranchLine_LT.FieldNo("Field 1") + 1] * ("Ranking%_L" / 100), 1, '<');
                                     if BranchQty_L > 0 then
-                                        BranchFieldRef_LFR.Value := Format(BranchQty_L);
+                                        BranchFieldRef_LFR.Value(Format(BranchQty_L));
 
-                                    RestFieldRef_LFR.Value := Format(RestQty_L - BranchQty_L);
+                                    RestFieldRef_LFR.Value(Format(RestQty_L - BranchQty_L));
                                 end;
                             end;
                         end;
@@ -840,7 +836,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         First_L := false;
 
                         BranchFieldRef_LFR := BranchRecordRef_LRR.Field(BranchLine_LT.FieldNo("Qty. (Distributed)"));
-                        BranchFieldRef_LFR.Value := true;
+                        BranchFieldRef_LFR.Value(true);
 
                         BranchRecordRef_LRR.Modify();
                         RestRecordRef_LRR.Modify();
@@ -1641,7 +1637,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             if Qty_L <> 0 then begin
 
                                 LotQtyFieldRef_LFR := LotQtyRecordRef_LRR.Field(i);
-                                LotQtyFieldRef_LFR.Value := QtyTxt_L;
+                                LotQtyFieldRef_LFR.Value(QtyTxt_L);
 
                                 WholeQty_L := WholeQty_L + Qty_L;
                             end;
@@ -1651,7 +1647,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     Error(NoLotLineForSizeFoundErr, Size_L);
 
                 LotQtyFieldRef_LFR := LotQtyRecordRef_LRR.Field(LotQtyLine_LT.FieldNo("Lot Quantity"));
-                LotQtyFieldRef_LFR.Value := Format(WholeQty_L);
+                LotQtyFieldRef_LFR.Value(Format(WholeQty_L));
 
                 LotQtyRecordRef_LRR.Modify();
             end;
@@ -1735,8 +1731,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                                     if not Evaluate(BranchQty_L, BranchQtyTxt_L) then
                                         BranchQty_L := 0;
 
-                                    BranchFieldRef_LFR.Value := Format(BranchQty_L + 1);
-                                    RestFieldRef_LFR.Value := Format(RestQty_L - 1);
+                                    BranchFieldRef_LFR.Value(Format(BranchQty_L + 1));
+                                    RestFieldRef_LFR.Value(Format(RestQty_L - 1));
                                 end;
                         end;
                         RestRecordRef_LRR.Modify();
@@ -1964,11 +1960,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
             if Evaluate(LotQty_L, QtyTxt_L) then
                 if (LotQty_L * BranchLine_PT."Packing Units") <> 0 then
-                    BranchFieldRef_LFR.Value := Format(LotQty_L * BranchLine_PT."Packing Units")
-                else
-                    BranchFieldRef_LFR.Value := ''
-            else
-                BranchFieldRef_LFR.Value := '';
+                    BranchFieldRef_LFR.Value(Format(LotQty_L * BranchLine_PT."Packing Units")) else
+                    BranchFieldRef_LFR.Value('') else
+                BranchFieldRef_LFR.Value('');
         end;
 
         BranchRecordRef_LRR.Modify();
@@ -2135,7 +2129,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         this.OnStorePurchaseDistribution_BeforeModifySourcePurchaseOrder(DistributionHeader_PT, SourcePurchHead_LT, IsHandled);
 
         if not IsHandled then begin
-            SourcePurchHead_LT.ReadIsolation := SourcePurchHead_LT.ReadIsolation::UpdLock;
+            SourcePurchHead_LT.ReadIsolation(SourcePurchHead_LT.ReadIsolation::UpdLock);
             SourcePurchHead_LT.Get(SourcePurchHead_LT."Document Type", SourcePurchHead_LT."No.");
             SourcePurchHead_LT."BET FN Attached To Order" := SourcePurchHead_LT."No.";
             SourcePurchHead_LT.Modify();
@@ -2295,7 +2289,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             // Ende Kopf
 
             // Errichte OrderLines
-            SourcePurchHead_PT.ReadIsolation := SourcePurchHead_PT.ReadIsolation::UpdLock;
+            SourcePurchHead_PT.ReadIsolation(SourcePurchHead_PT.ReadIsolation::UpdLock);
             SourcePurchHead_PT.Get(SourcePurchHead_PT."Document Type", SourcePurchHead_PT."No.");
             ReleasePurchaseDocument_LC.Reopen(SourcePurchHead_PT);
 

@@ -484,7 +484,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Sales Order Corrections"));
 
         CorrectionEntry_LT.Reset();
-        CorrectionEntry_LT.ReadIsolation := CorrectionEntry_LT.ReadIsolation::UpdLock;
+        CorrectionEntry_LT.ReadIsolation(CorrectionEntry_LT.ReadIsolation::UpdLock);
 
         if CorrectionEntry_LT.FindLast() then
             LastCorrectionEntryNo_G := CorrectionEntry_LT."Entry No." + 1

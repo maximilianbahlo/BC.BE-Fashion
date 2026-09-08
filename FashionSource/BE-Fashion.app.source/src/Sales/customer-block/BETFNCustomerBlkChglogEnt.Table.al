@@ -100,7 +100,7 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
     begin
         if "Entry No." = 0 then begin
             CustomerBlockChangelogEntry_LT.Reset();
-            CustomerBlockChangelogEntry_LT.ReadIsolation := CustomerBlockChangelogEntry_LT.ReadIsolation::UpdLock;
+            CustomerBlockChangelogEntry_LT.ReadIsolation(CustomerBlockChangelogEntry_LT.ReadIsolation::UpdLock);
 
             if CustomerBlockChangelogEntry_LT.FindLast() then
                 "Entry No." := CustomerBlockChangelogEntry_LT."Entry No." + 1

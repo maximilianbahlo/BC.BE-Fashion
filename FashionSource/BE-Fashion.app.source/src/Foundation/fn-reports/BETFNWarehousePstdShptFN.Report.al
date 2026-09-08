@@ -870,7 +870,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                         end;
                 end;
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault(LanguageCode_G);
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault(LanguageCode_G));
                 FormatAddressFields();
                 FormatDocumentFields("Posted Whse. Shipment Header");
                 // FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");

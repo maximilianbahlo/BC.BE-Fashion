@@ -695,7 +695,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
             exit;
 
         if DecBuffer mod 1 = 0 then
-            FieldRef.Value := Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>');
+            FieldRef.Value(Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>'));
         RecordRef.Modify();
         Get("Admeas. Prod. Dev. Doc. No.", "Recording No.", "Line No.");
     end;
@@ -720,9 +720,8 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         FieldRef := RecordRef.Field(CurrFieldNoParam + 100);
         Clear(DecBuffer);
         if Evaluate(DecBuffer, Value) then
-            FieldRef.Value := Format(Round(DecBuffer - RefValue, 0.00001), 0, '<Precision,1:1><Standard Format,0>')
-        else
-            FieldRef.Value := Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>');
+            FieldRef.Value(Format(Round(DecBuffer - RefValue, 0.00001), 0, '<Precision,1:1><Standard Format,0>')) else
+            FieldRef.Value(Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>'));
         RecordRef.SetTable(BETFNAdmeasProdRcdgLn);
     end;
 

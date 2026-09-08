@@ -128,7 +128,7 @@ report 5079415 "BET FN Package Content Label"
                 WhsShipHeader_GT.Get("Shipment No.");
 
                 if Customer_GT.Get(WhsShipHeader_GT."BET FN Destination No") then
-                    CurrReport.Language := Language_LC.GetLanguageIdOrDefault(Customer_GT."Language Code");
+                    CurrReport.Language(Language_LC.GetLanguageIdOrDefault(Customer_GT."Language Code"));
 
                 Clear(ShipToAddr);
                 Clear(FormatAddr_LC);

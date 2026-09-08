@@ -420,7 +420,7 @@ page 5138680 "BET FN Colour Position Matrix"
                             SourcRecRef.GetTable(SourcRec_PT);
                             SourcFieldRef := SourcRecRef.Field(FeldNr);
                             ColourText_L := SourcFieldRef.Value();
-                            SourcFieldRef.Value := GetMaterial(CopyStr(Code_L, 1, 10), CopyStr(ColourText_L, 1, 35));
+                            SourcFieldRef.Value(GetMaterial(CopyStr(Code_L, 1, 10), CopyStr(ColourText_L, 1, 35)));
                             SourcRecRef.Modify();
                         end;
                     end;
@@ -431,7 +431,7 @@ page 5138680 "BET FN Colour Position Matrix"
                         if Page.RunModal(0, ColourPos_LT) = Action::LookupOK then begin
                             SourcRecRef.GetTable(SourcRec_PT);
                             SourcFieldRef := SourcRecRef.Field(FeldNr);
-                            SourcFieldRef.Value := ColourPos_LT."Colour Position";
+                            SourcFieldRef.Value(ColourPos_LT."Colour Position");
                             SourcRecRef.Modify();
                             ColPosMxPosLine_LT.Reset();
                             ColPosMxPosLine_LT.SetRange("Item No.", SourcRec_PT."Item No.");
@@ -446,7 +446,7 @@ page 5138680 "BET FN Colour Position Matrix"
                             end;
                             ColPosMxPosLineRecRef.GetTable(ColPosMxPosLine_LT);
                             ColPosMxPosLineFieldRef := ColPosMxPosLineRecRef.Field(FeldNr);
-                            ColPosMxPosLineFieldRef.Value := ColourPos_LT.Description;
+                            ColPosMxPosLineFieldRef.Value(ColourPos_LT.Description);
                             ColPosMxPosLineRecRef.Modify();
                         end;
                     end;

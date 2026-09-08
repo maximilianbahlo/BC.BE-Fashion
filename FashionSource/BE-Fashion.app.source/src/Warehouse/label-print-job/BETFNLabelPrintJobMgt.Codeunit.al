@@ -1671,7 +1671,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         MyNotification: Notification;
         DocCreatedMsg: Label '%1 %2 has been created.', Comment = '%1 %2';
     begin
-        MyNotification.Message := StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo);
+        MyNotification.Message(StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo));
         MyNotification.Send();
     end;
 
@@ -1705,7 +1705,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if not BETFNLabelPrintJobLine.FindSet() then
             exit;
 
-        BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
+        BETFNPriceNotifEntry.ReadIsolation(BETFNPriceNotifEntry.ReadIsolation::UpdLock);
         LocationFilter := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
 
         repeat

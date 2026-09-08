@@ -556,7 +556,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
                 WhsReceiptLine_PT.Validate(Quantity, WhsReceiptLine_PT."Qty. to Receive" + WhsReceiptLine_PT."Qty. Received");
 
-                PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+                PurchaseLine_LT.ReadIsolation(PurchaseLine_LT.ReadIsolation::UpdLock);
 
                 if (WhsReceiptLine_PT."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get(WhsReceiptLine_PT."Source Subtype", WhsReceiptLine_PT."Source No.", WhsReceiptLine_PT."Source Line No.") then
                     if Abs(WhsReceiptLine_PT.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin

@@ -80,7 +80,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, CopyStr(FullFileName, 1, 2048), not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
 
                                 repeat
-                                    OUTORDERSHeader_LT.ReadIsolation := OUTORDERSHeader_LT.ReadIsolation::UpdLock;
+                                    OUTORDERSHeader_LT.ReadIsolation(OUTORDERSHeader_LT.ReadIsolation::UpdLock);
                                     OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_LTT."No.");
 
                                     if WriteStatus then begin
@@ -164,7 +164,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                         WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDERSHeaderTemp_GTT."ID Receiver", ErrorResponse, FullFileName);
                         EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
 
-                        OUTORDERSHeader_LT.ReadIsolation := OUTORDERSHeader_LT.ReadIsolation::UpdLock;
+                        OUTORDERSHeader_LT.ReadIsolation(OUTORDERSHeader_LT.ReadIsolation::UpdLock);
                         OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_GTT."No.");
 
                         if WriteStatus then begin
@@ -202,7 +202,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
 
                     repeat
-                        OUTORDERSHeader_LT.ReadIsolation := OUTORDERSHeader_LT.ReadIsolation::UpdLock;
+                        OUTORDERSHeader_LT.ReadIsolation(OUTORDERSHeader_LT.ReadIsolation::UpdLock);
                         OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_LTT."No.");
 
                         if WriteStatus then begin

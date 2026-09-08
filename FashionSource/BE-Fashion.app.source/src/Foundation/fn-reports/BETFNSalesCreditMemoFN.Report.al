@@ -1697,7 +1697,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
 
                 "Language Code" := Customer_GT."Language Code";
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 FormatAddressFields("Sales Cr.Memo Header");
                 FormatDocumentFields("Sales Cr.Memo Header");
                 //CompanyInfo.Get();

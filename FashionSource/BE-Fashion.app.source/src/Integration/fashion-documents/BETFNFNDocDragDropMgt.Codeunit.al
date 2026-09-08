@@ -49,8 +49,8 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
             BETFNFashionDocTypAssgd.FilterGroup(2);
             BETFNFashionDocTypAssgd.SetRange("Source Table", RecordRef.Number());
             BETFNFashionDocTypAssgd.FilterGroup(0);
-            BETFNFashionDocTypAssgdPage.Caption := StrSubstNo(DocTypeAssgPageCaptionLbl, FileName);
-            BETFNFashionDocTypAssgdPage.Editable := false;
+            BETFNFashionDocTypAssgdPage.Caption(StrSubstNo(DocTypeAssgPageCaptionLbl, FileName));
+            BETFNFashionDocTypAssgdPage.Editable(false);
             BETFNFashionDocTypAssgdPage.SetTableView(BETFNFashionDocTypAssgd);
             BETFNFashionDocTypAssgdPage.LookupMode(true);
             if not (BETFNFashionDocTypAssgdPage.RunModal() = Action::LookupOK) then

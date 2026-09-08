@@ -288,7 +288,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     begin
         PhysInventoryDateArchive_LT.Reset();
 
-        PhysInventoryDateArchive_LT.ReadIsolation := PhysInventoryDateArchive_LT.ReadIsolation::UpdLock;
+        PhysInventoryDateArchive_LT.ReadIsolation(PhysInventoryDateArchive_LT.ReadIsolation::UpdLock);
 
         if PhysInventoryDateArchive_LT.FindLast() then
             NextEntryNo_L := PhysInventoryDateArchive_LT."Entry No.";
@@ -773,14 +773,14 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 CalcPhysInvtOrderLines_LR.SetHideValidationDialog(HideDialog_G);
                 CalcPhysInvtOrderLines_LR.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_LT);
                 CalcPhysInvtOrderLines_LR.InitializeRequest(false, true); // statt SetCalcExpectedQty_FN(true);
-                CalcPhysInvtOrderLines_LR.UseRequestPage := false;
+                CalcPhysInvtOrderLines_LR.UseRequestPage(false);
                 CalcPhysInvtOrderLines_LR.Run();
             end else begin
                 Clear(CalcPhysInvtOrderLinesWithQuery);
                 CalcPhysInvtOrderLinesWithQuery.SetHideValidationDialog(HideDialog_G);
                 CalcPhysInvtOrderLinesWithQuery.SetPhysInvtOrderHeader(PhysInventoryOrderHeader_LT);
                 CalcPhysInvtOrderLinesWithQuery.InitializeRequest(false, true);
-                CalcPhysInvtOrderLinesWithQuery.UseRequestPage := false;
+                CalcPhysInvtOrderLinesWithQuery.UseRequestPage(false);
                 CalcPhysInvtOrderLinesWithQuery.Run();
             end;
 
@@ -992,7 +992,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             CopyStream(NVOutStream, NVInStream);
             exit(Name);
         end;
-        ErrorMessage.Message := GetLastErrorText();
+        ErrorMessage.Message(GetLastErrorText());
         if ErrorMessage.Message() <> '' then
             Error(ErrorMessage);
 

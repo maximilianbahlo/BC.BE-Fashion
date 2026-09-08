@@ -151,8 +151,8 @@ page 5232731 "BET FN Mobile Contact Creation"
             LocationCode := WarehouseEmployee."Location Code";
             exit(LocationCode);
         end else begin
-            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
-            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Message(StrSubstNo(NoDefaultLocationLbl, UserId()));
+            MyNotification.Scope(NotificationScope::LocalScope);
             MyNotification.Send();
         end;
     end;

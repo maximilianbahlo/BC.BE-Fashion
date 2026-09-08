@@ -32,8 +32,8 @@ codeunit 5079362 "BET FN Helpers General"
 
         if not WarehouseEmployee.FindSet() then begin
             if ThrowErrors then begin
-                ErrorInfo.Title := NoDefaultLocationLbl;
-                ErrorInfo.Message := StrSubstNo(NoDefaultLocationErr, UserId());
+                ErrorInfo.Title(NoDefaultLocationLbl);
+                ErrorInfo.Message(StrSubstNo(NoDefaultLocationErr, UserId()));
                 ErrorInfo.PageNo(Page::"Warehouse Employees");
                 ErrorInfo.AddNavigationAction(StrSubstNo(ShowWarehouseEmplyoeeLbl, WarehouseEmployee.TableCaption()));
                 Error(ErrorInfo);
@@ -44,8 +44,8 @@ codeunit 5079362 "BET FN Helpers General"
 
         if not (WarehouseEmployee.Next() = 0) then begin
             if ThrowErrors then begin
-                ErrorInfo.Title := MultipleDefaultLocationLbl;
-                ErrorInfo.Message := StrSubstNo(MultipleDefaultLocationErr, UserId());
+                ErrorInfo.Title(MultipleDefaultLocationLbl);
+                ErrorInfo.Message(StrSubstNo(MultipleDefaultLocationErr, UserId()));
                 ErrorInfo.PageNo(Page::"Warehouse Employees");
                 ErrorInfo.AddNavigationAction(StrSubstNo(ShowWarehouseEmplyoeeLbl, WarehouseEmployee.TableCaption()));
                 Error(ErrorInfo);

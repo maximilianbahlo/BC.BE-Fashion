@@ -278,7 +278,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
 
-        SalesLine.ReadIsolation := SalesLine.ReadIsolation::UpdLock;
+        SalesLine.ReadIsolation(SalesLine.ReadIsolation::UpdLock);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnAfterFindWhseShptLineForSalesLine, '', false, false)]
@@ -301,7 +301,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
 
-        PurchLine.ReadIsolation := PurchLine.ReadIsolation::UpdLock;
+        PurchLine.ReadIsolation(PurchLine.ReadIsolation::UpdLock);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforeHandleTransferLine, '', false, false)]
@@ -312,7 +312,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
 
-        TransLine.ReadIsolation := TransLine.ReadIsolation::UpdLock;
+        TransLine.ReadIsolation(TransLine.ReadIsolation::UpdLock);
     end;
 }
 

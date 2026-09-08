@@ -491,7 +491,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         repeat
             i += 1;
             FieldRef := RecordRef.Field(i);
-            FieldRef.Value := Format(BETFNAdmeasProdRcdgHdr."Recording No.");
+            FieldRef.Value(Format(BETFNAdmeasProdRcdgHdr."Recording No."));
         until (BETFNAdmeasProdRcdgHdr.Next() = 0) or (i > 221);
 
         RecordRef.Modify();
@@ -674,13 +674,13 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
                             //Gemessener Wert
                             FieldRef := RecordRefMeasure.Field(FieldNo);
-                            FieldRef.Value := Format(RecordRefValue.Field(ColumnNo));
+                            FieldRef.Value(Format(RecordRefValue.Field(ColumnNo)));
 
                             //Differenz
                             FieldRef := RecordRefMeasure.Field(FieldNo + 100);
                             if not Evaluate(DecBuffer, Format(RecordRefValue.Field(ColumnNo + 100))) then
                                 DecBuffer := 0;
-                            FieldRef.Value := DecBuffer;
+                            FieldRef.Value(DecBuffer);
                         end;
                     end;
                 end;

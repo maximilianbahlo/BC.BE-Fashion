@@ -57,7 +57,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         PurchRcptLine_LT.SetRange("Currency Code", PurchInvHeader_PT."Currency Code");
 
         Clear(GetPurchRcpts_LP);
-        GetPurchRcpts_LP.LookupMode := true;
+        GetPurchRcpts_LP.LookupMode(true);
         GetPurchRcpts_LP.FillTempRecord(PurchInvHeader_PT);
         GetPurchRcpts_LP.Run();
     end;

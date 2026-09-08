@@ -95,7 +95,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
 
                             repeat
-                                OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
+                                OUTPRICATHeader_LT.ReadIsolation(OUTPRICATHeader_LT.ReadIsolation::UpdLock);
                                 OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_LTT."No.");
 
                                 if WriteStatus then begin
@@ -175,7 +175,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTPRICATHeaderTemp_GTT."ID Receiver", ErrorResponse, FullFileName);
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
 
-                    OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
+                    OUTPRICATHeader_LT.ReadIsolation(OUTPRICATHeader_LT.ReadIsolation::UpdLock);
                     OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_GTT."No.");
 
                     if WriteStatus then begin
@@ -214,7 +214,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger(), StartTime);
 
                 repeat
-                    OUTPRICATHeader_LT.ReadIsolation := OUTPRICATHeader_LT.ReadIsolation::UpdLock;
+                    OUTPRICATHeader_LT.ReadIsolation(OUTPRICATHeader_LT.ReadIsolation::UpdLock);
                     OUTPRICATHeader_LT.Get(TempOUTPRICATHeaderTemp_LTT."No.");
 
                     if WriteStatus then begin

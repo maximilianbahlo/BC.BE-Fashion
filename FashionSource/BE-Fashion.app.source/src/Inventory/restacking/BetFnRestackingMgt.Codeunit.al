@@ -2165,7 +2165,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingScanRequest.Reset();
         BETFNRestackingScanRequest.SetCurrentKey("Sub Document No.");
         BETFNRestackingScanRequest.SetRange("Sub Document No.", TransferHeader."BET FN Source No");
-        BETFNRestackingScanRequest.ReadIsolation := BETFNRestackingScanRequest.ReadIsolation::UpdLock;
+        BETFNRestackingScanRequest.ReadIsolation(BETFNRestackingScanRequest.ReadIsolation::UpdLock);
         BETFNRestackingScanRequest.FindFirst(); // must exist
 
         TransferHeader.TestField("Transfer-from Code", BETFNRestackingScanRequest."From Location Code");

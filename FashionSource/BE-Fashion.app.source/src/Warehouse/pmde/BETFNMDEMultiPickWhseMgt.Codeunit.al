@@ -534,7 +534,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
         if PickingCarriageLine_LT.FindSet() then
             repeat
-                PackageHeader_LT.ReadIsolation := PackageHeader_LT.ReadIsolation::UpdLock;
+                PackageHeader_LT.ReadIsolation(PackageHeader_LT.ReadIsolation::UpdLock);
 
                 if PackageHeader_LT.Get(PickingCarriageLine_LT.Barcode) then begin
                     //Wenn jemand die Kommissionierung löscht und die Komm Waagen und deren Pakete auch, ist die Ware weg
@@ -657,7 +657,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             WarehouseShipmentHeader_LT."Document Status"::"Partially Shipped");
         WarehouseShipmentHeader_LT.SetRange("BET FN No Printed", 0);
         OnAfterFilterWhseShipment(WarehouseShipmentHeader_LT, PickingCarriageHeader_PT, LocationCode_P);
-        WarehouseShipmentHeader_LT.ReadIsolation := IsolationLevel::UpdLock;
+        WarehouseShipmentHeader_LT.ReadIsolation(IsolationLevel::UpdLock);
         if WarehouseShipmentHeader_LT.FindSet() then
             repeat
                 if not WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_LT) then
@@ -732,7 +732,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseShipmentHeader_PTT.FindSet();
         repeat
             WarehouseShipmentHeader_LT.Get(WarehouseShipmentHeader_PTT."No.");
-            WarehouseShipmentHeader_LT.Mark := true;
+            WarehouseShipmentHeader_LT.Mark(true);
         until WarehouseShipmentHeader_PTT.Next() = 0;
 
         WarehouseShipmentHeader_LT.MarkedOnly(true);
@@ -1035,7 +1035,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 #pragma warning disable AA0210
         BETFNPackageHeader2.SetRange("Is Picking Container", true);
 #pragma warning restore AA0210
-        BETFNPackageHeader2.ReadIsolation := IsolationLevel::UpdLock;
+        BETFNPackageHeader2.ReadIsolation(IsolationLevel::UpdLock);
         BETFNPackageHeader2.FindFirst();
 
         // Prüfe ob noch weitere Zeilen im Paket existieren

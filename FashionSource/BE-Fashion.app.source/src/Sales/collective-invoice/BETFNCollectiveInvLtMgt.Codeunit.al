@@ -60,7 +60,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         //calc new line no.
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
-        InvoiceListLine_LT.ReadIsolation := InvoiceListLine_LT.ReadIsolation::UpdLock;
+        InvoiceListLine_LT.ReadIsolation(InvoiceListLine_LT.ReadIsolation::UpdLock);
 
         if InvoiceListLine_LT.FindLast() then
             NextLineNo_L := InvoiceListLine_LT."Line No." + 10000

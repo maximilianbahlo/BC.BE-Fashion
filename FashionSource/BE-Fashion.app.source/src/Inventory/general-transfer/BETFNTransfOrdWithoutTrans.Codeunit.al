@@ -233,7 +233,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
 
         if WhseShip_G then
-            WhseShptLine_GT.ReadIsolation := WhseShptLine_GT.ReadIsolation::UpdLock;
+            WhseShptLine_GT.ReadIsolation(WhseShptLine_GT.ReadIsolation::UpdLock);
 
         TransferLine_PT.SetFilter(Quantity, '<>0');
         TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
@@ -859,7 +859,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         GLEntry: Record "G/L Entry";
     begin
         if AutoCostPosting then begin
-            GLEntry.ReadIsolation := GLEntry.ReadIsolation::UpdLock;
+            GLEntry.ReadIsolation(GLEntry.ReadIsolation::UpdLock);
 
 #pragma warning disable AA0175
             if GLEntry.FindLast() then;

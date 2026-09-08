@@ -292,7 +292,7 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
             exit;
 
         if "Line Type" = "Line Type"::Admeasurement then
-            FieldRef.Value := Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>');
+            FieldRef.Value(Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>'));
         RecordRef.SetTable(Rec);
     end;
 }

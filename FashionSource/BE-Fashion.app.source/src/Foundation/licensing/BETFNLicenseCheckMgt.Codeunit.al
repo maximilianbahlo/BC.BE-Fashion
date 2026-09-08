@@ -139,10 +139,10 @@ codeunit 5079286 "BET FN License Check Mgt"
     var
         EvaluationNotification: Notification;
     begin
-        EvaluationNotification.Id := GetEvaluationNotificationId();
+        EvaluationNotification.Id(GetEvaluationNotificationId());
         //EvaluationNotification.Message := StrSubstNo(EvaluationNotificationMsg, TrialTotalDays);
-        EvaluationNotification.Message := EvaluationNotificationMsg; // current message is not meant to reference the trial duration
-        EvaluationNotification.Scope := NotificationScope::LocalScope;
+        EvaluationNotification.Message(EvaluationNotificationMsg); // current message is not meant to reference the trial duration
+        EvaluationNotification.Scope(NotificationScope::LocalScope);
         EvaluationNotification.AddAction(
           EvaluationNotificationLinkTxt, Codeunit::"BET FN License Check Mgt", 'EvaluationNotificationAction');
         EvaluationNotification.AddAction(DontShowThisAgainMsg, Codeunit::"Role Center Notification Mgt.", 'DisableSandboxNotification');
@@ -242,8 +242,8 @@ codeunit 5079286 "BET FN License Check Mgt"
             if UserPersonalization."Profile ID" = AllProfile."Profile ID" then
                 exit;
 
-            SessionSettings.ProfileId := AllProfile."Profile ID";
-            SessionSettings.ProfileAppId := AllProfile."App ID";
+            SessionSettings.ProfileId(AllProfile."Profile ID");
+            SessionSettings.ProfileAppId(AllProfile."App ID");
         end;
     end;
 

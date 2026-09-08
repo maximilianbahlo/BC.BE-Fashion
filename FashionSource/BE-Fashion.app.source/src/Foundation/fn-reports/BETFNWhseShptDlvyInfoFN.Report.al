@@ -369,7 +369,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                 SalesHeader_GT.Get(SalesHeader_GT."Document Type"::Order, WhsShipLine_LT."Source No.");
 
                 Cust_GT.Get("BET FN Destination No");
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault(Cust_GT."Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault(Cust_GT."Language Code"));
 
                 FormatAddr.Company(CompanyAddr, CompanyInfo);
 

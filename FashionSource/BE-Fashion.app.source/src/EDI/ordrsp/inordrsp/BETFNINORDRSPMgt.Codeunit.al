@@ -190,7 +190,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                                 INORDRSPHeader_LT.Get(TempINORDRSPHeaderTemp_LTT."No.");
                                 INORDRSPLineSearch_LT.Reset();
                                 INORDRSPLineSearch_LT.SetRange("Document No.", INORDRSPHeader_LT."No.");
-                                INORDRSPLineSearch_LT.ReadIsolation := INORDRSPLineSearch_LT.ReadIsolation::UpdLock;
+                                INORDRSPLineSearch_LT.ReadIsolation(INORDRSPLineSearch_LT.ReadIsolation::UpdLock);
 
                                 if INORDRSPLineSearch_LT.FindLast() then
                                     NextLineNo_L := INORDRSPLineSearch_LT."Line No." + 10000
@@ -834,7 +834,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     PurchaseLine_LT.Reset();
                     PurchaseLine_LT.SetRange("Document Type", TempPurchaseHeader_LTT."Document Type");
                     PurchaseLine_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
-                    PurchaseLine_LT.ReadIsolation := IsolationLevel::UpdLock;
+                    PurchaseLine_LT.ReadIsolation(IsolationLevel::UpdLock);
 
                     if PurchaseLine_LT.FindLast() then
                         NextLineNo_L := PurchaseLine_LT."Line No." + 10000
@@ -1018,7 +1018,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     end;
 
                     ICInboxTransaction.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
-                    ICInboxTransaction.ReadIsolation := ICInboxTransaction.ReadIsolation::ReadCommitted;
+                    ICInboxTransaction.ReadIsolation(ICInboxTransaction.ReadIsolation::ReadCommitted);
 
                     if not ICInboxTransaction.IsEmpty() then begin
                         Commit(); // persist the current changes before the next IC inbox polling attempt

@@ -132,7 +132,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end;
 
         ReservationEntry_LT.Reset();
-        ReservationEntry_LT.ReadIsolation := ReservationEntry_LT.ReadIsolation::UpdLock;
+        ReservationEntry_LT.ReadIsolation(ReservationEntry_LT.ReadIsolation::UpdLock);
 
         if ReservationEntry_LT.FindLast() then
             LastEntry_L := ReservationEntry_LT."Entry No." + 1
@@ -254,7 +254,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end;
 
         ReservationEntry_LT.Reset();
-        ReservationEntry_LT.ReadIsolation := ReservationEntry_LT.ReadIsolation::UpdLock;
+        ReservationEntry_LT.ReadIsolation(ReservationEntry_LT.ReadIsolation::UpdLock);
 
         if ReservationEntry_LT.FindLast() then
             LastEntry_L := ReservationEntry_LT."Entry No." + 1
@@ -382,7 +382,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end;
 
         ReservationEntry_LT.Reset();
-        ReservationEntry_LT.ReadIsolation := ReservationEntry_LT.ReadIsolation::UpdLock;
+        ReservationEntry_LT.ReadIsolation(ReservationEntry_LT.ReadIsolation::UpdLock);
 
         if ReservationEntry_LT.FindLast() then
             LastEntry_L := ReservationEntry_LT."Entry No." + 1
@@ -495,7 +495,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
             exit(false);
 
         ReservationEntry_LT.Reset();
-        ReservationEntry_LT.ReadIsolation := ReservationEntry_LT.ReadIsolation::UpdLock;
+        ReservationEntry_LT.ReadIsolation(ReservationEntry_LT.ReadIsolation::UpdLock);
 
         if ReservationEntry_LT.FindLast() then
             LastEntry_L := ReservationEntry_LT."Entry No." + 1
@@ -671,7 +671,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                 ReservationEntry_LT.SetRange("Lot No.", IdentCard_PT."No.");
         end;
 
-        ReservationEntry_LT.ReadIsolation := ReservationEntry_LT.ReadIsolation::UpdLock;
+        ReservationEntry_LT.ReadIsolation(ReservationEntry_LT.ReadIsolation::UpdLock);
         ReservationEntry_LT.FindFirst();
         if SalesLine_PT."Document Type" in [SalesLine_PT."Document Type"::"Return Order", SalesLine_PT."Document Type"::"Credit Memo"] then
             Qty_L := 1

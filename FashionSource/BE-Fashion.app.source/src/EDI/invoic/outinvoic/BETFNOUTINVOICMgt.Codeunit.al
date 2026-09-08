@@ -93,7 +93,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
                             repeat
-                                OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
+                                OUTINVOICHeader_LT.ReadIsolation(OUTINVOICHeader_LT.ReadIsolation::UpdLock);
                                 OUTINVOICHeader_LT.Get(TempOUTINVOICHeaderTemp_LTT."No.");
                                 if WriteStatus then begin
                                     OUTINVOICHeader_LT."File created" := true;
@@ -200,7 +200,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTINVOICHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
-                    OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
+                    OUTINVOICHeader_LT.ReadIsolation(OUTINVOICHeader_LT.ReadIsolation::UpdLock);
                     OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
                     if WriteStatus then begin
                         OUTINVOICHeader_LT."File created" := true;
@@ -241,7 +241,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger(), StartTime);
 
                 repeat
-                    OUTINVOICHeader_LT.ReadIsolation := OUTINVOICHeader_LT.ReadIsolation::UpdLock;
+                    OUTINVOICHeader_LT.ReadIsolation(OUTINVOICHeader_LT.ReadIsolation::UpdLock);
                     OUTINVOICHeader_LT.Get(TempOUTINVOICHeaderTemp_LTT."No.");
                     if WriteStatus then begin
                         OUTINVOICHeader_LT."File created" := true;
@@ -2174,7 +2174,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 #pragma warning restore AL0432
 
             if PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"] then begin
-                ININVOICHeader_LT.ReadIsolation := ININVOICHeader_LT.ReadIsolation::UpdLock;
+                ININVOICHeader_LT.ReadIsolation(ININVOICHeader_LT.ReadIsolation::UpdLock);
 
                 if ININVOICHeader_LT.Get(PurchaseHeader_PT."BET FN Source No") then begin
                     Clear(ININVOICMgt_LC);

@@ -242,7 +242,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                         DstPurchaseLine_LT.Reset();
                         DstPurchaseLine_LT.SetRange("Document Type", DstPurchaseHeader_LT."Document Type");
                         DstPurchaseLine_LT.SetRange("Document No.", DstPurchaseHeader_LT."No.");
-                        DstPurchaseLine_LT.ReadIsolation := DstPurchaseLine_LT.ReadIsolation::UpdLock;
+                        DstPurchaseLine_LT.ReadIsolation(DstPurchaseLine_LT.ReadIsolation::UpdLock);
 
                         if DstPurchaseLine_LT.FindLast() then
                             NextLineNo_L := DstPurchaseLine_LT."Line No." + 10000

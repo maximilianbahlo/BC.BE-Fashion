@@ -495,8 +495,8 @@ table 5079283 "BET FN Item Request Header"
         if (WhseEmployee.Find('-')) and (WhseEmployee.Next() = 0) then
             Validate("Location Code", WhseEmployee."Location Code")
         else begin
-            Notification.Message := StrSubstNo(NoDefaultLocationMsg, UserId());
-            Notification.Scope := NotificationScope::LocalScope;
+            Notification.Message(StrSubstNo(NoDefaultLocationMsg, UserId()));
+            Notification.Scope(NotificationScope::LocalScope);
             Notification.Send();
         end;
 

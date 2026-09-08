@@ -259,7 +259,7 @@ report 5079261 "BET FN Correction Document"
     var
         Language_LC: Codeunit Language;
     begin
-        CurrReport.Language := Language_LC.GetLanguageIdOrDefault(Language_G);
+        CurrReport.Language(Language_LC.GetLanguageIdOrDefault(Language_G));
         CompanyInfo_GT.Get();
     end;
 

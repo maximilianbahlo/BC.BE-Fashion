@@ -332,7 +332,7 @@ page 5594138 "Visual Doc. Overview"
     var
         DocumentVisualizationLbl: Label 'Document Visualization';
     begin
-        CurrPage.Caption := DocumentVisualizationLbl + ' - ' + Rec."Source No.";
+        CurrPage.Caption(DocumentVisualizationLbl + ' - ' + Rec."Source No.");
     end;
 
     trigger OnAfterGetCurrRecord()

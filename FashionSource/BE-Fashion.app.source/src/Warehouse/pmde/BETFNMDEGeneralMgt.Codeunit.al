@@ -545,7 +545,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
                         TempWarehouseActivityHeader."No." := WarehouseActivityLine."No.";
                         TempWarehouseActivityHeader.Insert();
                         WarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.");
-                        WarehouseActivityHeader.Mark := true;
+                        WarehouseActivityHeader.Mark(true);
                         DiffPickDocuments += 1;
                     end;
                 until WarehouseActivityLine.Next() = 0;

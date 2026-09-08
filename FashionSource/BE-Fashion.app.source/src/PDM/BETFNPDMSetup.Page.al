@@ -170,7 +170,7 @@ page 5138670 "BET FN PDM Setup"
         end;
         RecRef.GetTable(BETFNProcessChainSetup);
         FieldRef := RecRef.Field(ProcessChainSetupFieldNo);
-        FieldRef.Value := ValueVariant;
+        FieldRef.Value(ValueVariant);
         RecRef.Modify()
     end;
 
@@ -201,7 +201,7 @@ page 5138670 "BET FN PDM Setup"
         end;
         RecRef.GetTable(BETFNProcessChainSetup);
         FieldRef := RecRef.Field(20); // Show PO Proc. Chain on Item
-        FieldRef.Value := ShowPOProcChain;
+        FieldRef.Value(ShowPOProcChain);
         RecRef.SetTable(BETFNProcessChainSetup);
         BETFNProcessChainSetup.Modify();
     end;

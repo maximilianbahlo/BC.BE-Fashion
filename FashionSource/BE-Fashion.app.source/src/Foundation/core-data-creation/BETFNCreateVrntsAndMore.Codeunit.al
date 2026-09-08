@@ -623,8 +623,8 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         NoSalesPriceMsg: Label 'Item %1 is using variant-dependent sales prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
     begin
         if VariantPriceListLineExists(Enum::"Price Type"::Sale) then begin
-            SPNotification.Scope := SPNotification.Scope::LocalScope;
-            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
+            SPNotification.Scope(SPNotification.Scope::LocalScope);
+            SPNotification.Message(StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode));
             SPNotification.Send();
         end;
     end;
@@ -640,8 +640,8 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         NoSalesPriceMsg: Label 'Item %1 is using variant-dependent purchases prices. For variant %2 a price may have to be added.', Comment = '%1: Item no., %2: Variant code';
     begin
         if VariantPriceListLineExists(Enum::"Price Type"::Purchase) then begin
-            SPNotification.Scope := SPNotification.Scope::LocalScope;
-            SPNotification.Message := StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode);
+            SPNotification.Scope(SPNotification.Scope::LocalScope);
+            SPNotification.Message(StrSubstNo(NoSalesPriceMsg, ItemNo, VariantCode));
             SPNotification.Send();
         end;
     end;

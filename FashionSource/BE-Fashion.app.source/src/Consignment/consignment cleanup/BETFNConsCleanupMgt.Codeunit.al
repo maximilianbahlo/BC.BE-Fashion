@@ -195,7 +195,7 @@
         TempPurchaseHeader.Find('-');   // must exist
 
         repeat
-            PurchaseHeader.ReadIsolation := PurchaseHeader.ReadIsolation::UpdLock;
+            PurchaseHeader.ReadIsolation(PurchaseHeader.ReadIsolation::UpdLock);
             PurchaseHeader.Get(TempPurchaseHeader."Document Type", TempPurchaseHeader."No.");   // must exist
 
             BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
@@ -316,7 +316,7 @@
                 Error(InvalidRecordErr, RecordRef.Caption(), PurchInvLine.TableCaption(), PurchCrMemoLine.TableCaption());
         end;
 
-        BETFNConsCleanupEntry.ReadIsolation := BETFNConsCleanupEntry.ReadIsolation::UpdLock;
+        BETFNConsCleanupEntry.ReadIsolation(BETFNConsCleanupEntry.ReadIsolation::UpdLock);
         BETFNConsCleanupEntry.Get(ConsignmentCleanupEntryNo);   // must exist
 
         BETFNConsCleanupEntry.TestField("Item Ledger Entry No.");

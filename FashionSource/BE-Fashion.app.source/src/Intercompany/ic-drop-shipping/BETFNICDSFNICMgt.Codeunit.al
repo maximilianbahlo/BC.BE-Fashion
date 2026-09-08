@@ -332,7 +332,7 @@
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."Use Fashion IC" and BETFNIntercompanySetup."IC Drop Shipping" then
             if ReturnReceiptHeader.Get(ReturnReceiptHeaderNo) and ReturnReceiptHeader."BET FN IC Drop Shipping" and (ReturnReceiptHeader."BET FN Intercompany Source Co" <> '') then begin
-                GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+                GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
                 GeneralLedgerSetup.Get();
                 NextTransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
                 GeneralLedgerSetup."Last IC Transaction No." := NextTransactionNo;

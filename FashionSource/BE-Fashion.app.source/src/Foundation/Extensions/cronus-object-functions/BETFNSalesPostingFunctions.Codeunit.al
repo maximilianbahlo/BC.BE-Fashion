@@ -439,8 +439,8 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             SalesGetReceipts.SetSalesHeader(SalesHeader);
             SalesGetReceipts.CreateInvLines(ReturnRecLine);
 
-            Notification.Message := StrSubstNo(SalesCreditMemoCreatedTxt, SalesHeader."No.");
-            Notification.Scope := NotificationScope::LocalScope;
+            Notification.Message(StrSubstNo(SalesCreditMemoCreatedTxt, SalesHeader."No."));
+            Notification.Scope(NotificationScope::LocalScope);
             Notification.Send();
         end;
     end;
@@ -713,7 +713,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesShptHeader: Record "Sales Shipment Header";
     begin
         // "Shipped Not Invoiced" auf Verkaufslieferung setzen
-        SalesShptHeader.ReadIsolation := SalesShptHeader.ReadIsolation::UpdLock;
+        SalesShptHeader.ReadIsolation(SalesShptHeader.ReadIsolation::UpdLock);
         SalesShptHeader.Get(SalesShptHdrNo);
 
         if SalesShptHeader."BET FN Shipped Not Invoiced" <> ShippedNotInvoiced then begin

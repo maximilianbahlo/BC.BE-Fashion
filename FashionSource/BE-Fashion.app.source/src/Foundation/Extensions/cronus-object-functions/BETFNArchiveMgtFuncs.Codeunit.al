@@ -78,7 +78,7 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
         PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
         PurchaseLineArchive_LT: Record "Purchase Line Archive";
     begin
-        PurchaseHeaderArchive_LT.ReadIsolation := PurchaseHeaderArchive_LT.ReadIsolation::UpdLock;
+        PurchaseHeaderArchive_LT.ReadIsolation(PurchaseHeaderArchive_LT.ReadIsolation::UpdLock);
 
         if PurchaseHeaderArchive_LT.Get(PurchaseHeaderArchive_PT."Document Type", PurchaseHeaderArchive_PT."No.", PurchaseHeaderArchive_PT."Doc. No. Occurrence", PurchaseHeaderArchive_PT."Version No." - 1) then begin
             PurchaseHeaderArchive_LT."BET FN Last Archived Version" := false;
@@ -106,7 +106,7 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesLineArchive_LT: Record "Sales Line Archive";
     begin
-        SalesHeaderArchive_LT.ReadIsolation := SalesHeaderArchive_PT.ReadIsolation::UpdLock;
+        SalesHeaderArchive_LT.ReadIsolation(SalesHeaderArchive_PT.ReadIsolation::UpdLock);
 
         if SalesHeaderArchive_LT.Get(SalesHeaderArchive_PT."Document Type", SalesHeaderArchive_PT."No.", SalesHeaderArchive_PT."Doc. No. Occurrence", SalesHeaderArchive_PT."Version No." - 1) then begin
             SalesHeaderArchive_LT."BET FN Last Archived Version" := false;

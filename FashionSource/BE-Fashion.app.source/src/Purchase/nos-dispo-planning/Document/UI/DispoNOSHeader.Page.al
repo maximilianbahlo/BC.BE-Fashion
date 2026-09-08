@@ -413,7 +413,7 @@ page 5594136 "Dispo NOS Header"
         else
             ShortfallStyle := Format(PageStyle::Favorable);
 
-        CurrPage.Editable := IsEditable;
+        CurrPage.Editable(IsEditable);
     end;
 
     local procedure CreateLines(): Boolean
@@ -560,9 +560,9 @@ page 5594136 "Dispo NOS Header"
         if IsNullGuid(FilterChangedNotificationId) then
             FilterChangedNotificationId := CreateGuid();
 
-        Notification.Id := FilterChangedNotificationId;
-        Notification.Message := RecreateMsg;
-        Notification.Scope := NotificationScope::LocalScope;
+        Notification.Id(FilterChangedNotificationId);
+        Notification.Message(RecreateMsg);
+        Notification.Scope(NotificationScope::LocalScope);
         Notification.Send();
     end;
 
@@ -573,7 +573,7 @@ page 5594136 "Dispo NOS Header"
         if IsNullGuid(FilterChangedNotificationId) then
             exit;
 
-        Notification.Id := FilterChangedNotificationId;
+        Notification.Id(FilterChangedNotificationId);
         Notification.Recall();
     end;
 

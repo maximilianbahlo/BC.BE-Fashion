@@ -132,7 +132,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        CurrPage.Caption := FormCaption();
+        CurrPage.Caption(FormCaption());
     end;
 
     trigger OnAfterGetRecord()

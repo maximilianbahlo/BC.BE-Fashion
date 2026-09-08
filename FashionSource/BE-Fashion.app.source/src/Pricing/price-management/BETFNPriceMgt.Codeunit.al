@@ -111,8 +111,8 @@ codeunit 5079252 "BET FN Price Mgt"
 
         if PriceMgtDetailLine_LT.FindFirst() then
             if not HideDialog_L then begin
-                Notification_L.Message := StrSubstNo(ItemVariantAlreadyIncludedInOtherDocumentErr, ItemVariant_PT."Item No.", ItemVariant_PT.Code, PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No.");
-                Notification_L.Scope := NotificationScope::LocalScope;
+                Notification_L.Message(StrSubstNo(ItemVariantAlreadyIncludedInOtherDocumentErr, ItemVariant_PT."Item No.", ItemVariant_PT.Code, PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No."));
+                Notification_L.Scope(NotificationScope::LocalScope);
                 Notification_L.Send();
             end;
 
@@ -320,7 +320,7 @@ codeunit 5079252 "BET FN Price Mgt"
         NewEntryNo_L: Integer;
     begin
         PriceManagementDate_LT.Reset();
-        PriceManagementDate_LT.ReadIsolation := PriceManagementDate_LT.ReadIsolation::UpdLock;
+        PriceManagementDate_LT.ReadIsolation(PriceManagementDate_LT.ReadIsolation::UpdLock);
         PriceManagementDate_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
         PriceManagementDate_LT.SetRange("Colour Code", PriceMgtDetailLine_PT."Colour Code");
 
@@ -1831,7 +1831,7 @@ codeunit 5079252 "BET FN Price Mgt"
         BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::Item);
         if BETFNPriceNotifBuffer.FindSet(true) then
             repeat
-                BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
+                BETFNPriceNotifEntry.ReadIsolation(BETFNPriceNotifEntry.ReadIsolation::UpdLock);
                 BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.");
                 BETFNPriceNotifEntry.Status := Status;
                 BETFNPriceNotifEntry.Modify();
@@ -1847,7 +1847,7 @@ codeunit 5079252 "BET FN Price Mgt"
     var
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
     begin
-        BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
+        BETFNPriceNotifEntry.ReadIsolation(BETFNPriceNotifEntry.ReadIsolation::UpdLock);
 
         if BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No.") then begin
             BETFNPriceNotifEntry.Status := Status;

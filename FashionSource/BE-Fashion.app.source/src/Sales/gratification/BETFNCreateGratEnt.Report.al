@@ -42,7 +42,7 @@ report 5079246 "BET FN Create Grat Ent"
                 ValueEntry_LT.SetRange("Entry Type", ValueEntry_LT."Entry Type"::"Direct Cost");
                 ValueEntry_LT.SetRange(Adjustment, false);
                 ValueEntry_LT.SetRange("Item Charge No.", '');
-                ValueEntry_LT.ReadIsolation := ValueEntry_LT.ReadIsolation::ReadCommitted;
+                ValueEntry_LT.ReadIsolation(ValueEntry_LT.ReadIsolation::ReadCommitted);
 
                 if ValueEntry_LT.FindSet(false) then begin
                     Clear(DialogMgt_LC);

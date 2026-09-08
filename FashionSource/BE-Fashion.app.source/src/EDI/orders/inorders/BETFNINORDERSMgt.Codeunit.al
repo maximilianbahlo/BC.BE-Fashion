@@ -793,7 +793,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             SalesLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
             SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
             SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-            SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
+            SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
 
             if SalesLine_LT.FindLast() then
                 NextLineNo_L := SalesLine_LT."Line No." + 10000

@@ -660,10 +660,10 @@ codeunit 5079254 "BET FN IC Transfer Order"
                     RecordRef.GetTable(BETFNFashionSetup);
                     FieldRef := RecordRef.Field(FieldNo);
 
-                    ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-                    ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-                    ErrorInfo.Title := FieldNotFilledErr;
-                    ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
+                    ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
+                    ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+                    ErrorInfo.Title(FieldNotFilledErr);
+                    ErrorInfo.Message(StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption()));
                     ErrorInfo.AddAction('Open Fashion Setup', Codeunit::"BET FN IC Transfer Order", 'OpenFashionSetup');
                     Error(ErrorInfo);
                 end;

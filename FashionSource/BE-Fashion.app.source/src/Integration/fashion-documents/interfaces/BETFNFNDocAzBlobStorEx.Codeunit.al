@@ -175,8 +175,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
                 ErrorInfo.Message(ABSOperationResponse.GetError());
                 Error(ErrorInfo);
             end else begin
-                MyNotification.Message := ABSOperationResponse.GetError().Replace('\\', ' ');
-                MyNotification.Scope := NotificationScope::LocalScope;
+                MyNotification.Message(ABSOperationResponse.GetError().Replace('\\', ' '));
+                MyNotification.Scope(NotificationScope::LocalScope);
                 MyNotification.Send();
             end;
     end;
@@ -361,7 +361,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         SPNotification: Notification;
         ContainerNotFoundMsg: Label 'Connection to az container %1 not successful. %2', Comment = '%1: name of container, %2: error message';
     begin
-        SPNotification.Message := StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' ');
+        SPNotification.Message(StrSubstNo(ContainerNotFoundMsg, FieldCaption, ErrorText).Replace('\\', ' '));
         SPNotification.Send();
     end;
 
@@ -370,7 +370,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         SPNotification: Notification;
         ContainerFoundMsg: Label 'Connection to az container %1 successful.', Comment = '%1: name of container';
     begin
-        SPNotification.Message := StrSubstNo(ContainerFoundMsg, FieldCaption);
+        SPNotification.Message(StrSubstNo(ContainerFoundMsg, FieldCaption));
         SPNotification.Send();
     end;
 

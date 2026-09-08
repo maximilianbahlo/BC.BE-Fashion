@@ -611,7 +611,7 @@
                 PostedWhseShipmentHeader_GT.FindFirst();
 
                 if Customer_GT.Get(PostedWhseShipmentHeader_GT."BET FN Destination No") then
-                    CurrReport.Language := Language_LC.GetLanguageIdOrDefault(Customer_GT."Language Code");
+                    CurrReport.Language(Language_LC.GetLanguageIdOrDefault(Customer_GT."Language Code"));
 
                 Clear(ShipToAddr);
                 Clear(FormatAddr_LC);

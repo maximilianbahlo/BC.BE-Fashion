@@ -143,7 +143,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine.SetRange("Item No.", ItemNo);
         BETFNItemRequestLine.SetRange("Variant Code", VariantCode);
 
-        BETFNItemRequestLine.ReadIsolation := BETFNItemRequestHeader.ReadIsolation::UpdLock;
+        BETFNItemRequestLine.ReadIsolation(BETFNItemRequestHeader.ReadIsolation::UpdLock);
         if BETFNItemRequestLine.FindFirst() then begin
             if not IsCancel then begin
                 if not OpenMatrix then
@@ -173,7 +173,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
             BETFNItemRequestLine.Reset();
             BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-            BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+            BETFNItemRequestLine.ReadIsolation(BETFNItemRequestLine.ReadIsolation::UpdLock);
 
             if BETFNItemRequestLine.FindLast() then
                 NextLineNo := BETFNItemRequestLine."Line No." + 10000
@@ -366,8 +366,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 BETFNItemRequestLineArchive.Insert();
             until BETFNItemRequestLine.Next() = 0;
 
-        Notification.Scope := NotificationScope::LocalScope;
-        Notification.Message := StrSubstNo(ArchiveSuccessfullMsg, BETFNItemRequestHeader."No.");
+        Notification.Scope(NotificationScope::LocalScope);
+        Notification.Message(StrSubstNo(ArchiveSuccessfullMsg, BETFNItemRequestHeader."No."));
         Notification.Send();
     end;
 
@@ -381,7 +381,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     var
         BETFNItemRequestHeadArch: Record "BET FN Item Request Head Arch";
     begin
-        BETFNItemRequestHeadArch.ReadIsolation := BETFNItemRequestHeadArch.ReadIsolation::UpdLock;
+        BETFNItemRequestHeadArch.ReadIsolation(BETFNItemRequestHeadArch.ReadIsolation::UpdLock);
         BETFNItemRequestHeadArch.SetRange("No.", DocNo);
         BETFNItemRequestHeadArch.SetRange("Doc. No. Occurrence", DocNoOccurrence);
         if BETFNItemRequestHeadArch.FindLast() then
@@ -398,7 +398,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     var
         BETFNItemRequestHeaderArchive: Record "BET FN Item Request Head Arch";
     begin
-        BETFNItemRequestHeaderArchive.ReadIsolation := BETFNItemRequestHeaderArchive.ReadIsolation::UpdLock;
+        BETFNItemRequestHeaderArchive.ReadIsolation(BETFNItemRequestHeaderArchive.ReadIsolation::UpdLock);
 
         BETFNItemRequestHeaderArchive.SetRange("No.", DocNo);
         if BETFNItemRequestHeaderArchive.FindLast() then
@@ -460,7 +460,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     begin
         ItemRequestLine.Reset();
         ItemRequestLine.SetRange("Document No.", DocumentNo);
-        ItemRequestLine.ReadIsolation := ItemRequestLine.ReadIsolation::UpdLock;
+        ItemRequestLine.ReadIsolation(ItemRequestLine.ReadIsolation::UpdLock);
 
         if not ItemRequestLine.FindLast() then
             exit(10000)
@@ -529,7 +529,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+        BETFNItemRequestLine.ReadIsolation(BETFNItemRequestLine.ReadIsolation::UpdLock);
 
         if BETFNItemRequestLine.FindLast() then
             NextLineNo := BETFNItemRequestLine."Line No." + 10000

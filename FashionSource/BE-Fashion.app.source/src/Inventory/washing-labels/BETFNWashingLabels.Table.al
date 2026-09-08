@@ -130,7 +130,7 @@ table 5138713 "BET FN Washing Labels"
     begin
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Washing Symbols licensed" then begin
-            Notification.Message := WashingLabelsNotLicensedLbl;
+            Notification.Message(WashingLabelsNotLicensedLbl);
             Notification.Send();
         end;
     end;

@@ -449,7 +449,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         if ShiptoAddress_PT.Code = '' then begin
             ShipToAddress_LT.Reset();
             ShipToAddress_LT.SetRange("Customer No.", ShiptoAddress_PT."Customer No.");
-            ShipToAddress_LT.ReadIsolation := ShipToAddress_LT.ReadIsolation::UpdLock;
+            ShipToAddress_LT.ReadIsolation(ShipToAddress_LT.ReadIsolation::UpdLock);
 
             if not ShipToAddress_LT.FindLast() then
                 ShiptoAddress_PT.Code := '0001'

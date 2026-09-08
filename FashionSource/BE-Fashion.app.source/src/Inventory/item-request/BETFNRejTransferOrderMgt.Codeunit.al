@@ -168,7 +168,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
                 // buffer modified item request lines to create new transfer order(s) and forward the canceled quantities
                 if BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Canceled Quantity" then begin
-                    BETFNItemRequestLine.ReadIsolation := BETFNItemRequestLine.ReadIsolation::UpdLock;
+                    BETFNItemRequestLine.ReadIsolation(BETFNItemRequestLine.ReadIsolation::UpdLock);
 
                     BETFNItemRequestLine."Transfer-from Code" := NewTransferFromLocationCode;
                     BETFNItemRequestLine."Cancel Reason Code" := '';
@@ -341,9 +341,9 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                     repeat
                         if TransferLine.Get(BETFNItemRequestLine."Target No.", BETFNItemRequestLine."Target Line No.") then
                             if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then begin
-                                ErrorInfo.Title := ErrorTitleLbl;
-                                ErrorInfo.Message := StrSubstNo(ItemRequestErrorMsg);
-                                ErrorInfo.SystemId := TransferHeader.SystemId;
+                                ErrorInfo.Title(ErrorTitleLbl);
+                                ErrorInfo.Message(StrSubstNo(ItemRequestErrorMsg));
+                                ErrorInfo.SystemId(TransferHeader.SystemId);
                                 ErrorInfo.AddAction(RejectLbl, Codeunit::"BET FN Rej. Transfer Order Mgt", 'RejectTransferOrderFromErrorHandling');
                                 Error(ErrorInfo);
                             end
@@ -434,8 +434,8 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         Notification: Notification;
         RejectWasSuccessMsg: Label 'The Rejection of the Transfer Order %1 was successful.', Comment = '%1';
     begin
-        Notification.Message := StrSubstNo(RejectWasSuccessMsg, TransferHeader."No.");
-        Notification.Scope := NotificationScope::LocalScope;
+        Notification.Message(StrSubstNo(RejectWasSuccessMsg, TransferHeader."No."));
+        Notification.Scope(NotificationScope::LocalScope);
         Notification.Send();
     end;
 

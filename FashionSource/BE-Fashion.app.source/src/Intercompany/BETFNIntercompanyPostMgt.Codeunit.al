@@ -459,7 +459,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         TransactionNo: Integer;
     begin
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt CreateOutboxPurchDocTrans()
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
         GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
@@ -515,7 +515,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         ICInboxTransaction.Reset();
         ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
-        ICInboxTransaction.ReadIsolation := ICInboxTransaction.ReadIsolation::ReadCommitted;
+        ICInboxTransaction.ReadIsolation(ICInboxTransaction.ReadIsolation::ReadCommitted);
 
         GetICPartner(PurchaseHeader."Buy-from IC Partner Code", ICPartner);
 
@@ -704,7 +704,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if SalesShipmentHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
 
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
@@ -1012,7 +1012,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if SalesInvoiceHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
 
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
@@ -1380,7 +1380,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
         CheckRetShpHeaderLocationCode(ReturnShipmentHeader);
 
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
 
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
@@ -1535,7 +1535,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if ReturnReceiptHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
 
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
@@ -1593,7 +1593,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if SalesCrMemoHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
 
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
@@ -2174,7 +2174,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         TransactionNo: Integer;
     begin
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt CreateOutboxSalesDocTrans(),
-        GeneralLedgerSetup.ReadIsolation := GeneralLedgerSetup.ReadIsolation::UpdLock;
+        GeneralLedgerSetup.ReadIsolation(GeneralLedgerSetup.ReadIsolation::UpdLock);
         GeneralLedgerSetup.Get();
         TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
         GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;

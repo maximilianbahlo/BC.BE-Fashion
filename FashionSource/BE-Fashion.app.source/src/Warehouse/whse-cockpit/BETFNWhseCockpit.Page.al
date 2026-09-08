@@ -378,10 +378,10 @@
         LocationCode_G := WMSManagement_GC.GetDefaultLocation();
 
         if LocationCode_G = '' then begin
-            ErrorInfo.Title := ErrorActionTitleLbl;
-            ErrorInfo.Message := StrSubstNo(ErrorActionMessageLbl, WarehouseEmployeeLbl);
-            ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
-            ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+            ErrorInfo.Title(ErrorActionTitleLbl);
+            ErrorInfo.Message(StrSubstNo(ErrorActionMessageLbl, WarehouseEmployeeLbl));
+            ErrorInfo.DetailedMessage(ErrorInfo.Callstack());
+            ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
             ErrorInfo.PageNo(Page::"Warehouse Employees");
             ErrorInfo.AddNavigationAction(WarehouseEmployeeLbl);
             Error(ErrorInfo);

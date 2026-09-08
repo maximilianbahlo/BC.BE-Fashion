@@ -1554,7 +1554,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     Clear(Vendor_GT);
                 "Language Code" := Vendor_GT."Language Code";
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 FormatAddressFields("Purch. Cr. Memo Hdr.");
                 FormatDocumentFields("Purch. Cr. Memo Hdr.");
                 // if RespCenter.Get("Responsibility Center") then begin

@@ -965,7 +965,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                 TotalInclVatTxt: Label 'Total %1 Incl. VAT', Comment = '%1';
                 TotalTxt: Label 'Total %1', Comment = '%1';
             begin
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
 
                 CompanyInfo_GT.Get();
 

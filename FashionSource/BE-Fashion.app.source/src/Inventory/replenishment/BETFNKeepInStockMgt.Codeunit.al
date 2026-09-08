@@ -191,7 +191,7 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         if not FilterPageBuilder_LP.RunModal() then
             exit;
 
-        DistributionHeaderPurchase_PT.SetView := FilterPageBuilder_LP.GetView(CreateStockKeepingQtyTxt);
+        DistributionHeaderPurchase_PT.SetView(FilterPageBuilder_LP.GetView(CreateStockKeepingQtyTxt));
         if not Evaluate(StartDate_L, DistributionHeaderPurchase_PT.GetFilter(DistributionHeaderPurchase_PT."Date Filter for Keep in Stock")) then
             exit;
 

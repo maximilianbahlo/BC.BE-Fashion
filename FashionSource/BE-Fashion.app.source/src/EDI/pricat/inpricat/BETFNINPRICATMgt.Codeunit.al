@@ -141,7 +141,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
                             BETFNINPRICATLine.Reset();
                             BETFNINPRICATLine.SetRange("Document No.", BETFNINPRICATHeader."No.");
-                            BETFNINPRICATLine.ReadIsolation := BETFNINPRICATLine.ReadIsolation::UpdLock;
+                            BETFNINPRICATLine.ReadIsolation(BETFNINPRICATLine.ReadIsolation::UpdLock);
 
                             if BETFNINPRICATLine.FindLast() then
                                 NextLineNo := BETFNINPRICATLine."Line No." + 10000
@@ -1837,7 +1837,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             PriceListLine.SetRange("Variant Code", BETFNINPRICATLine."Variant Code (internal)");
             PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, BETFNINPRICATLine."Starting Date Price (int.)");
             PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
-            PriceListLine.ReadIsolation := PriceListLine.ReadIsolation::UpdLock;
+            PriceListLine.ReadIsolation(PriceListLine.ReadIsolation::UpdLock);
 
             if PriceListLine.FindLast() then
                 // Falls EK-Preis unterschiedlich wird dieser aktualisiert...

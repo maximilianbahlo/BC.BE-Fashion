@@ -841,7 +841,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         PriceListLine.SetRange("Starting Date", StartDate);
         PriceListLine.SetRange("Currency Code", Currency);
         PriceListLine.SetRange(Status, PriceListLine.Status::Active);
-        PriceListLine.ReadIsolation := PriceListLine.ReadIsolation::UpdLock;
+        PriceListLine.ReadIsolation(PriceListLine.ReadIsolation::UpdLock);
 
         if PriceListLine.FindFirst() then
             PriceListLine.Delete(true);
@@ -942,8 +942,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
     var
         MyNotification: Notification;
     begin
-        MyNotification.Message := Message;
-        MyNotification.Scope := NotificationScope::LocalScope;
+        MyNotification.Message(Message);
+        MyNotification.Scope(NotificationScope::LocalScope);
         MyNotification.Send();
     end;
 

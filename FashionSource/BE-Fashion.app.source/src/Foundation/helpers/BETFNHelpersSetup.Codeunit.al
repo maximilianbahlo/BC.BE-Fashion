@@ -30,7 +30,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         InventorySetup: Record "Inventory Setup";
     begin
         // Lagerortpflicht
-        InventorySetup.ReadIsolation := InventorySetup.ReadIsolation::UpdLock;
+        InventorySetup.ReadIsolation(InventorySetup.ReadIsolation::UpdLock);
         InventorySetup.Get();
         InventorySetup."Location Mandatory" := true;
         InventorySetup.Modify();
@@ -44,7 +44,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         InventorySetup: Record "Inventory Setup";
     begin
         // Lagerortpflicht
-        InventorySetup.ReadIsolation := InventorySetup.ReadIsolation::UpdLock;
+        InventorySetup.ReadIsolation(InventorySetup.ReadIsolation::UpdLock);
         InventorySetup.Get();
         InventorySetup."Location Mandatory" := false;
         InventorySetup.Modify();
@@ -58,7 +58,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Verkaufsauftrag
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
         BETFNFashionSetup.Modify();
@@ -72,7 +72,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Verkaufsauftrag
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Order Type (Variable) Sal." := false;
         BETFNFashionSetup.Modify();
@@ -85,7 +85,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Centr. Whse. Def. Loc. In SO" := true;
         BETFNFashionSetup.Modify();
@@ -98,7 +98,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Centr. Whse. Def. Loc. In SO" := false;
         BETFNFashionSetup.Modify();
@@ -111,7 +111,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Division used" := true;
         BETFNFashionSetup."Main Waregroups used" := true;
@@ -126,7 +126,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Division used" := false;
         BETFNFashionSetup."Main Waregroups used" := false;
@@ -141,7 +141,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use FN Item Variant" := true;
         BETFNFashionSetup.Modify();
@@ -154,7 +154,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use FN Item Variant" := false;
         BETFNFashionSetup.Modify();
@@ -167,7 +167,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Init. Whse. Qty. to Ship" := true;
         BETFNFashionSetup.Modify();
@@ -180,7 +180,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Init. Whse. Qty. to Ship" := false;
         BETFNFashionSetup.Modify();
@@ -193,7 +193,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Ret. Reason" := true;
         BETFNFashionSetup.Modify();
@@ -206,7 +206,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Ret. Reason" := false;
         BETFNFashionSetup.Modify();
@@ -219,7 +219,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Unit Price" := true;
         BETFNFashionSetup.Modify();
@@ -232,7 +232,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
         BETFNFashionSetup.Modify();
@@ -242,7 +242,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Purch Direct Unit Cost" := true;
         BETFNFashionSetup.Modify();
@@ -252,7 +252,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Purch Direct Unit Cost" := false;
         BETFNFashionSetup.Modify();
@@ -265,7 +265,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := true;
         BETFNFashionSetup.Modify();
@@ -278,7 +278,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed := false;
         BETFNFashionSetup.Modify();
@@ -292,7 +292,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Marken
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Brands used" := true;
         BETFNFashionSetup.Modify();
@@ -306,7 +306,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Marken
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Brands used" := false;
         BETFNFashionSetup.Modify();
@@ -320,7 +320,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Warenausgang
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Whse. Ship. Status" := true;
         BETFNFashionSetup."Check Whse. Ship Ship. Agent" := true;
@@ -335,7 +335,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Warenausgang
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Whse. Ship. Status" := false;
         BETFNFashionSetup."Check Whse. Ship Ship. Agent" := false;
@@ -374,7 +374,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     begin
         // Buchung ohne Einstandspreis auf allen Lagerorten erlauben
         Location.Reset();
-        Location.ReadIsolation := Location.ReadIsolation::UpdLock;
+        Location.ReadIsolation(Location.ReadIsolation::UpdLock);
         Location.ModifyAll("BET FN No Check Unit Cost Nec", true);
     end;
 
@@ -408,7 +408,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Erw. WE-Datum EK-Bestellung
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Exp. Rec. Date" := true;
         BETFNFashionSetup.Modify();
@@ -422,7 +422,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Erw. WE-Datum EK-Bestellung
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Exp. Rec. Date" := false;
         BETFNFashionSetup.Modify();
@@ -436,7 +436,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Bestelldatum EK-Bestellung
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Order Date" := true;
         BETFNFashionSetup.Modify();
@@ -450,7 +450,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Bestelldatum EK-Bestellung
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check PO Order Date" := false;
         BETFNFashionSetup.Modify();
@@ -463,7 +463,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := true;
         BETFNFashionSetup.Modify();
@@ -476,7 +476,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := false;
         BETFNFashionSetup.Modify();
@@ -511,7 +511,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         WarehouseSetup: Record "Warehouse Setup";
     begin
         // Logistik Einrichtung
-        WarehouseSetup.ReadIsolation := WarehouseSetup.ReadIsolation::UpdLock;
+        WarehouseSetup.ReadIsolation(WarehouseSetup.ReadIsolation::UpdLock);
         WarehouseSetup.Get();
         WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
         WarehouseSetup."Receipt Posting Policy" := WarehouseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
@@ -526,7 +526,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         // [intercompany] Fashion IC aktivieren
-        BETFNIntercompanySetup.ReadIsolation := BETFNIntercompanySetup.ReadIsolation::UpdLock;
+        BETFNIntercompanySetup.ReadIsolation(BETFNIntercompanySetup.ReadIsolation::UpdLock);
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Use Fashion IC" := true;
         BETFNIntercompanySetup.Modify();
@@ -540,7 +540,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         // [intercompany] Fashion IC deaktivieren
-        BETFNIntercompanySetup.ReadIsolation := BETFNIntercompanySetup.ReadIsolation::UpdLock;
+        BETFNIntercompanySetup.ReadIsolation(BETFNIntercompanySetup.ReadIsolation::UpdLock);
         BETFNIntercompanySetup.Get();
         BETFNIntercompanySetup."Use Fashion IC" := false;
         BETFNIntercompanySetup.Modify();
@@ -554,7 +554,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Direkte Umlagerung mit FN aktivieren
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Post direct Transfer with FN" := true;
         BETFNFashionSetup.Modify();
@@ -568,7 +568,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Direkte Umlagerung mit FN deaktivieren
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Post direct Transfer with FN" := false;
         BETFNFashionSetup.Modify();
@@ -582,7 +582,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
         // Belege standardmäßig archivieren
-        SalesReceivablesSetup.ReadIsolation := SalesReceivablesSetup.ReadIsolation::UpdLock;
+        SalesReceivablesSetup.ReadIsolation(SalesReceivablesSetup.ReadIsolation::UpdLock);
         SalesReceivablesSetup.Get();
         SalesReceivablesSetup."Archive Quotes" := SalesReceivablesSetup."Archive Quotes"::Always;
         SalesReceivablesSetup."Archive Orders" := true;
@@ -599,7 +599,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Verkaufspreis per Warenausg.-Datum
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Sales Price per Shipment Date" := true;
         BETFNFashionSetup.Modify();
@@ -613,7 +613,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Verkaufspreis per Warenausg.-Datum
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Sales Price per Shipment Date" := false;
         BETFNFashionSetup.Modify();
@@ -627,7 +627,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Artikelvariantenpflicht in Stückliste
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Item Variant mandatory for BOM" := true;
         BETFNFashionSetup.Modify();
@@ -641,7 +641,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Artikelvariantenpflicht in Stückliste
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Item Variant mandatory for BOM" := false;
         BETFNFashionSetup.Modify();
@@ -655,7 +655,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Non Gross Sales Price necess." := true;
         BETFNFashionSetup.Modify();
@@ -669,7 +669,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Non Gross Sales Price necess." := false;
         BETFNFashionSetup.Modify();
@@ -710,7 +710,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Shipment" := true;
         BETFNFashionSetup.Modify();
@@ -723,7 +723,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Shipment" := false;
         BETFNFashionSetup.Modify();
@@ -736,7 +736,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Receipts" := true;
         BETFNFashionSetup.Modify();
@@ -749,7 +749,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Complete Whse. Receipts" := false;
         BETFNFashionSetup.Modify();
@@ -762,7 +762,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Calendar for Sale" := true;
         BETFNFashionSetup.Modify();
@@ -775,7 +775,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Calendar for Sale" := false;
         BETFNFashionSetup.Modify();
@@ -816,7 +816,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Vendor Colour as Internal" := true;
         BETFNFashionSetup.Modify();
@@ -829,7 +829,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Use Vendor Colour as Internal" := false;
         BETFNFashionSetup.Modify();
@@ -843,7 +843,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        BETFNBEWarehouseSetup.ReadIsolation := BETFNBEWarehouseSetup.ReadIsolation::UpdLock;
+        BETFNBEWarehouseSetup.ReadIsolation(BETFNBEWarehouseSetup.ReadIsolation::UpdLock);
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := true;
         BETFNBEWarehouseSetup.Modify();
@@ -856,7 +856,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        BETFNBEWarehouseSetup.ReadIsolation := BETFNBEWarehouseSetup.ReadIsolation::UpdLock;
+        BETFNBEWarehouseSetup.ReadIsolation(BETFNBEWarehouseSetup.ReadIsolation::UpdLock);
         BETFNBEWarehouseSetup.Get();
         BETFNBEWarehouseSetup."Fashion Whse. Entry Posting" := false;
         BETFNBEWarehouseSetup.Modify();
@@ -869,7 +869,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Suppress Commit" := false;
         BETFNFashionSetup.Modify();
@@ -883,7 +883,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
     begin
-        BETFNEDISetup.ReadIsolation := BETFNEDISetup.ReadIsolation::UpdLock;
+        BETFNEDISetup.ReadIsolation(BETFNEDISetup.ReadIsolation::UpdLock);
         BETFNEDISetup.Get();
         BETFNEDISetup."Create Master Data" := true;
         BETFNEDISetup.Modify();
@@ -896,7 +896,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
     begin
-        BETFNEDISetup.ReadIsolation := BETFNEDISetup.ReadIsolation::UpdLock;
+        BETFNEDISetup.ReadIsolation(BETFNEDISetup.ReadIsolation::UpdLock);
         BETFNEDISetup.Get();
         BETFNEDISetup."Create Master Data" := false;
         BETFNEDISetup.Modify();
@@ -938,7 +938,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
+        BETFNFashionSetup.ReadIsolation(BETFNFashionSetup.ReadIsolation::UpdLock);
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Retail Price Group" := CustomerPriceGroupCode;
         BETFNFashionSetup.Modify();
@@ -1229,10 +1229,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         end;
 
         FieldRef := RecordRef.Field(FieldNo);
-        ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-        ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-        ErrorInfo.Title := StrSubstNo(FieldNotFilledErr, RecordRef.Caption());
-        ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
+        ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
+        ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+        ErrorInfo.Title(StrSubstNo(FieldNotFilledErr, RecordRef.Caption()));
+        ErrorInfo.Message(StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption()));
         ActionCaption := StrSubstNo(ActionCaptionErr, RecordRef.Caption());
         ErrorInfo.AddAction(ActionCaption, Codeunit::"BET FN Helpers - Setup", ActionName);
         Error(ErrorInfo);

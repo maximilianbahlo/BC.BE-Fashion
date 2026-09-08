@@ -85,8 +85,8 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         end;
 
         if not FoundItemVariant then begin
-            GTINNotExistNotification.Message := StrSubstNo(GTINNotExistLbl, BETFNMobileItemInfScn.Barcode);
-            GTINNotExistNotification.Scope := NotificationScope::LocalScope;
+            GTINNotExistNotification.Message(StrSubstNo(GTINNotExistLbl, BETFNMobileItemInfScn.Barcode));
+            GTINNotExistNotification.Scope(NotificationScope::LocalScope);
             GTINNotExistNotification.Send();
         end
         else

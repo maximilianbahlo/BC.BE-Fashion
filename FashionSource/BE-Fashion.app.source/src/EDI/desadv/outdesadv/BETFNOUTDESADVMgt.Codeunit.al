@@ -86,7 +86,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                             EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT DESADV".AsInteger(), StartTime);
 
                             repeat
-                                OUTDESADVHeader_LT.ReadIsolation := OUTDESADVHeader_LT.ReadIsolation::UpdLock;
+                                OUTDESADVHeader_LT.ReadIsolation(OUTDESADVHeader_LT.ReadIsolation::UpdLock);
                                 OUTDESADVHeader_LT.Get(TempOUTDESADVHeaderTemp_LTT."No.");
                                 if WriteStatus then begin
                                     OUTDESADVHeader_LT."File created" := true;
@@ -206,7 +206,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, CopyStr(FileName_L, 1, 2048), TempOUTDESADVHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
                     EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT DESADV".AsInteger(), StartTime);
 
-                    OUTDESADVHeader_LT.ReadIsolation := OUTDESADVHeader_LT.ReadIsolation::UpdLock;
+                    OUTDESADVHeader_LT.ReadIsolation(OUTDESADVHeader_LT.ReadIsolation::UpdLock);
                     OUTDESADVHeader_LT.Get(TempOUTDESADVHeader_GTT."No.");
 
                     if WriteStatus then begin
@@ -245,7 +245,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, CopyStr(FileName_L, 1, 2048), TempOUTDESADVHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
                 EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, not WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT DESADV".AsInteger(), StartTime);
                 repeat
-                    OUTDESADVHeader_LT.ReadIsolation := OUTDESADVHeader_LT.ReadIsolation::UpdLock;
+                    OUTDESADVHeader_LT.ReadIsolation(OUTDESADVHeader_LT.ReadIsolation::UpdLock);
                     OUTDESADVHeader_LT.Get(TempOUTDESADVHeaderTemp_LTT."No.");
                     if WriteStatus then begin
                         OUTDESADVHeader_LT."File created" := true;

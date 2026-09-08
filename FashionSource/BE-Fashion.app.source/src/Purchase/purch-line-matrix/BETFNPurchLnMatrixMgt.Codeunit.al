@@ -1279,7 +1279,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 Size_L := Format(SizeMxLine_LFR.Value());
                 if Size_L <> '' then begin
                     MatrixLine_LFR := MatrixLine_LRR.Field(k);
-                    MatrixLine_LFR.Value := FieldVal_L;
+                    MatrixLine_LFR.Value(FieldVal_L);
                 end;
             end;
             MatrixLine_LRR.Modify();

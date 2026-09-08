@@ -13,7 +13,7 @@
         BETFNININVOICHeader: Record "BET FN IN INVOIC Header";
     begin
         if (PurchaseHeader."Document Type" in [PurchaseHeader."Document Type"::Invoice, PurchaseHeader."Document Type"::"Credit Memo"]) and (PurchaseHeader."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"]) and (PurchaseHeader."BET FN Source No" <> '') then begin
-            BETFNININVOICHeader.ReadIsolation := BETFNININVOICHeader.ReadIsolation::UpdLock;
+            BETFNININVOICHeader.ReadIsolation(BETFNININVOICHeader.ReadIsolation::UpdLock);
 
             if PurchaseHeader."BET FN Source Type" <> Database::"BET FN IN INVOIC Header" then
                 exit;

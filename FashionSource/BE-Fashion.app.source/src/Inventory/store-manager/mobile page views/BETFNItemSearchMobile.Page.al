@@ -784,8 +784,8 @@ page 5407555 "BET FN Item Search Mobile"
         if WarehouseEmployee.FindFirst() then
             LocationCodeGlobal := WarehouseEmployee."Location Code"
         else begin
-            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
-            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Message(StrSubstNo(NoDefaultLocationLbl, UserId()));
+            MyNotification.Scope(NotificationScope::LocalScope);
             MyNotification.Send();
         end;
     end;
@@ -920,7 +920,7 @@ page 5407555 "BET FN Item Search Mobile"
     begin
         CurrPage.SetSelectionFilter(Rec);
         FilterString := BETFNSelctnFltrMgtFuncs.GetSelectionFilter(Rec, Rec.FieldNo("Item No."));
-        Rec.MarkedOnly := false; // Clear selection marks so subsequent page operations are not limited to the current selection.
+        Rec.MarkedOnly(false); // Clear selection marks so subsequent page operations are not limited to the current selection.
         exit(FilterString);
     end;
 

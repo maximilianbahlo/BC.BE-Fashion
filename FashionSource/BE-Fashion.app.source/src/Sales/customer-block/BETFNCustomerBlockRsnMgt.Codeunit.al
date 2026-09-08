@@ -194,7 +194,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         TempSalesHeaderToModify_LTT.Reset();
         if TempSalesHeaderToModify_LTT.Find('-') then
             repeat
-                SalesHeader_LT.ReadIsolation := SalesHeader_LT.ReadIsolation::UpdLock;
+                SalesHeader_LT.ReadIsolation(SalesHeader_LT.ReadIsolation::UpdLock);
                 SalesHeader_LT.Get(TempSalesHeaderToModify_LTT."Document Type", TempSalesHeaderToModify_LTT."No.");
                 SalesHeader_LT.Validate("BET FN Customer Block Rsn Code", Customer_PT."BET FN Customer Block Rsn Code"); //For Changelog
                 SalesHeader_LT.Modify();
@@ -398,12 +398,12 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
             RestrictionList_L += BlockShipmentTxt;
         end;
 
-        BlockNotification_L.Id := CustomerBlockReasonNotificationIdTok;
-        BlockNotification_L.Message := StrSubstNo(CustomerBlockReasonRestrictionsNotificationMsg,
+        BlockNotification_L.Id(CustomerBlockReasonNotificationIdTok);
+        BlockNotification_L.Message(StrSubstNo(CustomerBlockReasonRestrictionsNotificationMsg,
             Customer_PT."No.",
             Customer_PT.Name,
-            RestrictionList_L);
-        BlockNotification_L.Scope := NotificationScope::LocalScope;
+            RestrictionList_L));
+        BlockNotification_L.Scope(NotificationScope::LocalScope);
         BlockNotification_L.Send();
     end;
 

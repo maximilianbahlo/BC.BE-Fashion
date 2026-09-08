@@ -933,7 +933,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 Customer_GT.Get("Sell-to Customer No.");
                 "Language Code" := Customer_GT."Language Code";
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
 
                 if RespCenter.Get("Responsibility Center") then begin
                     FormatAddr.RespCenter(CompanyAddr, RespCenter);

@@ -496,7 +496,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 then
                     Error(ReductionAmountMustBeLowerThanCostAmount_Err);
 
-                Item_LT.ReadIsolation := Item_LT.ReadIsolation::UpdLock;
+                Item_LT.ReadIsolation(Item_LT.ReadIsolation::UpdLock);
                 Item_LT.Get(InventoryValuationLine_PT."Item No.");
                 if not CheckAdjusted(Item_LT, InventoryValHeader_PT."Posting Date Revaluation") then
                     CallAdjustment(Item_LT);

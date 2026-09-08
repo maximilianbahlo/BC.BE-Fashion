@@ -69,10 +69,10 @@ codeunit 5079274 "Item Fast Entry Mgt"
         if this.TryTestField(FieldRef) then
             exit;
 
-        ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-        ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-        ErrorInfo.Title := StrSubstNo(FieldNotFilledErr, RecordRef.Caption());
-        ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
+        ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
+        ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+        ErrorInfo.Title(StrSubstNo(FieldNotFilledErr, RecordRef.Caption()));
+        ErrorInfo.Message(StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption()));
         ActionCaption := StrSubstNo(ActionCaptionErr, RecordRef.Caption());
         ErrorInfo.AddAction(ActionCaption, Codeunit::"Item Fast Entry Mgt", 'OpenItemFastEntrySetup');
         Error(ErrorInfo);
@@ -378,8 +378,8 @@ codeunit 5079274 "Item Fast Entry Mgt"
 
         Clear(BETFNColours);
         BETFNColours.SetTableView(BETFNColour);
-        BETFNColours.LookupMode := true;
-        BETFNColours.Editable := false;
+        BETFNColours.LookupMode(true);
+        BETFNColours.Editable(false);
 
         if not (BETFNColours.RunModal() in [Action::LookupOK, Action::OK]) then
             exit(false);
@@ -649,7 +649,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
         BETFNCreateItemsFromOrder.SetCalledFromEDI(true);   // use this flag to skip price creation and item no. validation
         BETFNCreateItemsFromOrder.CreateItemFromOrderLine(TempPurchaseLine);
 
-        Item.ReadIsolation := IsolationLevel::UpdLock;
+        Item.ReadIsolation(IsolationLevel::UpdLock);
         Item.Get(TempPurchaseLine."No.");   // must exist
 
         ModifyItem := false;
@@ -770,7 +770,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
         BETFNSizeRunsAssigned.Reset();
         BETFNSizeRunsAssigned.SetRange("Item No.", ItemNo);
         BETFNSizeRunsAssigned.SetRange("Size Run", ItemFastEntryColour."Size Run");
-        BETFNSizeRunsAssigned.ReadIsolation := IsolationLevel::UpdLock;
+        BETFNSizeRunsAssigned.ReadIsolation(IsolationLevel::UpdLock);
 
         if BETFNSizeRunsAssigned.FindFirst() then begin
             if ItemFastEntryColour."Size Run Sorting Key" <> BETFNSizeRunsAssigned."Size Run Group Sequence" then begin
@@ -824,7 +824,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
 
         VariantCode := BETFNCreateVrntsAndMore.CreateNewVariant(ItemNo, ItemFastEntryVariant."Colour Code", ItemFastEntryVariant."Size Run", ItemFastEntryVariant.Size);
 
-        ItemVariant.ReadIsolation := IsolationLevel::UpdLock;
+        ItemVariant.ReadIsolation(IsolationLevel::UpdLock);
         ItemVariant.Get(ItemNo, VariantCode); // must exist
 
         ModifyItemVariant := false;
@@ -1337,7 +1337,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
                 if FashionDimensionCodes[idx] = BETFNFashionDefaultDim."Dimension Code" then begin
                     FieldRef := RecordRef.Field(PurchaseLine.FieldNo("BET FN FDim1") + idx - 1);
 
-                    FieldRef.Value := BETFNFashionDefaultDim."Dimension Value Code";
+                    FieldRef.Value(BETFNFashionDefaultDim."Dimension Value Code");
 
                     break;
                 end;
@@ -1397,7 +1397,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
         this.OnSetFilterOnItemTemplate(ItemFastEntryItem, ItemTempl, SaveFields);
 
         Clear(ItemTemplList);
-        ItemTemplList.LookupMode := true;
+        ItemTemplList.LookupMode(true);
         ItemTemplList.SetTableView(ItemTempl);
 
         if not (ItemTemplList.RunModal() in [Action::LookupOK, Action::OK]) then

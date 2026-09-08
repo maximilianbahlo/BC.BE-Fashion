@@ -87,7 +87,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                 repeat
                     Counter := Counter + 1;
                     FRSize_L := RRSize_L.Field(199 + Counter);
-                    FRSize_L.Value := Format(SizesAssigned_LT.Size);
+                    FRSize_L.Value(Format(SizesAssigned_LT.Size));
                 until SizesAssigned_LT.Next() = 0;
 
                 RRSize_L.Modify();
@@ -141,9 +141,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                         FR_L := RR_L.Field(199 + Counter);
 
                         if PurchaseLine2_LT."Outstanding Quantity" <> 0 then
-                            FR_L.Value := Format(PurchaseLine2_LT."Outstanding Quantity")
-                        else
-                            FR_L.Value := '';
+                            FR_L.Value(Format(PurchaseLine2_LT."Outstanding Quantity")) else
+                            FR_L.Value('');
                     until SizesAssigned_LT.Next() = 0;
 
                     RR_L.Modify();
@@ -172,16 +171,14 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                         FRReceipt_L := RRReceipt_L.Field(199 + Counter);
 
                         if WhseReceiptLine_LT."Qty. to Receive" <> 0 then
-                            FR_L.Value := Format(WhseReceiptLine_LT."Qty. to Receive")
-                        else
-                            FR_L.Value := '';
+                            FR_L.Value(Format(WhseReceiptLine_LT."Qty. to Receive")) else
+                            FR_L.Value('');
                         // Increment Matrix Receipt Line
                         if not Evaluate(DecTemp_L, Format(FRReceipt_L.Value())) then
                             DecTemp_L := 0;
                         if (DecTemp_L + WhseReceiptLine_LT."Qty. to Receive") <> 0 then
-                            FRReceipt_L.Value := Format(DecTemp_L + WhseReceiptLine_LT."Qty. to Receive")
-                        else
-                            FRReceipt_L.Value := '';
+                            FRReceipt_L.Value(Format(DecTemp_L + WhseReceiptLine_LT."Qty. to Receive")) else
+                            FRReceipt_L.Value('');
                     until SizesAssigned_LT.Next() = 0;
 
                     RR_L.Modify();
@@ -353,9 +350,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                         DecTemp_L := DecTemp_L - DecQty_L;
 
                         if DecTemp_L <> 0 then
-                            FR_L.Value := Format(DecTemp_L)
-                        else
-                            FR_L.Value := '';
+                            FR_L.Value(Format(DecTemp_L)) else
+                            FR_L.Value('');
 
                         RR_L.Modify();
 
@@ -380,9 +376,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         FR_L := RR_L.Field(FieldNo_L);
 
         if DecQty_L <> 0 then
-            FR_L.Value := Format(DecQty_L)
-        else
-            FR_L.Value := '';
+            FR_L.Value(Format(DecQty_L)) else
+            FR_L.Value('');
 
         RR_L.Modify();
         RR_L.Close();
@@ -424,7 +419,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                     repeat
                         // Schleife über Größenfelder
                         FR_L := RR_L.Field(FieldTab_R_L."No.");
-                        FR_L.Value := Format('');
+                        FR_L.Value(Format(''));
                     until FieldTab_R_L.Next() = 0;
 
                 FieldTab_R_L.SetFilter(FieldName, 'Total*');
@@ -433,7 +428,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                     repeat
                         // Schleife über Summenfelder
                         FR_L := RR_L.Field(FieldTab_R_L."No.");
-                        FR_L.Value := 0;
+                        FR_L.Value(0);
                     until FieldTab_R_L.Next() = 0;
 
                 RR_L.Modify();
@@ -534,14 +529,12 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 
                 // Speicherung Mengen
                 if DecOut_L <> 0 then
-                    FROut_L.Value := Format(DecOut_L)
-                else
-                    FROut_L.Value := '';
+                    FROut_L.Value(Format(DecOut_L)) else
+                    FROut_L.Value('');
 
                 if DecToReceive_L <> 0 then
-                    FRToReceive_L.Value := Format(DecToReceive_L)
-                else
-                    FRToReceive_L.Value := '';
+                    FRToReceive_L.Value(Format(DecToReceive_L)) else
+                    FRToReceive_L.Value('');
 
             until FieldTab_R_L.Next() = 0;
 
@@ -649,14 +642,12 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 
                             // Speicherung Mengen
                             if DecOut_L <> 0 then
-                                FROut_L.Value := Format(DecOut_L)
-                            else
-                                FROut_L.Value := '';
+                                FROut_L.Value(Format(DecOut_L)) else
+                                FROut_L.Value('');
 
                             if DecToReceive_L <> 0 then
-                                FRToReceive_L.Value := Format(DecToReceive_L)
-                            else
-                                FRToReceive_L.Value := '';
+                                FRToReceive_L.Value(Format(DecToReceive_L)) else
+                                FRToReceive_L.Value('');
 
                         until FieldTab_LT.Next() = 0;
 
@@ -721,7 +712,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         if FieldTab_LT.Find('-') then
             repeat
                 FROut_L := RROut_L.Field(FieldTab_LT."No.");
-                FROut_L.Value := Format('');
+                FROut_L.Value(Format(''));
                 RROut_L.Modify();
             until FieldTab_LT.Next() = 0;
 
@@ -771,13 +762,11 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                             // Speicherung Mengen
                             DecOut_L := DecOut_L + DecOrder_L;
                             if DecOut_L <> 0 then
-                                FROut_L.Value := Format(DecOut_L)
-                            else
-                                FROut_L.Value := '';
+                                FROut_L.Value(Format(DecOut_L)) else
+                                FROut_L.Value('');
                             if DecOrder_L <> 0 then
-                                FRToReceive_L.Value := Format(DecOrder_L)
-                            else
-                                FRToReceive_L.Value := '';
+                                FRToReceive_L.Value(Format(DecOrder_L)) else
+                                FRToReceive_L.Value('');
                         until FieldTab_LT.Next() = 0;
 
                     // Speicherung Records
@@ -920,7 +909,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         // letzte Receiptline LineNo holen
         WhseReceiptLine_LT.Reset();
         WhseReceiptLine_LT.SetRange("No.", WhseReceiptLine_PT."No.");
-        WhseReceiptLine_LT.ReadIsolation := WhseReceiptLine_PT.ReadIsolation::UpdLock;
+        WhseReceiptLine_LT.ReadIsolation(WhseReceiptLine_PT.ReadIsolation::UpdLock);
 
         if WhseReceiptLine_LT.FindLast() then
             LineNo_L := WhseReceiptLine_LT."Line No."
@@ -1081,7 +1070,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange(PurchaseLine_LT."Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange(PurchaseLine_LT."Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+        PurchaseLine_LT.ReadIsolation(PurchaseLine_LT.ReadIsolation::UpdLock);
 
         if PurchaseLine_LT.FindLast() then
             LastNo_L := PurchaseLine_LT."Line No."

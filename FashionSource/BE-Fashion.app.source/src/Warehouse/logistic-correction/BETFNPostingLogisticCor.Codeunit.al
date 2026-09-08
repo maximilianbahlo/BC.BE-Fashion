@@ -48,10 +48,10 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             CallAdjustment(LogisticCorrectionHeader);
 
         if not UserSetup.Get(UserId()) or not UserSetup."BET FN Allowance Post Log Cor" then begin
-            ErrorInfo.Title := MissingSetupLbl;
-            ErrorInfo.Message := StrSubstNo(NoPermissionToPostErr, UserId());
-            ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
-            ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+            ErrorInfo.Title(MissingSetupLbl);
+            ErrorInfo.Message(StrSubstNo(NoPermissionToPostErr, UserId()));
+            ErrorInfo.DetailedMessage(ErrorInfo.Callstack());
+            ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
             ErrorInfo.PageNo(PageManagement.GetPageID(UserSetup));
             ErrorInfo.FieldNo(UserSetup.FieldNo("BET FN Allowance Post Log Cor"));
             ErrorInfo.RecordId(UserSetup.RecordId());

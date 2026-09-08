@@ -206,7 +206,7 @@ page 5138640 "BET FN Planning Document"
                                     if RecRefTemplate_L.FieldExist(i_L) and RecRefDoc_L.FieldExist(i_L) then begin
                                         FieldRefTemplate_L := RecRefTemplate_L.Field(i_L);
                                         FieldRefDoc_L := RecRefDoc_L.Field(i_L);
-                                        FieldRefDoc_L.Value := FieldRefTemplate_L.Value();
+                                        FieldRefDoc_L.Value(FieldRefTemplate_L.Value());
                                     end;
                                 RecRefDoc_L.Modify();
                             end;

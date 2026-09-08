@@ -501,7 +501,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TransferLine_LT.SetRange("Document No.", MatrixBuffer_PT."Source No.");
         TransferLine_LT.SetRange("Item No.", MatrixBuffer_PT."Item No.");
         TransferLine_LT.SetRange("Variant Code", VariantCode_P);
-        TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
+        TransferLine_LT.ReadIsolation(TransferLine_LT.ReadIsolation::UpdLock);
 
         if TransferLine_LT.FindFirst() then begin
             if Quantity_P <> 0 then begin
@@ -903,7 +903,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             PurchaseLine_LT.SetRange("BET FN Colour", MatrixBuffer_PT.Colour);
             if PurchaseLine_LT.FindFirst() then begin
                 FieldRef_LFR := RecRefQuantity_LTR.Field(MatrixBuffer_PT.FieldNo("Lot Quantity"));
-                FieldRef_LFR.Value := PurchaseLine_LT."BET FN Lot Quantity";
+                FieldRef_LFR.Value(PurchaseLine_LT."BET FN Lot Quantity");
                 HasChanged_L := true;
             end;
         end;
@@ -1224,7 +1224,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     PurchaseLine_LT.DeleteAll(true);
                 end else begin
                     PurchaseLine_LT.SetRange("Quantity Received");
-                    PurchaseLine_LT.ReadIsolation := PurchaseLine_LT.ReadIsolation::UpdLock;
+                    PurchaseLine_LT.ReadIsolation(PurchaseLine_LT.ReadIsolation::UpdLock);
                     PurchaseLine_LT.FindFirst();
 
                     SavePrice_P := PurchaseLine_LT."Direct Unit Cost";
@@ -2250,7 +2250,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         DecimalBuffer_L: Decimal;
         Index_L: Integer;
     begin
-        SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
+        SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
 
         if SalesLine_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.", SalesLine_PT."Line No.") and
          (not DefaultItemHasNoItemVariant(SalesLine_LT."No.")) and (SalesLine_LT."Variant Code" = '') then
@@ -2419,7 +2419,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     SalesLine_LT.DeleteAll(true);
                 end else begin
                     SalesLine_LT.SetRange("Quantity Shipped");
-                    SalesLine_LT.ReadIsolation := SalesLine_LT.ReadIsolation::UpdLock;
+                    SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
                     SalesLine_LT.FindFirst();
 
                     SavePrice_P := SalesLine_LT."Unit Price";
@@ -3600,18 +3600,16 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
                                     FieldRef_LFR := MatrixQtyRecRef_LRR.Field(i);
                                     if Qty_L = 0 then
-                                        FieldRef_LFR.Value := ''
-                                    else
-                                        FieldRef_LFR.Value := Format(Qty_L);
+                                        FieldRef_LFR.Value('') else
+                                        FieldRef_LFR.Value(Format(Qty_L));
 
                                     FieldRef_LFR := MatrixQtyRecRef_LRR.Field(MatrixBufferTemp_PT.FieldNo("Lot Quantity"));
                                     if CurrMatrixBuffer_LT."Lot Quantity" <> 0 then
-                                        FieldRef_LFR.Value := CurrMatrixBuffer_LT."Lot Quantity"
-                                    else
-                                        FieldRef_LFR.Value := 0;
+                                        FieldRef_LFR.Value(CurrMatrixBuffer_LT."Lot Quantity") else
+                                        FieldRef_LFR.Value(0);
 
                                     FieldRef_LFR := MatrixQtyRecRef_LRR.Field(MatrixBufferTemp_PT.FieldNo("Line Modified"));
-                                    FieldRef_LFR.Value := true;
+                                    FieldRef_LFR.Value(true);
                                     MatrixQtyRecRef_LRR.Modify();
                                     MatrixQtyRecRef_LRR.SetTable(MatrixBufferTemp_PT);
 

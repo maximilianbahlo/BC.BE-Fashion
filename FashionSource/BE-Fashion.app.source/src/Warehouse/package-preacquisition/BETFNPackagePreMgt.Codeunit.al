@@ -426,7 +426,7 @@
 
         if PurchaseLine."BET FN Lot Code" = '' then begin
             BETFNPackagePreacquUnit.Reset();
-            BETFNPackagePreacquUnit.ReadIsolation := BETFNPackagePreacquUnit.ReadIsolation::UpdLock;
+            BETFNPackagePreacquUnit.ReadIsolation(BETFNPackagePreacquUnit.ReadIsolation::UpdLock);
 
             if not BETFNPackagePreacquUnit.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size") then begin
                 BETFNPackagePreacquUnit.Init();
@@ -444,7 +444,7 @@
             end;
         end else begin
             BETFNPackagePreacquLot.Reset();
-            BETFNPackagePreacquLot.ReadIsolation := BETFNPackagePreacquLot.ReadIsolation::UpdLock;
+            BETFNPackagePreacquLot.ReadIsolation(BETFNPackagePreacquLot.ReadIsolation::UpdLock);
 
             if not BETFNPackagePreacquLot.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Lot Code") then begin
                 BETFNPackagePreacquLot.Init();

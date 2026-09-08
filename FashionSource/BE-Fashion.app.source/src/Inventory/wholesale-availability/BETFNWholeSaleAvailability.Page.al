@@ -58,7 +58,7 @@ page 5079307 "BET FN Whole Sale Availability"
                     var
                         ItemList: Page "Item List";
                     begin
-                        ItemList.LookupMode := true;
+                        ItemList.LookupMode(true);
                         if ItemList.RunModal() = Action::LookupOK then
                             Text := ItemList.GetSelectionFilter()
                         else

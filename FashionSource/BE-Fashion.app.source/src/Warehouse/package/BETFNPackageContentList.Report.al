@@ -613,7 +613,7 @@ report 5079414 "BET FN Package Content List"
                 WhsShipHeader_GT.Get("Shipment No.");
 
                 if Customer_GT.Get(WhsShipHeader_GT."BET FN Destination No") then
-                    CurrReport.Language := Language_LC.GetLanguageIdOrDefault(Customer_GT."Language Code");
+                    CurrReport.Language(Language_LC.GetLanguageIdOrDefault(Customer_GT."Language Code"));
 
                 Clear(ShipToAddr);
                 Clear(FormatAddr_LC);

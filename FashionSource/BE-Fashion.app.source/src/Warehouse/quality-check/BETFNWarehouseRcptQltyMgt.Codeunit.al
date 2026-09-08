@@ -233,7 +233,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
         TransferAlreadyReleasedErr: Label 'Transfer is released already.';
     begin
-        QualityCheckHeader_LT.ReadIsolation := QualityCheckHeader_LT.ReadIsolation::UpdLock;
+        QualityCheckHeader_LT.ReadIsolation(QualityCheckHeader_LT.ReadIsolation::UpdLock);
         QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
         if QualityCheckHeader_LT."QM Released (Yes/No)" then
             Error(TransferAlreadyReleasedErr);
@@ -280,7 +280,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
     begin
-        QualityCheckHeader_LT.ReadIsolation := QualityCheckHeader_LT.ReadIsolation::UpdLock;
+        QualityCheckHeader_LT.ReadIsolation(QualityCheckHeader_LT.ReadIsolation::UpdLock);
         QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
 
         QualityCheckHeader_LT."QM Released (Yes/No)" := false;
@@ -419,10 +419,10 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                 ToLocation.Get(ToLocation_P);
                 if ToLocation."Require Receive" then
                     if TransferHeader_PT."In-Transit Code" = '' then begin
-                        ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-                        ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-                        ErrorInfo.Title := NoTransferRouteTitleErr;
-                        ErrorInfo.Message := StrSubstNo(NoTransferRouteErr, QualityCheckLine_LT."QM Location Code", ToLocation_P);
+                        ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
+                        ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+                        ErrorInfo.Title(NoTransferRouteTitleErr);
+                        ErrorInfo.Message(StrSubstNo(NoTransferRouteErr, QualityCheckLine_LT."QM Location Code", ToLocation_P));
                         ErrorInfo.AddAction(TransferRoute.TableCaption(), Codeunit::"BET FN Transfer Header Funcs", 'OpenTransferRoutes');
                         Error(ErrorInfo);
                     end;
@@ -431,7 +431,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             end;
 
             TransferLine_LT.Reset();
-            TransferLine_LT.ReadIsolation := TransferLine_LT.ReadIsolation::UpdLock;
+            TransferLine_LT.ReadIsolation(TransferLine_LT.ReadIsolation::UpdLock);
             TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
 
             if TransferLine_LT.FindLast() then
@@ -459,7 +459,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                 end;
             until QualityCheckLine_LT.Next() = 0;
 
-            QualityCheckHeader_LT.ReadIsolation := QualityCheckHeader_LT.ReadIsolation::UpdLock;
+            QualityCheckHeader_LT.ReadIsolation(QualityCheckHeader_LT.ReadIsolation::UpdLock);
             QualityCheckHeader_LT.Get(QualityCheckHeader_PT."No.");
             QualityCheckHeader_LT."Transfer Order QM Qty. Created" := true;
             QualityCheckHeader_LT.Modify();

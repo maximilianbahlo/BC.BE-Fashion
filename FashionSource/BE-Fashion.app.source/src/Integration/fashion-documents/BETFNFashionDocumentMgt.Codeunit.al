@@ -58,8 +58,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
-            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption());
-            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Message(StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption()));
+            MyNotification.Scope(NotificationScope::LocalScope);
             MyNotification.Send();
         end
         else begin
@@ -76,8 +76,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
-            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption());
-            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Message(StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption()));
+            MyNotification.Scope(NotificationScope::LocalScope);
             MyNotification.Send();
         end
         else begin
@@ -216,7 +216,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocuments.SetSourceRef(RecordRef);
         BETFNFashionDocuments.ManageColumns(RecordRef);
         BETFNFashionDocuments.EditFashionDocuments(RecordRef);
-        BETFNFashionDocuments.Editable := false;
+        BETFNFashionDocuments.Editable(false);
         BETFNFashionDocuments.Run();
     end;
 
@@ -766,7 +766,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
     begin
         BETFNFashionDocument.TestField("Source Table", Database::"BET FN Colours Assigned");
-        BETFNColoursAssigned.ReadIsolation := BETFNColoursAssigned.ReadIsolation::UpdLock;
+        BETFNColoursAssigned.ReadIsolation(BETFNColoursAssigned.ReadIsolation::UpdLock);
         BETFNColoursAssigned.GetBySystemId(BETFNFashionDocument."Source SystemId");
 
         if not IsNullGuid(BETFNColoursAssigned."Picture (Media)".MediaId()) then begin

@@ -841,7 +841,7 @@ page 5407685 "BET FN Scan Check Brick"
         ScanCheckHeader_GT := ScanCheckHeader_PT;
         SetGlobals(ScanCheckHeader_PT);
         UpdateSubFilter(ScanCheckHeader_PT."Source Type");
-        CurrPage.Caption := SourceTable_G + ' ' + ScanCheckHeader_PT."Source No.";
+        CurrPage.Caption(SourceTable_G + ' ' + ScanCheckHeader_PT."Source No.");
         Rec.FilterGroup(2);
         Rec.SetRange("Document No.", ScanCheckHeader_GT."Document No.");
         Rec.FilterGroup(0);

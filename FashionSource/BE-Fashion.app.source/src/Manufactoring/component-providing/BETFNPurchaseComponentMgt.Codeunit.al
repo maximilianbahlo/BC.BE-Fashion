@@ -786,7 +786,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if AskConfirm then begin
             Clear(BETFNPurchCompDialog);
             BETFNPurchCompDialog.SetQuantity(TotalOriginalComponentQty);
-            BETFNPurchCompDialog.LookupMode := true;
+            BETFNPurchCompDialog.LookupMode(true);
             BETFNPurchCompDialog.Caption(DialogPageLbl);
             if BETFNPurchCompDialog.RunModal() <> Action::LookupOK then
                 Error(CanceledByUserErr);

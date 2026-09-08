@@ -2088,7 +2088,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
             begin
                 TestField(Status, Status::Released);
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 FormatAddressFields("Sales Header");
                 FormatDocumentFields("Sales Header");
                 // if RespCenter.Get("Responsibility Center") then begin

@@ -80,7 +80,7 @@ codeunit 5079258 "BET FN Price Notification Mgt"
         TempBETFNPriceNotifBuffer.SetRange("Line Type", TempBETFNPriceNotifBuffer."Line Type"::Item);
         if TempBETFNPriceNotifBuffer.FindSet(true) then
             repeat
-                BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
+                BETFNPriceNotifEntry.ReadIsolation(BETFNPriceNotifEntry.ReadIsolation::UpdLock);
                 BETFNPriceNotifEntry.Get(TempBETFNPriceNotifBuffer."Source Entry No.");
                 BETFNPriceNotifEntry.Status := Status;
                 BETFNPriceNotifEntry.Modify();
@@ -91,7 +91,7 @@ codeunit 5079258 "BET FN Price Notification Mgt"
     var
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
     begin
-        BETFNPriceNotifEntry.ReadIsolation := BETFNPriceNotifEntry.ReadIsolation::UpdLock;
+        BETFNPriceNotifEntry.ReadIsolation(BETFNPriceNotifEntry.ReadIsolation::UpdLock);
         if BETFNPriceNotifEntry.Get(TempBETFNPriceNotifBuffer."Source Entry No.") then begin
             BETFNPriceNotifEntry.Status := Status;
             BETFNPriceNotifEntry.Modify();

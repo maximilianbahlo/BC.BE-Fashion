@@ -333,7 +333,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         if (Tmp1 mod 1 = 0)
           and ("Line Type" = "Line Type"::Admeasurement)
         then
-            Fieldref.Value := Format(Tmp1, 0, '<Precision,1:1><Standard Format,0>');
+            Fieldref.Value(Format(Tmp1, 0, '<Precision,1:1><Standard Format,0>'));
         RecordRef.Modify();
 
         Get("Document No.", "Line Type", "Line No.");
@@ -388,7 +388,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
                     xSizeValue := 0;
 
                 SizeValue := RefValue - xRefValue + xSizeValue;
-                FieldRef.Value := Format(SizeValue, 0, '<Precision,1:1><Standard Format,0>');
+                FieldRef.Value(Format(SizeValue, 0, '<Precision,1:1><Standard Format,0>'));
             end;
         end;
         RecordRef2.Modify();

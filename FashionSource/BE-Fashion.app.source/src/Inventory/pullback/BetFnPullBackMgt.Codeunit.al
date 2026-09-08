@@ -776,10 +776,10 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if TransferRoute.Get(FromLocationCode, ToLocationCode) then
             TransitLocationCode := TransferRoute."In-Transit Code"
         else begin
-            ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-            ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-            ErrorInfo.Title := NoTransferRouteTitleErr;
-            ErrorInfo.Message := StrSubstNo(NoTransferRouteErr, FromLocationCode, ToLocationCode);
+            ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
+            ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+            ErrorInfo.Title(NoTransferRouteTitleErr);
+            ErrorInfo.Message(StrSubstNo(NoTransferRouteErr, FromLocationCode, ToLocationCode));
             ErrorInfo.AddAction(TransferRoute.TableCaption(), Codeunit::"BET FN Transfer Header Funcs", 'OpenTransferRoutes');
             Error(ErrorInfo);
         end;
@@ -1245,7 +1245,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         BETFNPullBackScanRequest.SetCurrentKey("Document No.");
         BETFNPullBackScanRequest.SetRange("Document No.", PurchaseHeader."BET FN Source No");
         BETFNPullBackScanRequest.SetRange("From Location Code", PurchaseHeader."Location Code");
-        BETFNPullBackScanRequest.ReadIsolation := BETFNPullBackScanRequest.ReadIsolation::UpdLock;
+        BETFNPullBackScanRequest.ReadIsolation(BETFNPullBackScanRequest.ReadIsolation::UpdLock);
 
         if BETFNPullBackScanRequest.FindFirst() then
             FinishScan(BETFNPullBackScanRequest, false)
@@ -1268,7 +1268,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         BETFNPullBackScanRequest.Reset();
         BETFNPullBackScanRequest.SetRange("Document No.", TransferHeader."BET FN Source No");
         BETFNPullBackScanRequest.SetRange("From Location Code", TransferHeader."Transfer-from Code");
-        BETFNPullBackScanRequest.ReadIsolation := BETFNPullBackScanRequest.ReadIsolation::UpdLock;
+        BETFNPullBackScanRequest.ReadIsolation(BETFNPullBackScanRequest.ReadIsolation::UpdLock);
 
         if BETFNPullBackScanRequest.FindFirst() then begin
             TransferHeader.TestField("Transfer-from Code", BETFNPullBackScanRequest."From Location Code");

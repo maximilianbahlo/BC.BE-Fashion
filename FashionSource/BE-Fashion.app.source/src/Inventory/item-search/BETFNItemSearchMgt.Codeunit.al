@@ -659,7 +659,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         MyNotification: Notification;
         DocCreatedMsg: Label '%1 %2 has been created.', Comment = '%1 %2';
     begin
-        MyNotification.Message := StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo);
+        MyNotification.Message(StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo));
         MyNotification.Send();
     end;
 

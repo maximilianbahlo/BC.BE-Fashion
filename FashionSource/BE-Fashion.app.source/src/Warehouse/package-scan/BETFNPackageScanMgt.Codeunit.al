@@ -96,7 +96,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
 
             BETFNPackageScanLine.SetRange("Package No.");
 
-            BETFNPackageScanLine.ReadIsolation := BETFNPackageScanLine.ReadIsolation::UpdLock;
+            BETFNPackageScanLine.ReadIsolation(BETFNPackageScanLine.ReadIsolation::UpdLock);
 
             if BETFNPackageScanLine.FindLast() then
                 NextLineNo := BETFNPackageScanLine."Line No." + 10000
@@ -210,7 +210,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
 
             BETFNPackageScanLine.SetRange("External Document No.");
 
-            BETFNPackageScanLine.ReadIsolation := BETFNPackageScanLine.ReadIsolation::UpdLock;
+            BETFNPackageScanLine.ReadIsolation(BETFNPackageScanLine.ReadIsolation::UpdLock);
 
             if BETFNPackageScanLine.FindLast() then
                 NextLineNo := BETFNPackageScanLine."Line No." + 10000

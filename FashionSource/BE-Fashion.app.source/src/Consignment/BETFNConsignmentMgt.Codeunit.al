@@ -455,7 +455,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         if BETFNConsignmentInvoiceEnt.FindSet(true) then
             repeat
-                ItemLedgerEntry.ReadIsolation := ItemLedgerEntry.ReadIsolation::UpdLock;
+                ItemLedgerEntry.ReadIsolation(ItemLedgerEntry.ReadIsolation::UpdLock);
                 ItemLedgerEntry.Get(BETFNConsignmentInvoiceEnt."Item Ledger Entry No.");
 
                 if ItemLedgerEntry."BET FN Consignment Invoice Qty" <= BETFNConsignmentInvoiceEnt."Consigm. Invoice Qty." then
@@ -493,7 +493,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         if BETFNConsignmentInvoiceEnt.FindSet(true) then
             repeat
-                ItemLedgerEntry.ReadIsolation := ItemLedgerEntry.ReadIsolation::UpdLock;
+                ItemLedgerEntry.ReadIsolation(ItemLedgerEntry.ReadIsolation::UpdLock);
                 ItemLedgerEntry.Get(BETFNConsignmentInvoiceEnt."Item Ledger Entry No.");
 
                 if ItemLedgerEntry."BET FN Consignment Invoice Qty" <= BETFNConsignmentInvoiceEnt."Consigm. Invoice Qty." then
@@ -541,9 +541,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         if not (Vendor."BET FN Retail Consignment Type" in [Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
             if ThrowError_P then begin
-                ErrorText.Message := StrSubstNo(VendorTxt, Vendor."No.", Vendor.Name, Vendor.FieldCaption("BET FN Retail Consignment Type"),
+                ErrorText.Message(StrSubstNo(VendorTxt, Vendor."No.", Vendor.Name, Vendor.FieldCaption("BET FN Retail Consignment Type"),
                 Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
-                Vendor."BET FN Retail Consignment Type");
+                Vendor."BET FN Retail Consignment Type"));
                 Error(ErrorText);
             end;
 
@@ -898,7 +898,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ToDate := CalcDate('<CM>', WorkDate());
         FilterString := Format(FromDate) + '..' + Format(ToDate);
         FilterPageBuilder.AddField(FilterPageCaptionLbl, TempEDIExportEntry_LTT."Posting Date", FilterString);
-        FilterPageBuilder.PageCaption := PageCaptionLbl;
+        FilterPageBuilder.PageCaption(PageCaptionLbl);
         if FilterPageBuilder.RunModal() then begin
             TempEDIExportEntry_LTT.Reset();
             TempEDIExportEntry_LTT.SetView(FilterPageBuilder.GetView(FilterPageCaptionLbl));
@@ -1053,7 +1053,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             repeat
                 BETFNDialogMgt.UpdateDialog(20);
 
-                BETFNEDIExportEntry3.ReadIsolation := BETFNEDIExportEntry3.ReadIsolation::UpdLock;
+                BETFNEDIExportEntry3.ReadIsolation(BETFNEDIExportEntry3.ReadIsolation::UpdLock);
                 BETFNEDIExportEntry3.Get(TempBETFNEDIExportEntry."Entry No.");    // must exist
                 this.RecalcGrossSalesPrice(BETFNEDIExportEntry3);
                 TempBETFNEDIExportEntry := BETFNEDIExportEntry3; // RecalcGrossSalesPrice may change the record
@@ -1469,7 +1469,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", TempPurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", TempPurchaseHeader."No.");
-        PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+        PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
 
         if PurchaseLine.FindLast() then
             NextLineNo := PurchaseLine."Line No." + 10000
@@ -1525,7 +1525,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             PurchaseLine.Reset();
             PurchaseLine.SetRange("Document Type", TempPurchaseHeader."Document Type");
             PurchaseLine.SetRange("Document No.", TempPurchaseHeader."No.");
-            PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+            PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
 
             if PurchaseLine.FindLast() then
                 NextLineNo := PurchaseLine."Line No." + 10000
@@ -1727,7 +1727,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     begin
         // EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung
         if (PurchRcptLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry") then begin
-            EDIExportEntry_LT.ReadIsolation := EDIExportEntry_LT.ReadIsolation::UpdLock;
+            EDIExportEntry_LT.ReadIsolation(EDIExportEntry_LT.ReadIsolation::UpdLock);
 
             if EDIExportEntry_LT.Get(PurchRcptLine_PT."BET FN Source Entry No") then
                 if EDIExportEntry_LT."Create Purch. Diff. Order" then begin
@@ -2013,7 +2013,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             PurchaseLine.Reset();
             PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
             PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-            PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+            PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
 
             if PurchaseLine.FindLast() then
                 LineNo := PurchaseLine."Line No." + 10000
@@ -2129,7 +2129,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             PurchaseLine.Reset();
             PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
             PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-            PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+            PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
 
             if PurchaseLine.FindLast() then
                 LineNo := PurchaseLine."Line No." + 10000

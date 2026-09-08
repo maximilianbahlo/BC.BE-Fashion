@@ -1009,7 +1009,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     Clear(Vendor_GT);
                 "Language Code" := Vendor_GT."Language Code";
 
-                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+                CurrReport.Language(Language_LC.GetLanguageIdOrDefault("Language Code"));
                 CompanyInfo.Get();
                 if PrintLogo_G then
                     CompanyInfo.CalcFields(Picture);

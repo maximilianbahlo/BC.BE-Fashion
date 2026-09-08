@@ -229,7 +229,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                 INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
                                 INDESADVLineSearch_LT.Reset();
                                 INDESADVLineSearch_LT.SetRange("Document No.", INDESADVHeader_LT."No.");
-                                INDESADVLineSearch_LT.ReadIsolation := INDESADVLineSearch_LT.ReadIsolation::UpdLock;
+                                INDESADVLineSearch_LT.ReadIsolation(INDESADVLineSearch_LT.ReadIsolation::UpdLock);
 
                                 if INDESADVLineSearch_LT.FindLast() then
                                     NextLineNo_L := INDESADVLineSearch_LT."Line No." + 10000
@@ -1196,7 +1196,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine2_LT.Reset();
         PurchaseLine2_LT.SetRange("Document Type", PurchaseLine2_LT."Document Type"::Order);
         PurchaseLine2_LT.SetRange("Document No.", INDESADVLine_PT."Purchase Order No. (int.)");
-        PurchaseLine2_LT.ReadIsolation := IsolationLevel::UpdLock;
+        PurchaseLine2_LT.ReadIsolation(IsolationLevel::UpdLock);
 
         if PurchaseLine2_LT.FindLast() then
             LineNo_L := PurchaseLine2_LT."Line No." + 10000
@@ -1466,7 +1466,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     begin
         // Zugehörige DESADV aktualisieren
         if (WarehouseReceiptHeader."BET FN Source Type" = Database::"BET FN IN DESADV Header") and (WarehouseReceiptHeader."BET FN Source No" <> '') then begin
-            INDESADVHeader_LT.ReadIsolation := INDESADVHeader_LT.ReadIsolation::UpdLock;
+            INDESADVHeader_LT.ReadIsolation(INDESADVHeader_LT.ReadIsolation::UpdLock);
 
             if INDESADVHeader_LT.Get(WarehouseReceiptHeader."BET FN Source No") then begin
                 INDESADVHeader_LT."Posted Document No." := WarehouseReceiptHeader."Last Receiving No.";

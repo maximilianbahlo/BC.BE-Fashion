@@ -329,7 +329,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if BETFNFashionSetup."Posted Advice Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Posted Advice Nos."));
 
-        BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
+        BETFNAdviceHeader.ReadIsolation(BETFNAdviceHeader.ReadIsolation::UpdLock);
         BETFNAdviceHeader.Get(AdviceHeaderNo);
         BETFNAdviceHeader.TestField("Target Location Code");
         BETFNAdviceHeader.TestField(Status, BETFNAdviceHeader.Status::Created);
@@ -474,7 +474,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if FinishAdviceAfterTransfer then
             FinishAdvice(BETFNAdviceHeader, true);
 
-        BETFNAdviceHeader.ReadIsolation := BETFNAdviceHeader.ReadIsolation::UpdLock;
+        BETFNAdviceHeader.ReadIsolation(BETFNAdviceHeader.ReadIsolation::UpdLock);
 
         if BETFNAdviceHeader.Get(BETFNAdviceHeader."No.") then
             if BETFNAdviceHeader."No." <> '' then begin
@@ -1465,7 +1465,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if WarehouseReceiptHeader."BET FN Create Advice" = false then begin
             Location.Get(WarehouseReceiptHeader."Location Code");
             if Location."BET FN Advice Def Target Loc" <> '' then begin
-                MyNotification.Message := StrSubstNo(AdviceLocationMsg, Location."BET FN Advice Def Target Loc", WarehouseReceiptHeader."Location Code");
+                MyNotification.Message(StrSubstNo(AdviceLocationMsg, Location."BET FN Advice Def Target Loc", WarehouseReceiptHeader."Location Code"));
                 MyNotification.Send();
             end;
         end;

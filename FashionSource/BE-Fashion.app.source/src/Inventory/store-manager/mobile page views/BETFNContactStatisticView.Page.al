@@ -173,7 +173,7 @@ page 5407567 "BET FN Contact Statistic View"
 
         ContactTable.Get(Contact);
         PageCaptionG := ContactTable.Name + ' - ' + PageCaptionG;
-        CurrPage.Caption := PageCaptionG;
+        CurrPage.Caption(PageCaptionG);
     end;
 }
 

@@ -432,8 +432,8 @@ page 5232668 "BET FN Mobile Storemngr Activs"
     var
         MyNotification: Notification;
     begin
-        MyNotification.Message := StrSubstNo(NotificationMsg);
-        MyNotification.Scope := NotificationScope::LocalScope;
+        MyNotification.Message(StrSubstNo(NotificationMsg));
+        MyNotification.Scope(NotificationScope::LocalScope);
         MyNotification.Send();
     end;
 }

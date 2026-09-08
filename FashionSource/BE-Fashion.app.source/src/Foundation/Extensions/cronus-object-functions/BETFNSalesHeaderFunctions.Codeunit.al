@@ -519,7 +519,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
             ErrInfo.DataClassification(DataClassification::CustomerContent);
             ErrInfo.ErrorType(ErrorType::Client);
             ErrInfo.Title(LineExistsLbl);
-            ErrInfo.Message := StrSubstNo(SalesLinesExistErr + CustomText_P, ChangedFieldName_P);
+            ErrInfo.Message(StrSubstNo(SalesLinesExistErr + CustomText_P, ChangedFieldName_P));
             Error(ErrInfo);
         end;
     end;
@@ -938,8 +938,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ShiptoAddress_LT.Reset();
         ShiptoAddress_LT.SetRange("Customer No.", Customer_PT."No.");
         if ShiptoAddress_LT.Find('-') and (ShiptoAddress_LT.Next() <> 0) then begin
-            MyNotification_L.Message := StrSubstNo(MultipleShippingAddressesExistMsg, Customer_PT."No.");
-            MyNotification_L.Scope := NotificationScope::LocalScope;
+            MyNotification_L.Message(StrSubstNo(MultipleShippingAddressesExistMsg, Customer_PT."No."));
+            MyNotification_L.Scope(NotificationScope::LocalScope);
             MyNotification_L.Send();
         end;
     end;

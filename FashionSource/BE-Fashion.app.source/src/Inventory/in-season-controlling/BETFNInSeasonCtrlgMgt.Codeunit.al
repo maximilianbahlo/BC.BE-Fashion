@@ -84,7 +84,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
                     if CreateFirstLastReceipt_L then begin
                         //Erstes WE-Datum
-                        FirstReceiptDate_LT.ReadIsolation := FirstReceiptDate_LT.ReadIsolation::UpdLock;
+                        FirstReceiptDate_LT.ReadIsolation(FirstReceiptDate_LT.ReadIsolation::UpdLock);
 
                         if not FirstReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
                             FirstReceiptDate_LT.Init();
@@ -102,7 +102,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         end;
 
                         //Letztes WE-Datum
-                        LastReceiptDate_LT.ReadIsolation := LastReceiptDate_LT.ReadIsolation::UpdLock;
+                        LastReceiptDate_LT.ReadIsolation(LastReceiptDate_LT.ReadIsolation::UpdLock);
 
                         if not LastReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
                             LastReceiptDate_LT.Init();
@@ -153,7 +153,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
         //In-Season Artikelverfolgung
         if ItemLedgerEntry.Quantity <> 0 then begin
-            BETFNInSeasonItemTrkg.ReadIsolation := BETFNInSeasonItemTrkg.ReadIsolation::UpdLock;
+            BETFNInSeasonItemTrkg.ReadIsolation(BETFNInSeasonItemTrkg.ReadIsolation::UpdLock);
 
             Clear(CurrentCalendarWeek);
             Clear(CurrentYear);

@@ -423,7 +423,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
             IdentificationCard_PT."Ident Numbers Type Enum"::"Group Ident":
                 PackageLine_LT.SetRange("Lot No.", IdentificationCard_PT."No.");
         end;
-        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+        PackageLine_LT.ReadIsolation(PackageLine_LT.ReadIsolation::UpdLock);
 
         if PackageLine_LT.FindFirst() then begin
             MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
@@ -502,7 +502,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WarehouseShipmentHeader.Get(BETFNPackageHeader."Shipment No.");
         BETFNPackageLine.Reset();
         BETFNPackageLine.SetRange("Document No.", BETFNPackageHeader."No.");
-        BETFNPackageLine.ReadIsolation := BETFNPackageLine.ReadIsolation::UpdLock;
+        BETFNPackageLine.ReadIsolation(BETFNPackageLine.ReadIsolation::UpdLock);
 
         if BETFNPackageLine.FindLast() then
             NextLineNo := BETFNPackageLine."Line No.";
@@ -544,7 +544,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+        PackageLine_LT.ReadIsolation(PackageLine_LT.ReadIsolation::UpdLock);
 
         if PackageLine_LT.FindLast() then
             NextLineNo_L := PackageLine_LT."Line No.";
@@ -594,7 +594,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         Item.Get(ItemReference."Item No.");
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
+        PackageLine_LT.ReadIsolation(PackageLine_LT.ReadIsolation::UpdLock);
 
         if PackageLine_LT.FindLast() then
             NextLineNo_L := PackageLine_LT."Line No.";
@@ -663,7 +663,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
             WhsShipHead_LT.Get(PackageLine_LT."Shipment No.");
             WhsShipHead_LT.TestField(WhsShipHead_LT.Status, WhsShipHead_LT.Status::Released);
 
-            WhsShipLine_LT.ReadIsolation := WhsShipLine_LT.ReadIsolation::UpdLock;
+            WhsShipLine_LT.ReadIsolation(WhsShipLine_LT.ReadIsolation::UpdLock);
             WhsShipLine_LT.Get(PackageLine_LT."Shipment No.", PackageLine_LT."Shipment Line No.");
             WhsShipLine_LT.Validate("Qty. to Ship", WhsShipLine_LT."Qty. to Ship" + PackageLine_LT.Quantity);
             WhsShipLine_LT.Modify();

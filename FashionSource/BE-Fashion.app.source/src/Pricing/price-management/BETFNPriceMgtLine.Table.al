@@ -376,8 +376,8 @@ table 5079252 "BET FN Price Mgt Line"
                     OnBeforeFindPriceMgtDetailLineOnValidatePerformReduction(Rec, PriceMgtDetailLine_LT);
 
                     if PriceMgtDetailLine_LT.FindFirst() then begin
-                        Notification_L.Message := StrSubstNo(ItemAlreadyRecordedMsg, "Item No.", PriceMgtDetailLine_LT."Document No.");
-                        Notification_L.Scope := NotificationScope::LocalScope;
+                        Notification_L.Message(StrSubstNo(ItemAlreadyRecordedMsg, "Item No.", PriceMgtDetailLine_LT."Document No."));
+                        Notification_L.Scope(NotificationScope::LocalScope);
                         Notification_L.Send();
                         "Perform Reduction" := false;
                         exit;

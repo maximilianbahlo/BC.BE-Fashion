@@ -363,8 +363,8 @@ page 5232565 "BET FN Edit Application Areas"
         IsSaasErr: Label 'Application area editing is not allowed in SaaS-Environments.';
     begin
         if EnvironmentInformation.IsSaaS() and (not EnvironmentInformation.IsSandbox()) then begin
-            MyNotification.Message := IsSaasErr;
-            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Message(IsSaasErr);
+            MyNotification.Scope(NotificationScope::LocalScope);
             MyNotification.Send();
 
             FieldsEditable := false;

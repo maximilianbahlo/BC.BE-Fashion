@@ -560,7 +560,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             exit;
 
         if tmp1 mod 1 = 0 then
-            FieldRef.Value := Format(tmp1, 0, '<Precision,1:1><Standard Format,0>');
+            FieldRef.Value(Format(tmp1, 0, '<Precision,1:1><Standard Format,0>'));
         RecordRef.Modify();
         Get("Document No.", "Line Type", "Line No.");
     end;
@@ -581,10 +581,9 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         RecordRef.GetTable(BETFNAdmeasProdDvlpmtLn);
         FieldRef := RecordRef.Field(CurrFieldNoParam + 100);
         if Evaluate(Value, ValueParam) then
-            FieldRef.Value := Round(BETFNAdmeasProdDvlpmtLn."Default Value" - Value, 0.00001)
-        else begin
+            FieldRef.Value(Round(BETFNAdmeasProdDvlpmtLn."Default Value" - Value, 0.00001)) else begin
             //FieldRef_L.Value := '';
-            FieldRef.Value := 0;
+            FieldRef.Value(0);
             RecordRef.SetTable(BETFNAdmeasProdDvlpmtLn);
         end;
     end;
