@@ -7,7 +7,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnAfterCopyItemJnlLineFromPurchRcpt, '', false, false)]
-    local procedure OnAfterCopyItemJnlLineFromPurchRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchRcptLine: Record "Purch. Rcpt. Line")
+    local procedure UndoPurchaseReceiptLine_OnAfterCopyItemJnlLineFromPurchRcpt(var ItemJournalLine: Record "Item Journal Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnBeforeNewPurchRcptLineInsert, '', false, false)]
-    local procedure OnBeforeNewPurchRcptLineInsert_FN(var NewPurchRcptLine: Record "Purch. Rcpt. Line"; OldPurchRcptLine: Record "Purch. Rcpt. Line")
+    local procedure UndoPurchaseReceiptLine_OnBeforeNewPurchRcptLineInsert(var NewPurchRcptLine: Record "Purch. Rcpt. Line"; OldPurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnAfterInsertNewReceiptLine, '', false, false)]
-    local procedure OnAfterInsertNewReceiptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound: Boolean; DocLineNo: Integer)
+    local procedure UndoPurchaseReceiptLine_OnAfterInsertNewReceiptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound: Boolean; DocLineNo: Integer)
     var
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
     begin
@@ -34,7 +34,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnAfterCode, '', false, false)]
-    local procedure OnAfterCode_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
+    local procedure UndoPurchaseReceiptLine_OnAfterCode(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
     begin
@@ -43,7 +43,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnBeforeCheckPurchRcptLine, '', false, false)]
-    local procedure OnBeforeCheckPurchRcptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
+    local procedure UndoPurchaseReceiptLine_OnBeforeCheckPurchRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
     begin

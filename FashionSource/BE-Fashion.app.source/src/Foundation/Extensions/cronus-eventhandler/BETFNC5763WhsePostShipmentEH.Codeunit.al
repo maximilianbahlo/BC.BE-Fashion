@@ -7,7 +7,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforePostWhseJnlLine, '', false, false)]
-    local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    local procedure WhsePostShipment_OnBeforePostWhseJnlLine(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforeDeleteUpdateWhseShptLine, '', false, false)]
-    local procedure OnBeforeDeleteUpdateWhseShptLine_FN(WhseShptLine: Record "Warehouse Shipment Line"; var DeleteWhseShptLine: Boolean)
+    local procedure WhsePostShipment_OnBeforeDeleteUpdateWhseShptLine(WhseShptLine: Record "Warehouse Shipment Line"; var DeleteWhseShptLine: Boolean)
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
@@ -30,7 +30,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforePostUpdateWhseShptLineModify, '', false, false)]
-    local procedure OnBeforePostUpdateWhseShptLineModify_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    local procedure WhsePostShipment_OnBeforePostUpdateWhseShptLineModify(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
@@ -39,7 +39,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnPostUpdateWhseDocumentsOnBeforeUpdateWhseShptHeader, '', false, false)]
-    local procedure OnPostUpdateWhseDocumentsOnBeforeUpdateWhseShptHeader_FN(var WhseShptHeaderParam: Record "Warehouse Shipment Header")
+    local procedure WhsePostShipment_OnPostUpdateWhseDocumentsOnBeforeUpdateWhseShptHeader(var WhseShptHeaderParam: Record "Warehouse Shipment Header")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
@@ -48,7 +48,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnCreatePostedShptLineOnBeforePostedWhseShptLineInsert, '', false, false)]
-    local procedure OnCreatePostedShptLineOnBeforePostedWhseShptLineInsert_FN(var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure WhsePostShipment_OnCreatePostedShptLineOnBeforePostedWhseShptLineInsert(var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; WhseShptLine: Record "Warehouse Shipment Line")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
@@ -57,7 +57,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnCreatePostedShptLineOnBeforePostWhseJnlLine, '', false, false)]
-    local procedure OnCreatePostedShptLineOnBeforePostWhseJnlLine_FN(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    local procedure WhsePostShipment_OnCreatePostedShptLineOnBeforePostWhseJnlLine(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
@@ -66,7 +66,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterCreateWhseJnlLine, '', false, false)]
-    local procedure OnAfterCreateWhseJnlLine_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
+    local procedure WhsePostShipment_OnAfterCreateWhseJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
@@ -75,7 +75,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforePostedWhseShptHeaderInsert, '', false, false)]
-    local procedure OnBeforePostedWhseShptHeaderInsert_FN(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure WhsePostShipment_OnBeforePostedWhseShptHeaderInsert(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
@@ -93,7 +93,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterCreatePostedShptHeader, '', false, false)]
-    local procedure OnAfterCreatePostedShptHeader_FN(var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure WhsePostShipment_OnAfterCreatePostedShptHeader(var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
@@ -106,7 +106,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforeRun, '', false, false)]
-    local procedure OnBeforeRun_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var SuppressCommit: Boolean)
+    local procedure WhsePostShipment_OnBeforeRun(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var SuppressCommit: Boolean)
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
@@ -130,7 +130,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterPostWhseShipment, '', false, false)]
-    local procedure OnAfterPostWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
+    local procedure WhsePostShipment_OnAfterPostWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     var
         BETFNWarehouseFrtCstMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
@@ -164,7 +164,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Warehouse Post Shpt", OnAfterPostWhseShipment, '', false, false)]
-    local procedure OnAfterPostWhseShipmentCustom_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure BETFNWarehousePostShpt_OnAfterPostWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
     begin
@@ -172,7 +172,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnPostSourceDocumentOnBeforeSalesPost, '', false, false)]
-    local procedure OnPostSourceDocumentOnBeforeSalesPost()
+    local procedure SalesWhsePostShipment_OnPostSourceDocumentOnBeforeSalesPost()
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -184,7 +184,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Whse. Post Shipment", OnBeforeTryPostSourcePurchDocument, '', false, false)]
-    local procedure OnBeforeTryPostSourcePurchDocument()
+    local procedure PurchWhsePostShipment_OnBeforeTryPostSourcePurchDocument()
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -196,7 +196,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterSetCurrentKeyForWhseShptLine, '', false, false)]
-    local procedure OnAfterSetCurrentKeyForWhseShptLine()
+    local procedure WhsePostShipment_OnAfterSetCurrentKeyForWhseShptLine()
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
@@ -208,7 +208,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnPostSourceDocumentOnBeforePrintSalesShipment, '', false, false)]
-    local procedure OnPostSourceDocumentOnBeforePrintSalesShipment(var IsHandled: Boolean; WhseShptHeader: Record "Warehouse Shipment Header")
+    local procedure SalesWhsePostShipment_OnPostSourceDocumentOnBeforePrintSalesShipment(var IsHandled: Boolean; WhseShptHeader: Record "Warehouse Shipment Header")
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
@@ -221,7 +221,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnPostSourceDocumentOnBeforePrintSalesInvoice, '', false, false)]
-    local procedure OnPostSourceDocumentOnBeforePrintSalesInvoice(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    local procedure SalesWhsePostShipment_OnPostSourceDocumentOnBeforePrintSalesInvoice(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
@@ -234,7 +234,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforeTryPostSourceTransferDocument, '', false, false)]
-    local procedure OnBeforeTryPostSourceTransferDocument()
+    local procedure TransferWhsePostShipment_OnBeforeTryPostSourceTransferDocument()
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -246,7 +246,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnInitSourceDocumentHeaderOnBeforeValidatePostingDate, '', false, false)]
-    local procedure OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(var SalesHeader: Record "Sales Header")
+    local procedure SalesWhsePostShipment_OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(var SalesHeader: Record "Sales Header")
     var
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -258,7 +258,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify, '', false, false)]
-    local procedure OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header")
+    local procedure SalesWhsePostShipment_OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -271,7 +271,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnHandleSalesLineOnBeforeSalesLineFind, '', false, false)]
-    local procedure OnHandleSalesLineOnBeforeSalesLineFind(var SalesLine: Record "Sales Line")
+    local procedure SalesWhsePostShipment_OnHandleSalesLineOnBeforeSalesLineFind(var SalesLine: Record "Sales Line")
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
@@ -282,7 +282,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnAfterFindWhseShptLineForSalesLine, '', false, false)]
-    local procedure OnAfterFindWhseShptLineForSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    local procedure SalesWhsePostShipment_OnAfterFindWhseShptLineForSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -294,7 +294,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Whse. Post Shipment", OnBeforeHandlePurchaseLine, '', false, false)]
-    local procedure OnBeforeHandlePurchaseLine(var PurchLine: Record "Purchase Line")
+    local procedure PurchWhsePostShipment_OnBeforeHandlePurchaseLine(var PurchLine: Record "Purchase Line")
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
@@ -305,7 +305,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforeHandleTransferLine, '', false, false)]
-    local procedure OnBeforeHandleTransferLine(var TransLine: Record "Transfer Line")
+    local procedure TransferWhsePostShipment_OnBeforeHandleTransferLine(var TransLine: Record "Transfer Line")
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin

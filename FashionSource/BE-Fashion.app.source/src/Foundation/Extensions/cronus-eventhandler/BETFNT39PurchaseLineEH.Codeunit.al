@@ -9,7 +9,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterInsertEvent, '', false, false)]
-    local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
+    local procedure PurchaseLine_OnAfterInsertEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -25,13 +25,13 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
-    local procedure OnAfterModifyEvent_FN(var Rec: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterModifyEvent(var Rec: Record "Purchase Line")
     begin
         if not Rec.IsTemporary() then;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
+    local procedure PurchaseLine_OnBeforeDeleteEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         BETFNAdviceMgt: Codeunit "BET FN Advice Mgt";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
@@ -53,7 +53,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
+    local procedure PurchaseLine_OnAfterDeleteEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
@@ -88,7 +88,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeUpdateDirectUnitCost, '', false, false)]
-    local procedure OnBeforeUpdateDirectUnitCost_FN(var PurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; var Handled: Boolean)
+    local procedure PurchaseLine_OnBeforeUpdateDirectUnitCost(var PurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; var Handled: Boolean)
     var
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -106,7 +106,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateDirectUnitCost, '', false, false)]
-    local procedure OnAfterUpdateDirectUnitCost_FN(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterUpdateDirectUnitCost(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; CalledByFieldNo: Integer; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -115,7 +115,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, Type, false, false)]
-    local procedure OnBeforeValidateType_FN(var Rec: Record "Purchase Line")
+    local procedure PurchaseLine_OnBeforeValidateEvent_Type(var Rec: Record "Purchase Line")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
@@ -125,7 +125,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, Type, false, false)]
-    local procedure OnAfterValidateType_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterValidateEvent_Type(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
@@ -135,7 +135,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, "No.", false, false)]
-    local procedure OnBeforeValidateNo_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnBeforeValidateEvent_No(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
@@ -154,7 +154,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "No.", false, false)]
-    local procedure OnAfterValidateNo_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_No(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -172,7 +172,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, Quantity, false, false)]
-    local procedure OnBeforeValidateQuantity_FN(var Rec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnBeforeValidateEvent_Quantity(var Rec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -190,7 +190,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, Quantity, false, false)]
-    local procedure OnAfterValidateQuantity_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_Quantity(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
         BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
@@ -212,7 +212,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, "Variant Code", false, false)]
-    local procedure OnBeforeValidateVariant(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    local procedure PurchaseLine_OnBeforeValidateEvent_VariantCode(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
         BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
     begin
@@ -221,7 +221,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Direct Unit Cost", false, false)]
-    local procedure OnAfterValidateDirectUnitCost_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_DirectUnitCost(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -242,7 +242,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
     // OnValidateVariantCodeOnAfterValidationChecks
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateVariantCodeOnAfterValidationChecks, '', false, false)]
-    local procedure OnValidateVariantCodeOnAfterValidationChecks_FN(var PurchaseLine: Record "Purchase Line")
+    local procedure PurchaseLine_OnValidateVariantCodeOnAfterValidationChecks(var PurchaseLine: Record "Purchase Line")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
@@ -252,7 +252,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, "Unit of Measure Code", false, false)]
-    local procedure OnBeforeValidateUnitOfMeasureCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnBeforeValidateEvent_UnitOfMeasureCode(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
@@ -266,7 +266,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, "Location Code", false, false)]
-    local procedure OnBeforeValidateLocationCode_FN(var Rec: Record "Purchase Line")
+    local procedure PurchaseLine_OnBeforeValidateEvent_LocationCode(var Rec: Record "Purchase Line")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
@@ -276,7 +276,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Location Code", false, false)]
-    local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterValidateEvent_LocationCode(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -291,7 +291,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Expected Receipt Date", false, false)]
-    local procedure OnAfterValidateExpectedReceiptDate_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_ExpectedReceiptDate(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -303,7 +303,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Lead Time Calculation", false, false)]
-    local procedure OnAfterValidateLeadTimeCalculation(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_LeadTimeCalculation(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -312,7 +312,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignItemValues, '', false, false)]
-    local procedure OnAfterAssignItemValues_FN(var PurchLine: Record "Purchase Line"; Item: Record Item)
+    local procedure PurchaseLine_OnAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     var
         xPurchLine: Record "Purchase Line"; // always empty for CalcGrossSalesPrice()
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
@@ -335,7 +335,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -353,7 +353,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Item Category Code", false, false)]
-    local procedure OnAfterValidateItemCategoryCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure PurchaseLine_OnAfterValidateEvent_ItemCategoryCode(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -363,7 +363,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateBaseAmounts, '', false, false)]
-    local procedure OnAfterUpdateBaseAmounts_FN(var PurchLine: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterUpdateBaseAmounts(var PurchLine: Record "Purchase Line")
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -373,7 +373,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateAmountsDone, '', false, false)]
-    local procedure OnAfterUpdateAmountsDone_FN(var PurchLine: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterUpdateAmountsDone(var PurchLine: Record "Purchase Line")
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
@@ -387,7 +387,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterInitHeaderDefaults, '', false, false)]
-    local procedure OnAfterInitHeaderDefaults_FN(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
+    local procedure PurchaseLine_OnAfterInitHeaderDefaults(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -397,7 +397,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterInitOutstandingAmount, '', false, false)]
-    local procedure OnAfterInitOutstandingAmount_FN(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; Currency: Record Currency)
+    local procedure PurchaseLine_OnAfterInitOutstandingAmount(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; Currency: Record Currency)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -407,7 +407,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateDirectUnitCostOnBeforeFindPrice, '', false, false)]
-    local procedure OnUpdateDirectUnitCostOnBeforeFindPrice_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
+    local procedure PurchaseLine_OnUpdateDirectUnitCostOnBeforeFindPrice(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
     begin
@@ -417,7 +417,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Vendor Item No.", false, false)]
-    local procedure OnAfterValidateVendorItemNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterValidateEvent_VendorItemNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
         BETFNPurchaseFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -425,7 +425,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateLineDiscountPercentOnAfterTestStatusOpen, '', false, false)]
-    local procedure OnValidateLineDisc_FN(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    local procedure PurchaseLine_OnValidateLineDiscountPercentOnAfterTestStatusOpen(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -434,7 +434,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeCheckApplToItemLedgEntry, '', false, false)]
-    local procedure OnBeforeCheckApplToItemLedgEntry(var PurchaseLine: Record "Purchase Line"; var Result: Code[10]; var IsHandled: Boolean)
+    local procedure PurchaseLine_OnBeforeCheckApplToItemLedgEntry(var PurchaseLine: Record "Purchase Line"; var Result: Code[10]; var IsHandled: Boolean)
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
@@ -447,7 +447,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateQuantityOnBeforePurchaseLineVerifyChange, '', false, false)]
-    local procedure OnValidateQuantityOnBeforePurchaseLineVerifyChange(StatusCheckSuspended: Boolean; var IsHandled: Boolean)
+    local procedure PurchaseLine_OnValidateQuantityOnBeforePurchaseLineVerifyChange(StatusCheckSuspended: Boolean; var IsHandled: Boolean)
     var
         FNPurchaseLineFlags: Codeunit "BET FN Purchase Line Flags";
     begin
@@ -461,7 +461,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY, '', false, false)]
 
-    local procedure OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY_FN(var PurchaseLine: Record "Purchase Line")
+    local procedure PurchaseLine_OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY(var PurchaseLine: Record "Purchase Line")
     var
         BETFNStandardUnitCost: Record "BET FN Std Unit Cost";
         BETFNUnitCostMgt: Codeunit "BET FN Unit Cost Mgt.";
@@ -478,7 +478,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateQuantityOnBeforeDropShptCheck, '', false, false)]
 
-    local procedure OnValidateQuantityOnBeforeDropShptCheck(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    local procedure PurchaseLine_OnValidateQuantityOnBeforeDropShptCheck(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     var
         BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
     begin
@@ -487,7 +487,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateLocationCode, '', false, false)]
-    local procedure OnAfterValidateLocationCode(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
+    local procedure PurchaseLine_OnAfterValidateLocationCode(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -496,7 +496,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent, '', false, false)]
-    local procedure OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent(PurchaseLine: Record "Purchase Line"; var PurchLine2: Record "Purchase Line")
+    local procedure PurchaseLine_OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent(PurchaseLine: Record "Purchase Line"; var PurchLine2: Record "Purchase Line")
     var
         BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
     begin
@@ -504,7 +504,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateVATAmountsOnAfterSetFilters, '', false, false)]
-    local procedure OnUpdateVATAmountsOnAfterSetFilters(var PurchaseLine: Record "Purchase Line"; var PurchaseLine2: Record "Purchase Line")
+    local procedure PurchaseLine_OnUpdateVATAmountsOnAfterSetFilters(var PurchaseLine: Record "Purchase Line"; var PurchaseLine2: Record "Purchase Line")
     begin
         // Transfer Suspend Status Check to other Purch. Line Variable
         if PurchaseLine.GetSuspendedStatusCheck() then
@@ -512,7 +512,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateDescriptionOnAfterCalcShouldErrorForFindDescription, '', false, false)]
-    local procedure OnValidateDescriptionOnAfterCalcShouldErrorForFindDescription(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var ShouldErrorForFindDescription: Boolean)
+    local procedure PurchaseLine_OnValidateDescriptionOnAfterCalcShouldErrorForFindDescription(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var ShouldErrorForFindDescription: Boolean)
     var
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin

@@ -7,7 +7,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterGetTransHeader, '', false, false)]
-    local procedure OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
+    local procedure TransferLine_OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
     var
         InnercompanyPostigMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
@@ -21,7 +21,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnValidateItemNoOnAfterInitLine, '', false, false)]
-    local procedure OnValidateItemNoOnAfterInitLine(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
+    local procedure TransferLine_OnValidateItemNoOnAfterInitLine(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -30,7 +30,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Item No.", false, false)]
-    local procedure OnAfterValidateItemNo(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line"; CurrFieldNo: Integer)
+    local procedure TransferLine_OnAfterValidateEvent_ItemNo(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line"; CurrFieldNo: Integer)
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
@@ -47,7 +47,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
 
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnBeforeValidateEvent, "Variant Code", false, false)]
-    local procedure OnBeforeValidateVariant(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
+    local procedure TransferLine_OnBeforeValidateEvent_VariantCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
     begin
@@ -56,7 +56,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -65,7 +65,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "In-Transit Code", false, false)]
-    local procedure OnAfterValidateInTransitCode(var Rec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_InTransitCode(var Rec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -74,7 +74,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Transfer-from Code", false, false)]
-    local procedure OnAfterValidateTransferFromCode(var Rec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_TransferFromCode(var Rec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -83,7 +83,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Transfer-to Code", false, false)]
-    local procedure OnAfterValidateTransferToCode(var Rec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_TransferToCode(var Rec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -92,7 +92,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Transfer-from Bin Code", false, false)]
-    local procedure OnAfterValidateTransferFromBinCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_TransferFromBinCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -101,7 +101,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Transfer-To Bin Code", false, false)]
-    local procedure OnAfterValidateTransferToBinCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_TransferToBinCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -110,7 +110,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, "Unit of Measure Code", false, false)]
-    local procedure OnAfterValidateUnitOfMeasureCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
+    local procedure TransferLine_OnAfterValidateEvent_UnitOfMeasureCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
     begin
@@ -122,7 +122,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnBeforeCheckWarehouse, '', false, false)]
-    local procedure OnOnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
+    local procedure TransferLine_OnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
     var
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin
@@ -134,7 +134,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnBeforeUpdateWithWarehouseShipReceive, '', false, false)]
-    local procedure OnBeforeUpdateWithWarehouseShipReceive(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    local procedure TransferLine_OnBeforeUpdateWithWarehouseShipReceive(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     var
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin

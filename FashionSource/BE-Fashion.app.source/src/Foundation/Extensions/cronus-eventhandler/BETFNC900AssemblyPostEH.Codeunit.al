@@ -7,7 +7,7 @@ codeunit 5407888 "BET FN C900AssemblyPostEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", OnBeforePostItemConsumption, '', false, false)]
-    local procedure OnBeforePostItemConsumption_FN(var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ItemJournalLine: Record "Item Journal Line")
+    local procedure AssemblyPost_OnBeforePostItemConsumption(var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ItemJournalLine: Record "Item Journal Line")
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
     begin
@@ -16,7 +16,7 @@ codeunit 5407888 "BET FN C900AssemblyPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", OnAfterCreateItemJnlLineFromAssemblyHeader, '', false, false)]
-    local procedure OnAfterCreateItemJnlLineFromAssemblyHeader_FN(var ItemJournalLine: Record "Item Journal Line"; AssemblyHeader: Record "Assembly Header")
+    local procedure AssemblyPost_OnAfterCreateItemJnlLineFromAssemblyHeader(var ItemJournalLine: Record "Item Journal Line"; AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
     begin

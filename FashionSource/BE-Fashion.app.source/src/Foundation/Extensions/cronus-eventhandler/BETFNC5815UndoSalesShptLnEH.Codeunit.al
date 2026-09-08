@@ -7,7 +7,7 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", OnAfterCode, '', false, false)]
-    local procedure OnAfterCode_FN(var SalesShipmentLine: Record "Sales Shipment Line")
+    local procedure UndoSalesShipmentLine_OnAfterCode(var SalesShipmentLine: Record "Sales Shipment Line")
     var
         UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
     begin
@@ -16,7 +16,7 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", OnBeforeCheckSalesShptLine, '', false, false)]
-    local procedure OnBeforeCheckSalesShptLine_FN(var SalesShipmentLine: Record "Sales Shipment Line")
+    local procedure UndoSalesShipmentLine_OnBeforeCheckSalesShptLine(var SalesShipmentLine: Record "Sales Shipment Line")
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
@@ -33,7 +33,7 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", OnAfterCopyItemJnlLineFromSalesShpt, '', false, false)]
-    local procedure OnAfterCopyItemJnlLineFromSalesShpt_FN(var ItemJournalLine: Record "Item Journal Line"; SalesShipmentHeader: Record "Sales Shipment Header"; SalesShipmentLine: Record "Sales Shipment Line")
+    local procedure UndoSalesShipmentLine_OnAfterCopyItemJnlLineFromSalesShpt(var ItemJournalLine: Record "Item Journal Line"; SalesShipmentHeader: Record "Sales Shipment Header"; SalesShipmentLine: Record "Sales Shipment Line")
     var
         UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
     begin
@@ -42,7 +42,7 @@ codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", OnBeforeNewSalesShptLineInsert, '', false, false)]
-    local procedure OnBeforeNewSalesShptLineInsert_FN(var NewSalesShipmentLine: Record "Sales Shipment Line"; OldSalesShipmentLine: Record "Sales Shipment Line")
+    local procedure UndoSalesShipmentLine_OnBeforeNewSalesShptLineInsert(var NewSalesShipmentLine: Record "Sales Shipment Line"; OldSalesShipmentLine: Record "Sales Shipment Line")
     var
         UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
     begin

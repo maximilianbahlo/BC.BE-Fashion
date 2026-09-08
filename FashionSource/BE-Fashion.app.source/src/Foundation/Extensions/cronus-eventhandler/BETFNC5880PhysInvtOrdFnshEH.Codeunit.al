@@ -7,7 +7,7 @@ codeunit 5407898 "BET FN C5880PhysInvtOrdFnshEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", OnAfterOnRun, '', false, false)]
-    local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    local procedure PhysInvtOrderFinish_OnAfterOnRun(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var
         PhysInvtOrderFinishFcts_LC: Codeunit "BET FN Phys Invt OrdFnsh Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407898 "BET FN C5880PhysInvtOrdFnshEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", OnBeforeCheckOrderLine, '', false, false)]
-    local procedure OnBeforeCheckOrderLine(PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var Item: Record Item; var IsHandled: Boolean)
+    local procedure PhysInvtOrderFinish_OnBeforeCheckOrderLine(PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var Item: Record Item; var IsHandled: Boolean)
     var
         PhysInvtOrderFinishFcts_LC: Codeunit "BET FN Phys Invt OrdFnsh Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407898 "BET FN C5880PhysInvtOrdFnshEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", OnCodeOnAfterSetFilters, '', false, false)]
-    local procedure OnCodeOnAfterSetFilters(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderFinish_OnCodeOnAfterSetFilters(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         BETFNPhysInvtOrdFnshFuncs: Codeunit "BET FN Phys Invt OrdFnsh Funcs";
     begin

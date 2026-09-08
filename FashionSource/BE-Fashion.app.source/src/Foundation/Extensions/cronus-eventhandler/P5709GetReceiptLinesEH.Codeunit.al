@@ -8,7 +8,7 @@ codeunit 5407770 P5709GetReceiptLinesEH
     Access = Internal;
 
     [EventSubscriber(ObjectType::Page, Page::"Get Receipt Lines", OnBeforeOnQueryClosePage, '', false, false)]
-    local procedure OnBeforeOnQueryClosePage(var Sender: Page "Get Receipt Lines")
+    local procedure GetReceiptLines_OnBeforeOnQueryClosePage(var Sender: Page "Get Receipt Lines")
     var
         BETFNGetRcptLinesSubs: Codeunit "BET FN Get Rcpt Lines Subs";
     begin

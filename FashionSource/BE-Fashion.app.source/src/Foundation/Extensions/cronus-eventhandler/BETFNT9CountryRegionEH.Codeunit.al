@@ -7,7 +7,7 @@ codeunit 5407634 "BET FN T9CountryRegionEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Country/Region", OnAfterValidateEvent, "ISO Code", false, false)]
-    local procedure OnAfterValidate_ISOCode(var Rec: Record "Country/Region")
+    local procedure CountryRegion_OnAfterValidateEvent_ISOCode(var Rec: Record "Country/Region")
     var
         CountryRegionFunctions_LC: Codeunit "BET FN Country Region Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407634 "BET FN T9CountryRegionEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Country/Region", OnAfterValidateEvent, "BET FN Reference Size", false, false)]
-    local procedure OnAfterValidate_ReferenceSize(var Rec: Record "Country/Region")
+    local procedure CountryRegion_OnAfterValidateEvent_BETFNReferenceSize(var Rec: Record "Country/Region")
     var
         CountryRegionFunctions_LC: Codeunit "BET FN Country Region Funcs";
     begin

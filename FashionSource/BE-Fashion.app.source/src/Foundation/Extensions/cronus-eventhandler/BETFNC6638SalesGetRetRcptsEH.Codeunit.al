@@ -7,7 +7,7 @@ codeunit 5407884 "BET FN C6638SalesGetRetRcptsEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Return Receipts", OnRunOnAfterSetReturnRcptLineFilters, '', false, false)]
-    local procedure OnRunOnAfterSetReturnRcptLineFilters_FN(var ReturnReceiptLine: Record "Return Receipt Line"; SalesHeader: Record "Sales Header")
+    local procedure SalesGetReturnReceipts_OnRunOnAfterSetReturnRcptLineFilters(var ReturnReceiptLine: Record "Return Receipt Line"; SalesHeader: Record "Sales Header")
     var
         SalesGetRetRecFunctions_LC: Codeunit "BET FN Sales Get RetRcpt Funcs";
     begin

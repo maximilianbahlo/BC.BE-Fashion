@@ -8,7 +8,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
     Permissions = tabledata "Warehouse Shipment Header" = m;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnAfterInitNewWhseShptLine, '', false, false)]
-    local procedure OnAfterInitNewWhseShptLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesLine: Record "Sales Line")
+    local procedure SalesWarehouseMgt_OnAfterInitNewWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesLine: Record "Sales Line")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
     begin
@@ -17,7 +17,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnBeforeCreateShptLineFromSalesLine, '', false, false)]
-    local procedure OnBeforeCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    local procedure SalesWarehouseMgt_OnBeforeCreateShptLineFromSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
         DifferentBillToCustomerErr: Label 'Cannot combine Warehouse Shipment Lines with different Bill-to Customers.';
@@ -36,7 +36,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
 
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnSalesLine2ReceiptLineOnAfterInitNewLine, '', false, false)]
-    local procedure OnSalesLine2ReceiptLineOnAfterInitNewLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; SalesLine: Record "Sales Line")
+    local procedure SalesWarehouseMgt_OnSalesLine2ReceiptLineOnAfterInitNewLine(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; SalesLine: Record "Sales Line")
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin
@@ -45,7 +45,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnAfterCreateShptLineFromSalesLine, '', false, false)]
-    local procedure OnAfterCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesLine: Record "Sales Line")
+    local procedure SalesWarehouseMgt_OnAfterCreateShptLineFromSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; SalesLine: Record "Sales Line")
     var
         BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
@@ -54,7 +54,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnBeforeSalesLineVerifyChange, '', false, false)]
-    local procedure OnBeforeSalesLineVerifyChange(var NewSalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure SalesWarehouseMgt_OnBeforeSalesLineVerifyChange(var NewSalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
     begin

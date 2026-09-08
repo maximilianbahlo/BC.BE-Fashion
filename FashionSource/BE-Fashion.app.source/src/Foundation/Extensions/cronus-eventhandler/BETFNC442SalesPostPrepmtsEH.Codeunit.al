@@ -7,7 +7,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforeSalesInvLineInsert, '', false, false)]
-    local procedure OnBeforeSalesInvLineInsert_FN(var SalesInvLine: Record "Sales Invoice Line"; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
+    local procedure SalesPostPrepayments_OnBeforeSalesInvLineInsert(var SalesInvLine: Record "Sales Invoice Line"; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
     var
         SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforeSalesCrMemoLineInsert, '', false, false)]
-    local procedure OnBeforeSalesCrMemoLineInsert_FN(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
+    local procedure SalesPostPrepayments_OnBeforeSalesCrMemoLineInsert(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
     var
         SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforeFillInvLineBuffer, '', false, false)]
-    local procedure OnBeforeFillInvLineBuffer_FN(var PrepaymentInvLineBuffer: Record "Prepayment Inv. Line Buffer"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    local procedure SalesPostPrepayments_OnBeforeFillInvLineBuffer(var PrepaymentInvLineBuffer: Record "Prepayment Inv. Line Buffer"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
     var
         SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
     begin
@@ -34,7 +34,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforeInvoice, '', false, false)]
-    local procedure OnBeforeInvoice(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
+    local procedure SalesPostPrepayments_OnBeforeInvoice(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         BETFWPrepaymentMgt: Codeunit "BET FN Prepayment Fashion Mgt";
     begin
@@ -42,7 +42,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforePostPrepayments, '', false, false)]
-    local procedure OnBeforePostPrepayments_FN(CommitIsSuppressed: Boolean)
+    local procedure SalesPostPrepayments_OnBeforePostPrepayments(CommitIsSuppressed: Boolean)
     var
         SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
     begin
@@ -51,7 +51,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnAfterSalesInvHeaderInsert, '', false, false)]
-    local procedure OnAfterSalesInvHeaderInsert_FN(var SalesInvoiceHeader: Record "Sales Invoice Header")
+    local procedure SalesPostPrepayments_OnAfterSalesInvHeaderInsert(var SalesInvoiceHeader: Record "Sales Invoice Header")
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin
@@ -61,7 +61,7 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnAfterSalesCrMemoHeaderInsert, '', false, false)]
-    local procedure OnAfterSalesCrMemoHeaderInsert_FN(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    local procedure SalesPostPrepayments_OnAfterSalesCrMemoHeaderInsert(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin

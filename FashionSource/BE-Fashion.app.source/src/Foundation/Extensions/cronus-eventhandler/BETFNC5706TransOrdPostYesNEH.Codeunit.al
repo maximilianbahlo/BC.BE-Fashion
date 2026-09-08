@@ -7,7 +7,7 @@ codeunit 5407877 "BET FN C5706TransOrdPostYesNEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", OnBeforePost, '', false, false)]
-    local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    local procedure TransferOrderPostYesNo_OnBeforePost(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
         BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
         TransfOrderPostYesNoFun_LC: Codeunit "BET FN TransOrd PostYesNo Func";

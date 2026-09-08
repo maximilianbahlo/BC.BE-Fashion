@@ -7,7 +7,7 @@ codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnAfterOnRun, '', false, false)]
-    local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
+    local procedure PhysInvtRecFinish_OnAfterOnRun(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";
     begin
@@ -16,7 +16,7 @@ codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnBeforePhysInvtOrderLineModify, '', false, false)]
-    local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtRecFinish_OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";
     begin
@@ -25,7 +25,7 @@ codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnBeforeGetSamePhysInvtOrderLine, '', false, false)]
-    local procedure OnBeforeGetSamePhysInvtOrderLine_FN(PhysInvtRecordLine: Record "Phys. Invt. Record Line")
+    local procedure PhysInvtRecFinish_OnBeforeGetSamePhysInvtOrderLine(PhysInvtRecordLine: Record "Phys. Invt. Record Line")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";
     begin

@@ -7,7 +7,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnAfterCopyFieldsFromReturnReceiptLine, '', false, false)]
-    local procedure OnAfterCopyFieldsFromReturnReceiptLine(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line")
+    local procedure ReturnReceiptLine_OnAfterCopyFieldsFromReturnReceiptLine(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line")
     var
         ReturnReceiptLineFunctions_LC: Codeunit "BET FN Return Receipt Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity, '', false, false)]
-    local procedure OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure ReturnReceiptLine_OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
@@ -25,7 +25,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnBeforeInsertInvLineFromRetRcptLine, '', false, false)]
-    local procedure OnBeforeInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line"; var IsHandled: Boolean)
+    local procedure ReturnReceiptLine_OnBeforeInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line"; var IsHandled: Boolean)
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
@@ -34,7 +34,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnAftertInsertInvLineFromRetRcptLine, '', false, false)]
-    local procedure OnAftertInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; var SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
+    local procedure ReturnReceiptLine_OnAftertInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; var SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -49,7 +49,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine, '', false, false)]
-    local procedure OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine(var ReturnReceiptLine: Record "Return Receipt Line"; SalesLine: Record "Sales Line")
+    local procedure ReturnReceiptLine_OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine(var ReturnReceiptLine: Record "Return Receipt Line"; SalesLine: Record "Sales Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";
@@ -60,7 +60,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnAfterInitFromSalesLine, '', false, false)]
-    local procedure OnAfterInitFromSalesLine(SalesLine: Record "Sales Line"; var ReturnRcptLine: Record "Return Receipt Line")
+    local procedure ReturnReceiptLine_OnAfterInitFromSalesLine(SalesLine: Record "Sales Line"; var ReturnRcptLine: Record "Return Receipt Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin

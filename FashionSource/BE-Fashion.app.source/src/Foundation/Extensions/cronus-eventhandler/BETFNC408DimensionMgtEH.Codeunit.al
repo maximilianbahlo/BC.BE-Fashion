@@ -7,7 +7,7 @@ codeunit 5407842 "BET FN C408DimensionMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, OnAfterSetupObjectNoList, '', false, false)]
-    local procedure OnAfterSetupObjectNoList_FN(var TempAllObjWithCaption: Record AllObjWithCaption temporary)
+    local procedure DimensionManagement_OnAfterSetupObjectNoList(var TempAllObjWithCaption: Record AllObjWithCaption temporary)
     var
         DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
     begin

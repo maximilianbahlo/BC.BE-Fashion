@@ -8,7 +8,7 @@ codeunit 5407771 P5708GetShipmentLinesEH
     Access = Internal;
 
     [EventSubscriber(ObjectType::Page, Page::"Get Shipment Lines", OnBeforeOnQueryClosePage, '', false, false)]
-    local procedure OnBeforeOnQueryClosePage(var Sender: Page "Get Shipment Lines")
+    local procedure GetShipmentLines_OnBeforeOnQueryClosePage(var Sender: Page "Get Shipment Lines")
     var
         BETFNGetShptLinesSubs: Codeunit "BET FN Get Shpt Lines Subs";
     begin

@@ -7,7 +7,7 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeReleaseTransferDoc, '', true, true)]
-    local procedure OnBeforeReleaseTransferDoc_FN(var TransferHeader: Record "Transfer Header")
+    local procedure ReleaseTransferDocument_OnBeforeReleaseTransferDoc(var TransferHeader: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
@@ -16,7 +16,7 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeReopenTransferDoc, '', true, true)]
-    local procedure OnBeforeReopenTransferDoc_FN(var TransferHeader: Record "Transfer Header")
+    local procedure ReleaseTransferDocument_OnBeforeReopenTransferDoc(var TransferHeader: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
@@ -25,7 +25,7 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeCheckTransitLocations, '', false, false)]
-    local procedure OnBeforeCheckTransitLocations(var TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    local procedure ReleaseTransferDocument_OnBeforeCheckTransitLocations(var TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin

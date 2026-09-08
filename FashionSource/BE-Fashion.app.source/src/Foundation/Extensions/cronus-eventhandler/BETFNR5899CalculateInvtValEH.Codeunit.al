@@ -7,7 +7,7 @@ codeunit 5232616 "BET FN R5899CalculateInvtValEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Report, Report::"Calculate Inventory Value", OnAfterInitItemJnlLine, '', false, false)]
-    local procedure OnInsertItemJnlLineOnBeforeInsertVariantCode_FN(var ItemJournalLine: Record "Item Journal Line")
+    local procedure CalculateInventoryValue_OnAfterInitItemJnlLine(var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin

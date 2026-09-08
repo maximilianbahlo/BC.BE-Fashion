@@ -7,7 +7,7 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Item No.", false, false)]
-    local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderLine_OnAfterValidateEvent_ItemNo(var Rec: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin
@@ -16,7 +16,7 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin
@@ -27,7 +27,7 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Location Code", false, false)]
-    local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderLine_OnAfterValidateEvent_LocationCode(var Rec: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin
@@ -36,7 +36,7 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Unit Cost", false, false)]
-    local procedure OnAfterValidateUnitCost_FN(var Rec: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderLine_OnAfterValidateEvent_UnitCost(var Rec: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin
@@ -45,7 +45,7 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Pos. Qty. (Base)", false, false)]
-    local procedure OnAfterValidatePosQtyBase_FN(var Rec: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderLine_OnAfterValidateEvent_PosQtyBase(var Rec: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin
@@ -54,7 +54,7 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", OnAfterValidateEvent, "Neg. Qty. (Base)", false, false)]
-    local procedure OnAfterValidateNegQtyBase_FN(var Rec: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderLine_OnAfterValidateEvent_NegQtyBase(var Rec: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin

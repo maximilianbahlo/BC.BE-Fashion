@@ -9,7 +9,7 @@ codeunit 5407851 "BET FN T5722ItemCategoryEH"
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Item Category", OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDeleteItemCategory(var Rec: Record "Item Category"; RunTrigger: Boolean)
+    local procedure ItemCategory_OnAfterDeleteEvent(var Rec: Record "Item Category"; RunTrigger: Boolean)
     var
         ItemCategoryFunctions_LC: Codeunit "BET FN Item Category Functions";
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -27,7 +27,7 @@ codeunit 5407851 "BET FN T5722ItemCategoryEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Category", OnBeforeRenameEvent, '', false, false)]
-    local procedure OnBeforeRename(var Rec: Record "Item Category"; var xRec: Record "Item Category"; RunTrigger: Boolean)
+    local procedure ItemCategory_OnBeforeRenameEvent(var Rec: Record "Item Category"; var xRec: Record "Item Category"; RunTrigger: Boolean)
     var
         ItemCategoryFunctions_LC: Codeunit "BET FN Item Category Functions";
     begin
@@ -37,7 +37,7 @@ codeunit 5407851 "BET FN T5722ItemCategoryEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Category", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Item Category"; RunTrigger: Boolean)
+    local procedure ItemCategory_OnBeforeDeleteEvent(var Rec: Record "Item Category"; RunTrigger: Boolean)
     var
         ItemCategoryFunctions_LC: Codeunit "BET FN Item Category Functions";
     begin

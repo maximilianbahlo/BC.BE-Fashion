@@ -7,7 +7,7 @@ codeunit 5407778 "BET FN T5877PhysInvtRecHdrEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Header", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsertEvent_FN(var Rec: Record "Phys. Invt. Record Header"; RunTrigger: Boolean)
+    local procedure PhysInvtRecordHeader_OnBeforeInsertEvent(var Rec: Record "Phys. Invt. Record Header"; RunTrigger: Boolean)
     var
         PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin

@@ -8,7 +8,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     // SKe 25.08.2021 - #14998 Nachahmung der Variantenvalidierung in OnBeforeItemJnlPostLine_FN()
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", OnAfterOnRun, '', false, false)]
-    local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr")
+    local procedure PhysInvtOrderPost_OnAfterOnRun(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr")
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
         PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
@@ -24,7 +24,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", OnBeforeItemJnlPostLine, '', false, false)]
-    local procedure OnBeforeItemJnlPostLine_FN(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderPost_OnBeforeItemJnlPostLine(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         xItemJournalLine: Record "Item Journal Line";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
@@ -59,7 +59,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", OnBeforeCode, '', false, false)]
-    local procedure OnBeforeCode_FN(var SuppressCommit: Boolean)
+    local procedure PhysInvtOrderPost_OnBeforeCode(var SuppressCommit: Boolean)
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
@@ -72,7 +72,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", OnPostPhysInventoryOrderLineOnAfterInsertPostedLine, '', false, false)]
-    local procedure OnPostPhysInventoryOrderLineOnAfterInsertPostedLine(PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
+    local procedure PhysInvtOrderPost_OnPostPhysInventoryOrderLineOnAfterInsertPostedLine(PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
     begin

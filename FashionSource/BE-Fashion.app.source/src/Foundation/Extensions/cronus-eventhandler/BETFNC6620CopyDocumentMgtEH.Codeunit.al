@@ -7,7 +7,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterInitSalesLineFields, '', false, false)]
-    local procedure OnAfterInitSalesLineFields_FN(var SalesLine: Record "Sales Line")
+    local procedure CopyDocumentMgt_OnAfterInitSalesLineFields(var SalesLine: Record "Sales Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterSetDefaultValuesToSalesLine, '', false, false)]
-    local procedure OnAfterSetDefaultValuesToSalesLine_FN(var ToSalesLine: Record "Sales Line")
+    local procedure CopyDocumentMgt_OnAfterSetDefaultValuesToSalesLine(var ToSalesLine: Record "Sales Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterSetDefaultValuesToPurchLine, '', false, false)]
-    local procedure OnAfterSetDefaultValuesToPurchLine_FN(var ToPurchaseLine: Record "Purchase Line")
+    local procedure CopyDocumentMgt_OnAfterSetDefaultValuesToPurchLine(var ToPurchaseLine: Record "Purchase Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -34,7 +34,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterUpdateSalesLine, '', false, false)]
-    local procedure OnAfterUpdateSalesLine_FN(var ToSalesLine: Record "Sales Line"; var FromSalesLine: Record "Sales Line"; FromSalesDocType: Option)
+    local procedure CopyDocumentMgt_OnAfterUpdateSalesLine(var ToSalesLine: Record "Sales Line"; var FromSalesLine: Record "Sales Line"; FromSalesDocType: Option)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
@@ -53,7 +53,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry, '', false, false)]
-    local procedure OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry_FN(var ToSalesHeader: Record "Sales Header"; FromDocType: Option; FromDocNo: Code[20])
+    local procedure CopyDocumentMgt_OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry(var ToSalesHeader: Record "Sales Header"; FromDocType: Option; FromDocNo: Code[20])
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
         CopyDocumentMgt_LC: Codeunit "Copy Document Mgt.";
@@ -66,7 +66,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry, '', false, false)]
-    local procedure OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry_FN(var ToPurchaseHeader: Record "Purchase Header")
+    local procedure CopyDocumentMgt_OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry(var ToPurchaseHeader: Record "Purchase Header")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -75,7 +75,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterUpdatePurchLine, '', false, false)]
-    local procedure OnAfterCopyPurchLines_FN(var ToPurchLine: Record "Purchase Line"; var FromPurchLine: Record "Purchase Line")
+    local procedure CopyDocumentMgt_OnAfterUpdatePurchLine(var ToPurchLine: Record "Purchase Line"; var FromPurchLine: Record "Purchase Line")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
@@ -84,7 +84,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterRecalculateSalesLine, '', false, false)]
-    local procedure OnAfterRecalculateSalesLine_FN(var ToSalesLine: Record "Sales Line")
+    local procedure CopyDocumentMgt_OnAfterRecalculateSalesLine(var ToSalesLine: Record "Sales Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -93,7 +93,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterRecalculatePurchLine, '', false, false)]
-    local procedure OnAfterRecalculatePurchLine_FN(var PurchaseLine: Record "Purchase Line")
+    local procedure CopyDocumentMgt_OnAfterRecalculatePurchLine(var PurchaseLine: Record "Purchase Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -102,7 +102,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesLineFromSalesShptLineBuffer, '', false, false)]
-    local procedure OnAfterCopySalesLineFromSalesShptLineBuffer_FN(var ToSalesLine: Record "Sales Line"; FromSalesShipmentLine: Record "Sales Shipment Line"; RecalculateLines: Boolean)
+    local procedure CopyDocumentMgt_OnAfterCopySalesLineFromSalesShptLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesShipmentLine: Record "Sales Shipment Line"; RecalculateLines: Boolean)
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -114,7 +114,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesLineFromSalesLineBuffer, '', false, false)]
-    local procedure OnAfterCopySalesLineFromSalesLineBuffer_FN(var ToSalesLine: Record "Sales Line"; FromSalesInvLine: Record "Sales Invoice Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; var FromSalesLineBuf: Record "Sales Line")
+    local procedure CopyDocumentMgt_OnAfterCopySalesLineFromSalesLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesInvLine: Record "Sales Invoice Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; var FromSalesLineBuf: Record "Sales Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -126,7 +126,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesLineFromSalesCrMemoLineBuffer, '', false, false)]
-    local procedure OnAfterCopySalesLineFromSalesCrMemoLineBuffer_FN(var ToSalesLine: Record "Sales Line"; FromSalesCrMemoLine: Record "Sales Cr.Memo Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLineBuf: Record "Sales Line")
+    local procedure CopyDocumentMgt_OnAfterCopySalesLineFromSalesCrMemoLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesCrMemoLine: Record "Sales Cr.Memo Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLineBuf: Record "Sales Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -138,7 +138,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesLineFromReturnRcptLineBuffer, '', false, false)]
-    local procedure OnAfterCopySalesLineFromReturnRcptLineBuffer_FN(var ToSalesLine: Record "Sales Line"; FromReturnReceiptLine: Record "Return Receipt Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; CopyItemTrkg: Boolean)
+    local procedure CopyDocumentMgt_OnAfterCopySalesLineFromReturnRcptLineBuffer(var ToSalesLine: Record "Sales Line"; FromReturnReceiptLine: Record "Return Receipt Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; CopyItemTrkg: Boolean)
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -150,7 +150,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopyPurchLineFromPurchRcptLineBuffer, '', false, false)]
-    local procedure OnAfterCopyPurchLineFromPurchRcptLineBuffer_FN(var ToPurchaseLine: Record "Purchase Line"; FromPurchRcptLine: Record "Purch. Rcpt. Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
+    local procedure CopyDocumentMgt_OnAfterCopyPurchLineFromPurchRcptLineBuffer(var ToPurchaseLine: Record "Purchase Line"; FromPurchRcptLine: Record "Purch. Rcpt. Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -159,7 +159,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopyPurchLineFromPurchLineBuffer, '', false, false)]
-    local procedure OnAfterCopyPurchLineFromPurchLineBuffer_FN(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
+    local procedure CopyDocumentMgt_OnAfterCopyPurchLineFromPurchLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -168,7 +168,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopyPurchLineFromPurchCrMemoLineBuffer, '', false, false)]
-    local procedure OnAfterCopyPurchLineFromPurchCrMemoLineBuffer_FN(var ToPurchaseLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
+    local procedure CopyDocumentMgt_OnAfterCopyPurchLineFromPurchCrMemoLineBuffer(var ToPurchaseLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -177,7 +177,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopyPurchLineFromReturnShptLineBuffer, '', false, false)]
-    local procedure OnAfterCopyPurchLineFromReturnShptLineBuffer_FN(var ToPurchaseLine: Record "Purchase Line"; FromReturnShipmentLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
+    local procedure CopyDocumentMgt_OnAfterCopyPurchLineFromReturnShptLineBuffer(var ToPurchaseLine: Record "Purchase Line"; FromReturnShipmentLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
     var
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -187,7 +187,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
 
     //OnAfterInsertToSalesLine
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterInsertToSalesLine, '', false, false)]
-    local procedure OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; RecalculateLines: Boolean)
+    local procedure CopyDocumentMgt_OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; RecalculateLines: Boolean)
     var
         BETFNCommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
@@ -197,7 +197,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnBeforeCopySalesDocForInvoiceCancelling, '', false, false)]
-    local procedure OnBeforeCopySalesDocForInvoiceCancelling_FN(var ToSalesHeader: Record "Sales Header")
+    local procedure CopyDocumentMgt_OnBeforeCopySalesDocForInvoiceCancelling(var ToSalesHeader: Record "Sales Header")
     var
         CopyDocMgtFuncs: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -205,7 +205,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesDocForInvoiceCancelling, '', false, false)]
-    local procedure OnAfterCopySalesDocForInvoiceCancelling_FN()
+    local procedure CopyDocumentMgt_OnAfterCopySalesDocForInvoiceCancelling()
     var
         CopyDocMgtBuffer: Codeunit "Copy Document Mgt. Buf";
     begin
@@ -213,7 +213,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnBeforeCopySalesDocForCrMemoCancelling, '', false, false)]
-    local procedure OnBeforeCopySalesDocForCrMemoCancelling_FN(var ToSalesHeader: Record "Sales Header")
+    local procedure CopyDocumentMgt_OnBeforeCopySalesDocForCrMemoCancelling(var ToSalesHeader: Record "Sales Header")
     var
         CopyDocMgtFuncs: Codeunit "BET FN Copy Document Mgt Funcs";
     begin
@@ -221,7 +221,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterCopySalesDocForCrMemoCancelling, '', false, false)]
-    local procedure OnAfterCopySalesDocForCrMemoCancelling_FN()
+    local procedure CopyDocumentMgt_OnAfterCopySalesDocForCrMemoCancelling()
     var
         CopyDocMgtBuffer: Codeunit "Copy Document Mgt. Buf";
     begin

@@ -7,7 +7,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforePostItemJournalLine, '', false, false)]
-    local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptLine: Record "Transfer Receipt Line")
+    local procedure TransferOrderPostReceipt_OnBeforePostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptLine: Record "Transfer Receipt Line")
     var
         ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeCheckDimValuePosting, '', false, false)]
-    local procedure OnBeforeCheckDimValuePosting_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    local procedure TransferOrderPostReceipt_OnBeforeCheckDimValuePosting(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     var
         DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeTransferOrderPostReceipt, '', false, false)]
-    local procedure OnBeforeTransferOrderPostReceipt_FN(var TransferHeader: Record "Transfer Header")
+    local procedure TransferOrderPostReceipt_OnBeforeTransferOrderPostReceipt(var TransferHeader: Record "Transfer Header")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
@@ -38,7 +38,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforePostItemJnlLine, '', false, false)]
-    local procedure OnBeforePostItemJnlLine_FN(var TransferReceiptHeader: Record "Transfer Receipt Header"; var IsHandled: Boolean)
+    local procedure TransferOrderPostReceipt_OnBeforePostItemJnlLine(var TransferReceiptHeader: Record "Transfer Receipt Header"; var IsHandled: Boolean)
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
     begin
@@ -47,7 +47,7 @@ codeunit 5407871 "BET FN C5705TransOrdPostRcptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnAfterTransLineUpdateQtyReceived, '', false, false)]
-    local procedure OnAfterTransLineUpdateQtyReceived(var TransferLine: Record "Transfer Line")
+    local procedure TransferOrderPostReceipt_OnAfterTransLineUpdateQtyReceived(var TransferLine: Record "Transfer Line")
     var
         BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
     begin

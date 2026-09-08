@@ -7,7 +7,7 @@ codeunit 5407853 "BET FN C7313CreatePutAwayEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Put-away", OnBeforeWhseActivLineInsert, '', false, false)]
-    local procedure OnBeforeWhseActivLineInsert(var WarehouseActivityLine: Record "Warehouse Activity Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
+    local procedure CreatePutAway_OnBeforeWhseActivLineInsert(var WarehouseActivityLine: Record "Warehouse Activity Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin

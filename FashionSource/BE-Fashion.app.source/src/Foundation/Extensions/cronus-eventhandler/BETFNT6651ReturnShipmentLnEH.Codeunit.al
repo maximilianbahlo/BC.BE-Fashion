@@ -7,7 +7,7 @@ codeunit 5407646 "BET FN T6651ReturnShipmentLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", OnAfterCopyFieldsFromReturnShipmentLine, '', false, false)]
-    local procedure OnAfterCopyFieldsFromReturnShipmentLine(var ReturnShipmentLine: Record "Return Shipment Line"; var PurchaseLine: Record "Purchase Line")
+    local procedure ReturnShipmentLine_OnAfterCopyFieldsFromReturnShipmentLine(var ReturnShipmentLine: Record "Return Shipment Line"; var PurchaseLine: Record "Purchase Line")
     var
         ReturnShipmentLineFunctions_LC: Codeunit "BET FN Return Shpt Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407646 "BET FN T6651ReturnShipmentLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", OnBeforeInsertInvLineFromRetShptLine, '', false, false)]
-    local procedure OnBeforeInsertInvLineFromRetShptLine(var PurchLine: Record "Purchase Line"; var PurchOrderLine: Record "Purchase Line"; var ReturnShipmentLine: Record "Return Shipment Line"; var IsHandled: Boolean)
+    local procedure ReturnShipmentLine_OnBeforeInsertInvLineFromRetShptLine(var PurchLine: Record "Purchase Line"; var PurchOrderLine: Record "Purchase Line"; var ReturnShipmentLine: Record "Return Shipment Line"; var IsHandled: Boolean)
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
@@ -25,7 +25,7 @@ codeunit 5407646 "BET FN T6651ReturnShipmentLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine, '', false, false)]
-    local procedure OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine(var ReturnShipmentLine: Record "Return Shipment Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    local procedure ReturnShipmentLine_OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine(var ReturnShipmentLine: Record "Return Shipment Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin

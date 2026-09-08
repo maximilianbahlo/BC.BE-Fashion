@@ -8,7 +8,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsert(var Rec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure ItemVariant_OnBeforeInsertEvent(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
     begin
@@ -18,7 +18,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeModifyEvent, '', false, false)]
-    local procedure OnBeforeModify(var Rec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure ItemVariant_OnBeforeModifyEvent(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
     begin
@@ -28,7 +28,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure ItemVariant_OnBeforeDeleteEvent(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
     begin
@@ -41,7 +41,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDelete(var Rec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure ItemVariant_OnAfterDeleteEvent(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
     begin
@@ -51,7 +51,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeRenameEvent, '', false, false)]
-    local procedure OnBeforeRename(var Rec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure ItemVariant_OnBeforeRenameEvent(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
     begin
@@ -62,7 +62,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, Description, false, false)]
-    local procedure OnAfterValidateEventDescription(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
+    local procedure ItemVariant_OnAfterValidateEvent_Description(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
     var
 #pragma warning disable AL0432
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
@@ -82,7 +82,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, "Description 2", false, false)]
-    local procedure OnAfterValidateEventDescription2(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
+    local procedure ItemVariant_OnAfterValidateEvent_Description2(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
     var
 #pragma warning disable AL0432
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";

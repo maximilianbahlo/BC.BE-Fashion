@@ -7,7 +7,7 @@ codeunit 5407886 "BET FN C333ReqWkshMakeOrderEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", OnAfterInitPurchOrderLine, '', false, false)]
-    local procedure OnAfterInitPurchOrderLine_FN(var PurchaseLine: Record "Purchase Line"; RequisitionLine: Record "Requisition Line")
+    local procedure ReqWkshMakeOrder_OnAfterInitPurchOrderLine(var PurchaseLine: Record "Purchase Line"; RequisitionLine: Record "Requisition Line")
     var
         ReqWkshMakeOrderFcts_LC: Codeunit "BET FN Req Wksh Make Ord Funcs";
     begin

@@ -10,7 +10,7 @@ codeunit 5407810 "BET FN T23VendorEH"
     // SKe 01.09.2021 - #14891 removed OnAfterValidateFactoryCertified_FN(), OnAfterValidateVendorType_FN().
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete_FN(var Rec: Record Vendor; RunTrigger: Boolean)
+    local procedure Vendor_OnBeforeDeleteEvent(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         VendorFunctions_LC: Codeunit "BET FN Vendor Functions";
     begin
@@ -20,7 +20,7 @@ codeunit 5407810 "BET FN T23VendorEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDelete_FN(var Rec: Record Vendor; RunTrigger: Boolean)
+    local procedure Vendor_OnAfterDeleteEvent(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         VendorFunctions_LC: Codeunit "BET FN Vendor Functions";
     begin

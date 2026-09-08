@@ -51,7 +51,7 @@ codeunit 5407612 "BET FN Create Item Fr PO Impl" implements ErrorMessageFix
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Error Message Management", OnAddSubContextToLastErrorMessage, '', false, false)]
-    local procedure OnAddSubContextToLastErrorMessage(Tag: Text; VariantRec: Variant; var ErrorMessage: Record "Error Message" temporary)
+    local procedure ErrorMessageManagement_OnAddSubContextToLastErrorMessage(Tag: Text; VariantRec: Variant; var ErrorMessage: Record "Error Message" temporary)
     var
         PurchaseLine: Record "Purchase Line";
         RecRef: RecordRef;

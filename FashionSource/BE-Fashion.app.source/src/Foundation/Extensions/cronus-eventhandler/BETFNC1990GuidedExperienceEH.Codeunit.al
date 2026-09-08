@@ -7,7 +7,7 @@ codeunit 5079284 "BET FN C1990GuidedExperienceEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", OnRegisterAssistedSetup, '', false, false)]
-    local procedure OnRegisterAssistedSetup()
+    local procedure GuidedExperience_OnRegisterAssistedSetup()
     var
         BETFNFashionSetupWizard: Codeunit "BET FN Fashion Setup Wizard";
     begin
@@ -16,7 +16,7 @@ codeunit 5079284 "BET FN C1990GuidedExperienceEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", OnRegisterManualSetup, '', false, false)]
-    local procedure OnRegisterManualSetup()
+    local procedure GuidedExperience_OnRegisterManualSetup()
     var
         BETFNChecklistMgt: Codeunit "BET FN Checklist Mgt";
     begin

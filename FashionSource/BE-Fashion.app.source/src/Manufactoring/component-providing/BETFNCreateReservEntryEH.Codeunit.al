@@ -7,7 +7,7 @@ codeunit 5407861 "BET FN Create Reserv. Entry EH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Reserv. Entry", OnAfterSignFactor, '', false, false)]
-    local procedure OnAfterSignFactorComponentProviding(ReservationEntry: Record "Reservation Entry"; var Sign: Integer)
+    local procedure CreateReservEntry_OnAfterSignFactor(ReservationEntry: Record "Reservation Entry"; var Sign: Integer)
     begin
         if not (ReservationEntry."Source Type" in [Database::"BET FN Component Providing Ln", Database::"BET FN Purchase Component Line"]) then
             exit;
@@ -16,7 +16,7 @@ codeunit 5407861 "BET FN Create Reserv. Entry EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Reserv. Entry", OnAfterCheckSourceTypeSubtype, '', false, false)]
-    local procedure OnAfterCheckSourceTypeSubtypeComponentProviding(var ReservationEntry: Record "Reservation Entry"; var IsError: Boolean)
+    local procedure CreateReservEntry_OnAfterCheckSourceTypeSubtype(var ReservationEntry: Record "Reservation Entry"; var IsError: Boolean)
     begin
         if not (ReservationEntry."Source Type" in [Database::"BET FN Component Providing Ln", Database::"BET FN Purchase Component Line"]) then
             exit;

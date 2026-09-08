@@ -9,7 +9,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, "BET FN Action Reduction Pctg", false, false)]
-    local procedure OnAfterValidateActionReduction_FN(var Rec: Record Campaign)
+    local procedure Campaign_OnAfterValidateEvent_BETFNActionReductionPctg(var Rec: Record Campaign)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
@@ -19,7 +19,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, "BET FN Rounded Prices", false, false)]
-    local procedure OnAfterValidateRoundedPrices_FN(var Rec: Record Campaign)
+    local procedure Campaign_OnAfterValidateEvent_BETFNRoundedPrices(var Rec: Record Campaign)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
@@ -29,7 +29,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, "BET FN Action Price Type", false, false)]
-    local procedure OnAfterValidateActionPriceType_FN(var Rec: Record Campaign)
+    local procedure Campaign_OnAfterValidateEvent_BETFNActionPriceType(var Rec: Record Campaign)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
@@ -39,7 +39,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, "Starting Date", false, false)]
-    local procedure OnAfterValidateStartingDate_FN(var Rec: Record Campaign)
+    local procedure Campaign_OnAfterValidateEvent_StartingDate(var Rec: Record Campaign)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
@@ -50,7 +50,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, "Ending Date", false, false)]
-    local procedure OnAfterValidateEndingDate_FN(var Rec: Record Campaign)
+    local procedure Campaign_OnAfterValidateEvent_EndingDate(var Rec: Record Campaign)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
@@ -61,7 +61,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDeleteCampaign_FN(var Rec: Record Campaign; RunTrigger: Boolean)
+    local procedure Campaign_OnBeforeDeleteEvent(var Rec: Record Campaign; RunTrigger: Boolean)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
@@ -71,7 +71,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDeleteCampaign_FN(var Rec: Record Campaign; RunTrigger: Boolean)
+    local procedure Campaign_OnAfterDeleteEvent(var Rec: Record Campaign; RunTrigger: Boolean)
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin

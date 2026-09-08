@@ -7,7 +7,7 @@ codeunit 5407854 "BET FN C5772WhsePurchReleaseEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Purch. Release", OnBeforeCreateWhseRequest, '', false, false)]
-    local procedure OnBeforeCreateWhseRequest_FN(var WhseRqst: Record "Warehouse Request"; var PurchHeader: Record "Purchase Header")
+    local procedure WhsePurchRelease_OnBeforeCreateWhseRequest(var WhseRqst: Record "Warehouse Request"; var PurchHeader: Record "Purchase Header")
     var
         WarehouseRequestFunctions_LC: Codeunit "BET FN Warehouse Request Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407854 "BET FN C5772WhsePurchReleaseEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Purch. Release", OnBeforeRelease, '', false, false)]
-    local procedure OnBeforeRelease(var PurchaseHeader: Record "Purchase Header")
+    local procedure WhsePurchRelease_OnBeforeRelease(var PurchaseHeader: Record "Purchase Header")
     var
         WarehouseRequestFunctions_LC: Codeunit "BET FN Warehouse Request Funcs";
     begin

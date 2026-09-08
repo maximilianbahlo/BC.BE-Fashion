@@ -7,7 +7,7 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnFromPurchLine2ShptLineOnAfterInitNewLine, '', false, false)]
-    local procedure OnFromPurchLine2ShptLineOnAfterInitNewLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; PurchaseLine: Record "Purchase Line")
+    local procedure PurchasesWarehouseMgt_OnFromPurchLine2ShptLineOnAfterInitNewLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; PurchaseLine: Record "Purchase Line")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnPurchLine2ReceiptLineOnAfterInitNewLine, '', false, false)]
-    local procedure OnPurchLine2ReceiptLineOnAfterInitNewLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; PurchaseLine: Record "Purchase Line")
+    local procedure PurchasesWarehouseMgt_OnPurchLine2ReceiptLineOnAfterInitNewLine(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; PurchaseLine: Record "Purchase Line")
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine, '', false, false)]
-    local procedure OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; PurchaseLine: Record "Purchase Line")
+    local procedure PurchasesWarehouseMgt_OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; PurchaseLine: Record "Purchase Line")
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin

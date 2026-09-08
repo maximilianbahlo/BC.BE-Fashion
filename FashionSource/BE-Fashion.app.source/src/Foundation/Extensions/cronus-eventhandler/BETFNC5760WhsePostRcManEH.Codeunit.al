@@ -27,25 +27,25 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeRun, '', false, false)]
-    local procedure OnBeforeRun()
+    local procedure WhsePostReceipt_OnBeforeRun()
     begin
         ClearWhseJnlBuffer();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnCodeOnAfterGetWhseRcptHeader, '', false, false)]
-    local procedure OnCodeOnAfterGetWarehouseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    local procedure WhsePostReceipt_OnCodeOnAfterGetWhseRcptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         FashionChecks(WarehouseReceiptHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnAfterCode, '', true, true)]
-    local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    local procedure WhsePostReceipt_OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         ProcessAfterPosting(WarehouseReceiptHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostWhseJnlLine, '', false, false)]
-    local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    local procedure WhsePostReceipt_OnBeforePostWhseJnlLine(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     begin
         // [general-whs] Nachgelagerte Lagerplatzpostenbuchung.
         FashionWhsePostingForWhseReceive(PostedWhseReceiptHeader, PostedWhseReceiptLine, WhseReceiptLine, TempTrackingSpecification, IsHandled);
@@ -416,7 +416,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         ItemEntryRelationCreated: Boolean;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeCreatePostedRcptLineFromWhseRcptLine, '', false, false)]
-    local procedure CreatePostedRcptLineFromWhseRcptLine(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempItemEntryRelation2: Record "Item Entry Relation" temporary)
+    local procedure TransferOrderPostReceipt_OnBeforeCreatePostedRcptLineFromWhseRcptLine(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempItemEntryRelation2: Record "Item Entry Relation" temporary)
     begin
         if TempItemEntryRelation2.Find('-') then begin
             TempWhseItemEntryRelation.DeleteAll();

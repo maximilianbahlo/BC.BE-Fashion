@@ -8,7 +8,7 @@ codeunit 5232687 "BET FN Process Chain Ln Mgt"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnAfterItemVariantSetFilterForCreationTargetSalesDocument, '', false, false)]
-    local procedure OnAfterItemVariantSetFilterForCreationTargetSalesDocument_Sales(var ItemVariant: Record "Item Variant"; var ProcessChainLn: Record "Process Chain Ln")
+    local procedure ProcChainHandleSalesOrder_OnAfterItemVariantSetFilterForCreationTargetSalesDocument(var ItemVariant: Record "Item Variant"; var ProcessChainLn: Record "Process Chain Ln")
     var
         ProcessChainQtyType: Enum "Process Chain Qty Type";
     begin
@@ -24,7 +24,7 @@ codeunit 5232687 "BET FN Process Chain Ln Mgt"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Purchase Ord", OnAfterItemVariantSetFilterForCreationTargetPurchaseDocument, '', false, false)]
-    local procedure OnAfterItemVariantSetFilterForCreationTargetPurchaseDocument_Purch(var ItemVariant: Record "Item Variant"; var ProcessChainLn: Record "Process Chain Ln")
+    local procedure ProcChainHandlePurchaseOrd_OnAfterItemVariantSetFilterForCreationTargetPurchaseDocument(var ItemVariant: Record "Item Variant"; var ProcessChainLn: Record "Process Chain Ln")
     var
         ProcessChainQtyType: Enum "Process Chain Qty Type";
     begin

@@ -7,7 +7,7 @@ codeunit 5079280 "BET FN C44ReportManagementEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ReportManagement, OnAfterSubstituteReport, '', false, false)]
-    local procedure OnSubstituteReport_BETFN(ReportId: Integer; var NewReportId: Integer)
+    local procedure ReportManagement_OnAfterSubstituteReport(ReportId: Integer; var NewReportId: Integer)
     var
         BETFNReportSubstitutionMgt: Codeunit "BET FN Report Substitution Mgt";
     begin

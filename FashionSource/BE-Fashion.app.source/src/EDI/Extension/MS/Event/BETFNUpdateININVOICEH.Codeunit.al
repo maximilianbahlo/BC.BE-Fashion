@@ -3,7 +3,7 @@ codeunit 5232676 "BET FN Update IN INVOIC EH"
     Access = Internal;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnBeforeModifyHeader, '', false, false)]
-    local procedure "Release Purchase Document_OnCodeOnBeforeModifyHeader"(var PurchaseHeader: Record "Purchase Header")
+    local procedure ReleasePurchaseDocument_OnCodeOnBeforeModifyHeader(var PurchaseHeader: Record "Purchase Header")
     var
         BETFNOUTINVOICMgt: Codeunit "BET FN OUT INVOIC Mgt";
     begin

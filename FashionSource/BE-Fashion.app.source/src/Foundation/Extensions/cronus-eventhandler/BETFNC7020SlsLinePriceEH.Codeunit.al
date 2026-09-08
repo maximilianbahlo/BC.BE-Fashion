@@ -7,7 +7,7 @@ codeunit 5079263 "BET FN C7020 Sls Line Price EH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", OnAfterSetPrice, '', false, false)]
-    local procedure OnAfterFillBestLine_FN(var SalesLine: Record "Sales Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")
+    local procedure SalesLinePrice_OnAfterSetPrice(var SalesLine: Record "Sales Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")
     var
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5079263 "BET FN C7020 Sls Line Price EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", OnAfterGetDocumentDate, '', false, false)]
-    local procedure OnAfterGetDocumentDate_FN(var DocumentDate: Date; SalesLine: Record "Sales Line")
+    local procedure SalesLinePrice_OnAfterGetDocumentDate(var DocumentDate: Date; SalesLine: Record "Sales Line")
     var
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin

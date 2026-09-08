@@ -7,7 +7,7 @@ codeunit 5407652 "BET FN T5406ProdOrderLineEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Prod. Order Line", OnAfterValidateEvent, Quantity, false, false)]
-    local procedure OnAfterValidateQuantity(var Rec: Record "Prod. Order Line"; var xRec: Record "Prod. Order Line"; CurrFieldNo: Integer)
+    local procedure ProdOrderLine_OnAfterValidateEvent_Quantity(var Rec: Record "Prod. Order Line"; var xRec: Record "Prod. Order Line"; CurrFieldNo: Integer)
     var
         ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407652 "BET FN T5406ProdOrderLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Prod. Order Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Prod. Order Line"; var xRec: Record "Prod. Order Line"; CurrFieldNo: Integer)
+    local procedure ProdOrderLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Prod. Order Line"; var xRec: Record "Prod. Order Line"; CurrFieldNo: Integer)
     var
         ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407652 "BET FN T5406ProdOrderLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Prod. Order Line", OnAfterCopyFromItem, '', false, false)]
-    local procedure OnAfterCopyFromItem(var ProdOrderLine: Record "Prod. Order Line"; Item: Record Item; var xProdOrderLine: Record "Prod. Order Line")
+    local procedure ProdOrderLine_OnAfterCopyFromItem(var ProdOrderLine: Record "Prod. Order Line"; Item: Record Item; var xProdOrderLine: Record "Prod. Order Line")
     var
         ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";
     begin

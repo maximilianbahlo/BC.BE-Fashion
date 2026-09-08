@@ -25,7 +25,7 @@ codeunit 5407901 "BET FN Get Rcpt Lines Subs"
     /// </summary>
     /// <param name="PurchRcptLine">The purchase receipt line record.</param>
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", OnBeforeCreateInvLines, '', false, false)]
-    local procedure OnBeforeCreateInvLines(var PurchRcptLine: Record "Purch. Rcpt. Line")
+    local procedure PurchGetReceipt_OnBeforeCreateInvLines(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         ReceiptNoList: List of [Code[20]];
         SelectedReceiptNoFilter: Text;

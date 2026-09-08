@@ -8,7 +8,7 @@ codeunit 5407827 "BET FN T14LocationEH"
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
     [EventSubscriber(ObjectType::Table, Database::Location, OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDelete(var Rec: Record Location; RunTrigger: Boolean)
+    local procedure Location_OnAfterDeleteEvent(var Rec: Record Location; RunTrigger: Boolean)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
@@ -22,7 +22,7 @@ codeunit 5407827 "BET FN T14LocationEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Location, OnAfterValidateEvent, "Require Receive", false, false)]
-    local procedure OnAfterValidateRequireReceive(var Rec: Record Location)
+    local procedure Location_OnAfterValidateEvent_RequireReceive(var Rec: Record Location)
     var
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
@@ -31,7 +31,7 @@ codeunit 5407827 "BET FN T14LocationEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Location, OnAfterValidateEvent, "Require Shipment", false, false)]
-    local procedure OnAfterValidateRequireShipment(var Rec: Record Location)
+    local procedure Location_OnAfterValidateEvent_RequireShipment(var Rec: Record Location)
     var
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin

@@ -3,7 +3,7 @@ codeunit 5232692 "BET FN Proc Ch Hdl Sal Ord EH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnBeforeInsertTargetSalesOrd, '', true, true)]
-    local procedure OnBeforeInsertTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    local procedure ProcChainHandleSalesOrder_OnBeforeInsertTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
     var
         BETFNProcChHdlSalOrdMgt: Codeunit "BET FN Proc Ch Hdl Sal Ord Mgt";
         IsHandled: Boolean;
@@ -16,7 +16,7 @@ codeunit 5232692 "BET FN Proc Ch Hdl Sal Ord EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Proc Chain Handle Sales Order", OnBeforeModifyTargetSalesOrd, '', true, true)]
-    local procedure OnBeforeModifyTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
+    local procedure ProcChainHandleSalesOrder_OnBeforeModifyTargetSalesOrd(var SalesHeader: Record "Sales Header"; var ProcessChainLn: Record "Process Chain Ln")
     var
         BETFNProcChHdlSalOrdMgt: Codeunit "BET FN Proc Ch Hdl Sal Ord Mgt";
     begin

@@ -10,7 +10,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    local procedure ProductionBOMLine_OnBeforeDeleteEvent(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin
@@ -20,7 +20,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsert(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    local procedure ProductionBOMLine_OnBeforeInsertEvent(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin
@@ -29,7 +29,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnAfterInsertEvent, '', false, false)]
-    local procedure OnAfterInsert(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    local procedure ProductionBOMLine_OnAfterInsertEvent(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin
@@ -38,7 +38,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnBeforeValidateEvent, "No.", false, false)]
-    local procedure OnBeforeValidateNo(var Rec: Record "Production BOM Line")
+    local procedure ProductionBOMLine_OnBeforeValidateEvent_No(var Rec: Record "Production BOM Line")
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin
@@ -47,7 +47,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnValidateNoOnAfterAssignItemFields, '', false, false)]
-    local procedure OnValidateNoOnAfterAssignItemFields(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
+    local procedure ProductionBOMLine_OnValidateNoOnAfterAssignItemFields(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin

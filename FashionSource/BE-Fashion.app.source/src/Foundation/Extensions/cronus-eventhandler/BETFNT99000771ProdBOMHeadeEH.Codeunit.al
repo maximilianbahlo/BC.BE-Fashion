@@ -7,7 +7,7 @@ codeunit 5079475 "BET FN T99000771ProdBOMHeadeEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Header", OnAfterValidateEvent, Status, false, false)]
-    local procedure OnAfterValidateStatus(var Rec: Record "Production BOM Header"; var xRec: Record "Production BOM Header"; CurrFieldNo: Integer)
+    local procedure ProductionBOMHeader_OnAfterValidateEvent_Status(var Rec: Record "Production BOM Header"; var xRec: Record "Production BOM Header"; CurrFieldNo: Integer)
     var
         BETFNProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
     begin
@@ -15,7 +15,7 @@ codeunit 5079475 "BET FN T99000771ProdBOMHeadeEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Header", OnBeforeCheckVariantIfMandatory, '', false, false)]
-    local procedure "Production BOM Header_OnBeforeCheckVariantIfMandatory"(var ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
+    local procedure ProductionBOMHeader_OnBeforeCheckVariantIfMandatory(var ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
     var
         ProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
     begin

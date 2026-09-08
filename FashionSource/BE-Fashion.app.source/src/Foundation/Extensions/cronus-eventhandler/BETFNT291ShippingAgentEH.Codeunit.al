@@ -7,7 +7,7 @@ codeunit 5407638 "BET FN T291ShippingAgentEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Shipping Agent", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Shipping Agent"; RunTrigger: Boolean)
+    local procedure ShippingAgent_OnBeforeDeleteEvent(var Rec: Record "Shipping Agent"; RunTrigger: Boolean)
     var
         ShippingAgentFunctions_LC: Codeunit "BET FN Shipping Agent Funcs";
     begin

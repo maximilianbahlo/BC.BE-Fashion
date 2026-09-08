@@ -3,7 +3,7 @@ codeunit 5232673 "BET FN PrchLine 2 RcptLine EH"
     Access = Internal;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnBeforePurchLine2ReceiptLine, '', false, false)]
-    local procedure "Purchases Warehouse Mgt._OnBeforePurchLine2ReceiptLine"(var IsHandled: Boolean)
+    local procedure PurchasesWarehouseMgt_OnBeforePurchLine2ReceiptLine(var IsHandled: Boolean)
     var
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
         SkipWhseRecLineCreation: Boolean;

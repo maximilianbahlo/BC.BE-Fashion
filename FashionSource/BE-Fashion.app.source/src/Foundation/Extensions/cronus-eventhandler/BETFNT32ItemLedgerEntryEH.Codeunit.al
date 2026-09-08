@@ -7,7 +7,7 @@ codeunit 5407845 "BET FN T32ItemLedgerEntryEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Ledger Entry", OnBeforeVerifyOnInventory, '', false, false)]
-    local procedure OnBeforeVerifyOnInventory(var ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean)
+    local procedure ItemLedgerEntry_OnBeforeVerifyOnInventory(var ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean)
     var
         ItemLedgerEntryFunctions_LC: Codeunit "BET FN Item Ledger Entry Funcs";
     begin

@@ -7,7 +7,7 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnInitWhseEntryCopyFromWhseJnlLine, '', false, false)]
-    local procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry: Record "Warehouse Entry"; var WarehouseJournalLine: Record "Warehouse Journal Line")
+    local procedure WhseJnlRegisterLine_OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry: Record "Warehouse Entry"; var WarehouseJournalLine: Record "Warehouse Journal Line")
     var
         WarehouseEntryFunctions_LC: Codeunit "BET FN Warehouse Entry Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnBeforeBinContentInsert, '', false, false)]
-    local procedure OnBeforeBinContentInsert(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
+    local procedure WhseJnlRegisterLine_OnBeforeBinContentInsert(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
     var
         WarehouseEntryFunctions_LC: Codeunit "BET FN Warehouse Entry Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnAfterCode, '', false, false)]
-    local procedure OnAfterCode(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    local procedure WhseJnlRegisterLine_OnAfterCode(var WarehouseJournalLine: Record "Warehouse Journal Line")
     var
         WhseGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin

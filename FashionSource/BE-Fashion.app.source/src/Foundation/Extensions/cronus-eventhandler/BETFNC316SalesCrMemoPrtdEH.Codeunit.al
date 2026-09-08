@@ -7,7 +7,7 @@ codeunit 5407856 "BET FN C316SalesCrMemoPrtdEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Cr. Memo-Printed", OnBeforeModify, '', false, false)]
-    local procedure OnBeforeModify(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    local procedure SalesCrMemoPrinted_OnBeforeModify(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     var
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin

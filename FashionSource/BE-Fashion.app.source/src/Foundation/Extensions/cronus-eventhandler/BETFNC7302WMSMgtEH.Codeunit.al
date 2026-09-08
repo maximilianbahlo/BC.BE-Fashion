@@ -7,21 +7,21 @@ codeunit 5407790 "BET FN C7302WMSMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnBeforeCheckItemJnlLineFieldChange, '', false, false)]
-    local procedure OnBeforeCheckItemJnlLineFieldChange(var IsHandled: Boolean)
+    local procedure WMSManagement_OnBeforeCheckItemJnlLineFieldChange(var IsHandled: Boolean)
     begin
         // [cronus-object-functions]
         IsHandled := true;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnBeforeCheckItemJnlLineLocation, '', false, false)]
-    local procedure OnBeforeCheckItemJnlLineLocation(var IsHandled: Boolean)
+    local procedure WMSManagement_OnBeforeCheckItemJnlLineLocation(var IsHandled: Boolean)
     begin
         // [cronus-object-functions]
         IsHandled := true;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnInitWhseJnlLineCopyFromItemJnlLine, '', false, false)]
-    local procedure OnInitWhseJnlLineCopyFromItemJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; ItemJournalLine: Record "Item Journal Line")
+    local procedure WMSManagement_OnInitWhseJnlLineCopyFromItemJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; ItemJournalLine: Record "Item Journal Line")
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin
@@ -30,7 +30,7 @@ codeunit 5407790 "BET FN C7302WMSMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnShowSourceDocLine, '', false, false)]
-    local procedure OnShowSourceDocLine(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer)
+    local procedure WMSManagement_OnShowSourceDocLine(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer)
     var
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
     begin
@@ -39,7 +39,7 @@ codeunit 5407790 "BET FN C7302WMSMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnAfterSetZoneAndBins, '', false, false)]
-    local procedure OnAfterSetZoneAndBins(var WarehouseJournalLine: Record "Warehouse Journal Line"; ItemJournalLine: Record "Item Journal Line"; Location: Record Location; Bin: Record Bin)
+    local procedure WMSManagement_OnAfterSetZoneAndBins(var WarehouseJournalLine: Record "Warehouse Journal Line"; ItemJournalLine: Record "Item Journal Line"; Location: Record Location; Bin: Record Bin)
     var
         InnercompanyPostingMgt: Codeunit "BET FN Innercompany Post Mgt";
     begin

@@ -6,7 +6,7 @@ codeunit 5079383 "BET FN C443SalesPostPrepmtYNEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayment (Yes/No)", "OnPostPrepmtDocumentOnBeforeRunSalesPostPrepayments", '', false, false)]
-    local procedure OnPostPrepmtDocumentOnBeforeRunSalesPostPrepayments_FN(var SuppressCommit: Boolean)
+    local procedure SalesPostPrepaymentYesNo_OnPostPrepmtDocumentOnBeforeRunSalesPostPrepayments(var SuppressCommit: Boolean)
     begin
         SuppressCommit := true;
     end;

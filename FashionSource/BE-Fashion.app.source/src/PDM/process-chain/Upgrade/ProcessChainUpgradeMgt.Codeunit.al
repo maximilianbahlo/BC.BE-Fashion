@@ -303,7 +303,7 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
-    local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
+    local procedure UpgradeTag_OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]])
     begin
         PerCompanyUpgradeTags.Add(GetMoveProcessChainSetupUpgradeTag());
         PerCompanyUpgradeTags.Add(GetMoveProcessChainTasksUpgradeTag());

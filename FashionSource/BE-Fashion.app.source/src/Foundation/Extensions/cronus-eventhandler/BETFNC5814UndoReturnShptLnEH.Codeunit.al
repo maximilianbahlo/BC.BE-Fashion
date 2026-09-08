@@ -7,7 +7,7 @@ codeunit 5407748 "BET FN C5814UndoReturnShptLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", OnAfterCopyItemJnlLineFromReturnShpt, '', false, false)]
-    local procedure OnAfterCopyItemJnlLineFromReturnShpt_FN(var ItemJournalLine: Record "Item Journal Line"; ReturnShipmentLine: Record "Return Shipment Line")
+    local procedure UndoReturnShipmentLine_OnAfterCopyItemJnlLineFromReturnShpt(var ItemJournalLine: Record "Item Journal Line"; ReturnShipmentLine: Record "Return Shipment Line")
     var
         UndoRetShipLineFunctions_LC: Codeunit "BET FN Undo Ret Shpt Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407748 "BET FN C5814UndoReturnShptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", OnBeforeCheckReturnShptLine, '', false, false)]
-    local procedure OnBeforeCheckReturnShptLine_FN(var ReturnShptLine: Record "Return Shipment Line")
+    local procedure UndoReturnShipmentLine_OnBeforeCheckReturnShptLine(var ReturnShptLine: Record "Return Shipment Line")
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin

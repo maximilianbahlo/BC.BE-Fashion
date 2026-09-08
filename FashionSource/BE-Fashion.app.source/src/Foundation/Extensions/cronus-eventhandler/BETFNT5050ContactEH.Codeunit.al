@@ -7,7 +7,7 @@ codeunit 5407801 "BET FN T5050ContactEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::Contact, OnAfterCreateCustomer, '', true, true)]
-    local procedure OnAfterCreateCustomer(var Contact: Record Contact; var Customer: Record Customer)
+    local procedure Contact_OnAfterCreateCustomer(var Contact: Record Contact; var Customer: Record Customer)
     var
         ContactFunctions_LC: Codeunit "BET FN Contact Functions";
     begin

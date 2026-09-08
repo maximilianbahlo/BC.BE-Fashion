@@ -7,7 +7,7 @@ codeunit 5407839 "BET FN C82SalesPostPrintEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post + Print", OnBeforeConfirmPost, '', false, false)]
-    local procedure OnBeforeConfirmPost_FN(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean; var SendReportAsEmail: Boolean; var DefaultOption: Integer)
+    local procedure SalesPostPrint_OnBeforeConfirmPost(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean; var SendReportAsEmail: Boolean; var DefaultOption: Integer)
     var
         SalesPostPrintFN_LC: Codeunit "BET FN Sales Posting Print FN";
     begin

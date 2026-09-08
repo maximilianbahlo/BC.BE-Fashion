@@ -7,7 +7,7 @@ codeunit 5407793 "BET FN C427ICInboxOutboxMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, OnBeforeCreateOutboxSalesInvTrans, '', false, false)]
-    local procedure OnBeforeCreateOutboxSalesInvTrans_FN(SalesInvoiceHeader: Record "Sales Invoice Header"; var IsHandled: Boolean)
+    local procedure ICInboxOutboxMgt_OnBeforeCreateOutboxSalesInvTrans(SalesInvoiceHeader: Record "Sales Invoice Header"; var IsHandled: Boolean)
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "BET FN IC Inbx Outbx Mgt Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407793 "BET FN C427ICInboxOutboxMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, OnBeforeCreateOutboxSalesCrMemoTrans, '', false, false)]
-    local procedure OnBeforeCreateOutboxSalesCrMemoTrans_FN(SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var IsHandled: Boolean)
+    local procedure ICInboxOutboxMgt_OnBeforeCreateOutboxSalesCrMemoTrans(SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var IsHandled: Boolean)
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "BET FN IC Inbx Outbx Mgt Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407793 "BET FN C427ICInboxOutboxMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, OnBeforeICInboxTransInsert, '', false, false)]
-    local procedure OnBeforeICInboxTransInsert_FN(var ICInboxTransaction: Record "IC Inbox Transaction"; ICOutboxTransaction: Record "IC Outbox Transaction")
+    local procedure ICInboxOutboxMgt_OnBeforeICInboxTransInsert(var ICInboxTransaction: Record "IC Inbox Transaction"; ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "BET FN IC Inbx Outbx Mgt Funcs";
     begin
@@ -34,7 +34,7 @@ codeunit 5407793 "BET FN C427ICInboxOutboxMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, OnAfterICInboxTransInsert, '', false, false)]
-    local procedure OnAfterICInboxTransInsert_FN(ICOutboxTransaction: Record "IC Outbox Transaction")
+    local procedure ICInboxOutboxMgt_OnAfterICInboxTransInsert(ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "BET FN IC Inbx Outbx Mgt Funcs";
     begin

@@ -7,7 +7,7 @@ codeunit 5407879 "BET FN R511CompleteICInbxActEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Report, Report::"Complete IC Inbox Action", OnBeforeHandledInboxTransactionInsert, '', false, false)]
-    local procedure OnBeforeHandledInboxTransactionInsert_FN(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
+    local procedure CompleteICInboxAction_OnBeforeHandledInboxTransactionInsert(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
     var
         CompleteICInboxAFunctions_LC: Codeunit "BET FN Complete IC Inbx Funcs";
     begin

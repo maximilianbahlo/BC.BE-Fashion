@@ -7,7 +7,7 @@ codeunit 5407630 "BET FN T81GenJournalLineEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnAfterCopyGenJnlLineFromPurchHeader, '', false, false)]
-    local procedure OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader: Record "Purchase Header"; var GenJournalLine: Record "Gen. Journal Line")
+    local procedure GenJournalLine_OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader: Record "Purchase Header"; var GenJournalLine: Record "Gen. Journal Line")
     var
         GenJnlLineFunctions_LC: Codeunit "BET FN General Jnl Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407630 "BET FN T81GenJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", OnAfterCopyGenJnlLineFromSalesHeader, '', false, false)]
-    local procedure OnAfterCopyGenJnlLineFromSalesHeader(SalesHeader: Record "Sales Header"; var GenJournalLine: Record "Gen. Journal Line")
+    local procedure GenJournalLine_OnAfterCopyGenJnlLineFromSalesHeader(SalesHeader: Record "Sales Header"; var GenJournalLine: Record "Gen. Journal Line")
     var
         GenJnlLineFunctions_LC: Codeunit "BET FN General Jnl Ln Funcs";
     begin

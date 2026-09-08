@@ -7,7 +7,7 @@ codeunit 5079224 "BET FN P729CopyItemEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Page, Page::"Copy Item", OnAfterInitCopyItemBuffer, '', false, false)]
-    local procedure OnAfterInitCopyItemBuffer_FN(var CopyItemBuffer: Record "Copy Item Buffer")
+    local procedure CopyItem_OnAfterInitCopyItemBuffer(var CopyItemBuffer: Record "Copy Item Buffer")
     var
         CopyItemMgt_LC: Codeunit "BET FN Copy Item Mgt";
     begin
@@ -16,7 +16,7 @@ codeunit 5079224 "BET FN P729CopyItemEH"
     end;
 
     [EventSubscriber(ObjectType::Page, Page::"Copy Item", OnAfterValidateShouldCopyAllInformation, '', false, false)]
-    local procedure OnAfterValidateShouldCopyAllInformation_FN(var CopyItemBuffer: Record "Copy Item Buffer"; ShouldCopyAllInfo: Boolean)
+    local procedure CopyItem_OnAfterValidateShouldCopyAllInformation(var CopyItemBuffer: Record "Copy Item Buffer"; ShouldCopyAllInfo: Boolean)
     var
         CopyItemMgt: Codeunit "BET FN Copy Item Mgt";
     begin

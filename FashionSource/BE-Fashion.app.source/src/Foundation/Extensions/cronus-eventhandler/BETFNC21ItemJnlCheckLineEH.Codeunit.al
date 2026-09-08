@@ -7,7 +7,7 @@ codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", OnAfterCheckItemJnlLine, '', false, false)]
-    local procedure OnAfterCheckItemJnlLine_FN(var ItemJnlLine: Record "Item Journal Line")
+    local procedure ItemJnlCheckLine_OnAfterCheckItemJnlLine(var ItemJnlLine: Record "Item Journal Line")
     var
         ItemJnlCheckLineFunctions_LC: Codeunit "BET FN Item Jnl Chk Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", OnBeforeCheckDimensions, '', false, false)]
-    local procedure OnBeforeCheckDimensions_FN(var ItemJournalLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; var IsHandled: Boolean)
+    local procedure ItemJnlCheckLine_OnBeforeCheckDimensions(var ItemJournalLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; var IsHandled: Boolean)
     var
         ItemJnlCheckLineFunctions_LC: Codeunit "BET FN Item Jnl Chk Ln Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", OnBeforeCheckPhysInventory, '', false, false)]
-    local procedure OnBeforeCheckPhysInventory(ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    local procedure ItemJnlCheckLine_OnBeforeCheckPhysInventory(ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
     begin

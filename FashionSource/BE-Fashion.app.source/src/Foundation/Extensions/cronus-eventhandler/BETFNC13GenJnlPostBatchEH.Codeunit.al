@@ -7,7 +7,7 @@ codeunit 5407767 "BET FN C13GenJnlPostBatchEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Batch", OnPostAllocationsOnBeforeCopyFromGenJnlAlloc, '', false, false)]
-    local procedure OnPostAllocationsOnBeforeCopyFromGenJnlAlloc(var GenJournalLine: Record "Gen. Journal Line"; var AllocateGenJournalLine: Record "Gen. Journal Line")
+    local procedure GenJnlPostBatch_OnPostAllocationsOnBeforeCopyFromGenJnlAlloc(var GenJournalLine: Record "Gen. Journal Line"; var AllocateGenJournalLine: Record "Gen. Journal Line")
     var
         GenJnlLineFunctions_LC: Codeunit "BET FN General Jnl Ln Funcs";
     begin

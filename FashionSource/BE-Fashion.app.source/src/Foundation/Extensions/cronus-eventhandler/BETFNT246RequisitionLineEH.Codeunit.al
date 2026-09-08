@@ -8,7 +8,7 @@ codeunit 5407628 "BET FN T246RequisitionLineEH"
     Permissions = tabledata "Item Variant" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnAfterCopyFromItem, '', false, false)]
-    local procedure OnAfterCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item)
+    local procedure RequisitionLine_OnAfterCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item)
     var
         RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
     begin
@@ -17,7 +17,7 @@ codeunit 5407628 "BET FN T246RequisitionLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Requisition Line"; var xRec: Record "Requisition Line"; CurrFieldNo: Integer)
+    local procedure RequisitionLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Requisition Line"; var xRec: Record "Requisition Line"; CurrFieldNo: Integer)
     var
         RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
     begin
@@ -26,7 +26,7 @@ codeunit 5407628 "BET FN T246RequisitionLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnBeforeCopyFromItem, '', false, false)]
-    local procedure OnBeforeCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item; xRequisitionLine: Record "Requisition Line"; FieldNo: Integer)
+    local procedure RequisitionLine_OnBeforeCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item; xRequisitionLine: Record "Requisition Line"; FieldNo: Integer)
     var
         ItemVariant: Record "Item Variant";
         RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";

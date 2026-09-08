@@ -7,7 +7,7 @@ codeunit 5407838 "BET FN C81SalesPostYesNoEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeConfirmSalesPost, '', false, false)]
-    local procedure OnBeforeConfirmSalesPost_FN(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean)
+    local procedure SalesPostYesNo_OnBeforeConfirmSalesPost(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
         SalesPostYesNoFunctions_LC: Codeunit "BET FN Sales Post Yes No Funcs";
@@ -20,7 +20,7 @@ codeunit 5407838 "BET FN C81SalesPostYesNoEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeOnRun, '', false, false)]
-    local procedure OnBeforeOnRun(var SalesHeader: Record "Sales Header")
+    local procedure SalesPostYesNo_OnBeforeOnRun(var SalesHeader: Record "Sales Header")
     var
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin

@@ -69,7 +69,7 @@ codeunit 5407605 "Feature Key OnUpgrade"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerDatabaseUpgradeTags, '', false, false)]
-    local procedure OnGetPerDatabaseUpgradeTags(var PerDatabaseUpgradeTags: List of [Code[250]])
+    local procedure UpgradeTag_OnGetPerDatabaseUpgradeTags(var PerDatabaseUpgradeTags: List of [Code[250]])
     begin
         PerDatabaseUpgradeTags.Add(GetMigrateLegacyEnabledFeatureKeysUpgradeTag());
     end;

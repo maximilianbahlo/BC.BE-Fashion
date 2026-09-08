@@ -8,7 +8,7 @@
     /// </summary>
     /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeDeleteAfterPosting, '', false, false)]
-    local procedure "OnBeforeDeleteAfterPostingFN"(var PurchaseHeader: Record "Purchase Header")
+    local procedure PurchPost_OnBeforeDeleteAfterPosting(var PurchaseHeader: Record "Purchase Header")
     var
         BETFNININVOICHeader: Record "BET FN IN INVOIC Header";
     begin

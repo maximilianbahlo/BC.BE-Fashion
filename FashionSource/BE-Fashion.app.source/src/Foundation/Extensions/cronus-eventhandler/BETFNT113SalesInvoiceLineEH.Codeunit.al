@@ -9,7 +9,7 @@ codeunit 5407629 "BET FN T113SalesInvoiceLineEH"
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", OnAfterInitFromSalesLine, '', false, false)]
-    local procedure OnAfterInitFromSalesLine(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
+    local procedure SalesInvoiceLine_OnAfterInitFromSalesLine(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
     var
         SalesInvoiceLineFunctions_LC: Codeunit "BET FN Sales Invoice Ln Funcs";
     begin
@@ -18,7 +18,7 @@ codeunit 5407629 "BET FN T113SalesInvoiceLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Sales Invoice Line"; RunTrigger: Boolean)
+    local procedure SalesInvoiceLine_OnBeforeDeleteEvent(var Rec: Record "Sales Invoice Line"; RunTrigger: Boolean)
     var
         SalesInvoiceLineFunctions_LC: Codeunit "BET FN Sales Invoice Ln Funcs";
     begin

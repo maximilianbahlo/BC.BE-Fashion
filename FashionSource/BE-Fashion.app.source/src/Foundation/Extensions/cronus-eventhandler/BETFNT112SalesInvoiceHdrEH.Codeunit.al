@@ -8,7 +8,7 @@ codeunit 5079277 "BET FN T112SalesInvoiceHdrEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", OnBeforeInsertEvent, '', false, false)]
-    local procedure SetToPrintOnSalesInvoiceHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
+    local procedure SalesInvoiceHeader_OnBeforeInsertEvent(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
     var
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin
@@ -19,7 +19,7 @@ codeunit 5079277 "BET FN T112SalesInvoiceHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", OnAfterInsertEvent, '', false, false)]
-    local procedure InsertEMailDocumentFromSalesInvHeader(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
+    local procedure SalesInvoiceHeader_OnAfterInsertEvent(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin

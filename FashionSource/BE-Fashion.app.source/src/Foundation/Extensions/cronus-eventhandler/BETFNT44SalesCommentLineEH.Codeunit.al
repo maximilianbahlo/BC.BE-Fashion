@@ -7,7 +7,7 @@ codeunit 5407636 "BET FN T44SalesCommentLineEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Comment Line", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsert(var Rec: Record "Sales Comment Line"; RunTrigger: Boolean)
+    local procedure SalesCommentLine_OnBeforeInsertEvent(var Rec: Record "Sales Comment Line"; RunTrigger: Boolean)
     var
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";
     begin

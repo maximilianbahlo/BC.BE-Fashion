@@ -7,7 +7,7 @@ codeunit 5407899 "BET FN C5882PhysInvtOrdReopEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Reopen", OnAfterOnRun, '', false, false)]
-    local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    local procedure PhysInvtOrderReopen_OnAfterOnRun(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var
         PhysInvtOrderReopenFcts_LC: Codeunit "BET FN Phys Invt OrdReop Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407899 "BET FN C5882PhysInvtOrdReopEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Reopen", OnBeforePhysInvtOrderLineModify, '', false, false)]
-    local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure PhysInvtOrderReopen_OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderReopenFcts_LC: Codeunit "BET FN Phys Invt OrdReop Funcs";
     begin

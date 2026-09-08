@@ -7,7 +7,7 @@ codeunit 5079248 "BET FN T7000PriceListHeaderEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Price List Header", OnAfterCopyFromPriceSource, '', false, false)]
-    local procedure BETFNOnAfterCopyToPriceSource(var sender: Record "Price List Header"; PriceSource: Record "Price Source")
+    local procedure PriceListHeader_OnAfterCopyFromPriceSource(var sender: Record "Price List Header"; PriceSource: Record "Price Source")
     var
         BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
     begin
@@ -16,7 +16,7 @@ codeunit 5079248 "BET FN T7000PriceListHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Price List Header", OnBeforeValidateEvent, "Currency Code", false, false)]
-    local procedure BETFNOnBeforeValidateCurrencyCode(var Rec: Record "Price List Header"; var xRec: Record "Price List Header")
+    local procedure PriceListHeader_OnBeforeValidateEvent_CurrencyCode(var Rec: Record "Price List Header"; var xRec: Record "Price List Header")
     var
         BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
     begin

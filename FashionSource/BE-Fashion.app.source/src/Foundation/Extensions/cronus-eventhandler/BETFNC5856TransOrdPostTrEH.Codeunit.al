@@ -11,7 +11,7 @@ codeunit 5407813 "BET FN C5856TransOrdPostTrEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Transfer", OnInsertDirectTransHeaderOnBeforeDirectTransHeaderInsert, '', false, false)]
-    local procedure OnInsertDirectTransHeaderOnBeforeDirectTransHeaderInsert_FN(var DirectTransHeader: Record "Direct Trans. Header"; TransferHeader: Record "Transfer Header")
+    local procedure TransferOrderPostTransfer_OnInsertDirectTransHeaderOnBeforeDirectTransHeaderInsert(var DirectTransHeader: Record "Direct Trans. Header"; TransferHeader: Record "Transfer Header")
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
     begin

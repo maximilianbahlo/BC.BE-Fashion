@@ -8,7 +8,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Net Weight", false, false)]
-    local procedure OnAfterValidateNetWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_NetWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
@@ -17,7 +17,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Gross Weight", false, false)]
-    local procedure OnAfterValidateGrossWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_GrossWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
@@ -26,7 +26,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "No. 2", false, false)]
-    local procedure OnAfterValidateNo2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_No2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
@@ -38,7 +38,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Description", false, false)]
-    local procedure OnAfterValidateDescription(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_Description(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
@@ -48,7 +48,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Description 2", false, false)]
-    local procedure OnAfterValidateDescription2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_Description2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
@@ -58,7 +58,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Vendor Item No.", false, false)]
-    local procedure OnAfterValidateVendorItemNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_VendorItemNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
     begin
@@ -71,7 +71,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "BET FN Ident Nos Type Enum", false, false)]
-    local procedure OnAfterValidateIdentNumbersType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_BETFNIdentNosTypeEnum(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
@@ -80,7 +80,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterDeleteRelatedData, '', false, false)]
-    local procedure OnAfterDeleteRelatedData(Item: Record Item)
+    local procedure Item_OnAfterDeleteRelatedData(Item: Record Item)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
@@ -89,7 +89,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Item Category Code", false, false)]
-    local procedure OnAfterValidateItemCategoryCode(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_ItemCategoryCode(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
@@ -97,7 +97,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, "Vendor No.", false, false)]
-    local procedure OnAfterValidateVendorNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnAfterValidateEvent_VendorNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
@@ -105,7 +105,7 @@ codeunit 5407812 "BET FN T27ItemEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnBeforeValidateEvent, "Base Unit of Measure", false, false)]
-    local procedure OnBeforeValidateBaseUnitOfMeasure(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure Item_OnBeforeValidateEvent_BaseUnitOfMeasure(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin

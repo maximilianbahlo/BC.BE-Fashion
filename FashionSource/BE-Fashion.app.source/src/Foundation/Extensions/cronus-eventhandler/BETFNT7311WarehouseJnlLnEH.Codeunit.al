@@ -7,7 +7,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, "Whse. Document Type", false, false)]
-    local procedure OnBeforeValidateWhseDocumentType(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
+    local procedure WarehouseJournalLine_OnBeforeValidateEvent_WhseDocumentType(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, "Item No.", false, false)]
-    local procedure OnAfterValidateItemNo(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
+    local procedure WarehouseJournalLine_OnAfterValidateEvent_ItemNo(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         Item: Record Item;
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
@@ -33,7 +33,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Warehouse Journal Line")
+    local procedure WarehouseJournalLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Warehouse Journal Line")
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin

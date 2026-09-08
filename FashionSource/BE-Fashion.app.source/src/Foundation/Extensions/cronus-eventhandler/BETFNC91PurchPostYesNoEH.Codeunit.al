@@ -7,7 +7,7 @@ codeunit 5407794 "BET FN C91PurchPostYesNoEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", OnBeforeConfirmPost, '', false, false)]
-    local procedure OnBeforeConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"; var HideDialog: Boolean; var IsHandled: Boolean)
+    local procedure PurchPostYesNo_OnBeforeConfirmPost(var PurchaseHeader: Record "Purchase Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var
         PurchPostYesNoFunctions_LC: Codeunit "BET FN Purch Post Yes No Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407794 "BET FN C91PurchPostYesNoEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", OnBeforeRunPreview, '', false, false)]
-    local procedure OnBeforeRunPreview_FN(RecVar: Variant; var Result: Boolean; var IsHandled: Boolean)
+    local procedure PurchPostYesNo_OnBeforeRunPreview(RecVar: Variant; var Result: Boolean; var IsHandled: Boolean)
     var
         PurchPostYesNoFunctions_LC: Codeunit "BET FN Purch Post Yes No Funcs";
     begin

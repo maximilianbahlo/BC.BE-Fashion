@@ -2,7 +2,7 @@ codeunit 5407661 "BET FN P 9657 CustRepSel EH"
 {
     Access = Internal;
     [EventSubscriber(ObjectType::Page, Page::"Customer Report Selections", OnAfterOnMapTableUsageValueToPageValue, '', false, false)]
-    local procedure OnAfterOnMapTableUsageValueToPageValue(CustomReportSelection: Record "Custom Report Selection"; var Usage2: Enum "Custom Report Selection Sales")
+    local procedure CustomerReportSelections_OnAfterOnMapTableUsageValueToPageValue(CustomReportSelection: Record "Custom Report Selection"; var Usage2: Enum "Custom Report Selection Sales")
     begin
         case CustomReportSelection.Usage of
             "Report Selection Usage"::"BET FN Inh.Coll.":
@@ -17,7 +17,7 @@ codeunit 5407661 "BET FN P 9657 CustRepSel EH"
     end;
 
     [EventSubscriber(ObjectType::Page, Page::"Customer Report Selections", OnValidateUsage2OnCaseElse, '', false, false)]
-    local procedure OnValidateUsage2OnCaseElse(var CustomReportSelection: Record "Custom Report Selection"; ReportUsage: Option)
+    local procedure CustomerReportSelections_OnValidateUsage2OnCaseElse(var CustomReportSelection: Record "Custom Report Selection"; ReportUsage: Option)
     begin
         case ReportUsage of
             "Custom Report Selection Sales"::"BET FN Inh.Coll.".AsInteger():

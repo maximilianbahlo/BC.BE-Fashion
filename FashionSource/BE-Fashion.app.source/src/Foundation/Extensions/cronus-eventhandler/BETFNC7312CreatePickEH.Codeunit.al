@@ -7,7 +7,7 @@ codeunit 5407755 "BET FN C7312CreatePickEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", OnCreateTempActivityLineOnAfterTransferFrom, '', false, false)]
-    local procedure OnCreateTempActivityLineOnAfterTransferFrom_FN(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
+    local procedure CreatePick_OnCreateTempActivityLineOnAfterTransferFrom(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407755 "BET FN C7312CreatePickEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", OnAfterCreateWhseDocument, '', false, false)]
-    local procedure OnAfterCreateWhseDocument(var FirstWhseDocNo: Code[20]; var LastWhseDocNo: Code[20]; CreatePickParameters: Record "Create Pick Parameters" temporary)
+    local procedure CreatePick_OnAfterCreateWhseDocument(var FirstWhseDocNo: Code[20]; var LastWhseDocNo: Code[20]; CreatePickParameters: Record "Create Pick Parameters" temporary)
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
     begin

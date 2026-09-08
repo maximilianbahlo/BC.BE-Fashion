@@ -7,7 +7,7 @@ codeunit 5407835 "BET FN T5746TransferRcptHdrEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Receipt Header", OnAfterCopyFromTransferHeader, '', false, false)]
-    local procedure OnAfterCopyFromTransferHeader_FN(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
+    local procedure TransferReceiptHeader_OnAfterCopyFromTransferHeader(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
     begin

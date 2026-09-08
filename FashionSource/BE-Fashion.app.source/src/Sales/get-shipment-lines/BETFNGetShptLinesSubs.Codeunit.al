@@ -25,7 +25,7 @@ codeunit 5407904 "BET FN Get Shpt Lines Subs"
     /// </summary>
     /// <param name="SalesShipmentLine2">The sales shipment line record.</param>
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Shipment", OnBeforeCreateInvLines, '', false, false)]
-    local procedure OnBeforeCreateInvLines(var SalesShipmentLine2: Record "Sales Shipment Line")
+    local procedure SalesGetShipment_OnBeforeCreateInvLines(var SalesShipmentLine2: Record "Sales Shipment Line")
     var
         ShipmentNoList: List of [Code[20]];
         SelectedShipmentNoFilter: Text;

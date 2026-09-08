@@ -6,7 +6,7 @@ codeunit 5407789 "BET FN T5766WhseActivHdrEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", OnAfterDeleteWhseActivHeader, '', false, false)]
-    local procedure OnAfterDeleteWhseActivHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    local procedure WarehouseActivityHeader_OnAfterDeleteWhseActivHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header")
     var
         WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
     begin

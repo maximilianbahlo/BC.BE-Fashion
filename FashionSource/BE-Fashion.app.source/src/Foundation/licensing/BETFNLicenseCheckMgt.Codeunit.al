@@ -49,7 +49,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     #region notification
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Role Center Notification Mgt.", OnBeforeShowNotifications, '', false, false)]
-    local procedure OnBeforeShowNotificationsBETFN()
+    local procedure RoleCenterNotificationMgt_OnBeforeShowNotifications()
     begin
         ShowEvaluationNotification();
     end;

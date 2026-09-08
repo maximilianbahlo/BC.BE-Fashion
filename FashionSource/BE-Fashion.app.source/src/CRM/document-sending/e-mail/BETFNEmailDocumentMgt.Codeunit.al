@@ -930,7 +930,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     // Correct identifier syntax for event subscriber
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Mail Management", OnSetIsHandlingGetEmailBodyCustomer, '', false, false)]
-    local procedure HandleOnOnSetIsHandlingGetEmailBodyCustomer(var Result: Boolean)
+    local procedure MailManagement_OnSetIsHandlingGetEmailBodyCustomer(var Result: Boolean)
     begin
         BETFNEmailDocumentSI.GetBodyMode(Result);
     end;

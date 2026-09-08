@@ -7,7 +7,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", OnBeforeOnRun, '', false, false)]
-    local procedure OnBeforeRun_FN(var SalesLine: Record "Sales Line")
+    local procedure SalesExplodeBOM_OnBeforeOnRun(var SalesLine: Record "Sales Line")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", OnRunOnBeforeCalcNoOfBOMComp, '', false, false)]
-    local procedure OnBeforeFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
+    local procedure SalesExplodeBOM_OnRunOnBeforeCalcNoOfBOMComp(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", OnRunOnAfterFromBOMCompSetFilters, '', false, false)]
-    local procedure OnAfterFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
+    local procedure SalesExplodeBOM_OnRunOnAfterFromBOMCompSetFilters(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
@@ -34,7 +34,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", OnBeforeCopyFromBOMToSalesLine, '', false, false)]
-    local procedure OnBeforeCopyFromBOM_FN(BOMComponent: Record "BOM Component")
+    local procedure SalesExplodeBOM_OnBeforeCopyFromBOMToSalesLine(BOMComponent: Record "BOM Component")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
@@ -43,7 +43,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", OnInsertOfExplodedBOMLineToSalesLine, '', false, false)]
-    local procedure OnInsertOfExplodedBOMLineToSalesLine_FN(var ToSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line")
+    local procedure SalesExplodeBOM_OnInsertOfExplodedBOMLineToSalesLine(var ToSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin

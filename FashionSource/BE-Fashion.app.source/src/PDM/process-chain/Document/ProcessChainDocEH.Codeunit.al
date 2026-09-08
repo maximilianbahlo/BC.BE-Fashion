@@ -11,7 +11,7 @@ codeunit 5232603 "Process Chain Doc EH"
     Permissions = tabledata "Process Chain Hdr" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Customized Calendar Change", OnAfterCalcCalendarCode, '', false, false)]
-    local procedure SetCalenderCode(var CustomizedCalendarChange: Record "Customized Calendar Change")
+    local procedure CustomizedCalendarChange_OnAfterCalcCalendarCode(var CustomizedCalendarChange: Record "Customized Calendar Change")
     var
         ProcessChainHdr: Record "Process Chain Hdr";
     begin

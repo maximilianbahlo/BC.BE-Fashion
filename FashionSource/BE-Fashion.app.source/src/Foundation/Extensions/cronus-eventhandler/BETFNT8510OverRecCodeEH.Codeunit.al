@@ -11,7 +11,7 @@ codeunit 5079454 "BET FN T8510 OverRecCode EH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Over-Receipt Code", OnBeforeCheckMinMaxValue, '', false, false)]
-    local procedure OnBeforeCheckMinMaxValue(var OverReceiptCode: Record "Over-Receipt Code"; var IsHandled: Boolean)
+    local procedure OverReceiptCode_OnBeforeCheckMinMaxValue(var OverReceiptCode: Record "Over-Receipt Code"; var IsHandled: Boolean)
     var
         BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
     begin

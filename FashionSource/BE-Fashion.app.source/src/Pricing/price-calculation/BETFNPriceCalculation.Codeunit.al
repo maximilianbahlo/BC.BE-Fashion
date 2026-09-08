@@ -491,13 +491,13 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price Calculation Mgt.", OnFindSupportedSetup, '', false, false)]
-    local procedure OnFindImplementationHandler(var TempPriceCalculationSetup: Record "Price Calculation Setup" temporary)
+    local procedure PriceCalculationMgt_OnFindSupportedSetup(var TempPriceCalculationSetup: Record "Price Calculation Setup" temporary)
     begin
         AddSupportedSetup(TempPriceCalculationSetup);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", OnCompanyInitialize, '', false, false)]
-    local procedure OnCompanyInitializeHandler()
+    local procedure CompanyInitialize_OnCompanyInitialize()
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin

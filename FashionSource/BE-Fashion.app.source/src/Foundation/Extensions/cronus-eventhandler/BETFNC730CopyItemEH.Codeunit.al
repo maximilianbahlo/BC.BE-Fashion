@@ -7,7 +7,7 @@ codeunit 5079223 "BET FN C730CopyItemEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnAfterCopyItem, '', false, false)]
-    local procedure OnAfterCopyItem_FN(var CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
+    local procedure CopyItem_OnAfterCopyItem(var CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item)
     var
         CopyItemMgt_LC: Codeunit "BET FN Copy Item Mgt";
     begin
@@ -46,7 +46,7 @@ codeunit 5079223 "BET FN C730CopyItemEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnBeforeCopyItemVariants, '', false, false)]
-    local procedure OnBeforeCopyItemVariants_FN(var TempCopyItemBuffer: Record "Copy Item Buffer" temporary; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
+    local procedure CopyItem_OnBeforeCopyItemVariants(var TempCopyItemBuffer: Record "Copy Item Buffer" temporary; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     var
         CopyItemMgt_LC: Codeunit "BET FN Copy Item Mgt";
     begin
@@ -55,7 +55,7 @@ codeunit 5079223 "BET FN C730CopyItemEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnBeforeCopyItem, '', false, false)]
-    local procedure OnBeforeCopyItem_FN(var CopyItemBuffer: Record "Copy Item Buffer")
+    local procedure CopyItem_OnBeforeCopyItem(var CopyItemBuffer: Record "Copy Item Buffer")
     var
         CopyItemMgt: Codeunit "BET FN Copy Item Mgt";
     begin

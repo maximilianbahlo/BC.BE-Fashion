@@ -7,7 +7,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeChartDescription, '', false, false)]
-    local procedure OnBeforeChartDescription_FN(ChartDefinition: Record "Chart Definition"; var ChartDescription: Text; var IsHandled: Boolean)
+    local procedure ChartManagement_OnBeforeChartDescription(ChartDefinition: Record "Chart Definition"; var ChartDescription: Text; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin
@@ -16,7 +16,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeDataPointClicked, '', false, false)]
-    local procedure OnBeforeDataPointClicked_FN(var BusinessChartBuffer: Record "Business Chart Buffer"; var ChartDefinition: Record "Chart Definition"; var IsHandled: Boolean)
+    local procedure ChartManagement_OnBeforeDataPointClicked(var BusinessChartBuffer: Record "Business Chart Buffer"; var ChartDefinition: Record "Chart Definition"; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin
@@ -25,7 +25,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnAfterPopulateChartDefinitionTable, '', false, false)]
-    local procedure OnAfterPopulateChartDefinitionTable_FN()
+    local procedure ChartManagement_OnAfterPopulateChartDefinitionTable()
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin
@@ -34,7 +34,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeSetPeriodLength, '', false, false)]
-    local procedure OnBeforeSetPeriodLength_FN(ChartDefinition: Record "Chart Definition"; PeriodLength: Option; var IsHandled: Boolean)
+    local procedure ChartManagement_OnBeforeSetPeriodLength(ChartDefinition: Record "Chart Definition"; PeriodLength: Option; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin
@@ -43,7 +43,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeUpdateChart, '', false, false)]
-    local procedure OnBeforeUpdateChart_FN(var ChartDefinition: Record "Chart Definition"; var BusinessChartBuffer: Record "Business Chart Buffer"; Period: Option; var IsHandled: Boolean)
+    local procedure ChartManagement_OnBeforeUpdateChart(var ChartDefinition: Record "Chart Definition"; var BusinessChartBuffer: Record "Business Chart Buffer"; Period: Option; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin
@@ -52,7 +52,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeUpdateNextPrevious, '', false, false)]
-    local procedure OnBeforeUpdateNextPrevious_FN(var ChartDefinition: Record "Chart Definition"; var Result: Boolean; var IsHandled: Boolean)
+    local procedure ChartManagement_OnBeforeUpdateNextPrevious(var ChartDefinition: Record "Chart Definition"; var Result: Boolean; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin
@@ -61,7 +61,7 @@ codeunit 5407742 "BET FN C1315ChartMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", OnBeforeUpdateStatusText, '', false, false)]
-    local procedure OnBeforeUpdateStatusText_FN(ChartDefinition: Record "Chart Definition"; BusinessChartBuffer: Record "Business Chart Buffer"; var StatusText: Text; var IsHandled: Boolean)
+    local procedure ChartManagement_OnBeforeUpdateStatusText(ChartDefinition: Record "Chart Definition"; BusinessChartBuffer: Record "Business Chart Buffer"; var StatusText: Text; var IsHandled: Boolean)
     var
         ChartManagementFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
     begin

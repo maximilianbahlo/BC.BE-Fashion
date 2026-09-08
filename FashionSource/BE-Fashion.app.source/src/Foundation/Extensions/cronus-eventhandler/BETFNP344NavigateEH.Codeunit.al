@@ -7,7 +7,7 @@ codeunit 5407799 "BET FN P344NavigateEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterNavigateFindRecords, '', false, false)]
-    local procedure OnAfterNavigateFindRecords_FN(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
+    local procedure Navigate_OnAfterNavigateFindRecords(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     var
         NavigateFunctions_LC: Codeunit "BET FN Navigate Functions";
     begin
@@ -19,7 +19,7 @@ codeunit 5407799 "BET FN P344NavigateEH"
     end;
 
     [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterShowRecords, '', false, false)]
-    local procedure OnAfterNavigateShowRecords_FN(var DocumentEntry: Record "Document Entry" temporary; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean)
+    local procedure Navigate_OnAfterShowRecords(var DocumentEntry: Record "Document Entry" temporary; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean)
     var
         NavigateFunctions_LC: Codeunit "BET FN Navigate Functions";
     begin

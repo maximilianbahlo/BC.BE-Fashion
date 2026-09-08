@@ -7,7 +7,7 @@ codeunit 5407906 "BET FN C7171SalesInfoPaneMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Info-Pane Management", OnBeforeLookupItem, '', false, false)]
-    local procedure OnBeforeLookupItem_FN(var SalesLine: Record "Sales Line"; Item: Record Item; var IsHandled: Boolean)
+    local procedure SalesInfoPaneManagement_OnBeforeLookupItem(var SalesLine: Record "Sales Line"; Item: Record Item; var IsHandled: Boolean)
     var
         SalesInfoPaneFNMgt_LC: Codeunit "BET FN Sales Info Pane FN Mgt";
     begin

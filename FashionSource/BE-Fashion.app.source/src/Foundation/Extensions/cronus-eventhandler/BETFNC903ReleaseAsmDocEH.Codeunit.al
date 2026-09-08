@@ -7,7 +7,7 @@ codeunit 5407855 "BET FN C903ReleaseAsmDocEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Assembly Document", OnBeforeReleaseAssemblyDoc, '', false, false)]
-    local procedure OnBeforeReleaseAssemblyDoc_FN(var AssemblyHeader: Record "Assembly Header")
+    local procedure ReleaseAssemblyDocument_OnBeforeReleaseAssemblyDoc(var AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
     begin

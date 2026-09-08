@@ -7,7 +7,7 @@ codeunit 5407903 "BET FN C5752GetSrcDocOutbndEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Get Source Doc. Outbound", OnBeforeGetSingleOutboundDoc, '', false, false)]
-    local procedure OnBeforeGetSingleOutboundDoc_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
+    local procedure GetSourceDocOutbound_OnBeforeGetSingleOutboundDoc(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     var
         GetSourceDocOutboundFunc_LC: Codeunit "BET FN Get Src Doc Outbnd Func";
     begin
@@ -16,7 +16,7 @@ codeunit 5407903 "BET FN C5752GetSrcDocOutbndEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Get Source Doc. Outbound", OnBeforeCreateFromOutbndTransferOrder, '', false, false)]
-    local procedure "Get Source Doc. Outbound_OnBeforeCreateFromOutbndTransferOrder"(var TransferHeader: Record "Transfer Header")
+    local procedure GetSourceDocOutbound_OnBeforeCreateFromOutbndTransferOrder(var TransferHeader: Record "Transfer Header")
     var
         BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
     begin

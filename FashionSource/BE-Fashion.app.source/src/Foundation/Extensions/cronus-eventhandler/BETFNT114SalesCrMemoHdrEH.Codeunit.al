@@ -8,7 +8,7 @@ codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", OnBeforeInsertEvent, '', false, false)]
-    local procedure SetToPrintOnSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
+    local procedure SalesCrMemoHeader_OnBeforeInsertEvent(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin
@@ -19,7 +19,7 @@ codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", OnAfterInsertEvent, '', false, false)]
-    local procedure InsertEMailDocumentFromSalesCrMemoHeader(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
+    local procedure SalesCrMemoHeader_OnAfterInsertEvent(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin

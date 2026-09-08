@@ -7,7 +7,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnBeforeCheckLines, '', false, false)]
-    local procedure OnBeforeCheckLines_FN(var ItemJnlLine: Record "Item Journal Line")
+    local procedure ItemJnlPostBatch_OnBeforeCheckLines(var ItemJnlLine: Record "Item Journal Line")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
@@ -16,7 +16,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnBeforeWhseJnlPostLineRun, '', false, false)]
-    local procedure OnBeforeWhseJnlPostLineRun(ItemJournalLine: Record "Item Journal Line"; var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
+    local procedure ItemJnlPostBatch_OnBeforeWhseJnlPostLineRun(ItemJournalLine: Record "Item Journal Line"; var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
@@ -24,7 +24,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnCodeOnBeforePostLines, '', false, false)]
-    local procedure OnCodeOnBeforePostLines()
+    local procedure ItemJnlPostBatch_OnCodeOnBeforePostLines()
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
@@ -33,7 +33,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnAfterPostJnlLines, '', false, false)]
-    local procedure OnAfterPostJnlLines()
+    local procedure ItemJnlPostBatch_OnAfterPostJnlLines()
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin

@@ -7,7 +7,7 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeValidateEvent, "Variant Code", false, false)]
-    local procedure OnBeforeValidateVariantCode(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    local procedure WarehouseReceiptLine_OnBeforeValidateEvent_VariantCode(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeValidateEvent, "Item No.", false, false)]
-    local procedure OnBeforeValidateItemNo(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    local procedure WarehouseReceiptLine_OnBeforeValidateEvent_ItemNo(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeValidateEvent, "Qty. to Receive", false, false)]
-    local procedure OnBeforeValidateQtytoReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    local procedure WarehouseReceiptLine_OnBeforeValidateEvent_QtyToReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin
@@ -34,7 +34,7 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnAfterValidateEvent, "Qty. to Receive", false, false)]
-    local procedure OnAfterValidateQtytoReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    local procedure WarehouseReceiptLine_OnAfterValidateEvent_QtyToReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
     begin
@@ -43,7 +43,7 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeOverReceiptProcessing, '', false, false)]
-    local procedure OnBeforeOverReceiptProcessing(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var Result: Boolean; var IsHandled: Boolean; xWarehouseReceiptLine: Record "Warehouse Receipt Line")
+    local procedure WarehouseReceiptLine_OnBeforeOverReceiptProcessing(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var Result: Boolean; var IsHandled: Boolean; xWarehouseReceiptLine: Record "Warehouse Receipt Line")
     var
         BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
     begin
@@ -57,7 +57,7 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnValidateOverReceiptQuantity, '', false, false)]
-    local procedure OnValidateOverReceiptQuantity(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CalledByFieldNo: Integer; var Handled: Boolean)
+    local procedure WarehouseReceiptLine_OnValidateOverReceiptQuantity(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CalledByFieldNo: Integer; var Handled: Boolean)
     var
         BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
     begin

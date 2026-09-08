@@ -23,7 +23,7 @@ codeunit 5079477 "BET FN C5763WhsePostShipManEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforePostSourceTransferDocument, '', false, false)]
-    local procedure OnBeforePostSourceTransferDocument(var TransHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean)
+    local procedure TransferWhsePostShipment_OnBeforePostSourceTransferDocument(var TransHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean)
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin

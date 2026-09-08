@@ -7,7 +7,7 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", OnBeforeRelease, '', false, false)]
-    local procedure OnBeforeRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure WhseShipmentRelease_OnBeforeRelease(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
@@ -31,7 +31,7 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", OnAfterRelease, '', false, false)]
-    local procedure OnAfterRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    local procedure WhseShipmentRelease_OnAfterRelease(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         WhseShipmentReleFunctions_LC: Codeunit "BET FN Whse Shpt Rlse Funcs";
@@ -47,7 +47,7 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", OnBeforeReopen, '', false, false)]
-    local procedure OnBeforeReopen_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure WhseShipmentRelease_OnBeforeReopen(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhseShipmentReleFunctions_LC: Codeunit "BET FN Whse Shpt Rlse Funcs";
     begin
@@ -56,7 +56,7 @@ codeunit 5407806 "BET FN C7310WhseShptRlseEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", OnAfterReopen, '', false, false)]
-    local procedure OnAfterReopen_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure WhseShipmentRelease_OnAfterReopen(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhseShipmentReleFunctions_LC: Codeunit "BET FN Whse Shpt Rlse Funcs";
     begin

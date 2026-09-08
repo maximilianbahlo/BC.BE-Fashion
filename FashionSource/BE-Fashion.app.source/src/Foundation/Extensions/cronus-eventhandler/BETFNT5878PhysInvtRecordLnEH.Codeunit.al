@@ -7,7 +7,7 @@ codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsert_FN(var Rec: Record "Phys. Invt. Record Line"; RunTrigger: Boolean)
+    local procedure PhysInvtRecordLine_OnBeforeInsertEvent(var Rec: Record "Phys. Invt. Record Line"; RunTrigger: Boolean)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
     begin
@@ -17,7 +17,7 @@ codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnValidateItemNoOnAfterInitFromTempRecord, '', false, false)]
-    local procedure OnValidateItemNoOnAfterInitFromTempRecord(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine: Record "Phys. Invt. Record Line" temporary)
+    local procedure PhysInvtRecordLine_OnValidateItemNoOnAfterInitFromTempRecord(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine: Record "Phys. Invt. Record Line" temporary)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
     begin
@@ -26,7 +26,7 @@ codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnAfterValidateEvent, "Item No.", false, false)]
-    local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Record Line")
+    local procedure PhysInvtRecordLine_OnAfterValidateEvent_ItemNo(var Rec: Record "Phys. Invt. Record Line")
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
@@ -39,7 +39,7 @@ codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Phys. Invt. Record Line")
+    local procedure PhysInvtRecordLine_OnAfterValidateEvent_VariantCode(var Rec: Record "Phys. Invt. Record Line")
     var
         PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
     begin
