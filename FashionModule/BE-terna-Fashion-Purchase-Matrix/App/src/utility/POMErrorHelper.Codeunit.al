@@ -243,6 +243,20 @@ codeunit 5618957 "POM Error Helper"
     end;
 
     /// <summary>
+    /// Throws an error when a location record is not found.
+    /// </summary>
+    /// <param name="LocationCode">The location code</param>
+    procedure ThrowLocationNotFoundError(LocationCode: Code[10])
+    var
+        ErrorInfo: ErrorInfo;
+    begin
+        ErrorInfo.Title(LocationNotFoundTitleLbl);
+        ErrorInfo.Message(StrSubstNo(LocationNotFoundErr, LocationCode));
+        ErrorInfo.ErrorType(ErrorType::Client);
+        Error(ErrorInfo);
+    end;
+
+    /// <summary>
     /// Throws an error when a BET FN Lot Header record is not found.
     /// </summary>
     /// <param name="ItemNo">The item number</param>
@@ -317,7 +331,9 @@ codeunit 5618957 "POM Error Helper"
         UserSetupNotFoundTitleLbl: Label 'User Setup Not Found';
         UserSetupNotFoundErr: Label 'No User Setup record was found for user %1. Please create a User Setup entry.', Comment = '%1: User ID';
         ItemNotFoundTitleLbl: Label 'Item Not Found';
+        LocationNotFoundTitleLbl: Label 'Location Not Found';
         ItemNotFoundErr: Label 'Item %1 was not found.', Comment = '%1: Item No.';
+        LocationNotFoundErr: Label 'Location %1 was not found.', Comment = '%1: Location Code';
         LotHeaderNotFoundTitleLbl: Label 'Lot Header Not Found';
         LotHeaderNotFoundErr: Label 'Lot header for lot code %1 and item %2 was not found.', Comment = '%1: Lot Code, %2: Item No.';
         LotLineNotFoundTitleLbl: Label 'Lot Line Not Found';

@@ -73,7 +73,7 @@ codeunit 5618868 DistributeByWeight
         HoldQuantity: Decimal;
         RemainderQuantity: Decimal;
         RankingTotal: Integer;
-        NoRankingErr: Label 'No location rankings found, please setup location rankings first.';
+        NoRankingErr: Label 'No location rankings found, please set up location rankings first.';
     begin
         PurchMatrixHeader.TestField("Distribution Type");
         PurchMatrixHeader.TestField("Distribution Direction", PurchMatrixHeader."Distribution Direction"::"Top Down");
@@ -138,7 +138,7 @@ codeunit 5618868 DistributeByWeight
         HoldQuantity: Decimal;
         RemainderQuantity: Decimal;
         RankingTotal: Integer;
-        NoRankingErr: Label 'No location rankings found, please setup location rankings first.';
+        NoRankingErr: Label 'No location rankings found, please set up location rankings first.';
     begin
         PurchMatrixHeader.TestField("Distribution Type");
         PurchMatrixHeader.TestField("Distribution Direction", PurchMatrixHeader."Distribution Direction"::"Top Down");
@@ -188,6 +188,7 @@ codeunit 5618868 DistributeByWeight
     var
         POMErrorHelper: Codeunit "POM Error Helper";
         NoLocationLinesErr: Label 'No location lines found to suggest distribution, please select locations first.';
+        NoRankingErr: Label 'No location rankings found, please set up location rankings first.';
     begin
         TempPurchMatrixLineQuantity.Copy(SourceTempPurchMatrixLine, true);
         TempPurchMatrixLineLocation.Copy(SourceTempPurchMatrixLine, true);
@@ -256,10 +257,15 @@ codeunit 5618868 DistributeByWeight
         TempPurchMatrixLineLocation.SetRange("Size Run", TempPurchMatrixLineQuantity."Size Run");
         TempPurchMatrixLineLocation.SetRange("Expected Receipt Date", TempPurchMatrixLineQuantity."Expected Receipt Date");
         TempPurchMatrixLineLocation.SetRange("Matrix Recording Type", TempPurchMatrixLineQuantity."Matrix Recording Type");
-        TempPurchMatrixLineLocation.SetFilter("Location Ranking", '>%1', 0);
 #pragma warning restore AA0210
         if not TempPurchMatrixLineLocation.Find('-') then
             Error(NoLocationLinesErr);
+
+#pragma warning disable AA0210
+        TempPurchMatrixLineLocation.SetFilter("Location Ranking", '>0');
+#pragma warning restore AA0210
+        if not TempPurchMatrixLineLocation.Find('-') then
+            Error(NoRankingErr);
     end;
 
     local procedure FilterItemVariantsForDistribution(var TempItemVariant: Record "Item Variant" temporary; TempPurchMatrixLineQuantity: Record "Purch Matrix Line" temporary)

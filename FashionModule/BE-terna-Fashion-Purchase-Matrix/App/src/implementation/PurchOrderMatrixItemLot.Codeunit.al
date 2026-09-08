@@ -626,7 +626,7 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
     /// </summary>
     /// <param name="PurchMatrixHeader">The purchase matrix header containing the item number to query</param>
     /// <param name="BETFNLotLine">Lot line record that will be filled with lot code, colour, and size run information</param>
-    internal procedure GetItemLots(PurchMatrixHeader: Record "Purch Matrix Header"; var BETFNLotLine: Record "BET FN Lot Line")
+    internal procedure GetItemLots(PurchMatrixHeader: Record "Purch Matrix Header"; var BETFNLotLine: Record "BET FN Lot Line" temporary)
     var
         PurchaseOrderMatrixItemLot: Query "Purchase Order Matrix Item Lot";
         NextLineNo: Integer;
@@ -649,12 +649,12 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
                 NextSequenceNo := BETFNLotLine."Size Line No." + 1;
 
             BETFNLotLine.Init();
-            BETFNLotLine.Validate("Lot Code", PurchaseOrderMatrixItemLot.LotCode);
+            BETFNLotLine."Lot Code" := PurchaseOrderMatrixItemLot.LotCode;
             NextLineNo += 10000;
-            BETFNLotLine.Validate("Line No.", NextLineNo);
-            BETFNLotLine.Validate("Size Line No.", NextSequenceNo);
-            BETFNLotLine.Validate(Colour, PurchaseOrderMatrixItemLot.Colour);
-            BETFNLotLine.Validate("Size Run", PurchaseOrderMatrixItemLot.SizeRun);
+            BETFNLotLine."Line No." := NextLineNo;
+            BETFNLotLine."Size Line No." := NextSequenceNo;
+            BETFNLotLine.Colour := PurchaseOrderMatrixItemLot.Colour;
+            BETFNLotLine."Size Run" := PurchaseOrderMatrixItemLot.SizeRun;
             BETFNLotLine.Insert(false);
         end;
     end;
@@ -716,10 +716,10 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
     /// <param name="Value">The quantity value to save (must be >= 0)</param>
     /// <param name="PurchaseOrderMatrixEntry">Purchase order matrix entry record to insert or update</param>
     internal procedure SaveValueFromMatrix(PurchMatrixHeader: Record "Purch Matrix Header";
-                                           PurchMatrixLine: Record "Purch Matrix Line";
+                                           var PurchMatrixLine: Record "Purch Matrix Line";
                                            ItemLotCode: Code[10];
                                            Value: Decimal;
-                                           var PurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry")
+                                           var PurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary)
     var
         TempPurchMatrixLineTotal: Record "Purch Matrix Line" temporary;
         BETFNLotHeader: Record "BET FN Lot Header";
@@ -754,28 +754,28 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
             NextEntryNo := PurchaseOrderMatrixMgt.GetNextPurchMatrixEntryEntryNo(PurchMatrixLine."Source Type", PurchMatrixLine."Source No.", PurchaseOrderMatrixEntry);
 
             PurchaseOrderMatrixEntry.Init();
-            PurchaseOrderMatrixEntry.Validate("Source Type", PurchMatrixLine."Source Type");
-            PurchaseOrderMatrixEntry.Validate("Source No.", PurchMatrixLine."Source No.");
-            PurchaseOrderMatrixEntry.Validate("Entry No.", NextEntryNo);
+            PurchaseOrderMatrixEntry."Source Type" := PurchMatrixLine."Source Type";
+            PurchaseOrderMatrixEntry."Source No." := PurchMatrixLine."Source No.";
+            PurchaseOrderMatrixEntry."Entry No." := NextEntryNo;
             NextEntryNo += 1;
-            PurchaseOrderMatrixEntry.Validate("Line Type", PurchMatrixLine."Line Type");
-            PurchaseOrderMatrixEntry.Validate("Source Location Code", PurchMatrixLine."Source Location Code");
-            PurchaseOrderMatrixEntry.Validate("Location Code", PurchMatrixLine."Location Code");
-            PurchaseOrderMatrixEntry.Validate("Expected Receipt Date", PurchMatrixLine."Expected Receipt Date");
-            PurchaseOrderMatrixEntry.Validate("Location Ranking", PurchMatrixLine."Location Ranking");
-            PurchaseOrderMatrixEntry.Validate("Direct Shipment", PurchMatrixLine."Direct Shipment");
-            PurchaseOrderMatrixEntry.Validate("Item No.", PurchMatrixLine."Item No.");
+            PurchaseOrderMatrixEntry."Line Type" := PurchMatrixLine."Line Type";
+            PurchaseOrderMatrixEntry."Source Location Code" := PurchMatrixLine."Source Location Code";
+            PurchaseOrderMatrixEntry."Location Code" := PurchMatrixLine."Location Code";
+            PurchaseOrderMatrixEntry."Expected Receipt Date" := PurchMatrixLine."Expected Receipt Date";
+            PurchaseOrderMatrixEntry."Location Ranking" := PurchMatrixLine."Location Ranking";
+            PurchaseOrderMatrixEntry."Direct Shipment" := PurchMatrixLine."Direct Shipment";
+            PurchaseOrderMatrixEntry."Item No." := PurchMatrixLine."Item No.";
             if BETFNLotHeader."Item Lot Type" = BETFNLotHeader."Item Lot Type"::"Single Colour" then begin
-                PurchaseOrderMatrixEntry.Validate(Colour, PurchMatrixLine.Colour);
-                PurchaseOrderMatrixEntry.Validate("Size Run", PurchMatrixLine."Size Run");
+                PurchaseOrderMatrixEntry.Colour := PurchMatrixLine.Colour;
+                PurchaseOrderMatrixEntry."Size Run" := PurchMatrixLine."Size Run";
             end;
-            PurchaseOrderMatrixEntry.Validate("Matrix Recording Type", PurchMatrixLine."Matrix Recording Type");
-            PurchaseOrderMatrixEntry.Validate("Matrix Recording Value", ItemLotCode);
-            PurchaseOrderMatrixEntry.Validate(Quantity, Value);
+            PurchaseOrderMatrixEntry."Matrix Recording Type" := PurchMatrixLine."Matrix Recording Type";
+            PurchaseOrderMatrixEntry."Matrix Recording Value" := ItemLotCode;
+            PurchaseOrderMatrixEntry.Quantity := Value;
             PurchaseOrderMatrixEntry.Insert(false);
         end else begin
             OriginQuantity := PurchaseOrderMatrixEntry.Quantity;
-            PurchaseOrderMatrixEntry.Validate(Quantity, Value);
+            PurchaseOrderMatrixEntry.Quantity := Value;
             PurchaseOrderMatrixEntry.Modify(false);
         end;
 

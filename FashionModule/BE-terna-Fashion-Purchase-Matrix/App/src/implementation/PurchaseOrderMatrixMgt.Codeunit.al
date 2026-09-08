@@ -539,7 +539,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
         Clear(TempLocation);
         Location.SetLoadFields(Location.Code);
         if not Location.Get(PurchMatrixHeader."Location Code") then
-            POMErrorHelper.ThrowItemNotFoundError(PurchMatrixHeader."Location Code");
+            POMErrorHelper.ThrowLocationNotFoundError(PurchMatrixHeader."Location Code");
 
         TempLocation := Location;
         TempLocation.Insert(false);
