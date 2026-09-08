@@ -8,7 +8,7 @@ codeunit 5407883 "BET FN C74PurchGetReceiptEH"
 
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", OnAfterPurchRcptLineSetFilters, '', false, false)]
-    local procedure OnAfterPurchRcptLineSetFilters_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchaseHeader: Record "Purchase Header")
+    local procedure OnAfterPurchRcptLineSetFilters_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         PurchGetReceiptFunctions_LC: Codeunit "BET FN Purchase Get Rcpt Funcs";
     begin

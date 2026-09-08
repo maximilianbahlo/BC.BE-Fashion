@@ -7,7 +7,7 @@ codeunit 5407823 "BET FN T337ReservationEntryEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Reservation Entry", OnAfterInsertEvent, '', false, false)]
-    local procedure OnAfterInsertReservationEntry(var Rec: Record "Reservation Entry"; RunTrigger: Boolean)
+    local procedure OnAfterInsertReservationEntry(var Rec: Record "Reservation Entry")
     var
         IdentNoMgmt_LC: Codeunit "BET FN Identification No Mgt";
     begin

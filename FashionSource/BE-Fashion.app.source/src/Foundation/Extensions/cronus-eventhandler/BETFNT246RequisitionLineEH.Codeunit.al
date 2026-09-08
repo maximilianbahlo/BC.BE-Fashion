@@ -26,7 +26,7 @@ codeunit 5407628 "BET FN T246RequisitionLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", OnBeforeCopyFromItem, '', false, false)]
-    local procedure OnBeforeCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item; xRequisitionLine: Record "Requisition Line"; FieldNo: Integer; var TempPlanningErrorLog: Record "Planning Error Log" temporary; PlanningResiliency: Boolean)
+    local procedure OnBeforeCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item; xRequisitionLine: Record "Requisition Line"; FieldNo: Integer)
     var
         ItemVariant: Record "Item Variant";
         RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";

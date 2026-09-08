@@ -7,7 +7,7 @@ codeunit 5407621 "BET FN C7300WhseJnlBRegPrintEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-B.Register+Print", OnAfterRegisterBatch, '', false, false)]
-    local procedure OnAfterRegisterBatch_FN(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    local procedure OnAfterRegisterBatch_FN()
     var
         WhseJnlBRegPrintFcts_LC: Codeunit "BET FN WhseJnlB Reg Print Func";
     begin

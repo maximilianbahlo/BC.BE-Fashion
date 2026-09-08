@@ -47,7 +47,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
 
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnBeforeValidateEvent, "Variant Code", false, false)]
-    local procedure OnBeforeValidateVariant(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line"; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateVariant(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
     begin

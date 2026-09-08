@@ -4,7 +4,7 @@
     Permissions = tabledata "Sales Shipment Header" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPostPurchaseDocDropShipment, '', false, false)]
-    local procedure "Purch.-Post_OnAfterPostPurchaseDocDropShipment"(SalesShptNo: Code[20]; CommitIsSupressed: Boolean)
+    local procedure "Purch.-Post_OnAfterPostPurchaseDocDropShipment"(SalesShptNo: Code[20])
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         SalesShipmentHeader: Record "Sales Shipment Header";

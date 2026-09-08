@@ -27,7 +27,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeRun, '', false, false)]
-    local procedure OnBeforeRun(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean)
+    local procedure OnBeforeRun()
     begin
         ClearWhseJnlBuffer();
     end;
@@ -39,7 +39,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnAfterCode, '', true, true)]
-    local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         ProcessAfterPosting(WarehouseReceiptHeader);
     end;
@@ -416,7 +416,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         ItemEntryRelationCreated: Boolean;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeCreatePostedRcptLineFromWhseRcptLine, '', false, false)]
-    local procedure CreatePostedRcptLineFromWhseRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; var WhseRcptLine: Record "Warehouse Receipt Line"; var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean; var WhsePostReceipt: Codeunit "Whse.-Post Receipt"; var TempItemEntryRelation2: Record "Item Entry Relation" temporary)
+    local procedure CreatePostedRcptLineFromWhseRcptLine(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempItemEntryRelation2: Record "Item Entry Relation" temporary)
     begin
         if TempItemEntryRelation2.Find('-') then begin
             TempWhseItemEntryRelation.DeleteAll();

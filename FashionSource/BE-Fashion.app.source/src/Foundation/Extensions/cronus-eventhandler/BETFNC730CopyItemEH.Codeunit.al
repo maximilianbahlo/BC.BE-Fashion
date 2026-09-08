@@ -55,7 +55,7 @@ codeunit 5079223 "BET FN C730CopyItemEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", OnBeforeCopyItem, '', false, false)]
-    local procedure OnBeforeCopyItem_FN(SourceItem: Record Item; var TargetItem: Record Item; CopyCounter: Integer; var CopyItemBuffer: Record "Copy Item Buffer")
+    local procedure OnBeforeCopyItem_FN(var CopyItemBuffer: Record "Copy Item Buffer")
     var
         CopyItemMgt: Codeunit "BET FN Copy Item Mgt";
     begin

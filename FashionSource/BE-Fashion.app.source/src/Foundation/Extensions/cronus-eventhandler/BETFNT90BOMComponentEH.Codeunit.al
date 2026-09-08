@@ -7,7 +7,7 @@ codeunit 5407637 "BET FN T90BOMComponentEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"BOM Component", OnBeforeCopyFromItem, '', false, false)]
-    local procedure OnBeforeCopyFromItem(var BOMComponent: Record "BOM Component"; xBOMComponent: Record "BOM Component"; Item: Record Item; CallingFieldNo: Integer)
+    local procedure OnBeforeCopyFromItem(var BOMComponent: Record "BOM Component"; Item: Record Item)
     var
         BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
     begin
@@ -16,7 +16,7 @@ codeunit 5407637 "BET FN T90BOMComponentEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"BOM Component", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "BOM Component"; var xRec: Record "BOM Component"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateVariantCode(var Rec: Record "BOM Component")
     var
         BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
     begin

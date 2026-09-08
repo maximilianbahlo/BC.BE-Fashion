@@ -4,7 +4,7 @@
     Permissions = tabledata "BET FN EDI Export Handler" = r;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Collective Inv Lt Mgt", OnBeforeModifyInvoiceListLine, '', false, false)]
-    local procedure "BET FN Collective Inv Lt Mgt_OnBeforeModifyInvoiceListLine"(var InvoiceListHeader: Record "BET FN Collective Inv Lt Hdr"; var InvoiceListLine: Record "BET FN Collective Inv Lt Ln"; Cancel: Boolean; AskConfirm: Boolean)
+    local procedure "BET FN Collective Inv Lt Mgt_OnBeforeModifyInvoiceListLine"(var InvoiceListLine: Record "BET FN Collective Inv Lt Ln")
     var
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
     begin

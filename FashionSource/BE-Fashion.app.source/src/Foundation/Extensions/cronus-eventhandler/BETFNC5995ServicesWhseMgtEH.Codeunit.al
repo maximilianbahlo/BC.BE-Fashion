@@ -8,7 +8,7 @@ codeunit 5232571 "BET FN C5995ServicesWhseMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Service Warehouse Mgt.", OnFromServiceLine2ShptLineOnBeforeCreateShptLine, '', false, false)]
-    local procedure OnFromServiceLine2ShptLineOnBeforeCreateShptLine(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; ServiceHeader: Record "Service Header"; ServiceLine: Record "Service Line")
+    local procedure OnFromServiceLine2ShptLineOnBeforeCreateShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; ServiceLine: Record "Service Line")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
     begin

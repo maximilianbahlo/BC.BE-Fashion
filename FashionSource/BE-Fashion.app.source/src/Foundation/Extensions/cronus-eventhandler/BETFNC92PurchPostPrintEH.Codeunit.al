@@ -8,7 +8,7 @@ codeunit 5407765 "BET FN C92PurchPostPrintEH"
 
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", OnBeforeSelectPostReturnOrderOption, '', false, false)]
-    local procedure OnBeforeSelectPostReturnOrderOption(var PurchaseHeader: Record "Purchase Header"; DefaultOption: Integer; var Result: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeSelectPostReturnOrderOption(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         BETFNPurchasePostPrtFuncs: Codeunit "BET FN Purchase Post Prt Funcs";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";

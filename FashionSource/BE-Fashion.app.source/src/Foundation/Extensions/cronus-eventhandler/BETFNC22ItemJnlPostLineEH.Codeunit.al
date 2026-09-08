@@ -69,7 +69,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeInsertValueEntry, '', false, false)]
-    local procedure OnBeforeInsertValueEntry_FN(var ValueEntry: Record "Value Entry"; ItemJournalLine: Record "Item Journal Line"; var ItemLedgerEntry: Record "Item Ledger Entry"; var ValueEntryNo: Integer; var InventoryPostingToGL: Codeunit "Inventory Posting To G/L")
+    local procedure OnBeforeInsertValueEntry_FN(var ValueEntry: Record "Value Entry"; ItemJournalLine: Record "Item Journal Line"; var ItemLedgerEntry: Record "Item Ledger Entry")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
@@ -78,7 +78,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterInsertCorrItemLedgEntry, '', false, false)]
-    local procedure OnAfterInsertCorrItemLedgEntry_FN(var NewItemLedgerEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line")
+    local procedure OnAfterInsertCorrItemLedgEntry_FN(var NewItemLedgerEntry: Record "Item Ledger Entry")
     var
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
     begin
@@ -87,7 +87,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeInsertCorrValueEntry, '', false, false)]
-    local procedure OnBeforeInsertCorrValueEntry_FN(var NewValueEntry: Record "Value Entry"; OldValueEntry: Record "Value Entry"; var ItemJournalLine: Record "Item Journal Line")
+    local procedure OnBeforeInsertCorrValueEntry_FN(var NewValueEntry: Record "Value Entry"; OldValueEntry: Record "Value Entry")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
@@ -135,7 +135,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterInitValueEntry, '', false, false)]
-    local procedure OnAfterInitValueEntry_FN(var ValueEntry: Record "Value Entry"; var ItemJournalLine: Record "Item Journal Line"; var ValueEntryNo: Integer)
+    local procedure OnAfterInitValueEntry_FN(var ValueEntry: Record "Value Entry"; var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
@@ -173,7 +173,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeRunWithCheck, '', false, false)]
-    local procedure OnBeforeRunWithCheck(var ItemJournalLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; CalledFromInvtPutawayPick: Boolean; CalledFromApplicationWorksheet: Boolean; PostponeReservationHandling: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeRunWithCheck(var ItemJournalLine: Record "Item Journal Line")
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
@@ -181,7 +181,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterPostSplitJnlLine, '', false, false)]
-    local procedure OnAfterPostSplitJnlLine(var ItemJournalLine: Record "Item Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary)
+    local procedure OnAfterPostSplitJnlLine()
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
@@ -189,7 +189,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnAfterUndoQuantityPosting, '', false, false)]
-    local procedure OnAfterUndoQuantityPosting(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
+    local procedure OnAfterUndoQuantityPosting(var ItemLedgerEntry: Record "Item Ledger Entry")
     var
         BETFNStockValueEntriesMgt: Codeunit "BET FN Stock Value Entries Mgt";
     begin

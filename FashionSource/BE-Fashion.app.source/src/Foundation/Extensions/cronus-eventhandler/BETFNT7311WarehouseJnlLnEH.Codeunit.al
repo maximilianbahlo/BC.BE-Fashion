@@ -33,7 +33,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateVariantCode(var Rec: Record "Warehouse Journal Line")
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin

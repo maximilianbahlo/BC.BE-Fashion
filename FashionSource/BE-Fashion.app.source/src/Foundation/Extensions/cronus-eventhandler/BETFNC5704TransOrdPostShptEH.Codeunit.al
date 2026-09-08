@@ -7,7 +7,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforePostItemJournalLine, '', false, false)]
-    local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line")
     var
         ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -16,7 +16,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterCreateItemJnlLine, '', false, false)]
-    local procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
+    local procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentLine: Record "Transfer Shipment Line")
     var
         ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -34,7 +34,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeOnRun, '', false, false)]
-    local procedure OnBeforeOnRun(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean; var SuppressCommit: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeOnRun(var SuppressCommit: Boolean)
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -45,7 +45,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
-    local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; var CommitIsSuppressed: Boolean)
+    local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header")
     var
         BETFNInnercompanyPostMgt: Codeunit "BET FN Innercompany Post Mgt";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
@@ -90,7 +90,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransferOrderPostShipment, '', false, false)]
 
-    local procedure OnAfterTransferOrderPostShipment(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean; var TransferShipmentHeader: Record "Transfer Shipment Header"; InvtPickPutaway: Boolean)
+    local procedure OnAfterTransferOrderPostShipment(var TransferHeader: Record "Transfer Header"; var TransferShipmentHeader: Record "Transfer Shipment Header")
     var
         BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
         BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
@@ -102,7 +102,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN TransfOrd Without Trans", OnFashionPostShipmentAfterInsertTransfShipLines, '', false, false)]
-    local procedure OnFashionPostShipmentAfterInsertTransfShipLines_FN(var TransferShipmentHeader: Record "Transfer Shipment Header"; var TransHeader: Record "Transfer Header")
+    local procedure OnFashionPostShipmentAfterInsertTransfShipLines_FN(var TransferShipmentHeader: Record "Transfer Shipment Header")
     var
         BETFNPostingCompProvMgt: Codeunit "BET FN Posting Comp Prov Mgt";
     begin
@@ -110,7 +110,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnRunOnBeforeCommit, '', false, false)]
-    local procedure "TransferOrder-Post Shipment_OnRunOnBeforeCommit"(var TransferHeader: Record "Transfer Header"; var TransferShipmentHeader: Record "Transfer Shipment Header"; PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var SuppressCommit: Boolean; PreviewMode: Boolean)
+    local procedure "TransferOrder-Post Shipment_OnRunOnBeforeCommit"(var SuppressCommit: Boolean)
     var
         SalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin

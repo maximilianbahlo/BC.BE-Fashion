@@ -585,7 +585,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Line", OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDeleteEvent(var Rec: Record "BET FN Currency Plan Line"; RunTrigger: Boolean)
+    local procedure OnAfterDeleteEvent(var Rec: Record "BET FN Currency Plan Line")
     begin
         if Rec.IsTemporary() then
             exit;
@@ -593,7 +593,7 @@ codeunit 5079399 "BET FN Currency Plan Mgt"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"BET FN Currency Plan Header", OnBeforeDeleteEvent, '', false, false)]
-    local procedure OnBeforeDeleteEventHeader(var Rec: Record "BET FN Currency Plan Header"; RunTrigger: Boolean)
+    local procedure OnBeforeDeleteEventHeader(var Rec: Record "BET FN Currency Plan Header")
     begin
         if Rec.IsTemporary() then
             exit;

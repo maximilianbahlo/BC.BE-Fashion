@@ -4,13 +4,13 @@ codeunit 5232682 "BET FN Process Chain Ln EH"
 
 
     [EventSubscriber(ObjectType::Table, Database::"Process Chain Ln", OnAfterValidateEvent, "Receiver Type", true, true)]
-    local procedure OnAfterValidateReceiverType_ProcessChainLn(var Rec: Record "Process Chain Ln"; var xRec: Record "Process Chain Ln"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateReceiverType_ProcessChainLn(var Rec: Record "Process Chain Ln")
     begin
         Rec."BET FN Sample Type" := '';
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Process Chain Ln Mgt", OnAfterGetProcessChainTemplateLinesForProcessChain, '', true, true)]
-    local procedure OnAfterGetProcessChainTemplateLinesForProcessChain(var ProcessChainLn: Record "Process Chain Ln"; ProcessChainTemplLn: Record "Process Chain Templ Ln"; var IsHandled: Boolean)
+    local procedure OnAfterGetProcessChainTemplateLinesForProcessChain(var ProcessChainLn: Record "Process Chain Ln"; ProcessChainTemplLn: Record "Process Chain Templ Ln")
     var
         BETFNProcessChainLnMgt: Codeunit "BET FN Process Chain Ln Mgt";
     begin

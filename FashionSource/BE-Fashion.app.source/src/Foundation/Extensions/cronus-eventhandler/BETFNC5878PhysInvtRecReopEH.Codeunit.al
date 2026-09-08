@@ -16,7 +16,7 @@ codeunit 5407897 "BET FN C5878PhysInvtRecReopEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Reopen", OnBeforePhysInvtOrderLineModify, '', false, false)]
-    local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
+    local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         PhysInvtRecReopenFct_LC: Codeunit "BET FN Phys Invt Rec Reop Func";
     begin

@@ -34,7 +34,7 @@ codeunit 5407793 "BET FN C427ICInboxOutboxMgtEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, OnAfterICInboxTransInsert, '', false, false)]
-    local procedure OnAfterICInboxTransInsert_FN(var ICInboxTransaction: Record "IC Inbox Transaction"; ICOutboxTransaction: Record "IC Outbox Transaction")
+    local procedure OnAfterICInboxTransInsert_FN(ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "BET FN IC Inbx Outbx Mgt Funcs";
     begin

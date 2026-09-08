@@ -15,7 +15,7 @@ codeunit 5079475 "BET FN T99000771ProdBOMHeadeEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Header", OnBeforeCheckVariantIfMandatory, '', false, false)]
-    local procedure "Production BOM Header_OnBeforeCheckVariantIfMandatory"(var ProductionBOMHeader: Record "Production BOM Header"; xProductionBOMHeader: Record "Production BOM Header"; var ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
+    local procedure "Production BOM Header_OnBeforeCheckVariantIfMandatory"(var ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
     var
         ProductionBOMHdFuncs: Codeunit "BET FN Production BOM Hd Funcs";
     begin

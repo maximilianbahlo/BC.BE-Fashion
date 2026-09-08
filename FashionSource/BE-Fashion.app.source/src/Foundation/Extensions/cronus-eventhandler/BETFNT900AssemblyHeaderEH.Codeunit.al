@@ -37,7 +37,7 @@ codeunit 5232643 "BET FN T900AssemblyHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Assembly Header", OnValidateVariantCodeOnBeforeValidateDates, '', false, false)]
-    local procedure OnValidateVariantCodeOnBeforeValidateDates(var AssemblyHeader: Record "Assembly Header"; xAssemblyHeader: Record "Assembly Header"; var IsHandled: Boolean)
+    local procedure OnValidateVariantCodeOnBeforeValidateDates(var AssemblyHeader: Record "Assembly Header"; var IsHandled: Boolean)
     var
         AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
     begin
@@ -55,7 +55,7 @@ codeunit 5232643 "BET FN T900AssemblyHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Assembly Header", OnValidateItemNoOnBeforeValidateDates, '', false, false)]
-    local procedure OnValidateItemNoOnBeforeValidateDates(var AssemblyHeader: Record "Assembly Header"; xAssemblyHeader: Record "Assembly Header"; var IsHandled: Boolean)
+    local procedure OnValidateItemNoOnBeforeValidateDates(var AssemblyHeader: Record "Assembly Header"; var IsHandled: Boolean)
     var
         AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
     begin

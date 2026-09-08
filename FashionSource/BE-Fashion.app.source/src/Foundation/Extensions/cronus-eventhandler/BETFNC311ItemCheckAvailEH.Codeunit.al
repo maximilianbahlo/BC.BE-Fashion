@@ -16,7 +16,7 @@ codeunit 5407749 "BET FN C311ItemCheckAvailEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", OnSalesLineShowWarningOnBeforeShowWarning, '', false, false)]
-    local procedure OnSalesLineShowWarningOnBeforeShowWarning(SalesLine: Record "Sales Line"; var ContextInfo: Dictionary of [Text, Text]; OldSalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean; var OldItemNetChange: Decimal)
+    local procedure OnSalesLineShowWarningOnBeforeShowWarning(SalesLine: Record "Sales Line"; OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         FNItemCheckAvailableFN: Codeunit "BET FN Item Check Available FN";
     begin

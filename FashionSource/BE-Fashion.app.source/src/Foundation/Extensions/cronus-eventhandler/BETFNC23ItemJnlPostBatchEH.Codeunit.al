@@ -24,7 +24,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnCodeOnBeforePostLines, '', false, false)]
-    local procedure OnCodeOnBeforePostLines(var ItemJournalLine: Record "Item Journal Line"; var NoOfRecords: Integer)
+    local procedure OnCodeOnBeforePostLines()
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
@@ -33,7 +33,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", OnAfterPostJnlLines, '', false, false)]
-    local procedure OnAfterPostJnlLines(var ItemJournalBatch: Record "Item Journal Batch"; var ItemJournalLine: Record "Item Journal Line"; ItemRegNo: Integer; WhseRegNo: Integer; var WindowIsOpen: Boolean)
+    local procedure OnAfterPostJnlLines()
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin

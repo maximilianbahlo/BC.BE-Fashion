@@ -60,7 +60,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnAfterInitFromSalesLine, '', false, false)]
-    local procedure OnAfterInitFromSalesLine(ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line"; var ReturnRcptLine: Record "Return Receipt Line")
+    local procedure OnAfterInitFromSalesLine(SalesLine: Record "Sales Line"; var ReturnRcptLine: Record "Return Receipt Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin

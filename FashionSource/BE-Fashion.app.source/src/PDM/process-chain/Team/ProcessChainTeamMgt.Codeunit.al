@@ -79,13 +79,13 @@ codeunit 5138700 "Process Chain Team Mgt"
 
     #region Eventsubsriber
     [EventSubscriber(ObjectType::Table, Database::Team, OnAfterValidateEvent, "BET FN Process Chain Team", true, true)]
-    local procedure OnAfterValidateProcessChainMainTeam(var Rec: Record Team; var xRec: Record Team; CurrFieldNo: Integer)
+    local procedure OnAfterValidateProcessChainMainTeam(var Rec: Record Team)
     begin
         CheckValidateProcessChainMainTeamOnTeam(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Team Salesperson", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsertTeamSalesperson(var Rec: Record "Team Salesperson"; RunTrigger: Boolean)
+    local procedure OnBeforeInsertTeamSalesperson(var Rec: Record "Team Salesperson")
     begin
         GetFieldsFromTeamToTeamSalesperson(Rec);
     end;

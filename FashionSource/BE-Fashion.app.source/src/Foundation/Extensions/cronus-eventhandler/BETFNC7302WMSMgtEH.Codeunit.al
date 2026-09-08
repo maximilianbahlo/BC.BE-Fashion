@@ -7,14 +7,14 @@ codeunit 5407790 "BET FN C7302WMSMgtEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnBeforeCheckItemJnlLineFieldChange, '', false, false)]
-    local procedure OnBeforeCheckItemJnlLineFieldChange(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrentFieldCaption: Text[30]; var IsHandled: Boolean)
+    local procedure OnBeforeCheckItemJnlLineFieldChange(var IsHandled: Boolean)
     begin
         // [cronus-object-functions]
         IsHandled := true;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", OnBeforeCheckItemJnlLineLocation, '', false, false)]
-    local procedure OnBeforeCheckItemJnlLineLocation(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    local procedure OnBeforeCheckItemJnlLineLocation(var IsHandled: Boolean)
     begin
         // [cronus-object-functions]
         IsHandled := true;

@@ -47,7 +47,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnValidateNoOnAfterAssignItemFields, '', false, false)]
-    local procedure OnValidateNoOnAfterAssignItemFields(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item; var xProductionBOMLine: Record "Production BOM Line"; CallingFieldNo: Integer)
+    local procedure OnValidateNoOnAfterAssignItemFields(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin

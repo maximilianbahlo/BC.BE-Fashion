@@ -26,7 +26,7 @@ codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnAfterValidateEvent, "Item No.", false, false)]
-    local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Record Line"; var xRec: Record "Phys. Invt. Record Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Record Line")
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
@@ -39,7 +39,7 @@ codeunit 5232614 "BET FN T5878PhysInvtRecordLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Phys. Invt. Record Line"; var xRec: Record "Phys. Invt. Record Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Phys. Invt. Record Line")
     var
         PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
     begin

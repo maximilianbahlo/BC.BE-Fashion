@@ -72,7 +72,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnAfterCheck, '', false, false)]
-    local procedure OnCodeOnAfterCheck_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var LinesWereModified: Boolean)
+    local procedure OnCodeOnAfterCheck_FN(PurchaseHeader: Record "Purchase Header")
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         PurchFreightChargeMgt_LC: Codeunit "BET FN Purch Freight Chrg Mgt";
@@ -125,7 +125,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeCalcInvDiscount, '', false, false)]
-    local procedure OnBeforeCalcInvDiscount(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCalcInvDiscount(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
     begin

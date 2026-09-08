@@ -16,7 +16,7 @@ codeunit 5079248 "BET FN T7000PriceListHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Price List Header", OnBeforeValidateEvent, "Currency Code", false, false)]
-    local procedure BETFNOnBeforeValidateCurrencyCode(var Rec: Record "Price List Header"; var xRec: Record "Price List Header"; CurrFieldNo: Integer)
+    local procedure BETFNOnBeforeValidateCurrencyCode(var Rec: Record "Price List Header"; var xRec: Record "Price List Header")
     var
         BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
     begin

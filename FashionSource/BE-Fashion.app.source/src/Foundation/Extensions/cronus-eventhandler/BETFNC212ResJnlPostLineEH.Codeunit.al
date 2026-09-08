@@ -7,7 +7,7 @@ codeunit 5407792 "BET FN C212ResJnlPostLineEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Res. Jnl.-Post Line", OnBeforeResLedgEntryInsert, '', false, false)]
-    local procedure OnBeforeResLedgEntryInsert(var ResLedgerEntry: Record "Res. Ledger Entry"; ResJournalLine: Record "Res. Journal Line")
+    local procedure OnBeforeResLedgEntryInsert(var ResLedgerEntry: Record "Res. Ledger Entry")
     var
         ResJournalLineFunctions_LC: Codeunit "BET FN Resource Jnl Ln Funcs";
     begin

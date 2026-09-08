@@ -7,7 +7,7 @@ codeunit 5079355 "BET FN T36 SalesHead Manual EH"
     EventSubscriberInstance = Manual;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterGetNoSeriesCode, '', false, false)]
-    local procedure OnAfterGetNoSeriesCode(var SalesHeader: Record "Sales Header"; SalesReceivablesSetup: Record "Sales & Receivables Setup"; var NoSeriesCode: Code[20])
+    local procedure OnAfterGetNoSeriesCode(var NoSeriesCode: Code[20])
     begin
         SetNoSeriesCodeForSalesHeader(NoSeriesCode);
     end;

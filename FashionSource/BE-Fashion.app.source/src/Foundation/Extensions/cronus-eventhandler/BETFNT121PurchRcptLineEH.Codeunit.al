@@ -37,7 +37,7 @@ codeunit 5407847 "BET FN T121PurchRcptLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnAfterCopyFromPurchRcptLine, '', false, false)]
-    local procedure OnAfterCopyFromPurchRcptLine_FN(var PurchaseLine: Record "Purchase Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
+    local procedure OnAfterCopyFromPurchRcptLine_FN(var PurchaseLine: Record "Purchase Line")
     var
         PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";
     begin

@@ -60,7 +60,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, "BET FN Transfer Customer", false, false)]
-    local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record Customer; var xRec: Record Customer)
     var
         CustomerFunctions: Codeunit "BET FN Customer Functions";
     begin
@@ -69,7 +69,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, "BET FN Shadow Loc Customer", false, false)]
-    local procedure OnBeforeValidateShadowCustomer_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateShadowCustomer_FN(var Rec: Record Customer; var xRec: Record Customer)
     var
         CustomerFunctions: Codeunit "BET FN Customer Functions";
     begin
@@ -78,7 +78,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, Blocked, false, false)]
-    local procedure OnBeforeValidateBlocked(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateBlocked(var Rec: Record Customer; var xRec: Record Customer)
     var
         CustomerBlockRsnMgt: Codeunit "BET FN Customer Block Rsn Mgt";
     begin
@@ -86,7 +86,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, Blocked, false, false)]
-    local procedure OnAfterValidateBlocked(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    local procedure OnAfterValidateBlocked(var Rec: Record Customer; var xRec: Record Customer)
     var
         CustomerBlockRsnMgt: Codeunit "BET FN Customer Block Rsn Mgt";
     begin

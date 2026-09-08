@@ -21,7 +21,7 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnAfterInitFromSalesLine, '', false, false)]
-    local procedure OnAfterInitFromSalesLine(SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; var SalesShptLine: Record "Sales Shipment Line")
+    local procedure OnAfterInitFromSalesLine(SalesLine: Record "Sales Line"; var SalesShptLine: Record "Sales Shipment Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
@@ -30,7 +30,7 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnAfterInsertInvLineFromShptLine, '', false, false)]
-    local procedure OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var NextLineNo: Integer; var SalesShipmentLine: Record "Sales Shipment Line")
+    local procedure OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";

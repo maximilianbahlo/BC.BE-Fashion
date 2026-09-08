@@ -24,10 +24,8 @@ codeunit 5407901 "BET FN Get Rcpt Lines Subs"
     /// Handles the event before creating invoice lines from purchase receipt lines.
     /// </summary>
     /// <param name="PurchRcptLine">The purchase receipt line record.</param>
-    /// <param name="TransferLine">Indicates whether the receipt line should be transferred to the invoice.</param>
-    /// <param name="IsHandled">Indicates whether the event has been handled.</param>
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", OnBeforeCreateInvLines, '', false, false)]
-    local procedure OnBeforeCreateInvLines(var PurchRcptLine: Record "Purch. Rcpt. Line"; var TransferLine: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCreateInvLines(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         ReceiptNoList: List of [Code[20]];
         SelectedReceiptNoFilter: Text;

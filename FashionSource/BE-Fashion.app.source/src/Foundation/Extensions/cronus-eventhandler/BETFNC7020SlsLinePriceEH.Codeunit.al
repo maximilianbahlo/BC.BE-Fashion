@@ -16,7 +16,7 @@ codeunit 5079263 "BET FN C7020 Sls Line Price EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Line - Price", OnAfterGetDocumentDate, '', false, false)]
-    local procedure OnAfterGetDocumentDate_FN(var DocumentDate: Date; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    local procedure OnAfterGetDocumentDate_FN(var DocumentDate: Date; SalesLine: Record "Sales Line")
     var
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin

@@ -18,7 +18,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeModifyEvent, '', false, false)]
-    local procedure OnBeforeModify(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure OnBeforeModify(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
     begin
@@ -51,7 +51,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnBeforeRenameEvent, '', false, false)]
-    local procedure OnBeforeRename(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
+    local procedure OnBeforeRename(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
     begin

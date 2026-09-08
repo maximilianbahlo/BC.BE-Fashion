@@ -22,7 +22,7 @@ codeunit 5407827 "BET FN T14LocationEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Location, OnAfterValidateEvent, "Require Receive", false, false)]
-    local procedure OnAfterValidateRequireReceive(var Rec: Record Location; var xRec: Record Location; CurrFieldNo: Integer)
+    local procedure OnAfterValidateRequireReceive(var Rec: Record Location)
     var
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
@@ -31,7 +31,7 @@ codeunit 5407827 "BET FN T14LocationEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Location, OnAfterValidateEvent, "Require Shipment", false, false)]
-    local procedure OnAfterValidateRequireShipment(var Rec: Record Location; var xRec: Record Location; CurrFieldNo: Integer)
+    local procedure OnAfterValidateRequireShipment(var Rec: Record Location)
     var
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin

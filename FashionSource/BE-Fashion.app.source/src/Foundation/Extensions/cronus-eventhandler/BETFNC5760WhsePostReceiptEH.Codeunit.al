@@ -16,7 +16,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostUpdateWhseRcptLine, '', false, false)]
-    local procedure OnBeforePostUpdateWhseRcptLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var WarehouseReceiptLineBuf: Record "Warehouse Receipt Line"; var DeleteWhseRcptLine: Boolean)
+    local procedure OnBeforePostUpdateWhseRcptLine_FN(var DeleteWhseRcptLine: Boolean)
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnPostUpdateWhseDocumentsOnBeforeDeleteAll, '', false, false)]
-    local procedure OnPostUpdateWhseDocumentsOnBeforeDeleteAll_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; var WhseReceiptLine: Record "Warehouse Receipt Line")
+    local procedure OnPostUpdateWhseDocumentsOnBeforeDeleteAll_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header")
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -55,7 +55,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeRun, '', false, false)]
-    local procedure OnBeforeRun_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean)
+    local procedure OnBeforeRun_FN()
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -71,7 +71,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeInitSourceDocumentLines, '', false, false)]
-    local procedure OnBeforeInitSourceDocumentLines(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    local procedure OnBeforeInitSourceDocumentLines(var WhseReceiptLine: Record "Warehouse Receipt Line")
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -119,7 +119,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostPurchErrorsNotProcessed, '', false, false)]
-    local procedure OnBeforePostPurchErrorsNotProcessed(var PurchPost: Codeunit "Purch.-Post"; var PurchHeader: Record "Purchase Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean)
+    local procedure OnBeforePostPurchErrorsNotProcessed()
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -127,7 +127,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostSalesErrorsNotProcessed, '', false, false)]
-    local procedure OnBeforePostSalesErrorsNotProcessed(var SalesPost: Codeunit "Sales-Post"; var SalesHeader: Record "Sales Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean)
+    local procedure OnBeforePostSalesErrorsNotProcessed()
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -135,7 +135,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostTransferErrorsNotProcessed, '', false, false)]
-    local procedure OnBeforePostTransferErrorsNotProcessed(var TransferPostReceipt: Codeunit "TransferOrder-Post Receipt"; var TransHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean)
+    local procedure OnBeforePostTransferErrorsNotProcessed()
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
@@ -143,7 +143,7 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeRun, '', false, false)]
-    local procedure OnBeforeRun(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean; PreviewMode: Boolean)
+    local procedure OnBeforeRun(var SuppressCommit: Boolean)
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin

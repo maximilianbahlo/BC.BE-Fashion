@@ -7,7 +7,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostSalesDoc, '', false, false)]
-    local procedure OnBeforePostSalesDoc_FN(var Sender: Codeunit "Sales-Post"; var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
+    local procedure OnBeforePostSalesDoc_FN(var SalesHeader: Record "Sales Header")
     var
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
         BETFNCustomerBlockReasonMgt: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -29,7 +29,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostCommitSalesDoc, '', false, false)]
-    local procedure OnBeforePostCommitSalesDoc(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; PreviewMode: Boolean; var ModifyHeader: Boolean; var CommitIsSuppressed: Boolean; var TempSalesLineGlobal: Record "Sales Line" temporary)
+    local procedure OnBeforePostCommitSalesDoc(PreviewMode: Boolean; var CommitIsSuppressed: Boolean)
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -83,7 +83,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesInvLineInsert, '', false, false)]
-    local procedure OnAfterSalesInvLineInsert_FN(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean)
+    local procedure OnAfterSalesInvLineInsert_FN(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
@@ -101,7 +101,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeSalesCrMemoLineInsert, '', false, false)]
-    local procedure OnBeforeSalesCrMemoLineInsert_FN(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforeSalesCrMemoLineInsert_FN(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -110,7 +110,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesCrMemoLineInsert, '', false, false)]
-    local procedure OnAfterSalesCrMemoLineInsert_FN(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    local procedure OnAfterSalesCrMemoLineInsert_FN(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
@@ -128,7 +128,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostLines, '', false, false)]
-    local procedure OnBeforePostLines_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
+    local procedure OnBeforePostLines_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -137,7 +137,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePurchRcptLineInsert, '', false, false)]
-    local procedure OnBeforePurchRcptLineInsert_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchOrderLine: Record "Purchase Line"; DropShptPostBuffer: Record "Drop Shpt. Post. Buffer"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforePurchRcptLineInsert_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchOrderLine: Record "Purchase Line")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -146,7 +146,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePurchRcptHeaderInsert, '', false, false)]
-    local procedure OnBeforePurchRcptHeaderInsert_FN(var PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforePurchRcptHeaderInsert_FN(var PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -155,7 +155,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeReturnRcptLineInsert, '', false, false)]
-    local procedure OnBeforeReturnRcptLineInsert_FN(var ReturnRcptLine: Record "Return Receipt Line"; ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforeReturnRcptLineInsert_FN(var ReturnRcptLine: Record "Return Receipt Line"; ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
@@ -168,7 +168,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeReturnRcptHeaderInsert, '', false, false)]
-    local procedure OnBeforeReturnRcptHeaderInsert(var ReturnRcptHeader: Record "Return Receipt Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; var TempWhseRcptHeader: Record "Warehouse Receipt Header"; WhseReceive: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header"; WhseShip: Boolean)
+    local procedure OnBeforeReturnRcptHeaderInsert(var ReturnRcptHeader: Record "Return Receipt Header")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -177,7 +177,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
 
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeSalesShptLineInsert, '', false, false)]
-    local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine: Record "Sales Shipment Line"; SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
+    local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine: Record "Sales Shipment Line"; SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
@@ -190,7 +190,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeTempPrepmtSalesLineInsert, '', false, false)]
-    local procedure OnBeforeTempPrepmtSalesLineInsert_FN(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header"; CompleteFunctionality: Boolean)
+    local procedure OnBeforeTempPrepmtSalesLineInsert_FN(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -199,7 +199,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterInitAssocItemJnlLine, '', false, false)]
-    local procedure OnAfterInitAssocItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; SalesHeader: Record "Sales Header")
+    local procedure OnAfterInitAssocItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -208,7 +208,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterFinalizePosting, '', false, false)]
-    local procedure OnAfterFinalizePosting_FN(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ReturnReceiptHeader: Record "Return Receipt Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
+    local procedure OnAfterFinalizePosting_FN(var SalesHeader: Record "Sales Header"; var ReturnReceiptHeader: Record "Return Receipt Header")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -217,7 +217,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeFinalizePosting, '', false, false)]
-    local procedure OnBeforeFinalizePosting_FN(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary; var EverythingInvoiced: Boolean; SuppressCommit: Boolean)
+    local procedure OnBeforeFinalizePosting_FN(var EverythingInvoiced: Boolean)
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -226,7 +226,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterFinalizePostingOnBeforeCommit, '', false, false)]
-    local procedure OnAfterFinalizePostingOnBeforeCommit_FN(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ReturnReceiptHeader: Record "Return Receipt Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; var CommitIsSuppressed: Boolean; var PreviewMode: Boolean; WhseShip: Boolean; WhseReceive: Boolean)
+    local procedure OnAfterFinalizePostingOnBeforeCommit_FN(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var PreviewMode: Boolean; WhseShip: Boolean)
     var
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
@@ -236,7 +236,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterCheckAndUpdate, '', false, false)]
-    local procedure OnAfterCheckAndUpdate_FN(var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
+    local procedure OnAfterCheckAndUpdate_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
@@ -264,7 +264,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostItemJnlLine, '', false, false)]
-    local procedure OnBeforePostItemJnlLine_FN(var Sender: Codeunit "Sales-Post"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; var IsATO: Boolean; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforePostItemJnlLine_FN(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; var IsATO: Boolean; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -273,7 +273,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnCheckAndUpdateOnAfterSetPostingFlags, '', false, false)]
-    local procedure OnCheckAndUpdateOnAfterSetPostingFlags_FN(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary)
+    local procedure OnCheckAndUpdateOnAfterSetPostingFlags_FN(var SalesHeader: Record "Sales Header")
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -282,7 +282,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostInvoice, '', false, false)]
-    local procedure OnBeforePostGLAndCustomer_FN(var SalesHeader: Record "Sales Header"; var CustLedgerEntry: Record "Cust. Ledger Entry"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; var IsHandled: Boolean)
+    local procedure OnBeforePostGLAndCustomer_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -291,7 +291,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeCreatePrepaymentLines, '', false, false)]
-    local procedure OnBeforeCreatePrepaymentLines_FN(var SalesHeader: Record "Sales Header"; var TempPrepmtSalesLine: Record "Sales Line" temporary; CompleteFunctionality: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCreatePrepaymentLines_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -300,7 +300,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnPostSalesLineOnBeforeInsertInvoiceLine, '', false, false)]
-    local procedure OnPostSalesLineOnBeforeInsertInvoiceLine_FN(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnPostSalesLineOnBeforeInsertInvoiceLine_FN(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -309,7 +309,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnPostSalesLineOnBeforeInsertCrMemoLine, '', false, false)]
-    local procedure OnPostSalesLineOnBeforeInsertCrMemoLine_FN(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnPostSalesLineOnBeforeInsertCrMemoLine_FN(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -318,7 +318,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeUpdatePostingNo, '', false, false)]
-    local procedure OnBeforeUpdatePostingNo_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ModifyHeader: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeUpdatePostingNo_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -354,7 +354,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnPostUpdateOrderLineOnBeforeUpdateInvoicedValues, '', false, false)]
-    local procedure OnPostUpdateOrderLineOnBeforeUpdateInvoicedValues_FN(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line" temporary; var IsHandled: Boolean)
+    local procedure OnPostUpdateOrderLineOnBeforeUpdateInvoicedValues_FN(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
@@ -364,7 +364,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
 
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnPostItemJnlLineOnAfterPrepareItemJnlLine, '', false, false)]
-    local procedure OnPostItemJnlLineOnAfterPrepareItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    local procedure OnPostItemJnlLineOnAfterPrepareItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
@@ -373,7 +373,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnUpdateInvoicedQtyOnShipmentLineOnBeforeModifySalesShptLine, '', false, false)]
-    local procedure OnUpdateInvoicedQtyOnShipmentLineOnBeforeModifySalesShptLine(var SalesShptLine: Record "Sales Shipment Line"; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal)
+    local procedure OnUpdateInvoicedQtyOnShipmentLineOnBeforeModifySalesShptLine(var SalesShptLine: Record "Sales Shipment Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
@@ -383,7 +383,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostSalesLines, '', false, false)]
     local procedure OnBeforePostSalesLines
 #pragma warning disable AL0432
-(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary; var TempVATAmountLine: Record "VAT Amount Line" temporary; var EverythingInvoiced: Boolean)
+(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary)
 #pragma warning restore AL0432
     var
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";

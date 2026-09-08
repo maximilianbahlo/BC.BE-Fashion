@@ -88,7 +88,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnAfterReopenSalesDoc, '', false, false)]
-    local procedure OnAfterReopenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    local procedure OnAfterReopenSalesDoc_FN(var SalesHeader: Record "Sales Header")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -115,7 +115,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeManualReOpenSalesDoc, '', false, false)]
-    local procedure OnBeforeManualReOpenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    local procedure OnBeforeManualReOpenSalesDoc_FN(var SalesHeader: Record "Sales Header")
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -129,7 +129,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeManualReleaseSalesDoc, '', false, false)]
-    local procedure OnBeforeManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    local procedure OnBeforeManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header")
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
     begin
@@ -156,7 +156,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeModifySalesDoc, '', false, false)]
-    local procedure OnBeforeModifySalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeModifySalesDoc(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
     begin
@@ -165,7 +165,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeSalesLineFind, '', false, false)]
-    local procedure OnBeforeSalesLineFind(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var LinesWereModified: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeSalesLineFind(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin

@@ -59,7 +59,7 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", OnBeforeCode, '', false, false)]
-    local procedure OnBeforeCode_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var HideProgressWindow: Boolean; var SuppressCommit: Boolean)
+    local procedure OnBeforeCode_FN(var SuppressCommit: Boolean)
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";

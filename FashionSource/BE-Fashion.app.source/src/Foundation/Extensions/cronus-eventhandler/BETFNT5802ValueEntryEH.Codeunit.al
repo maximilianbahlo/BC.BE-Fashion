@@ -7,7 +7,7 @@ codeunit 5407837 "BET FN T5802ValueEntryEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Value Entry", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsertValueEntryTab_FN(var Rec: Record "Value Entry"; RunTrigger: Boolean)
+    local procedure OnBeforeInsertValueEntryTab_FN(var Rec: Record "Value Entry")
     var
         ValueEntryFunctions_LC: Codeunit "BET FN Value Entry Functions";
     begin
@@ -16,7 +16,7 @@ codeunit 5407837 "BET FN T5802ValueEntryEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Value Entry", OnBeforeModifyEvent, '', false, false)]
-    local procedure OnBeforeModifyValueEntryTab_FN(var Rec: Record "Value Entry"; var xRec: Record "Value Entry"; RunTrigger: Boolean)
+    local procedure OnBeforeModifyValueEntryTab_FN(var Rec: Record "Value Entry")
     var
         ValueEntryFunctions_LC: Codeunit "BET FN Value Entry Functions";
     begin

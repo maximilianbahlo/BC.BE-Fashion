@@ -3,7 +3,7 @@ codeunit 5232672 "BET FN Post Upd Whse Docs EH"
     Access = Internal;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnAfterPostUpdateWhseDocuments, '', false, false)]
-    local procedure "Whse.-Post Receipt_OnAfterPostUpdateWhseDocuments"(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WhsePutAwayRequest: Record "Whse. Put-away Request")
+    local procedure "Whse.-Post Receipt_OnAfterPostUpdateWhseDocuments"(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
     begin

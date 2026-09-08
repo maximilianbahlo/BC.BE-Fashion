@@ -7,7 +7,7 @@ codeunit 5079215 "BET FN T418ICInboxTransacEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"IC Inbox Transaction", OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsertEvent_FN(var Rec: Record "IC Inbox Transaction"; RunTrigger: Boolean)
+    local procedure OnBeforeInsertEvent_FN(var Rec: Record "IC Inbox Transaction")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
@@ -16,7 +16,7 @@ codeunit 5079215 "BET FN T418ICInboxTransacEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"IC Inbox Transaction", OnBeforeModifyEvent, '', false, false)]
-    local procedure OnBeforeModifyEvent_FN(var Rec: Record "IC Inbox Transaction"; RunTrigger: Boolean)
+    local procedure OnBeforeModifyEvent_FN(var Rec: Record "IC Inbox Transaction")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin

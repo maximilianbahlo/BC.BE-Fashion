@@ -52,7 +52,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnBeforeValidateEvent, "Item No.", false, false)]
-    local procedure OnBeforeValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -88,7 +88,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Posting Date", false, false)]
-    local procedure OnAfterValidatePostingDate(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidatePostingDate(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -101,7 +101,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Unit of Measure Code", false, false)]
-    local procedure OnAfterValidateUnitOfMeasureCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateUnitOfMeasureCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -134,7 +134,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateVariantCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -152,7 +152,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, Quantity, false, false)]
-    local procedure OnAfterValidateQuantity(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateQuantity(var Rec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
         SalesBonusMgt_LC: Codeunit "BET FN Sales Bonus Mgt";
@@ -165,7 +165,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Bin Code", false, false)]
-    local procedure OnAfterValidateBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateBinCode(var Rec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin
@@ -174,7 +174,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "New Bin Code", false, false)]
-    local procedure OnAfterValidateNewBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateNewBinCode(var Rec: Record "Item Journal Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
     begin

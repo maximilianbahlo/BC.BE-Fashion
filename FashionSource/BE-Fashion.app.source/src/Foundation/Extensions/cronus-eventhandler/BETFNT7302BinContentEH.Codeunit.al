@@ -30,7 +30,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnBeforeRenameEvent, '', false, false)]
-    local procedure OnBeforeRename(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; RunTrigger: Boolean)
+    local procedure OnBeforeRename(var Rec: Record "Bin Content")
     var
         BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";
     begin
@@ -39,7 +39,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, "Variant Code", false, false)]
-    local procedure OnAfterValidateVariantCode(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateVariantCode(var Rec: Record "Bin Content")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
@@ -48,7 +48,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, "Zone Code", false, false)]
-    local procedure OnAfterValidateZoneCode(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateZoneCode(var Rec: Record "Bin Content")
     var
         BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";
     begin
@@ -57,7 +57,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnBeforeCheckManualChange, '', false, false)]
-    local procedure OnBeforeCheckManualChange_FN(var BinContent: Record "Bin Content"; xBinContent: Record "Bin Content"; CaptionField: Text[80]; var IsHandled: Boolean)
+    local procedure OnBeforeCheckManualChange_FN(CaptionField: Text[80]; var IsHandled: Boolean)
     var
         BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";
     begin

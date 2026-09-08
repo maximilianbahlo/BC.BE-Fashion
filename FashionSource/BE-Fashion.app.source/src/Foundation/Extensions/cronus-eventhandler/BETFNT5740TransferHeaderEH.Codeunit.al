@@ -7,7 +7,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, "Transfer-from Code", false, false)]
-    local procedure OnAfterValidateTransferFromCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateTransferFromCode_FN(var Rec: Record "Transfer Header")
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
@@ -23,7 +23,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, "Transfer-to Code", false, false)]
-    local procedure OnAfterValidateTransferToCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateTransferToCode_FN(var Rec: Record "Transfer Header")
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
@@ -38,7 +38,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, "In-Transit Code", false, false)]
-    local procedure OnAfterValidateInTransitCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateInTransitCode_FN(var Rec: Record "Transfer Header")
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
     begin
@@ -47,7 +47,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeValidateEvent, "Transfer-from Code", false, false)]
-    local procedure OnBeforeValidateTransferFromCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateTransferFromCode_FN(var Rec: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
@@ -61,7 +61,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeValidateEvent, "Transfer-to Code", false, false)]
-    local procedure OnBeforeValidateTransferToCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateTransferToCode_FN(var Rec: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
@@ -75,7 +75,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeValidateEvent, "In-Transit Code", false, false)]
-    local procedure OnBeforeValidateInTransitCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateInTransitCode_FN(var Rec: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
@@ -129,7 +129,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnDeleteOneTransferOrderOnBeforeTransHeaderDelete, '', false, false)]
-    local procedure OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean)
+    local procedure OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(var TransferHeader: Record "Transfer Header")
     var
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
@@ -142,7 +142,7 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeDeleteTransferLines, '', false, false)]
-    local procedure "Transfer Header_OnBeforeDeleteTransferLines"(var Sender: Record "Transfer Header"; var IsHandled: Boolean; var TransferHeader: Record "Transfer Header")
+    local procedure "Transfer Header_OnBeforeDeleteTransferLines"(var TransferHeader: Record "Transfer Header")
     var
         BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
     begin

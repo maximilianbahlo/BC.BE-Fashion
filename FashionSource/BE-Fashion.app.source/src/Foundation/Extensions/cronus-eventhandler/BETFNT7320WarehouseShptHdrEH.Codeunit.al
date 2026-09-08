@@ -16,7 +16,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, "Location Code", false, false)]
-    local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Warehouse Shipment Header")
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
@@ -25,7 +25,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, "Assigned User ID", false, false)]
-    local procedure OnAfterValidateAssignedUserID_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateAssignedUserID_FN(var Rec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
@@ -33,7 +33,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, "Shipping Agent Code", false, false)]
-    local procedure OnAfterValidateShippingAgentCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateShippingAgentCode(var Rec: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
     begin
@@ -43,7 +43,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnBeforeValidateEvent, "Shipping Agent Service Code", false, false)]
-    local procedure OnBeforeValidateShippingAgentServiceCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    local procedure OnBeforeValidateShippingAgentServiceCode(var Rec: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
     begin
@@ -99,7 +99,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterDeleteRelatedLines, '', false, false)]
-    local procedure OnAfterDeleteRelatedLines(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; xWarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    local procedure OnAfterDeleteRelatedLines(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
