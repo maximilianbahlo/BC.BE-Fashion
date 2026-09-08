@@ -51,7 +51,7 @@
         {
             action(Edit)
             {
-                AccessByPermission = tabledata "BET FN Location Attribute" = R;
+                AccessByPermission = tabledata "BET FN Location Attribute" = r;
                 Caption = 'Edit';
                 Image = Edit;
                 ToolTip = 'Edit Locations attributes that help to describe the location.';

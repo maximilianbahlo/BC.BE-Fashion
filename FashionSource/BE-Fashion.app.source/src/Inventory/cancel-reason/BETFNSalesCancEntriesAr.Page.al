@@ -1,6 +1,6 @@
 page 5407632 "BET FN Sales Canc. Entries Ar."
 {
-    AccessByPermission = tabledata "BET FN Cancel Reason" = R;
+    AccessByPermission = tabledata "BET FN Cancel Reason" = r;
     ApplicationArea = All;
     Caption = 'Sales Cancel Entries Archive';
     PageType = List;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079491 "BET FN IN INVOIC List"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'IN INVOICs';
     CardPageId = "BET FN IN INVOIC";

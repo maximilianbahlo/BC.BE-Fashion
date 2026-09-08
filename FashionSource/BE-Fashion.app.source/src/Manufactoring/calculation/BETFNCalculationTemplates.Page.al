@@ -4,7 +4,7 @@
 /// </summary>
 page 5138676 "BET FN Calculation Templates"
 {
-    AccessByPermission = tabledata "BET FN Calculation Header" = R;
+    AccessByPermission = tabledata "BET FN Calculation Header" = r;
     ApplicationArea = All;
     Caption = 'Calculation Templates';
     CardPageId = "BET FN Calculation Template";

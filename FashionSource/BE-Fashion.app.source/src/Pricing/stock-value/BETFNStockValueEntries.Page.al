@@ -4,7 +4,7 @@
 /// </summary>
 page 5232589 "BET FN Stock Value Entries"
 {
-    AccessByPermission = tabledata "BET FN Stock Value Entry" = R;
+    AccessByPermission = tabledata "BET FN Stock Value Entry" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Stock Value Entries';

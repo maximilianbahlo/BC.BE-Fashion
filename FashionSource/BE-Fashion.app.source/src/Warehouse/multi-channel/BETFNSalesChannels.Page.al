@@ -4,7 +4,7 @@
 /// </summary>
 page 5232573 "BET FN Sales Channels"
 {
-    AccessByPermission = tabledata "BET FN Sales Channel" = R;
+    AccessByPermission = tabledata "BET FN Sales Channel" = r;
     ApplicationArea = All;
     Caption = 'Sales Channels';
     PageType = List;
@@ -69,7 +69,7 @@ page 5232573 "BET FN Sales Channels"
                 }
                 action(DimensionsMultiple)
                 {
-                    AccessByPermission = tabledata Dimension = R;
+                    AccessByPermission = tabledata Dimension = r;
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions-Multiple';
                     Image = DimensionSets;

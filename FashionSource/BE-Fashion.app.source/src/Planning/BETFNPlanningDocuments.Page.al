@@ -4,7 +4,7 @@
 /// </summary>
 page 5138643 "BET FN Planning Documents"
 {
-    AccessByPermission = tabledata "BET FN Planning Setup" = R;
+    AccessByPermission = tabledata "BET FN Planning Setup" = r;
     ApplicationArea = All;
     Caption = 'Planning Documents';
     CardPageId = "BET FN Planning Document";

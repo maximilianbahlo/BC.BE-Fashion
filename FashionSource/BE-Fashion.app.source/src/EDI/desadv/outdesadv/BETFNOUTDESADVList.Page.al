@@ -4,7 +4,7 @@
 /// </summary>
 page 5079498 "BET FN OUT DESADV List"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'OUT DESADVs';
     CardPageId = "BET FN OUT DESADV";

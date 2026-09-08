@@ -216,7 +216,7 @@ page 5581099 "BET FN Cust Search"
         {
             action(Card)
             {
-                AccessByPermission = tabledata "Customer" = RIM;
+                AccessByPermission = tabledata "Customer" = rim;
                 Caption = 'Customer Card';
                 ToolTip = 'Customer Card';
                 Image = View;

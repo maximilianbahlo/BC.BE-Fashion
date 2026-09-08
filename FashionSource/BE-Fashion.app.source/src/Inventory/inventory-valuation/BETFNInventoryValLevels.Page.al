@@ -4,7 +4,7 @@
 /// </summary>
 page 5594084 "BET FN Inventory Val. Levels"
 {
-    AccessByPermission = tabledata "BET FN Inventory Val. Header" = R;
+    AccessByPermission = tabledata "BET FN Inventory Val. Header" = r;
     Caption = 'Inventory Valuation Levels';
     PageType = List;
     SourceTable = "BET FN Inventory Val. Level";

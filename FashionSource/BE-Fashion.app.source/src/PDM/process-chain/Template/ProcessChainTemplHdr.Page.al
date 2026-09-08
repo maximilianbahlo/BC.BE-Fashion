@@ -6,7 +6,7 @@ using BeTerna.PDM.ProcessChain.Document;
 /// </summary>
 page 5407648 "Process Chain Templ Hdr"
 {
-    AccessByPermission = tabledata "Process Chain Hdr" = R;
+    AccessByPermission = tabledata "Process Chain Hdr" = r;
     ApplicationArea = All;
     Caption = 'Process Chain Templates';
     PageType = List;

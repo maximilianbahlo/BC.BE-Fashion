@@ -1539,7 +1539,7 @@ page 5138671 "BET FN Model Card"
                 Image = Sales;
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -1556,7 +1556,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action(SalesPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -1690,7 +1690,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -1704,7 +1704,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Purchase Discount Access" = R;
+                    AccessByPermission = tabledata "Purchase Discount Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
@@ -1832,7 +1832,7 @@ page 5138671 "BET FN Model Card"
                 Image = "Action";
                 action(CopyItem)
                 {
-                    AccessByPermission = tabledata Item = I;
+                    AccessByPermission = tabledata Item = i;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Copy Item';
                     Image = Copy;

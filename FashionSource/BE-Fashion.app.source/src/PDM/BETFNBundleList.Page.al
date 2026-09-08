@@ -4,7 +4,7 @@
 /// </summary>
 page 5079318 "BET FN Bundle List"
 {
-    AccessByPermission = tabledata Item = R;
+    AccessByPermission = tabledata Item = r;
     ApplicationArea = All;
     Caption = 'Bundles';
     CardPageId = "BET FN Bundle Card";
@@ -712,7 +712,7 @@ page 5079318 "BET FN Bundle List"
                 Image = Sales;
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -729,7 +729,7 @@ page 5079318 "BET FN Bundle List"
                 }
                 action(SalesPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -848,7 +848,7 @@ page 5079318 "BET FN Bundle List"
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -865,7 +865,7 @@ page 5079318 "BET FN Bundle List"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079480 "BET FN IN ORDRSP List"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'IN ORDRSPs';
     CardPageId = "BET FN IN ORDRSP";

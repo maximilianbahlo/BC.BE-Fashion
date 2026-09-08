@@ -4,7 +4,7 @@
 /// </summary>
 page 5407539 "BET FN Import Export Paths"
 {
-    AccessByPermission = tabledata "BET FN Import Export Path" = R;
+    AccessByPermission = tabledata "BET FN Import Export Path" = r;
     ApplicationArea = All;
     Caption = 'Import/Export Paths';
     PageType = List;

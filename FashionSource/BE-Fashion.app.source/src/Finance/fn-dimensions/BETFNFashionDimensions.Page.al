@@ -4,7 +4,7 @@
 /// </summary>
 page 5079387 "BET FN Fashion Dimensions"
 {
-    AccessByPermission = tabledata "BET FN Fashion Dimensions" = R;
+    AccessByPermission = tabledata "BET FN Fashion Dimensions" = r;
     ApplicationArea = All;
     Caption = 'Fashion Dimensions';
     PageType = List;

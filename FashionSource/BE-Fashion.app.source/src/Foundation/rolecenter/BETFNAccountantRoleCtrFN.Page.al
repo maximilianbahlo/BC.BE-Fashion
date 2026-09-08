@@ -392,7 +392,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS';
                     Image = Line;
@@ -400,7 +400,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 }
                 action("Control Lines EDI")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines EDI';
                     ToolTip = 'Control Lines EDI';
                     Image = Line;
@@ -408,7 +408,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 }
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines IC';
                     ToolTip = 'Control Lines IC';
                     Image = Line;
@@ -416,7 +416,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 }
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines NAS';
                     ToolTip = 'Control Lines NAS';
                     Image = Line;
@@ -424,7 +424,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines FICO';
                     ToolTip = 'Control Lines FICO';
                     Image = Line;
@@ -432,7 +432,7 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 }
                 action("<Page Control Line Company Setup>")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup';
                     Image = SetupList;

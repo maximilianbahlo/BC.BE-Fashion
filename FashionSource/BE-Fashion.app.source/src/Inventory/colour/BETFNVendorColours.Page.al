@@ -4,7 +4,7 @@
 /// </summary>
 page 5079214 "BET FN Vendor Colours"
 {
-    AccessByPermission = tabledata "BET FN Vendor Colour" = R;
+    AccessByPermission = tabledata "BET FN Vendor Colour" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Vendor Colours';

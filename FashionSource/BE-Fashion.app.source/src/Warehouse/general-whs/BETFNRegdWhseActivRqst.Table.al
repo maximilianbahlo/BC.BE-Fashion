@@ -223,7 +223,7 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
         }
         field(7300; "Bin Code"; Code[20])
         {
-            AccessByPermission = tabledata "Warehouse Source Filter" = R;
+            AccessByPermission = tabledata "Warehouse Source Filter" = r;
             Caption = 'Bin Code';
             TableRelation = if ("Zone Code" = filter('')) Bin.Code where("Location Code" = field("Location Code"))
             else

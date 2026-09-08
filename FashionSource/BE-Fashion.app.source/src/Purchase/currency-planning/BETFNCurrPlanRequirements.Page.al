@@ -4,7 +4,7 @@
 /// </summary>
 page 5407620 "BET FN Curr Plan Requirements"
 {
-    AccessByPermission = tabledata "BET FN Currency Plan Header" = R;
+    AccessByPermission = tabledata "BET FN Currency Plan Header" = r;
     Caption = 'Currency Requirements';
     DeleteAllowed = false;
     InsertAllowed = false;

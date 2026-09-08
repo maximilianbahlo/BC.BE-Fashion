@@ -4,7 +4,7 @@
 /// </summary>
 page 5232535 "BET FN Season Colours"
 {
-    AccessByPermission = tabledata "BET FN Season Colour" = R;
+    AccessByPermission = tabledata "BET FN Season Colour" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Season Colours';

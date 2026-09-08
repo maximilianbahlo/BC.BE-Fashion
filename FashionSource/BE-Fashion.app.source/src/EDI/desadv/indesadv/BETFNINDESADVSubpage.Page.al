@@ -341,7 +341,7 @@ page 5079494 "BET FN IN DESADV Subpage"
                 }
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;

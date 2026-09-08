@@ -4,7 +4,7 @@
 /// </summary>
 page 5079264 "BET FN Order Correction Entrs"
 {
-    AccessByPermission = tabledata "BET FN Order Correction Header" = R;
+    AccessByPermission = tabledata "BET FN Order Correction Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Correction Entries';

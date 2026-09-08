@@ -248,7 +248,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079403; "BET FN Shipping Agent Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            AccessByPermission = tabledata "Shipping Agent Services" = R;
+            AccessByPermission = tabledata "Shipping Agent Services" = r;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
             ToolTip = 'Specifies the default shipping agent for deliveries from or to this location.';

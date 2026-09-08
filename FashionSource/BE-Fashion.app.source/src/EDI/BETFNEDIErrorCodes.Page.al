@@ -4,7 +4,7 @@
 /// </summary>
 page 5407754 "BET FN EDI Error Codes"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EDI Error Codes';

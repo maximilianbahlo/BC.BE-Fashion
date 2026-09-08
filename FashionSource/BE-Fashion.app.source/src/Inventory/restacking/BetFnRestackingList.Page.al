@@ -3,7 +3,7 @@
 /// </summary>
 page 5594112 "BET FN Restacking List"
 {
-    AccessByPermission = tabledata "BET FN Restacking Header" = R;
+    AccessByPermission = tabledata "BET FN Restacking Header" = r;
     Caption = 'Restackings';
     CardPageId = "BET FN Restacking";
     Editable = false;

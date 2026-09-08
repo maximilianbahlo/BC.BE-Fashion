@@ -4,7 +4,7 @@
 /// </summary>
 page 5138694 "BET FN Admeas Prod Dvlpmt Lt"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Admeas. Prod. Development List';

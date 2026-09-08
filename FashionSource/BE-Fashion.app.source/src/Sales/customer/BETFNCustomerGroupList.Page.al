@@ -4,7 +4,7 @@
 /// </summary>
 page 5079267 "BET FN Customer Group List"
 {
-    AccessByPermission = tabledata "BET FN Customer Group" = R;
+    AccessByPermission = tabledata "BET FN Customer Group" = r;
     ApplicationArea = All;
     Caption = 'Customer Groups';
     PageType = List;

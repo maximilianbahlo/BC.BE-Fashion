@@ -55,7 +55,7 @@ page 5232615 "BET FN EDI Role Center"
         {
             action("EDI Setup")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'EDI Setup';
                 ToolTip = 'EDI Setup';
                 Image = Setup;
@@ -65,7 +65,7 @@ page 5232615 "BET FN EDI Role Center"
             }
             action("EDI File Browser")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'EDI File Browser';
                 ToolTip = 'EDI File Browser';
                 Image = DocInBrowser;
@@ -78,63 +78,63 @@ page 5232615 "BET FN EDI Role Center"
         {
             action("Control Lines EDI")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'Control Lines EDI';
                 ToolTip = 'Control Lines EDI';
                 RunObject = page "BET FN Control Lines EDI";
             }
             action("IN PRICAT")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN PRICAT';
                 ToolTip = 'IN PRICAT';
                 RunObject = page "BET FN IN PRICAT List";
             }
             action("IN ORDERSP")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN ORDERSP';
                 ToolTip = 'IN ORDERSP';
                 RunObject = page "BET FN IN ORDRSP List";
             }
             action("IN DESADV")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN DESADV';
                 ToolTip = 'IN DESADV';
                 RunObject = page "BET FN IN DESADV List";
             }
             action("IN INVOIC")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN INVOIC';
                 ToolTip = 'IN INVOIC';
                 RunObject = page "BET FN IN INVOIC List";
             }
             action("IN ORDERS")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN ORDERS';
                 ToolTip = 'IN ORDERS';
                 RunObject = page "BET FN IN ORDERS List";
             }
             action("IN SLSRPT")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN SLSRPT';
                 ToolTip = 'IN SLSRPT';
                 RunObject = page "BET FN IN SLSRPT List";
             }
             action("IN INVRPT")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'IN INVRPT';
                 ToolTip = 'IN INVRPT';
                 RunObject = page "BET FN IN INVRPT List";
             }
             action("EDI Export Container")
             {
-                AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                AccessByPermission = tabledata "BET FN EDI Setup" = r;
                 Caption = 'Export Container';
                 ToolTip = 'Export Container';
                 RunObject = page "BET FN EDI Export Handler List";
@@ -272,70 +272,70 @@ page 5232615 "BET FN EDI Role Center"
                 Image = Setup;
                 action("EDI Partner2")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Partner';
                     ToolTip = 'EDI Partner.';
                     RunObject = page "BET FN EDI Partner List";
                 }
                 action(GLNs2)
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'GLNs';
                     ToolTip = 'GLNs.';
                     RunObject = page "BET FN GLN List";
                 }
                 action("GLN Participants2")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'GLN Participants';
                     ToolTip = 'GLN Participants.';
                     RunObject = page "BET FN GLN Participants";
                 }
                 action("EDI Size Conversion")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Size Conversion';
                     ToolTip = 'EDI Size Conversion.';
                     RunObject = page "BET FN EDI Size Conversion";
                 }
                 action("EDI Item Category Conversion New")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Item Category Conversion';
                     ToolTip = 'EDI Item Category Conversion.';
                     RunObject = page "BET FN EDI Item Category Con";
                 }
                 action("EDI Colour Conversion")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Colour Conversion';
                     ToolTip = 'EDI Colour Conversion.';
                     RunObject = page "BET FN EDI Colour Conversion";
                 }
                 action("EDI Season Conversion")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Season Conversion';
                     ToolTip = 'EDI Season Conversion.';
                     RunObject = page "BET FN EDI Season Conversion";
                 }
                 action("EDI Brand Conversion")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Brand Conversion';
                     ToolTip = 'EDI Brand Conversion.';
                     RunObject = page "BET FN EDI Brand Conversion";
                 }
                 action("EDI Charge Signs")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Charge Signs';
                     ToolTip = 'EDI Charge Signs.';
                     RunObject = page "BET FN EDI Charge Signs";
                 }
                 action("Export Schedule")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'Export Schedule';
                     ToolTip = 'Export Schedule.';
                     RunObject = page "BET FN Export Schedule List";
@@ -347,35 +347,35 @@ page 5232615 "BET FN EDI Role Center"
                 Image = History;
                 action("EDI Event Journal")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Event Journal';
                     ToolTip = 'EDI Event Journal.';
                     RunObject = page "BET FN EDI Event Journal";
                 }
                 action("IN PRICAT Archive Lines")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN PRICAT Archive Lines';
                     ToolTip = 'IN PRICAT Archive Lines.';
                     RunObject = page "BET FN IN PRICAT Line Archive";
                 }
                 action("IN ORDRSP Archive")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN ORDRSP Archive';
                     ToolTip = 'IN ORDRSP Archive.';
                     RunObject = page "BET FN IN ORDRSP Archive List";
                 }
                 action("IN DESADV Archive")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN DESADV Archive ';
                     ToolTip = 'IN DESADV Archive ';
                     RunObject = page "BET FN IN DESADV Archive List";
                 }
                 action("IN INVOIC Archive")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN INVOIC Archive';
                     ToolTip = 'IN INVOIC Archive.';
                     RunObject = page "BET FN IN INVOIC Archive List";
@@ -392,91 +392,91 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("IN ORDERS Archive")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN ORDERS Archive';
                     ToolTip = 'IN ORDERS Archive';
                     RunObject = page "BET FN IN ORDERS Archive List";
                 }
                 action("IN SLSRPT Archive")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN SLSRPT Archive';
                     ToolTip = 'IN SLSRPT Archive';
                     RunObject = page "BET FN IN SLSRPT Archive List";
                 }
                 action("IN INVRPT Archive")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'IN INVRPT Archive';
                     ToolTip = 'IN INVRPT Archive';
                     RunObject = page "BET FN IN INVRPT Archive List";
                 }
                 action("OUT PRICAT")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT PRICAT';
                     ToolTip = 'OUT PRICAT';
                     RunObject = page "BET FN OUT PRICAT List";
                 }
                 action("OUT ORDRSP")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT ORDRSP';
                     ToolTip = 'OUT ORDRSP';
                     RunObject = page "BET FN OUT ORDRSP List";
                 }
                 action("OUT DESADV")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT DESADV';
                     ToolTip = 'OUT DESADV';
                     RunObject = page "BET FN OUT DESADV List";
                 }
                 action("OUT INVOIC")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT INVOIC';
                     ToolTip = 'OUT INVOIC';
                     RunObject = page "BET FN OUT INVOIC List";
                 }
                 action("OUT ORDERS")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT ORDERS';
                     ToolTip = 'OUT ORDERS.';
                     RunObject = page "BET FN OUT ORDERS List";
                 }
                 action("OUT SLSRPT")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT SLSRPT';
                     ToolTip = 'OUT SLSRPT';
                     RunObject = page "BET FN OUT SLSRPT List";
                 }
                 action("OUT INVRPT")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT INVRPT';
                     ToolTip = 'OUT INVRPT';
                     RunObject = page "BET FN OUT INVRPT List";
                 }
                 action("OUT SLSRPT Entries")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT SLSRPT Entries';
                     ToolTip = 'OUT SLSRPT Entries';
                     RunObject = page "BET FN OUT SLSRPT Entries";
                 }
                 action("OUT INVRPT Entries")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'OUT INVRPT Entries';
                     ToolTip = 'OUT INVRPT Entries';
                     RunObject = page "BET FN OUT INVRPT Entries";
                 }
                 action("EDI Export List")
                 {
-                    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     Caption = 'EDI Export List';
                     ToolTip = 'EDI Export List';
                     RunObject = page "BET FN EDI Export List";
@@ -557,42 +557,42 @@ page 5232615 "BET FN EDI Role Center"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS';
                     RunObject = page "BET FN Control Lines WWS";
                 }
                 action("Control Lines EDI2")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines EDI';
                     ToolTip = 'Control Lines EDI.';
                     RunObject = page "BET FN Control Lines EDI";
                 }
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines IC';
                     ToolTip = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
                 }
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines NAS';
                     ToolTip = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines FICO';
                     ToolTip = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
                 }
                 action("Controll Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';
                     Image = SetupList;

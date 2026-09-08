@@ -4,7 +4,7 @@
 /// </summary>
 page 5079238 "BET FN Ring List"
 {
-    AccessByPermission = tabledata "BET FN Ring" = R;
+    AccessByPermission = tabledata "BET FN Ring" = r;
     ApplicationArea = All;
     Caption = 'Rings';
     PageType = List;

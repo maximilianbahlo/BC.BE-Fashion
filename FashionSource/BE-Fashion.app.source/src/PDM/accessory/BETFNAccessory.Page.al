@@ -4,7 +4,7 @@
 /// </summary>
 page 5138719 "BET FN Accessory"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Accessories';
     CardPageId = "BET FN Accessory Card";

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079349 "BET FN Sales Bonus Entries"
 {
-    AccessByPermission = tabledata "BET FN Sales Bonus" = R;
+    AccessByPermission = tabledata "BET FN Sales Bonus" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Sales Bonus Entries';

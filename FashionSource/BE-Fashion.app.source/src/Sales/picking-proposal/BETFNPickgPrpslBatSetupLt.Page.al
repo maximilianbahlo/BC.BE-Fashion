@@ -4,7 +4,7 @@
 /// </summary>
 page 5407853 "BET FN PickgPrpsl Bat Setup Lt"
 {
-    AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
+    AccessByPermission = tabledata "BET FN Picking Proposal Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Picking Proposal Batch Setup List';

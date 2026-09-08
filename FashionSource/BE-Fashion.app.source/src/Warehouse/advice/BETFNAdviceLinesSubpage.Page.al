@@ -172,7 +172,7 @@ page 5232558 "BET FN Advice Lines Subpage"
                 Image = "Action";
                 action(Dimensions)
                 {
-                    AccessByPermission = tabledata Dimension = R;
+                    AccessByPermission = tabledata Dimension = r;
                     Caption = 'Dimensions';
                     ToolTip = 'Dimensions';
                     Image = Dimensions;

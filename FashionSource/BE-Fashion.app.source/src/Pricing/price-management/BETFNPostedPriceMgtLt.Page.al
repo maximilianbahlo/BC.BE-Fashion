@@ -4,7 +4,7 @@
 /// </summary>
 page 5232621 "BET FN Posted Price Mgt Lt"
 {
-    AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
+    AccessByPermission = tabledata "BET FN Price Mgt Header" = r;
     ApplicationArea = All;
     Caption = 'Posted Price Managements';
     CardPageId = "BET FN Posted Price Mgt";

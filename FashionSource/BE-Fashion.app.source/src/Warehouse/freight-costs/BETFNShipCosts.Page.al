@@ -4,7 +4,7 @@
 /// </summary>
 page 5594088 "BET FN Ship. Costs"
 {
-    AccessByPermission = tabledata "BET FN Ship. Cost" = R;
+    AccessByPermission = tabledata "BET FN Ship. Cost" = r;
     ApplicationArea = All;
     Caption = 'Shipping Costs';
     DelayedInsert = true;

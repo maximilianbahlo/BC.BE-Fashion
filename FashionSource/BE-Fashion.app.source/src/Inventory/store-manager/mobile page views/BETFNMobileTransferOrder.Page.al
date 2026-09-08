@@ -257,7 +257,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 }
                 action(Dimensions)
                 {
-                    AccessByPermission = tabledata Dimension = R;
+                    AccessByPermission = tabledata Dimension = r;
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions';
                     Image = Dimensions;
@@ -392,7 +392,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 Image = "Action";
                 action("Create Whse. S&hipment")
                 {
-                    AccessByPermission = tabledata "Warehouse Shipment Header" = R;
+                    AccessByPermission = tabledata "Warehouse Shipment Header" = r;
                     ApplicationArea = Warehouse;
                     Caption = 'Create Whse. Shipment';
                     Image = NewShipment;
@@ -408,7 +408,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 }
                 action("Create &Whse. Receipt")
                 {
-                    AccessByPermission = tabledata "Warehouse Receipt Header" = R;
+                    AccessByPermission = tabledata "Warehouse Receipt Header" = r;
                     ApplicationArea = Warehouse;
                     Caption = 'Create Whse. Receipt';
                     Image = NewReceipt;
@@ -438,7 +438,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 }
                 action("Get Bin Content")
                 {
-                    AccessByPermission = tabledata "Bin Content" = R;
+                    AccessByPermission = tabledata "Bin Content" = r;
                     ApplicationArea = Warehouse;
                     Caption = 'Get Bin Content';
                     Ellipsis = true;

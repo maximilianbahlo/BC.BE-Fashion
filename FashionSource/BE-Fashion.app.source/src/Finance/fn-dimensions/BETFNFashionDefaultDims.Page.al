@@ -4,7 +4,7 @@
 /// </summary>
 page 5079361 "BET FN Fashion Default Dims"
 {
-    AccessByPermission = tabledata "BET FN Fashion Dimensions" = R;
+    AccessByPermission = tabledata "BET FN Fashion Dimensions" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Fashion Default Dimensions';

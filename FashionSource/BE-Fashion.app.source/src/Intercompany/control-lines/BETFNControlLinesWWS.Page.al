@@ -4,7 +4,7 @@
 /// </summary>
 page 5232706 "BET FN Control Lines WWS"
 {
-    AccessByPermission = tabledata "BET FN Control Line" = R;
+    AccessByPermission = tabledata "BET FN Control Line" = r;
     ApplicationArea = All;
     Caption = 'Control Lines WWS';
     Editable = false;

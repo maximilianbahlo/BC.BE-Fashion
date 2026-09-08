@@ -4,7 +4,7 @@
 /// </summary>
 page 5232585 "BET FN Ingredient List"
 {
-    AccessByPermission = tabledata Item = R;
+    AccessByPermission = tabledata Item = r;
     ApplicationArea = All;
     Caption = 'Ingredient List';
     CardPageId = "BET FN Ingredient Card";
@@ -683,7 +683,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -700,7 +700,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
@@ -852,7 +852,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action(CopyItem)
                 {
-                    AccessByPermission = tabledata Item = I;
+                    AccessByPermission = tabledata Item = i;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Copy Item';
                     Image = Copy;

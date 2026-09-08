@@ -4,7 +4,7 @@
 /// </summary>
 page 5079452 "BET FN IN PRICAT List"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'IN PRICATs';
     CardPageId = "BET FN IN PRICAT";

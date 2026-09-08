@@ -4,7 +4,7 @@
 /// </summary>
 page 5407806 "BET FN Regd Invt Rstkg Lns"
 {
-    AccessByPermission = tabledata "BET FN Regd Invt Rstkg Lns" = R;
+    AccessByPermission = tabledata "BET FN Regd Invt Rstkg Lns" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Reg. Inv. Restacking Lines';

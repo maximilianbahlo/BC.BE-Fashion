@@ -4,7 +4,7 @@
 /// </summary>
 page 5138689 "BET FN Model List"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Models';
     CardPageId = "BET FN Model Card";
@@ -990,7 +990,7 @@ page 5138689 "BET FN Model List"
                 Image = Sales;
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -1007,7 +1007,7 @@ page 5138689 "BET FN Model List"
                 }
                 action(SalesPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -1073,7 +1073,7 @@ page 5138689 "BET FN Model List"
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -1090,7 +1090,7 @@ page 5138689 "BET FN Model List"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
@@ -1229,7 +1229,7 @@ page 5138689 "BET FN Model List"
                 Caption = 'Functions';
                 action(CopyItem)
                 {
-                    AccessByPermission = tabledata Item = I;
+                    AccessByPermission = tabledata Item = i;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Copy Item';
                     Image = Copy;

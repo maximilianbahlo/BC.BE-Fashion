@@ -4,7 +4,7 @@
 /// </summary>
 page 5079437 "BET FN Control Lines Fico"
 {
-    AccessByPermission = tabledata "BET FN Control Line" = R;
+    AccessByPermission = tabledata "BET FN Control Line" = r;
     ApplicationArea = All;
     Caption = 'Control Lines FICO';
     Editable = false;

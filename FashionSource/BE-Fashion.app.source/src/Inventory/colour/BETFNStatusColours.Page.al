@@ -4,7 +4,7 @@
 /// </summary>
 page 5138731 "BET FN Status Colours"
 {
-    AccessByPermission = tabledata "BET FN Status Colours" = R;
+    AccessByPermission = tabledata "BET FN Status Colours" = r;
     ApplicationArea = All;
     Caption = 'Status Colours';
     DataCaptionFields = Status;

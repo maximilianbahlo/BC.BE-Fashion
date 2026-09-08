@@ -4,7 +4,7 @@
 /// </summary>
 page 5079222 "BET FN Vendor Oversizes"
 {
-    AccessByPermission = tabledata "BET FN Vendor Oversizes" = R;
+    AccessByPermission = tabledata "BET FN Vendor Oversizes" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Vendor Oversizes';

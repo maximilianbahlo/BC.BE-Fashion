@@ -4,7 +4,7 @@
 /// </summary>
 page 5232710 "BET FN Order Proposal List"
 {
-    AccessByPermission = tabledata "BET FN Order Proposal Header" = R;
+    AccessByPermission = tabledata "BET FN Order Proposal Header" = r;
     ApplicationArea = All;
     Caption = 'Order Proposals';
     CardPageId = "BET FN Order Proposal";

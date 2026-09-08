@@ -4,7 +4,7 @@
 /// </summary>
 page 5232624 "BET FN Price Mgt Entries"
 {
-    AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
+    AccessByPermission = tabledata "BET FN Price Mgt Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Price Management Entries';

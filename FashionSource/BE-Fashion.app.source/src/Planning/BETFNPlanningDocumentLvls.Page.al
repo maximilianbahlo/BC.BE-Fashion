@@ -4,7 +4,7 @@
 /// </summary>
 page 5138644 "BET FN Planning Document Lvls"
 {
-    AccessByPermission = tabledata "BET FN Planning Setup" = R;
+    AccessByPermission = tabledata "BET FN Planning Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Planning Document Levels';

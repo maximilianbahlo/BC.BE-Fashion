@@ -4,7 +4,7 @@
 /// </summary>
 page 5138701 "BET FN Admeasurement Tmplt Lt"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Admeasurement Template View';
     CardPageId = "BET FN Admeasurement Template";

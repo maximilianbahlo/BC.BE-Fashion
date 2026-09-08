@@ -4,7 +4,7 @@
 /// </summary>
 page 5232563 "BET FN Advice Lines"
 {
-    AccessByPermission = tabledata "BET FN Advice Header" = R;
+    AccessByPermission = tabledata "BET FN Advice Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Advice Lines';

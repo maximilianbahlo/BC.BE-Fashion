@@ -175,7 +175,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
             action("BET FN &Bin Content List Picking Zone")
             {
                 ApplicationArea = All;
-                AccessByPermission = tabledata "Bin Content" = R;
+                AccessByPermission = tabledata "Bin Content" = r;
                 Caption = 'Bin Contents List Picking Zone';
                 ToolTip = 'Bin Contents List Picking Zone';
                 Image = BinContent;

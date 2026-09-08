@@ -4,7 +4,7 @@
 /// </summary>
 page 5232640 "BET FN Advanced Text Mgt Tabs"
 {
-    AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = R;
+    AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Text Management Tables';

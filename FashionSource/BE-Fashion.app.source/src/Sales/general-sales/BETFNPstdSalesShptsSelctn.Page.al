@@ -252,7 +252,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 }
                 action(Dimensions)
                 {
-                    AccessByPermission = tabledata Dimension = R;
+                    AccessByPermission = tabledata Dimension = r;
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions';
                     Image = Dimensions;

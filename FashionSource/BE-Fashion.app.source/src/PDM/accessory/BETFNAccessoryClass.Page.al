@@ -4,7 +4,7 @@
 /// </summary>
 page 5138720 "BET FN Accessory Class"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Accessory Classe';
     PageType = List;

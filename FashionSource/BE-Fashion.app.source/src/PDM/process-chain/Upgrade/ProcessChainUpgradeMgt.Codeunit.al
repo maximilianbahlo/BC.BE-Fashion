@@ -23,7 +23,7 @@ codeunit 5407531 "Process Chain Upgrade Mgt"
         tabledata "Process Chain Hdr" = i,
         tabledata "Process Chain Hdr Tp As" = i,
         tabledata "Process Chain Ln" = i,
-        tabledata "Process Chain Setup" = RIM,
+        tabledata "Process Chain Setup" = rim,
         tabledata "Process Chain Task" = i,
         tabledata "Process Chain Templ Hdr" = i,
         tabledata "Process Chain Templ Ln" = i;

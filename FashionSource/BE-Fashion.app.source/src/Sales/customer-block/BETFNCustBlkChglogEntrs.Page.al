@@ -4,7 +4,7 @@
 /// </summary>
 page 5232580 "BET FN Cust Blk Chglog Entrs"
 {
-    AccessByPermission = tabledata "BET FN Customer Block Reason" = R;
+    AccessByPermission = tabledata "BET FN Customer Block Reason" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Cust. Block Changelog Entries';

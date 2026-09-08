@@ -1,6 +1,6 @@
 ﻿page 5407637 "BET FN Shipping Stations"
 {
-    AccessByPermission = tabledata "BET FN Shipping Station" = R;
+    AccessByPermission = tabledata "BET FN Shipping Station" = r;
     Caption = 'Shipping Stations';
     PageType = List;
     ApplicationArea = All;

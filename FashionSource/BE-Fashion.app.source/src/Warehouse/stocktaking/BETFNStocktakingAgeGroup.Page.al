@@ -5,7 +5,7 @@
 /// </summary>
 page 5079346 "BET FN Stocktaking Age Group"
 {
-    AccessByPermission = tabledata "BET FN Stocktaking Depr" = R;
+    AccessByPermission = tabledata "BET FN Stocktaking Depr" = r;
     ApplicationArea = All;
     Caption = 'Stocktaking Age Group';
     PageType = List;

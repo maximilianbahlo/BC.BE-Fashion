@@ -4,7 +4,7 @@
 /// </summary>
 page 5138709 "BET FN Property Template"
 {
-    AccessByPermission = tabledata "BET FN Property Definition" = R;
+    AccessByPermission = tabledata "BET FN Property Definition" = r;
     ApplicationArea = All;
     Caption = 'Property Template';
     PageType = List;

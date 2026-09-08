@@ -6,7 +6,7 @@ using Microsoft.CRM.Team;
 /// </summary>
 page 5407745 "Process Chain Teams"
 {
-    AccessByPermission = tabledata Team = R;
+    AccessByPermission = tabledata Team = r;
     ApplicationArea = All;
     Caption = 'Process Chain Teams';
     PageType = List;

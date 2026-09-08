@@ -264,7 +264,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 action(CRMSynchronizeNow)
                 {
-                    AccessByPermission = tabledata "CRM Integration Record" = IM;
+                    AccessByPermission = tabledata "CRM Integration Record" = im;
                     ApplicationArea = Suite;
                     Caption = 'Synchronize';
                     Enabled = (Rec.Type <> Rec.Type::Company) and (Rec."Company No." <> '');
@@ -296,7 +296,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ToolTip = 'Create, change, or delete a coupling between the Business Central record and a Dataverse record.';
                     action(ManageCRMCoupling)
                     {
-                        AccessByPermission = tabledata "CRM Integration Record" = IM;
+                        AccessByPermission = tabledata "CRM Integration Record" = im;
                         ApplicationArea = Suite;
                         Caption = 'Set Up Coupling';
                         Image = LinkAccount;
@@ -311,7 +311,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(MatchBasedCoupling)
                     {
-                        AccessByPermission = tabledata "CRM Integration Record" = IM;
+                        AccessByPermission = tabledata "CRM Integration Record" = im;
                         ApplicationArea = Suite;
                         Caption = 'Match-Based Coupling';
                         Image = CoupledContactPerson;
@@ -330,7 +330,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(DeleteCRMCoupling)
                     {
-                        AccessByPermission = tabledata "CRM Integration Record" = D;
+                        AccessByPermission = tabledata "CRM Integration Record" = d;
                         ApplicationArea = Suite;
                         Caption = 'Delete Coupling';
                         Enabled = CRMIsCoupledToRecord;
@@ -516,7 +516,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 action(PriceLines)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -534,7 +534,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 action(DiscountLines)
                 {
-                    AccessByPermission = tabledata "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -735,7 +735,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(Bank)
                     {
-                        AccessByPermission = tabledata "Bank Account" = R;
+                        AccessByPermission = tabledata "Bank Account" = r;
                         ApplicationArea = Basic, Suite;
                         Visible = false;
                         Caption = 'Bank';
@@ -779,7 +779,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(Action65)
                     {
-                        AccessByPermission = tabledata "Bank Account" = R;
+                        AccessByPermission = tabledata "Bank Account" = r;
                         Visible = false;
                         ApplicationArea = Basic, Suite;
                         Caption = 'Bank';
@@ -814,7 +814,7 @@ page 5407563 "BET FN Mobile Contact List"
             }
             action("Create &Interaction")
             {
-                AccessByPermission = tabledata Attachment = R;
+                AccessByPermission = tabledata Attachment = r;
                 ApplicationArea = RelationshipMgmt;
                 Caption = 'Create Interaction';
                 Image = CreateInteraction;

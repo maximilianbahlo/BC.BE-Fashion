@@ -4,7 +4,7 @@
 /// </summary>
 page 5138637 "BET FN Planning Layout Tmplts"
 {
-    AccessByPermission = tabledata "BET FN Planning Setup" = R;
+    AccessByPermission = tabledata "BET FN Planning Setup" = r;
     ApplicationArea = All;
     Caption = 'Planning Layout Templates';
     CardPageId = "BET FN Planning Layout Tmplt";

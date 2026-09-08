@@ -4,7 +4,7 @@
 /// </summary>
 page 5407743 "BET FN Curr Plan BalbyPeriods"
 {
-    AccessByPermission = tabledata "BET FN Currency Plan Header" = R;
+    AccessByPermission = tabledata "BET FN Currency Plan Header" = r;
     Caption = 'Currency Balance by Periods';
     LinksAllowed = false;
     PageType = List;

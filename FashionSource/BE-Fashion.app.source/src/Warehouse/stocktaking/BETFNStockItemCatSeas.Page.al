@@ -5,7 +5,7 @@
 /// </summary>
 page 5079358 "BET FN Stock Item Cat Seas"
 {
-    AccessByPermission = tabledata "BET FN Stocktaking Depr" = R;
+    AccessByPermission = tabledata "BET FN Stocktaking Depr" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Stocktaking % Item Cat/Season';

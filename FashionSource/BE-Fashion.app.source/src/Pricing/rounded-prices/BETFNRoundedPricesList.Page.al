@@ -4,7 +4,7 @@
 /// </summary>
 page 5079237 "BET FN Rounded Prices List"
 {
-    AccessByPermission = tabledata "BET FN Rounded Prices Header" = R;
+    AccessByPermission = tabledata "BET FN Rounded Prices Header" = r;
     ApplicationArea = All;
     Caption = 'Rounded Prices List';
     CardPageId = "BET FN Rounded Prices";

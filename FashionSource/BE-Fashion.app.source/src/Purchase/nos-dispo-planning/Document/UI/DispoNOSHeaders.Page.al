@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Purchasing.DispoNOSPlanning.Document;
 
 page 5594137 "Dispo NOS Headers"
 {
-    AccessByPermission = tabledata "Dispo NOS Header" = R;
+    AccessByPermission = tabledata "Dispo NOS Header" = r;
     ApplicationArea = All;
     Caption = 'Dispo NOS Headers';
     PageType = List;

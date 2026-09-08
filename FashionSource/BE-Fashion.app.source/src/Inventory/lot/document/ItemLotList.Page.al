@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Inventory.Lot.Document;
 
 page 5407865 "Item Lot List"
 {
-    AccessByPermission = tabledata "BET FN Lot Header" = R;
+    AccessByPermission = tabledata "BET FN Lot Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Item Lots';

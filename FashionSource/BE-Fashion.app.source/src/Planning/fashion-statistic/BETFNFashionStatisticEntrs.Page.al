@@ -5,7 +5,7 @@
 #pragma warning disable AL0432
 page 5138632 "BET FN Fashion Statistic Entrs"
 {
-    AccessByPermission = tabledata "BET FN Planning Setup" = R;
+    AccessByPermission = tabledata "BET FN Planning Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Fashion Statistic Entries';

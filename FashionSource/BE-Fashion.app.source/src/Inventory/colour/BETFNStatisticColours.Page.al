@@ -4,7 +4,7 @@
 /// </summary>
 page 5079219 "BET FN Statistic Colours"
 {
-    AccessByPermission = tabledata "BET FN Statistic Colour" = R;
+    AccessByPermission = tabledata "BET FN Statistic Colour" = r;
     ApplicationArea = All;
     Caption = 'Statistic Colours';
     PageType = List;

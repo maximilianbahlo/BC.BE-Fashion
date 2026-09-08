@@ -54,7 +54,7 @@ table 5079215 "BET FN Colour"
         }
         field(6; "Statistic Colour Description"; Text[50])
         {
-            AccessByPermission = tabledata "BET FN Statistic Colour" = R;
+            AccessByPermission = tabledata "BET FN Statistic Colour" = r;
             CalcFormula = lookup("BET FN Statistic Colour".Description where(Code = field("Statistic Colour Code")));
             Caption = 'Statistic Colour Description';
             Editable = false;

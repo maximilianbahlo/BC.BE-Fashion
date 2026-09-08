@@ -4,7 +4,7 @@
 /// </summary>
 page 5138698 "BET FN Price Level"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Price Level';
     PageType = List;

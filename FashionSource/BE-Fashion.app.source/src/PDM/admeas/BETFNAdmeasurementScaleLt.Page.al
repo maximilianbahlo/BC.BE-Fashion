@@ -4,7 +4,7 @@
 /// </summary>
 page 5138700 "BET FN Admeasurement Scale Lt"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Admeasurement Scale List';

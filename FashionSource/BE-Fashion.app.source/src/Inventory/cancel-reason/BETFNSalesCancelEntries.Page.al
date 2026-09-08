@@ -1,6 +1,6 @@
 page 5407631 "BET FN Sales Cancel Entries"
 {
-    AccessByPermission = tabledata "BET FN Sales Cancel Entry" = R;
+    AccessByPermission = tabledata "BET FN Sales Cancel Entry" = r;
     ApplicationArea = All;
     Caption = 'Cancel Entries';
     PageType = List;

@@ -174,7 +174,7 @@ table 5232587 "Historical Entry"
         }
         field(46; "Reason Code"; Code[10])
         {
-            AccessByPermission = tabledata "Drop Shpt. Post. Buffer" = R;
+            AccessByPermission = tabledata "Drop Shpt. Post. Buffer" = r;
             Caption = 'Reason Code';
         }
         field(47; "Drop Shipment"; Boolean)
@@ -213,14 +213,14 @@ table 5232587 "Historical Entry"
         }
         field(70; "Cost Posted to G/L (ACY)"; Decimal)
         {
-            AccessByPermission = tabledata Currency = R;
+            AccessByPermission = tabledata Currency = r;
             AutoFormatType = 1;
             Caption = 'Cost Posted to G/L (ACY)';
             ToolTip = 'Specifies the amount that has been posted to the general ledger if you post in an additional reporting currency.';
         }
         field(72; "Cost per Unit (ACY)"; Decimal)
         {
-            AccessByPermission = tabledata Currency = R;
+            AccessByPermission = tabledata Currency = r;
             AutoFormatType = 2;
             Caption = 'Cost per Unit (ACY)';
             ToolTip = 'Specifies the cost of one unit of the item in the entry.';
@@ -302,13 +302,13 @@ table 5232587 "Historical Entry"
         }
         field(149; "Purchase Amount (Expected)"; Decimal)
         {
-            AccessByPermission = tabledata "Purch. Rcpt. Header" = R;
+            AccessByPermission = tabledata "Purch. Rcpt. Header" = r;
             AutoFormatType = 1;
             Caption = 'Purchase Amount (Expected)';
         }
         field(150; "Sales Amount (Expected)"; Decimal)
         {
-            AccessByPermission = tabledata "Sales Shipment Header" = R;
+            AccessByPermission = tabledata "Sales Shipment Header" = r;
             AutoFormatType = 1;
             Caption = 'Sales Amount (Expected)';
             ToolTip = 'Specifies the expected price of the item for a sales entry, which means that it has not been invoiced yet.';
@@ -321,7 +321,7 @@ table 5232587 "Historical Entry"
         }
         field(152; "Cost Amount (Non-Invtbl.)"; Decimal)
         {
-            AccessByPermission = tabledata "Item Charge" = R;
+            AccessByPermission = tabledata "Item Charge" = r;
             AutoFormatType = 1;
             Caption = 'Cost Amount (Non-Invtbl.)';
             ToolTip = 'Specifies the non-inventoriable cost, that is an item charge assigned to an outbound entry.';
@@ -334,7 +334,7 @@ table 5232587 "Historical Entry"
         }
         field(157; "Cost Amount (Non-Invtbl.)(ACY)"; Decimal)
         {
-            AccessByPermission = tabledata "Item Charge" = R;
+            AccessByPermission = tabledata "Item Charge" = r;
             AutoFormatType = 1;
             Caption = 'Cost Amount (Non-Invtbl.)(ACY)';
             ToolTip = 'Specifies the non-inventoriable cost, that is an item charge assigned to an outbound entry in the additional reporting currency.';

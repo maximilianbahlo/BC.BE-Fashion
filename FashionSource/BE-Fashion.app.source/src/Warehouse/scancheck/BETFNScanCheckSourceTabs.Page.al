@@ -4,7 +4,7 @@
 /// </summary>
 page 5407684 "BET FN Scan Check Source Tabs"
 {
-    AccessByPermission = tabledata "BET FN Scan Check Header" = R;
+    AccessByPermission = tabledata "BET FN Scan Check Header" = r;
     Caption = 'Scan Check Source Tables';
     PageType = List;
     SourceTable = "BET FN Scan Check Source Table";

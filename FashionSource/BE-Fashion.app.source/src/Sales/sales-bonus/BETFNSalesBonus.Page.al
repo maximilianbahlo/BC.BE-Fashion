@@ -4,7 +4,7 @@
 /// </summary>
 page 5079347 "BET FN Sales Bonus"
 {
-    AccessByPermission = tabledata "BET FN Sales Bonus" = R;
+    AccessByPermission = tabledata "BET FN Sales Bonus" = r;
     ApplicationArea = All;
     Caption = 'Sales Bonus Codes';
     PageType = List;

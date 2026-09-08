@@ -109,7 +109,7 @@ page 5232623 "BET FN Posted Price Mgt Subp"
             }
             action(SalesPriceLists)
             {
-                AccessByPermission = tabledata "Sales Price Access" = R;
+                AccessByPermission = tabledata "Sales Price Access" = r;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Prices';
                 Image = Price;

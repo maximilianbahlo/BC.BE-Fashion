@@ -4,7 +4,7 @@
 /// </summary>
 page 5407622 "BET FN CurrPlanPurchWithdEntrs"
 {
-    AccessByPermission = tabledata "BET FN Currency Plan Header" = R;
+    AccessByPermission = tabledata "BET FN Currency Plan Header" = r;
     Caption = 'Curr.Purch.Withdrawals Entries';
     Editable = false;
     DeleteAllowed = false;

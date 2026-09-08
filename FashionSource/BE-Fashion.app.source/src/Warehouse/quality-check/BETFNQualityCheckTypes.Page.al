@@ -4,7 +4,7 @@
 /// </summary>
 page 5232674 "BET FN Quality Check Types"
 {
-    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
     ApplicationArea = All;
     Caption = 'Quality Check Types';
     PageType = List;

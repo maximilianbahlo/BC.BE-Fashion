@@ -27,7 +27,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             part("Help And Chart Wrapper"; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
-                AccessByPermission = tabledata "Acc. Schedule Name" = R;
+                AccessByPermission = tabledata "Acc. Schedule Name" = r;
                 Caption = 'Key Performance Indicators';
             }
             part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
@@ -52,7 +52,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action("Item Requests")
             {
-                AccessByPermission = tabledata "BET FN Item Request Header" = R;
+                AccessByPermission = tabledata "BET FN Item Request Header" = r;
                 ApplicationArea = All;
                 Caption = 'Item Requests';
                 ToolTip = 'Opens the item request list.';
@@ -101,7 +101,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action("Price Notification Worksheet")
             {
-                AccessByPermission = tabledata "BET FN Price Notif. Entry" = R;
+                AccessByPermission = tabledata "BET FN Price Notif. Entry" = r;
                 ApplicationArea = All;
                 Caption = 'Price Notifications';
                 RunObject = page "BET FN Price Notifications";
@@ -110,7 +110,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action(RestackingRequests)
             {
-                AccessByPermission = tabledata "BET FN Restacking Header" = R;
+                AccessByPermission = tabledata "BET FN Restacking Header" = r;
                 ApplicationArea = All;
                 Caption = 'Restacking Requests';
                 ToolTip = 'Restacking Requests.';
@@ -119,7 +119,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action(PullBackRequests)
             {
-                AccessByPermission = tabledata "BET FN Pull Back Header" = R;
+                AccessByPermission = tabledata "BET FN Pull Back Header" = r;
                 ApplicationArea = All;
                 Caption = 'Pull Back Requests';
                 ToolTip = 'Pull Back Requests.';
@@ -128,7 +128,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             }
             action("Price Management2")
             {
-                AccessByPermission = tabledata "BET FN Price Mgt Header" = R;
+                AccessByPermission = tabledata "BET FN Price Mgt Header" = r;
                 ApplicationArea = All;
                 Caption = 'Price Managements';
                 ToolTip = 'Price Managements.';

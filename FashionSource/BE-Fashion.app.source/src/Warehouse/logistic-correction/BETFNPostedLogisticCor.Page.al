@@ -135,7 +135,7 @@ page 5407661 "BET FN Posted Logistic Cor"
         {
             action(Dimensions)
             {
-                AccessByPermission = tabledata Dimension = R;
+                AccessByPermission = tabledata Dimension = r;
                 Caption = 'Dimensions';
                 ToolTip = 'Dimensions';
                 Image = Dimensions;

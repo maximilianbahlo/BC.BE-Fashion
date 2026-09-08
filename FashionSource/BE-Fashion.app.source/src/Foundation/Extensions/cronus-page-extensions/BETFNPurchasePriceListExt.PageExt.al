@@ -27,7 +27,7 @@ pageextension 5079265 "BET FN Purchase Price List Ext" extends "Purchase Price L
         {
             action("BET FN Show Source Document")
             {
-                AccessByPermission = tabledata "Sales Price Access" = R;
+                AccessByPermission = tabledata "Sales Price Access" = r;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Open Source Document';
                 Image = Price;

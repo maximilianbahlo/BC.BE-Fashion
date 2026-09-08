@@ -4,7 +4,7 @@
 /// </summary>
 page 5079204 "BET FN Size List"
 {
-    AccessByPermission = tabledata "BET FN Sizes Total" = R;
+    AccessByPermission = tabledata "BET FN Sizes Total" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Sizes';

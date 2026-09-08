@@ -5,7 +5,7 @@ namespace BeTerna.PDM.ProcessChain.Task;
 /// </summary>
 page 5407646 "Process Chain Tasks"
 {
-    AccessByPermission = tabledata "Process Chain Task" = R;
+    AccessByPermission = tabledata "Process Chain Task" = r;
     ApplicationArea = All;
     Caption = 'Process Chain Tasks';
     PageType = List;

@@ -519,7 +519,7 @@ page 5138673 "BET FN Calculation"
                 }
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Show Sales Prices';
                     Image = Price;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407753 "BET FN GLN Participants"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'GLN Participants';

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407788 "BET FN EDI Charge Signs"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EDI Charge Signs';

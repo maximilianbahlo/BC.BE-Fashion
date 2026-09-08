@@ -1184,7 +1184,7 @@ page 5079217 "BET FN Bundle Card"
                 Image = Sales;
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = tabledata "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -1201,7 +1201,7 @@ page 5079217 "BET FN Bundle Card"
                 }
                 action(SalesPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -1329,7 +1329,7 @@ page 5079217 "BET FN Bundle Card"
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = tabledata "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -1347,7 +1347,7 @@ page 5079217 "BET FN Bundle Card"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = tabledata "Purchase Discount Access" = R;
+                    AccessByPermission = tabledata "Purchase Discount Access" = r;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;

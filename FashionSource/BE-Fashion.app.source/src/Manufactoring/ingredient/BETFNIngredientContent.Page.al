@@ -4,7 +4,7 @@
 /// </summary>
 page 5138716 "BET FN Ingredient Content"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Ingredient Content';
     PageType = List;

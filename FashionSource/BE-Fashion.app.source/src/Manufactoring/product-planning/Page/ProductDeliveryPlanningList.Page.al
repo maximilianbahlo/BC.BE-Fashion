@@ -7,7 +7,7 @@ namespace BeTerna.Fashion.Manufactoring.ProductPlanning;
 
 page 5594148 "Product Delivery Planning List"
 {
-    AccessByPermission = tabledata "Product Delivery Planning" = R;
+    AccessByPermission = tabledata "Product Delivery Planning" = r;
     ApplicationArea = All;
     Caption = 'Product Delivery Planning';
     PageType = List;

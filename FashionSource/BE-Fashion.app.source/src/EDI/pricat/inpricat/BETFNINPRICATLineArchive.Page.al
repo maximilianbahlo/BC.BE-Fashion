@@ -5,7 +5,7 @@
 /// </summary>
 page 5079466 "BET FN IN PRICAT Line Archive"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'IN PRICAT Line Archive';
     DeleteAllowed = false;

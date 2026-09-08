@@ -123,7 +123,7 @@ page 5407659 "BET FN Logistic Cor Subp"
                 Caption = 'Line';
                 action(Dimensions)
                 {
-                    AccessByPermission = tabledata Dimension = R;
+                    AccessByPermission = tabledata Dimension = r;
                     Caption = 'Dimensions';
                     ToolTip = 'Dimensions';
                     Image = Dimensions;

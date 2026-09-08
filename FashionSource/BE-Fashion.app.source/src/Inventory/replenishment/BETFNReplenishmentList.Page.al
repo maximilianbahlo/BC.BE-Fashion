@@ -4,7 +4,7 @@
 /// </summary>
 page 5079290 "BET FN Replenishment List"
 {
-    AccessByPermission = tabledata "BET FN Replenishment Header" = R;
+    AccessByPermission = tabledata "BET FN Replenishment Header" = r;
     ApplicationArea = All;
     Caption = 'Replenishments';
     CardPageId = "BET FN Replenishment";

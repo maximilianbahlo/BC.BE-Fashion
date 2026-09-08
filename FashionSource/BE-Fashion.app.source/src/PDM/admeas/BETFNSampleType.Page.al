@@ -4,7 +4,7 @@
 /// </summary>
 page 5138717 "BET FN Sample Type"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Sample Type';
     PageType = List;

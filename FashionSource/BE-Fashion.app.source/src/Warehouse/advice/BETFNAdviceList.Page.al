@@ -4,7 +4,7 @@
 /// </summary>
 page 5232559 "BET FN Advice List"
 {
-    AccessByPermission = tabledata "BET FN Advice Header" = R;
+    AccessByPermission = tabledata "BET FN Advice Header" = r;
     ApplicationArea = All;
     Caption = 'Advices';
     CardPageId = "BET FN Advice";

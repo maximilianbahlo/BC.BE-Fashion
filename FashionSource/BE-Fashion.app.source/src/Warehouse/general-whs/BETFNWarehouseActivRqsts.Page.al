@@ -4,7 +4,7 @@
 /// </summary>
 page 5079300 "BET FN Warehouse Activ Rqsts"
 {
-    AccessByPermission = tabledata "BET FN Warehouse Activity Rqst" = R;
+    AccessByPermission = tabledata "BET FN Warehouse Activity Rqst" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Warehouse Activity Requests';

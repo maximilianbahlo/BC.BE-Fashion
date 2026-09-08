@@ -43,7 +43,7 @@ table 5079332 "BET FN Freight Document Header"
         field(5; "Shipping Agent Code"; Code[10])
         {
 
-            AccessByPermission = tabledata "Shipping Agent Services" = R;
+            AccessByPermission = tabledata "Shipping Agent Services" = r;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
             ToolTip = 'Specifies the Shipping Agent Code.';

@@ -1,6 +1,6 @@
 page 5079338 "BET FN IN SLSRPT Stat Ent List"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'IN SLSRPT Statistic Entries';
     DeleteAllowed = false;

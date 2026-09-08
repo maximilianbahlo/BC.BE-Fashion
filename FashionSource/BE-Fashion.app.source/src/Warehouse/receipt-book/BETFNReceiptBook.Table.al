@@ -71,7 +71,7 @@ table 5079390 "BET FN Receipt Book"
         }
         field(7; "Vendor/Customer Name"; Text[100])
         {
-            AccessByPermission = tabledata Vendor = R;
+            AccessByPermission = tabledata Vendor = r;
             Caption = 'Vendor/Customer Name';
             ToolTip = 'Specifies the Name of the Customer or Vendor associated with this receipt.';
             Editable = false;

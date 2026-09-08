@@ -4,7 +4,7 @@
 /// </summary>
 page 5138724 "BET FN Collections List"
 {
-    AccessByPermission = tabledata "BET FN Collection Header" = R;
+    AccessByPermission = tabledata "BET FN Collection Header" = r;
     ApplicationArea = All;
     Caption = 'Collections';
     CardPageId = "BET FN Collection Card";

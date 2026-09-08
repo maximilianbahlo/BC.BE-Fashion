@@ -137,7 +137,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Advice Import Info")
                 {
-                    AccessByPermission = tabledata "BET FN Advice Header" = R;
+                    AccessByPermission = tabledata "BET FN Advice Header" = r;
                     ApplicationArea = All;
                     Caption = 'Expected Whse. Receipts';
                     Image = Item;
@@ -150,7 +150,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 Caption = 'Currency Planning';
                 action("Currency Requirements")
                 {
-                    AccessByPermission = tabledata "BET FN Currency Plan Header" = R;
+                    AccessByPermission = tabledata "BET FN Currency Plan Header" = r;
                     ApplicationArea = All;
                     Caption = 'Currency Requirements';
                     Image = Currency;
@@ -159,7 +159,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Currency Balance")
                 {
-                    AccessByPermission = tabledata "BET FN Currency Plan Header" = R;
+                    AccessByPermission = tabledata "BET FN Currency Plan Header" = r;
                     ApplicationArea = All;
                     Caption = 'Currency Balance';
                     Image = CoupledCurrency;
@@ -180,7 +180,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Providing Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Providing Setup';
                     Image = ProductionSetup;
@@ -216,7 +216,7 @@ page 5232602 "BET FN Purchaser Role Center"
         {
             action("Control Lines WWS")
             {
-                AccessByPermission = tabledata "BET FN Control Line" = R;
+                AccessByPermission = tabledata "BET FN Control Line" = r;
                 ApplicationArea = All;
                 Caption = 'Control Lines WWS';
                 RunObject = page "BET FN Control Lines WWS";
@@ -280,7 +280,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action("Label Print Jobs")
             {
-                AccessByPermission = tabledata "BET FN Label Print Job Header" = R;
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = page "BET FN Label Print Jobs";
@@ -288,7 +288,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action(Advices)
             {
-                AccessByPermission = tabledata "BET FN Advice Header" = R;
+                AccessByPermission = tabledata "BET FN Advice Header" = r;
                 ApplicationArea = All;
                 Caption = 'Advices';
                 RunObject = page "BET FN Advice List";
@@ -296,7 +296,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action("Product Delivery Planning")
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Product Delivery Planning';
                 RunObject = page "Product Delivery Planning List";
@@ -311,7 +311,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action("Receipt Difference")
             {
-                AccessByPermission = tabledata "BET FN Advice Header" = R;
+                AccessByPermission = tabledata "BET FN Advice Header" = r;
                 ApplicationArea = All;
                 Caption = 'Receipt Differences';
                 ToolTip = 'Management of Receipt Differences.';
@@ -319,7 +319,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action("Quality Checks")
             {
-                AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 RunObject = page "BET FN Quality Checksum";
@@ -327,7 +327,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action("Component Providings")
             {
-                AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Component Providings';
                 RunObject = page "BET FN Component Providing Lt";
@@ -335,7 +335,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action(Models)
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = page "BET FN Model List";
@@ -350,7 +350,7 @@ page 5232602 "BET FN Purchaser Role Center"
             }
             action(Ingredients)
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Ingredients';
                 RunObject = page "BET FN Ingredient List";
@@ -379,7 +379,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Posted Advices")
                 {
-                    AccessByPermission = tabledata "BET FN Advice Header" = R;
+                    AccessByPermission = tabledata "BET FN Advice Header" = r;
                     ApplicationArea = All;
                     Caption = 'Posted Advices';
                     RunObject = page "BET FN Posted Advice List";
@@ -491,7 +491,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Quality Check Types")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Types';
                     RunObject = page "BET FN Quality Check Types";
@@ -499,7 +499,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Quality Check Criterias")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
                     RunObject = page "BET FN Quality Check Criterias";
@@ -507,7 +507,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Quality Check Ratings")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
                     RunObject = page "BET FN Quality Check Ratings";
@@ -521,7 +521,7 @@ page 5232602 "BET FN Purchaser Role Center"
 
                 action("Control Lines WWS2")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS.';
@@ -529,7 +529,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Control Lines EDI")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
@@ -537,7 +537,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
@@ -545,7 +545,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
@@ -553,7 +553,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
@@ -561,7 +561,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 }
                 action("Controll Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';

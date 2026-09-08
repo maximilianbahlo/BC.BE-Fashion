@@ -238,7 +238,7 @@ page 5407658 "BET FN Logistic Correction"
         {
             action(Dimensions)
             {
-                AccessByPermission = tabledata Dimension = R;
+                AccessByPermission = tabledata Dimension = r;
                 Caption = 'Dimensions';
                 ToolTip = 'Dimensions';
                 Image = Dimensions;

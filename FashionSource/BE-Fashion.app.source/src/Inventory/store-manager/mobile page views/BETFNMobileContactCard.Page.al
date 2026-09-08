@@ -181,7 +181,7 @@ page 5407562 "BET FN Mobile Contact Card"
             part("Help And Chart Wrapper"; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
-                AccessByPermission = tabledata "Acc. Schedule Name" = R;
+                AccessByPermission = tabledata "Acc. Schedule Name" = r;
                 Caption = 'Key Performance Indicators';
             }
 

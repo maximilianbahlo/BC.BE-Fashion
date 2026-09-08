@@ -234,7 +234,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
 
                 action("BET FN Attributes")
                 {
-                    AccessByPermission = tabledata "BET FN Location Attribute" = R;
+                    AccessByPermission = tabledata "BET FN Location Attribute" = r;
                     ApplicationArea = Suite;
                     Caption = 'Attributes';
                     Image = Lot;
@@ -250,7 +250,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 }
                 action("BET FN Location Attribute Categories")
                 {
-                    AccessByPermission = tabledata "BET FN Location Attr Category" = R;
+                    AccessByPermission = tabledata "BET FN Location Attr Category" = r;
                     ApplicationArea = Suite;
                     Caption = 'Attribute Categories';
                     Image = Category;
@@ -261,7 +261,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 }
                 action("BET FN Filter By Attributes")
                 {
-                    AccessByPermission = tabledata "BET FN Location Attribute" = R;
+                    AccessByPermission = tabledata "BET FN Location Attribute" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Filter by Attributes';
                     Image = EditFilter;
@@ -305,7 +305,7 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                 }
                 action("BET FN Clear Attributes")
                 {
-                    AccessByPermission = tabledata "BET FN Location Attribute" = R;
+                    AccessByPermission = tabledata "BET FN Location Attribute" = r;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Clear Attributes Filter';
                     Image = RemoveFilterLines;

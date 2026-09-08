@@ -4,7 +4,7 @@
 /// </summary>
 page 5138712 "BET FN Material List"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Materials';
     CardPageId = "BET FN Material Card";

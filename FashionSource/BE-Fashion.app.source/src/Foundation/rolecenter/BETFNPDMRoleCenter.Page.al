@@ -143,7 +143,7 @@ page 5232618 "BET FN PDM Role Center"
         {
             action("Models List")
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = page "BET FN Model List";
@@ -151,7 +151,7 @@ page 5232618 "BET FN PDM Role Center"
             }
             action("Ingredient List")
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Ingredients';
                 RunObject = page "BET FN Ingredient List";
@@ -218,7 +218,7 @@ page 5232618 "BET FN PDM Role Center"
             }
             action("QC Documents")
             {
-                AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'QC Documents';
                 RunObject = page "BET FN Quality Checksum";
@@ -233,7 +233,7 @@ page 5232618 "BET FN PDM Role Center"
                 Image = SNInfo;
                 action(Models)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Models';
                     RunObject = page "BET FN Model List";
@@ -248,7 +248,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action(Ingredients)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     RunObject = page "BET FN Ingredient List";
@@ -283,7 +283,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Sales Bonus Item")
                 {
-                    AccessByPermission = tabledata "BET FN Sales Bonus" = R;
+                    AccessByPermission = tabledata "BET FN Sales Bonus" = r;
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Item';
                     RunObject = page "BET FN Sales Bonus Item";
@@ -352,7 +352,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Price Class")
                 {
-                    AccessByPermission = tabledata "BET FN Price Classification" = R;
+                    AccessByPermission = tabledata "BET FN Price Classification" = r;
                     ApplicationArea = All;
                     Caption = 'Price Class';
                     RunObject = page "BET FN Price Classification";
@@ -360,7 +360,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Rounded Prices List")
                 {
-                    AccessByPermission = tabledata "BET FN Rounded Prices Header" = R;
+                    AccessByPermission = tabledata "BET FN Rounded Prices Header" = r;
                     ApplicationArea = All;
                     Caption = 'Rounded Prices List';
                     RunObject = page "BET FN Rounded Prices List";
@@ -368,7 +368,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Sales Bonus Codes")
                 {
-                    AccessByPermission = tabledata "BET FN Sales Bonus" = R;
+                    AccessByPermission = tabledata "BET FN Sales Bonus" = r;
                     ApplicationArea = All;
                     Caption = 'Sales Bonus Codes';
                     RunObject = page "BET FN Sales Bonus";
@@ -442,7 +442,7 @@ page 5232618 "BET FN PDM Role Center"
                 Image = ProductDesign;
                 action(Collection)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Collections';
                     RunObject = page "BET FN Collections List";
@@ -450,7 +450,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Model List")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Models List';
                     RunObject = page "BET FN Model List";
@@ -458,7 +458,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Calculations List")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Calculations List';
                     RunObject = page "BET FN Calculation List";
@@ -466,7 +466,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Ingredients List")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     RunObject = page "BET FN Ingredient List";
@@ -474,7 +474,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Product Delivery Planning")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Product Delivery Planning';
                     RunObject = page "Product Delivery Planning List";
@@ -482,7 +482,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Production BOM List (Base)")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Production BOM List (Base)';
                     RunObject = page "Production BOM List";
@@ -490,7 +490,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Routing List")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Routing List';
                     RunObject = page "Routing List";
@@ -515,7 +515,7 @@ page 5232618 "BET FN PDM Role Center"
                 Image = Setup;
                 action("Washing Labels")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Washing Labels';
                     RunObject = page "BET FN Washing Labels";
@@ -523,7 +523,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Sample Types")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Sample Types';
                     RunObject = page "BET FN Sample Type";
@@ -554,7 +554,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Admeasurement Scale Templates")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Admeasurement Scale Templates';
                     RunObject = page "BET FN Admeasurement Tmplt Lt";
@@ -562,7 +562,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Admeas. Column Template")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Admeas. Column Template';
                     RunObject = page "BET FN Admeasurement Col Tmplt";
@@ -570,7 +570,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Property Groups")
                 {
-                    AccessByPermission = tabledata "BET FN Property Definition" = R;
+                    AccessByPermission = tabledata "BET FN Property Definition" = r;
                     ApplicationArea = All;
                     Caption = 'Property Groups';
                     RunObject = page "BET FN Property Groups";
@@ -578,7 +578,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action(Properties)
                 {
-                    AccessByPermission = tabledata "BET FN Property Definition" = R;
+                    AccessByPermission = tabledata "BET FN Property Definition" = r;
                     ApplicationArea = All;
                     Caption = 'Properties';
                     RunObject = page "BET FN Property Definition";
@@ -586,7 +586,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Property Template")
                 {
-                    AccessByPermission = tabledata "BET FN Property Definition" = R;
+                    AccessByPermission = tabledata "BET FN Property Definition" = r;
                     ApplicationArea = All;
                     Caption = 'Property Template';
                     RunObject = page "BET FN Property Template";
@@ -594,7 +594,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Material Class")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Material Class';
                     RunObject = page "BET FN Material Classification";
@@ -602,7 +602,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Ingredient Content")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Ingredient Content';
                     RunObject = page "BET FN Ingredient Content";
@@ -610,7 +610,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action(Material)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Materials';
                     RunObject = page "BET FN Material List";
@@ -618,7 +618,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Accessory Classes")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Accessory Classes';
                     RunObject = page "BET FN Accessory Class";
@@ -626,7 +626,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action(Accessories)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Accessories';
                     RunObject = page "BET FN Accessory";
@@ -634,7 +634,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Property Text Classes")
                 {
-                    AccessByPermission = tabledata "BET FN Property Definition" = R;
+                    AccessByPermission = tabledata "BET FN Property Definition" = r;
                     ApplicationArea = All;
                     Caption = 'Property Text Classes';
                     RunObject = page "BET FN Property Text Class";
@@ -642,7 +642,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Property Text")
                 {
-                    AccessByPermission = tabledata "BET FN Property Definition" = R;
+                    AccessByPermission = tabledata "BET FN Property Definition" = r;
                     ApplicationArea = All;
                     Caption = 'Property Text';
                     RunObject = page "BET FN Property Text Header";
@@ -661,7 +661,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action(Program)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Program';
                     RunObject = page "BET FN Program";
@@ -669,7 +669,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Target Groups")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Target Groups';
                     RunObject = page "BET FN Target Group";
@@ -677,7 +677,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Price Level")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Price Level';
                     RunObject = page "BET FN Price Level";
@@ -685,7 +685,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Calculation Templates")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Calculation Templates';
                     RunObject = page "BET FN Calculation Templates";
@@ -693,7 +693,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Label Type")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Label Type';
                     RunObject = page "BET FN Label Type";
@@ -701,7 +701,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Status Colours")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Status Colours';
                     RunObject = page "BET FN Status Colours";
@@ -713,7 +713,7 @@ page 5232618 "BET FN PDM Role Center"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     RunObject = page "BET FN Control Lines WWS";
@@ -721,7 +721,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Control Lines EDI")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
@@ -729,7 +729,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
@@ -737,7 +737,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
@@ -745,7 +745,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
@@ -753,7 +753,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Controll Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';

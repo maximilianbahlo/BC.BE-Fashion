@@ -229,7 +229,7 @@ page 5232601 "BET FN Sales Agent Role Center"
         {
             action("Control Lines WWS")
             {
-                AccessByPermission = tabledata "BET FN Control Line" = R;
+                AccessByPermission = tabledata "BET FN Control Line" = r;
                 ApplicationArea = All;
                 Caption = 'Control Lines WWS';
                 RunObject = page "BET FN Control Lines WWS";
@@ -286,7 +286,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action("Commission Calculation List")
             {
-                AccessByPermission = tabledata "BET FN Commission" = R;
+                AccessByPermission = tabledata "BET FN Commission" = r;
                 ApplicationArea = All;
                 Caption = 'Commission Calculations';
                 RunObject = page "BET FN Commission Calcu Lt";
@@ -294,7 +294,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action("Correction Document List")
             {
-                AccessByPermission = tabledata "BET FN Order Correction Header" = R;
+                AccessByPermission = tabledata "BET FN Order Correction Header" = r;
                 ApplicationArea = All;
                 Caption = 'Correction Documents';
                 RunObject = page "BET FN Order Correction List";
@@ -302,7 +302,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action("Label Print Jobs")
             {
-                AccessByPermission = tabledata "BET FN Label Print Job Header" = R;
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = page "BET FN Label Print Jobs";
@@ -310,7 +310,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action("Picking Proposals")
             {
-                AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
+                AccessByPermission = tabledata "BET FN Picking Proposal Header" = r;
                 ApplicationArea = All;
                 Caption = 'Picking Proposals';
                 RunObject = page "BET FN Picking Proposal List";
@@ -325,7 +325,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action("Quality Checks")
             {
-                AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 RunObject = page "BET FN Quality Checksum";
@@ -333,7 +333,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action("Collective Invoice Lists")
             {
-                AccessByPermission = tabledata "BET FN Collective Inv Lt Hdr" = R;
+                AccessByPermission = tabledata "BET FN Collective Inv Lt Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Collective Invoice Lists';
                 RunObject = page "BET FN Collective Inv Lt Lt";
@@ -341,7 +341,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action(Models)
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = page "BET FN Model List";
@@ -349,7 +349,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             }
             action(Packages)
             {
-                AccessByPermission = tabledata "BET FN Package Header" = R;
+                AccessByPermission = tabledata "BET FN Package Header" = r;
                 ApplicationArea = All;
                 Caption = 'Packages';
                 RunObject = page "BET FN Package List";
@@ -399,7 +399,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Package Archive")
                 {
-                    AccessByPermission = tabledata "BET FN Package Header" = R;
+                    AccessByPermission = tabledata "BET FN Package Header" = r;
                     ApplicationArea = All;
                     Caption = 'Package Archive';
                     RunObject = page "BET FN Package Archive List";
@@ -427,7 +427,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action(Commission)
                 {
-                    AccessByPermission = tabledata "BET FN Commission" = R;
+                    AccessByPermission = tabledata "BET FN Commission" = r;
                     ApplicationArea = All;
                     Caption = 'Commission';
                     RunObject = page "BET FN Commission List";
@@ -435,7 +435,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action(Agent)
                 {
-                    AccessByPermission = tabledata "BET FN Agent" = R;
+                    AccessByPermission = tabledata "BET FN Agent" = r;
                     ApplicationArea = All;
                     Caption = 'Agent';
                     RunObject = page "BET FN Agent List";
@@ -443,7 +443,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Customer Groups")
                 {
-                    AccessByPermission = tabledata "BET FN Customer Group" = R;
+                    AccessByPermission = tabledata "BET FN Customer Group" = r;
                     ApplicationArea = All;
                     Caption = 'Customer Groups';
                     RunObject = page "BET FN Customer Group List";
@@ -451,7 +451,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Cancel Reasons")
                 {
-                    AccessByPermission = tabledata "BET FN Cancel Reason" = R;
+                    AccessByPermission = tabledata "BET FN Cancel Reason" = r;
                     ApplicationArea = All;
                     Caption = 'Cancel Reasons';
                     RunObject = page "BET FN Cancel Reason";
@@ -459,7 +459,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Order Types")
                 {
-                    AccessByPermission = tabledata "BET FN Order Type" = R;
+                    AccessByPermission = tabledata "BET FN Order Type" = r;
                     ApplicationArea = All;
                     Caption = 'Order Types';
                     RunObject = page "BET FN Order Types";
@@ -495,7 +495,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Shipping Units")
                 {
-                    AccessByPermission = tabledata "BET FN Shipping Unit" = R;
+                    AccessByPermission = tabledata "BET FN Shipping Unit" = r;
                     ApplicationArea = All;
                     Caption = 'Shipping Units';
                     RunObject = page "BET FN Shipping Units";
@@ -503,7 +503,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Shipping Costs")
                 {
-                    AccessByPermission = tabledata "BET FN Ship. Cost" = R;
+                    AccessByPermission = tabledata "BET FN Ship. Cost" = r;
                     ApplicationArea = All;
                     Caption = 'Shipping Costs';
                     RunObject = page "BET FN Ship. Costs";
@@ -511,7 +511,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Type of Send Invoices")
                 {
-                    AccessByPermission = tabledata "BET FN Type Of Send Document" = R;
+                    AccessByPermission = tabledata "BET FN Type Of Send Document" = r;
                     ApplicationArea = All;
                     Caption = 'Type of Send Invoices';
                     RunObject = page "BET FN Type Of Send Documents";
@@ -519,7 +519,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Quality Check Types")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Types';
                     RunObject = page "BET FN Quality Check Types";
@@ -527,7 +527,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Quality Check Criterias")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
                     RunObject = page "BET FN Quality Check Criterias";
@@ -535,7 +535,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Quality Check Ratings")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
                     RunObject = page "BET FN Quality Check Ratings";
@@ -543,7 +543,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Picking Proposal Batch Setup List")
                 {
-                    AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
+                    AccessByPermission = tabledata "BET FN Picking Proposal Header" = r;
                     ApplicationArea = All;
                     Caption = 'Picking Proposal Batch Setup List';
                     RunObject = page "BET FN PickgPrpsl Bat Setup Lt";
@@ -551,7 +551,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("BET FN Customer Group List")
                 {
-                    AccessByPermission = tabledata "BET FN Customer Group" = R;
+                    AccessByPermission = tabledata "BET FN Customer Group" = r;
                     ApplicationArea = All;
                     Caption = 'Customer Group List';
                     RunObject = page "BET FN Customer Group List";
@@ -564,7 +564,7 @@ page 5232601 "BET FN Sales Agent Role Center"
 
                 action("Control Lines WWS2")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS.';
@@ -572,7 +572,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Control Lines EDI")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
@@ -580,7 +580,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
@@ -588,7 +588,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
@@ -596,7 +596,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
@@ -604,7 +604,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 }
                 action("Controll Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';

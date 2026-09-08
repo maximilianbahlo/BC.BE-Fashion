@@ -133,7 +133,7 @@ page 5232603 "BET FN Logistician Role Center"
                 #region [pmde]
                 action("Logistic Control Lines")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Logistic Control Lines';
                     Image = StatisticsDocument;
@@ -151,7 +151,7 @@ page 5232603 "BET FN Logistician Role Center"
                 #endregion [pmde]
                 action("Advice Import Info")
                 {
-                    AccessByPermission = tabledata "BET FN Advice Header" = R;
+                    AccessByPermission = tabledata "BET FN Advice Header" = r;
                     ApplicationArea = All;
                     Caption = 'Expected Whse. Receipts';
                     Image = Item;
@@ -230,7 +230,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action(Advices)
             {
-                AccessByPermission = tabledata "BET FN Advice Header" = R;
+                AccessByPermission = tabledata "BET FN Advice Header" = r;
                 ApplicationArea = All;
                 Caption = 'Advices';
                 RunObject = page "BET FN Advice List";
@@ -238,7 +238,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Receipt Book List")
             {
-                AccessByPermission = tabledata "BET FN Receipt Book" = R;
+                AccessByPermission = tabledata "BET FN Receipt Book" = r;
                 ApplicationArea = All;
                 Caption = 'Receipt Books';
                 RunObject = page "BET FN Receipt Book List";
@@ -253,7 +253,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Picking Proposals")
             {
-                AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
+                AccessByPermission = tabledata "BET FN Picking Proposal Header" = r;
                 ApplicationArea = All;
                 Caption = 'Picking Proposals';
                 RunObject = page "BET FN Picking Proposal List";
@@ -268,7 +268,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action(Packages)
             {
-                AccessByPermission = tabledata "BET FN Package Header" = R;
+                AccessByPermission = tabledata "BET FN Package Header" = r;
                 ApplicationArea = All;
                 Caption = 'Packages';
                 RunObject = page "BET FN Package List";
@@ -276,7 +276,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Label Print Jobs")
             {
-                AccessByPermission = tabledata "BET FN Label Print Job Header" = R;
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = page "BET FN Label Print Jobs";
@@ -291,7 +291,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Logistic Corrections")
             {
-                AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = R;
+                AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Logistic Corrections';
                 RunObject = page "BET FN Logistic Corrections";
@@ -299,7 +299,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Quality Checks")
             {
-                AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 RunObject = page "BET FN Quality Checksum";
@@ -307,7 +307,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action("Freight Documents")
             {
-                AccessByPermission = tabledata "BET FN Freight Document Header" = R;
+                AccessByPermission = tabledata "BET FN Freight Document Header" = r;
                 ApplicationArea = All;
                 Caption = 'Freight Documents';
                 RunObject = page "BET FN Freight Documents";
@@ -315,7 +315,7 @@ page 5232603 "BET FN Logistician Role Center"
             }
             action(Models2)
             {
-                AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Models';
                 RunObject = page "BET FN Model List";
@@ -345,7 +345,7 @@ page 5232603 "BET FN Logistician Role Center"
                 Image = Confirm;
                 action("Phys. Inventory Management")
                 {
-                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Management';
                     RunObject = page "BET FN Physical Inventory Mgt";
@@ -353,7 +353,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Phys. Inventory Order List")
                 {
-                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Orders';
                     RunObject = page "Physical Inventory Orders";
@@ -361,7 +361,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Phys. Inventory Recording List")
                 {
-                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
                     ApplicationArea = All;
                     Caption = 'Phys. Inventory Recordings';
                     RunObject = page "Phys. Inventory Recording List";
@@ -369,7 +369,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Posted Phys. Inventory Management")
                 {
-                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Inventory Management';
                     RunObject = page "BET FN Physical Invt D Arch";
@@ -377,7 +377,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Posted Phys. Invt. Order List")
                 {
-                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Invt. Orders';
                     RunObject = page "Posted Phys. Invt. Order List";
@@ -385,7 +385,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Posted Phys. Inventory Recording List")
                 {
-                    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+                    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
                     ApplicationArea = All;
                     Caption = 'Posted Phys. Inventory Recordings';
                     RunObject = page "Posted Phys. Invt. Rec. List";
@@ -398,7 +398,7 @@ page 5232603 "BET FN Logistician Role Center"
                 Image = FiledPosted;
                 action("Posted Advices")
                 {
-                    AccessByPermission = tabledata "BET FN Advice Header" = R;
+                    AccessByPermission = tabledata "BET FN Advice Header" = r;
                     ApplicationArea = All;
                     Caption = 'Posted Advices';
                     RunObject = page "BET FN Posted Advice List";
@@ -449,7 +449,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Posted Logistic Corrections")
                 {
-                    AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = R;
+                    AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Posted Logistic Corrections';
                     RunObject = page "BET FN Posted Logistic Cors";
@@ -457,7 +457,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Freight Documents Archive")
                 {
-                    AccessByPermission = tabledata "BET FN Freight Document Header" = R;
+                    AccessByPermission = tabledata "BET FN Freight Document Header" = r;
                     ApplicationArea = All;
                     Caption = 'Freight Documents Archives';
                     RunObject = page "BET FN Freight Document Archs";
@@ -465,7 +465,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Package Archives")
                 {
-                    AccessByPermission = tabledata "BET FN Package Header" = R;
+                    AccessByPermission = tabledata "BET FN Package Header" = r;
                     ApplicationArea = All;
                     Caption = 'Package Archives';
                     RunObject = page "BET FN Package Archive List";
@@ -485,7 +485,7 @@ page 5232603 "BET FN Logistician Role Center"
                 Image = Setup;
                 action(Models)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Models';
                     RunObject = page "BET FN Model List";
@@ -500,7 +500,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action(Ingredients)
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Ingredients';
                     RunObject = page "BET FN Ingredient List";
@@ -564,7 +564,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Quality Check Types")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Types';
                     RunObject = page "BET FN Quality Check Types";
@@ -572,7 +572,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Quality Check Criterias")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
                     RunObject = page "BET FN Quality Check Criterias";
@@ -580,7 +580,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Quality Check Ratings")
                 {
-                    AccessByPermission = tabledata "BET FN Quality Check Setup" = R;
+                    AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                     ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
                     RunObject = page "BET FN Quality Check Ratings";
@@ -588,7 +588,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Picking Proposal Batch Setups")
                 {
-                    AccessByPermission = tabledata "BET FN Picking Proposal Header" = R;
+                    AccessByPermission = tabledata "BET FN Picking Proposal Header" = r;
                     ApplicationArea = All;
                     Caption = 'Picking Proposal Batch Setups';
                     RunObject = page "BET FN PickgPrpsl Bat Setup Lt";
@@ -607,7 +607,7 @@ page 5232603 "BET FN Logistician Role Center"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     RunObject = page "BET FN Control Lines WWS";
@@ -615,7 +615,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Control Lines EDI")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
@@ -623,7 +623,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
@@ -631,7 +631,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
@@ -639,7 +639,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
@@ -647,7 +647,7 @@ page 5232603 "BET FN Logistician Role Center"
                 }
                 action("Controll Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';
@@ -657,7 +657,7 @@ page 5232603 "BET FN Logistician Role Center"
                 #region [pmde]
                 action("Control Lines MDE")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     ApplicationArea = All;
                     Caption = 'Control Lines MDE';
                     RunObject = page "BET FN MDE Control Lines";

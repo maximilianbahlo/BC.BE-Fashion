@@ -4,7 +4,7 @@
 /// </summary>
 page 5079325 "BET FN Commission List"
 {
-    AccessByPermission = tabledata "BET FN Commission" = R;
+    AccessByPermission = tabledata "BET FN Commission" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Commission List';

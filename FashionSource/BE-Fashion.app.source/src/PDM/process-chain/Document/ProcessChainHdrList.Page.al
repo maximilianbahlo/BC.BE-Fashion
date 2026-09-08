@@ -9,7 +9,7 @@ using Microsoft.Purchases.Document;
 /// </summary>
 page 5407654 "Process Chain Hdr List"
 {
-    AccessByPermission = tabledata "Process Chain Hdr" = R;
+    AccessByPermission = tabledata "Process Chain Hdr" = r;
     ApplicationArea = All;
     Caption = 'Process Chains';
     PageType = List;

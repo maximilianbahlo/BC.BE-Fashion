@@ -4,7 +4,7 @@
 /// </summary>
 page 5407772 "BET FN OUT INVRPT Entries"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'OUT INVRPT Entries';

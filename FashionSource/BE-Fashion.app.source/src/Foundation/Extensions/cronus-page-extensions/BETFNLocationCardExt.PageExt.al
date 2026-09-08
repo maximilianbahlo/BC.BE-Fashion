@@ -482,7 +482,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
             #region [location-attributes]
             action("BET FN Attributes")
             {
-                AccessByPermission = tabledata "BET FN Location Attribute" = R;
+                AccessByPermission = tabledata "BET FN Location Attribute" = r;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
                 Image = Category;
@@ -496,7 +496,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
             }
             action("BET FN Location Attribute Categories")
             {
-                AccessByPermission = tabledata "BET FN Location Attr Category" = R;
+                AccessByPermission = tabledata "BET FN Location Attr Category" = r;
                 ApplicationArea = Suite;
                 Caption = 'Attribute Categories';
                 Image = Category;

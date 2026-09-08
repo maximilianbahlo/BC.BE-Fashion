@@ -4,7 +4,7 @@
 /// </summary>
 page 5138697 "BET FN Admeasurement Col Tmplt"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Admeas. Column Template';
     DeleteAllowed = false;

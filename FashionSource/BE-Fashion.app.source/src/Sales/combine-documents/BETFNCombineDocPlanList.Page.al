@@ -4,7 +4,7 @@
 /// </summary>
 page 5079274 "BET FN Combine Doc. Plan. List"
 {
-    AccessByPermission = tabledata "BET FN Combine Documents Plan." = R;
+    AccessByPermission = tabledata "BET FN Combine Documents Plan." = r;
     ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Combine Documents Planning List';

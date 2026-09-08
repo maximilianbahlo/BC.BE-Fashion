@@ -143,7 +143,7 @@ table 5079415 "BET FN Package Header"
         }
         field(41; "Shipping Agent Code"; Code[10])
         {
-            AccessByPermission = tabledata "Shipping Agent Services" = R;
+            AccessByPermission = tabledata "Shipping Agent Services" = r;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
             ToolTip = 'Specifies the Shipping Agent Code.';

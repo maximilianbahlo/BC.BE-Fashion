@@ -58,7 +58,7 @@ page 5407529 "BET FN Cust. Search ListPart"
         {
             action(Card)
             {
-                AccessByPermission = tabledata "Customer" = RIM;
+                AccessByPermission = tabledata "Customer" = rim;
                 Caption = 'Customer Card';
                 ToolTip = 'Customer Card';
                 Image = View;
@@ -74,7 +74,7 @@ page 5407529 "BET FN Cust. Search ListPart"
 
             action(NewSalesQuote)
             {
-                AccessByPermission = tabledata "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = rim;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Quote';
                 Image = NewSalesQuote;
@@ -85,7 +85,7 @@ page 5407529 "BET FN Cust. Search ListPart"
             }
             action(NewSalesInvoice)
             {
-                AccessByPermission = tabledata "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = rim;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Invoice';
                 Image = NewSalesInvoice;
@@ -96,7 +96,7 @@ page 5407529 "BET FN Cust. Search ListPart"
             }
             action(NewSalesOrder)
             {
-                AccessByPermission = tabledata "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = rim;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Order';
                 Image = Document;
@@ -107,7 +107,7 @@ page 5407529 "BET FN Cust. Search ListPart"
             }
             action(NewSalesCreditMemo)
             {
-                AccessByPermission = tabledata "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = rim;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Credit Memo';
                 Image = CreditMemo;
@@ -118,7 +118,7 @@ page 5407529 "BET FN Cust. Search ListPart"
             }
             action(NewSalesReturnOrder)
             {
-                AccessByPermission = tabledata "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = rim;
                 ApplicationArea = SalesReturnOrder;
                 Caption = 'Sales Return Order';
                 Image = ReturnOrder;
@@ -129,7 +129,7 @@ page 5407529 "BET FN Cust. Search ListPart"
             }
             action(NewReminder)
             {
-                AccessByPermission = tabledata "Reminder Header" = RIM;
+                AccessByPermission = tabledata "Reminder Header" = rim;
                 ApplicationArea = Suite;
                 Caption = 'Reminder';
                 Image = Reminder;

@@ -11,20 +11,20 @@ codeunit 5079273 "BET FN ControlLines Mgt"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN EDI Export Handler" = R,
-        tabledata "BET FN IN DESADV Header" = R,
-        tabledata "BET FN IN INVOIC Header" = R,
-        tabledata "BET FN IN INVRPT Header" = R,
-        tabledata "BET FN IN ORDRSP Header" = R,
-        tabledata "BET FN IN PRICAT Header" = R,
-        tabledata "BET FN IN SLSRPT Header" = R,
-        tabledata "General Ledger Setup" = R,
-        tabledata "Handled IC Inbox Trans." = R,
-        tabledata "IC Inbox Transaction" = R,
-        tabledata "Inventory Period" = R,
-        tabledata "Job Queue Entry" = R,
-        tabledata "Purch. Rcpt. Header" = R,
-        tabledata "Sales Shipment Header" = R;
+        tabledata "BET FN EDI Export Handler" = r,
+        tabledata "BET FN IN DESADV Header" = r,
+        tabledata "BET FN IN INVOIC Header" = r,
+        tabledata "BET FN IN INVRPT Header" = r,
+        tabledata "BET FN IN ORDRSP Header" = r,
+        tabledata "BET FN IN PRICAT Header" = r,
+        tabledata "BET FN IN SLSRPT Header" = r,
+        tabledata "General Ledger Setup" = r,
+        tabledata "Handled IC Inbox Trans." = r,
+        tabledata "IC Inbox Transaction" = r,
+        tabledata "Inventory Period" = r,
+        tabledata "Job Queue Entry" = r,
+        tabledata "Purch. Rcpt. Header" = r,
+        tabledata "Sales Shipment Header" = r;
     procedure DrillDownControLines(var RecordRef: RecordRef; ControlLine: Record "BET FN Control Line")
     begin
         case RecordRef.RecordId().TableNo() of

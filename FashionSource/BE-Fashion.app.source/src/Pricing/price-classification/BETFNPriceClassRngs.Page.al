@@ -4,7 +4,7 @@
 /// </summary>
 page 5079241 "BET FN Price Class Rngs"
 {
-    AccessByPermission = tabledata "BET FN Price Classification" = R;
+    AccessByPermission = tabledata "BET FN Price Classification" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Price Class Ranges';

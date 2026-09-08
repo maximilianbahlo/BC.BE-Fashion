@@ -101,7 +101,7 @@ table 5079290 "BET FN Item Request Line Arch"
         }
         field(16; "Quantity Received"; Decimal)
         {
-            AccessByPermission = tabledata "Purch. Rcpt. Header" = R;
+            AccessByPermission = tabledata "Purch. Rcpt. Header" = r;
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
             Editable = false;

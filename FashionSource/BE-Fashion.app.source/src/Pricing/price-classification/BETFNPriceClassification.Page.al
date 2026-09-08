@@ -4,7 +4,7 @@
 /// </summary>
 page 5079240 "BET FN Price Classification"
 {
-    AccessByPermission = tabledata "BET FN Price Classification" = R;
+    AccessByPermission = tabledata "BET FN Price Classification" = r;
     ApplicationArea = All;
     Caption = 'Price Class';
     DataCaptionFields = "Code";

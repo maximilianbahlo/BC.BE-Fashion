@@ -4,7 +4,7 @@
 /// </summary>
 page 5407660 "BET FN Posted Logistic Cors"
 {
-    AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = R;
+    AccessByPermission = tabledata "BET FN Logistic Correction Hdr" = r;
     ApplicationArea = All;
     Caption = 'Posted Logistic Corrections';
     CardPageId = "BET FN Posted Logistic Cor";
@@ -105,7 +105,7 @@ page 5407660 "BET FN Posted Logistic Cors"
         {
             action(Dimensions)
             {
-                AccessByPermission = tabledata Dimension = R;
+                AccessByPermission = tabledata Dimension = r;
                 Caption = 'Dimensions';
                 ToolTip = 'Dimensions';
                 Image = Dimensions;

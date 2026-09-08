@@ -107,7 +107,7 @@ page 5407662 "BET FN Posted Logc Cor Subp"
                 Caption = 'Line';
                 action(Dimensions)
                 {
-                    AccessByPermission = tabledata Dimension = R;
+                    AccessByPermission = tabledata Dimension = r;
                     Caption = 'Dimensions';
                     ToolTip = 'Dimensions';
                     Image = Dimensions;

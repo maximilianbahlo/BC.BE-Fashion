@@ -4,7 +4,7 @@
 /// </summary>
 page 5407626 "BET FN Customer Struct List"
 {
-    AccessByPermission = tabledata Customer = R;
+    AccessByPermission = tabledata Customer = r;
     ApplicationArea = All;
     Caption = 'Customer Structure List';
     DeleteAllowed = false;

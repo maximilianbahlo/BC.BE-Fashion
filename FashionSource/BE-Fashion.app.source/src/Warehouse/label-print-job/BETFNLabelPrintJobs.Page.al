@@ -4,7 +4,7 @@
 /// </summary>
 page 5079320 "BET FN Label Print Jobs"
 {
-    AccessByPermission = tabledata "BET FN Label Print Job Header" = R;
+    AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Label Print Jobs';

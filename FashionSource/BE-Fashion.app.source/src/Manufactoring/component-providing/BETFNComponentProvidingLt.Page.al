@@ -4,7 +4,7 @@
 /// </summary>
 page 5407833 "BET FN Component Providing Lt"
 {
-    AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
+    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
     ApplicationArea = All;
     Caption = 'Component Providings';
     CardPageId = "BET FN Component Providing Crd";

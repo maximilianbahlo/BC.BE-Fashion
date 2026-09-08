@@ -78,7 +78,7 @@ page 5407550 "BET FN IT Role Center"
                 }
                 action("PDM Setup")
                 {
-                    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     Caption = 'PDM Setup';
                     ToolTip = 'PDM Setup';
                     Image = Setup;
@@ -100,7 +100,7 @@ page 5407550 "BET FN IT Role Center"
                 }
                 action("Controll Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup';
                     Image = SetupList;
@@ -136,7 +136,7 @@ page 5407550 "BET FN IT Role Center"
                 Caption = 'NAS Job Queues';
                 action("Control Lines NAS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines NAS';
                     ToolTip = 'Control Lines NAS';
                     RunObject = page "BET FN Control Lines Job Queue";
@@ -236,7 +236,7 @@ page 5407550 "BET FN IT Role Center"
                 Visible = false;
                 action("Control Lines IC")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines IC';
                     ToolTip = 'Control Lines IC';
                     RunObject = page "BET FN Control Lines IC";
@@ -346,42 +346,42 @@ page 5407550 "BET FN IT Role Center"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS';
                     RunObject = page "BET FN Control Lines WWS";
                 }
                 action("Control Lines EDI")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines EDI';
                     ToolTip = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
                 }
                 action("Control Lines IC2")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines IC';
                     ToolTip = 'Control Lines IC.';
                     RunObject = page "BET FN Control Lines IC";
                 }
                 action("Control Lines NAS2")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines NAS';
                     ToolTip = 'Control Lines NAS.';
                     RunObject = page "BET FN Control Lines Job Queue";
                 }
                 action("Control Lines FICO")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Lines FICO';
                     ToolTip = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
                 }
                 action("Control Line Company Setup")
                 {
-                    AccessByPermission = tabledata "BET FN Control Line" = R;
+                    AccessByPermission = tabledata "BET FN Control Line" = r;
                     Caption = 'Control Line Company Setup';
                     ToolTip = 'Control Line Company Setup.';
                     Image = SetupList;
@@ -393,7 +393,7 @@ page 5407550 "BET FN IT Role Center"
                 Caption = 'Import/Export';
                 action("Import/Export Paths")
                 {
-                    AccessByPermission = tabledata "BET FN Import Export Path" = R;
+                    AccessByPermission = tabledata "BET FN Import Export Path" = r;
                     Caption = 'Import/Export Paths';
                     ToolTip = 'Import/Export Paths';
                     RunObject = page "BET FN Import Export Paths";

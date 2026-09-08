@@ -4,7 +4,7 @@
 /// </summary>
 page 5079444 "BET FN EDI Size Conversion"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'EDI Size Conversion';
     InsertAllowed = false;

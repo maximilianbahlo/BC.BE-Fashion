@@ -4,7 +4,7 @@
 /// </summary>
 page 5407757 "BET FN EDI Error Codes  Arch"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EDI Error Codes Assigned Archive';

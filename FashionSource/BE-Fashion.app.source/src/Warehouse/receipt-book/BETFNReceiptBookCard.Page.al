@@ -225,7 +225,7 @@ page 5079393 "BET FN Receipt Book Card"
         {
             action("Deficiency &Lists")
             {
-                AccessByPermission = tabledata "BET FN Deficiency Header" = R;
+                AccessByPermission = tabledata "BET FN Deficiency Header" = r;
                 Caption = 'Deficiency Lists';
                 ToolTip = 'Shows the List of Deficiency Documents created from the Receipt Book.';
                 Image = CheckList;
@@ -235,7 +235,7 @@ page 5079393 "BET FN Receipt Book Card"
             }
             action("Whse. &Receipts")
             {
-                AccessByPermission = tabledata "Warehouse Receipt Line" = R;
+                AccessByPermission = tabledata "Warehouse Receipt Line" = r;
                 ApplicationArea = Warehouse;
                 Caption = 'Whse. Receipt Lines';
                 Image = ReceiptLines;

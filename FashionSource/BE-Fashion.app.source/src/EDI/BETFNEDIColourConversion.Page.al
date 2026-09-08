@@ -4,7 +4,7 @@
 /// </summary>
 page 5079445 "BET FN EDI Colour Conversion"
 {
-    AccessByPermission = tabledata "BET FN EDI Setup" = R;
+    AccessByPermission = tabledata "BET FN EDI Setup" = r;
     ApplicationArea = All;
     Caption = 'EDI Colour Conversion';
     InsertAllowed = false;

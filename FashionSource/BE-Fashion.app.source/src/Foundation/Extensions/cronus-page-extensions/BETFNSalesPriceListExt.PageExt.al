@@ -30,7 +30,7 @@ pageextension 5079264 "BET FN Sales Price List Ext" extends "Sales Price List"
         {
             action("BET FN Show Source Document")
             {
-                AccessByPermission = tabledata "Sales Price Access" = R;
+                AccessByPermission = tabledata "Sales Price Access" = r;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Open Source Document';
                 Image = Price;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079340 "BET FN Material Classification"
 {
-    AccessByPermission = tabledata "BET FN PDM Setup" = R;
+    AccessByPermission = tabledata "BET FN PDM Setup" = r;
     ApplicationArea = All;
     Caption = 'Material Class';
     PageType = List;

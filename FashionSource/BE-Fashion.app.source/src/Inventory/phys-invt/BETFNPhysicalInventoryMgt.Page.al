@@ -4,7 +4,7 @@
 /// </summary>
 page 5407531 "BET FN Physical Inventory Mgt"
 {
-    AccessByPermission = tabledata "Phys. Invt. Order Header" = R;
+    AccessByPermission = tabledata "Phys. Invt. Order Header" = r;
     ApplicationArea = All;
     Caption = 'Phys. Inventory Management';
     DelayedInsert = true;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079334 "BET FN Freight Documents"
 {
-    AccessByPermission = tabledata "BET FN Freight Document Header" = R;
+    AccessByPermission = tabledata "BET FN Freight Document Header" = r;
     ApplicationArea = All;
     Caption = 'Freight Documents';
     CardPageId = "BET FN Freight Document";

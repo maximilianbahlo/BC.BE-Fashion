@@ -4,7 +4,7 @@
 /// </summary>
 page 5079215 "BET FN Colours"
 {
-    AccessByPermission = tabledata "BET FN Colour" = R;
+    AccessByPermission = tabledata "BET FN Colour" = r;
     ApplicationArea = All;
     Caption = 'Colours';
     DataCaptionFields = "Code";

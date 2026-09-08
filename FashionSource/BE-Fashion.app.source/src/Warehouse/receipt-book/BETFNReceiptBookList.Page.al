@@ -4,7 +4,7 @@
 /// </summary>
 page 5079394 "BET FN Receipt Book List"
 {
-    AccessByPermission = tabledata "BET FN Receipt Book" = R;
+    AccessByPermission = tabledata "BET FN Receipt Book" = r;
     ApplicationArea = All;
     Caption = 'Receipt Books';
     CardPageId = "BET FN Receipt Book Card";

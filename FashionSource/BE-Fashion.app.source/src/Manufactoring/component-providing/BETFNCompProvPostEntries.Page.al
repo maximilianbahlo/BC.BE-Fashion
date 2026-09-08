@@ -1,6 +1,6 @@
 page 5232586 "BET FN Comp Prov Post Entries"
 {
-    AccessByPermission = tabledata "BET FN Component Providing Hdr" = R;
+    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Component Providing Posting Entries';

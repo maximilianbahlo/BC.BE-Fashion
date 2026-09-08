@@ -5,7 +5,7 @@
 /// </summary>
 page 5079344 "BET FN Washing Labels"
 {
-    AccessByPermission = tabledata "BET FN Washing Labels" = R;
+    AccessByPermission = tabledata "BET FN Washing Labels" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Washing Labels';

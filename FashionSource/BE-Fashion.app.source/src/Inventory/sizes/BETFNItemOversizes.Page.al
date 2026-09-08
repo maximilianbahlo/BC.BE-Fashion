@@ -4,7 +4,7 @@
 /// </summary>
 page 5079223 "BET FN Item Oversizes"
 {
-    AccessByPermission = tabledata "BET FN Item Oversizes" = R;
+    AccessByPermission = tabledata "BET FN Item Oversizes" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Item Oversizes';

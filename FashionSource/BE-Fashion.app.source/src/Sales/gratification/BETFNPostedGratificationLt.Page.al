@@ -4,7 +4,7 @@
 /// </summary>
 page 5232703 "BET FN Posted Gratification Lt"
 {
-    AccessByPermission = tabledata "BET FN Gratification Header" = R;
+    AccessByPermission = tabledata "BET FN Gratification Header" = r;
     ApplicationArea = All;
     Caption = 'Posted Gratifications';
     CardPageId = "BET FN Posted Grat Doc";

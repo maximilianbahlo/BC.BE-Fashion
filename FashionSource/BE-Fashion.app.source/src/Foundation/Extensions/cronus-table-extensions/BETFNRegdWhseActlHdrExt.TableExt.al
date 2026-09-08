@@ -81,7 +81,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5407527; "BET FN Pick To Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            AccessByPermission = tabledata "Warehouse Source Filter" = R;
+            AccessByPermission = tabledata "Warehouse Source Filter" = r;
             Caption = 'Pick to Bin Code';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }

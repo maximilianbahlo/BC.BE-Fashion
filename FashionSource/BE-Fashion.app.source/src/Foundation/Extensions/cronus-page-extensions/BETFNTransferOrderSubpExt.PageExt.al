@@ -137,7 +137,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
         {
             action("BET FN Dimensions_FN")
             {
-                AccessByPermission = tabledata Dimension = R;
+                AccessByPermission = tabledata Dimension = r;
                 ApplicationArea = Dimensions;
                 Caption = 'Dimensions';
                 Image = Dimensions;

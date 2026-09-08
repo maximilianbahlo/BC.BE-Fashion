@@ -4,7 +4,7 @@
 /// </summary>
 page 5232553 "BET FN Package Line List"
 {
-    AccessByPermission = tabledata "BET FN Package Header" = R;
+    AccessByPermission = tabledata "BET FN Package Header" = r;
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Package Lines';
