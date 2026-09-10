@@ -60,7 +60,7 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
         field(12; "Transf./ Shadow Loc. Customer"; Boolean)
         {
             Caption = 'Transf./ Shadow Loc. Customer';
-            ToolTip = 'Specifies if Customer is a Transfer Customer or a Shadow Location Customer.';
+            ToolTip = 'Specifies whether the customers transfer/shadow location attribute should be carried over to the Order or not.';
         }
     }
 

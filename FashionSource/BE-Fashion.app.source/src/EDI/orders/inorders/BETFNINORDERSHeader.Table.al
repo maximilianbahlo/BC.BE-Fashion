@@ -368,7 +368,7 @@ table 5079456 "BET FN IN ORDERS Header"
         field(10006; "Transf./ Shadow Loc. Customer"; Boolean)
         {
             Caption = 'Transf./ Shadow Loc. Customer';
-            ToolTip = 'Specifies if the customer is a transfer customer or a Shadow Location Customer.';
+            ToolTip = 'Specifies whether the customers transfer/shadow location attribute should be carried over to the Order or not.';
         }
     }
 
