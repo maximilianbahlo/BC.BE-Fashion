@@ -46035,6 +46035,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner IN Ord Typ - Field Preorder Order Type (variable) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1235384042 - Field 1351163291 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the customers transfer/shadow location attribute should be carried over to the Order or not.</source>
+          <target state="translated">Gibt an, ob am Auftrag die Umlagerungs-/Schattenlager-Eigenschaft des Debitors übernommen werden soll oder nicht.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner IN Ord Typ - Field Transf./ Shadow Loc. Customer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1235384042 - Field 1351163291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transf./ Shadow Loc. Customer</source>
+          <target state="translated">Uml./ Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Partner IN Ord Typ - Field Transf./ Shadow Loc. Customer - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1235384042 - Field 3198735465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Customer is a Transfer Customer.</source>
           <target>Gibt an, ob Debitor ein Umlagerungsdebitor ist.</target>
@@ -69621,6 +69633,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field Total Order Quantity - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3741917858 - Field 1351163291 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the customers transfer/shadow location attribute should be carried over to the Order or not.</source>
+          <target state="translated">Gibt an, ob am Auftrag die Umlagerungs-/Schattenlager-Eigenschaft des Debitors übernommen werden soll oder nicht.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field Transf./ Shadow Loc. Customer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3741917858 - Field 1351163291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transf./ Shadow Loc. Customer</source>
+          <target state="translated">Uml./ Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header - Field Transf./ Shadow Loc. Customer - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3741917858 - Field 3198735465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the customer is a transfer customer.</source>
           <target>Gibt an, ob der Debitor ein Umlagerungsdebitor ist.</target>
@@ -70436,6 +70460,18 @@
           <target>Gesamt-Bestellmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field Total Order Quantity - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 743296434 - Field 1351163291 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the customers transfer/shadow location attribute should be carried over to the Order or not.</source>
+          <target state="translated">Gibt an, ob am Auftrag die Umlagerungs-/Schattenlager-Eigenschaft des Debitors übernommen werden soll oder nicht.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field Transf./ Shadow Loc. Customer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 743296434 - Field 1351163291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transf./ Shadow Loc. Customer</source>
+          <target state="translated">Uml./ Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDERS Header Arch - Field Transf./ Shadow Loc. Customer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 743296434 - Field 3198735465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the customer is a transfer customer.</source>
@@ -88772,6 +88808,12 @@
           <target>Berichts-ID</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Label Type - Field Report ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1195113063 - Field 1272245069 - Method 2126772001 - NamedType 3715677206" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Report ID cannot be specified when Process is %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Label Type - Field Report ID - Method OnValidate - NamedType ReportIdCannotBeSpecifiedForProcessErr</note>
         </trans-unit>
         <trans-unit id="Table 1873662763 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Receipt Date</source>
@@ -166791,11 +166833,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN C5760WhsePostRc Man EH - Method Transfer2Quality - NamedType PostTransferQmLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3660913634 - Method 556695862 - NamedType 2648551152" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 3660913634 - Method 1034741851 - NamedType 2648551152" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cannot combine Warehouse Shipment Lines with different Bill-to Customers.</source>
-          <target>Auftragszeilen mit unterschiedlichen Rech.-an Debitor können nicht in einem Warenausgang zusammengefasst werden.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN C5991SalesWhseMgtEH - Method OnBeforeCreateShptLineFromSalesLine_FN - NamedType DifferentBillToCustomerErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN C5991SalesWhseMgtEH - Method SalesWarehouseMgt_OnBeforeCreateShptLineFromSalesLine - NamedType DifferentBillToCustomerErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 361354175 - Method 48937015 - NamedType 2264066070" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Deviances #1#</source>
@@ -171507,6 +171549,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CheckINORDERS - NamedType NoLinesFoundErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2031166913 - Method 3037469085 - NamedType 919886126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 %2 is empty or cannot be found.</source>
+          <target state="translated">%1 %2 ist leer oder kann nicht gefunden werden.</target>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN ORDERS Mgt - Method CheckINORDERSHeader - NamedType CustomerEmptyOrNotFoundErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2031166913 - Method 3037469085 - NamedType 4088654501" size-unit="char" translate="yes" xml:space="preserve">
           <source>EDI Partner %1 is blocked for processing IN ORDERS.</source>
           <target>EDI Partner %1 ist für die Verarbeitung von IN ORDERS gesperrt.</target>
@@ -176007,6 +176055,12 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShptWithPreselection - NamedType CreateWhseShipmentsWithPartialQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - Method 3557636866 - NamedType 1274164796" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No lines are eligible for warehouse shipment creation.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShptWithPreselectionAll - NamedType NoWarehouseShipmentLinesMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 4166131540 - NamedType 3358302609" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to delete the allocation for %1 lines?</source>
           <target>Möchten Sie die Zuteilung für %1 Zeilen löschen?</target>
@@ -176138,6 +176192,12 @@
           <target>Status muss Vorauswahl erstellt / zugeteilt sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method StartAllocationWithPreselect - NamedType StatusMustBePresetErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2760511460 - Method 2561585464 - NamedType 3854599119" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No lines are eligible for allocation.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method StartAllocationWithPreselectAll - NamedType NoAllocationLinesMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 2005715832 - NamedType 3426469282" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to create the whs. shipments for %1 lines?</source>
@@ -238305,6 +238365,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 1515826243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocation Proposal for all lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Allocation Proposal (all lines) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 1515826243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allocation Proposal (all lines)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Allocation Proposal (all lines) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 4154992665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Warehouse Shipments for all lines</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Create Warehouse Shipments (all lines) - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3076482338 - Action 4154992665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Warehouse Shipments (all lines)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Create Warehouse Shipments (all lines) - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3076482338 - Action 2667510389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish</source>
           <target>Kommissioniervorschlag beenden</target>
@@ -297000,7 +297084,6 @@
         <trans-unit id="TableExtension 2788112969 - Field 277071258 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Determines whether purchase orders should be delivered directly to the store location. This is a prerequisite for replenishment purchase orders with direct delivery to the store location.</source>
           <target state="translated">Bestimmt, ob Einkaufsbestellungen direkt an den Lagerort geliefert werden sollen. Voraussetzung für Nachsortierungen über Einkaufsbestellungen durch den Lieferanten mit Lieferung an diesen Lagerort.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Direct Shipment - Property ToolTip</note>
         </trans-unit>
@@ -307269,6 +307352,18 @@
           <target>Verkaufsbetrag Brutto</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Resource Ledger Ent Ext - Field BET FN Total Price Gross - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1770861512 - Field 2758479955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1047125746">
+          <source>Specifies whether this return reason applies to Returns, Complaints, or both (blank).</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Reason Ext - Field BET FN ReturnType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1770861512 - Field 2758479955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1047125746">
+          <source>Return Type</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Reason Ext - Field BET FN ReturnType - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 384718590 - Field 2910931933 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
           <source>Agent No.</source>
@@ -320163,24 +320258,6 @@
           <target>Einkaufspreis am Verkaufsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Calc Method Fixed Price - EnumValue Purchase Price on Sales Date - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 3768039526 - EnumValue 2632124822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order Date</source>
-          <target state="translated">Bestelldatum</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Commission Date Type - EnumValue Order Date - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 3768039526 - EnumValue 3710982960 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posting Date</source>
-          <target state="translated">Buchungsdatum</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Commission Date Type - EnumValue Posting Date - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Enum 3768039526 - EnumValue 4112852368 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipment Date</source>
-          <target state="translated">Warenausgangsdatum</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Commission Date Type - EnumValue Shipment Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3939291493 - EnumValue 3377994650 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Completion Outbound</source>
