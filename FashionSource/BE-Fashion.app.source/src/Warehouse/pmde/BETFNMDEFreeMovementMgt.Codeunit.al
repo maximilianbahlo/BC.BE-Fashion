@@ -141,7 +141,7 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     var
         WarehouseEmployee: Record "Warehouse Employee";
     begin
-        if not BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
+        if not BETFNMDEGeneralMgt.LookupWarehouseEmployee(WarehouseEmployee, Value) then begin
             ErrorText := BETFNMDEGeneralMgt.GetNoValidLocationError();
             exit(false);
         end;

@@ -316,7 +316,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>Error Message Text</returns>
     procedure GetScanBinFirst(): Text
     var
-        ScanBinFirstErr: Label 'Please scan a bin code first';
+        ScanBinFirstErr: Label 'Wrong Input. Scan the GTIN again.';
     begin
         exit(ScanBinFirstErr);
     end;
@@ -469,7 +469,24 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="WarehouseEmployee"></param>
     /// <param name="InputBarcode"></param>
     /// <returns>true, if selected warehouse employee is valid, false if selected warehouse employee is not valid</returns>
+
+    [Obsolete('#49724 Pending removal - Use LookupWarehouseEmployee instead; spelling mistake in the procedure name (will be removed in 30.4)', '28.4')]
     procedure LookupWarehouseEmpoyee(var WarehouseEmployee: Record "Warehouse Employee"; InputBarcode: Text): Boolean
+    begin
+        if InputBarcode <> '' then begin
+            if not WarehouseEmployee.Get(UserId(), CopyStr(InputBarcode, 1, 10)) then
+                exit(false);
+
+        end else begin
+            Clear(WarehouseEmployee);
+            WarehouseEmployee.SetRange("User ID", UserId());
+            if not (Page.RunModal(0, WarehouseEmployee) = Action::LookupOK) then
+                exit(false);
+        end;
+        exit(true);
+    end;
+
+    procedure LookupWarehouseEmployee(var WarehouseEmployee: Record "Warehouse Employee"; InputBarcode: Text): Boolean
     begin
         if InputBarcode <> '' then begin
             if not WarehouseEmployee.Get(UserId(), CopyStr(InputBarcode, 1, 10)) then

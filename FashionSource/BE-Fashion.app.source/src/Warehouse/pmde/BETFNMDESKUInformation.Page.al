@@ -164,7 +164,7 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure ValidateButton()
     begin
-        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then begin
+        if MDEGeneralMgt_GC.LookupWarehouseEmployee(WarehouseEmployee_GT, '') then begin
             LocationCode_G := WarehouseEmployee_GT."Location Code";
             UpdatePutBox();
         end;

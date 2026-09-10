@@ -100,7 +100,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
             exit(true);
         end;
 
-        if not BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, Value) then begin
+        if not BETFNMDEGeneralMgt.LookupWarehouseEmployee(WarehouseEmployee, Value) then begin
             if Value <> '' then
                 ErrorText := StrSubstNo(NotAssignedToLocationErr, CopyStr(Value, 1, 10))
             else begin

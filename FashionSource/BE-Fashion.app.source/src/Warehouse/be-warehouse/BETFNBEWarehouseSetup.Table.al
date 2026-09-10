@@ -388,6 +388,12 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'No Registered Whse. Document Summary';
             ToolTip = 'Specifies that every registered warehouse document will be created as a separate document and no summary of registered warehouse documents will be created.';
         }
+        field(610; "Use Universal Scan Page"; Boolean)
+        {
+            Caption = 'Use Universal Scan Page';
+            ToolTip = 'Specifies whether the Universal Scan Page will be used for scanning.';
+            InitValue = false;
+        }
         #endregion [pmde]
     }
 

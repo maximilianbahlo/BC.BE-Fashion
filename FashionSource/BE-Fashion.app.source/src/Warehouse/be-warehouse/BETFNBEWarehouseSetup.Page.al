@@ -103,6 +103,9 @@ page 5232650 "BET FN BE Warehouse Setup"
                 group("MDE General")
                 {
                     Caption = 'General';
+                    field("Use Universal Scan Page"; Rec."Use Universal Scan Page")
+                    {
+                    }
                     field("MDE Error as Confirm"; Rec."MDE Error as Confirm")
                     {
                     }

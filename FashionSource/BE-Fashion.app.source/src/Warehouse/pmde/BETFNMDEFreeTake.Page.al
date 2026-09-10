@@ -184,7 +184,7 @@ page 5407677 "BET FN MDE Free Take"
     var
         WarehouseEmployee: Record "Warehouse Employee";
     begin
-        if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
+        if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmployee(WarehouseEmployee, '') then begin
             TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
             BETFNMDEFreeMovementMgt.InitMDEProcessForFreeTake(TempBETFNMDEProcess);
         end;

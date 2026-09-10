@@ -1591,7 +1591,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 begin
                     LastText := FreeTakeLastTextLbl;
                     FillLastTextArray[1] := TempBETFNMDEProcess."Last Bin Scanned Descr.";
-                    FillLastTextArray[2] := Format(TempBETFNMDEProcess."Last Quantity Scanned");
+                    if TempBETFNMDEProcess."Is Cancel" then
+                        FillLastTextArray[2] := Format(-TempBETFNMDEProcess."Last Quantity Scanned")
+                    else
+                        FillLastTextArray[2] := Format(TempBETFNMDEProcess."Last Quantity Scanned");
                     FillLastTextArray[3] := TempBETFNMDEProcess."Last Barcode Scanned";
                     FillLastTextArray[4] := '';
                 end;

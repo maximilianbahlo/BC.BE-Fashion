@@ -196,7 +196,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure ValidateButton()
     begin
-        if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
+        if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmployee(WarehouseEmployee, '') then begin
             TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
             BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
         end;

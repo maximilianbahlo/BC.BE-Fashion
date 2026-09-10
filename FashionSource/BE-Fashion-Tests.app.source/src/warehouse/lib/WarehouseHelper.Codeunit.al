@@ -722,6 +722,60 @@ codeunit 92057 WarehouseHelper
         end;
     end;
 
+    /// <summary>
+    /// Ensures a "BET FN Scan Check Source Table" setup record exists for
+    /// Database::"Warehouse Receipt Header" - a hard prerequisite for
+    /// BET FN Scan Check Mgt.ControlScan, which calls a plain
+    /// "BET FN Scan Check Source Table".Get(SourceType) (not the safer
+    /// GetScanCheckSourceTable helper) and errors immediately if it is
+    /// missing. Only the demo app (Fashion Warehouse Demo Setup) seeds this
+    /// today, and even then with "Allow unknown SKU" = OptionalNo, which the
+    /// Test app never installs anyway.
+    ///
+    /// Also ensures "BET FN Fashion Setup"."Scan Check Nos." is set - another
+    /// hard prerequisite not seeded by LazySetupFixture, required by
+    /// "BET FN Scan Check Header".OnInsert to assign a "Document No." (mirrors
+    /// "Scan Check ITest".Initialize()'s own setup for the same field).
+    ///
+    /// Deliberately left at field defaults otherwise, mirroring
+    /// InitScanCheckMgtForTransferOrder's minimal pattern:
+    ///   - "Allow unknown SKU" defaults to its first Option member (Yes), so
+    ///     BET FN Scan Check Mgt.CreateDocumentHeader sets
+    ///     "Add new Lines allowed" := true - not actually required for a
+    ///     normal (non-ident-tracked) Warehouse Receipt Line scan, since
+    ///     BET FN Scan Check Mgt.CreateDocumentFromWarehouseReceipt already
+    ///     pre-creates its SKU-type Scan Check Line unconditionally, but kept
+    ///     permissive for consistency.
+    ///   - "Allow Overship" defaults to false, which is required for the
+    ///     integration tests that assert the Overship rejection.
+    /// </summary>
+    procedure InitScanCheckMgtForWhseReceipt()
+    begin
+        InitScanCheckMgtForWarehouseReceipt();
+    end;
+
+    local procedure InitScanCheckMgtForWarehouseReceipt()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        LibraryERM: Codeunit "Library - ERM";
+        ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+    begin
+        if not ScanCheckSourceTable.Get(Database::"Warehouse Receipt Header") then begin
+            ScanCheckSourceTable.Init();
+            ScanCheckSourceTable.Validate("Source Table No.", Database::"Warehouse Receipt Header");
+            ScanCheckSourceTable.Insert(true);
+        end;
+
+        // "BET FN Scan Check Header".OnInsert requires this No. Series to
+        // assign a "Document No." - not seeded by LazySetupFixture, mirrors
+        // "Scan Check ITest".Initialize()'s own setup for the same field.
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Scan Check Nos." = '' then begin
+            BETFNFashionSetup.Validate("Scan Check Nos.", LibraryERM.CreateNoSeriesCode());
+            BETFNFashionSetup.Modify();
+        end;
+    end;
+
     #region Warehouse Receipt
     procedure CreateAndPostWhseReceipt4PO(CreatedPOs: List of [Code[20]]; LocationCode: Code[10]): List of [Code[20]]
     var

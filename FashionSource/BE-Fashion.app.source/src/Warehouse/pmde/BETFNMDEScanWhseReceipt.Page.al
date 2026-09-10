@@ -286,7 +286,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                     BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(CopyStr(Value, 1, 50));
 
                     if (TempMDEProcess_GTT."Location Code" = '') and (BETFNMDEScannedValue <> BETFNMDEScannedValue::Location) then
-                        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_LL, Value) then
+                        if MDEGeneralMgt_GC.LookupWarehouseEmployee(WarehouseEmployee_LL, Value) then
                             BETFNMDEScannedValue := BETFNMDEScannedValue::Location;
 
                     if (TempMDEProcess_GTT."Location Code" <> '') and (WarehouseReceiptHeader_GT."No." = '') and (BETFNMDEScannedValue <> BETFNMDEScannedValue::"Whse. Receipt") then
@@ -409,7 +409,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     var
         WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
-        if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_LT, '') then begin
+        if MDEGeneralMgt_GC.LookupWarehouseEmployee(WarehouseEmployee_LT, '') then begin
             TempMDEProcess_GTT."Location Code" := WarehouseEmployee_LT."Location Code";
             TempMDEProcess_GTT."Whse. Receipt No." := '';
             Clear(WarehouseReceiptHeader_GT);
@@ -444,7 +444,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     var
         WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
-        if not MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_LT, Value_P) then begin
+        if not MDEGeneralMgt_GC.LookupWarehouseEmployee(WarehouseEmployee_LT, Value_P) then begin
             ErrorOption_G := ErrorOption_G::Lagerort;
             HasError_P := true;
         end;
@@ -498,7 +498,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             CurrPage.BETFNScanField.Focus();
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
-            CurrPage.BETADDToggleSwitch.Caption('Storno');
             CurrPage.BETADDToggleSwitch.Enable();
             CurrPage.BETADDToggleSwitch.State(false);
         end;

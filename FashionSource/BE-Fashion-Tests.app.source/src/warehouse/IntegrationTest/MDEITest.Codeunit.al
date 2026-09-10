@@ -24,8 +24,8 @@ codeunit 92046 "MDE ITest"
         PurchaseScenario: Codeunit "PurchaseScenario";
         WarehouseHelper: Codeunit "WarehouseHelper";
         MDEScenario: Codeunit "MDEScenario";
+        MDEFixtureLib: Codeunit MDEFixture;
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        InventoryScenario: Codeunit "InventoryScenario";
         LibrarySales: Codeunit "Library - Sales";
         SalesScenario: Codeunit "SalesScenario";
         isInitialized: Boolean;
@@ -93,6 +93,8 @@ codeunit 92046 "MDE ITest"
         Initialize();
         CallMDESingleOrderPickingSetup();
 
+        // Guard against leaked queue values from a previous test.
+        LibraryVariableStorage.Clear();
         LibraryVariableStorage.Enqueue(OrdersCreatedMsg);
         LibraryVariableStorage.Enqueue(PickFinMsg);
 
@@ -118,6 +120,9 @@ codeunit 92046 "MDE ITest"
 
         // [THEN] Verify that all items (quantities) are in Shipment Zone
         VerifyPickingSingleOrder(WarehouseShipmentHeader);
+
+        // [THEN] Both expected messages fired exactly once
+        LibraryVariableStorage.AssertEmpty();
     end;
 
     #region Verify Functions
@@ -177,44 +182,19 @@ codeunit 92046 "MDE ITest"
 
     #region Helper
     local procedure Initialize()
-    var
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNShippingUnit: Record "BET FN Shipping Unit";
-        BETFNLazySetup: Codeunit "LazySetupFixture";
-        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        LibraryERM: Codeunit "Library - ERM";
     begin
         if isInitialized then
             exit;
 
-        // Execute standard data creation common for every Test
-        BETFNLazySetup.Run();  // Must be refactored, called from every Testcodeunit
-
-        // Enable fashion default setup
-        BETFNFashionInitialize.EnableDefaultFNChecks();
-
-        // Required by picking proposal creation in newer app versions.
-        BETFNFashionSetup.Get();
-        if BETFNFashionSetup.Allocations = '' then begin
-            BETFNFashionSetup.Validate(Allocations, LibraryERM.CreateNoSeriesCode());
-            BETFNFashionSetup.Modify();
-        end;
-
-        // MDE Default Shipping Unit
-        Clear(BETFNShippingUnit);
-        InventoryScenario.CreateShippingUnit(BETFNShippingUnit);
-        BETFNBEWarehouseSetup."MDE Default Shipping Unit" := BETFNShippingUnit.Code;
-        BETFNBEWarehouseSetup.Modify();
-
-        // No sales price check for posted pos. adjustments
-        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
-
-        BETFNHelpersSetup.DisableUnitPriceCheckInSalesDocument();
+        // Shared setup, centralized in MDEFixture (Fixture role: baseline test
+        // context/preconditions, see docs/Test-Library-Types-and-Test-Levels.md)
+        // so it is not duplicated across every MDE test codeunit (previously
+        // duplicated verbatim in "FreeTakeProcessDefITest", including a latent
+        // bug where BETFNBEWarehouseSetup.Modify() was called without a
+        // preceding Get()).
+        MDEFixtureLib.InitializeMDETestEnvironment();
 
         isInitialized := true;
-        Commit();
     end;
 
     local procedure CallMDESingleOrderPickingSetup()
