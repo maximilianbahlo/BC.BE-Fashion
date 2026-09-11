@@ -1349,7 +1349,12 @@ page 5407509 "BET FN Scanpage Control Scng"
                         exit;
                     end;
 
-        if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader."No.") then
+        if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader."No.") then begin
+            IsHandled := false;
+            this.OnBeforeGetPackageHeader(Input_G, IsHandled);
+            if IsHandled then
+                exit;
+
             if this.PackageHeader.Get(CopyStr(this.Input_G, 1, MaxStrLen(this.PackageHeader."No."))) then begin                                 // Package
                 this.PackageHeader.CalcFields(Quantity);
                 WarehouseShipmentHeader_LT.Get(this.PackageHeader."Shipment No.");
@@ -1367,6 +1372,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     this.ClearValues(0);
                 exit;
             end;
+        end;
 
         if StrLen(this.Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
             if WarehouseShipmentHeader_LT.Get(CopyStr(this.Input_G, 1, MaxStrLen(WarehouseShipmentHeader_LT."No."))) then begin                       // Whse. Shipment
@@ -2235,6 +2241,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetPrintDocuments(BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPackageHeader(var Input_G: Text; var IsHandled: Boolean)
     begin
     end;
 }
