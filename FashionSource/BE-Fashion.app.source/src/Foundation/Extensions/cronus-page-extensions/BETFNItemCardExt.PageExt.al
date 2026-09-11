@@ -50,6 +50,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             field("BET FN Main Material"; Rec."BET FN Main Material")
             {
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
             }
             field("BET FN Retail Consignment Type"; Rec."BET FN Retail Consignment Type")
@@ -80,6 +81,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             field("BET FN Label Type"; Rec."BET FN Label Type")
             {
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
                 ApplicationArea = All;
             }
         }
@@ -105,6 +107,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             field("BET FN Replenishment By"; Rec."BET FN Replenishment By")
             {
+                AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                 ApplicationArea = All;
             }
             field("BET FN NOS Starting Date"; Rec."BET FN NOS Starting Date")
@@ -117,10 +120,12 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             field("BET FN NOS Order Limit Qty"; Rec."BET FN NOS Order Limit Qty")
             {
+                AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                 ApplicationArea = All;
             }
             field("BET FN NOS Pick Quantity"; Rec."BET FN NOS Pick Quantity")
             {
+                AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                 ApplicationArea = All;
             }
             field("BET FN Depository Item"; Rec."BET FN Depository Item")
@@ -151,6 +156,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             field("BET FN Providing Unit Of Meas"; Rec."BET FN Providing Unit Of Meas")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Editable = Rec."BET FN Ingredient";
             }
@@ -344,14 +350,17 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'PDM';
                 field("BET FN Ingredient"; Rec."BET FN Ingredient")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Model Status"; Rec."BET FN Model Status")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Item Type"; Rec."BET FN Item Type")
                 {
+                    AccessByPermission = tabledata "BET FN PDM Setup" = r;
                     ApplicationArea = All;
                 }
             }
@@ -419,6 +428,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             part("BET FN Quality Checks"; "BET FN Quality Check Ovv FactB")
             {
+                AccessByPermission = tabledata "BET FN Quality Check Header" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 SubPageLink = "Item No." = field("No.");
@@ -432,6 +442,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action("BET FN Create &Variants")
             {
+                AccessByPermission = tabledata "Item Variant" = i;
                 ApplicationArea = All;
                 Caption = 'Create Variants';
                 ToolTip = 'Create Variants';
@@ -469,6 +480,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Create &GTIN Numbers")
             {
+                AccessByPermission = tabledata "Item Reference" = i;
                 ApplicationArea = All;
                 Caption = 'Create GTIN Codes';
                 ToolTip = 'Create GTIN Numbers';
@@ -488,6 +500,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Create &Lot's")
             {
+                AccessByPermission = tabledata "BET FN Lot Header" = i;
                 ApplicationArea = All;
                 Caption = 'Create Lots';
                 ToolTip = 'Create Lots';
@@ -520,6 +533,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN CreatePriceManagement")
             {
+                AccessByPermission = tabledata "BET FN Price Mgt Header" = i;
                 ApplicationArea = All;
                 Caption = 'Create Price Management';
                 ToolTip = 'Create Price Management';
@@ -538,6 +552,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action("BET FN Manual Restocking")
             {
+                AccessByPermission = tabledata "BET FN Restacking Header" = i;
                 ApplicationArea = All;
                 Caption = 'Manual Restocking';
                 ToolTip = 'Manual Restocking';
@@ -576,6 +591,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Deducer Entries")
             {
+                AccessByPermission = tabledata "BET FN Price Mgt Header" = r;
                 ApplicationArea = All;
                 Caption = 'Deducer Entries';
                 ToolTip = 'Deducer Entries';
@@ -586,6 +602,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Sales Bonus Entries")
             {
+                AccessByPermission = tabledata "BET FN Sales Bonus" = r;
                 ApplicationArea = All;
                 Caption = 'Sales Bonus Entries';
                 ToolTip = 'Sales Bonus Entries';
@@ -609,6 +626,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN NOS Sales Entry To Replenish")
             {
+                AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                 ApplicationArea = All;
                 Caption = 'NOS Sales Entry to Replenish';
                 ToolTip = 'NOS Sales Entry to Replenish';
@@ -704,6 +722,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Lots")
             {
+                AccessByPermission = tabledata "BET FN Lot Header" = r;
                 ApplicationArea = All;
                 Caption = 'Lots';
                 ToolTip = 'Lots';
@@ -714,6 +733,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Identification Nos")
             {
+                AccessByPermission = tabledata "BET FN Identification Card" = r;
                 ApplicationArea = All;
                 Caption = 'Ident Nos.';
                 ToolTip = 'Ident Nos.';
@@ -763,6 +783,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Oversizes")
             {
+                AccessByPermission = tabledata "BET FN Item Oversizes" = r;
                 ApplicationArea = All;
                 Caption = 'Oversizes';
                 ToolTip = 'Oversizes';
@@ -773,6 +794,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Keep In Stock Quantities")
             {
+                AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                 ApplicationArea = All;
                 Caption = 'Keep in Stock Quantities';
                 ToolTip = 'Keep in Stock Quantities';
@@ -783,6 +805,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Retail Actions")
             {
+                AccessByPermission = tabledata Campaign = r;
                 ApplicationArea = All;
                 Caption = 'Retail Actions';
                 ToolTip = 'Retail Actions';
@@ -798,9 +821,14 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 ToolTip = 'Nonstock Items';
                 Image = NonStockItem;
                 RunObject = page "Catalog Item List";
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#43311 Pending removal - BC-Standard functionality (will be removed in [CurrentVersion 30.4])';
+                ObsoleteTag = '28.4';
             }
             action("BET FN AdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Advanced Texts';
                 ToolTip = 'Advanced Texts';
@@ -817,6 +845,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN EditFashionDocuments")
             {
+                AccessByPermission = tabledata "BET FN Fashion Document" = r;
                 ApplicationArea = All;
                 Caption = 'External Documents';
                 Image = Documents;
@@ -834,6 +863,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             #region [inventory-valuation]
             action("BET FN InventoryValuation")
             {
+                AccessByPermission = tabledata "BET FN Inventory Val. Header" = r;
                 ApplicationArea = All;
                 Caption = 'Inventory Valuation';
                 Image = ValueLedger;
@@ -850,6 +880,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Image = AssemblyOrder;
                 action("BET FN Assembly Header")
                 {
+                    AccessByPermission = tabledata "Assembly Header" = r;
                     ApplicationArea = All;
                     Caption = 'Assembly Header';
                     ToolTip = 'Assembly Header';
@@ -859,6 +890,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 }
                 action("BET FN Assembly Lines")
                 {
+                    AccessByPermission = tabledata "Assembly Header" = r;
                     ApplicationArea = All;
                     Caption = 'Assembly Lines';
                     ToolTip = 'Assembly Lines';
@@ -874,6 +906,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action("BET FN Warehouse Shipments")
             {
+                AccessByPermission = tabledata "Warehouse Shipment Header" = r;
                 ApplicationArea = All;
                 Caption = 'Warehouse Shipments';
                 ToolTip = 'View the list of ongoing warehouse shipments.';
@@ -887,6 +920,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action("BET FN Sales Bonus")
             {
+                AccessByPermission = tabledata "BET FN Sales Bonus" = r;
                 ApplicationArea = All;
                 Caption = 'Sales Bonus';
                 ToolTip = 'Sales Bonus';
@@ -947,9 +981,15 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Image = PrepaymentPercentages;
                 RunObject = page "Purchase Prepmt. Percentages";
                 RunPageLink = "Item No." = field("No.");
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#43311 Pending removal - BC-Standard functionality (will be removed in [CurrentVersion 30.4])';
+                ObsoleteTag = '28.4';
+
             }
             action("BET FN Pla&nned Delivery Dates")
             {
+                AccessByPermission = tabledata "Product Delivery Planning" = r;
                 ApplicationArea = All;
                 Caption = 'Planned Delivery Planning';
                 ToolTip = 'Planned Delivery Planning';
@@ -960,22 +1000,22 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
             action("BET FN Order Proposal Lines")
             {
+                AccessByPermission = tabledata "BET FN Order Proposal Header" = r;
                 ApplicationArea = All;
                 Caption = 'Order Proposal Lines';
                 ToolTip = 'Order Proposal Lines';
                 Image = MakeOrder;
-
                 RunObject = page "BET FN Order Proposal Lines";
                 RunPageLink = "Item No." = field("No.");
             }
 
             action("BET FN Purchase Component Lines")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Purchase Component Lines';
                 ToolTip = 'Purchase Component Lines';
                 Image = Components;
-
                 RunObject = page "BET FN Purchase Comp Lns Lt";
                 RunPageLink = "Item No." = field("No.");
             }
@@ -984,6 +1024,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action("BET FN Advices")
             {
+                AccessByPermission = tabledata "BET FN Advice Header" = r;
                 ApplicationArea = All;
                 Caption = 'Advices';
                 ToolTip = 'Advices';
@@ -994,6 +1035,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             }
             action("BET FN Quality Check Documents")
             {
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 ToolTip = 'Quality Checks';
@@ -1034,6 +1076,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action("BET FN Model Card")
             {
+                AccessByPermission = tabledata "BET FN PDM Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Model Card';
                 ToolTip = 'Model Card';
@@ -1047,6 +1090,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         {
             action(BETFNValueAddedServices)
             {
+                AccessByPermission = tabledata "BET FN Value Added Service" = r;
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 ToolTip = 'Value Added Services';

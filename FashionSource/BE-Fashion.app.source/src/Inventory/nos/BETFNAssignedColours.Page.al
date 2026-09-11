@@ -49,6 +49,9 @@ page 5079216 "BET FN Assigned Colours"
                 field(NOS; Rec.NOS)
                 {
                 }
+                field("Active for Replenishment"; Rec."Active For Replenishment")
+                {
+                }
                 field("Restocking by"; Rec."Restocking by")
                 {
                 }

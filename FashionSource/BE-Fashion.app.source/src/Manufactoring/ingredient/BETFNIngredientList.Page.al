@@ -571,6 +571,10 @@ page 5232585 "BET FN Ingredient List"
                         ToolTip = 'Nonstock Items';
                         Image = NonStockItem;
                         RunObject = page "Catalog Item List";
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#43311 Pending removal - Deprecated (will be removed in [CurrentVersion 30.4])';
+                        ObsoleteTag = '28.4';
                     }
                     action(Translations)
                     {

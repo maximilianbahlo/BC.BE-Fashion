@@ -1,5 +1,6 @@
 namespace BEFashion.app.source.BEFashion.app.source;
 
+using BeTerna.PDM.ProcessChain.Document;
 using BeTerna.PDM.ProcessChain.Interface;
 using Microsoft.Inventory.Item;
 
@@ -12,6 +13,7 @@ pageextension 5079292 ProcChainItemCard extends "Item Card"
         {
             action(BETFNProcessChain)
             {
+                AccessByPermission = tabledata "Process Chain Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Process Chain';
                 ToolTip = 'Process Chain';

@@ -733,6 +733,7 @@ page 5079217 "BET FN Bundle Card"
                     }
                     action("Sales Bonus Entries")
                     {
+                        AccessByPermission = tabledata "BET FN Sales Bonus" = r;
                         ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
                         ToolTip = 'Sales Bonus Entries';
@@ -978,6 +979,7 @@ page 5079217 "BET FN Bundle Card"
                     }
                     action("Retail Actions")
                     {
+                        AccessByPermission = tabledata Campaign = r;
                         ApplicationArea = All;
                         Caption = 'Retail Actions';
                         ToolTip = 'Retail Actions';
@@ -1022,6 +1024,10 @@ page 5079217 "BET FN Bundle Card"
                     ToolTip = 'Nonstock Items';
                     Image = NonStockItem;
                     RunObject = page "Catalog Item List";
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#43311 Pending removal - Deprecated (will be removed in [CurrentVersion 30.4])';
+                    ObsoleteTag = '28.4';
                 }
                 action(Translations)
                 {
@@ -1445,6 +1451,7 @@ page 5079217 "BET FN Bundle Card"
                 Caption = 'Functions';
                 action("Create &Bundles")
                 {
+                    AccessByPermission = tabledata "BET FN Bundle Line" = i;
                     ApplicationArea = All;
                     Caption = 'Create Bundles';
                     ToolTip = 'Create Bundles';

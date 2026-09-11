@@ -4,6 +4,7 @@
 /// </summary>
 page 5079245 "BET FN Label Type"
 {
+    AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
     ApplicationArea = All;
     Caption = 'Label Type';
     DataCaptionFields = "Code";

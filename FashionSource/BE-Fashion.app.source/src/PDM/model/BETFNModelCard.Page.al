@@ -259,21 +259,28 @@ page 5138671 "BET FN Model Card"
                 }
                 field("Replenishment by"; Rec."BET FN Replenishment By")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                     ApplicationArea = All;
                 }
                 field("NOS Order Limit Quantity"; Rec."BET FN NOS Order Limit Qty")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the NOS Order Limit Quantity.';
                 }
                 field("NOS Pick Quantity"; Rec."BET FN NOS Pick Quantity")
                 {
+                    AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the NOS Pick Quantity.';
                 }
                 field("Depository Item"; Rec."BET FN Depository Item")
                 {
                     ApplicationArea = All;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#37432 - This field has no functionality and will be removed in version 30.3.';
+                    ObsoleteTag = '28.3';
+                    Visible = false;
                 }
                 group(Control5079262)
                 {
@@ -536,6 +543,7 @@ page 5138671 "BET FN Model Card"
             }
             part("Quality Checks"; "BET FN Quality Check Ovv FactB")
             {
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 SubPageLink = "Item No." = field("No.");
@@ -562,6 +570,7 @@ page 5138671 "BET FN Model Card"
                 Caption = 'Model';
                 action(BETFNExtDocsNew)
                 {
+                    AccessByPermission = tabledata "BET FN Fashion Document" = r;
                     ApplicationArea = All;
                     Caption = 'External Documents';
                     ToolTip = 'Open the list of attached external documents.';
@@ -579,6 +588,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action(BETFNExtDocs)
                 {
+                    AccessByPermission = tabledata "BET FN Fashion Document" = r;
                     ApplicationArea = All;
                     Caption = 'External Documents';
                     ToolTip = 'Open the list of attached external documents.';
@@ -604,7 +614,6 @@ page 5138671 "BET FN Model Card"
                     ObsoleteState = Pending;
                     ObsoleteReason = '#37157 Removed to  Process Chain';
                     ObsoleteTag = '26.0';
-
 
                     trigger OnAction()
                     var
@@ -822,6 +831,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action(AdvancedTextsNew)
                 {
+                    AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Advanced Texts';
                     ToolTip = 'Advanced Texts';
@@ -971,6 +981,7 @@ page 5138671 "BET FN Model Card"
                     }
                     action("Sales Bonus Entries")
                     {
+                        AccessByPermission = tabledata "BET FN Sales Bonus" = r;
                         ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
                         ToolTip = 'Sales Bonus Entries';
@@ -1315,6 +1326,7 @@ page 5138671 "BET FN Model Card"
                     }
                     action("&Keep in Stock Quantities")
                     {
+                        AccessByPermission = tabledata "BET FN Replenishment Header" = r;
                         ApplicationArea = All;
                         Caption = 'Keep in Stock Quantities';
                         ToolTip = 'Keep in Stock Quantities';
@@ -1349,6 +1361,10 @@ page 5138671 "BET FN Model Card"
                         ToolTip = 'View the list of items that you do not carry in inventory.';
                         Image = NonStockItem;
                         RunObject = page "Catalog Item List";
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#43311 Pending removal - Deprecated (will be removed in [CurrentVersion 30.4])';
+                        ObsoleteTag = '28.4';
                     }
                     action("&Bin Contents")
                     {
@@ -1366,6 +1382,7 @@ page 5138671 "BET FN Model Card"
                     Image = AssemblyOrder;
                     action("Assembly Header")
                     {
+                        AccessByPermission = tabledata "Assembly Header" = r;
                         ApplicationArea = Assembly;
                         Caption = 'Assembly Header';
                         ToolTip = 'Combine components in simple processes without the need of manufacturing functionality. Sell assembled items by building the item to order or by picking from stock.';
@@ -1375,6 +1392,7 @@ page 5138671 "BET FN Model Card"
                     }
                     action("Assembly Lines")
                     {
+                        AccessByPermission = tabledata "Assembly Header" = r;
                         ApplicationArea = All;
                         Caption = 'Assembly Lines';
                         ToolTip = 'Assembly Lines';
@@ -1848,6 +1866,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action("Create &Variants")
                 {
+                    AccessByPermission = tabledata "Item Variant" = i;
                     ApplicationArea = All;
                     Caption = 'Create Item Variants';
                     ToolTip = 'Create Item Variants';
@@ -1887,6 +1906,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action("Create &GTIN Numbers")
                 {
+                    AccessByPermission = tabledata "Item Reference" = i;
                     ApplicationArea = All;
                     Caption = 'Create GTIN';
                     ToolTip = 'Create GTIN';
@@ -1905,6 +1925,7 @@ page 5138671 "BET FN Model Card"
                 }
                 action("Create &Lots")
                 {
+                    AccessByPermission = tabledata "BET FN Lot Header" = i;
                     ApplicationArea = All;
                     Caption = 'Create Lots';
                     ToolTip = 'Create Lots';
