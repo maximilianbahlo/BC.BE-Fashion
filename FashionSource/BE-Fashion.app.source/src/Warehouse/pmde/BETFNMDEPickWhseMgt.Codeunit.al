@@ -1758,8 +1758,24 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="WarehouseActivityHeader">The put-away activity header.</param>
     /// <param name="TempBETFNMDEProcess">MDE buffer: Item No., Variant Code, Bin Code (target), Quantity.</param>
     procedure FillPutAwayQtyToHandle(WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    begin
+        FillPutAwayQtyToHandleInternal(WarehouseActivityHeader, TempBETFNMDEProcess, false);
+    end;
+
+    /// <summary>
+    /// Sets Qty. to Handle on put-away activity lines for the selected warehouse document line.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader">The put-away activity header.</param>
+    /// <param name="TempBETFNMDEProcess">MDE buffer: Item No., Variant Code, Bin Code (target), Quantity.</param>
+    internal procedure FillPutAwayQtyToHandleForDocumentLine(WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    begin
+        FillPutAwayQtyToHandleInternal(WarehouseActivityHeader, TempBETFNMDEProcess, true);
+    end;
+
+    local procedure FillPutAwayQtyToHandleInternal(WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; RestrictToSourceDocumentLine: Boolean)
     var
         Bin: Record Bin;
+        PutAwayPlaceLine: Record "Warehouse Activity Line";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         OpenQtyToHandle: Decimal;
         BinNotFoundErr: Label 'Bin "%1" does not exist for location "%2".', Comment = '%1 = Bin Code, %2 = Location Code';
@@ -1773,19 +1789,51 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if not Bin.Get(WarehouseActivityHeader."Location Code", TempBETFNMDEProcess."Bin Code") then
             Error(BinNotFoundErr, TempBETFNMDEProcess."Bin Code", WarehouseActivityHeader."Location Code");
 
-        // Place lines: update bin to scanned target bin and set Qty. to Handle
+        if RestrictToSourceDocumentLine then begin
+            PutAwayPlaceLine.SetLoadFields("Activity Type", "No.", "Line No.", "Action Type", "Qty. Outstanding", "Item No.", "Variant Code", "Whse. Document Type", "Whse. Document No.", "Whse. Document Line No.");
+            Clear(PutAwayPlaceLine);
+            if (TempBETFNMDEProcess."Next Source Document Line No." <> 0) and
+               (not PutAwayPlaceLine.Get(WarehouseActivityHeader.Type, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Next Source Document Line No.")) then
+                Clear(PutAwayPlaceLine);
+
+            if (PutAwayPlaceLine."Line No." = 0) or
+               (PutAwayPlaceLine."Action Type" <> PutAwayPlaceLine."Action Type"::Place) or
+               (PutAwayPlaceLine."Qty. Outstanding" <= 0) or
+               (PutAwayPlaceLine."Item No." <> TempBETFNMDEProcess."Item No.") or
+               (PutAwayPlaceLine."Variant Code" <> TempBETFNMDEProcess."Variant Code") then begin
+                PutAwayPlaceLine.Reset();
+                PutAwayPlaceLine.SetLoadFields("Activity Type", "No.", "Line No.", "Action Type", "Qty. Outstanding", "Item No.", "Variant Code", "Whse. Document Type", "Whse. Document No.", "Whse. Document Line No.");
+                PutAwayPlaceLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+                PutAwayPlaceLine.SetRange("No.", WarehouseActivityHeader."No.");
+                PutAwayPlaceLine.SetFilter("Action Type", '%1|%2', PutAwayPlaceLine."Action Type"::Place, PutAwayPlaceLine."Action Type"::" ");
+                PutAwayPlaceLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
+                PutAwayPlaceLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
+                PutAwayPlaceLine.SetFilter("Qty. Outstanding", '>%1', 0);
+                if not PutAwayPlaceLine.FindFirst() then
+                    Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+                TempBETFNMDEProcess."Next Source Document Line No." := PutAwayPlaceLine."Line No.";
+            end;
+        end;
+
+        // Update the projected Place lines with the scanned target bin and quantity.
         OpenQtyToHandle := TempBETFNMDEProcess.Quantity;
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
+        if RestrictToSourceDocumentLine then begin
+            WarehouseActivityLine.SetRange("Whse. Document Type", PutAwayPlaceLine."Whse. Document Type");
+            WarehouseActivityLine.SetRange("Whse. Document No.", PutAwayPlaceLine."Whse. Document No.");
+            WarehouseActivityLine.SetRange("Whse. Document Line No.", PutAwayPlaceLine."Whse. Document Line No.");
+        end;
         WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Place, WarehouseActivityLine."Action Type"::" ");
         WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
         WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
+        if RestrictToSourceDocumentLine then
+            WarehouseActivityLine.SetFilter("Qty. Outstanding", '>%1', 0);
         if not WarehouseActivityLine.FindSet(true) then
             Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
         repeat
-            // Assign bin directly (bypassing Validate) so any bin at the location is accepted.
-            // Zone Code is updated from the bin record to keep the line consistent.
+            // Assign bin directly so any valid bin at the location is accepted.
             WarehouseActivityLine."Bin Code" := Bin.Code;
             WarehouseActivityLine."Zone Code" := Bin."Zone Code";
             if WarehouseActivityLine."Qty. Outstanding" >= OpenQtyToHandle then begin
@@ -1805,9 +1853,16 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
-        WarehouseActivityLine.SetFilter("Action Type", '%1', WarehouseActivityLine."Action Type"::Take);
+        if RestrictToSourceDocumentLine then begin
+            WarehouseActivityLine.SetRange("Whse. Document Type", PutAwayPlaceLine."Whse. Document Type");
+            WarehouseActivityLine.SetRange("Whse. Document No.", PutAwayPlaceLine."Whse. Document No.");
+            WarehouseActivityLine.SetRange("Whse. Document Line No.", PutAwayPlaceLine."Whse. Document Line No.");
+        end;
+        WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
         WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
         WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
+        if RestrictToSourceDocumentLine then
+            WarehouseActivityLine.SetFilter("Qty. Outstanding", '>%1', 0);
         if not WarehouseActivityLine.FindSet(true) then
             Error(MissingQtyErr, WarehouseActivityHeader."No.", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
         repeat

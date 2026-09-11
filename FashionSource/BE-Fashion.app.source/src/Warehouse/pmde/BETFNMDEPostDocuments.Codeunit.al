@@ -22,6 +22,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         tabledata "Warehouse Journal Template" = r,
         tabledata "Warehouse Receipt Header" = r;
 
+    var
+        BinNotFoundErr: Label 'The scanned bin does not exist in the selected location.';
+        BinNotFoundDetailedErr: Label 'Bin %1 does not exist in location %2.', Comment = '%1 = scanned bin, %2 = location code';
+
     trigger OnRun()
     begin
         ProcessInput(Rec);
@@ -161,6 +165,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
 
     begin
+        HasError := false;
+        IsHandled := false;
         OnBeforeProcessInputPutAwayWhseReceipt(BETFNMDEProcess, HasError, IsHandled);
         if IsHandled then
             exit(not HasError);
@@ -172,9 +178,13 @@ codeunit 5407671 "BET FN MDE Post Documents"
         case BETFNMDEProcess."Scan State" of
             0:
                 begin
+                    HasError := false;
+                    IsHandled := false;
                     OnProcessInputPutAwayWhseReceiptOnBeforeProcessScanState0(BETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
-                    if IsHandled then
+                    if IsHandled then begin
+                        OnProcessInputPutAwayWhseReceiptOnAfterProcessScanState0(BETFNMDEProcess, BETFNMDEScannedValue);
                         exit(not HasError);
+                    end;
                     //1. Barcode
                     if BETFNMDEScannedValue <> BETFNMDEScannedValue::EAN then
                         RaiseTextError(BETFNMDEGeneralMgt.GetScanEANFirstError());
@@ -206,9 +216,13 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 end;
             1:
                 begin
+                    HasError := false;
+                    IsHandled := false;
                     OnProcessInputPutAwayWhseReceiptOnBeforeProcessScanState1(BETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
-                    if IsHandled then
+                    if IsHandled then begin
+                        OnProcessInputPutAwayWhseReceiptOnAfterProcessScanState1(BETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                         exit(not HasError);
+                    end;
                     //2. Stellplatz
 
                     if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
@@ -235,7 +249,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
                         if IsHandled then
                             exit(not HasError);
 
-                    end;
+                    end else
+                        RaiseBinNotFoundError(BETFNMDEProcess."Scan Input", BETFNMDEProcess."Location Code");
                 end;
         end;
 
@@ -740,9 +755,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WrongBinErr: Label 'Scanned bin %1 is not the expected bin for picking. Please scan the correct bin %2.', Comment = '%1: Scanned bin (Input), %2: Expected bin (Field ''Next Bin Code For Pick'')';
         ErrorText: Text;
     begin
+        IsHandled := false;
         OnBeforeProcessInputPicking(BETFNMDEProcess, IsHandled);
         if IsHandled then
-            exit;
+            exit(false);
 
         // Reihenfolge immer
         // 1. Stellplatz
@@ -1230,7 +1246,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         NoPutAwayLinesErr: Label 'No put-away lines found in document "%1" for Item No. "%2", Variant Code "%3".', Comment = '%1 = document no., %2 = item no., %3 = variant code';
     begin
         WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::"Put-away", BETFNMDEProcess."Source Document No.");
-        BETFNMDEPickWhseMgt.FillPutAwayQtyToHandle(WarehouseActivityHeader, BETFNMDEProcess);
+        BETFNMDEPickWhseMgt.FillPutAwayQtyToHandleForDocumentLine(WarehouseActivityHeader, BETFNMDEProcess);
 
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
@@ -1247,7 +1263,84 @@ codeunit 5407671 "BET FN MDE Post Documents"
         if BETFNMDEProcess."Picking Complete" then begin
             Message(PutAwayFinishedMsg);
             BETFNMDEProcess."Source Document No." := '';
+            ClearNextItemToPutAwayOnMDEProcessContainer(BETFNMDEProcess);
+        end else
+            WriteNextItemToPutAwayOnMDEProcessContainer(BETFNMDEProcess);
+    end;
+
+    /// <summary>
+    /// Writes the next open put-away line to the MDE process buffer.
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">MDE buffer for the selected put-away document.</param>
+    internal procedure WriteNextItemToPutAwayOnMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    var
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        Bin: Record Bin;
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        Barcode: Code[20];
+        BarcodeType: Enum "BET FN Barcode Type";
+    begin
+        ClearNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
+        if TempBETFNMDEProcess."Source Document No." = '' then
+            exit;
+        WarehouseActivityHeader.SetLoadFields("Location Code");
+        if not WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::"Put-away", TempBETFNMDEProcess."Source Document No.") then
+            exit;
+
+        WarehouseActivityLine.SetLoadFields("Activity Type", "No.", "Line No.", "Sorting Sequence No.", "Action Type", "Qty. Outstanding", "Location Code", "Item No.", "Variant Code", "Bin Code");
+        WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No.");
+        WarehouseActivityLine.SetAscending("Sorting Sequence No.", false);
+        WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+        WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
+        WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Place, WarehouseActivityLine."Action Type"::" ");
+        WarehouseActivityLine.SetFilter("Qty. Outstanding", '>%1', 0);
+        if not WarehouseActivityLine.FindFirst() then
+            exit;
+
+        TempBETFNMDEProcess."Location Code" := WarehouseActivityLine."Location Code";
+        TempBETFNMDEProcess."Next Item No For Pick" := WarehouseActivityLine."Item No.";
+        TempBETFNMDEProcess."Next Variant For Pick" := WarehouseActivityLine."Variant Code";
+        TempBETFNMDEProcess."Next Bin Code For Pick" := WarehouseActivityLine."Bin Code";
+        TempBETFNMDEProcess."Next Quantity For Pick" := WarehouseActivityLine."Qty. Outstanding";
+        TempBETFNMDEProcess."Next Source Document Line No." := WarehouseActivityLine."Line No.";
+
+        ItemVariant.SetLoadFields("BET FN Colour", "BET FN Size Run", "BET FN Size");
+        if ItemVariant.Get(WarehouseActivityLine."Item No.", WarehouseActivityLine."Variant Code") then begin
+            ItemVariant.CalcFields("BET FN Colour Description");
+            Item.SetLoadFields(Description);
+            if Item.Get(ItemVariant."Item No.") then
+                TempBETFNMDEProcess."Next Item Descr. For Pick" := CopyStr(Item.Description
+                    + ' ' + ItemVariant."BET FN Colour"
+                    + ' ' + ItemVariant."BET FN Colour Description"
+                    + ' ' + ItemVariant."BET FN Size Run"
+                        + ' ' + ItemVariant."BET FN Size", 1, MaxStrLen(TempBETFNMDEProcess."Next Item Descr. For Pick"));
+            BETFNMDEGeneralMgt.GetBarcodeFromItemVariant2(ItemVariant, Barcode, BarcodeType);
+            TempBETFNMDEProcess."Next EAN For Pick" := Barcode;
         end;
+
+        Bin.SetLoadFields(Description);
+        if Bin.Get(WarehouseActivityLine."Location Code", WarehouseActivityLine."Bin Code") then
+            if Bin.Description <> '' then
+                TempBETFNMDEProcess."Next Bin Description For Pick" := Bin.Description
+            else
+                TempBETFNMDEProcess."Next Bin Description For Pick" := WarehouseActivityLine."Bin Code"
+        else
+            TempBETFNMDEProcess."Next Bin Description For Pick" := WarehouseActivityLine."Bin Code";
+    end;
+
+    local procedure ClearNextItemToPutAwayOnMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    begin
+        TempBETFNMDEProcess."Next Item No For Pick" := '';
+        TempBETFNMDEProcess."Next Variant For Pick" := '';
+        TempBETFNMDEProcess."Next EAN For Pick" := '';
+        TempBETFNMDEProcess."Next Item Descr. For Pick" := '';
+        TempBETFNMDEProcess."Next Bin Code For Pick" := '';
+        TempBETFNMDEProcess."Next Bin Description For Pick" := '';
+        TempBETFNMDEProcess."Next Quantity For Pick" := 0;
+        TempBETFNMDEProcess."Next Source Document Line No." := 0;
     end;
 
     /// <summary>
@@ -1551,6 +1644,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
         TempBETFNMDEProcess."Last Item No. Scanned" := TempBETFNMDEProcess."Item No.";
         TempBETFNMDEProcess."Last Item Variant Scanned" := TempBETFNMDEProcess."Variant Code";
         TempBETFNMDEProcess."Last Item Description Scanned" := Item.Description;
+        if TempBETFNMDEProcess."Process Type" = TempBETFNMDEProcess."Process Type"::"Put-away from Receipt" then
+            TempBETFNMDEProcess."Last Item Description Scanned" := CopyStr(Item.Description
+                + ' ' + ItemVariant."BET FN Colour"
+                + ' ' + ItemVariant."BET FN Colour Description"
+                + ' ' + ItemVariant."BET FN Size Run"
+                + ' ' + ItemVariant."BET FN Size", 1, MaxStrLen(TempBETFNMDEProcess."Last Item Description Scanned"));
         TempBETFNMDEProcess."Last Barcode Scanned" := TempBETFNMDEProcess.Barcode;
         TempBETFNMDEProcess."Last Bin Scanned" := TempBETFNMDEProcess."Bin Code";
         TempBETFNMDEProcess."Las Container No. For Pick" := TempBETFNMDEProcess."Container No.";
@@ -1663,6 +1762,14 @@ codeunit 5407671 "BET FN MDE Post Documents"
                         FillLastText3Array[6] := '';
                     end;
                 end;
+            TempBETFNMDEProcess."Process Type"::"Put-away from Receipt":
+                begin
+                    LastText := LastTextLbl;
+                    FillLastTextArray[1] := TempBETFNMDEProcess."Last Barcode Scanned";
+                    FillLastTextArray[2] := Format(TempBETFNMDEProcess."Last Quantity Scanned");
+                    FillLastTextArray[3] := TempBETFNMDEProcess."Last Bin Scanned";
+                    FillLastTextArray[4] := '';
+                end;
             else begin
                 LastText := LastTextLbl;
                 LastText2 := LastText2Lbl;
@@ -1774,13 +1881,17 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // Primary: suggest the bin from the Place lines of the selected put-away document.
         // This reflects the bin the warehouse engine calculated – even for items with no existing stock.
         if BETFNMDEProcess."Source Document No." <> '' then begin
+            WarehouseActivityLine.SetLoadFields("Line No.", "Location Code", "Bin Code");
             WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type"::"Put-away");
             WarehouseActivityLine.SetRange("No.", BETFNMDEProcess."Source Document No.");
             WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Place);
             WarehouseActivityLine.SetRange("Item No.", BETFNMDEProcess."Item No.");
             WarehouseActivityLine.SetRange("Variant Code", BETFNMDEProcess."Variant Code");
+            WarehouseActivityLine.SetFilter("Qty. Outstanding", '>%1', 0);
             if WarehouseActivityLine.FindFirst() then begin
+                BETFNMDEProcess."Next Source Document Line No." := WarehouseActivityLine."Line No.";
                 BETFNMDEProcess."First Bin allready ass." := WarehouseActivityLine."Bin Code";
+                Bin.SetLoadFields(Description);
                 if Bin.Get(WarehouseActivityLine."Location Code", WarehouseActivityLine."Bin Code") then
                     BETFNMDEProcess."First Bin allready ass. Desc." := Bin.Description;
                 BETFNMDEProcess."First Bin allready ass. Qty" := 0;
@@ -2283,5 +2394,15 @@ codeunit 5407671 "BET FN MDE Post Documents"
         ErrorInfo.Message(ErrorMessage);
         Error(ErrorInfo);
     end;
-}
 
+    local procedure RaiseBinNotFoundError(ScannedBin: Text; LocationCode: Text)
+    var
+        ErrorInfo: ErrorInfo;
+    begin
+        ErrorInfo.Message(BinNotFoundErr);
+        ErrorInfo.DetailedMessage(StrSubstNo(BinNotFoundDetailedErr, ScannedBin, LocationCode));
+        ErrorInfo.DataClassification(DataClassification::SystemMetadata);
+        ErrorInfo.ErrorType(ErrorType::Client);
+        Error(ErrorInfo);
+    end;
+}

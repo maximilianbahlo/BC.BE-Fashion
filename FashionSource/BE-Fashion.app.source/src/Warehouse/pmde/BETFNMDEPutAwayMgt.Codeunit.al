@@ -23,6 +23,14 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     begin
         //Steuerung TEMP extern
         BETFNMDEProcess."Process Type" := BETFNMDEProcess."Process Type"::"Put-away from Receipt";
+        BETFNMDEProcess."Picking Complete" := false;
+        if BETFNMDEProcess."Source Document No." <> '' then begin
+            BETFNMDEProcess."Source Table" := Database::"Warehouse Activity Header";
+            BETFNMDEProcess."Source Document Type" := Enum::"Warehouse Activity Type"::"Put-away";
+        end else begin
+            BETFNMDEProcess."Source Table" := 0;
+            BETFNMDEProcess."Source Document Type" := Enum::"Warehouse Activity Type"::" ";
+        end;
     end;
 
     /// <summary>
@@ -97,6 +105,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
                 if not LookUpPutAwayHeader(TempBETFNMDEProcess, ErrorText) then
                     exit(false);
             InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+            WriteNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
             exit(true);
         end;
 
@@ -123,6 +132,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
                 exit(false);
 
         InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+        WriteNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
         exit(true);
     end;
 
@@ -142,12 +152,9 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
             exit(false);
 
         ScanStateBefore := TempBETFNMDEProcess."Scan State";
-
         TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
-            // If the bin scan failed (e.g. item no longer in put-away document),
-            // reset to EAN scan state so the user can scan a new GTIN.
             if ScanStateBefore = 1 then begin
                 TempBETFNMDEProcess."Scan State" := 0;
                 TempBETFNMDEProcess.Barcode := '';
@@ -290,20 +297,30 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         WarehouseActivityHeader: Record "Warehouse Activity Header";
     begin
         // If the scanned value matches a document number, select it directly; otherwise open the selection list.
-        WarehouseActivityHeader.SetRange(Type, WarehouseActivityHeader.Type::"Put-away");
-        WarehouseActivityHeader.SetRange("Location Code", TempBETFNMDEProcess."Location Code");
-        WarehouseActivityHeader.SetRange("No.", CopyStr(Value, 1, MaxStrLen(WarehouseActivityHeader."No.")));
-        if not WarehouseActivityHeader.FindFirst() then begin
-            if LookUpPutAwayHeader(TempBETFNMDEProcess, ErrorText) then begin
-                InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
-                exit(true);
-            end;
-            // Lookup cancelled: keep ErrorText unchanged (empty) so the caller can decide on feedback.
-            exit(false);
+        WarehouseActivityHeader.SetLoadFields("Location Code");
+        if WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::"Put-away", CopyStr(Value, 1, MaxStrLen(WarehouseActivityHeader."No."))) and
+           (WarehouseActivityHeader."Location Code" = TempBETFNMDEProcess."Location Code")
+        then begin
+            TempBETFNMDEProcess."Source Document No." := WarehouseActivityHeader."No.";
+            InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+            WriteNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
+            exit(true);
         end;
-        TempBETFNMDEProcess."Source Document No." := WarehouseActivityHeader."No.";
-        InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
-        exit(true);
+
+        if LookUpPutAwayHeader(TempBETFNMDEProcess, ErrorText) then begin
+            InitMDEProcessForPutAwayFromReceipt(TempBETFNMDEProcess);
+            WriteNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
+            exit(true);
+        end;
+        // Lookup cancelled: keep ErrorText unchanged (empty) so the caller can decide on feedback.
+        exit(false);
+    end;
+
+    local procedure WriteNextItemToPutAwayOnMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    var
+        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+    begin
+        BETFNMDEPostDocuments.WriteNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
     end;
 
     #endregion Put-Away Document Selection

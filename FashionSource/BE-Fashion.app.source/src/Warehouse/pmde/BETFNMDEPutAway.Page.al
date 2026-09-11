@@ -63,28 +63,25 @@ page 5407676 "BET FN MDE Put Away"
                     ValidateToggleSwitch();
                 end;
             }
-            field(Location; TempBETFNMDEProcess."Location Code")
-            {
-                Caption = 'Location Code';
-                Editable = false;
-                ToolTip = 'Specifies the scanfield for the MDE.';
-            }
             field("MDEProcess_GTT.Barcode"; TempBETFNMDEProcess.Barcode)
             {
                 Caption = 'Barcode';
                 Editable = false;
+                Visible = false;
                 ToolTip = 'Specifies the current Barcode.';
             }
             field(ItemDescription; TempBETFNMDEProcess."Item Descr." + ' ' + TempBETFNMDEProcess."Colour Description" + ' ' + TempBETFNMDEProcess.Size)
             {
                 Caption = 'Item Desc.';
                 Editable = false;
+                Visible = false;
                 ToolTip = 'Specifies the current Item incl. FN Attributes.';
             }
             field(FirstBinText; TempBETFNMDEProcess."First Bin Text")
             {
                 Caption = 'Bin Proposal';
                 Editable = false;
+                Visible = false;
                 ToolTip = 'Specifies the current Bin. Additional bin are displayed. All associated bins can be displayed via functions.';
             }
             field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
@@ -104,15 +101,41 @@ page 5407676 "BET FN MDE Put Away"
                     SetScanFactor();
                 end;
             }
+            field("Next Scan (GTIN | Quantity | Bin)"; TempBETFNMDEProcess."Next EAN For Pick" + ' | ' + Format(TempBETFNMDEProcess."Next Quantity For Pick") + ' | ' + TempBETFNMDEProcess."Next Bin Description For Pick")
+            {
+                Caption = 'Next Scan (GTIN | Quantity | Bin)';
+                Editable = false;
+                ToolTip = 'Specifies the next GTIN, quantity and bin to scan.';
+            }
+            field(NextItemForPutAway; TempBETFNMDEProcess."Next Item Descr. For Pick")
+            {
+                Caption = 'Next Item';
+                Editable = false;
+                ToolTip = 'Specifies the next item including its fashion attributes.';
+            }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
                 Caption = 'Last Scan (GTIN | Quantity | Bin)';
                 Editable = false;
+                ToolTip = 'Specifies the last scanned GTIN, quantity and bin.';
             }
             field(LastScanValue; TempBETFNMDEProcess."Last Item Description Scanned")
             {
                 Caption = 'Last Item';
                 Editable = false;
+                ToolTip = 'Specifies the last item including its fashion attributes.';
+            }
+            field(Location; TempBETFNMDEProcess."Location Code")
+            {
+                Caption = 'Location';
+                Editable = false;
+                ToolTip = 'Specifies the current location.';
+            }
+            field(PutAwayDocument; TempBETFNMDEProcess."Source Document No.")
+            {
+                Caption = 'Put-away Document No.';
+                Editable = false;
+                ToolTip = 'Specifies the selected put-away document.';
             }
         }
     }
@@ -365,4 +388,3 @@ page 5407676 "BET FN MDE Put Away"
             end;
     end;
 }
-

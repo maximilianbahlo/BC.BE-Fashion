@@ -61,6 +61,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Source Document No.';
             Editable = false;
+            ToolTip = 'Specifies the source document number for the MDE process.';
         }
         field(99; "Scan Input"; Code[20])
         {
