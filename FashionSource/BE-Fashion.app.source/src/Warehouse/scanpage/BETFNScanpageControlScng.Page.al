@@ -1352,26 +1352,24 @@ page 5407509 "BET FN Scanpage Control Scng"
         if StrLen(this.Input_G) <= MaxStrLen(this.PackageHeader."No.") then begin
             IsHandled := false;
             this.OnBeforeGetPackageHeader(Input_G, IsHandled);
-            if IsHandled then
-                exit;
-
-            if this.PackageHeader.Get(CopyStr(this.Input_G, 1, MaxStrLen(this.PackageHeader."No."))) then begin                                 // Package
-                this.PackageHeader.CalcFields(Quantity);
-                WarehouseShipmentHeader_LT.Get(this.PackageHeader."Shipment No.");
-                if this.CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
-                    this.WarehouseShipmentHeader := WarehouseShipmentHeader_LT;
-                    this.GetCustomer();
-                    this.UpdateQuantities();
-                    this.UpdateVASFilterDocument();
-                    this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader."No.");
-                    this.ShippingUnit_GT.Get(this.PackageHeader."Shipping Unit");
-                    this.ClearValues(2);
-                    this.ScanConfirmSound();
-                    this.UpdateInstructionText();
-                end else
-                    this.ClearValues(0);
-                exit;
-            end;
+            if not IsHandled then
+                if this.PackageHeader.Get(CopyStr(this.Input_G, 1, MaxStrLen(this.PackageHeader."No."))) then begin                                 // Package
+                    this.PackageHeader.CalcFields(Quantity);
+                    WarehouseShipmentHeader_LT.Get(this.PackageHeader."Shipment No.");
+                    if this.CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
+                        this.WarehouseShipmentHeader := WarehouseShipmentHeader_LT;
+                        this.GetCustomer();
+                        this.UpdateQuantities();
+                        this.UpdateVASFilterDocument();
+                        this.Hint_G := StrSubstNo(this.ChosenPackageManuallyTxt, this.PackageHeader."No.");
+                        this.ShippingUnit_GT.Get(this.PackageHeader."Shipping Unit");
+                        this.ClearValues(2);
+                        this.ScanConfirmSound();
+                        this.UpdateInstructionText();
+                    end else
+                        this.ClearValues(0);
+                    exit;
+                end;
         end;
 
         if StrLen(this.Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
