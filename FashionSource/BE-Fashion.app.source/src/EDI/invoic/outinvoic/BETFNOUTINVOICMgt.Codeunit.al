@@ -68,6 +68,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         ErrorResponse: Text[250];
         StartTime: Time;
         IsHandled: Boolean;
+        ConvertChars: Boolean;
     begin
         if TempOUTINVOICHeader_GTT.IsEmpty() then
             exit;
@@ -77,6 +78,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         StartTime := Time();
+        ConvertChars := EDIMgt_LC.IsConvertCharacters(EDISetup_LT.ExportFileEncoding);
 
         TempOUTINVOICHeader_GTT.Reset();
         TempOUTINVOICHeader_GTT.SetCurrentKey("ID Receiver");
@@ -138,7 +140,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 // Datei Kopfsatz
                 RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                 LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("ID Sender");
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", ConvertChars) then
                     ExportFileList.Add(Line_L);
 
                 // INVKOP
@@ -147,7 +149,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 if not IsHandled then begin
                     RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                     LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("Valuta Days");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                         ExportFileList.Add(Line_L);
                 end;
 
@@ -158,7 +160,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     if OUTINVOICHeaderExtension_LT.Get(TempOUTINVOICHeader_GTT."No.") then begin
                         RecRef_LTR.GetTable(OUTINVOICHeaderExtension_LT);
                         LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICHeaderExtension_LT);
-                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderExtension_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderExtension_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                             ExportFileList.Add(Line_L);
                     end;
 
@@ -174,7 +176,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             DialogMgt_LC.OpenDialog(OUTINVOICLine_LT.Count(), ExportingToFileTxt);
                         repeat
                             RecRef_LTR.GetTable(OUTINVOICLine_LT);
-                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                                 ExportFileList.Add(Line_L);
                             if not HideDialog_G then
                                 DialogMgt_LC.UpdateDialog(0);
@@ -190,7 +192,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 if not IsHandled then begin
                     RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVOICHeader_GTT);
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                         ExportFileList.Add(Line_L);
                 end;
 

@@ -2291,6 +2291,13 @@ codeunit 5079459 "BET FN EDI Mgt"
             EDISeasonConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
     end;
 
+    procedure IsConvertCharacters(FileEncoding: Enum "BET FN EDI File Encoding"): Boolean
+    begin
+        if FileEncoding in [FileEncoding::"UTF-8", FileEncoding::"UTF-16"] then
+            exit(false);
+        exit(true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetLastFieldNo(RecRef_LTR: RecordRef; var LastFieldNo: Integer; var IsHandled: Boolean)
     begin

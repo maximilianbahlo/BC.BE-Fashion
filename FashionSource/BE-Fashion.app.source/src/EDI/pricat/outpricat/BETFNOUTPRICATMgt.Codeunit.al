@@ -67,6 +67,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         ErrorResponse: Text[250];
         StartTime: Time;
         IsHandled: Boolean;
+        ConvertChars: Boolean;
     begin
         if TempOUTPRICATHeaderTemp_GTT.IsEmpty() then
             exit;
@@ -78,6 +79,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         ConstSeparator_L := EDISetup_LT.Separator;
         StartTime := Time();
+        ConvertChars := EDIMgt_LC.IsConvertCharacters(EDISetup_LT.ExportFileEncoding);
 
         TempOUTPRICATHeaderTemp_GTT.Reset();
         TempOUTPRICATHeaderTemp_GTT.SetCurrentKey("ID Receiver");
@@ -143,7 +145,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 if not IsHandled then begin
                     RecRef_LTR.GetTable(TempOUTPRICATHeaderTemp_GTT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTPRICATHeaderTemp_GTT); //statt: OUTPRICATHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTPRICATHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTPRICATHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", ConvertChars) then
                         ExportFileList.Add(Line_L);
                 end;
 
@@ -159,7 +161,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             DialogMgt_LC.OpenDialog(OUTPRICATLine_LT.Count(), ExportingToFileTxt);
                         repeat
                             RecRef_LTR.GetTable(OUTPRICATLine_LT);
-                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTPRICATLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTPRICATLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                                 ExportFileList.Add(Line_L);
                             if not HideDialog_G then
                                 DialogMgt_LC.UpdateDialog(0);

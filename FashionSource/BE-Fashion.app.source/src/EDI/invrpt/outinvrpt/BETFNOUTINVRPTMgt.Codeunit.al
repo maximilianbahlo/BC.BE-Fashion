@@ -59,6 +59,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         Line_L: Text;
         ErrorResponse: Text[250];
         StartTime: Time;
+        ConvertChars: Boolean;
     begin
         IsHandled := false;
         OnBeforeExportGlobalTempRecToFile(SummarizedExport_P, TempOUTINVRPTHeaderTemp_GTT, HideDialog_G, IsHandled);
@@ -72,6 +73,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
             ConstSeparator_L := EDISetup_LT.Separator;
             StartTime := Time();
+            ConvertChars := EDIMgt_LC.IsConvertCharacters(EDISetup_LT.ExportFileEncoding);
 
             TempOUTINVRPTHeaderTemp_GTT.Reset();
             TempOUTINVRPTHeaderTemp_GTT.SetCurrentKey("ID Receiver");
@@ -132,14 +134,14 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(TempOUTINVRPTHeaderTemp_GTT);
                     LastFieldNo_L := TempOUTINVRPTHeaderTemp_GTT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVRPTHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVRPTHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", ConvertChars) then
                         ExportFileList.Add(Line_L);
 
 
                     // Kopfsatz des Beleges
                     RecRef_LTR.GetTable(TempOUTINVRPTHeaderTemp_GTT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVRPTHeaderTemp_GTT);
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVRPTHeaderTemp_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVRPTHeaderTemp_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                         ExportFileList.Add(Line_L);
 
                     // Positionsdaten
@@ -151,7 +153,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                             DialogMgt_LC.OpenDialog(OUTINVRPTLine_LT.Count(), ExportingToFileTxt);
                         repeat
                             RecRef_LTR.GetTable(OUTINVRPTLine_LT);
-                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVRPTLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVRPTLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                                 ExportFileList.Add(Line_L);
                             if not HideDialog_G then
                                 DialogMgt_LC.UpdateDialog(0);

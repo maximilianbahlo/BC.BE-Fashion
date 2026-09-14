@@ -62,6 +62,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         Line_L: Text;
         ErrorResponse: Text[250];
         StartTime: Time;
+        ConvertChars: Boolean;
     begin
         if TempOUTDESADVHeader_GTT.IsEmpty() then
             exit;
@@ -71,6 +72,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         StartTime := Time();
+        ConvertChars := EDIMgt_LC.IsConvertCharacters(EDISetup_LT.ExportFileEncoding);
 
         TempOUTDESADVHeader_GTT.Reset();
         TempOUTDESADVHeader_GTT.SetCurrentKey("ID Receiver");
@@ -129,7 +131,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 // Datei Kopfsatz
                 RecRef_LTR.GetTable(TempOUTDESADVHeader_GTT);
                 LastFieldNo_L := TempOUTDESADVHeader_GTT.FieldNo("ID Sender");
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTDESADVHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTDESADVHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", ConvertChars) then
                     ExportFileList.Add(Line_L);
 
                 // OUT VERPAC
@@ -141,7 +143,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                         DialogMgt_LC.OpenDialog(OUTDESADVLine_LT.Count(), ExportingToFileTxt);
                     repeat
                         RecRef_LTR.GetTable(VERPACLine_LT);
-                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, VERPACLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, VERPACLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                             ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
@@ -160,7 +162,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                                     DialogMgt_LC.OpenDialog(OUTDESADVLine_LT.Count(), ExportingToFileTxt);
                                 repeat
                                     RecRef_LTR.GetTable(OUTDESADVLine_LT);
-                                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                                         ExportFileList.Add(Line_L);
                                     if not HideDialog_G then
                                         DialogMgt_LC.UpdateDialog(0);
@@ -189,7 +191,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                             DialogMgt_LC.OpenDialog(OUTDESADVLine_LT.Count(), ExportingToFileTxt);
                         repeat
                             RecRef_LTR.GetTable(OUTDESADVLine_LT);
-                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                                 ExportFileList.Add(Line_L);
                             if not HideDialog_G then
                                 DialogMgt_LC.UpdateDialog(0);

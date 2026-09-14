@@ -57,6 +57,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         Line_L: Text;
         ErrorResponse: Text[250];
         StartTime: Time;
+        ConvertChars: Boolean;
     begin
         if TempOUTORDRSPHeader_GTT.IsEmpty() then
             exit;
@@ -66,6 +67,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         StartTime := Time();
+        ConvertChars := EDIMgt_LC.IsConvertCharacters(EDISetup_LT.ExportFileEncoding);
 
         TempOUTORDRSPHeader_GTT.Reset();
         TempOUTORDRSPHeader_GTT.SetCurrentKey("ID Receiver");
@@ -127,7 +129,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                 // Datei Kopfsatz
                 RecRef_LTR.GetTable(TempOUTORDRSPHeader_GTT);
                 LastFieldNo_L := TempOUTORDRSPHeader_GTT.FieldNo("ID Sender");
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDRSPHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDRSPHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", ConvertChars) then
                     ExportFileList.Add(Line_L);
 
                 // Positionsdaten
@@ -139,7 +141,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                         DialogMgt_LC.OpenDialog(OUTORDRSPLine_LT.Count(), ExportingToFileTxt);
                     repeat
                         RecRef_LTR.GetTable(OUTORDRSPLine_LT);
-                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDRSPLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDRSPLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, ConvertChars) then
                             ExportFileList.Add(Line_L);
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
