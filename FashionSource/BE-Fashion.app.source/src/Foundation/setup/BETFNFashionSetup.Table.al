@@ -1516,6 +1516,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Disable Invoice Correction with Orders';
             ToolTip = 'Specifies whether invoice corrections will be done with BC standard functionality to reset orders or if only the posted invoices will be corrected.';
         }
+        field(58; "Disable Cr. Memo with Orders"; Boolean)
+        {
+            Caption = 'Disable Credit Memo with Orders';
+            ToolTip = 'Specifies whether return postings with credit memos will be done with BC standard functionality to reset orders or the update will be skipped.';
+        }
     }
 
     keys

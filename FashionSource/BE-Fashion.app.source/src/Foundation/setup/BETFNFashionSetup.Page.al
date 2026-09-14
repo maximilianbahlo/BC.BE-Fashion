@@ -290,6 +290,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Disable Inv. Corr. with Orders"; Rec."Disable Inv. Corr. with Orders")
                 {
                 }
+                field("Disable Cr. Memo with Orders"; Rec."Disable Cr. Memo with Orders")
+                {
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';
