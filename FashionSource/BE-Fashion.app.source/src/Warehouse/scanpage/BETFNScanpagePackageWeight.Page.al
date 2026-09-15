@@ -45,16 +45,22 @@ page 5407511 "BET FN Scanpage Package Weight"
                         begin
                             case ExpectedInput_G of
                                 ExpectedInput_G::Package:
-                                    if PackageHeader_GT.Get(CopyStr(Input_G, 1, 20)) then begin
-                                        WhsShipHeader_LT.Get(PackageHeader_GT."Shipment No.");
-                                        WarehouseShipmentHeader_GT := WhsShipHeader_LT;
-                                        LogisticMgt_LC.GetCustNoForWhsShip(WhsShipHeader_LT, CustNo_G, CustFromCompany_G);
-                                        Clear(Customer_GT);
-                                        Customer_GT.ChangeCompany(CustFromCompany_G);
-                                        if Customer_GT.Get(CustNo_G) then;
-                                        ExpectedInput_G := ExpectedInput_G::Weight;
-                                        LastPackageNo_G := PackageHeader_GT."No.";
+                                    begin
+                                        IsHandled := false;
+                                        OnValidateInputPackageNoOnBeforeGetPackageHeader(Input_G, IsHandled);
+                                        if not IsHandled then
+                                            if PackageHeader_GT.Get(CopyStr(Input_G, 1, 20)) then begin
+                                                WhsShipHeader_LT.Get(PackageHeader_GT."Shipment No.");
+                                                WarehouseShipmentHeader_GT := WhsShipHeader_LT;
+                                                LogisticMgt_LC.GetCustNoForWhsShip(WhsShipHeader_LT, CustNo_G, CustFromCompany_G);
+                                                Clear(Customer_GT);
+                                                Customer_GT.ChangeCompany(CustFromCompany_G);
+                                                if Customer_GT.Get(CustNo_G) then;
+                                                ExpectedInput_G := ExpectedInput_G::Weight;
+                                                LastPackageNo_G := PackageHeader_GT."No.";
+                                            end;
                                     end;
+
                                 // else
                                 //     if not IsServiceTier then
                                 //         Beep(2000, 1000);
@@ -230,6 +236,11 @@ page 5407511 "BET FN Scanpage Package Weight"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateInputWeightBeforePrintPackageContentLine(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateInputPackageNoOnBeforeGetPackageHeader(var Input_G: Text[30]; var IsHandled: Boolean)
     begin
     end;
 
