@@ -12,7 +12,6 @@ permissionset 5079281 "Foundation - View"
         tabledata "BET FN Advanced Text Mgt Hdr" = R,
         tabledata "BET FN Advanced Text Mgt Ln" = R,
         tabledata "BET FN Advanced Text Mgt Tab" = R,
-        tabledata "BET FN Barcode Key EAN" = R,
         tabledata "BET FN Control Line" = R,
         tabledata "BET FN Control Line Co Setup" = R,
         tabledata "BET FN Document Footer Setup" = R,

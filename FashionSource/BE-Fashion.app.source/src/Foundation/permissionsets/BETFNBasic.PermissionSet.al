@@ -40,7 +40,6 @@ permissionset 5079201 "BET FN Basic"
         tabledata "BET FN Attachment Type" = RIMD,
         tabledata "BET FN Availability Date Buf" = RIMD,
         tabledata "BET FN Availability Matrix Ln" = RIMD,
-        tabledata "BET FN Barcode Key EAN" = RIMD,
         tabledata "BET FN BE Warehouse Cue" = RIMD,
         tabledata "BET FN BI Test Tool Parameter" = RIMD,
         tabledata "BET FN BI Test Tool Results" = RIMD,

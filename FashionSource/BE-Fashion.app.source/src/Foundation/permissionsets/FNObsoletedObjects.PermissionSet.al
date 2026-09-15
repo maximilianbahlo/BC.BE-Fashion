@@ -22,6 +22,7 @@ permissionset 5138665 "FN Obsoleted Objects"
         tabledata "BET FN Standard Unit Cost" =,
         tabledata "BET FN Temporary Dim Mgt Buf" =,
         tabledata "BET FN Transfer Order Stats" =,
-        tabledata "BET FN Transport Medium" =;
+        tabledata "BET FN Transport Medium" =,
+        tabledata "BET FN Barcode Key EAN" =;
 #pragma warning restore AL0432
 }

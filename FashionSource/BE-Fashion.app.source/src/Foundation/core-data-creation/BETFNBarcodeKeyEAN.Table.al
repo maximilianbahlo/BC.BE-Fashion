@@ -9,6 +9,9 @@ table 5079345 "BET FN Barcode Key EAN"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#49681: Pending removal - This table is no longer needed.';
+    ObsoleteTag = '28.4';
 
     fields
     {
