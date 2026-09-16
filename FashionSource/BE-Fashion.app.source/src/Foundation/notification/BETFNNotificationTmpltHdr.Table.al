@@ -207,7 +207,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         BETFNNotificationTmpltHdr: Record "BET FN Notification Tmplt Hdr";
         BETFNNotifTempRcptAssgd: Record "BET FN Notif Temp Rcpt Assgd";
         CommentLine_LT: Record "Comment Line";
-        EmailAccount: Record "Email Account";
+        TempEmailAccount: Record "Email Account" temporary;
         SenderUserSetup_LT: Record "User Setup";
         UserSetup_LT: Record "User Setup";
         Email: Codeunit Email;
@@ -293,8 +293,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
             // Send E-Mail
             if MailBodyCreated and ((Recipients.Count() > 0) or (CCRecipients.Count() > 0)) then begin
                 EmailMessage.Create(Recipients, Subject, EmailBody, true, CCRecipients, BCCRecipients);
-                EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
-                Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
+                EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, TempEmailAccount);
+                Email.Send(EmailMessage, TempEmailAccount."Account Id", TempEmailAccount.Connector)
             end;
         end;
     end;

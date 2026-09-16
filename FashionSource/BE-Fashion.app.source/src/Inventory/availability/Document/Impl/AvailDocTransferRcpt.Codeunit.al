@@ -261,18 +261,18 @@ codeunit 5232654 "Avail Doc Transfer Rcpt" implements "I Availability Document C
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         TransferHeader: Record "Transfer Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Transfer Order";
 
-        TransferHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        TransferHeader.Get(AvailabilityDocumentAssigned."Document No.");
+        TransferHeader.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
+        TransferHeader.Get(TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, TransferHeader))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, TransferHeader))
         else
             Page.Run(PageID, TransferHeader);
     end;

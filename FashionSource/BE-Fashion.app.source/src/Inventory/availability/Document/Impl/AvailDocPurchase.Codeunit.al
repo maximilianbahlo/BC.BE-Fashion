@@ -273,18 +273,18 @@ codeunit 5232635 "Avail Doc Purchase" implements "I Availability Document Calcul
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         PurchaseHeader: Record "Purchase Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Purchase Order";
 
-        PurchaseHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
+        PurchaseHeader.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
+        PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, PurchaseHeader))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, PurchaseHeader))
         else
             Page.Run(PageID, PurchaseHeader);
     end;

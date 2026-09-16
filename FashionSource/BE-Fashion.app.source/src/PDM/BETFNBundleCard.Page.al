@@ -1567,7 +1567,7 @@ page 5079217 "BET FN Bundle Card"
 
     procedure EnablePlanningControls()
     var
-        PlanningParameters: Record "Planning Parameters";
+        TempPlanningParameters: Record "Planning Parameters" temporary;
         PlanningGetParameters: Codeunit "Planning-Get Parameters";
         DampenerPeriodEnabled: Boolean;
         DampenerQtyEnabled: Boolean;
@@ -1585,24 +1585,24 @@ page 5079217 "BET FN Bundle Card"
         SafetyStockQtyEnabled: Boolean;
         TimeBucketEnabled: Boolean;
     begin
-        PlanningParameters."Reordering Policy" := Rec."Reordering Policy";
-        PlanningParameters."Include Inventory" := Rec."Include Inventory";
-        PlanningParameters."Time Bucket Enabled" := TimeBucketEnabled;
-        PlanningParameters."Safety Lead Time Enabled" := SafetyLeadTimeEnabled;
-        PlanningParameters."Safety Stock Qty Enabled" := SafetyStockQtyEnabled;
-        PlanningParameters."Reorder Point Enabled" := ReorderPointEnabled;
-        PlanningParameters."Reorder Quantity Enabled" := ReorderQtyEnabled;
-        PlanningParameters."Maximum Inventory Enabled" := MaximumInventoryEnabled;
-        PlanningParameters."Minimum Order Qty Enabled" := MinimumOrderQtyEnabled;
-        PlanningParameters."Maximum Order Qty Enabled" := MaximumOrderQtyEnabled;
-        PlanningParameters."Order Multiple Enabled" := OrderMultipleEnabled;
-        PlanningParameters."Include Inventory Enabled" := IncludeInventoryEnabled;
-        PlanningParameters."Rescheduling Period Enabled" := ReschedulingPeriodEnabled;
-        PlanningParameters."Lot Accum. Period Enabled" := LotAccumulationPeriodEnabled;
-        PlanningParameters."Dampener Period Enabled" := DampenerPeriodEnabled;
-        PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
-        PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
-        PlanningGetParameters.SetPlanningParameters(PlanningParameters);
+        TempPlanningParameters."Reordering Policy" := Rec."Reordering Policy";
+        TempPlanningParameters."Include Inventory" := Rec."Include Inventory";
+        TempPlanningParameters."Time Bucket Enabled" := TimeBucketEnabled;
+        TempPlanningParameters."Safety Lead Time Enabled" := SafetyLeadTimeEnabled;
+        TempPlanningParameters."Safety Stock Qty Enabled" := SafetyStockQtyEnabled;
+        TempPlanningParameters."Reorder Point Enabled" := ReorderPointEnabled;
+        TempPlanningParameters."Reorder Quantity Enabled" := ReorderQtyEnabled;
+        TempPlanningParameters."Maximum Inventory Enabled" := MaximumInventoryEnabled;
+        TempPlanningParameters."Minimum Order Qty Enabled" := MinimumOrderQtyEnabled;
+        TempPlanningParameters."Maximum Order Qty Enabled" := MaximumOrderQtyEnabled;
+        TempPlanningParameters."Order Multiple Enabled" := OrderMultipleEnabled;
+        TempPlanningParameters."Include Inventory Enabled" := IncludeInventoryEnabled;
+        TempPlanningParameters."Rescheduling Period Enabled" := ReschedulingPeriodEnabled;
+        TempPlanningParameters."Lot Accum. Period Enabled" := LotAccumulationPeriodEnabled;
+        TempPlanningParameters."Dampener Period Enabled" := DampenerPeriodEnabled;
+        TempPlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
+        TempPlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
+        PlanningGetParameters.SetPlanningParameters(TempPlanningParameters);
 
         this.SafetyLeadTimeEnable := SafetyLeadTimeEnabled;
         this.SafetyStockQtyEnable := SafetyStockQtyEnabled;

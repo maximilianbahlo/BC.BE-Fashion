@@ -38,16 +38,16 @@ codeunit 5232657 "Avail Doc Assemb Item" implements "I Availability Document Cal
         exit(LocationDictionary);
     end;
 
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                 var NextEntryNo: Integer;
                                 SalesLine: Record "Sales Line";
@@ -264,18 +264,18 @@ codeunit 5232657 "Avail Doc Assemb Item" implements "I Availability Document Cal
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         AssemblyHeader: Record "Assembly Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Assembly Order";
 
-        AssemblyHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
+        AssemblyHeader.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
+        AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, AssemblyHeader))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, AssemblyHeader))
         else
             Page.Run(PageID, AssemblyHeader);
     end;

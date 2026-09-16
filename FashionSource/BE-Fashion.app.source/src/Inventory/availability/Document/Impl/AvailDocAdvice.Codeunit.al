@@ -274,18 +274,18 @@ codeunit 5232639 "Avail Doc Advice" implements "I Availability Document Calculat
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         BETFNAdviceHeader: Record "BET FN Advice Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"BET FN Advice";
 
-        BETFNAdviceHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        BETFNAdviceHeader.Get(AvailabilityDocumentAssigned."Document No.");
+        BETFNAdviceHeader.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
+        BETFNAdviceHeader.Get(TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, BETFNAdviceHeader))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, BETFNAdviceHeader))
         else
             Page.Run(PageID, BETFNAdviceHeader);
     end;

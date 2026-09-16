@@ -931,7 +931,7 @@ table 5407831 "BET FN Purchase Component Line"
     var
         Item: Record Item;
         ItemTrackingCode: Record "Item Tracking Code";
-        ItemTrackingSetup: Record "Item Tracking Setup";
+        TempItemTrackingSetup: Record "Item Tracking Setup" temporary;
         ItemTrackingManagement: Codeunit "Item Tracking Management";
     begin
         if not IsExtendedComponentProvidingLogicEnabled() then
@@ -950,9 +950,9 @@ table 5407831 "BET FN Purchase Component Line"
             ItemTrackingCode,
             Enum::"Item Ledger Entry Type"::"Negative Adjmt.",
             false,
-            ItemTrackingSetup);
+            TempItemTrackingSetup);
 
-        exit(ItemTrackingSetup."Lot No. Required" or ItemTrackingSetup."Lot No. Info Required");
+        exit(TempItemTrackingSetup."Lot No. Required" or TempItemTrackingSetup."Lot No. Info Required");
     end;
 
     procedure IsExtendedComponentProvidingLogicEnabled(): Boolean

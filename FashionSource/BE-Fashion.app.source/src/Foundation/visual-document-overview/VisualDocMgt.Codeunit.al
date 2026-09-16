@@ -44,14 +44,14 @@ codeunit 5407623 "Visual Doc. Mgt."
 
     internal procedure ShowVisualDocOverview(SourceType: Integer; SourceSubType: Integer; SourceNo: Code[20]; VisualDocSortingBy: Enum BeTerna.Fashion.Foundation.VisualDocOverview."Visual Doc. Sorting By")
     var
-        VisualDocBuffer: Record "Visual Doc. Buffer";
+        TempVisualDocBuffer: Record "Visual Doc. Buffer" temporary;
         VisualDocOverviewPage: Page "Visual Doc. Overview";
     begin
-        GetVisualDocBufferBySource(SourceType, SourceSubType, SourceNo, VisualDocBuffer, VisualDocSortingBy);
+        GetVisualDocBufferBySource(SourceType, SourceSubType, SourceNo, TempVisualDocBuffer, VisualDocSortingBy);
 
         Clear(VisualDocOverviewPage);
         VisualDocOverviewPage.SetSortingBy(VisualDocSortingBy);
-        VisualDocOverviewPage.FillBuffer(VisualDocBuffer);
+        VisualDocOverviewPage.FillBuffer(TempVisualDocBuffer);
         VisualDocOverviewPage.Run();
     end;
 

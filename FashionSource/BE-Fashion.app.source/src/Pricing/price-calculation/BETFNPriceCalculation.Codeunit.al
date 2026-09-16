@@ -390,7 +390,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         ShowAll: Boolean) FoundLines: Boolean
     var
         PriceListLine: Record "Price List Line";
-        PriceSource: Record "Price Source";
+        TempPriceSource: Record "Price Source" temporary;
         PriceAssetList: Codeunit "Price Asset List";
         PriceSourceList: Codeunit "Price Source List";
         CurrLevel: Integer;
@@ -408,14 +408,14 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         PriceSourceList.GetMinMaxLevel(Level);
         for CurrLevel := Level[2] downto Level[1] do
             if not FoundLines then
-                if PriceSourceList.First(PriceSource, CurrLevel) then
+                if PriceSourceList.First(TempPriceSource, CurrLevel) then
                     repeat
-                        if PriceSource.IsForAmountType(AmountType) then begin
+                        if TempPriceSource.IsForAmountType(AmountType) then begin
                             FoundLines :=
-                                FoundLines or CopyLinesBySource(PriceListLine, PriceSource, PriceAssetList, TempPriceListLine);
+                                FoundLines or CopyLinesBySource(PriceListLine, TempPriceSource, PriceAssetList, TempPriceListLine);
                             PriceCalculationBufferMgt.RestoreFilters(PriceListLine);
                         end;
-                    until not PriceSourceList.Next(PriceSource);
+                    until not PriceSourceList.Next(TempPriceSource);
 
         exit(not TempPriceListLine.IsEmpty());
     end;
@@ -434,18 +434,18 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         var PriceAssetList: Codeunit "Price Asset List";
         var TempPriceListLine: Record "Price List Line" temporary) FoundLines: Boolean
     var
-        PriceAsset: Record "Price Asset";
+        TempPriceAsset: Record "Price Asset" temporary;
         CurrLevel: Integer;
         Level: array[2] of Integer;
     begin
         PriceAssetList.GetMinMaxLevel(Level);
         for CurrLevel := Level[2] downto Level[1] do
             if not FoundLines then
-                if PriceAssetList.First(PriceAsset, CurrLevel) then
+                if PriceAssetList.First(TempPriceAsset, CurrLevel) then
                     repeat
                         FoundLines :=
-                            FoundLines or CopyLinesBySource(PriceListLine, PriceSource, PriceAsset, TempPriceListLine);
-                    until not PriceAssetList.Next(PriceAsset);
+                            FoundLines or CopyLinesBySource(PriceListLine, PriceSource, TempPriceAsset, TempPriceListLine);
+                    until not PriceAssetList.Next(TempPriceAsset);
     end;
 
     /// <summary>

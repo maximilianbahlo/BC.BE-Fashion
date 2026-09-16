@@ -105,7 +105,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         ItemReference: Record "Item Reference";
         BETFNMaterial: Record "BET FN Material";
-        BETFNMobileItemInfo: Record "BET FN Mobile Item Info";
+        TempBETFNMobileItemInfo: Record "BET FN Mobile Item Info" temporary;
         BETFNSeason: Record "BET FN Season";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         Item: Record Item;
@@ -126,84 +126,84 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
                 EANCode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(EANCode));
         end;
 
-        BETFNMobileItemInfo.Init();
-        BETFNMobileItemInfo."EAN Code" := EANCode;
-        BETFNMobileItemInfo."Item No." := ItemVariant."Item No.";
-        BETFNMobileItemInfo."Item No. 2" := Item."No. 2";
-        BETFNMobileItemInfo."Variant Code" := ItemVariant.Code;
+        TempBETFNMobileItemInfo.Init();
+        TempBETFNMobileItemInfo."EAN Code" := EANCode;
+        TempBETFNMobileItemInfo."Item No." := ItemVariant."Item No.";
+        TempBETFNMobileItemInfo."Item No. 2" := Item."No. 2";
+        TempBETFNMobileItemInfo."Variant Code" := ItemVariant.Code;
 
         if (ItemVariant.Description <> '') or (ItemVariant."Description 2" <> '') then begin
-            BETFNMobileItemInfo."Item Description" := ItemVariant.Description;
-            BETFNMobileItemInfo."Item Description 2" := ItemVariant."Description 2";
+            TempBETFNMobileItemInfo."Item Description" := ItemVariant.Description;
+            TempBETFNMobileItemInfo."Item Description 2" := ItemVariant."Description 2";
         end else begin
-            BETFNMobileItemInfo."Item Description" := Item.Description;
-            BETFNMobileItemInfo."Item Description 2" := Item."Description 2";
+            TempBETFNMobileItemInfo."Item Description" := Item.Description;
+            TempBETFNMobileItemInfo."Item Description 2" := Item."Description 2";
         end;
 
-        BETFNMobileItemInfo."Colour Code" := BETFNColoursAssigned."Colour Code";
-        BETFNMobileItemInfo."Colour Description" := CopyStr(BETFNColoursAssigned."Colour Code" + ' ' + BETFNColoursAssigned."Colour Description", 1, 250);
-        BETFNMobileItemInfo."Size Run Code" := ItemVariant."BET FN Size Run";
-        BETFNMobileItemInfo."Size Run Description" := CopyStr(ItemVariant."BET FN Size Run" + ' ' + BETFNSizeRunsAssigned.Description, 1, 250);
-        BETFNMobileItemInfo."Size Code" := ItemVariant."BET FN Size";
+        TempBETFNMobileItemInfo."Colour Code" := BETFNColoursAssigned."Colour Code";
+        TempBETFNMobileItemInfo."Colour Description" := CopyStr(BETFNColoursAssigned."Colour Code" + ' ' + BETFNColoursAssigned."Colour Description", 1, 250);
+        TempBETFNMobileItemInfo."Size Run Code" := ItemVariant."BET FN Size Run";
+        TempBETFNMobileItemInfo."Size Run Description" := CopyStr(ItemVariant."BET FN Size Run" + ' ' + BETFNSizeRunsAssigned.Description, 1, 250);
+        TempBETFNMobileItemInfo."Size Code" := ItemVariant."BET FN Size";
 
-        OnBeforeGetMaterial(BETFNMobileItemInfo, Item, IsHandled);
+        OnBeforeGetMaterial(TempBETFNMobileItemInfo, Item, IsHandled);
         if not IsHandled then
             if Item."BET FN Main Material" <> '' then begin
                 BETFNMaterial.Get(Item."BET FN Main Material");
-                BETFNMobileItemInfo."Material Code" := BETFNMaterial.Code;
-                BETFNMobileItemInfo."Material Description" := CopyStr(BETFNMaterial.Code + ' ' + BETFNMaterial.Description, 1, 100);
+                TempBETFNMobileItemInfo."Material Code" := BETFNMaterial.Code;
+                TempBETFNMobileItemInfo."Material Description" := CopyStr(BETFNMaterial.Code + ' ' + BETFNMaterial.Description, 1, 100);
             end;
 
-        BETFNMobileItemInfo."Brand Code" := Item."BET FN Brand";
+        TempBETFNMobileItemInfo."Brand Code" := Item."BET FN Brand";
 
         Item.CalcFields("BET FN Brand Description", "BET FN Division Description", "BET FN Main Waregroup Desc", "BET FN Item Category Desc",
         "BET FN FDim1 Description", "BET FN FDim2 Description", "BET FN FDim3 Description", "BET FN FDim4 Description", "BET FN FDim5 Description",
         "BET FN FDim6 Description", "BET FN FDim7 Description", "BET FN FDim8 Description", "BET FN FDim9 Description", "BET FN FDim10 Description");
 
-        BETFNMobileItemInfo."Brand Description" := CopyStr(Item."BET FN Brand" + ' ' + Item."BET FN Brand Description", 1, 100);
+        TempBETFNMobileItemInfo."Brand Description" := CopyStr(Item."BET FN Brand" + ' ' + Item."BET FN Brand Description", 1, 100);
 
-        BETFNMobileItemInfo."Division Code" := Item."BET FN Division";
-        BETFNMobileItemInfo."Division Description" := CopyStr(Item."BET FN Division" + ' ' + Item."BET FN Division Description", 1, 100);
-        BETFNMobileItemInfo."Main Waregroup Code" := Item."BET FN Main Waregroup";
-        BETFNMobileItemInfo."Main Waregroup Description" := CopyStr(Item."BET FN Main Waregroup" + ' ' + Item."BET FN Main Waregroup Desc", 1, 100);
-        BETFNMobileItemInfo."Item Category Code" := CopyStr(Item."Item Category Code", 1, 10);
-        BETFNMobileItemInfo."Item Category Description" := CopyStr(Item."Item Category Code" + ' ' + Item."BET FN Item Category Desc", 1, 100);
+        TempBETFNMobileItemInfo."Division Code" := Item."BET FN Division";
+        TempBETFNMobileItemInfo."Division Description" := CopyStr(Item."BET FN Division" + ' ' + Item."BET FN Division Description", 1, 100);
+        TempBETFNMobileItemInfo."Main Waregroup Code" := Item."BET FN Main Waregroup";
+        TempBETFNMobileItemInfo."Main Waregroup Description" := CopyStr(Item."BET FN Main Waregroup" + ' ' + Item."BET FN Main Waregroup Desc", 1, 100);
+        TempBETFNMobileItemInfo."Item Category Code" := CopyStr(Item."Item Category Code", 1, 10);
+        TempBETFNMobileItemInfo."Item Category Description" := CopyStr(Item."Item Category Code" + ' ' + Item."BET FN Item Category Desc", 1, 100);
 
         if Item."BET FN Season" <> '' then begin
             BETFNSeason.Get(Item."BET FN Season");
-            BETFNMobileItemInfo."Season Code" := Item."BET FN Season";
-            BETFNMobileItemInfo."Season Description" := CopyStr(Item."BET FN Season" + ' ' + BETFNSeason.Description, 1, 10);
+            TempBETFNMobileItemInfo."Season Code" := Item."BET FN Season";
+            TempBETFNMobileItemInfo."Season Description" := CopyStr(Item."BET FN Season" + ' ' + BETFNSeason.Description, 1, 10);
         end;
 
-        BETFNMobileItemInfo."Location Code" := LocationCode;
+        TempBETFNMobileItemInfo."Location Code" := LocationCode;
 
-        BETFNMobileItemInfo.FDim1 := Item."BET FN FDim1";
-        BETFNMobileItemInfo."FDim1 Description" := CopyStr(Item."BET FN FDim1" + ' ' + Item."BET FN FDim1 Description", 1, 100);
-        BETFNMobileItemInfo.FDim2 := Item."BET FN FDim2";
-        BETFNMobileItemInfo."FDim2 Description" := CopyStr(Item."BET FN FDim2" + ' ' + Item."BET FN FDim2 Description", 1, 100);
-        BETFNMobileItemInfo.FDim3 := Item."BET FN FDim3";
-        BETFNMobileItemInfo."FDim3 Description" := CopyStr(Item."BET FN FDim3" + ' ' + Item."BET FN FDim3 Description", 1, 100);
-        BETFNMobileItemInfo.FDim4 := Item."BET FN FDim4";
-        BETFNMobileItemInfo."FDim4 Description" := CopyStr(Item."BET FN FDim4" + ' ' + Item."BET FN FDim4 Description", 1, 100);
-        BETFNMobileItemInfo.FDim5 := Item."BET FN FDim5";
-        BETFNMobileItemInfo."FDim5 Description" := CopyStr(Item."BET FN FDim5" + ' ' + Item."BET FN FDim5 Description", 1, 100);
-        BETFNMobileItemInfo.FDim6 := Item."BET FN FDim6";
-        BETFNMobileItemInfo."FDim6 Description" := CopyStr(Item."BET FN FDim6" + ' ' + Item."BET FN FDim6 Description", 1, 100);
-        BETFNMobileItemInfo.FDim7 := Item."BET FN FDim7";
-        BETFNMobileItemInfo."FDim7 Description" := CopyStr(Item."BET FN FDim7" + ' ' + Item."BET FN FDim7 Description", 1, 100);
-        BETFNMobileItemInfo.FDim8 := Item."BET FN FDim8";
-        BETFNMobileItemInfo."FDim8 Description" := CopyStr(Item."BET FN FDim8" + ' ' + Item."BET FN FDim8 Description", 1, 100);
-        BETFNMobileItemInfo.FDim9 := Item."BET FN FDim9";
-        BETFNMobileItemInfo."FDim9 Description" := CopyStr(Item."BET FN FDim9" + ' ' + Item."BET FN FDim9 Description", 1, 100);
-        BETFNMobileItemInfo.FDim10 := Item."BET FN FDim10";
-        BETFNMobileItemInfo."FDim10 Description" := CopyStr(Item."BET FN FDim10" + ' ' + Item."BET FN FDim10 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim1 := Item."BET FN FDim1";
+        TempBETFNMobileItemInfo."FDim1 Description" := CopyStr(Item."BET FN FDim1" + ' ' + Item."BET FN FDim1 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim2 := Item."BET FN FDim2";
+        TempBETFNMobileItemInfo."FDim2 Description" := CopyStr(Item."BET FN FDim2" + ' ' + Item."BET FN FDim2 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim3 := Item."BET FN FDim3";
+        TempBETFNMobileItemInfo."FDim3 Description" := CopyStr(Item."BET FN FDim3" + ' ' + Item."BET FN FDim3 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim4 := Item."BET FN FDim4";
+        TempBETFNMobileItemInfo."FDim4 Description" := CopyStr(Item."BET FN FDim4" + ' ' + Item."BET FN FDim4 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim5 := Item."BET FN FDim5";
+        TempBETFNMobileItemInfo."FDim5 Description" := CopyStr(Item."BET FN FDim5" + ' ' + Item."BET FN FDim5 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim6 := Item."BET FN FDim6";
+        TempBETFNMobileItemInfo."FDim6 Description" := CopyStr(Item."BET FN FDim6" + ' ' + Item."BET FN FDim6 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim7 := Item."BET FN FDim7";
+        TempBETFNMobileItemInfo."FDim7 Description" := CopyStr(Item."BET FN FDim7" + ' ' + Item."BET FN FDim7 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim8 := Item."BET FN FDim8";
+        TempBETFNMobileItemInfo."FDim8 Description" := CopyStr(Item."BET FN FDim8" + ' ' + Item."BET FN FDim8 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim9 := Item."BET FN FDim9";
+        TempBETFNMobileItemInfo."FDim9 Description" := CopyStr(Item."BET FN FDim9" + ' ' + Item."BET FN FDim9 Description", 1, 100);
+        TempBETFNMobileItemInfo.FDim10 := Item."BET FN FDim10";
+        TempBETFNMobileItemInfo."FDim10 Description" := CopyStr(Item."BET FN FDim10" + ' ' + Item."BET FN FDim10 Description", 1, 100);
 
-        BETFNMobileItemInfo."Unit Price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, BETFNMobileItemInfo."Item No.", ItemVariant."Code", BETFNMobileItemInfo."Location Code", '', WorkDate());
-        BETFNMobileItemInfo."Inventory on Store" := GetInventory(BETFNMobileItemInfo, ItemVariant);
-        BETFNMobileItemInfo.Insert();
+        TempBETFNMobileItemInfo."Unit Price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TempBETFNMobileItemInfo."Item No.", ItemVariant."Code", TempBETFNMobileItemInfo."Location Code", '', WorkDate());
+        TempBETFNMobileItemInfo."Inventory on Store" := GetInventory(TempBETFNMobileItemInfo, ItemVariant);
+        TempBETFNMobileItemInfo.Insert();
 
-        BETFNMobileItemInfo.Get(BETFNMobileItemInfo."EAN Code");
-        Page.Run(Page::"BET FN Mobile Item Info", BETFNMobileItemInfo);
+        TempBETFNMobileItemInfo.Get(TempBETFNMobileItemInfo."EAN Code");
+        Page.Run(Page::"BET FN Mobile Item Info", TempBETFNMobileItemInfo);
     end;
 
     /// <summary>

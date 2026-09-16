@@ -1190,7 +1190,7 @@ table 5407833 "BET FN Component Providing Ln"
     var
         Item: Record Item;
         ItemTrackingCode: Record "Item Tracking Code";
-        ItemTrackingSetup: Record "Item Tracking Setup";
+        TempItemTrackingSetup: Record "Item Tracking Setup" temporary;
         ItemTrackingManagement: Codeunit "Item Tracking Management";
     begin
         if not IsExtendedComponentProvidingLogicEnabled() then
@@ -1209,9 +1209,9 @@ table 5407833 "BET FN Component Providing Ln"
             ItemTrackingCode,
             Enum::"Item Ledger Entry Type"::Transfer,
             false,
-            ItemTrackingSetup);
+            TempItemTrackingSetup);
 
-        exit(ItemTrackingSetup."Lot No. Required" or ItemTrackingSetup."Lot No. Info Required");
+        exit(TempItemTrackingSetup."Lot No. Required" or TempItemTrackingSetup."Lot No. Info Required");
     end;
 
     local procedure GetItemTrackingSourceSubtype(): Integer

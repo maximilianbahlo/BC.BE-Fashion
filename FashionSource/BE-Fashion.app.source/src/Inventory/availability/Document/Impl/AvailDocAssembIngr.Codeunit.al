@@ -16,12 +16,12 @@ codeunit 5232658 "Avail Doc Assemb Ingr" implements "I Availability Document Cal
         AttachedToCompanyList: List of [Text];
         LocationCodeList: List of [Text];
 
-/// <summary>
-/// Calculates the location information dictionary for the given location code and company name.
-/// </summary>
-/// <param name="LocationCode"></param>
-/// <param name="CompanyName"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the location information dictionary for the given location code and company name.
+    /// </summary>
+    /// <param name="LocationCode"></param>
+    /// <param name="CompanyName"></param>
+    /// <returns></returns>
     procedure CalcLocationInformation(LocationCode: Code[10]; CompanyName: Text[30]): Dictionary of [Integer, List of [Text]]
     var
         Location: Record Location;
@@ -38,16 +38,16 @@ codeunit 5232658 "Avail Doc Assemb Ingr" implements "I Availability Document Cal
 
 
 #pragma warning disable AA0150
-/// <summary>
-/// Calculates the document date for the availability entry.
-/// </summary>
-/// <param name="AvailabilityEntry"></param>
-/// <param name="NextEntryNo"></param>
-/// <param name="SalesLine"></param>
-/// <param name="LocationInformationDictionary"></param>
-/// <param name="DateForOverduePositiveAdjustments"></param>
-/// <param name="PlanAvailabilityDate"></param>
-/// <returns></returns>
+    /// <summary>
+    /// Calculates the document date for the availability entry.
+    /// </summary>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="NextEntryNo"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="LocationInformationDictionary"></param>
+    /// <param name="DateForOverduePositiveAdjustments"></param>
+    /// <param name="PlanAvailabilityDate"></param>
+    /// <returns></returns>
     procedure CalcDocumentDate(var AvailabilityEntry: Record "Availability Entry";
                                var NextEntryNo: Integer;
                                SalesLine: Record "Sales Line";
@@ -223,17 +223,17 @@ codeunit 5232658 "Avail Doc Assemb Ingr" implements "I Availability Document Cal
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         AssemblyLine: Record "Assembly Line";
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
 
-        AssemblyLine.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
+        AssemblyLine.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
         AssemblyLine.SetRange("Document Type", AssemblyLine."Document Type"::Order);
-        AssemblyLine.SetRange("Document No.", AvailabilityDocumentAssigned."Document No.");
+        AssemblyLine.SetRange("Document No.", TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, Page::"Assembly Lines", AssemblyLine))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, Page::"Assembly Lines", AssemblyLine))
         else
             Page.Run(Page::"Assembly Lines", AssemblyLine);
     end;

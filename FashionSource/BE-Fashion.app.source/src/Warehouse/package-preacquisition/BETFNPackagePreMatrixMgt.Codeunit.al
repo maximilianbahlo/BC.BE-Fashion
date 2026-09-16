@@ -451,8 +451,8 @@
                                   var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; Sizes: array[10, 20] of Code[10]; FieldValue: Decimal; xFieldValue: Decimal;
                                   FieldNo: Integer)
     var
-        BETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix";
-        BETFNPackagePreacquMatrix3: Record "BET FN Package Preacqu. Matrix";
+        TempBETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix" temporary;
+        TempBETFNPackagePreacquMatrix3: Record "BET FN Package Preacqu. Matrix" temporary;
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
@@ -465,7 +465,7 @@
         if FieldValue <> xFieldValue then begin
             CheckBeforeValidateMatrixField(BETFNPackagePreacquMatrix, BETFNPackagePreacquHeader, BETFNSizeRunsTotal, Sizes, FieldValue, xFieldValue, FieldNo);
 
-            BETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
+            TempBETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
             case BETFNPackagePreacquMatrix."Line Type" of
                 BETFNPackagePreacquMatrix."Line Type"::"Quantity to Pack":
                     DiffQty := FieldValue - xFieldValue;
@@ -478,7 +478,7 @@
             // Gesamtmenge berechnen
             BETFNPackagePreacquMatrix."Total Quantity" += DiffQty;
             BETFNPackagePreacquMatrix.Modify();
-            BETFNPackagePreacquMatrix3 := BETFNPackagePreacquMatrix;
+            TempBETFNPackagePreacquMatrix3 := BETFNPackagePreacquMatrix;
 
             // Änderungen in temp. Tabellen festhalten
             BETFNSizeRunsTotal.Get(BETFNPackagePreacquMatrix."Size Run");
@@ -538,10 +538,10 @@
                 FRef.Value(DecBuffer + DiffQty);
                 RecRef.SetTable(BETFNPackagePreacquMatrix);
                 BETFNPackagePreacquMatrix."Total Quantity" += DiffQty;
-                if (BETFNPackagePreacquMatrix2."Total Quantity" = 0) and (BETFNPackagePreacquMatrix3."Total Quantity" <> 0) then
-                    BETFNPackagePreacquMatrix."No. of Packages" += BETFNPackagePreacquMatrix2."No. of Packages";
-                if (BETFNPackagePreacquMatrix2."Total Quantity" <> 0) and (BETFNPackagePreacquMatrix3."Total Quantity" = 0) then
-                    BETFNPackagePreacquMatrix."No. of Packages" -= BETFNPackagePreacquMatrix2."No. of Packages";
+                if (TempBETFNPackagePreacquMatrix2."Total Quantity" = 0) and (TempBETFNPackagePreacquMatrix3."Total Quantity" <> 0) then
+                    BETFNPackagePreacquMatrix."No. of Packages" += TempBETFNPackagePreacquMatrix2."No. of Packages";
+                if (TempBETFNPackagePreacquMatrix2."Total Quantity" <> 0) and (TempBETFNPackagePreacquMatrix3."Total Quantity" = 0) then
+                    BETFNPackagePreacquMatrix."No. of Packages" -= TempBETFNPackagePreacquMatrix2."No. of Packages";
                 BETFNPackagePreacquMatrix.Modify();
             end;
 
@@ -550,7 +550,7 @@
             RecRef.GetTable(BETFNPackagePreacquMatrix);
             if not Evaluate(DecBuffer, Format(RecRef.Field(FieldNo))) then
                 DecBuffer := 0;
-            if BETFNPackagePreacquMatrix2."Line Type" = BETFNPackagePreacquMatrix2."Line Type"::Package then
+            if TempBETFNPackagePreacquMatrix2."Line Type" = TempBETFNPackagePreacquMatrix2."Line Type"::Package then
                 DiffQty := -DiffQty;
             OutstQty := DecBuffer + DiffQty;
             FRef := RecRef.Field(FieldNo);
@@ -561,7 +561,7 @@
 
             BETFNPackagePreacquMatrix.Reset();
             BETFNPackagePreacquMatrix.SetCurrentKey(Sequence, "Line No.");
-            BETFNPackagePreacquMatrix.Get(BETFNPackagePreacquMatrix2."Line No.");
+            BETFNPackagePreacquMatrix.Get(TempBETFNPackagePreacquMatrix2."Line No.");
         end;
     end;
 
@@ -569,7 +569,7 @@
                                                    var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; Sizes: array[10, 20] of Code[10]; FieldValue: Decimal; xFieldValue: Decimal;
                                                    FieldNo: Integer)
     var
-        BETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix";
+        TempBETFNPackagePreacquMatrix: Record "BET FN Package Preacqu. Matrix" temporary;
         ItemVariant: Record "Item Variant";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         RecRef: RecordRef;
@@ -579,10 +579,10 @@
         OrderQtyErr: Label 'The quantity to be packed must not be larger than the order quantity.';
         OutstQtyErr: Label 'The remaining quantity must not be less than 0.';
     begin
-        BETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
+        TempBETFNPackagePreacquMatrix := BETFNPackagePreacquMatrix;
 
         // Prüfung ob Variante existiert
-        BETFNPurchaseLineFunctions.CheckItemVariantExists_FN(ItemVariant, BETFNPackagePreacquHeader."Item No.", BETFNPackagePreacquMatrix2."Size Run",
+        BETFNPurchaseLineFunctions.CheckItemVariantExists_FN(ItemVariant, BETFNPackagePreacquHeader."Item No.", TempBETFNPackagePreacquMatrix."Size Run",
                                                              Sizes[BETFNSizeRunsTotal."Size Run Group Sequence", FieldNo - 19], BETFNPackagePreacquMatrix.Colour, true);
 
         case BETFNPackagePreacquMatrix."Line Type" of
@@ -609,14 +609,14 @@
         RecRef.GetTable(BETFNPackagePreacquMatrix);
         if not Evaluate(DecBuffer, Format(RecRef.Field(FieldNo))) then
             DecBuffer := 0;
-        if BETFNPackagePreacquMatrix2."Line Type" = BETFNPackagePreacquMatrix2."Line Type"::Package then
+        if TempBETFNPackagePreacquMatrix."Line Type" = TempBETFNPackagePreacquMatrix."Line Type"::Package then
             DiffQty := -DiffQty;
         OutstQty := DecBuffer + DiffQty;
         if OutstQty < 0 then
             Error(OutstQtyErr);
 
-        BETFNPackagePreacquMatrix.Get(BETFNPackagePreacquMatrix2."Line No.");
-        BETFNPackagePreacquMatrix := BETFNPackagePreacquMatrix2;
+        BETFNPackagePreacquMatrix.Get(TempBETFNPackagePreacquMatrix."Line No.");
+        BETFNPackagePreacquMatrix := TempBETFNPackagePreacquMatrix;
     end;
 
     procedure ValidateNoOfPackages(var BETFNPackagePreacquMatrix: Record "BET FN Package Preacqu. Matrix"; xBETFNPackagePreacquMatrix: Record "BET FN Package Preacqu. Matrix";
@@ -624,7 +624,7 @@
                                    var BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line"; var BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
                                    var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; Sizes: array[10, 20] of Code[10])
     var
-        BETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix";
+        TempBETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix" temporary;
         TempBETFNPackagePreacquMatrix3: Record "BET FN Package Preacqu. Matrix" temporary;
         RecRef: RecordRef;
         FRef: FieldRef;
@@ -647,12 +647,12 @@
             TempBETFNPackagePreacquMatrix3.Reset();
             TempBETFNPackagePreacquMatrix3.DeleteAll();
 
-            BETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
+            TempBETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
             DiffNoOf := BETFNPackagePreacquMatrix."No. of Packages" - xBETFNPackagePreacquMatrix."No. of Packages";
 
             BETFNPackagePreacquMatrix.Modify();
             BETFNPackagePreacquMatrix.Reset();
-            BETFNPackagePreacquMatrix.SetRange("Internal Package No.", BETFNPackagePreacquMatrix2."Internal Package No.");
+            BETFNPackagePreacquMatrix.SetRange("Internal Package No.", TempBETFNPackagePreacquMatrix2."Internal Package No.");
             if BETFNPackagePreacquMatrix.FindSet(true) then
                 repeat
                     TempBETFNPackagePreacquMatrix3.Init();
@@ -664,7 +664,7 @@
             if TempBETFNPackagePreacquMatrix3.FindSet(false) then
                 repeat
                     BETFNPackagePreacquMatrix.Get(TempBETFNPackagePreacquMatrix3."Line No.");
-                    BETFNPackagePreacquMatrix."No. of Packages" := BETFNPackagePreacquMatrix2."No. of Packages";
+                    BETFNPackagePreacquMatrix."No. of Packages" := TempBETFNPackagePreacquMatrix2."No. of Packages";
 
                     // Gesamtmenge berechnen
                     BETFNPackagePreacquLine.Reset();
@@ -681,7 +681,7 @@
                     BETFNPackagePreIntP.Reset();
                     BETFNPackagePreIntP.Get(BETFNPackagePreacquMatrix."Package Preacquisition No.", BETFNPackagePreacquMatrix."Internal Package No.");
                     BETFNPackagePreIntP."Total Quantity" += (BETFNPackagePreacquLine.Quantity * DiffNoOf);
-                    BETFNPackagePreIntP."No. of Packages" := BETFNPackagePreacquMatrix2."No. of Packages";
+                    BETFNPackagePreIntP."No. of Packages" := TempBETFNPackagePreacquMatrix2."No. of Packages";
                     BETFNPackagePreIntP.Modify();
 
                     // Änderungen in Matrix festhalten
@@ -717,7 +717,7 @@
                     Clear(TotalDiffQty);
                     BETFNPackagePreacquLine.Reset();
                     BETFNPackagePreacquLine.SetRange("Document No.", BETFNPackagePreacquMatrix."Package Preacquisition No.");
-                    BETFNPackagePreacquLine.SetRange("Internal Package No.", BETFNPackagePreacquMatrix2."Internal Package No.");
+                    BETFNPackagePreacquLine.SetRange("Internal Package No.", TempBETFNPackagePreacquMatrix2."Internal Package No.");
                     BETFNPackagePreacquLine.SetRange(Colour, BETFNPackagePreacquMatrix.Colour);
                     BETFNPackagePreacquLine.SetRange("Size Run", BETFNPackagePreacquMatrix."Size Run");
                     if BETFNPackagePreacquLine.FindSet(false) then
@@ -768,7 +768,7 @@
 
             BETFNPackagePreacquMatrix.Reset();
             BETFNPackagePreacquMatrix.SetCurrentKey(Sequence, "Line No.");
-            BETFNPackagePreacquMatrix.Get(BETFNPackagePreacquMatrix2."Line No.");
+            BETFNPackagePreacquMatrix.Get(TempBETFNPackagePreacquMatrix2."Line No.");
         end;
     end;
 
@@ -965,24 +965,24 @@
                                 var BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P."; var BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
                                 var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; Sizes: array[10, 20] of Code[10])
     var
-        BETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix";
+        TempBETFNPackagePreacquMatrix: Record "BET FN Package Preacqu. Matrix" temporary;
     begin
         BETFNPackagePreacquMatrix.TestField("Line Type", BETFNPackagePreacquMatrix."Line Type"::Package);
-        BETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
+        TempBETFNPackagePreacquMatrix := BETFNPackagePreacquMatrix;
         BETFNPackagePreacquMatrix."No. of Packages" := 0;
-        ValidateNoOfPackages(BETFNPackagePreacquMatrix, BETFNPackagePreacquMatrix2, BETFNPackagePreacquUnit, BETFNPackagePreVariant, BETFNPackagePreacquLine, BETFNPackagePreIntP,
+        ValidateNoOfPackages(BETFNPackagePreacquMatrix, TempBETFNPackagePreacquMatrix, BETFNPackagePreacquUnit, BETFNPackagePreVariant, BETFNPackagePreacquLine, BETFNPackagePreIntP,
                              BETFNSizeRunsTotal, Sizes);
 
-        BETFNPackagePreIntP.Get(BETFNPackagePreacquMatrix2."Package Preacquisition No.", BETFNPackagePreacquMatrix2."Internal Package No.");
+        BETFNPackagePreIntP.Get(TempBETFNPackagePreacquMatrix."Package Preacquisition No.", TempBETFNPackagePreacquMatrix."Internal Package No.");
         BETFNPackagePreIntP.Delete();
 
         BETFNPackagePreacquLine.Reset();
-        BETFNPackagePreacquLine.SetRange("Document No.", BETFNPackagePreacquMatrix2."Package Preacquisition No.");
-        BETFNPackagePreacquLine.SetRange("Internal Package No.", BETFNPackagePreacquMatrix2."Internal Package No.");
+        BETFNPackagePreacquLine.SetRange("Document No.", TempBETFNPackagePreacquMatrix."Package Preacquisition No.");
+        BETFNPackagePreacquLine.SetRange("Internal Package No.", TempBETFNPackagePreacquMatrix."Internal Package No.");
         BETFNPackagePreacquLine.DeleteAll();
 
         BETFNPackagePreacquMatrix.Reset();
-        BETFNPackagePreacquMatrix.SetRange("Internal Package No.", BETFNPackagePreacquMatrix2."Internal Package No.");
+        BETFNPackagePreacquMatrix.SetRange("Internal Package No.", TempBETFNPackagePreacquMatrix."Internal Package No.");
         BETFNPackagePreacquMatrix.DeleteAll();
 
         BETFNPackagePreacquMatrix.Reset();
@@ -994,7 +994,7 @@
                                  var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; var Sizes: array[10, 20] of Code[10]; var FromSizeNo: Integer; var ToSizeNo: Integer;
                                  Forward: Boolean)
     var
-        BETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix";
+        TempBETFNPackagePreacquMatrix: Record "BET FN Package Preacqu. Matrix" temporary;
         BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
         xSizeRunCode: Code[10];
         MaxNoOfSizes: Integer;
@@ -1035,10 +1035,10 @@
         CreateSizeArray(BETFNPackagePreacquHeader, BETFNSizeRunsTotal, Sizes, FromSizeNo, ToSizeNo);
 
         // Matrix füllen
-        BETFNPackagePreacquMatrix2 := BETFNPackagePreacquMatrix;
+        TempBETFNPackagePreacquMatrix := BETFNPackagePreacquMatrix;
         FillMatrixLines(BETFNPackagePreacquHeader, BETFNPackagePreacquUnit, BETFNPackagePreacquLot, BETFNPackagePreVariant, BETFNPackagePreacquLine, BETFNPackagePreacquMatrix,
                         BETFNSizeRunsTotal, Sizes);
-        BETFNPackagePreacquMatrix.Get(BETFNPackagePreacquMatrix2."Line No.");
+        BETFNPackagePreacquMatrix.Get(TempBETFNPackagePreacquMatrix."Line No.");
     end;
 
     procedure InitializeMatrix(var BETFNPackagePreacquMatrix: Record "BET FN Package Preacqu. Matrix"; BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header";

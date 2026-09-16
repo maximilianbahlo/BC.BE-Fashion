@@ -175,7 +175,7 @@
     /// <param name="FileName">The uri of the import file.</param>
     procedure DownloadImportFile(FileName: Text[2048])
     var
-        ABSContainerContent: Record "ABS Container Content";
+        TempABSContainerContent: Record "ABS Container Content" temporary;
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         ErrorInfo: ErrorInfo;
@@ -189,16 +189,16 @@
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
         if not ABSOperationResponse.IsSuccessful() then begin
             ABSBlobClient := this.GetImportArchiveStorageContainerClient();
-            ABSOperationResponse := ABSBlobClient.ListBlobs(ABSContainerContent);
+            ABSOperationResponse := ABSBlobClient.ListBlobs(TempABSContainerContent);
             if not ABSOperationResponse.IsSuccessful() then begin
                 ErrorInfo.Message(ABSOperationResponse.GetError());
                 Error(ErrorInfo);
             end;
             this.DeconstructURI(FileName, StorageAccount, StorageContainer, Blob);
-            ABSContainerContent.Reset();
-            ABSContainerContent.SetFilter("Full Name", '*' + '_' + Blob);
-            if ABSContainerContent.FindFirst() then
-                ABSOperationResponse := ABSBlobClient.GetBlobAsFile(ABSContainerContent."Full Name")
+            TempABSContainerContent.Reset();
+            TempABSContainerContent.SetFilter("Full Name", '*' + '_' + Blob);
+            if TempABSContainerContent.FindFirst() then
+                ABSOperationResponse := ABSBlobClient.GetBlobAsFile(TempABSContainerContent."Full Name")
             else
                 Message(FileNotFoundMsg);
         end;

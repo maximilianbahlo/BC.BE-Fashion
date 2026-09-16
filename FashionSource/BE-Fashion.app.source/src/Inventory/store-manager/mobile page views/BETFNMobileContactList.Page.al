@@ -525,11 +525,11 @@ page 5407563 "BET FN Mobile Contact List"
 
                     trigger OnAction()
                     var
-                        PriceSource: Record "Price Source";
+                        TempPriceSource: Record "Price Source" temporary;
                         PriceUXManagement: Codeunit "Price UX Management";
                     begin
-                        Rec.ToPriceSource(PriceSource);
-                        PriceUXManagement.ShowPriceListLines(PriceSource, "Price Amount Type"::Price);
+                        Rec.ToPriceSource(TempPriceSource);
+                        PriceUXManagement.ShowPriceListLines(TempPriceSource, "Price Amount Type"::Price);
                     end;
                 }
                 action(DiscountLines)
@@ -543,11 +543,11 @@ page 5407563 "BET FN Mobile Contact List"
 
                     trigger OnAction()
                     var
-                        PriceSource: Record "Price Source";
+                        TempPriceSource: Record "Price Source" temporary;
                         PriceUXManagement: Codeunit "Price UX Management";
                     begin
-                        Rec.ToPriceSource(PriceSource);
-                        PriceUXManagement.ShowPriceListLines(PriceSource, "Price Amount Type"::Discount);
+                        Rec.ToPriceSource(TempPriceSource);
+                        PriceUXManagement.ShowPriceListLines(TempPriceSource, "Price Amount Type"::Discount);
                     end;
                 }
             }

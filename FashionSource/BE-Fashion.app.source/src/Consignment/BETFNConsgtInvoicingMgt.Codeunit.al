@@ -20,7 +20,7 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
     /// <param name="TempReturnShptLine">Temporary VAR Record "Return Shipment Line".</param>
     procedure FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry"; var TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary; var TempReturnShptLine: Record "Return Shipment Line" temporary)
     var
-        BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp";
+        TempBETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp" temporary;
         ItemLedgerEntry: Record "Item Ledger Entry";
         PurchRcptLine: Record "Purch. Rcpt. Line";
         ReturnShipmentLine: Record "Return Shipment Line";
@@ -36,8 +36,8 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
         ItemLedgerEntry.Get(EDIExportEntry."Item Ledger Entry No.");
         ItemLedgerEntry.TestField(Open, false);
 
-        BETFNItemLedgerEntryTemp.Reset();
-        BETFNItemLedgerEntryTemp.DeleteAll();
+        TempBETFNItemLedgerEntryTemp.Reset();
+        TempBETFNItemLedgerEntryTemp.DeleteAll();
         TempPurchRcptLine.Reset();
         TempPurchRcptLine.DeleteAll();
         TempReturnShptLine.Reset();
@@ -46,13 +46,13 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
         case PurchaseHeader."Document Type" of
             PurchaseHeader."Document Type"::Invoice:
                 begin
-                    FindAllAppliedEntries(ItemLedgerEntry, BETFNItemLedgerEntryTemp, Enum::"Item Ledger Document Type"::"Purchase Receipt");
+                    FindAllAppliedEntries(ItemLedgerEntry, TempBETFNItemLedgerEntryTemp, Enum::"Item Ledger Document Type"::"Purchase Receipt");
 
-                    if not BETFNItemLedgerEntryTemp.FindSet() then
+                    if not TempBETFNItemLedgerEntryTemp.FindSet() then
                         Error(NoApplicationFoundErr, EDIExportEntry."Entry No.", EDIExportEntry."Item No.", EDIExportEntry.Colour, EDIExportEntry."Size Run", EDIExportEntry."Size", EDIExportEntry."Item Ledger Entry No.", EDIExportEntry.Quantity);
 
                     repeat
-                        ItemLedgerEntry.Get(BETFNItemLedgerEntryTemp."Item Ledger Entry No.");
+                        ItemLedgerEntry.Get(TempBETFNItemLedgerEntryTemp."Item Ledger Entry No.");
                         ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
                         ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
                         ItemLedgerEntry.TestField("Document No.");
@@ -64,31 +64,31 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                             TempPurchRcptLine := PurchRcptLine;
 
                             if PurchRcptLine.Quantity > 0 then
-                                TempPurchRcptLine.Quantity := BETFNItemLedgerEntryTemp."Applied Quantity"
+                                TempPurchRcptLine.Quantity := TempBETFNItemLedgerEntryTemp."Applied Quantity"
                             else
-                                TempPurchRcptLine.Quantity := -BETFNItemLedgerEntryTemp."Applied Quantity";
+                                TempPurchRcptLine.Quantity := -TempBETFNItemLedgerEntryTemp."Applied Quantity";
 
                             TempPurchRcptLine.Insert();
                         end else begin
                             if PurchRcptLine.Quantity > 0 then
-                                TempPurchRcptLine.Quantity += BETFNItemLedgerEntryTemp."Applied Quantity"
+                                TempPurchRcptLine.Quantity += TempBETFNItemLedgerEntryTemp."Applied Quantity"
                             else
-                                TempPurchRcptLine.Quantity -= BETFNItemLedgerEntryTemp."Applied Quantity";
+                                TempPurchRcptLine.Quantity -= TempBETFNItemLedgerEntryTemp."Applied Quantity";
 
                             TempPurchRcptLine.Modify();
                         end;
-                    until BETFNItemLedgerEntryTemp.Next() = 0;
+                    until TempBETFNItemLedgerEntryTemp.Next() = 0;
                 end;
 
             PurchaseHeader."Document Type"::"Credit Memo":
                 begin
-                    FindAllAppliedEntries(ItemLedgerEntry, BETFNItemLedgerEntryTemp, Enum::"Item Ledger Document Type"::"Purchase Return Shipment");
+                    FindAllAppliedEntries(ItemLedgerEntry, TempBETFNItemLedgerEntryTemp, Enum::"Item Ledger Document Type"::"Purchase Return Shipment");
 
-                    if not BETFNItemLedgerEntryTemp.FindSet() then
+                    if not TempBETFNItemLedgerEntryTemp.FindSet() then
                         Error(NoApplicationFoundErr, EDIExportEntry."Entry No.", EDIExportEntry."Item No.", EDIExportEntry.Colour, EDIExportEntry."Size Run", EDIExportEntry."Size", EDIExportEntry."Item Ledger Entry No.", EDIExportEntry.Quantity);
 
                     repeat
-                        ItemLedgerEntry.Get(BETFNItemLedgerEntryTemp."Item Ledger Entry No.");
+                        ItemLedgerEntry.Get(TempBETFNItemLedgerEntryTemp."Item Ledger Entry No.");
                         ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
                         ItemLedgerEntry.TestField("Document Type", ItemLedgerEntry."Document Type"::"Purchase Return Shipment");
                         ItemLedgerEntry.TestField("Document No.");
@@ -98,13 +98,13 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                         if not TempReturnShptLine.Get(ReturnShipmentLine."Document No.", ReturnShipmentLine."Line No.") then begin
                             TempReturnShptLine.Init();
                             TempReturnShptLine := ReturnShipmentLine;
-                            TempReturnShptLine.Quantity := BETFNItemLedgerEntryTemp."Applied Quantity";
+                            TempReturnShptLine.Quantity := TempBETFNItemLedgerEntryTemp."Applied Quantity";
                             TempReturnShptLine.Insert();
                         end else begin
-                            TempReturnShptLine.Quantity += BETFNItemLedgerEntryTemp."Applied Quantity";
+                            TempReturnShptLine.Quantity += TempBETFNItemLedgerEntryTemp."Applied Quantity";
                             TempReturnShptLine.Modify();
                         end;
-                    until BETFNItemLedgerEntryTemp.Next() = 0;
+                    until TempBETFNItemLedgerEntryTemp.Next() = 0;
                 end;
 
             else

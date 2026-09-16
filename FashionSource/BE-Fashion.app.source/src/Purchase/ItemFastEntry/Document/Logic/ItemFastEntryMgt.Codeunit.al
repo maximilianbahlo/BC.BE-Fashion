@@ -1236,7 +1236,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
     /// <param name="PurchaseLine">the purchase line</param>
     internal procedure OpenItemFastEntryPageFromPurchaseOrderLine(var PurchaseLine: Record "Purchase Line")
     var
-        ItemFastEntryItem: Record "Item Fast Entry Item";
+        TempItemFastEntryItem: Record "Item Fast Entry Item" temporary;
         PurchaseHeader: Record "Purchase Header";
         ItemFastEntry: Page "Item Fast Entry";
         ItemNo: Code[20];
@@ -1253,17 +1253,17 @@ codeunit 5079274 "Item Fast Entry Mgt"
         Clear(ItemFastEntry);
         ItemFastEntry.SetCalledFromPurchaseOrder(true);
 
-        Clear(ItemFastEntryItem);
-        this.InitItemFastEntryItemRecord(ItemFastEntryItem);
+        Clear(TempItemFastEntryItem);
+        this.InitItemFastEntryItemRecord(TempItemFastEntryItem);
 
         if PurchaseHeader."BET FN Order Season" <> '' then
-            ItemFastEntryItem.Validate("Season Code", PurchaseHeader."BET FN Order Season");
+            TempItemFastEntryItem.Validate("Season Code", PurchaseHeader."BET FN Order Season");
 
-        ItemFastEntryItem.Validate("Vendor No.", PurchaseHeader."Buy-from Vendor No.");
+        TempItemFastEntryItem.Validate("Vendor No.", PurchaseHeader."Buy-from Vendor No.");
 
-        this.OnBeforeRunItemFastEntryPage(PurchaseHeader, PurchaseLine, ItemFastEntryItem, ItemFastEntry);
+        this.OnBeforeRunItemFastEntryPage(PurchaseHeader, PurchaseLine, TempItemFastEntryItem, ItemFastEntry);
 
-        ItemFastEntry.SetData(ItemFastEntryItem);
+        ItemFastEntry.SetData(TempItemFastEntryItem);
         ItemFastEntry.RunModal();
 
         ItemNo := ItemFastEntry.GetLastItemNo();
@@ -1283,9 +1283,9 @@ codeunit 5079274 "Item Fast Entry Mgt"
     /// <param name="SaveFields">indicates whether to save the vendor no.</param>
     internal procedure ClearItemFastEntryItemRecord(var ItemFastEntryItem: Record "Item Fast Entry Item"; SaveFields: Boolean)
     var
-        ItemFastEntryItem2: Record "Item Fast Entry Item";
+        TempItemFastEntryItem: Record "Item Fast Entry Item" temporary;
     begin
-        ItemFastEntryItem2 := ItemFastEntryItem;
+        TempItemFastEntryItem := ItemFastEntryItem;
 
         ItemFastEntryItem.Init();
         this.InitItemFastEntryItemRecord(ItemFastEntryItem);
@@ -1293,9 +1293,9 @@ codeunit 5079274 "Item Fast Entry Mgt"
         if not SaveFields then
             exit;
 
-        ItemFastEntryItem.Validate("Vendor No.", ItemFastEntryItem2."Vendor No.");
+        ItemFastEntryItem.Validate("Vendor No.", TempItemFastEntryItem."Vendor No.");
 
-        this.OnAfterClearItemFastEntryItemRecord(ItemFastEntryItem, ItemFastEntryItem2, SaveFields);
+        this.OnAfterClearItemFastEntryItemRecord(ItemFastEntryItem, TempItemFastEntryItem, SaveFields);
     end;
 
     /// <summary>

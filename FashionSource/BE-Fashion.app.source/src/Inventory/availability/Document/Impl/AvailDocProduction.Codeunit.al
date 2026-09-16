@@ -263,20 +263,20 @@ codeunit 5407610 "Avail Doc Production" implements "I Availability Document Calc
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         ProductionOrder: Record "Production Order";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Production Order List";
 
         ProductionOrder.Reset();
-        ProductionOrder.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
+        ProductionOrder.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
         ProductionOrder.SetCurrentKey("No.", Status);
-        ProductionOrder.SetRange("No.", AvailabilityDocumentAssigned."Document No.");
+        ProductionOrder.SetRange("No.", TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, ProductionOrder))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, ProductionOrder))
         else
             Page.Run(PageID, ProductionOrder);
     end;

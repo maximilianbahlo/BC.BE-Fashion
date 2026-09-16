@@ -22,10 +22,10 @@ page 5232692 "BET FN Mobile Item Inf Scn"
 
                 trigger OnReady()
                 begin
-                    CurrPage.FocusHandler.Focus(this.BETFNMobileItemInfScn.FieldCaption(this.BETFNMobileItemInfScn.Barcode));
+                    CurrPage.FocusHandler.Focus(this.TempBETFNMobileItemInfScn.FieldCaption(this.TempBETFNMobileItemInfScn.Barcode));
                 end;
             }
-            field(Barcode; this.BETFNMobileItemInfScn.Barcode)
+            field(Barcode; this.TempBETFNMobileItemInfScn.Barcode)
             {
                 Caption = 'Barcode';
 
@@ -35,14 +35,14 @@ page 5232692 "BET FN Mobile Item Inf Scn"
                     BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
                 begin
                     this.LocationCode := BETFNMobileStoremanagerMgt.GetStore(false);
-                    BETFNMobileItemInfoMgt.FindItemVariant(this.BETFNMobileItemInfScn, this.LocationCode);
+                    BETFNMobileItemInfoMgt.FindItemVariant(this.TempBETFNMobileItemInfScn, this.LocationCode);
                 end;
             }
         }
     }
 
     var
-        BETFNMobileItemInfScn: Record "BET FN Mobile Item Inf Scn";
+        TempBETFNMobileItemInfScn: Record "BET FN Mobile Item Inf Scn" temporary;
         LocationCode: Code[10];
 
     trigger OnOpenPage()

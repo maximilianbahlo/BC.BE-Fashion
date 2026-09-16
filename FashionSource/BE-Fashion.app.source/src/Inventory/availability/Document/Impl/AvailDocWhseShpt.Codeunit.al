@@ -167,18 +167,18 @@ codeunit 5232669 "Avail Doc Whse Shpt" implements "I Availability Document Calcu
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Warehouse Shipment";
 
-        WarehouseShipmentHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        WarehouseShipmentHeader.Get(AvailabilityDocumentAssigned."Document No.");
+        WarehouseShipmentHeader.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
+        WarehouseShipmentHeader.Get(TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, WarehouseShipmentHeader))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, WarehouseShipmentHeader))
         else
             Page.Run(PageID, WarehouseShipmentHeader);
     end;

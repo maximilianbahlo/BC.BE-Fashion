@@ -87,20 +87,20 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
 
             trigger OnPreDataItem()
             var
-                CreatePickParameters: Record "Create Pick Parameters";
+                TempCreatePickParameters: Record "Create Pick Parameters" temporary;
             begin
                 //Error('Anzahl WAs: '+Format("Warehouse Shipment Header".Count()));
-                CreatePickParameters."Assigned ID" := AssignedIDGlobal;
-                CreatePickParameters."Whse. Document" := 1;
-                CreatePickParameters."Sorting Method" := SortActivity;
-                CreatePickParameters."Whse. Document Type" := 1;
-                CreatePickParameters."Max No. of Source Doc." := 0;
-                CreatePickParameters."Max No. of Lines" := 0;
-                CreatePickParameters."Per Zone" := false;
-                CreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandleGlobal;
-                CreatePickParameters."Breakbulk Filter" := BreakbulkFilterGlobal;
-                CreatePickParameters."Per Bin" := false;
-                CreatePick.SetParameters(CreatePickParameters);
+                TempCreatePickParameters."Assigned ID" := AssignedIDGlobal;
+                TempCreatePickParameters."Whse. Document" := 1;
+                TempCreatePickParameters."Sorting Method" := SortActivity;
+                TempCreatePickParameters."Whse. Document Type" := 1;
+                TempCreatePickParameters."Max No. of Source Doc." := 0;
+                TempCreatePickParameters."Max No. of Lines" := 0;
+                TempCreatePickParameters."Per Zone" := false;
+                TempCreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandleGlobal;
+                TempCreatePickParameters."Breakbulk Filter" := BreakbulkFilterGlobal;
+                TempCreatePickParameters."Per Bin" := false;
+                CreatePick.SetParameters(TempCreatePickParameters);
             end;
         }
     }

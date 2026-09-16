@@ -186,13 +186,13 @@ table 5138725 "Default Lot Header"
 
     trigger OnDelete()
     var
-        DefaultLotLine: Record "Default Lot Line";
+        TempDefaultLotLine: Record "Default Lot Line" temporary;
         DefaultLotDetailLine: Record "Default Lot Detail Line";
     begin
-        DefaultLotLine.Reset();
-        DefaultLotLine.SetRange("Default Lot No.", Rec."No.");
-        if not DefaultLotLine.IsEmpty() then
-            DefaultLotLine.DeleteAll();
+        TempDefaultLotLine.Reset();
+        TempDefaultLotLine.SetRange("Default Lot No.", Rec."No.");
+        if not TempDefaultLotLine.IsEmpty() then
+            TempDefaultLotLine.DeleteAll();
 
         DefaultLotDetailLine.Reset();
         DefaultLotDetailLine.SetRange("Default Lot No.", Rec."No.");

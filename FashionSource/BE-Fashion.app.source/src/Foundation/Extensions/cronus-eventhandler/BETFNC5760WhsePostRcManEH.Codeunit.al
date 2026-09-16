@@ -548,7 +548,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     local procedure InsertTempWhseJnlLine(PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var WarehouseJournalLine: Record "Warehouse Journal Line" temporary)
     var
-        WhseItemTrackingSetup: Record "Item Tracking Setup";
+        TempItemTrackingSetup: Record "Item Tracking Setup" temporary;
         ItemUnitofMeasure: Record "Item Unit of Measure";
         Location: Record Location;
         SourceCodeSetup: Record "Source Code Setup";
@@ -624,9 +624,9 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         BETFNWhsePostRcptFuncs.BETFNFillFNFieldsOnWarehouseJournalLine(WarehouseJournalLine, PostedWhseRcptLine);
         OnBeforeInsertTempWhseJnlLine(WarehouseJournalLine, PostedWhseRcptLine);
 
-        ItemTrackingManagement.GetWhseItemTrkgSetup(PostedWhseRcptLine."Item No.", WhseItemTrackingSetup);
+        ItemTrackingManagement.GetWhseItemTrkgSetup(PostedWhseRcptLine."Item No.", TempItemTrackingSetup);
 
-        if WhseItemTrackingSetup."Serial No. Required" then
+        if TempItemTrackingSetup."Serial No. Required" then
             PostedWhseRcptLine.TestField("Qty. per Unit of Measure", 1);
 
         CheckWhseJnlLine(WarehouseJournalLine);

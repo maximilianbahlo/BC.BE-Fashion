@@ -24,7 +24,7 @@ codeunit 5079382 "IFE Item Default"
         BETFNItemCategoryVendor: Record "BET FN Item Category Vendor";
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         InventorySetup: Record "Inventory Setup";
-        ItemFastEntryItem: Record "Item Fast Entry Item";
+        TempItemFastEntryItem: Record "Item Fast Entry Item" temporary;
         Vendor: Record Vendor;
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -32,12 +32,12 @@ codeunit 5079382 "IFE Item Default"
         if Rec."Vendor No." = xRec."Vendor No." then
             exit;
 
-        ItemFastEntryItem := Rec;
+        TempItemFastEntryItem := Rec;
 
         Rec.Init();
-        Rec."Vendor No." := ItemFastEntryItem."Vendor No.";
-        Rec."Season Code" := ItemFastEntryItem."Season Code";
-        Rec."Retail Cust. Price Gr. Code" := ItemFastEntryItem."Retail Cust. Price Gr. Code";
+        Rec."Vendor No." := TempItemFastEntryItem."Vendor No.";
+        Rec."Season Code" := TempItemFastEntryItem."Season Code";
+        Rec."Retail Cust. Price Gr. Code" := TempItemFastEntryItem."Retail Cust. Price Gr. Code";
         Rec.CalcFields("Vendor Name");
 
         if Rec."Vendor No." = '' then

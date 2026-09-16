@@ -3325,7 +3325,7 @@
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
         AdviceHeader: Record "BET FN Advice Header";
         PostedAdviceHeader: Record "BET FN Posted Advice Header";
-        AdvcInfoBufferMDE: Record "BET FN Advc Info Buffer MDE";
+        TempAdvcInfoBufferMDE: Record "BET FN Advc Info Buffer MDE" temporary;
         OldOptionValue: Integer;
     begin
         if not ContainerType.Get('20ft Container') then begin
@@ -3425,23 +3425,23 @@
                 PostedAdviceHeader.Modify(false);
             until PostedAdviceHeader.Next() = 0;
 
-        if AdvcInfoBufferMDE.FindSet() then
+        if TempAdvcInfoBufferMDE.FindSet() then
             repeat
-                OldOptionValue := AdvcInfoBufferMDE."Container Type";
+                OldOptionValue := TempAdvcInfoBufferMDE."Container Type";
                 case OldOptionValue of
                     0:
-                        AdvcInfoBufferMDE."Container Type 2" := '';
+                        TempAdvcInfoBufferMDE."Container Type 2" := '';
                     1:
-                        AdvcInfoBufferMDE."Container Type 2" := '20ft Container';
+                        TempAdvcInfoBufferMDE."Container Type 2" := '20ft Container';
                     2:
-                        AdvcInfoBufferMDE."Container Type 2" := '40ft Container';
+                        TempAdvcInfoBufferMDE."Container Type 2" := '40ft Container';
                     3:
-                        AdvcInfoBufferMDE."Container Type 2" := '40ft High Cube';
+                        TempAdvcInfoBufferMDE."Container Type 2" := '40ft High Cube';
                     4:
-                        AdvcInfoBufferMDE."Container Type 2" := 'LCL';
+                        TempAdvcInfoBufferMDE."Container Type 2" := 'LCL';
                 end;
-                AdvcInfoBufferMDE.Modify(false);
-            until AdvcInfoBufferMDE.Next() = 0;
+                TempAdvcInfoBufferMDE.Modify(false);
+            until TempAdvcInfoBufferMDE.Next() = 0;
     end;
     #endregion ContainerTypeWhseReceiptAdvice
 

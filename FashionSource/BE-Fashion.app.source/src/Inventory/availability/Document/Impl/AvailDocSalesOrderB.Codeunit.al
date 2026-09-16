@@ -230,18 +230,18 @@ codeunit 5232662 "Avail Doc Sales Order B" implements "I Availability Document C
     /// <param name="RecordVariant"></param>
     procedure OpenPage(RecordVariant: Variant)
     var
-        AvailabilityDocumentAssigned: Record "Availability Document Assigned";
+        TempAvailabilityDocumentAssigned: Record "Availability Document Assigned" temporary;
         SalesHeader: Record "Sales Header";
         PageID: Integer;
     begin
-        AvailabilityDocumentAssigned := RecordVariant;
+        TempAvailabilityDocumentAssigned := RecordVariant;
         PageID := Page::"Sales Order";
 
-        SalesHeader.ChangeCompany(AvailabilityDocumentAssigned."Company Name");
-        SalesHeader.Get(SalesHeader."Document Type"::Order, AvailabilityDocumentAssigned."Document No.");
+        SalesHeader.ChangeCompany(TempAvailabilityDocumentAssigned."Company Name");
+        SalesHeader.Get(SalesHeader."Document Type"::Order, TempAvailabilityDocumentAssigned."Document No.");
 
-        if CompanyName() <> AvailabilityDocumentAssigned."Company Name" then
-            Hyperlink(GetUrl(ClientType::Current, AvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, SalesHeader))
+        if CompanyName() <> TempAvailabilityDocumentAssigned."Company Name" then
+            Hyperlink(GetUrl(ClientType::Current, TempAvailabilityDocumentAssigned."Company Name", ObjectType::Page, PageID, SalesHeader))
         else
             Page.Run(PageID, SalesHeader);
     end;
