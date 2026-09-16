@@ -334,7 +334,7 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
             LastUsedChart_LT.Validate(LastUsedChart_LT."Chart Name", ChartDefinition_PT."Chart Name");
             LastUsedChart_LT.Modify();
         end else begin
-            LastUsedChart_LT.Validate(LastUsedChart_LT.UID, UserId());
+            LastUsedChart_LT.Validate(LastUsedChart_LT.UID, CopyStr(UserId(), 1, 50));
             LastUsedChart_LT.Validate(LastUsedChart_LT."Code Unit ID", ChartDefinition_PT."Code Unit ID");
             LastUsedChart_LT.Validate(LastUsedChart_LT."Chart Name", ChartDefinition_PT."Chart Name");
             LastUsedChart_LT.Insert();

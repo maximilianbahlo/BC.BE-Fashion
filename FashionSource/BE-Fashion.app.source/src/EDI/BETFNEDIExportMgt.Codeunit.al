@@ -110,7 +110,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             EDIExportHandler_PT.FindSet();
             repeat
                 EDIExportHandler_PT.Validate(Status, EDIExportHandler_PT.Status::Canceled);
-                EDIExportHandler_PT.Validate("Cancel User", UserId());
+                EDIExportHandler_PT.Validate("Cancel User", CopyStr(UserId(), 1, 50));
                 EDIExportHandler_PT.Modify();
             until EDIExportHandler_PT.Next() = 0;
         end;

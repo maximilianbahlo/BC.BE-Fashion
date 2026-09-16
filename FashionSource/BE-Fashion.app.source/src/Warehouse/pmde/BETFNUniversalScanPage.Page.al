@@ -233,7 +233,7 @@ page 5232598 "BET FN Universal Scan Page"
         Rec.Init();
         Rec.Insert();
         ProcessDefinition := ProcessType;
-        CurrPage.Caption := Format(ProcessType);
+        CurrPage.Caption(Format(ProcessType));
         SetDisplayFieldCaptions();
         SetDisplayFieldValues();
         SetDisplayFieldVisibility();

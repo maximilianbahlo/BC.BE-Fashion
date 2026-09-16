@@ -13,7 +13,7 @@
             BETFNEDIExportHandler.TestField(Status, BETFNEDIExportHandler.Status::Create);
 
             BETFNEDIExportHandler.Validate(Status, BETFNEDIExportHandler.Status::Canceled);
-            BETFNEDIExportHandler.Validate("Cancel User", UserId());
+            BETFNEDIExportHandler.Validate("Cancel User", CopyStr(UserId(), 1, 50));
         end;
 
         InvoiceListLine."OUT INVOIC Created" := false;

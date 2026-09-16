@@ -378,7 +378,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         ZentrallagerHolen(Location_LT);
         if not WarehouseEmployee_LT.Get(UserId(), Location_LT.Code) then begin
             WarehouseEmployee_LT.Init();
-            WarehouseEmployee_LT.Validate("User ID", UserId());
+            WarehouseEmployee_LT.Validate("User ID", CopyStr(UserId(), 1, 50));
             WarehouseEmployee_LT.Validate("Location Code", Location_LT.Code);
             WarehouseEmployee_LT.Validate(Default, true);
             WarehouseEmployee_LT.Insert();
@@ -388,7 +388,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         ZentrallagerMusterHolen(Location_LT);
         if not WarehouseEmployee_LT.Get(UserId(), Location_LT.Code) then begin
             WarehouseEmployee_LT.Init();
-            WarehouseEmployee_LT.Validate("User ID", UserId());
+            WarehouseEmployee_LT.Validate("User ID", CopyStr(UserId(), 1, 50));
             WarehouseEmployee_LT.Validate("Location Code", Location_LT.Code);
             WarehouseEmployee_LT.Validate(Default, false);
             WarehouseEmployee_LT.Insert();

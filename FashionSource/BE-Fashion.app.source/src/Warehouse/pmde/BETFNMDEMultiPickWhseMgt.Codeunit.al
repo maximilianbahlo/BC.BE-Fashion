@@ -84,7 +84,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         if WarehouseActivityHeader_PT."Assigned User ID" <> UserId() then begin
             if WarehouseActivityHeader_PT."Assigned User ID" <> '' then
                 Error(WhseDocAssignedErr, WarehouseActivityHeader_PT.TableCaption(), WarehouseActivityHeader_PT."No.", UserId());
-            WarehouseActivityHeader_PT.Validate("Assigned User ID", UserId());
+            WarehouseActivityHeader_PT.Validate("Assigned User ID", CopyStr(UserId(), 1, 50));
             WarehouseActivityHeader_PT.Modify();
         end;
         //prüfen ob jedem WA auch ein Container zugewiesen wurde? Wenn die Multi Order manuell erstellt wurde und nicht über die automatische findung

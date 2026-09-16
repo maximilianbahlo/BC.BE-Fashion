@@ -134,7 +134,7 @@ report 5079332 "BET FN Freight Document List"
                 DocumentCaption_G := LoadListTxt;
                 if not CurrReport.Preview() then
                     if "Printed by user" = '' then begin
-                        Validate("Printed by user", UserId());
+                        Validate("Printed by user", CopyStr(UserId(), 1, 50));
                         Modify();
                     end;
 

@@ -629,7 +629,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         OnLookUpActivityHeaderBeforeValidateAssUser(WarehouseActivityHeader, BETFNMDEProcess, IsHandled);
         if not IsHandled then
             if WarehouseActivityHeader."Assigned User ID" <> UserId() then begin
-                WarehouseActivityHeader.Validate("Assigned User ID", UserId());
+                WarehouseActivityHeader.Validate("Assigned User ID", CopyStr(UserId(), 1, 50));
                 WarehouseActivityHeader.Modify();
             end;
 
