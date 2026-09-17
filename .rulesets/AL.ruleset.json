@@ -1,0 +1,11 @@
+{
+    "name": "AL",
+    "description": "Ruleset for AL",
+    "rules": [
+        {
+            "id": "AL0920",
+            "action": "None",
+            "justification": "[modified from Warning] The method 'Foo' cannot be used as the implementation for the interface method 'IFoo' because it is not public."
+        }
+    ]
+}

@@ -13,6 +13,10 @@
         },
         {
             "action": "Default",
+            "path": "./AL.ruleset.json"
+        },
+        {
+            "action": "Default",
             "path": "./AS.ruleset.json"
         },
         {
