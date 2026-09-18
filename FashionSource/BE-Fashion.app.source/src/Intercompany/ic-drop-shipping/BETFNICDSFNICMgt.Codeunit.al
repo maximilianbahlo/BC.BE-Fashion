@@ -342,9 +342,6 @@
                 ICOutboxTransaction.Init();
                 ICOutboxTransaction."Transaction No." := NextTransactionNo;
                 ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
-#pragma warning disable AL0432
-                ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
-#pragma warning restore AL0432
                 ICOutboxTransaction."IC Source Type" := ICOutboxTransaction."IC Source Type"::"Sales Document";
                 ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN ICDS Return Receipt";
                 ICOutboxTransaction."Document No." := ReturnReceiptHeader."No.";
