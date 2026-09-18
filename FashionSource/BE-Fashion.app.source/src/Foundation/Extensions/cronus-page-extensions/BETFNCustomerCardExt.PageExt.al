@@ -10,10 +10,12 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             field("BET FN Customer Block Rsn Code"; Rec."BET FN Customer Block Rsn Code")
             {
+                AccessByPermission = tabledata "BET FN Customer Block Reason" = r;
                 ApplicationArea = All;
             }
             field("BET FN Customer Block Rsn Desc"; Rec."BET FN Customer Block Rsn Desc")
             {
+                AccessByPermission = tabledata "BET FN Customer Block Reason" = r;
                 ApplicationArea = All;
                 Importance = Additional;
             }
@@ -59,10 +61,12 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             field("BET FN Type Of Send Invoice"; Rec."BET FN Type Of Send Invoice")
             {
+                AccessByPermission = tabledata "BET FN Type Of Send Document" = r;
                 ApplicationArea = All;
             }
             field("BET FN Type Of Send Cr Memo"; Rec."BET FN Type Of Send Cr Memo")
             {
+                AccessByPermission = tabledata "BET FN Type Of Send Document" = r;
                 ApplicationArea = All;
             }
         }
@@ -115,6 +119,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'BE-terna Fashion';
                 field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
+                    AccessByPermission = tabledata "BET FN Agent" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Customer Type"; Rec."BET FN Customer Type")
@@ -151,6 +156,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 }
                 field("BET FN Def Condition"; Rec."BET FN Def Condition")
                 {
+                    AccessByPermission = tabledata "BET FN Supplier Condition" = r;
                     ApplicationArea = All;
                 }
                 #region [distribution]
@@ -165,6 +171,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 }
                 field("BET FN Ring"; Rec."BET FN Ring")
                 {
+                    AccessByPermission = tabledata "BET FN Ring" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Per Order One Whse Shpt"; Rec."BET FN Per Order One Whse Shpt")
@@ -173,6 +180,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 }
                 field(BETFNValueAddedServGrCod; Rec."BET FN Value Added ServGr. Cod")
                 {
+                    AccessByPermission = tabledata "BET FN Value Added Serv. Group" = r;
                     ApplicationArea = All;
                 }
             }
@@ -181,10 +189,12 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'EDI';
                 field("BET FN EDI Partner Code"; Rec."BET FN EDI Partner Code")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Partner" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN No Of Customer GLN"; Rec."BET FN No Of Customer GLN")
                 {
+                    AccessByPermission = tabledata "BET FN GLN Participants" = r;
                     ApplicationArea = All;
                 }
             }
@@ -193,15 +203,18 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'Transfer Customer';
                 field("BET FN Transfer Customer"; Rec."BET FN Transfer Customer")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Transfer Cust Loc Code"; Rec."BET FN Transfer Cust Loc Code")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                     Importance = Promoted;
                 }
                 field("BET FN Transfer Cust Loc Desc"; Rec."BET FN Transfer Cust Loc Desc")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                 }
             }
@@ -210,14 +223,17 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'Shadow Stock';
                 field("BET FN Shadow Loc Customer"; Rec."BET FN Shadow Loc Customer")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Shadow Location Code"; Rec."BET FN Shadow Location Code")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Shadow Location Desc"; Rec."BET FN Shadow Location Desc")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                 }
             }
@@ -238,6 +254,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             action("BET FN AdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Advanced Texts';
                 ToolTip = 'Advanced Texts';
@@ -257,6 +274,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             action("BET FN Condition")
             {
+                AccessByPermission = tabledata "BET FN Supplier Condition" = r;
                 ApplicationArea = All;
                 Caption = 'Condition';
                 ToolTip = 'Condition';
@@ -268,6 +286,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             }
             action("BET FN Value Added Services")
             {
+                AccessByPermission = tabledata "BET FN Value Added Serv. Ass." = r;
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 ToolTip = 'Value Added Services';
@@ -287,6 +306,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             action("BET FN &External Documents")
             {
+                AccessByPermission = tabledata "BET FN Fashion Document" = r;
                 ApplicationArea = All;
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
@@ -319,6 +339,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             }
             action("BET FN Combine Documents Planning")
             {
+                AccessByPermission = tabledata "BET FN Combine Documents Plan." = r;
                 ApplicationArea = All;
                 Caption = 'Combine Documents Planning';
                 ToolTip = 'View or set up Combine Documents intervals for the Customer.';
@@ -332,6 +353,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             action("BET FN Customer Block Changelog Entries")
             {
+                AccessByPermission = tabledata "BET FN Customer Block Reason" = r;
                 ApplicationArea = All;
                 Caption = 'Customer Block Changelog Entries';
                 ToolTip = 'Customer Block Changelog Entries';

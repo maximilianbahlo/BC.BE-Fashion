@@ -10,10 +10,12 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         {
             field("BET FN Def Condition"; Rec."BET FN Def Condition")
             {
+                AccessByPermission = tabledata "BET FN Supplier Condition" = r;
                 ApplicationArea = All;
             }
             field("BET FN Deficiency Tmplt No"; Rec."BET FN Deficiency Tmplt No")
             {
+                AccessByPermission = tabledata "BET FN Deficiency Header" = r;
                 ApplicationArea = All;
             }
         }
@@ -27,14 +29,15 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 {
                     ApplicationArea = All;
                     Importance = Promoted;
-
                 }
                 field("BET FN No Of Agencies Assigned"; Rec."BET FN No Of Agencies Assigned")
                 {
+                    AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN No Of Factories Assgd"; Rec."BET FN No Of Factories Assgd")
                 {
+                    AccessByPermission = tabledata "BET FN Factories Assigned" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN No. of Vendors"; BETFNNoOfVendorsForAgencyOrFactory)
@@ -78,6 +81,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 }
                 field("BET FN Prodctn Comp Loc Code"; Rec."BET FN Prodctn Comp Loc Code")
                 {
+                    AccessByPermission = tabledata Location = r;
                     ApplicationArea = All;
                 }
             }
@@ -90,10 +94,12 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 }
                 field("BET FN EDI Partner Code"; Rec."BET FN EDI Partner Code")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Partner" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN No Of Vendor GLN"; Rec."BET FN No Of Vendor GLN")
                 {
+                    AccessByPermission = tabledata "BET FN GLN Participants" = r;
                     ApplicationArea = All;
                 }
             }
@@ -143,6 +149,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         {
             action("BET FN &External Documents")
             {
+                AccessByPermission = tabledata "BET FN Fashion Document" = r;
                 ApplicationArea = All;
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
@@ -178,6 +185,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
             action("BET FN Agencies")
             {
+                AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                 ApplicationArea = All;
                 Caption = 'Agencies';
                 ToolTip = 'Agencies';
@@ -188,6 +196,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
             action("BET FN Factories")
             {
+                AccessByPermission = tabledata "BET FN Factories Assigned" = r;
                 ApplicationArea = All;
                 Caption = 'Factories';
                 ToolTip = 'Factories';
@@ -206,6 +215,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Information';
                 action("BET FN Purchase Lines Selection")
                 {
+                    AccessByPermission = tabledata "Purchase Line" = r;
                     ApplicationArea = All;
                     Caption = 'Purchase Lines Selection';
                     ToolTip = 'Purchase Lines Selection';
@@ -288,6 +298,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         {
             action("BET FN Colours")
             {
+                AccessByPermission = tabledata "BET FN Vendor Colour" = r;
                 ApplicationArea = All;
                 Caption = 'Colours';
                 ToolTip = 'Colours';
@@ -299,6 +310,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
             action("BET FN Supplier Condition")
             {
+                AccessByPermission = tabledata "BET FN Supplier Condition" = r;
                 ApplicationArea = All;
                 Caption = 'Supplier Condition';
                 ToolTip = 'Supplier Condition';
@@ -310,6 +322,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
             action("BET FN Oversizes")
             {
+                AccessByPermission = tabledata "BET FN Vendor Oversizes" = r;
                 ApplicationArea = All;
                 Caption = 'Oversizes';
                 ToolTip = 'Oversizes';
@@ -320,6 +333,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
             action("BET FN Brands")
             {
+                AccessByPermission = tabledata "BET FN Brands Assigned" = r;
                 ApplicationArea = All;
                 Caption = 'Brands';
                 ToolTip = 'Brands';
@@ -330,6 +344,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
             }
             action("BET FN Vendors Item Categories")
             {
+                AccessByPermission = tabledata "BET FN Item Category Vendor" = r;
                 ApplicationArea = All;
                 Caption = 'Vendors Item Categories';
                 ToolTip = 'Vendors Item Categories';
@@ -356,6 +371,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         {
             action("BET FN Vendor Consignment Condition")
             {
+                AccessByPermission = tabledata "BET FN Vendor Consgt Condition" = r;
                 ApplicationArea = All;
                 Caption = 'Consignment Condition';
                 ToolTip = 'Consignment Condition';

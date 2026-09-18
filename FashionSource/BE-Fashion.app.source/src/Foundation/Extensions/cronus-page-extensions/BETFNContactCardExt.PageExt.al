@@ -10,6 +10,7 @@ pageextension 5079257 "BET FN Contact Card Ext" extends "Contact Card"
         {
             action("BET FN &External Documents")
             {
+                AccessByPermission = tabledata "BET FN Fashion Document" = r;
                 ApplicationArea = All;
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
