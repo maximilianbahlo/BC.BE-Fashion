@@ -21,7 +21,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         tabledata "Source Code Setup" = r,
         tabledata "Warehouse Employee" = r,
         tabledata "Warehouse Journal Batch" = r,
-        tabledata "Warehouse Journal Line" = id;
+        tabledata "Warehouse Journal Line" = id,
+        tabledata "Warehouse Activity Line" = r;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
@@ -80,9 +81,15 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT: Record Bin;
         WarehouseEntry_LT: Record "Warehouse Entry";
         BinNotExistingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
+        BinExistingWhseActTxt: Label 'Bin %1 has existing warehouse activity in location %2.', Comment = '%1 %2';
     begin
         MDEProcess_PT.TestField("Location Code");
         if Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), CopyStr(Value_P, 1, MaxStrLen(Bin_LT.Code))) then begin
+            if ExistWarehouseActivity(MDEProcess_PT."Location Code", Bin_LT.Code) then begin
+                ErrorMessage_P := StrSubstNo(BinExistingWhseActTxt, Bin_LT.Code, MDEProcess_PT."Location Code");
+                exit(false);
+            end;
+
             WarehouseEntry_LT.Reset();
             WarehouseEntry_LT.SetCurrentKey("Bin Code", "Location Code", "Item No.");
             WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
@@ -800,8 +807,24 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT.Quantity := PhysInvtRecordLine_PT.Quantity;
     end;
 
+    local procedure ExistWarehouseActivity(LocationCode: Code[20]; BinCode: Code[20]): Boolean
+    var
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+    begin
+        WarehouseActivityLine_LT.Reset();
+        WarehouseActivityLine_LT.SetRange("Location Code", LocationCode);
+        WarehouseActivityLine_LT.SetRange("Bin Code", BinCode);
+        OnExistWarehouseActivityOnAfterFilterWarehouseActivityLine(WarehouseActivityLine_LT);
+        exit(not WarehouseActivityLine_LT.IsEmpty());
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertWhseJnlLineBeforeRegister(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnExistWarehouseActivityOnAfterFilterWarehouseActivityLine(var WarehouseActivityLine: Record "Warehouse Activity Line")
     begin
     end;
 }
