@@ -412,6 +412,7 @@ page 5581098 "BET FN Items Search"
                     SelRec: Record "BET FN Item Search";
                     BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                 begin
+                    GetSelected(SelRec);
                     Clear(BETFNItemAvailabilityMtx);
                     BETFNItemAvailabilityMtx.SetItemNoFilter(SelRec."Item No.");
                     if SelRec.GetFilter("Colour Filter") <> '' then
@@ -486,11 +487,11 @@ page 5581098 "BET FN Items Search"
                 Image = CreateDocument;
                 trigger OnAction()
                 var
-                    SelRec: Record "BET FN Item Search";
+                    TempSelRec: Record "BET FN Item Search" temporary;
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
                 begin
-                    GetSelected(SelRec);
-                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(SelRec, '');
+                    GetSelectedRecords(TempSelRec);
+                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(TempSelRec, '');
                 end;
             }
         }
@@ -684,5 +685,10 @@ page 5581098 "BET FN Items Search"
         SelRec := CurrPage.Control5079224.Page.GetSelected();
     end;
 
+    procedure GetSelectedRecords(var TempSelRec: Record "BET FN Item Search" temporary)
+    begin
+        Clear(TempSelRec);
+        CurrPage.Control5079224.Page.GetSelectedRecords(TempSelRec);
+    end;
 }
 

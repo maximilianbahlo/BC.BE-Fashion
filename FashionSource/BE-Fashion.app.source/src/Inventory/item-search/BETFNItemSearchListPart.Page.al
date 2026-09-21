@@ -102,4 +102,11 @@ page 5581095 "BET FN Item Search ListPart"
     begin
         exit(Rec);
     end;
+
+    procedure GetSelectedRecords(var TempSelRec: Record "BET FN Item Search" temporary): Boolean
+    begin
+        TempSelRec.Copy(Rec, true);
+        CurrPage.SetSelectionFilter(TempSelRec);
+        exit(not TempSelRec.IsEmpty());
+    end;
 }

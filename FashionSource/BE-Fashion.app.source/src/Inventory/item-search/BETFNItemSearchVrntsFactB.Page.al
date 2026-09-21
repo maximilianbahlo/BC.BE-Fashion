@@ -214,6 +214,8 @@ page 5407522 "BET FN Item Search Vrnts FactB"
     procedure SetCalcInventory(SetCalc_P: Boolean)
     begin
         InventoryVisible_G := SetCalc_P;
+        if InventoryVisible_G then
+            Rec.CalcFields("BET FN Inventory");
         CurrPage.Update(false);
     end;
 
