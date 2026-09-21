@@ -1994,6 +1994,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         NEWPurchaseHeader_LT: Record "Purchase Header";
         SourcePurchHead_LT: Record "Purchase Header";
         SourceOrderLine_LT: Record "Purchase Line";
+        TempPurchHeaderRelease_LT: Record "Purchase Header" temporary;
         ConfirmManagement: Codeunit "Confirm Management";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         BranchRecordRef_LRR: RecordRef;
@@ -2063,6 +2064,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             exit;
 
         // EinzelOrder Errichten
+        TempPurchHeaderRelease_LT.Reset();
+        TempPurchHeaderRelease_LT.DeleteAll();
+
         DistribLinePurch_LT.Reset();
         DistribLinePurch_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
@@ -2105,7 +2109,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                           (QtyToDistribute_L > 0) and
                           (Size_L <> '')
                         then
-                            NewOrderNo_L := CreatePurchaseOrder(Size_L, CopyStr(Qty_L, 1, 10), DistribLineSize_LT, SourcePurchHead_LT, DistribLinePurch_LT, DistributionHeader_PT);
+                            NewOrderNo_L := CreatePurchaseOrder(Size_L, CopyStr(Qty_L, 1, 10), DistribLineSize_LT, SourcePurchHead_LT, DistribLinePurch_LT, DistributionHeader_PT, TempPurchHeaderRelease_LT);
                     until Field_LT.Next() = 0;
 
                 if NewOrderNo_L <> '' then begin
@@ -2115,15 +2119,20 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     NEWPurchaseHeader_LT.Get(NEWPurchaseHeader_LT."Document Type"::Order, DistribLinePurch_LT."Document No.");
                     NEWPurchaseHeader_LT."No. Printed" := 0;
                     NEWPurchaseHeader_LT.Modify();
-
-                    Clear(ReleasePurchaseDocument_LC);
-                    ReleasePurchaseDocument_LC.Run(NEWPurchaseHeader_LT);
-
                 end;
 
                 DistribLinePurch_LT.Stored := true;
                 DistribLinePurch_LT.Modify();
             until DistribLinePurch_LT.Next() = 0;
+
+        if TempPurchHeaderRelease_LT.FindSet() then
+            repeat
+                NEWPurchaseHeader_LT.Get(TempPurchHeaderRelease_LT."Document Type", TempPurchHeaderRelease_LT."No.");
+                if LinesWithQuantitiesExist(NEWPurchaseHeader_LT) then begin
+                    Clear(ReleasePurchaseDocument_LC);
+                    ReleasePurchaseDocument_LC.Run(NEWPurchaseHeader_LT);
+                end;
+            until TempPurchHeaderRelease_LT.Next() = 0;
 
         IsHandled := false;
         this.OnStorePurchaseDistribution_BeforeModifySourcePurchaseOrder(DistributionHeader_PT, SourcePurchHead_LT, IsHandled);
@@ -2228,16 +2237,18 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeader_PT.Modify();
     end;
 
-    local procedure CreatePurchaseOrder(UsedSize_P: Code[10]; DistribQty_P: Code[10]; DistribLineSize_PT: Record "BET FN Distribution Line Purch"; SourcePurchHead_PT: Record "Purchase Header"; DistribLinePurch_PT: Record "BET FN Distribution Line Purch"; DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"): Code[20]
+    local procedure CreatePurchaseOrder(UsedSize_P: Code[10]; DistribQty_P: Code[10]; DistribLineSize_PT: Record "BET FN Distribution Line Purch"; SourcePurchHead_PT: Record "Purchase Header"; DistribLinePurch_PT: Record "BET FN Distribution Line Purch"; DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"; var TempPurchHeaderRelease_PT: Record "Purchase Header" temporary): Code[20]
     var
         Location_LT: Record Location;
         NEWPurchaseHeader_LT: Record "Purchase Header";
         NewOrderLine_LT: Record "Purchase Line";
         SourceOrderLine_LT: Record "Purchase Line";
+        PurchLineBuffer_LT: Record "Purchase Line";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         DistributedQty_L: Decimal;
         QtyToDistribute_L: Decimal;
         LineNo_L: Integer;
+        TempPurchHeaderReleaseExists_L: Boolean;
         IsHandled: Boolean;
     begin
         SourcePurchHead_PT.TestField(Status, SourcePurchHead_PT.Status::Released);
@@ -2253,6 +2264,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           (UsedSize_P <> '')
         then begin
             // Kopf erzeugen
+            TempPurchHeaderReleaseExists_L := false;
             NEWPurchaseHeader_LT.Reset();
             NEWPurchaseHeader_LT.SetCurrentKey("BET FN Attached To Order");
             NEWPurchaseHeader_LT.SetRange("BET FN Attached To Order", DistributionHeader_PT."Source Document No.");
@@ -2275,9 +2287,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 NEWPurchaseHeader_LT."Ship-to City" := Location_LT.City;
                 NEWPurchaseHeader_LT."Ship-to Post Code" := Location_LT."Post Code";
                 NEWPurchaseHeader_LT.Modify();
-            end else
-                if NEWPurchaseHeader_LT.Status = NEWPurchaseHeader_LT.Status::Released then
-                    ReleasePurchaseDocument_LC.Reopen(NEWPurchaseHeader_LT);
+            end else begin
+                TempPurchHeaderReleaseExists_L := TempPurchHeaderRelease_PT.Get(NEWPurchaseHeader_LT."Document Type", NEWPurchaseHeader_LT."No.");
+                if not TempPurchHeaderReleaseExists_L then
+                    if NEWPurchaseHeader_LT.Status = NEWPurchaseHeader_LT.Status::Released then
+                        ReleasePurchaseDocument_LC.Reopen(NEWPurchaseHeader_LT);
+            end;
+
+            if not TempPurchHeaderReleaseExists_L then begin
+                TempPurchHeaderRelease_PT := NEWPurchaseHeader_LT;
+                TempPurchHeaderRelease_PT.Insert();
+            end;
 
             NewOrderLine_LT.Reset();
             NewOrderLine_LT.SetRange("Document Type", NEWPurchaseHeader_LT."Document Type");
@@ -2291,7 +2311,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             // Errichte OrderLines
             SourcePurchHead_PT.ReadIsolation(SourcePurchHead_PT.ReadIsolation::UpdLock);
             SourcePurchHead_PT.Get(SourcePurchHead_PT."Document Type", SourcePurchHead_PT."No.");
-            ReleasePurchaseDocument_LC.Reopen(SourcePurchHead_PT);
 
             SourceOrderLine_LT.Reset();
             SourceOrderLine_LT.SetCurrentKey("Document Type", "Document No.", Type, "No.");
@@ -2304,11 +2323,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             SourceOrderLine_LT.SetRange("BET FN Colour", DistribLineSize_PT.Colour);
             SourceOrderLine_LT.SetFilter(Quantity, '>%1', 0);
 
-            if SourceOrderLine_LT.FindSet(true) then begin
+            if SourceOrderLine_LT.FindSet(true) then
                 repeat
                     SourceOrderLine_LT.TestField("Quantity Received", 0);
                     if QtyToDistribute_L > 0 then begin
                         LineNo_L += 10000;
+
+                        PurchLineBuffer_LT := SourceOrderLine_LT;
+                        SourceOrderLine_LT.SuspendStatusCheck(true);
 
                         NewOrderLine_LT.Init();
                         NewOrderLine_LT := SourceOrderLine_LT;
@@ -2319,8 +2341,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         if SourceOrderLine_LT.Quantity >= QtyToDistribute_L then begin
                             NewOrderLine_LT."BET FN Attached To Order No" := SourcePurchHead_PT."No.";
                             NewOrderLine_LT.Validate(Quantity, QtyToDistribute_L);
+                            NewOrderLine_LT.Validate("Direct Unit Cost", PurchLineBuffer_LT."Direct Unit Cost");
+                            NewOrderLine_LT.Validate("Line Discount %", PurchLineBuffer_LT."Line Discount %");
 
                             SourceOrderLine_LT.Validate(Quantity, SourceOrderLine_LT.Quantity - QtyToDistribute_L);
+                            SourceOrderLine_LT.Validate("Direct Unit Cost", PurchLineBuffer_LT."Direct Unit Cost");
+                            SourceOrderLine_LT.Validate("Line Discount %", PurchLineBuffer_LT."Line Discount %");
                             SourceOrderLine_LT.Modify();
 
                             DistributedQty_L := QtyToDistribute_L;
@@ -2328,8 +2354,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         end else begin
                             NewOrderLine_LT."BET FN Attached To Order No" := SourcePurchHead_PT."No.";
                             NewOrderLine_LT.Validate(Quantity, SourceOrderLine_LT.Quantity);
+                            NewOrderLine_LT.Validate("Direct Unit Cost", PurchLineBuffer_LT."Direct Unit Cost");
+                            NewOrderLine_LT.Validate("Line Discount %", PurchLineBuffer_LT."Line Discount %");
 
                             SourceOrderLine_LT.Validate(Quantity, 0);
+                            SourceOrderLine_LT.Validate("Direct Unit Cost", PurchLineBuffer_LT."Direct Unit Cost");
+                            SourceOrderLine_LT.Validate("Line Discount %", PurchLineBuffer_LT."Line Discount %");
                             SourceOrderLine_LT.Modify();
 
                             QtyToDistribute_L := QtyToDistribute_L - NewOrderLine_LT.Quantity;
@@ -2343,12 +2373,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         end;
                     end;
                 until SourceOrderLine_LT.Next() = 0;
-
-                ReleasePurchaseDocument_LC.Run(NEWPurchaseHeader_LT);
-            end;
-
-            if LinesWithQuantitiesExist(SourcePurchHead_PT) then
-                ReleasePurchaseDocument_LC.Run(SourcePurchHead_PT);
         end;
 
         exit(NEWPurchaseHeader_LT."No.");
@@ -2889,4 +2913,3 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     begin
     end;
 }
-
