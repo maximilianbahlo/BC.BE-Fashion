@@ -469,7 +469,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Purch. Preorder Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
-            ToolTip = 'Specifies the Purch. Preorder Order Type.';
+            ToolTip = 'Specifies the Order Type (variable) that is automatically stored in the purchase order and checked against in certain pre-order processes (e.g., intercompany, EDI INORDRSP).';
             trigger OnValidate()
             begin
                 if ("Purch. Preorder Order Type" <> '') and ("Purch. Preorder Order Type" = "Purch. Reorder Order Type") then
