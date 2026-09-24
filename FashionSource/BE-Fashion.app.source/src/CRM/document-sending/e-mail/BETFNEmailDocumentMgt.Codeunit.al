@@ -798,7 +798,15 @@ codeunit 5079207 "BET FN Email Document Mgt"
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        DocumentPrint: Codeunit "Document-Print";
+        IsHandled: Boolean;
+        NotHasStandardMailMethod: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeNotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry, NotHasStandardMailMethod, IsHandled);
+        if IsHandled then
+            exit(NotHasStandardMailMethod);
+
         case
             BETFNEmailDocumentEntry."Source Type" of
             Database::"Sales Invoice Header":
@@ -818,9 +826,23 @@ codeunit 5079207 "BET FN Email Document Mgt"
             Database::"Sales Header":
                 begin
                     SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
-                    SalesHeader.SetRecFilter();
-                    SalesHeader.EmailRecords(false);
-                    exit(false);
+                    case SalesHeader."Document Type" of
+                        SalesHeader."Document Type"::Order:
+                            begin
+                                SalesHeader.SetRecFilter();
+                                DocumentPrint.EmailSalesHeader(SalesHeader);
+                                exit(false);
+                            end;
+                        SalesHeader."Document Type"::Quote,
+                        SalesHeader."Document Type"::Invoice:
+                            begin
+                                SalesHeader.SetRecFilter();
+                                SalesHeader.EmailRecords(false);
+                                exit(false);
+                            end;
+                    end;
+
+                    exit(true);
                 end;
         end;
         exit(true);
@@ -952,6 +974,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateEmailDocumentEntryWithSourceNo(SourceNo: Code[20]; SourceType: Integer; SourceSystemId: Guid; Manual: Boolean; EntryType: Enum "BET FN Email Doc. Entry Type"; var EntryNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNotHasStandardMethodForSendingEmailData(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var NotHasStandardMailMethod: Boolean; var IsHandled: Boolean)
     begin
     end;
 
