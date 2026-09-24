@@ -411,7 +411,7 @@ table 5407833 "BET FN Component Providing Ln"
                 // mehr Menge beistellen, als Bedarf --> Delta in separatem Feld merken
                 if Rec."Qty. To Provide" > Rec."Quantity Reqiured (Base)" then begin
                     Rec."Additional Prov. Qty." := Rec."Qty. To Provide" - Rec."Quantity Reqiured (Base)";    // Delta
-                    Rec.Validate("Quantity to Provide (Base)", Rec."Quantity Reqiured (Base)");                               // FN-Beistellmenge = Bedarf
+                    Rec.Validate("Quantity to Provide (Base)", Rec."Quantity Reqiured (Base)");                 // FN-Beistellmenge = Bedarf
                 end else begin
                     Rec."Additional Prov. Qty." := 0;            // Delta
                     Rec.Validate("Quantity to Provide (Base)", Rec."Qty. To Provide");
@@ -608,7 +608,8 @@ table 5407833 "BET FN Component Providing Ln"
 
         PhysicalInventoryQtyBase := GetPhysicalInventoryQtyBaseForVendorLot(LotNo);
         OtherAssignedQtyBase := GetVendorLotAssignedQtyBaseOnPurchaseComponentLines(LotNo) +
-            GetVendorLotAssignedQtyBaseOnComponentProvidingLines(LotNo) -
+            GetVendorLotAssignedQtyBaseOnComponentProvidingLines(LotNo) +
+            GetVendorLotAssignedQtyBaseOnTransferLines(LotNo) -
             CurrentLineAssignedQtyBase;
 
         AvailableQtyBase := PhysicalInventoryQtyBase - OtherAssignedQtyBase;
@@ -681,6 +682,23 @@ table 5407833 "BET FN Component Providing Ln"
         ReservationEntry: Record "Reservation Entry";
     begin
         ReservationEntry.SetRange("Source Type", Database::"BET FN Purchase Component Line");
+        ReservationEntry.SetRange("Item No.", "Item No.");
+        ReservationEntry.SetRange("Variant Code", "Variant Code");
+        ReservationEntry.SetRange("Location Code", "Vendor Component Location Code");
+        ReservationEntry.SetRange(Positive, false);
+        ReservationEntry.SetRange("Lot No.", LotNo);
+        if ReservationEntry.IsEmpty() then
+            exit(0);
+
+        ReservationEntry.CalcSums("Quantity (Base)");
+        exit(Abs(ReservationEntry."Quantity (Base)"));
+    end;
+
+    local procedure GetVendorLotAssignedQtyBaseOnTransferLines(LotNo: Code[50]): Decimal
+    var
+        ReservationEntry: Record "Reservation Entry";
+    begin
+        ReservationEntry.SetRange("Source Type", Database::"Transfer Line");
         ReservationEntry.SetRange("Item No.", "Item No.");
         ReservationEntry.SetRange("Variant Code", "Variant Code");
         ReservationEntry.SetRange("Location Code", "Vendor Component Location Code");

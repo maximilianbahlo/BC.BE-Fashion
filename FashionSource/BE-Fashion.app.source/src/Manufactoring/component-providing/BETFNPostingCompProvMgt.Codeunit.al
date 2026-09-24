@@ -408,6 +408,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         ComponentProvidingLine: Record "BET FN Component Providing Ln";
         CompProvidingDetailLine: Record "BET FN Component Prov Dtl Ln";
         PurchaseComponentLine: Record "BET FN Purchase Component Line";
+        TempTransferTrackingSplit: Record "Reservation Entry" temporary;
         RemainingTransferCapacityBase: Decimal;
         TotalPostedTransferQtyBase: Decimal;
         TotalTransferQtyBase: Decimal;
@@ -424,6 +425,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         TotalTransferQtyBase := Round(Abs(TransferShipmentLine."Quantity (Base)"), 0.00001);
         QtyRemaining := TotalTransferQtyBase;
         TotalPostedTransferQtyBase := Round(GetPostedTransferShipmentQtyBase(ComponentProvidingLine), 0.00001);
+        BuildTransferShipmentTrackingSplit(TransferShipmentLine, TempTransferTrackingSplit);
 
         CompProvidingDetailLine.SetRange("Document No.", ComponentProvidingLine."Document No.");
         CompProvidingDetailLine.SetRange("Document Line No.", ComponentProvidingLine."Line No.");
@@ -456,7 +458,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                 CompProvidingDetailLine."Posted Quantity" := CompProvidingDetailLine."Transfer Qty. Posted";
                 CompProvidingDetailLine.Modify();
 
-                InsertTransferShipmentPostingEntry(TransferShipmentLine, PostingDate, CompProvidingDetailLine, PurchaseComponentLine, QtyToApply, QtyToApplyBase);
+                InsertTransferShipmentPostingEntries(TransferShipmentLine, PostingDate, CompProvidingDetailLine, PurchaseComponentLine, QtyToApplyBase, TempTransferTrackingSplit);
                 QtyRemaining := Round(QtyRemaining - QtyToApplyBase, 0.00001);
             until CompProvidingDetailLine.Next() = 0;
 
@@ -525,7 +527,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                     // Komponentenbestellzeile auf 0 setzen: 
                     if BETFNPurchaseComponentLine."Additional Prov. Qty." > 0 then begin
                         BETFNPurchaseComponentLine."Cons. Add. Prov. Qty." := BETFNPurchaseComponentLine."Additional Prov. Qty.";
-                        BETFNPurchaseComponentLine."Additional Prov. Qty." := 0;
+                        BETFNPurchaseComponentLine.Validate("Additional Prov. Qty.", 0);
                         ModifyRecord := true;
                     end;
 
@@ -777,7 +779,67 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         exit(Value2);
     end;
 
-    local procedure InsertTransferShipmentPostingEntry(TransferShipmentLine: Record "Transfer Shipment Line"; PostingDate: Date; CompProvidingDetailLine: Record "BET FN Component Prov Dtl Ln"; PurchaseComponentLine: Record "BET FN Purchase Component Line"; QtyToApply: Decimal; QtyToApplyBase: Decimal)
+    local procedure CopySignDecimal(Value: Decimal; SignValue: Decimal): Decimal
+    begin
+        if SignValue < 0 then
+            exit(-Abs(Value));
+
+        exit(Abs(Value));
+    end;
+
+    local procedure InsertTransferShipmentPostingEntries(TransferShipmentLine: Record "Transfer Shipment Line"; PostingDate: Date; CompProvidingDetailLine: Record "BET FN Component Prov Dtl Ln"; PurchaseComponentLine: Record "BET FN Purchase Component Line"; QtyToApplyBase: Decimal; var TempTransferTrackingSplit: Record "Reservation Entry" temporary)
+    var
+        RemainingQtyBase: Decimal;
+    begin
+        RemainingQtyBase := QtyToApplyBase;
+        if (RemainingQtyBase <= 0) then
+            exit;
+
+        if TempTransferTrackingSplit.IsEmpty() then begin
+            InsertTransferShipmentPostingEntry(TransferShipmentLine, PostingDate, CompProvidingDetailLine, PurchaseComponentLine, CalcQty(PurchaseComponentLine, RemainingQtyBase), RemainingQtyBase, '');
+            exit;
+        end;
+
+        while RemainingQtyBase > 0 do
+            if not InsertTransferShipmentPostingEntryFromTrackingSplit(TransferShipmentLine, PostingDate, CompProvidingDetailLine, PurchaseComponentLine, TempTransferTrackingSplit, RemainingQtyBase) then begin
+                InsertTransferShipmentPostingEntry(TransferShipmentLine, PostingDate, CompProvidingDetailLine, PurchaseComponentLine, CalcQty(PurchaseComponentLine, RemainingQtyBase), RemainingQtyBase, '');
+                exit;
+            end;
+    end;
+
+    local procedure InsertTransferShipmentPostingEntryFromTrackingSplit(TransferShipmentLine: Record "Transfer Shipment Line"; PostingDate: Date; CompProvidingDetailLine: Record "BET FN Component Prov Dtl Ln"; PurchaseComponentLine: Record "BET FN Purchase Component Line"; var TempTransferTrackingSplit: Record "Reservation Entry" temporary; var RemainingQtyBase: Decimal): Boolean
+    var
+        LotNo: Code[50];
+        QtyChunkBase: Decimal;
+    begin
+        if RemainingQtyBase <= 0 then
+            exit(false);
+
+        TempTransferTrackingSplit.Reset();
+        TempTransferTrackingSplit.SetFilter("Quantity (Base)", '<>%1', 0);
+        if not TempTransferTrackingSplit.FindFirst() then
+            exit(false);
+
+        LotNo := TempTransferTrackingSplit."Lot No.";
+        QtyChunkBase := MinDecimal(Abs(TempTransferTrackingSplit."Quantity (Base)"), RemainingQtyBase);
+        if QtyChunkBase <= 0 then
+            exit(false);
+
+        InsertTransferShipmentPostingEntry(TransferShipmentLine, PostingDate, CompProvidingDetailLine, PurchaseComponentLine, CalcQty(PurchaseComponentLine, QtyChunkBase), QtyChunkBase, LotNo);
+
+        TempTransferTrackingSplit."Quantity (Base)" := CopySignDecimal(Abs(TempTransferTrackingSplit."Quantity (Base)") - QtyChunkBase, TempTransferTrackingSplit."Quantity (Base)");
+        TempTransferTrackingSplit."Qty. to Handle (Base)" := TempTransferTrackingSplit."Quantity (Base)";
+        TempTransferTrackingSplit."Qty. to Invoice (Base)" := TempTransferTrackingSplit."Quantity (Base)";
+        if TempTransferTrackingSplit."Quantity (Base)" = 0 then
+            TempTransferTrackingSplit.Delete()
+        else
+            TempTransferTrackingSplit.Modify();
+
+        RemainingQtyBase -= QtyChunkBase;
+        exit(true);
+    end;
+
+    local procedure InsertTransferShipmentPostingEntry(TransferShipmentLine: Record "Transfer Shipment Line"; PostingDate: Date; CompProvidingDetailLine: Record "BET FN Component Prov Dtl Ln"; PurchaseComponentLine: Record "BET FN Purchase Component Line"; QtyToApply: Decimal; QtyToApplyBase: Decimal; PreferredLotNo: Code[50])
     var
         PostingEntry: Record "BET FN Comp Prov Post Entry";
         TransferShipmentHeader: Record "Transfer Shipment Header";
@@ -796,7 +858,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         PostingEntry."Component Location Code" := TransferShipmentHeader."Transfer-from Code";
         PostingEntry.Quantity := QtyToApply;
         PostingEntry."Quantity (Base)" := QtyToApplyBase;
-        PostingEntry."Lot No." := ResolvePostingEntryLotNo(PurchaseComponentLine, CompProvidingDetailLine, '');
+        PostingEntry."Lot No." := ResolvePostingEntryLotNo(PurchaseComponentLine, CompProvidingDetailLine, PreferredLotNo);
         PostingEntry.Insert();
     end;
 
@@ -922,6 +984,42 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
             exit(ReservationEntry."Lot No.");
 
         exit('');
+    end;
+
+    local procedure BuildTransferShipmentTrackingSplit(TransferShipmentLine: Record "Transfer Shipment Line"; var TempTransferTrackingSplit: Record "Reservation Entry" temporary)
+    var
+        ItemEntryRelation: Record "Item Entry Relation";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        NextEntryNo: Integer;
+    begin
+        TempTransferTrackingSplit.Reset();
+        TempTransferTrackingSplit.DeleteAll();
+
+        ItemEntryRelation.SetCurrentKey("Source ID", "Source Type");
+        ItemEntryRelation.SetRange("Source Type", Database::"Transfer Shipment Line");
+        ItemEntryRelation.SetRange("Source ID", TransferShipmentLine."Document No.");
+        ItemEntryRelation.SetRange("Source Ref. No.", TransferShipmentLine."Line No.");
+        if not ItemEntryRelation.FindSet() then
+            exit;
+
+        repeat
+            if not ItemLedgerEntry.Get(ItemEntryRelation."Item Entry No.") then
+                continue;
+            if ItemLedgerEntry."Lot No." = '' then
+                continue;
+
+            NextEntryNo += 1;
+            Clear(TempTransferTrackingSplit);
+            TempTransferTrackingSplit.Init();
+            TempTransferTrackingSplit."Entry No." := NextEntryNo;
+            TempTransferTrackingSplit.Positive := false;
+            TempTransferTrackingSplit."Lot No." := ItemLedgerEntry."Lot No.";
+            TempTransferTrackingSplit.Quantity := -Abs(ItemLedgerEntry.Quantity);
+            TempTransferTrackingSplit."Quantity (Base)" := -Abs(ItemLedgerEntry.Quantity);
+            TempTransferTrackingSplit."Qty. to Handle (Base)" := TempTransferTrackingSplit."Quantity (Base)";
+            TempTransferTrackingSplit."Qty. to Invoice (Base)" := TempTransferTrackingSplit."Quantity (Base)";
+            TempTransferTrackingSplit.Insert();
+        until ItemEntryRelation.Next() = 0;
     end;
 
     local procedure GetPostedTransferShipmentQtyBase(ComponentProvidingLine: Record "BET FN Component Providing Ln"): Decimal

@@ -1311,7 +1311,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 BETFNComponentProvDtlLn.Modify();
             end;
 
-            BETFNPurchaseComponentLine."Additional Prov. Qty." := AdditionalQty;
+            BETFNPurchaseComponentLine.Validate("Additional Prov. Qty.", AdditionalQty);
             BETFNPurchaseComponentLine.Modify();
         end;
     end;
@@ -1340,7 +1340,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                                               BETFNComponentProvDtlLn."Purch. Comp. Line No.");
                 LineAdditionalQty := ConsumeAdditionalQtyFromTrackingSplit(TempItemTrackingSplit, TempAdditionalQtySplit, AdditionalQtyRemaining);
                 if LineAdditionalQty <> 0 then begin
-                    BETFNPurchaseComponentLine."Additional Prov. Qty." := LineAdditionalQty;
+                    BETFNPurchaseComponentLine.Validate("Additional Prov. Qty.", LineAdditionalQty);
                     BETFNPurchaseComponentLine.AppendItemTrackingFromReservationEntries(TempAdditionalQtySplit, LineAdditionalQty);
                     BETFNPurchaseComponentLine.Modify();
                     BETFNComponentProvDtlLn."Additional Prov. Qty." := LineAdditionalQty;

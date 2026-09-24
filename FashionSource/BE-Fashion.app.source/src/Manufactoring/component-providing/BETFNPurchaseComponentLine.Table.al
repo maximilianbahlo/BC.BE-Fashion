@@ -532,6 +532,10 @@ table 5407831 "BET FN Purchase Component Line"
             ToolTip = 'Specifies the quantity to provide additionaly.';
             BlankZero = true;
             DecimalPlaces = 0 : 5;
+            trigger OnValidate()
+            begin
+                InitOutstandingQty();
+            end;
         }
         field(84; "Cons. Add. Prov. Qty."; Decimal)
         {
