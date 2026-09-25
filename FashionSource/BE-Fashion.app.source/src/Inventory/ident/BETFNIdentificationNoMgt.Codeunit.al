@@ -829,7 +829,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     ItemJournalLine_LT.Get(CopyStr(ReservationEntry_PT."Source ID", 1, MaxStrLen(ItemJournalLine_LT."Journal Template Name")), ReservationEntry_PT."Source Batch Name", ReservationEntry_PT."Source Ref. No.");
                     AddIdentCardFieldsFromItemJrnlLine(IdentCard_LT, ItemJournalLine_LT);
                 end;
+            else
+                AddIdentCardFieldsFromResEntry(IdentCard_LT, ReservationEntry_PT, Item_LT); // Default case for other source types
         end;
+
         IdentCard_LT.Insert(true);
 
     end;
@@ -924,6 +927,39 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         IdentCard_PT."Label Type" := ItemJournalLine_PT."BET FN Label Type";
 
+    end;
+
+    local procedure AddIdentCardFieldsFromResEntry(var BETFNIdentificationCard: Record "BET FN Identification Card"; ReservationEntry: Record "Reservation Entry"; Item: Record Item)
+    begin
+        BETFNIdentificationCard."Item No." := ReservationEntry."Item No.";
+        BETFNIdentificationCard.Description := ReservationEntry.Description;
+        BETFNIdentificationCard."Variant Code" := ReservationEntry."Variant Code";
+        BETFNIdentificationCard."Size Run" := ReservationEntry."BET FN Size Run";
+        BETFNIdentificationCard.Size := ReservationEntry."BET FN Size";
+        BETFNIdentificationCard.Colour := ReservationEntry."BET FN Colour";
+        BETFNIdentificationCard."Posting Date" := WorkDate();
+
+        BETFNIdentificationCard."Vendor No." := Item."Vendor No.";
+        BETFNIdentificationCard."Vendor Item No. 50" := Item."Vendor Item No.";
+
+        BETFNIdentificationCard."Item Category Code" := Item."Item Category Code";
+        BETFNIdentificationCard."Label Type" := Item."BET FN Label Type";
+        BETFNIdentificationCard."Ident Numbers Type Enum" := Item."BET FN Ident Nos Type Enum";
+        BETFNIdentificationCard.Season := Item."BET FN Season";
+        BETFNIdentificationCard.Brand := Item."BET FN Brand";
+        BETFNIdentificationCard.Division := Item."BET FN Division";
+        BETFNIdentificationCard."Main Waregroup" := Item."BET FN Main Waregroup";
+
+        BETFNIdentificationCard.FDim1 := Item."BET FN FDim1";
+        BETFNIdentificationCard.FDim2 := Item."BET FN FDim2";
+        BETFNIdentificationCard.FDim3 := Item."BET FN FDim3";
+        BETFNIdentificationCard.FDim4 := Item."BET FN FDim4";
+        BETFNIdentificationCard.FDim5 := Item."BET FN FDim5";
+        BETFNIdentificationCard.FDim6 := Item."BET FN FDim6";
+        BETFNIdentificationCard.FDim7 := Item."BET FN FDim7";
+        BETFNIdentificationCard.FDim8 := Item."BET FN FDim8";
+        BETFNIdentificationCard.FDim9 := Item."BET FN FDim9";
+        BETFNIdentificationCard.FDim10 := Item."BET FN FDim10";
     end;
 
     local procedure CheckExistingIdentCard(ReservationEntry_PT: Record "Reservation Entry"; IdentCard_PT: Record "BET FN Identification Card")
