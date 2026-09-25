@@ -4,9 +4,6 @@
 /// </summary>
 table 5138707 "BET FN Collection Themes"
 {
-    ObsoleteState = Pending;
-    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
-    ObsoleteTag = '28.1';
     Caption = 'Theme';
     DrillDownPageId = "BET FN Collection Themes";
     LookupPageId = "BET FN Collection Themes";
@@ -32,11 +29,17 @@ table 5138707 "BET FN Collection Themes"
         {
             Caption = 'First Delivery Date';
             ToolTip = 'Specifies the First Delivery Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.4])';
+            ObsoleteTag = '28.4';
         }
         field(4; "Last Delivery Date"; Date)
         {
             Caption = 'Last Delivery Date';
             ToolTip = 'Specifies the Last Delivery Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.4])';
+            ObsoleteTag = '28.4';
         }
     }
 

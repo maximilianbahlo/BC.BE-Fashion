@@ -42,17 +42,9 @@ page 5138724 "BET FN Collections List"
                 }
                 field(Theme; Rec.Theme)
                 {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
-                    ObsoleteTag = '28.1';
-                    Visible = false;
                 }
                 field("Theme Description"; Rec."Theme Description")
                 {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
-                    ObsoleteTag = '28.1';
-                    Visible = false;
                 }
             }
         }

@@ -650,10 +650,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
                 action("Collection Themes")
                 {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
-                    ObsoleteTag = '28.1';
-                    Visible = false;
+                    AccessByPermission = tabledata "BET FN Collection Themes" = r;
                     ApplicationArea = All;
                     Caption = 'Collection Themes';
                     RunObject = page "BET FN Collection Themes";

@@ -70,18 +70,12 @@ table 5138708 "BET FN Collection Header"
         }
         field(7; Theme; Code[20])
         {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
-            ObsoleteTag = '28.1';
             Caption = 'Theme';
             TableRelation = "BET FN Collection Themes";
             ToolTip = 'Specifies the Theme.';
         }
         field(8; "Theme Description"; Text[250])
         {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#35451 Pending removal - Reason: deprecated (will be removed in [30.1])';
-            ObsoleteTag = '28.1';
             CalcFormula = lookup("BET FN Collection Themes".Description where(Code = field(Theme)));
             Caption = 'Theme Description';
             Editable = false;

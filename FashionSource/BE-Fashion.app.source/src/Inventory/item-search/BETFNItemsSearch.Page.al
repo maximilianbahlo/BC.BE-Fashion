@@ -651,7 +651,6 @@ page 5581098 "BET FN Items Search"
     /// SetThemeFilter.
     /// </summary>
     /// <param name="ThemeFilter">Text[1024].</param>
-    [Obsolete('#35451 Pending removal - Reason: deprecated (will be removed in [30.1])', '28.1')]
     procedure SetThemeFilter(ThemeFilter: Text[1024])
     begin
         ItemSearch_GT.SetFilter("Main Collection Filter", CopyStr(ThemeFilter, 1, MaxStrLen(ItemSearch_GT."Main Collection Filter")));

@@ -12,9 +12,7 @@ permissionset 5079216 "MDA-Item - View"
         tabledata "BET FN Collection Delivery Tms" = R,
         tabledata "BET FN Collection Header" = R,
         tabledata "BET FN Collection Line" = R,
-#pragma warning disable AL0432
         tabledata "BET FN Collection Themes" = R,
-#pragma warning restore AL0432
         tabledata "BET FN Colour" = R,
         tabledata "BET FN Colours Assigned" = R,
 #pragma warning disable AL0432

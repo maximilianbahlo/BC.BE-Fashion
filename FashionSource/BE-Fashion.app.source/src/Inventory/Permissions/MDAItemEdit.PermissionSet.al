@@ -12,9 +12,7 @@ permissionset 5079217 "MDA-Item - Edit"
         tabledata "BET FN Collection Delivery Tms" = RIMD,
         tabledata "BET FN Collection Header" = RIMD,
         tabledata "BET FN Collection Line" = RIMD,
-#pragma warning disable AL0432
         tabledata "BET FN Collection Themes" = RIMD,
-#pragma warning restore AL0432
         tabledata "BET FN Colours Assigned" = RIMD,
 #pragma warning disable AL0432
         tabledata "BET FN Correction Entry Item" = R,
