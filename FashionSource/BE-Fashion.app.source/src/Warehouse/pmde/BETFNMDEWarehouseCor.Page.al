@@ -105,6 +105,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             field(Quantity; Rec.Quantity)
             {
+                Editable = false;
                 ToolTip = 'Specifies the value of the Quantity field.';
 
                 trigger OnAssistEdit()
@@ -125,9 +126,9 @@ page 5407716 "BET FN MDE Warehouse Cor"
         {
             action("Select Location")
             {
-                Caption = 'Select Location';
-                ToolTip = 'Select Location';
-                Image = Warehouse;
+                Caption = 'Change Location';
+                ToolTip = 'Change Location';
+                Image = ChangeStatus;
 
                 trigger OnAction()
                 begin
@@ -148,8 +149,9 @@ page 5407716 "BET FN MDE Warehouse Cor"
             action("Insert Quantity")
             {
                 Caption = 'Insert Quantity';
-                ToolTip = 'Insert Quantity';
+                ToolTip = 'Change Quantity';
                 Image = Calculate;
+                Visible = false;
 
                 trigger OnAction()
                 begin
@@ -230,12 +232,13 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
         if Rec."Location Code" = '' then begin
             Text_L := LocationLbl;
-            TextPushButton_L := LocationLbl;
             ScanState_G := ScanState_G::Location;
+            CurrPage.BETADDButton.Visible(false);
         end else begin
             Text_L := ItemLbl;
             TextPushButton_L := PostLbl;
             ScanState_G := ScanState_G::Item;
+            CurrPage.BETADDButton.Visible(true);
             if Location_LT.Get(CopyStr(Rec."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then begin
                 Text_L := BinLbl;
                 ScanState_G := ScanState_G::Bin;
@@ -291,12 +294,13 @@ page 5407716 "BET FN MDE Warehouse Cor"
     begin
         if Rec."Location Code" = '' then begin
             Text_L := LocationLbl;
-            TextPushButton_L := LocationLbl;
             ScanState_G := ScanState_G::Location;
+            CurrPage.BETADDButton.Visible(false);
         end else begin
             Text_L := ItemLbl;
             TextPushButton_L := PostLbl;
             ScanState_G := ScanState_G::Item;
+            CurrPage.BETADDButton.Visible(true);
             if Location_LT.Get(CopyStr(Rec."Location Code", 1, MaxStrLen(Location_LT.Code))) and Location_LT."Bin Mandatory" then begin
                 Text_L := BinLbl;
                 ScanState_G := ScanState_G::Bin;
@@ -342,8 +346,10 @@ page 5407716 "BET FN MDE Warehouse Cor"
             end;
         end;
 
-        CurrPage.BETFNScanField.Value(Text_L);
+        CurrPage.BETFNScanField.Caption(Text_L);
+        CurrPage.BETFNScanField.Value('');
         CurrPage.BETFNScanField.Create();
+        CurrPage.BETFNScanField.Focus();
         Cancel_G := false;
     end;
 
@@ -416,10 +422,12 @@ page 5407716 "BET FN MDE Warehouse Cor"
             PlaySound(Enum::"BET ADD AudioType"::Success);
             CurrPage.BETFNScanField.Value('');
             CurrPage.BETFNScanField.Caption(ItemLbl);
+            CurrPage.BETFNScanField.Focus();
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
+            CurrPage.BETFNScanField.Focus();
         end;
     end;
 
@@ -436,6 +444,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
@@ -461,11 +470,14 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
             CurrPage.BETFNScanField.Value('');
             CurrPage.BETFNScanField.Caption(Text_L);
+            CurrPage.BETADDButton.Visible(true);
+            CurrPage.BETFNScanField.Focus();
         end else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;
         CurrPage.BETFNScanField.Value('');
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure ShowScanResult()
@@ -537,6 +549,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
             ScanState_G := ScanState_G::Item;
         end;
         CurrPage.BETADDButton.Text(PostLbl);
+        CurrPage.BETADDButton.Visible(true);
+        CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure SelectReasonCode(var MDEProcess_PT: Record "BET FN MDE Process")

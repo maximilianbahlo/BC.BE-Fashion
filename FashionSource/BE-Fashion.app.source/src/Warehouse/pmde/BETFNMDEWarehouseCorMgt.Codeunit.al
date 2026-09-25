@@ -33,10 +33,9 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId());
-        //WarehouseEmployee_LT.SetRange(Default,true);
-        if WarehouseEmployee_LT.Count() = 1 then
-            if WarehouseEmployee_LT.FindFirst() then
-                MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
+        WarehouseEmployee_LT.SetRange(Default, true);
+        if WarehouseEmployee_LT.FindFirst() then
+            MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
         FashionSetup_LT.Get();
         MDEProcess_PT."Reason Code" := FashionSetup_LT."Logistic Corr. Reason Code";
     end;
