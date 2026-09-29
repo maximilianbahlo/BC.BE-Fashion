@@ -88,6 +88,7 @@ page 5079316 "BET FN Inventory Matrix"
                         Caption = 'Division Filter';
                         QuickEntry = false;
                         Visible = DivisionVisible;
+                        Importance = Additional;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -113,6 +114,7 @@ page 5079316 "BET FN Inventory Matrix"
                         Caption = 'Main Waregroup Filter';
                         QuickEntry = false;
                         Visible = MainWaregroupVisible;
+                        Importance = Additional;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -138,6 +140,7 @@ page 5079316 "BET FN Inventory Matrix"
                         Caption = 'Item Category Filter';
                         QuickEntry = false;
                         Visible = ItemCategoryCodeVisible;
+                        Importance = Additional;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -162,6 +165,7 @@ page 5079316 "BET FN Inventory Matrix"
                         ToolTip = 'Specifies the Brand Filter.';
                         Caption = 'Brand Filter';
                         QuickEntry = false;
+                        Importance = Additional;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -186,6 +190,7 @@ page 5079316 "BET FN Inventory Matrix"
                         ToolTip = 'Specifies the Vendor Filter.';
                         Caption = 'Vendor Filter';
                         QuickEntry = false;
+                        Importance = Additional;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -317,6 +322,7 @@ page 5079316 "BET FN Inventory Matrix"
                         ToolTip = 'Specifies the Company Filter.';
                         Caption = 'Company Filter';
                         QuickEntry = false;
+                        Importance = Additional;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -465,180 +471,6 @@ page 5079316 "BET FN Inventory Matrix"
                         end;
                     }
                 }
-                group("Date Filter")
-                {
-                    Caption = 'Date Filter';
-                    field("Show Inventory"; ShowInventoryGlobal)
-                    {
-                        ToolTip = 'Specifies if the inventory will be shown.';
-                        Caption = 'Inventory';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                        end;
-                    }
-                    field("Date Filter Inventory"; DateFilterInventoryGlobal)
-                    {
-                        ToolTip = 'Specifies the Date Filter for the Inventory.';
-                        Caption = 'Date Filter Inventory';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            DateFilterInventoryGOnAfterVal();
-                        end;
-                    }
-                    field("Show Sale"; ShowSaleGlobal)
-                    {
-                        ToolTip = 'Specifies if the sales will be shown.';
-                        Caption = 'Sale';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                        end;
-                    }
-                    field("Date Filter Sales"; DateFilterSalesGlobal)
-                    {
-                        ToolTip = 'Specifies the Date Filter for Sales.';
-                        Caption = 'Date Filter Sales';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            DateFilterSalesGOnAfterValidat();
-                        end;
-                    }
-                    field("Show Purchase"; ShowPurchaseGlobal)
-                    {
-                        ToolTip = 'Specifies if the purchases will be shown.';
-                        Caption = 'Purchase';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                        end;
-                    }
-                    field("Date Filter Purchase"; DateFilterPurchaseGlobal)
-                    {
-                        ToolTip = 'Specifies the Date Filter for Purchases.';
-                        Caption = 'Date Filter Purchase';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            DateFilterPurchaseGOnAfterVali();
-                        end;
-                    }
-                    field("Sales Order"; ShowSalesOrderGlobal)
-                    {
-                        ToolTip = 'Specifies if sales orders will be shown.';
-                        Caption = 'Sales Order';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                        end;
-                    }
-                    field("Sales Order Filter"; DateFilterSalesOrderGlobal)
-                    {
-                        ToolTip = 'Specifies the Sales Order Filter.';
-                        Caption = 'Date Filter Sales Order';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            DateFilterSalesOrderGOnAfterVa();
-                        end;
-                    }
-                    field("Show Whse. Shipment"; ShowWarehouseShipmentGlobal)
-                    {
-                        ToolTip = 'Specifies if warehouse shipments will be shown.';
-                        Caption = 'Warehouse Shipment';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                        end;
-                    }
-                    field("Date Filter Whse. Shipment"; DateFilterWarehouseShipmentGlobal)
-                    {
-                        ToolTip = 'Specifies the Date Filter for warehouse shipments.';
-                        Caption = 'Datefilter Whs. Shipment';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            DateFilterWhsShipmentGOnAfterVa();
-                        end;
-                    }
-                    field("Show Purchase Order"; ShowPurchaseOrderGlobal)
-                    {
-                        ToolTip = 'Specifies if purchase orders will be shown.';
-                        Caption = 'Purchase Order';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                        end;
-                    }
-                    field("Date Filter Purchase Order"; DateFilterPurchaseOrderGlobal)
-                    {
-                        ToolTip = 'Specifies the Date Filter for Purchase Orders.';
-                        Caption = 'Date Filter Purchase Order';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            DateFilterPurchaseOrderGOnAfte();
-                        end;
-                    }
-                    field("Show Keep In Stock Qty."; ShowKeepInStockQtyGlobal)
-                    {
-                        Caption = 'Keep in Stock Quantity';
-                        ToolTip = 'Specifies if the Keep In Stock quantity will be shown in the matrix. The line shows only the latest keep in stock qty!';
-                        QuickEntry = false;
-
-                        trigger OnValidate()
-                        begin
-                            ShowOnPush();
-                            if ShowKeepInStockQtyGlobal then begin
-                                Rec."Start Date Keep in Stock Qty." := Today();
-                                Rec."Ending Date Keep in Stock Qty." := 0D;
-
-                                if not Rec.Modify() then
-                                    Rec.Insert();
-                            end;
-                            CurrPage.Update(false);
-                        end;
-                    }
-                    group("")
-                    {
-                        Visible = ShowKeepInStockQtyGlobal;
-                        ShowCaption = false;
-                        field("Start Date Keep in Stock Qty."; Rec."Start Date Keep in Stock Qty.")
-                        {
-                            Caption = 'Start Date Keep in Stock Qty.';
-                            ShowMandatory = true;
-
-                            trigger OnValidate()
-                            begin
-                                ShowOnPush();
-                            end;
-                        }
-                        field("End Date Keep in Stock Qty."; Rec."Ending Date Keep in Stock Qty.")
-                        {
-                            Caption = 'End Date Keep in Stock Qty.';
-                        }
-                    }
-                }
                 group(Item)
                 {
                     Caption = 'Item';
@@ -677,6 +509,186 @@ page 5079316 "BET FN Inventory Matrix"
 
                             CurrPage.Update(false);
                         end;
+                    }
+                }
+            }
+            group("Date Filter")
+            {
+                Caption = 'Date Filter';
+                field("Show Inventory"; ShowInventoryGlobal)
+                {
+                    ToolTip = 'Specifies if the inventory will be shown.';
+                    Caption = 'Inventory';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                    end;
+                }
+                field("Date Filter Inventory"; DateFilterInventoryGlobal)
+                {
+                    ToolTip = 'Specifies the Date Filter for the Inventory.';
+                    Caption = 'Date Filter Inventory';
+                    Editable = ShowInventoryGlobal;
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        DateFilterInventoryGOnAfterVal();
+                    end;
+                }
+                field("Show Sale"; ShowSaleGlobal)
+                {
+                    ToolTip = 'Specifies if the sales will be shown.';
+                    Caption = 'Sale';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                    end;
+                }
+                field("Date Filter Sales"; DateFilterSalesGlobal)
+                {
+                    ToolTip = 'Specifies the Date Filter for Sales.';
+                    Caption = 'Date Filter Sales';
+                    Editable = ShowSaleGlobal;
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        DateFilterSalesGOnAfterValidat();
+                    end;
+                }
+                field("Show Purchase"; ShowPurchaseGlobal)
+                {
+                    ToolTip = 'Specifies if the purchases will be shown.';
+                    Caption = 'Purchase';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                    end;
+                }
+                field("Date Filter Purchase"; DateFilterPurchaseGlobal)
+                {
+                    ToolTip = 'Specifies the Date Filter for Purchases.';
+                    Caption = 'Date Filter Purchase';
+                    Editable = ShowPurchaseGlobal;
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        DateFilterPurchaseGOnAfterVali();
+                    end;
+                }
+                field("Sales Order"; ShowSalesOrderGlobal)
+                {
+                    ToolTip = 'Specifies if sales orders will be shown.';
+                    Caption = 'Sales Order';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                    end;
+                }
+                field("Sales Order Filter"; DateFilterSalesOrderGlobal)
+                {
+                    ToolTip = 'Specifies the Sales Order Filter.';
+                    Caption = 'Date Filter Sales Order';
+                    Editable = ShowSalesOrderGlobal;
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        DateFilterSalesOrderGOnAfterVa();
+                    end;
+                }
+                field("Show Whse. Shipment"; ShowWarehouseShipmentGlobal)
+                {
+                    ToolTip = 'Specifies if warehouse shipments will be shown.';
+                    Caption = 'Warehouse Shipment';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                    end;
+                }
+                field("Date Filter Whse. Shipment"; DateFilterWarehouseShipmentGlobal)
+                {
+                    ToolTip = 'Specifies the Date Filter for warehouse shipments.';
+                    Caption = 'Datefilter Whs. Shipment';
+                    Editable = ShowWarehouseShipmentGlobal;
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        DateFilterWhsShipmentGOnAfterVa();
+                    end;
+                }
+                field("Show Purchase Order"; ShowPurchaseOrderGlobal)
+                {
+                    ToolTip = 'Specifies if purchase orders will be shown.';
+                    Caption = 'Purchase Order';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                    end;
+                }
+                field("Date Filter Purchase Order"; DateFilterPurchaseOrderGlobal)
+                {
+                    ToolTip = 'Specifies the Date Filter for Purchase Orders.';
+                    Caption = 'Date Filter Purchase Order';
+                    Editable = ShowPurchaseOrderGlobal;
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        DateFilterPurchaseOrderGOnAfte();
+                    end;
+                }
+                field("Show Keep In Stock Qty."; ShowKeepInStockQtyGlobal)
+                {
+                    Caption = 'Keep in Stock Quantity';
+                    ToolTip = 'Specifies if the Keep In Stock quantity will be shown in the matrix. The line shows only the latest keep in stock qty!';
+                    QuickEntry = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowOnPush();
+                        if ShowKeepInStockQtyGlobal then begin
+                            Rec."Start Date Keep in Stock Qty." := Today();
+                            Rec."Ending Date Keep in Stock Qty." := 0D;
+                            CurrPage.SaveRecord();
+                        end;
+                        CurrPage.Update(false);
+                    end;
+                }
+                group("")
+                {
+                    Visible = ShowKeepInStockQtyGlobal;
+                    ShowCaption = false;
+                    field("Start Date Keep in Stock Qty."; Rec."Start Date Keep in Stock Qty.")
+                    {
+                        Caption = 'Start Date Keep in Stock Qty.';
+                        Editable = ShowKeepInStockQtyGlobal;
+                        ShowMandatory = true;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field("End Date Keep in Stock Qty."; Rec."Ending Date Keep in Stock Qty.")
+                    {
+                        Caption = 'End Date Keep in Stock Qty.';
+                        Editable = ShowKeepInStockQtyGlobal;
                     }
                 }
             }
@@ -1221,6 +1233,7 @@ page 5079316 "BET FN Inventory Matrix"
 
     local procedure SetGeneralVisibility()
     begin
+        ItemNoVisible := true;
         OnSetGeneralVisibilityOnSetItemNoVisible(ItemNoVisible);
         OnSetGeneralVisibilityOnSetItemNo2Visible(ItemNo2Visible);
         OnSetGeneralVisibilityOnSetItemDescriptionVisible(ItemDescriptionVisible);

@@ -20,6 +20,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     var
         InventoryMatrixFilterGlobal: Record "BET FN Inventory Matrix";
+        TempKeepInStockQtiesCache_G: Record "BET FN Keep In Stock Qties" temporary;
         SumInclInactiveLbl: Label ' (sum incl. inactive locations)';
         ItemsWithInventoryOnly_G: Boolean;
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
@@ -56,6 +57,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemsLbl: Label 'Items:';
         StatusLbl: Label ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@\', Locked = true, Comment = '@1=Progress Percentage';
     begin
+        TempKeepInStockQtiesCache_G.Reset();
+        TempKeepInStockQtiesCache_G.DeleteAll();
+
         IsHandled := false;
         OnBeforeCreateMatrix(InventoryMatrixFilter_PT, InventoryMatrix_PT, ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P, IsHandled);
         if IsHandled then
@@ -95,6 +99,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Window_L.Open(CreateInventoryMatrixLbl + ItemsLbl + StatusLbl);
 
         InventoryMatrixFilterGlobal := InventoryMatrixFilter_PT;    // in manchen Prozeduren muss auf den Filter zugegriffen werden - um Signaturen nicht zu ändern, wird der Filter global vorgehalten - beim Refactoring bitte "schöner" lösen
+        if ShowKeepInStockQty_P then
+            this.PrepareKeepInStockQtyCache(InventoryMatrixFilter_PT);
 
         Count_L := Item_LT.Count();
 
@@ -102,7 +108,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             Index_L += 1;
             Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
 
-            if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', '') then
+            if CheckIfItemHasInventoryExInternal(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', '', ShowKeepInStockQty_P) then
 #pragma warning disable AL0432
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
 #pragma warning restore AL0432
@@ -132,7 +138,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                     if TempBETFNItemVariantStructureSizeRun.Find('-') then
                         repeat
-                            if this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', TempBETFNItemVariantStructureSizeRun.GetVariantFilter()) then begin
+                            if CheckIfItemHasInventoryExInternal(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '', TempBETFNItemVariantStructureSizeRun.GetVariantFilter(), ShowKeepInStockQty_P) then begin
                                 TempBETFNItemVariantStructureColour.Reset();
                                 TempBETFNItemVariantStructureColour.SetRange("Item No.", TempBETFNItemVariantStructureSizeRun."Item No.");
                                 TempBETFNItemVariantStructureColour.SetRange("Size Run Code", TempBETFNItemVariantStructureSizeRun."Size Run Code");
@@ -149,7 +155,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                             TempBETFNItemVariantStructureColour."Colour Code",
                                             TempBETFNSeasonColour);
                                         if ColourBelongsToSeasonColourFilter_L and
-                                            this.CheckIfItemHasInventoryEx(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter()) then begin
+                                            this.CheckIfItemHasInventoryExInternal(InventoryMatrixFilter_PT, TempBETFNItemVariantStructureColour."Item No.", '', '', '', TempBETFNItemVariantStructureColour.GetVariantFilter(), ShowKeepInStockQty_P) then begin
+
                                             // allgemein über alle Lagerorte
                                             if InventoryMatrixFilter_PT.GetFilter("Location Filter") = '' then begin
                                                 if ShowPurchase_P then
@@ -229,13 +236,14 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                 // D.h. inaktive Transitlager werden übersprungen
                                                 if this.CheckLocation(Location_LT) then
                                                     if ColourBelongsToSeasonColourFilter_L and
-                                                        this.CheckIfItemHasInventoryEx(
+                                                        this.CheckIfItemHasInventoryExInternal(
                                                         InventoryMatrixFilter_PT,
                                                         Item_LT."No.",
                                                         '',
                                                         '',
                                                         Location_LT.Code,
-                                                        TempBETFNItemVariantStructureColour.GetVariantFilter())
+                                                        TempBETFNItemVariantStructureColour.GetVariantFilter(),
+                                                        ShowKeepInStockQty_P)
                                                     then begin
                                                         if ShowPurchase_P then
                                                             this.CreatePurchaseLine(
@@ -324,6 +332,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 end;
         until Item_LT.Next() = 0;
         Window_L.Close();
+        TempKeepInStockQtiesCache_G.Reset();
+        TempKeepInStockQtiesCache_G.DeleteAll();
     end;
 
     local procedure SetItemFilterForSeasonColour(var Item_PT: Record Item; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var TempSeasonColour_PT: Record "BET FN Season Colour" temporary)
@@ -2225,6 +2235,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
 #pragma warning disable AL0432
     procedure CheckIfItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]): Boolean
+    begin
+        exit(CheckIfItemHasInventoryInternal(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, false));
+    end;
+
+    local procedure CheckIfItemHasInventoryInternal(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; ShowKeepInStockQty_P: Boolean): Boolean
     var
         Company_LT: Record Company;
         Location_LT: Record Location;
@@ -2253,15 +2268,24 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 if CalculateThisCompany(Company_LT.Name,
                                         InventoryMatrixFilter_PT,
                                         CheckCompanyInLocationFilter_L) then
-                    if CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name) then
+                    if CheckIfCompanyItemHasInventoryInternal(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name, ShowKeepInStockQty_P) then
                         exit(true);
 
             until Company_LT.Next() = 0;
+
+        if ShowKeepInStockQty_P then
+            if CheckIfItemHasKeepInStockQty(ItemNo_P, LocationCode_P, '') then
+                exit(true);
         exit(false);
     end;
 #pragma warning restore AL0432
 
     procedure CheckIfItemHasInventoryEx(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; VariantFilter: Text): Boolean
+    begin
+        exit(CheckIfItemHasInventoryExInternal(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, VariantFilter, false));
+    end;
+
+    local procedure CheckIfItemHasInventoryExInternal(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; VariantFilter: Text; ShowKeepInStockQty_P: Boolean): Boolean
     var
         Company_LT: Record Company;
         Location_LT: Record Location;
@@ -2290,11 +2314,66 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 if CalculateThisCompany(Company_LT.Name,
                                         InventoryMatrixFilter_PT,
                                         CheckCompanyInLocationFilter_L) then
-                    if CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name, VariantFilter) then
+                    if CheckIfCompanyItemHasInventoryExInternal(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name, VariantFilter, ShowKeepInStockQty_P) then
                         exit(true);
 
             until Company_LT.Next() = 0;
+
+        if ShowKeepInStockQty_P then
+            if CheckIfItemHasKeepInStockQty(ItemNo_P, LocationCode_P, VariantFilter) then
+                exit(true);
         exit(false);
+    end;
+
+    local procedure PrepareKeepInStockQtyCache(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix")
+    var
+        BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
+        StartDateKeepInStockQty: Date;
+    begin
+        TempKeepInStockQtiesCache_G.Reset();
+        TempKeepInStockQtiesCache_G.DeleteAll();
+
+        if not BETFNKeepInStockQties.ReadPermission() then
+            exit;
+
+        if InventoryMatrixFilter_PT."Start Date Keep in Stock Qty." = 0D then
+            StartDateKeepInStockQty := WorkDate()
+        else
+            StartDateKeepInStockQty := InventoryMatrixFilter_PT."Start Date Keep in Stock Qty.";
+
+        BETFNKeepInStockQties.Reset();
+        BETFNKeepInStockQties.SetCurrentKey("Item No.", "Location Code", "Starting Date", "Ending Date");
+        BETFNKeepInStockQties.SetFilter("Item No.", InventoryMatrixFilter_PT.GetFilter("Item No. Filter"));
+        BETFNKeepInStockQties.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
+        BETFNKeepInStockQties.SetFilter("Starting Date", '..%1', StartDateKeepInStockQty);
+        if InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty." <> 0D then
+            BETFNKeepInStockQties.SetFilter("Ending Date", '%1..|%2', InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty.", 0D)
+        else
+            BETFNKeepInStockQties.SetFilter("Ending Date", '%1..|%2', StartDateKeepInStockQty, 0D);
+        BETFNKeepInStockQties.SetFilter("Keep in Stock Quantity", '<>%1', 0);
+        BETFNKeepInStockQties.SetLoadFields("Item No.", "Variant Code", "Location Code", "Starting Date", "Ending Date", "Keep in Stock Quantity");
+
+        if BETFNKeepInStockQties.FindSet(false) then
+            repeat
+                TempKeepInStockQtiesCache_G := BETFNKeepInStockQties;
+                TempKeepInStockQtiesCache_G.Insert(false);
+            until BETFNKeepInStockQties.Next() = 0;
+    end;
+
+    local procedure CheckIfItemHasKeepInStockQty(ItemNo_P: Code[20]; LocationCode_P: Code[10]; VariantFilter_P: Text): Boolean
+    begin
+        TempKeepInStockQtiesCache_G.Reset();
+        if VariantFilter_P <> '' then
+            TempKeepInStockQtiesCache_G.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Starting Date")
+        else
+            TempKeepInStockQtiesCache_G.SetCurrentKey("Item No.", "Location Code", "Starting Date", "Ending Date");
+        TempKeepInStockQtiesCache_G.SetRange("Item No.", ItemNo_P);
+        if LocationCode_P <> '' then
+            TempKeepInStockQtiesCache_G.SetRange("Location Code", LocationCode_P);
+        if VariantFilter_P <> '' then
+            TempKeepInStockQtiesCache_G.SetFilter("Variant Code", VariantFilter_P);
+
+        exit(not TempKeepInStockQtiesCache_G.IsEmpty());
     end;
 
     procedure CheckLocation(Loc_PT: Record Location) LocaActiv_R: Boolean
@@ -2329,7 +2408,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Clear(Sizes_L);
         this.CreateSizeLine(Item_PT, SizeRunsAssigned_LT, InventoryMatrix_PT, NextLineNo_P, Sizes_L);
         Location_LT.Find('-');
-        if this.CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_PT."No.", '', '', '') then begin
+        if CheckIfItemHasInventoryInternal(InventoryMatrixFilter_PT, Item_PT."No.", '', '', '', ShowKeepInStockQty_P) then begin
             if ShowPurchase_P then
                 this.CreatePurchaseLine(Item_PT."No.", '', '', '', InventoryMatrix_PT,
                                    CopyStr(InventoryMatrixFilter_PT.GetFilter("Date Filter Purchase"), 1, 30), NextLineNo_P, Sizes_L);
@@ -2360,7 +2439,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
             // D.h. inaktive Transitlager werden übersprungen
             if this.CheckLocation(Location_LT) then
-                if this.CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_PT."No.", '', '', Location_LT.Code) then begin
+                if CheckIfItemHasInventoryInternal(InventoryMatrixFilter_PT, Item_PT."No.", '', '', Location_LT.Code, ShowKeepInStockQty_P) then begin
 
                     if ShowPurchase_P then
                         this.CreatePurchaseLine(Item_PT."No.", '', '', Location_LT.Code, InventoryMatrix_PT,
@@ -2398,6 +2477,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 #pragma warning restore AL0432
 
     procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Boolean
+    begin
+        exit(CheckIfCompanyItemHasInventoryInternal(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_P, false));
+    end;
+
+    local procedure CheckIfCompanyItemHasInventoryInternal(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; ShowKeepInStockQty_P: Boolean): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
@@ -2421,9 +2505,18 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                 exit(not ItemLedgerEntry_LT.IsEmpty());
             end;
+        if ShowKeepInStockQty_P then
+            if CheckIfItemHasKeepInStockQty(ItemNo_P, LocationCode_P, '') then
+                exit(true);
+        exit(false);
     end;
 
     procedure CheckIfCompanyItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; VariantFilter: Text): Boolean
+    begin
+        exit(CheckIfCompanyItemHasInventoryExInternal(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_P, VariantFilter, false));
+    end;
+
+    local procedure CheckIfCompanyItemHasInventoryExInternal(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text; VariantFilter: Text; ShowKeepInStockQty_P: Boolean): Boolean
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
     begin
@@ -2432,7 +2525,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
         if Company_P = '' then
             exit(false);
-
 
         if not ItemLedgerEntry_LT.ChangeCompany(Company_P) then
             exit(false);
@@ -2457,6 +2549,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
         OnAfterFilterItemLedgerEntry(ItemLedgerEntry_LT, InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_P, VariantFilter);
 
+        if ShowKeepInStockQty_P then
+            if CheckIfItemHasKeepInStockQty(ItemNo_P, LocationCode_P, VariantFilter) then
+                exit(true);
         exit(not ItemLedgerEntry_LT.IsEmpty());
     end;
 
@@ -2636,4 +2731,3 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     end;
     #endregion Events
 }
-

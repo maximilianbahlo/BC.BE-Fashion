@@ -136,6 +136,9 @@ table 5079395 "BET FN Keep In Stock Qties"
         key(Key4; "Item No.", Colour, "Size Run", Size, "Starting Date")
         {
         }
+        key(Key5; "Item No.", "Location Code", "Starting Date", "Ending Date")
+        {
+        }
     }
 
     fieldgroups
