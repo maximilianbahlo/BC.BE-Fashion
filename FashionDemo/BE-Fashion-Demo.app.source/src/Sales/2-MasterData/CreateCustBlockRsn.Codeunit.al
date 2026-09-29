@@ -17,18 +17,15 @@ codeunit 5240949 "Create Cust Block Rsn"
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         CreateCustomerBlockReasonNoBlock();
-        CreateCustomerBlockReason006SalesOrderBlocked();
-        CreateCustomerBlockReason007PickingProposalBlocked();
-        CreateCustomerBlockReason008ShipmentBlocked();
+        CreateCustomerBlockReasonSalesOrderEntryBlock();
+        CreateCustomerBlockReasonPickPropBlock();
+        CreateCustomerBlockReasonDeliveryBlock();
         CreateCustomerBlockReason999AllBlocked();
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
         CreateCustomerBlockReasonNewApplication();
-        CreateCustomerBlockReasonOrderEntryBlock();
-        CreateCustomerBlockReasonAllocationAndDeliveryBlock();
-        CreateCustomerBlockReasonDeliveryBlock();
         CreateCustomerBlockReasonDF();
         CreateCustomerBlockReasonKK();
         CreateCustomerBlockReasonLU();
@@ -49,45 +46,24 @@ codeunit 5240949 "Create Cust Block Rsn"
         exit(BETFNCustomerBlockReasonGlobal.Code);
     end;
 
-    procedure CreateCustomerBlockReasonOrderEntryBlock(): Code[10]
+    procedure CreateCustomerBlockReasonSalesOrderEntryBlock(): Code[10]
     begin
         Clear(BETFNCustomerBlockReasonGlobal);
-        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason002Tok(), SalesLbl.GetOrderEntryBlockLbl(), false, true, false, false);
+        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason002Tok(), SalesLbl.GetSalesOrderBlockedLbl(), false, true, false, false);
         exit(BETFNCustomerBlockReasonGlobal.Code);
     end;
 
-    procedure CreateCustomerBlockReasonAllocationAndDeliveryBlock(): Code[10]
+    procedure CreateCustomerBlockReasonPickPropBlock(): Code[10]
     begin
         Clear(BETFNCustomerBlockReasonGlobal);
-        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason003Tok(), SalesLbl.GetAllocationAndDeliveryBlockLbl(), false, false, true, true);
+        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason003Tok(), SalesLbl.GetPickingProposalBlockedLbl(), false, false, true, false);
         exit(BETFNCustomerBlockReasonGlobal.Code);
     end;
 
     procedure CreateCustomerBlockReasonDeliveryBlock(): Code[10]
     begin
         Clear(BETFNCustomerBlockReasonGlobal);
-        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason004Tok(), SalesLbl.GetDeliveryBlockLbl(), false, false, false, true);
-        exit(BETFNCustomerBlockReasonGlobal.Code);
-    end;
-
-    procedure CreateCustomerBlockReason006SalesOrderBlocked(): Code[10]
-    begin
-        Clear(BETFNCustomerBlockReasonGlobal);
-        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason006ORDTok(), SalesLbl.GetSalesOrderBlockedLbl(), false, true, false, false);
-        exit(BETFNCustomerBlockReasonGlobal.Code);
-    end;
-
-    procedure CreateCustomerBlockReason007PickingProposalBlocked(): Code[10]
-    begin
-        Clear(BETFNCustomerBlockReasonGlobal);
-        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason007PPPTok(), SalesLbl.GetPickingProposalBlockedLbl(), false, false, true, false);
-        exit(BETFNCustomerBlockReasonGlobal.Code);
-    end;
-
-    procedure CreateCustomerBlockReason008ShipmentBlocked(): Code[10]
-    begin
-        Clear(BETFNCustomerBlockReasonGlobal);
-        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason008SHIPTok(), SalesLbl.GetShipmentBlockedLbl(), false, false, false, true);
+        CreateCustomerBlockReason(BETFNCustomerBlockReasonGlobal, SalesLbl.GetBlockReason004Tok(), SalesLbl.GetShipmentBlockedLbl(), false, false, false, true);
         exit(BETFNCustomerBlockReasonGlobal.Code);
     end;
 

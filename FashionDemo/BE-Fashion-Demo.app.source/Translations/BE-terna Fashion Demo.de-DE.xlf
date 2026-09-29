@@ -16696,12 +16696,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit PurchOrder WhseRcpt Labels - NamedType ContainerTypeReeferDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2808075535 - NamedType 3791791160" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Allocation and delivery block</source>
-          <target>Zuteilungs- und Liefersperre</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType AllocationAndDeliveryBlockLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2808075535 - NamedType 1455898428" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount = 1,00</source>
           <target>Betrag = 1,00</target>
@@ -16725,12 +16719,6 @@
           <target>Betrag</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType AmountLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2808075535 - NamedType 1679017801" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Delivery block</source>
-          <target>Liefersperre</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType DeliveryBlockLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2808075535 - NamedType 800469337" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Esbjerg Skind</source>
@@ -16816,12 +16804,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType NoBlockLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2808075535 - NamedType 950114291" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Order entry block</source>
-          <target>Auftragserfassungssperre</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType OrderEntryBlockLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2808075535 - NamedType 1316239207" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Orfanidis Vasilios</source>
           <target>Orfanidis Vasilios</target>
@@ -16852,6 +16834,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType PercentEquals2Point75Lbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2808075535 - NamedType 428730457" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Picking proposal blocked</source>
+          <target>Zuteilungs- und Liefersperre</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType PickingProposalBlockedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2808075535 - NamedType 1778144769" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Poor payer</source>
           <target>Schlechter Zahler</target>
@@ -16863,6 +16851,18 @@
           <target>Roland Grafner</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType RolandGrafnerLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2808075535 - NamedType 4037499856" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales order blocked</source>
+          <target>Auftragserfassungssperre</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType SalesOrderBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2808075535 - NamedType 2106293718" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment blocked</source>
+          <target>Liefersperre</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType ShipmentBlockedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2808075535 - NamedType 3668658714" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
           <source>Siegmar Junghans</source>
