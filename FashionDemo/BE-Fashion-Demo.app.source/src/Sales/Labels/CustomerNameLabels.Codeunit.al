@@ -117,6 +117,8 @@ codeunit 5240953 "Customer Name Labels"
         CustomerNameVogueDesignsLtdLbl: Label 'Vogue Designs Ltd', MaxLength = 100;
         CustomerNameWildWestShopLbl: Label 'WildWest Shop', MaxLength = 100;
         CustomerNameWinklerModeLbl: Label 'Winkler Mode', MaxLength = 100;
+        CustomerNameVas01Lbl: Label 'Customer with VAS (alone)', MaxLength = 100;
+        CustomerNameVasG01Lbl: Label 'Customer with VAS (group)', MaxLength = 100;
 
     // ========================================
     // CONTACT NAMES
@@ -642,6 +644,16 @@ codeunit 5240953 "Customer Name Labels"
     procedure GetCustomerNameWinklerModeLbl(): Text[100]
     begin
         exit(CustomerNameWinklerModeLbl);
+    end;
+
+    procedure GetCustomerNameVas01Lbl(): Text[100]
+    begin
+        exit(CustomerNameVas01Lbl);
+    end;
+
+    procedure GetCustomerNameVasG01Lbl(): Text[100]
+    begin
+        exit(CustomerNameVasG01Lbl);
     end;
 }
 

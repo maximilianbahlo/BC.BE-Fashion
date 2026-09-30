@@ -44,6 +44,7 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
         CreateCustomer: Codeunit "Create Fashion Customer";
         CreateSalesBonus: Codeunit "Create Sales Bonus";
         CreateShipToAddresses: Codeunit "Create Ship To Adresses";
+        CreateVAS: Codeunit "Add VAS";
 
     begin
         CreateCommission.Run();
@@ -52,6 +53,7 @@ codeunit 5240955 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
         CreateCustBlockRsn.Run();
         CreateSalesBonus.Run();
         CreateShipToAddresses.Run();
+        CreateVAS.Run();
     end;
 
     procedure CreateTransactionalData()

@@ -303,7 +303,6 @@ codeunit 5594423 "Inventory Label Items"
         LiningLbl: Label 'Lining Fabric', MaxLength = 100;
         NetLiningForBagsLbl: Label 'Net Lining For Bags', MaxLength = 100;
         OuterFabric67130Lbl: Label 'Outer Fabric 67130', MaxLength = 100;
-        OuterFabricD51963Lbl: Label 'Outer Fabric', MaxLength = 50;
         OuterFabricLbl: Label 'Outer Fabric', MaxLength = 30;
 
         // ========================================
@@ -767,7 +766,6 @@ codeunit 5594423 "Inventory Label Items"
         CreateItemCostumeRiftDescLbl: Label 'Costume Rift', MaxLength = 100;
         CreateItemDiament1DescLbl: Label 'Diament 1', MaxLength = 100;
         CreateItemDiament2DescLbl: Label 'Diament 2', MaxLength = 100;
-        CreateItemDunagreesMosaicDescLbl: Label 'Dunagrees Mosaic', MaxLength = 100;
         CreateItemDungareesEchoDescLbl: Label 'Dungarees Echo', MaxLength = 100;
         CreateItemElegantStripedSuitRift2DescLbl: Label 'Elegant Striped Suit Rift 2', MaxLength = 100;
         CreateItemElegantStripedSuitRiftDescLbl: Label 'Elegant Striped Suit Rift', MaxLength = 100;
@@ -789,8 +787,6 @@ codeunit 5594423 "Inventory Label Items"
         CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift', MaxLength = 100;
         CreateItemTopDrapesDescLbl: Label 'Top Drapes', MaxLength = 100;
         CreateItemTshirtBasicRaimentDescLbl: Label 'Tshirt Basic Raiment', MaxLength = 100;
-        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic', MaxLength = 100;
-        CreateItemTshirtShirtNexusDescLbl: Label 'Tshirt Shirt Nexus', MaxLength = 100;
         CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody', MaxLength = 100;
         CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift', MaxLength = 100;
         CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor', MaxLength = 100;
@@ -816,7 +812,6 @@ codeunit 5594423 "Inventory Label Items"
         CreateItemSkirtCraze3DescLbl: Label 'Skirt Craze 3', MaxLength = 100;
         CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze', MaxLength = 100;
         CreateItemSkirtCrestDescLbl: Label 'Skirt Crest', MaxLength = 100;
-        CreateItemSkirtDescLbl: Label 'Skirt', MaxLength = 100;
         CreateItemSkirtDrapes2DescLbl: Label 'Skirt Drapes 2', MaxLength = 100;
         CreateItemSkirtDrapes3DescLbl: Label 'Skirt Drapes 3', MaxLength = 100;
         CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes', MaxLength = 100;
@@ -911,11 +906,6 @@ codeunit 5594423 "Inventory Label Items"
     procedure GetCreateItemDiament2DescLbl(): Text[100]
     begin
         exit(CreateItemDiament2DescLbl);
-    end;
-
-    procedure GetCreateItemDunagreesMosaicDescLbl(): Text[100]
-    begin
-        exit(CreateItemDunagreesMosaicDescLbl);
     end;
 
     procedure GetCreateItemDungareesEchoDescLbl(): Text[100]
@@ -1021,16 +1011,6 @@ codeunit 5594423 "Inventory Label Items"
     procedure GetCreateItemTshirtBasicRaimentDescLbl(): Text[100]
     begin
         exit(CreateItemTshirtBasicRaimentDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtClassicDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtClassicDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtShirtNexusDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtShirtNexusDescLbl);
     end;
 
     procedure GetCreateItemTshirtShirtRhapsodyDescLbl(): Text[100]
@@ -1156,11 +1136,6 @@ codeunit 5594423 "Inventory Label Items"
     procedure GetCreateItemSkirtCrestDescLbl(): Text[100]
     begin
         exit(CreateItemSkirtCrestDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtDescLbl);
     end;
 
     procedure GetCreateItemSkirtDrapes2DescLbl(): Text[100]
@@ -3807,11 +3782,6 @@ codeunit 5594423 "Inventory Label Items"
     procedure GetWomensCoatLbl(): Text[30]
     begin
         exit(WomensCoatLbl);
-    end;
-
-    procedure GetOuterFabricD51963Lbl(): Text[50]
-    begin
-        exit(OuterFabricD51963Lbl);
     end;
 
     procedure GetPremiumYarn30Lbl(): Text[50]

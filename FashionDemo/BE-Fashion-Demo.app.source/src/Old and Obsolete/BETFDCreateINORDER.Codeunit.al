@@ -1,6 +1,7 @@
 #pragma warning disable LC0015 // Obsolete codeunit
 #pragma warning disable LC0011
 #pragma warning disable AA0247
+#pragma warning disable FC0002
 codeunit 5594495 "BET FD Create IN ORDER"
 {
     ObsoleteState = Pending;

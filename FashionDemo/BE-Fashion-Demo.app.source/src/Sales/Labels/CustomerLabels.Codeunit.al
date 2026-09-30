@@ -149,6 +149,8 @@ codeunit 5240965 "Customer Labels"
         CustomerNumDEBITok: Label 'DEBI', Locked = true, MaxLength = 20;
         CustomerNumIC1020Tok: Label 'IC1020', Locked = true, MaxLength = 20;
         CustomerNumIC1030Tok: Label 'IC1030', Locked = true, MaxLength = 20;
+        CustomerNumVAS01Tok: Label 'DEB_VAS01', Locked = true, MaxLength = 20;
+        CustomerNumVASG01Tok: Label 'DEB_VASG01', Locked = true, MaxLength = 20;
 
         // ========================================
         // GLN CODES
@@ -835,6 +837,16 @@ codeunit 5240965 "Customer Labels"
     procedure GetCustomerNumIC1030Tok(): Code[20]
     begin
         exit(CustomerNumIC1030Tok);
+    end;
+
+    procedure GetCustomerNumVAS01Tok(): Code[20]
+    begin
+        exit(CustomerNumVAS01Tok);
+    end;
+
+    procedure GetCustomerNumVASG01Tok(): Code[20]
+    begin
+        exit(CustomerNumVASG01Tok);
     end;
 
     // ========================================

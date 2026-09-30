@@ -12,6 +12,7 @@ permissionset 5594401 "Fashion Sales Demo"
     Caption = 'Fashion Sales Demo', MaxLength = 30;
 
     Permissions =
+        codeunit "Add VAS" = X,
         codeunit "BE-Fashion Sales Impl" = x,
         codeunit "Create Agent" = x,
         codeunit "Create Commission" = x,
@@ -30,7 +31,8 @@ permissionset 5594401 "Fashion Sales Demo"
         codeunit "PurchOrder WhseRcpt Labels" = x,
         codeunit "Sales Labels" = x,
         codeunit "Sales No. Series Setup" = x,
-        tabledata "BET FN Agent" = ri,
+        codeunit "VAS Labels" = X,
+    tabledata "BET FN Agent" = ri,
         tabledata "BET FN Agents Assigned" = ri,
         tabledata "BET FN Commission" = ri,
         tabledata "BET FN Container Type" = rimd,

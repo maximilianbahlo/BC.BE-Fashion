@@ -929,7 +929,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Shipping Labels - NamedType ParcelLbl</note>
         </trans-unit>
         <trans-unit id="PageExtension 2854588166 - Change 3259912055 - Method 1542331226 - NamedType 2707201681" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 2854588166">
-          <source>Warning: You are about to change default values in setup tables. This is intended for demo purposes only, not for production environments. If you do not want the default values on the tables, you must uninstall the Demo App. Do you want to continue?</source>
+          <source>Warning: You are about to change default values in setup tables of the new company. This is intended for demo purposes only, not for production environments. Do you want to continue?</source>
           <target>Warnung: Sie sind dabei, Standardwerte in Einrichtungstabellen zu ändern. Dies ist nur für Demozwecke gedacht, nicht für Produktionsumgebungen. Wenn Sie die Standardwerte in den Tabellen nicht möchten, müssen Sie die Demo-App deinstallieren. Möchten Sie fortfahren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Company Creat Wiz - Change ActionFinish - Method OnBeforeAction - NamedType ConfirmDefaultValuesQst</note>
@@ -953,7 +953,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Company Creat Wiz - Control BETFNFashionExtendedInner - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2854588166 - Control 2978667594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4205255799">
-          <source>Specifies whether the Demo Tool changes default values for certain setup tables. This is intended for demo purposes only, not for production environments.</source>
+          <source>Specifies whether the Demo Tool changes default values for certain setup tables in the new company. This is intended for demo purposes only, not for production environments.</source>
           <target>Gibt an, ob das Demotool Standardwerte für bestimmte Einrichtungstabellen ändert. Dies ist nur für Demozwecke gedacht, nicht für Produktionsumgebungen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Company Creat Wiz - Control BETFNChangeDefaultValues - Property ToolTip</note>
@@ -3714,12 +3714,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType BinocularsBD10x52BRLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 2708169646" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bulk</source>
-          <target>Bulk</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType BulkLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 395614223" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>CelestiaCraze</source>
           <target>CelestiaCraze</target>
@@ -3821,12 +3815,6 @@
           <target>Crimson</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType CrimsonLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3597625753" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>CrossDock</source>
-          <target>CrossDock</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType CrossDockLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 3257360511" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>CrystalDeluxe</source>
@@ -3961,7 +3949,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescCentralWHWholesaleLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 1821651600" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Floating Goods for Central WH (bin-managed)</source>
+          <source>Floating Goods for Central WH</source>
           <target>Avislager für Zentrallager GH (stellplatzgef.)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescFloatingGoodsCWHBinMgdLbl</note>
@@ -3991,7 +3979,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescReturnsWarehouseLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 3900226462" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Sample Warehouse (bin-managed)</source>
+          <source>Sample Warehouse</source>
           <target>Musterlager (stellplatzgef.)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType DescSampleWHBinManagedLbl</note>
@@ -4062,12 +4050,6 @@
           <target>Einlagkomm</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType EinlagkommLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 2406618566" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Einlag</source>
-          <target>Einlag</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType EinlagLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 316068524" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Elegance</source>
@@ -4606,12 +4588,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType PetalLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 811913157" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>PICK</source>
-          <target>PICK</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType PickLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 3817152812" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Piece</source>
           <target>Stück</target>
@@ -4763,15 +4739,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType RawMaterialWarehouseLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 360556123" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Receive</source>
-          <target>Wareneingang</target>
-          <target>Liefern</target>
-          <target>Lieferung</target>
-          <target>Rücknahme</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType ReceiveLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 1619729033" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ret-Label</source>
           <target>Ret-Label</target>
@@ -4815,7 +4782,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType SalesInvoiceStorageLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 3644775451" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>SampleWarehouseBinManaged</source>
+          <source>SampleWarehouse</source>
           <target>Musterlager (stellplatzgef.)</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType SampleWarehouseBinManagedLbl</note>
@@ -4837,14 +4804,6 @@
           <target>See</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType SeaLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3455265340" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ship</source>
-          <target>Liefern</target>
-          <target>Warenausgang</target>
-          <target>Lieferung</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType ShipLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 453871340" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shoes</source>
@@ -4881,12 +4840,6 @@
           <target>SpringSummer</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType SpringSummerLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1312350451 - NamedType 3134019194" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Stage</source>
-          <target>Stufe</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType StageLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 3172818973" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Stellar</source>
@@ -5524,12 +5477,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtCrestDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2191412391" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skirt</source>
-          <target>Rock</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemSkirtDescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 821800008" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skirt Drapes</source>
           <target>Rock Drapes</target>
@@ -5583,12 +5530,6 @@
           <target>Top Drapes</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemTopDrapesDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 4184845778" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tshirt Classic</source>
-          <target>T-Shirt Classic</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType CreateItemTshirtClassicDescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1207780860" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>T Shirt Rhapsody</source>
@@ -6094,12 +6035,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType OuterFabric67130Lbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1009281046 - NamedType 2961842110" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Outer Fabric</source>
-          <target>Oberstoff</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType OuterFabricD51963Lbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 3062975098" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outer Fabric</source>
           <target>Oberstoff</target>
@@ -6417,6 +6352,12 @@
           <target>Rock Sapporo</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SkirtSapporoLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1009281046 - NamedType 4013739867" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Skirt Sapporo (VAS)</source>
+          <target>Rock Sapporo (VAS)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Item Labels - NamedType SkirtSapporoVASLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1009281046 - NamedType 1309014371" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skirt Susi</source>
@@ -8008,12 +7949,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemDiament2DescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2720363542 - NamedType 4195817668" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Dunagrees Mosaic</source>
-          <target>Latzhose Mosaic</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemDunagreesMosaicDescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2720363542 - NamedType 2628480973" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dungarees Echo</source>
           <target>Latzhose Echo</target>
@@ -8194,12 +8129,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemSkirtCrestDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2720363542 - NamedType 2191412391" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Skirt</source>
-          <target>Rock</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemSkirtDescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2720363542 - NamedType 2267752810" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skirt Drapes 2</source>
           <target>Rock Drapes 2</target>
@@ -8272,23 +8201,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemTshirtBasicRaimentDescLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2720363542 - NamedType 4184845778" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tshirt Classic</source>
-          <target>T-Shirt Classic</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemTshirtClassicDescLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2720363542 - NamedType 1207780860" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>T Shirt Rhapsody</source>
           <target>T-Shirt Rhapsody</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemTShirtRhapsodyDescLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2720363542 - NamedType 1585804677" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Tshirt Shirt Nexus</source>
-          <target>T-Shirt Shirt Nexus</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType CreateItemTshirtShirtNexusDescLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2720363542 - NamedType 2446704568" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tshirt Shirt Rhapsody</source>
@@ -10899,12 +10816,6 @@
           <target>Oberstoff 67130</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType OuterFabric67130Lbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2720363542 - NamedType 2961842110" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Outer Fabric</source>
-          <target>Oberstoff</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Label Items - NamedType OuterFabricD51963Lbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2720363542 - NamedType 3062975098" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Outer Fabric</source>
@@ -15010,6 +14921,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Fashion MerchandiseMgt Demo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="EnumExtension 2173085071 - EnumValue 3281140872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+          <source>BE-POCs</source>
+          <target>BE-POCs</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion POCs - EnumValue BET FN POCs - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1061292215 - NamedType 395052201" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Euro</source>
           <target>Euro</target>
@@ -16619,6 +16536,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Customer Name Labels - NamedType CustomerNameUSStockJeansCampingLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1591631602 - NamedType 1853804200" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer with VAS (alone)</source>
+          <target>Debitor mit VAS (einzeln)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Customer Name Labels - NamedType CustomerNameVas01Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1591631602 - NamedType 2342531885" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer with VAS (group)</source>
+          <target>Debitor mit VAS (Gruppe)</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Customer Name Labels - NamedType CustomerNameVasG01Lbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1591631602 - NamedType 3025953863" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
           <source>Velvet Vogue Creations GmbH</source>
           <target>Velvet Vogue Creations GmbH</target>
@@ -16702,6 +16631,12 @@
           <target>Kühlcontainer</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit PurchOrder WhseRcpt Labels - NamedType ContainerTypeReeferDescLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2808075535 - NamedType 2512927005" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All blocked</source>
+          <target>Alle gesperrt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType AllBlockedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2808075535 - NamedType 1455898428" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Amount = 1,00</source>
@@ -16889,6 +16824,138 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Labels - NamedType ZentralbearbeitungLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 2146880463" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach customer-owned adhesive label</source>
+          <target>Kundeneigenes Klebeetikett anbringen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachCustomerOwnedAdhesiveLabelLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 1098967773" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach customer-specific pallet label</source>
+          <target>Kundenindividuelles Palettenlabel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachCustomerSpecificPalletLabelLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 4246235276" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach delivery note outside</source>
+          <target>Lieferschein aussen anbringen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachDeliveryNoteOutsideLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 3308879017" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach dispatch note to each package</source>
+          <target>Schleife auf jedes Paket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachDispatchNoteToEachPackageLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 831187237" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach packing slip outside</source>
+          <target>Packliste aussen anbringen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachPackingSlipOutsideLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 1349637177" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach prices</source>
+          <target>Preise anbringen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachPricesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 2567786598" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Attach security labels</source>
+          <target>Sicherungsetiketten anbringen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType AttachSecurityLabelsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 264939592" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Basic package</source>
+          <target>Basispaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType BasePackageValueAddedServiceGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 4225276532" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bio polybag</source>
+          <target>Bio-Polybag</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType BioPolybagLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 2740692257" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAS for specific customers</source>
+          <target>VAS für bestimmten Kunden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType CustomerValueAddedServiceGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 1419055237" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cut protection</source>
+          <target>Schnittschutz</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType CutProtectionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 3108575272" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deburr</source>
+          <target>Abbügeln</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType DeburrLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 1246717584" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Individual packaging</source>
+          <target>Einzelverpackung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType IndividualPackagingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 2219455559" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Label</source>
+          <target>Etikett</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType LabelValueAddedServiceGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 3761336714" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Notify customer / recipient</source>
+          <target>Avisierung beim Kunden / Empfänger</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType NotifyCustomerRecipientLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 523661078" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Premium package</source>
+          <target>Premiumpaket</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType PremiumPackageValueAddedServiceGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 3832375089" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove own labels</source>
+          <target>eigene Etiketten entfernen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType RemoveOwnLabelsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 484628856" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship hanging only</source>
+          <target>nur hängend versenden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType ShipHangingOnlyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 855074563" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ship lying only</source>
+          <target>nur liegend versenden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType ShipLyingOnlyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 2295582305" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipping tasks</source>
+          <target>Versandaufgaben</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType ShippingTasksValueAddedServiceGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 4042906648" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>SKU-only packaging</source>
+          <target>SKU-reine Verpackung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType SkuOnlyPackagingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3800374195 - NamedType 1390331177" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use sewn-in label</source>
+          <target>Eingenähten verwenden</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType UseSewnInLabelLbl</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 2173085071 - EnumValue 672765241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Sales</source>
           <target>BE-Fashion Sales</target>
@@ -16956,6 +17023,18 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Fashion Demo Data Setup - Field Data Creation Type - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1582918684 - Field 3926673210 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether default values were already applied automatically for this company.</source>
+          <target>Gibt an, ob Standardwerte für diese Firma bereits automatisch angewendet wurden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Fashion Demo Data Setup - Field Default Values Applied - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1582918684 - Field 3926673210 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Values Applied</source>
+          <target>Standardwerte angewendet</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Fashion Demo Data Setup - Field Default Values Applied - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1582918684 - Field 3244246794 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether demo data creation requires German (Germany) as global language.</source>
           <target>Gibt an, ob die Demodatenerstellung Deutsch (Deutschland) als globale Sprache erfordert.</target>
@@ -16985,6 +17064,20 @@
           <target>Die Demodaten können nur mit Deutsch (Deutschland) als globaler Sprache erstellt werden. Aktuelle Sprache: %1. Bitte ändern Sie die globale Sprache auf Deutsch (Deutschland) und versuchen Sie es erneut.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Current Language Name</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Demo Tool Helper - Method ValidateGlobalLanguage - NamedType LanguageNotSupportedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3064673726 - NamedType 2622191209" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default</source>
+          <target>Standard</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ensure Item Journal Batch - NamedType FashionDefaultBatchDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3064673726 - NamedType 3991529352" maxwidth="80" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item</source>
+          <target>Artikel</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ensure Item Journal Batch - NamedType FashionItemJournalDescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3079332134 - NamedType 1075421739" size-unit="char" translate="yes" xml:space="preserve">
           <source>Field "%1" must be part of the primary key in the Table "%2".</source>

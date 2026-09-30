@@ -27,11 +27,9 @@ table 5594070 "BET FN Value Added Service"
             Caption = 'Description';
             ToolTip = 'Specifies the Description.';
         }
-        field(3; "Applies-To"; Option)
+        field(3; "Applies-To"; Enum "BET FN VAS Applies To")
         {
             Caption = 'Applies-To';
-            OptionCaption = 'Document,Position';
-            OptionMembers = Document,Position;
             ToolTip = 'Specifies the Applies-To.';
         }
         field(4; Sequence; Integer)

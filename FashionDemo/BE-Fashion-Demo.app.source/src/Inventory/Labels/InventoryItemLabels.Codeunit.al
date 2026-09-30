@@ -61,6 +61,7 @@ codeunit 5399152 "Inventory Item Labels"
         SkirtLbl: Label 'Skirt', MaxLength = 100;
         SkirtPeggLbl: Label 'Skirt Pegg', MaxLength = 100;
         SkirtSapporoLbl: Label 'Skirt Sapporo', MaxLength = 100;
+        SkirtSapporoVASLbl: Label 'Skirt Sapporo (VAS)', MaxLength = 100;
         SkirtSusiLbl: Label 'Skirt Susi', MaxLength = 100;
 
         // ========================================
@@ -255,7 +256,6 @@ codeunit 5399152 "Inventory Item Labels"
         LiningLbl: Label 'Lining Fabric', MaxLength = 100;
         NetLiningForBagsLbl: Label 'Net Lining For Bags', MaxLength = 100;
         OuterFabric67130Lbl: Label 'Outer Fabric 67130', MaxLength = 100;
-        OuterFabricD51963Lbl: Label 'Outer Fabric', MaxLength = 50;
         OuterFabricLbl: Label 'Outer Fabric', MaxLength = 30;
 
         // ========================================
@@ -364,7 +364,6 @@ codeunit 5399152 "Inventory Item Labels"
         ItemFN5000018Tok: Label 'FN5000018', Locked = true, MaxLength = 20;
         ItemFN5000019Tok: Label 'FN5000019', Locked = true, MaxLength = 20;
         ItemFN5000020Tok: Label 'FN5000020', Locked = true, MaxLength = 20;
-        ItemFN5000021Tok: Label 'FN5000021', Locked = true, MaxLength = 20;
         ItemFN5000022Tok: Label 'FN5000022', Locked = true, MaxLength = 20;
         ItemFN5000023Tok: Label 'FN5000023', Locked = true, MaxLength = 20;
         ItemFN5000024Tok: Label 'FN5000024', Locked = true, MaxLength = 20;
@@ -426,7 +425,6 @@ codeunit 5399152 "Inventory Item Labels"
         ItemFN5000080Tok: Label 'FN5000080', Locked = true, MaxLength = 20;
         ItemFN5000081Tok: Label 'FN5000081', Locked = true, MaxLength = 20;
         ItemFN5000082Tok: Label 'FN5000082', Locked = true, MaxLength = 20;
-        ItemFN5000083Tok: Label 'FN5000083', Locked = true, MaxLength = 20;
         ItemFN5000084Tok: Label 'FN5000084', Locked = true, MaxLength = 20;
         ItemFN5000085Tok: Label 'FN5000085', Locked = true, MaxLength = 20;
         ItemFN5000086Tok: Label 'FN5000086', Locked = true, MaxLength = 20;
@@ -550,6 +548,7 @@ codeunit 5399152 "Inventory Item Labels"
         ItemFN5000190Tok: Label 'FN5000190', Locked = true, MaxLength = 20;
         ItemFN5000191Tok: Label 'FN5000191', Locked = true, MaxLength = 20;
         ItemFN5000192Tok: Label 'FN5000192', Locked = true, MaxLength = 20;
+        ItemVAS01Tok: Label 'ART_VAS01', Locked = true, MaxLength = 20;
 
         // ========================================
         // ITEM CATEGORIES
@@ -648,7 +647,6 @@ codeunit 5399152 "Inventory Item Labels"
         CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage', MaxLength = 100;
         CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze', MaxLength = 100;
         CreateItemSkirtCrestDescLbl: Label 'Skirt Crest', MaxLength = 100;
-        CreateItemSkirtDescLbl: Label 'Skirt', MaxLength = 100;
         CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes', MaxLength = 100;
         CreateItemSkirtEtherealDescLbl: Label 'Skirt Ethereal', MaxLength = 100;
         CreateItemSkirtInstyleDescLbl: Label 'Skirt Instyle', MaxLength = 100;
@@ -658,7 +656,6 @@ codeunit 5399152 "Inventory Item Labels"
         CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor', MaxLength = 100;
         CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift', MaxLength = 100;
         CreateItemTopDrapesDescLbl: Label 'Top Drapes', MaxLength = 100;
-        CreateItemTshirtClassicDescLbl: Label 'Tshirt Classic', MaxLength = 100;
         CreateItemTShirtRhapsodyDescLbl: Label 'T Shirt Rhapsody', MaxLength = 100;
         CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody', MaxLength = 100;
         CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift', MaxLength = 100;
@@ -807,13 +804,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemSkirtCrestDescLbl);
     end;
 
-    procedure GetCreateItemSkirtDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtDescLbl);
-    end;
-
-
-
     procedure GetCreateItemSkirtDrapesDescLbl(): Text[100]
     begin
         exit(CreateItemSkirtDrapesDescLbl);
@@ -857,11 +847,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetCreateItemTopDrapesDescLbl(): Text[100]
     begin
         exit(CreateItemTopDrapesDescLbl);
-    end;
-
-    procedure GetCreateItemTshirtClassicDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtClassicDescLbl);
     end;
 
     procedure GetCreateItemTShirtRhapsodyDescLbl(): Text[100]
@@ -1355,11 +1340,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemFN5000020Tok);
     end;
 
-    procedure GetItemFN5000021Tok(): Code[20]
-    begin
-        exit(ItemFN5000021Tok);
-    end;
-
     procedure GetItemFN5000022Tok(): Code[20]
     begin
         exit(ItemFN5000022Tok);
@@ -1658,11 +1638,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetItemFN5000082Tok(): Code[20]
     begin
         exit(ItemFN5000082Tok);
-    end;
-
-    procedure GetItemFN5000083Tok(): Code[20]
-    begin
-        exit(ItemFN5000083Tok);
     end;
 
     procedure GetItemFN5000084Tok(): Code[20]
@@ -2216,6 +2191,11 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetItemFN5000192Tok(): Code[20]
     begin
         exit(ItemFN5000192Tok);
+    end;
+
+    procedure GetItemVAS01Tok(): Code[20]
+    begin
+        exit(ItemVAS01Tok);
     end;
 
 
@@ -2807,11 +2787,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(OuterFabric67130Lbl);
     end;
 
-    procedure GetOuterFabricD51963Lbl(): Text[50]
-    begin
-        exit(OuterFabricD51963Lbl);
-    end;
-
     procedure GetOuterFabricLbl(): Text[30]
     begin
         exit(OuterFabricLbl);
@@ -3080,6 +3055,11 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetSkirtSapporoLbl(): Text[100]
     begin
         exit(SkirtSapporoLbl);
+    end;
+
+    procedure GetSkirtSapporoVASLbl(): Text[100]
+    begin
+        exit(SkirtSapporoVASLbl);
     end;
 
     procedure GetSkirtSusiLbl(): Text[100]

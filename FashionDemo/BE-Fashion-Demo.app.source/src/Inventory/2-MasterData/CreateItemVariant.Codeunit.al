@@ -861,18 +861,6 @@ codeunit 5594424 "Create Item Variant"
         CreateItemDungareesEchoVariant6();
         CreateItemDungareesEchoVariant7();
         CreateItemDungareesEchoVariant8();
-        CreateItemDunagreesMosaicVariant1();
-        CreateItemDunagreesMosaicVariant10();
-        CreateItemDunagreesMosaicVariant11();
-        CreateItemDunagreesMosaicVariant12();
-        CreateItemDunagreesMosaicVariant2();
-        CreateItemDunagreesMosaicVariant3();
-        CreateItemDunagreesMosaicVariant4();
-        CreateItemDunagreesMosaicVariant5();
-        CreateItemDunagreesMosaicVariant6();
-        CreateItemDunagreesMosaicVariant7();
-        CreateItemDunagreesMosaicVariant8();
-        CreateItemDunagreesMosaicVariant9();
         CreateItemJeansVividVariant1();
         CreateItemJeansVividVariant10();
         CreateItemJeansVividVariant11();
@@ -1309,16 +1297,6 @@ codeunit 5594424 "Create Item Variant"
         CreateItemTshirtBasicRaimentVariant7();
         CreateItemTshirtBasicRaimentVariant8();
         CreateItemTshirtBasicRaimentVariant9();
-        CreateItemTshirtShirtNexusVariant1();
-        CreateItemTshirtShirtNexusVariant10();
-        CreateItemTshirtShirtNexusVariant2();
-        CreateItemTshirtShirtNexusVariant3();
-        CreateItemTshirtShirtNexusVariant4();
-        CreateItemTshirtShirtNexusVariant5();
-        CreateItemTshirtShirtNexusVariant6();
-        CreateItemTshirtShirtNexusVariant7();
-        CreateItemTshirtShirtNexusVariant8();
-        CreateItemTshirtShirtNexusVariant9();
         CreateItemLongtopRhapsodyVariant7();
         CreateItemLongtopRhapsodyVariant8();
         CreateItemVestRadiantVariant13();
@@ -5970,87 +5948,6 @@ codeunit 5594424 "Create Item Variant"
     end;
 
     // Item: 1080002
-    procedure CreateItemTshirtShirtNexusVariant1(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode1Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateSizeXS(), 2, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 1);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant10(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode10Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateXL(), 6, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 10);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant2(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode2Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateS(), 3, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 2);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant3(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode3Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateM(), 4, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 3);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant4(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode4Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateL(), 5, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 4);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant5(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode5Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateXL(), 6, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 5);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant6(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateSizeXS(), 2, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 6);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant7(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode7Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateS(), 3, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 7);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant8(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode8Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateM(), 4, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 8);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemTshirtShirtNexusVariant9(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode9Tok(), ItemModule.CreateItemTshirtShirtNexus(), SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateL(), 5, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 9);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    // Item: 1080208
     procedure CreateItemTshirtShirtRiftVariant1(): Record "Item Variant"
     begin
         Clear(ItemVariantGlobal);
@@ -10722,103 +10619,6 @@ codeunit 5594424 "Create Item Variant"
     end;
 
     // Item: 2030050
-    procedure CreateItemDunagreesMosaicVariant1(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode1Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize46(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 1);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant10(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode10Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensInter90to114(), SizeModule.CreateSize102(), 4, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 10);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant11(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode11Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensInter90to114(), SizeModule.CreateSize106(), 5, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 11);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant12(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode12Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensInter90to114(), SizeModule.CreateSize110(), 6, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 12);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant2(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode2Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize48(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 2);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant3(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode3Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize50(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 3);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant4(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode4Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize52(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 4);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant5(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode5Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize54(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 5);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant6(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize56(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 6);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant7(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode7Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize58(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 7);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant8(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode8Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensSize44to66(), SizeModule.CreateSize60(), 0, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 8);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    procedure CreateItemDunagreesMosaicVariant9(): Record "Item Variant"
-    begin
-        Clear(ItemVariantGlobal);
-        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode9Tok(), ItemModule.CreateItemDunagreesMosaic(), SizeRunModule.CreateSizeRunMensInter90to114(), SizeModule.CreateSize98(), 3, ColourModule.CreateColourGreen(), ColourModule.CreateStatisticColourGreen(), 9);
-
-        exit(ItemVariantGlobal);
-    end;
-
-    // Item: 2040020
     procedure CreateItemJeansVividVariant1(): Record "Item Variant"
     begin
         Clear(ItemVariantGlobal);

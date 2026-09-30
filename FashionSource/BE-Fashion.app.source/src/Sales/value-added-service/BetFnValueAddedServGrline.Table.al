@@ -44,14 +44,12 @@ table 5594073 "BET FN Value Added Serv.GrLine"
             FieldClass = FlowField;
             ToolTip = 'Specifies the VAS Description.';
         }
-        field(4; "VAS Applies-To"; Option)
+        field(4; "VAS Applies-To"; Enum "BET FN VAS Applies To")
         {
             CalcFormula = lookup("BET FN Value Added Service"."Applies-To" where(Code = field("Value Added Service Code")));
             Caption = 'VAS Applies-to';
             Editable = false;
             FieldClass = FlowField;
-            OptionCaption = 'Document,Position';
-            OptionMembers = Document,Position;
             ToolTip = 'Specifies the VAS Applies-To.';
         }
         field(5; Sequence; Integer)

@@ -92,7 +92,6 @@ codeunit 5240973 "Create GTIN"
         CreateGTINsForItemPantCipher();
         CreateGTINsForItemFivePocketPant();
         CreateGTINsForItemDungarees();
-        CreateGTINsForItemDunagreess();
         CreateGTINsForItemJeans();
         CreateGTINsForItemLeeNevadal();
         CreateGTINsForItemLeePhoenix();
@@ -2490,39 +2489,6 @@ codeunit 5240973 "Create GTIN"
         CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDungareesEcho(), Format(VariantModule.CreateItemDungareesEchoVariant7().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
         GTINList.Add(ItemReferenceGlobal."Reference No.");
         CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDungareesEcho(), Format(VariantModule.CreateItemDungareesEchoVariant8().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-    end;
-
-    procedure CreateGTINsForItemDunagreess() GTINList: List of [Code[50]]
-    var
-        ReferenceType: Enum "Item Reference Type";
-    begin
-        ReferenceType := ReferenceType::"BET FN GTIN";
-
-        Clear(ItemReferenceGlobal);
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant1().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant2().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant3().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant4().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant5().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant6().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant7().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant8().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant9().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant10().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant11().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
-        GTINList.Add(ItemReferenceGlobal."Reference No.");
-        CreateGTIN(ItemReferenceGlobal, ReferenceType, ItemModule.CreateItemDunagreesMosaic(), Format(VariantModule.CreateItemDunagreesMosaicVariant12().Code), UnitOfMeasureModule.CreatePieceUnitOfMeasure(), '');
         GTINList.Add(ItemReferenceGlobal."Reference No.");
     end;
 

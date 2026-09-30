@@ -3,6 +3,7 @@
 #pragma warning disable LC0005
 #pragma warning disable AA0247
 #pragma warning disable FC0002
+#pragma warning disable AA0139
 codeunit 5594483 "BET FD Create Inventory"
 {
     ObsoleteState = Pending;

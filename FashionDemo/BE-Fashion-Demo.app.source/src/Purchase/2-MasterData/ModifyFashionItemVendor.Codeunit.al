@@ -90,7 +90,6 @@ codeunit 5240967 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemShirtKouture(), VendorModule.CreateVendorModekenigAG(), VendorNoLabels.GetVendorItem85114Tok());
         ModifyItemVendor(InventoryModule.CreateItemPantCipher(), VendorModule.CreateVendorEliteApparelExchangeLtd(), VendorNoLabels.GetVendorItem110155Tok());
         ModifyItemVendor(InventoryModule.CreateItemDungareesEcho(), VendorModule.CreateVendorModehausBeckerKG(), VendorNoLabels.GetVendorItem470975Tok());
-        ModifyItemVendor(InventoryModule.CreateItemDunagreesMosaic(), VendorModule.CreateVendorFashionistaCoutureAG(), VendorNoLabels.GetVendorItem5694301Tok());
         ModifyItemVendor(InventoryModule.CreateItemCargoBermudaInstyle(), VendorModule.CreateVendorFashionistaAG(), VendorNoLabels.GetVendorItem5844Tok());
         ModifyItemVendor(InventoryModule.CreateItemJeansVivid(), VendorModule.CreateVendorModehausZimmermannGmbH(), VendorNoLabels.GetVendorItemHJ0100200Tok());
         ModifyItemVendor(InventoryModule.CreateItemLeeNevadalVanguard(), VendorModule.CreateVendorModehausSchneiderGmbH(), VendorNoLabels.GetVendorItem728Tok());

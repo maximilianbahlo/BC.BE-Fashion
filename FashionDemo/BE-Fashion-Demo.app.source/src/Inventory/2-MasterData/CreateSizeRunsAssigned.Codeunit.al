@@ -557,13 +557,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
-    procedure CreateSizeRunHgAssignedtoDunagreesMosaic(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensSize44to66(), ItemModule.CreateItemDunagreesMosaic(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
     procedure CreateSizeRunHgAssignedtoCargoBermudaInstyle(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
@@ -750,13 +743,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemMensSuitFlintZephyr(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunHZAssignedtoDunagreesMosaic(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunMensInter90to114(), ItemModule.CreateItemDunagreesMosaic(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
@@ -1265,13 +1251,6 @@ codeunit 5240970 "Create SizeRuns Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtBasicRaiment(), 0);
-        exit(BETFNSizeRunsAssignedGlobal)
-    end;
-
-    procedure CreateSizeRunUSAssignedtoTshirtShirtNexus(): Record "BET FN Size Runs Assigned"
-    begin
-        Clear(BETFNSizeRunsAssignedGlobal);
-        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), ItemModule.CreateItemTshirtShirtNexus(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 

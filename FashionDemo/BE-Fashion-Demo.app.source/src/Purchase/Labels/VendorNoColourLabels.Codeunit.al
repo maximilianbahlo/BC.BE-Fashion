@@ -266,7 +266,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
         VendorItem51553903Tok: Label 'VendorItem51553903', Locked = true, MaxLength = 20;
         VendorItem5155390367Tok: Label 'VendorItem5155390367', Locked = true, MaxLength = 20;
         VendorItem54023Tok: Label 'VendorItem54023', Locked = true, MaxLength = 20;
-        VendorItem5694301Tok: Label 'VendorItem5694301', Locked = true, MaxLength = 20;
         VendorItem585684Tok: Label 'VendorItem585684', Locked = true, MaxLength = 20;
         VendorItem5809850Tok: Label 'VendorItem5809850', Locked = true, MaxLength = 20;
         VendorItem5844Tok: Label 'VendorItem5844', Locked = true, MaxLength = 20;
@@ -1464,11 +1463,6 @@ codeunit 5240964 "Vendor No/Colour Labels"
     procedure GetVendorItem470975Tok(): Code[20]
     begin
         exit(VendorItem470975Tok);
-    end;
-
-    procedure GetVendorItem5694301Tok(): Code[20]
-    begin
-        exit(VendorItem5694301Tok);
     end;
 
     procedure GetVendorItem5844Tok(): Code[20]

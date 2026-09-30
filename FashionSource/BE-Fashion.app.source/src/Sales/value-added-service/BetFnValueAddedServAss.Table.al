@@ -53,11 +53,9 @@ table 5594071 "BET FN Value Added Serv. Ass."
             FieldClass = FlowField;
             ToolTip = 'Specifies the VAS Description.';
         }
-        field(12; "VAS Applies-To"; Option)
+        field(12; "VAS Applies-To"; Enum "BET FN VAS Applies To")
         {
             Caption = 'VAS Applies-to';
-            OptionCaption = 'Document,Position';
-            OptionMembers = Document,Position;
             ToolTip = 'Specifies the VAS Applies-to.';
         }
         field(13; Disabled; Boolean)

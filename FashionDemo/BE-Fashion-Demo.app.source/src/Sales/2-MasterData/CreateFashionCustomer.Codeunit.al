@@ -49,11 +49,14 @@ codeunit 5240966 "Create Fashion Customer"
         CreateCustomerActiveWearGmbH();
         CreateCustomerEtherealEleganceKG90000();
         CreateCustomerEssenElegance2();
+        CreateCustomerVAS01();
+        CreateCustomerVASG01();
 
         //Customer Groups
         CreateCustomerGroupSportsMajorCustomers();
         CreateCustomerGroupFranchiseStores();
         CreateCustomerGroupBuyerRemainingGoods();
+
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
@@ -1114,6 +1117,22 @@ codeunit 5240966 "Create Fashion Customer"
         Clear(FashionCustomerGlobal);
         InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNumIC1030Tok(), CustomerNameLabels.GetCustomerNameSilkSymphonyDesignsLbl(), AllAddressLabels.GetAddressHafenCity88Lbl(), AllAddressLabels.GetPostCodeNum20457Tok(), AllAddressLabels.GetCityHamburgLbl(), '', '', '', CountryRegion.CreateGermany(), '', '', '', '', '', CustomerLabels.GetLanguageCodeDEUTok(), '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '', '', '');
         InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNumIC1030Tok(), '', '', '', Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);
+        exit(FashionCustomerGlobal."No.")
+    end;
+
+    procedure CreateCustomerVAS01(): Code[20]
+    begin
+        Clear(FashionCustomerGlobal);
+        InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNumVAS01Tok(), CustomerNameLabels.GetCustomerNameVas01Lbl(), AllAddressLabels.GetAddressBismarckstrae4cLbl(), AllAddressLabels.GetPostCodeNum20095Tok(), AllAddressLabels.GetCityHamburgLbl(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE974563215Tok(), '', '', '', CustomerLabels.GetLanguageCodeDEUTok(), CustomerNameLabels.GetContactKarstenSchneiderLbl(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms14TageTok(), '', SalespnPurchaserModule.CreateSalespersonPurchaserJoachimRichter());
+        InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNumVAS01Tok(), '', '', '', Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);
+        exit(FashionCustomerGlobal."No.")
+    end;
+
+    procedure CreateCustomerVASG01(): Code[20]
+    begin
+        Clear(FashionCustomerGlobal);
+        InsertStandardData(FashionCustomerGlobal, CustomerLabels.GetCustomerNumVASG01Tok(), CustomerNameLabels.GetCustomerNameVasG01Lbl(), AllAddressLabels.GetAddressDortmundplatz15Lbl(), AllAddressLabels.GetPostCodeNum44137Tok(), AllAddressLabels.GetCityDortmundLbl(), CreateShipmentMethod.CreateCostAndFreightShipmentMethod(), '', '', CountryRegion.CreateGermany(), '', CustomerLabels.GetVATDE811167998Tok(), '', '', '', CustomerLabels.GetLanguageCodeDEUTok(), CustomerNameLabels.GetContactMarionSchferLbl(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), CustomerLabels.GetPaymentTerms1M8TTok(), CustomerLabels.GetCustomerDiscGroupGROSSKUNDETok(), SalespnPurchaserModule.CreateSalespersonPurchaserLindaMartin());
+        InsertFashionData(FashionCustomerGlobal, CustomerLabels.GetCustomerNumVASG01Tok(), '', '', '', Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);
         exit(FashionCustomerGlobal."No.")
     end;
 

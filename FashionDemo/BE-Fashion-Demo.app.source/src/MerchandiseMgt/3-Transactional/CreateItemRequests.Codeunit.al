@@ -138,7 +138,7 @@ codeunit 5399165 "Create Item Requests"
     begin
         ItemRequestLine.Reset();
         ItemRequestLine.SetRange("Document No.", ItemRequestHeader."No.");
-        ItemRequestLine.ReadIsolation := ItemRequestLine.ReadIsolation::UpdLock;
+        ItemRequestLine.ReadIsolation(IsolationLevel::UpdLock);
 
         if ItemRequestLine.FindLast() then
             NextLineNo := ItemRequestLine."Line No." + 10000
