@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Pricing;
 
 using BeTerna.Fashion.Demo.Core;
 using Microsoft.Foundation.NoSeries;
-codeunit 5240975 "Create Pricing No Series"
+codeunit 5241275 "Create Pricing No Series"
 {
     Access = Internal;
 

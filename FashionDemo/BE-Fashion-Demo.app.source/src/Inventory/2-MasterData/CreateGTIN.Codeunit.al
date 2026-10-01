@@ -5,7 +5,7 @@ using Microsoft.Foundation.NoSeries;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Item.Catalog;
 
-codeunit 5240973 "Create GTIN"
+codeunit 5241273 "Create GTIN"
 {
     Access = Internal;
     Permissions =

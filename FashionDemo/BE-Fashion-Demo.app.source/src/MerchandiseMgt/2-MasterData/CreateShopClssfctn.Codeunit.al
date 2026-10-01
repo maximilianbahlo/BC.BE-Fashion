@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240931 "Create Shop Clssfctn"
+codeunit 5241231 "Create Shop Clssfctn"
 {
     Access = Internal;
     Permissions =

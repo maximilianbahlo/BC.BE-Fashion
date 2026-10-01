@@ -2,7 +2,7 @@
 namespace BeTerna.Fashion.Demo.Warehouse;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240958 "Create Deficiency"
+codeunit 5241258 "Create Deficiency"
 {
     Access = Internal;
     Permissions =

@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Core;
 using Microsoft.Inventory.Setup;
 using Microsoft.Inventory.Tracking;
 
-codeunit 5240884 "Inventory Setup Steps"
+codeunit 5241184 "Inventory Setup Steps"
 {
     Access = Internal;
     Permissions =

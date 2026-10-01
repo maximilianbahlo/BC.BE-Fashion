@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo;
 
 using Microsoft.Foundation.Address;
-codeunit 5240978 "ISO Code Change"
+codeunit 5241278 "ISO Code Change"
 {
     Access = Internal;
 

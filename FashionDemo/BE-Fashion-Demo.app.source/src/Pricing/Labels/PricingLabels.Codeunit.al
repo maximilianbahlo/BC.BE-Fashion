@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Pricing;
 
-codeunit 5240937 "Pricing Labels"
+codeunit 5241237 "Pricing Labels"
 {
     Access = Internal;
 

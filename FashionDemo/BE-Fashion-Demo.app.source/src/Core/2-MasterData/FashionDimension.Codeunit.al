@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240907 "Fashion Dimension"
+codeunit 5241207 "Fashion Dimension"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Fashion Dimension 1" = ri,

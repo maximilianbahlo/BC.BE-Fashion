@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Foundation.NoSeries;
 
-codeunit 5240888 "Create Merchandise No Series"
+codeunit 5241188 "Create Merchandise No Series"
 {
     Access = Internal;
 

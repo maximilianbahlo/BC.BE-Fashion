@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240961 "Shared Label Provider"
+codeunit 5241261 "Shared Label Provider"
 {
     Access = Internal;
 

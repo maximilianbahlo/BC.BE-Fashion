@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Warehouse;
 
-codeunit 5240959 "Warehouse Labels"
+codeunit 5241259 "Warehouse Labels"
 {
     Access = Internal;
 

@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5240979 "Inventory Colour Labels"
+codeunit 5241279 "Inventory Colour Labels"
 {
     SingleInstance = true;
     Access = Internal;

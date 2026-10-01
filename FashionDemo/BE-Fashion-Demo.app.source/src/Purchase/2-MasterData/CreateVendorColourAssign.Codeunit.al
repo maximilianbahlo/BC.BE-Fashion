@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240893 "Create Vendor Colour Assign"
+codeunit 5241193 "Create Vendor Colour Assign"
 {
     Access = Internal;
     Permissions =

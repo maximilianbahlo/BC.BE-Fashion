@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Core;
 
 using Microsoft.Foundation.NoSeries;
 
-codeunit 5240910 "No Series Labels"
+codeunit 5241210 "No Series Labels"
 {
     SingleInstance = true;
     Access = Internal;

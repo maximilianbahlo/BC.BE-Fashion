@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Inventory.Location;
 using Microsoft.Inventory.Transfer;
 
-codeunit 5240976 "Create Transfer Route"
+codeunit 5241276 "Create Transfer Route"
 {
     Access = Internal;
     Permissions =

@@ -11,7 +11,7 @@ using Microsoft.Warehouse.Document;
 using Microsoft.Warehouse.Journal;
 using Microsoft.Warehouse.Request;
 
-codeunit 5240952 "Create Sales Ord & Ship"
+codeunit 5241252 "Create Sales Ord & Ship"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Fashion Setup" = r,

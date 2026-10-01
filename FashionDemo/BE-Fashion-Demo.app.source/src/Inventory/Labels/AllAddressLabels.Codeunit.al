@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5240968 "All Address Labels"
+codeunit 5241268 "All Address Labels"
 {
     Access = Internal;
 

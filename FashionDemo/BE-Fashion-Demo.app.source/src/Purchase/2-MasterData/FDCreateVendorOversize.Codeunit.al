@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240894 "FD Create Vendor Oversize"
+codeunit 5241194 "FD Create Vendor Oversize"
 {
     Access = Internal;
     Permissions =

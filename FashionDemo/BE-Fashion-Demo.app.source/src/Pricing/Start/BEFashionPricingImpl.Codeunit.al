@@ -5,7 +5,7 @@ using Microsoft.DemoTool;
 using Microsoft.Sales.Pricing;
 
 
-codeunit 5240938 "BE-Fashion Pricing Impl" implements "Contoso Demo Data Module"
+codeunit 5241238 "BE-Fashion Pricing Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
 

@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Shipping;
 
-codeunit 5240904 "Create Shipment Method"
+codeunit 5241204 "Create Shipment Method"
 {
     Access = Internal;
     Permissions = tabledata "Shipment Method" = ri;

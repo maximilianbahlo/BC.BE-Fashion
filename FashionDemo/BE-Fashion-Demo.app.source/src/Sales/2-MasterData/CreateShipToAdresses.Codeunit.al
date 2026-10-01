@@ -5,7 +5,7 @@ using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Sales.Customer;
 
-codeunit 5240951 "Create Ship To Adresses"
+codeunit 5241251 "Create Ship To Adresses"
 {
     Access = Internal;
     Permissions =

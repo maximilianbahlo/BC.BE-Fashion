@@ -6,7 +6,7 @@ using Microsoft.Foundation.AuditCodes;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Foundation.UOM;
 
-codeunit 5240899 "Create Posting Setup"
+codeunit 5241199 "Create Posting Setup"
 {
     Access = Internal;
     Permissions =

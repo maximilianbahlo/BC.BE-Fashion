@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Sales;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240949 "Create Cust Block Rsn"
+codeunit 5241249 "Create Cust Block Rsn"
 {
     Access = Internal;
     Permissions =

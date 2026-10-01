@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Projects.Resources.Resource;
-codeunit 5240924 "Create Ressources"
+codeunit 5241224 "Create Ressources"
 {
     Access = Internal;
     Permissions = tabledata Resource = RIM;

@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 using BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Warehouse.Setup;
 
-codeunit 5240887 "Create Storemanager Setup"
+codeunit 5241187 "Create Storemanager Setup"
 {
     Access = Internal;
     Permissions =

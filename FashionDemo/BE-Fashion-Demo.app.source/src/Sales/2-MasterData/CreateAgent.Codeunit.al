@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Sales;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240947 "Create Agent"
+codeunit 5241247 "Create Agent"
 {
     Access = Internal;
     Permissions =

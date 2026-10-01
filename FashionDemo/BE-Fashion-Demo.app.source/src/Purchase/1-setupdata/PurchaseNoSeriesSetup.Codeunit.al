@@ -5,7 +5,7 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Purchases.Setup;
 using Microsoft.Purchases.Vendor;
 
-codeunit 5240939 "Purchase No. Series Setup"
+codeunit 5241239 "Purchase No. Series Setup"
 {
     Access = Internal;
     Permissions =

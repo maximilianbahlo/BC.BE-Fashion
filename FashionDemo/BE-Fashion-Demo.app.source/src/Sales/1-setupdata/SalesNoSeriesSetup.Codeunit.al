@@ -5,7 +5,7 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Sales.Setup;
 
-codeunit 5240946 "Sales No. Series Setup"
+codeunit 5241246 "Sales No. Series Setup"
 {
     Access = Internal;
     Permissions =

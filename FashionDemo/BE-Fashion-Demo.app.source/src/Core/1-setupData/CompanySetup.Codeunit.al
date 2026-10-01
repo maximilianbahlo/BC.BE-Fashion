@@ -7,7 +7,7 @@ using Microsoft.Sales.Setup;
 using System.Environment.Configuration;
 using System.Security.User;
 
-codeunit 5240897 "Company Setup"
+codeunit 5241197 "Company Setup"
 {
     Access = Internal;
     Permissions =

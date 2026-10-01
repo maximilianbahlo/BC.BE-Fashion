@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240905 "Create Shipping Cost"
+codeunit 5241205 "Create Shipping Cost"
 {
     Access = Internal;
 

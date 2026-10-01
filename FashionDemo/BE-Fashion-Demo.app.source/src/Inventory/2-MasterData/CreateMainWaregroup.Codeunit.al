@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240923 "Create Main Waregroup"
+codeunit 5241223 "Create Main Waregroup"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Main Waregroup" = ri;

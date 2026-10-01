@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.UOM;
-codeunit 5240926 "Create Unit of Measure Codes"
+codeunit 5241226 "Create Unit of Measure Codes"
 {
     Access = Internal;
     Permissions =

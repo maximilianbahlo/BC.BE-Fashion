@@ -6,7 +6,7 @@ using Microsoft.Foundation.NoSeries;
 using Microsoft.Inventory.Setup;
 using Microsoft.Projects.Resources.Setup;
 
-codeunit 5240920 "Create Inventory No Series"
+codeunit 5241220 "Create Inventory No Series"
 {
     Access = Internal;
     Permissions =

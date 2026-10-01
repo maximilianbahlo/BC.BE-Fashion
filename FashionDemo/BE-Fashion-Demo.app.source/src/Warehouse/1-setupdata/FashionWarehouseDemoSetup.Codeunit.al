@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Core;
 using Microsoft.Warehouse.Setup;
 using Microsoft.Warehouse.Document;
 
-codeunit 5240957 "Fashion Warehouse Demo Setup"
+codeunit 5241257 "Fashion Warehouse Demo Setup"
 {
     SingleInstance = true;
     Access = Internal;

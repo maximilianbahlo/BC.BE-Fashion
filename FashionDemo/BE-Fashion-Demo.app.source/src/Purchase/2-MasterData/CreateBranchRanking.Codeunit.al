@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240941 "Create Branch Ranking"
+codeunit 5241241 "Create Branch Ranking"
 {
     Access = Internal;
 

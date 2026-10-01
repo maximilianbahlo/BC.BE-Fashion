@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Pricing;
 
-codeunit 5240934 "Update FN Setup 4 Pricing"
+codeunit 5241234 "Update FN Setup 4 Pricing"
 {
     Access = Internal;
     Permissions =

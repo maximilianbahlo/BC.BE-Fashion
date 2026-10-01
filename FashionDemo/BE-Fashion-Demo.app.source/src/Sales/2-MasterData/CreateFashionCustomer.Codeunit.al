@@ -6,7 +6,7 @@ using BeTerna.Fashion.Demo.Pricing;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Sales.Customer;
 
-codeunit 5240966 "Create Fashion Customer"
+codeunit 5241266 "Create Fashion Customer"
 {
     Access = Internal;
     Permissions =

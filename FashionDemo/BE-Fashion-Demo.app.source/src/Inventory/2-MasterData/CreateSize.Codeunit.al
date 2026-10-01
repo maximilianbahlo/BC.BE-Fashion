@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Address;
 using Microsoft.Inventory.Item;
-codeunit 5240971 "Create Size"
+codeunit 5241271 "Create Size"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Sizes Total" = ri;

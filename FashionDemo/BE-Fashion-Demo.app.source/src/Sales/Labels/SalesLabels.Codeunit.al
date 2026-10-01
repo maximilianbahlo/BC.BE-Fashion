@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
-codeunit 5240954 "Sales Labels"
+codeunit 5241254 "Sales Labels"
 {
     Access = Internal;
     SingleInstance = true;

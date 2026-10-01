@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Address;
 
-codeunit 5240885 "Create Size Translations"
+codeunit 5241185 "Create Size Translations"
 {
     Access = Internal;
     Permissions =

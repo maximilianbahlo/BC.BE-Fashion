@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Sales;
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240892 "Create Suppl. Condition"
+codeunit 5241192 "Create Suppl. Condition"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Supplier Condition" = ri;

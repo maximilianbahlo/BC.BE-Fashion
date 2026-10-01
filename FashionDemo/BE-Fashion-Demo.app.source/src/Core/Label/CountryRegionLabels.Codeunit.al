@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Core;
 
-codeunit 5240909 "Country/Region Labels"
+codeunit 5241209 "Country/Region Labels"
 {
     Access = Internal;
 

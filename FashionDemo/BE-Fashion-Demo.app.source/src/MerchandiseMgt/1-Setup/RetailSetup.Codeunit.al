@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Inventory.Location;
 using Microsoft.Warehouse.Setup;
 
-codeunit 5240889 "Retail Setup"
+codeunit 5241189 "Retail Setup"
 {
     Access = Internal;
     Permissions =

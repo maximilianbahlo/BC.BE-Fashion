@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.AuditCodes;
-codeunit 5240902 "Create Return Reason"
+codeunit 5241202 "Create Return Reason"
 {
     Access = Internal;
     Permissions = tabledata "Return Reason" = ri;

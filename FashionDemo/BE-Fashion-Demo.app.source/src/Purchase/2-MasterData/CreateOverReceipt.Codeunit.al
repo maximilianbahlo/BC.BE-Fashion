@@ -7,7 +7,7 @@ using Microsoft.Purchases.Document;
 using Microsoft.Purchases.Vendor;
 using Microsoft.Warehouse.Document;
 
-codeunit 5240891 "Create Over Receipt"
+codeunit 5241191 "Create Over Receipt"
 {
     Access = Internal;
     Permissions =

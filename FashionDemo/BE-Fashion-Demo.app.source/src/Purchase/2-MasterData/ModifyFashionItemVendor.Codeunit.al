@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Item;
 
-codeunit 5240967 "Modify Fashion Item Vendor"
+codeunit 5241267 "Modify Fashion Item Vendor"
 {
     Access = Internal;
     Permissions =

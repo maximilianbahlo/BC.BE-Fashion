@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Core;
 
-codeunit 5240908 "Core Labels"
+codeunit 5241208 "Core Labels"
 {
     Access = Internal;
 

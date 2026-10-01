@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Pricing;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240963 "Create Rounded Price"
+codeunit 5241263 "Create Rounded Price"
 {
     Access = Internal;
     Permissions =

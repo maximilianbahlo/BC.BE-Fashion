@@ -6,7 +6,7 @@ using BeTerna.Fashion.Demo.Inventory;
 using Microsoft.Warehouse.Journal;
 using Microsoft.Warehouse.Setup;
 
-codeunit 5240956 "Create Warehouse No Series"
+codeunit 5241256 "Create Warehouse No Series"
 {
     Access = Internal;
     Permissions =

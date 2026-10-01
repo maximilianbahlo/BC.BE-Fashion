@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.NoSeries;
 
-codeunit 5240898 "Create Core No Series"
+codeunit 5241198 "Create Core No Series"
 
 {
     Access = Internal;

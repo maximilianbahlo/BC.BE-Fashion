@@ -5,7 +5,7 @@ using Microsoft.DemoTool;
 using Microsoft.Finance.GeneralLedger.Account;
 
 
-codeunit 5240919 "BE-Fashion Finance Impl" implements "Contoso Demo Data Module"
+codeunit 5241219 "BE-Fashion Finance Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
 

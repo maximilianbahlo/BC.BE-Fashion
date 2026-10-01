@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240906 "Create Shipping Unit"
+codeunit 5241206 "Create Shipping Unit"
 {
     Access = Internal;
     Permissions =

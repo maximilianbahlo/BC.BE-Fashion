@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Tool;
 
 using Microsoft.DemoTool;
 using System.Globalization;
-codeunit 5240915 "Demo Tool Helper"
+codeunit 5241215 "Demo Tool Helper"
 {
     Access = Internal;
     InherentPermissions = X;

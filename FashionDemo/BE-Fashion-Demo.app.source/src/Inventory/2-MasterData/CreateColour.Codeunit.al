@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240962 "Create Colour"
+codeunit 5241262 "Create Colour"
 {
     Access = Internal;
     Permissions =

@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.DemoTool;
 
-codeunit 5240911 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
+codeunit 5241211 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
     Permissions = tabledata "Fashion Demo Data Setup" = rm;

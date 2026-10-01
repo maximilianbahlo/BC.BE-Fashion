@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240913 "On Install"
+codeunit 5241213 "On Install"
 {
     Subtype = Install;
     Access = Internal;

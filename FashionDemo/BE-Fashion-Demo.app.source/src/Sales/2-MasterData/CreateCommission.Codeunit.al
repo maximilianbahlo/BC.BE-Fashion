@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Sales;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240948 "Create Commission"
+codeunit 5241248 "Create Commission"
 {
     Access = Internal;
     Permissions =

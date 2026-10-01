@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5240929 "Inventory No Series Labels"
+codeunit 5241229 "Inventory No Series Labels"
 {
     Access = Internal;
     SingleInstance = true;

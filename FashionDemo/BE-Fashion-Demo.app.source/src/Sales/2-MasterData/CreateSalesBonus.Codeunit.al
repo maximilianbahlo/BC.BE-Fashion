@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Sales;
 
 using BeTerna.Fashion.Demo.Tool;
 
-codeunit 5240950 "Create Sales Bonus"
+codeunit 5241250 "Create Sales Bonus"
 {
     Access = Internal;
     Permissions =

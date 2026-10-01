@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.DemoTool;
 
-codeunit 5240960 "BE-Fashion Warehouse Impl" implements "Contoso Demo Data Module"
+codeunit 5241260 "BE-Fashion Warehouse Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
 

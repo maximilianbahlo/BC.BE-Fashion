@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Inventory.Availability.Entry;
 
-codeunit 5240977 "Create Availability Entries"
+codeunit 5241277 "Create Availability Entries"
 {
     Access = Internal;
     Permissions =

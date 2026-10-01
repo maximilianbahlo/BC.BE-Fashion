@@ -5,7 +5,7 @@ using Microsoft.DemoData.Foundation;
 using Microsoft.DemoTool;
 
 
-codeunit 5240930 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Module"
+codeunit 5241230 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Module"
 {
     Access = Internal;
 

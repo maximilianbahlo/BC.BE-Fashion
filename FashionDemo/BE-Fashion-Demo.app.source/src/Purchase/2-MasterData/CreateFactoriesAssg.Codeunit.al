@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240890 "Create Factories Assg."
+codeunit 5241190 "Create Factories Assg."
 {
     Access = Internal;
     Permissions =

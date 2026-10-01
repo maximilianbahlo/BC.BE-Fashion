@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using Microsoft.Inventory.Item;
-codeunit 5240970 "Create SizeRuns Assigned"
+codeunit 5241270 "Create SizeRuns Assigned"
 {
     Access = Internal;
     Permissions =

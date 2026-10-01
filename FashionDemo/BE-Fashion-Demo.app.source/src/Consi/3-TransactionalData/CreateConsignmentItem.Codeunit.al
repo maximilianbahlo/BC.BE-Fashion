@@ -12,7 +12,7 @@ using Microsoft.Sales.Posting;
 
 
 
-codeunit 5240896 "Create Consignment Item"
+codeunit 5241196 "Create Consignment Item"
 {
     Access = Internal;
     Permissions =

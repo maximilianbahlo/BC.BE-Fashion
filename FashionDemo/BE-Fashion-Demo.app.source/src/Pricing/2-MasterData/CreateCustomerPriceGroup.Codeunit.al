@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Sales.Pricing;
 
-codeunit 5240935 "Create Customer Price Group"
+codeunit 5241235 "Create Customer Price Group"
 {
     Access = Internal;
     Permissions =

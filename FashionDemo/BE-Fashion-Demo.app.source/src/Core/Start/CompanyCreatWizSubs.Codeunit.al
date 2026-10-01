@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.DemoTool;
 using Microsoft.Utilities;
 
-codeunit 5240980 "Company CreatWiz Subs"
+codeunit 5241280 "Company CreatWiz Subs"
 {
     Access = Internal;
     InherentPermissions = X;

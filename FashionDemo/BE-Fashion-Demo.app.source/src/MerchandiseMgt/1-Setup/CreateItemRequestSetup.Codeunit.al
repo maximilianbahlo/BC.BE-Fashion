@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.MerchandiseMgt;
 
 using BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5240886 "Create Item Request Setup"
+codeunit 5241186 "Create Item Request Setup"
 {
     Access = Internal;
     Permissions =

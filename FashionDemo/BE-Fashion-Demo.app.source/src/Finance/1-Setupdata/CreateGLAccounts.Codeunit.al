@@ -5,7 +5,7 @@ using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Finance.VAT.Setup;
 
-codeunit 5240916 "Create GL Accounts"
+codeunit 5241216 "Create GL Accounts"
 {
     Access = Internal;
     Permissions =

@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Inventory.Lot;
 using BeTerna.Fashion.Inventory.Lot.Document;
 
-codeunit 5240981 "Create Fashion Demo Lot"
+codeunit 5241281 "Create Fashion Demo Lot"
 {
     Access = Internal;
     Permissions = tabledata "Default Lot Detail Line" = rim,

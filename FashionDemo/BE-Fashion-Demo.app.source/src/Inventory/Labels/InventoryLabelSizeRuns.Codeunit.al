@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5240927 "Inventory Label Size Runs"
+codeunit 5241227 "Inventory Label Size Runs"
 {
     Access = Internal;
 

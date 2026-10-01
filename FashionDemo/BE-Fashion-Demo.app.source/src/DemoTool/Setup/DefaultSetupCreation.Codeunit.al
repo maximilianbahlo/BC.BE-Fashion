@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Demo.Core;
 using Microsoft.Inventory.Location;
 
-codeunit 5240912 "Default Setup Creation"
+codeunit 5241212 "Default Setup Creation"
 {
     Access = Internal;
     InherentPermissions = X;

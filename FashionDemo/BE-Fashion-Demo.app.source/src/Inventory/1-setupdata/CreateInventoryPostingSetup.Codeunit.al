@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Item;
 
-codeunit 5240921 "Create Inventory Posting Setup"
+codeunit 5241221 "Create Inventory Posting Setup"
 {
     Access = Internal;
     Permissions =

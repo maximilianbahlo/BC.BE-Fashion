@@ -6,7 +6,7 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Vendor;
 
-codeunit 5240883 "Mod Item Category Postinggrp"
+codeunit 5241183 "Mod Item Category Postinggrp"
 {
     Access = Internal;
     Permissions =

@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240972 "FD Create Vendor Colour"
+codeunit 5241272 "FD Create Vendor Colour"
 {
     Access = Internal;
     Permissions =

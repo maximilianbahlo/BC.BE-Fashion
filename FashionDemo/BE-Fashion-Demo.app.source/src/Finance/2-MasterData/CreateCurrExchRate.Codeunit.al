@@ -4,7 +4,7 @@ using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Finance.Currency;
 using Microsoft.Finance.GeneralLedger.Setup;
 
-codeunit 5240917 "Create Curr. Exch. Rate"
+codeunit 5241217 "Create Curr. Exch. Rate"
 {
     Access = Internal;
     Permissions =

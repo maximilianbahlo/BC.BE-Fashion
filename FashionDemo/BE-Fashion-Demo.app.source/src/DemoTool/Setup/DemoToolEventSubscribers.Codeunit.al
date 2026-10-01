@@ -9,7 +9,7 @@ using Microsoft.Purchases.Document;
 using Microsoft.Sales.Document;
 using System.Automation;
 
-codeunit 5240974 "Demo Tool Event Subscribers"
+codeunit 5241274 "Demo Tool Event Subscribers"
 {
     Access = Internal;
     InherentPermissions = X;

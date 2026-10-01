@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Tool;
 
 using Microsoft.Foundation.NoSeries;
 
-codeunit 5240914 "Library - Utility"
+codeunit 5241214 "Library - Utility"
 {
     Access = Internal;
     InherentPermissions = X;

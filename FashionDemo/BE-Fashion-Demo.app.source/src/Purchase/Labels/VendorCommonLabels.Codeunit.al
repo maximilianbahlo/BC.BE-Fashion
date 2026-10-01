@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Purchase;
 
 using Microsoft.Foundation.PaymentTerms;
 
-codeunit 5240943 "Vendor Common Labels"
+codeunit 5241243 "Vendor Common Labels"
 {
     Access = Internal;
     InherentPermissions = X;

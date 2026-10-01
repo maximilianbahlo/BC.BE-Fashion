@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240925 "Create Season"
+codeunit 5241225 "Create Season"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Season" = RI;

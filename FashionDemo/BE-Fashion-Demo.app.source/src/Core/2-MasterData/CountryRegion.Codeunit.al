@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Address;
 
-codeunit 5240900 "Country/Region"
+codeunit 5241200 "Country/Region"
 {
     Access = Internal;
     Permissions = tabledata "Country/Region" = ri;

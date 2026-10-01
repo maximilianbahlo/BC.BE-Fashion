@@ -2,7 +2,7 @@ namespace BeTerna.Fashion.Demo.Finance;
 
 using Microsoft.Finance.Currency;
 
-codeunit 5240918 "Finance Labels"
+codeunit 5241218 "Finance Labels"
 {
     Access = Internal;
 

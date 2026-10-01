@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240901 "Create Order Type"
+codeunit 5241201 "Create Order Type"
 {
     Access = Internal;
     Permissions = tabledata "BET FN Fashion Setup" = rm,

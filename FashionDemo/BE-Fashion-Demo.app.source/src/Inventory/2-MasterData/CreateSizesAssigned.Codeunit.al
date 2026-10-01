@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Demo.Inventory;
 
 using BeTerna.Fashion.Demo.Tool;
-codeunit 5240969 "Create Sizes Assigned"
+codeunit 5241269 "Create Sizes Assigned"
 {
     Access = Internal;
     Permissions =

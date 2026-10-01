@@ -3,7 +3,7 @@ namespace BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Tool;
 using Microsoft.CRM.Team;
 
-codeunit 5240903 "Create Sales Pn/Purch"
+codeunit 5241203 "Create Sales Pn/Purch"
 {
     Access = Internal;
     Permissions = tabledata "Salesperson/Purchaser" = ri;
