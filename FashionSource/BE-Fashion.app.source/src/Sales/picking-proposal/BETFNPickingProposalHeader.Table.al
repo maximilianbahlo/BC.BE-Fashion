@@ -367,6 +367,44 @@ table 5232714 "BET FN Picking Proposal Header"
                     Error(ThresholdValueRequiredErr);
             end;
         }
+        field(226; "No. of Orders Fully Allocated"; Integer)
+        {
+            Caption = 'No. of Orders Fully Allocated';
+            ToolTip = 'Specifies the number of sales orders in this picking proposal whose outstanding quantity is completely allocated.';
+            Editable = false;
+            FieldClass = FlowField;
+            BlankZero = true;
+            CalcFormula = count("BET FN Picking Proposal Presel" where("Document No." = field("No."),
+                "Line Type" = const("Sales Order"),
+                Allocated = const(true),
+                "Allocable Quantity" = filter(> 0),
+                "Not Allocable Quantity" = const(0)));
+        }
+        field(227; "No. of Orders Partly Allocated"; Integer)
+        {
+            Caption = 'No. of Orders Partially Allocated';
+            ToolTip = 'Specifies the number of sales orders in this picking proposal whose outstanding quantity is only partially allocated.';
+            Editable = false;
+            FieldClass = FlowField;
+            BlankZero = true;
+            CalcFormula = count("BET FN Picking Proposal Presel" where("Document No." = field("No."),
+                "Line Type" = const("Sales Order"),
+                Allocated = const(true),
+                "Allocable Quantity" = filter(> 0),
+                "Not Allocable Quantity" = filter(> 0)));
+        }
+        field(228; "No. of Orders Not Allocated"; Integer)
+        {
+            Caption = 'No. of Orders Not Allocated';
+            ToolTip = 'Specifies the number of sales orders in this picking proposal for which the allocation proposal was run but no quantity could be allocated.';
+            Editable = false;
+            FieldClass = FlowField;
+            BlankZero = true;
+            CalcFormula = count("BET FN Picking Proposal Presel" where("Document No." = field("No."),
+                "Line Type" = const("Sales Order"),
+                Allocated = const(true),
+                "Allocable Quantity" = const(0)));
+        }
     }
 
     keys

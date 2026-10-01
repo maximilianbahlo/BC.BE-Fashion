@@ -10,7 +10,8 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
     SourceTable = "BET FN Picking Proposal Line";
     ApplicationArea = All;
     Extensible = true;
-    Permissions = tabledata "BET FN Picking Proposal Header" = r;
+    Permissions = tabledata "BET FN Picking Proposal Header" = r,
+        tabledata "BET FN Picking Proposal Presel" = r;
 
     layout
     {
@@ -50,6 +51,20 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
                 Caption = 'Allocatable Quantity';
                 DecimalPlaces = 0 : 2;
             }
+            group(OrderCoverage)
+            {
+                Caption = 'Order Coverage';
+
+                field("No. of Orders Fully Allocated"; PickingProposalHeader_G."No. of Orders Fully Allocated")
+                {
+                }
+                field("No. of Orders Partly Allocated"; PickingProposalHeader_G."No. of Orders Partly Allocated")
+                {
+                }
+                field("No. of Orders Not Allocated"; PickingProposalHeader_G."No. of Orders Not Allocated")
+                {
+                }
+            }
         }
     }
 
@@ -59,15 +74,18 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
 
     trigger OnAfterGetRecord()
     var
-        PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         AllocateableQty_G := 0;
-        if PickingProposalHeader_LT.Get(Rec."Document No.") then
+        Clear(PickingProposalHeader_G);
+        if PickingProposalHeader_G.Get(Rec."Document No.") then begin
+            PickingProposalHeader_G.CalcFields("No. of Orders Fully Allocated", "No. of Orders Partly Allocated", "No. of Orders Not Allocated");
             AllocateableQty_G := PickingProposalMgt_LC.GetMaxQuantityToAllocate(Rec."Location Code", Rec."Item No.", Rec."Variant Code");
+        end;
     end;
 
     var
+        PickingProposalHeader_G: Record "BET FN Picking Proposal Header";
         AllocateableQty_G: Decimal;
 }
 

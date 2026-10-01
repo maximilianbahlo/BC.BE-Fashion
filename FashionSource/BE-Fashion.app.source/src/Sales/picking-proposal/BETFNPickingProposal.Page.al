@@ -96,6 +96,15 @@ page 5232717 "BET FN Picking Proposal"
                 field("Created From Batch"; Rec."Created From Batch")
                 {
                 }
+                field("No. of Orders Fully Allocated"; Rec."No. of Orders Fully Allocated")
+                {
+                }
+                field("No. of Orders Partly Allocated"; Rec."No. of Orders Partly Allocated")
+                {
+                }
+                field("No. of Orders Not Allocated"; Rec."No. of Orders Not Allocated")
+                {
+                }
             }
         }
         area(FactBoxes)
