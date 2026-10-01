@@ -52536,7 +52536,6 @@
         <trans-unit id="Table 3778302012 - Field 2188623887 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Order Type (variable) that is automatically stored in the purchase order and checked against in certain pre-order processes (e.g., intercompany, EDI INORDRSP).</source>
           <target state="translated">Legt die Auftragsart (variabel) fest, die in bestimmten Vororder-Prozessen automatisch in der Einkaufsbestellung hinterlegt bzw. auf die abgeprüft wird (z.B. Intercompany, EDI INORDRSP).</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Purch. Preorder Order Type - Property ToolTip</note>
         </trans-unit>
@@ -162436,12 +162435,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Serv. Ass. - Field VAS Applies-To - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 3612216965 - Field 3625932516 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document,Position</source>
-          <target>Beleg,Position</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Serv. Ass. - Field VAS Applies-To - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 3612216965 - Field 360546598 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the VAS Description.</source>
           <target>Gibt 'VAS Beschreibung' an.</target>
@@ -162538,12 +162531,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Serv.GrLine - Field VAS Applies-To - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1699127377 - Field 3625932516 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document,Position</source>
-          <target>Beleg,Position</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Serv.GrLine - Field VAS Applies-To - Property OptionCaption</note>
-        </trans-unit>
         <trans-unit id="Table 1699127377 - Field 360546598 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the VAS Description.</source>
           <target>Gibt 'VAS Beschreibung' an.</target>
@@ -162579,12 +162566,6 @@
           <target>Bezug</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Service - Field Applies-To - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3185597223 - Field 48372872 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document,Position</source>
-          <target>Beleg,Position</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Service - Field Applies-To - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Table 3185597223 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Code.</source>
@@ -173604,61 +173585,61 @@
         </trans-unit>
         <trans-unit id="Codeunit 4607210 - NamedType 3768893404" size-unit="char" translate="yes" xml:space="preserve">
           <source>Barcode</source>
-          <target state="needs-translation"/>
+          <target state="translated">Barcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreePutAway Pro Def - NamedType BarcodeCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4607210 - NamedType 2964911183" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin Proposal</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplatzvorschlag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreePutAway Pro Def - NamedType BinProposalCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4607210 - NamedType 3924074436" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Desc.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreePutAway Pro Def - NamedType ItemDescCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4607210 - NamedType 3526713557" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Item</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreePutAway Pro Def - NamedType LastItemCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4607210 - NamedType 702173035" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Scan (GTIN | Quantity | Bin)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Scan (GTIN | Menge | Stellplatz)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreePutAway Pro Def - NamedType LastScanCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4607210 - NamedType 1860445551" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location | Source Bin</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort | Herkunftslagerplatz</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreePutAway Pro Def - NamedType LocationTargetBinCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3050378270 - NamedType 3526713557" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Item</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreeTake Pro Def - NamedType LastItemCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3050378270 - NamedType 702173035" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Scan (Bin | Quantity | GTIN)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Scan (Lagerplatz | Menge | GTIN)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreeTake Pro Def - NamedType LastScanCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3050378270 - NamedType 2622104331" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location | Source Bin</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort | Herkunftslagerplatz</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreeTake Pro Def - NamedType LocationSourceBinCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3050378270 - NamedType 1860445551" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location | Target Bin</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort | Ziellagerplatz</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE FreeTake Pro Def - NamedType LocationTargetBinCaptionLbl</note>
         </trans-unit>
@@ -173748,8 +173729,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 61415729 - Method 3167906690 - NamedType 707349567" size-unit="char" translate="yes" xml:space="preserve">
           <source>Wrong Input. Scan the GTIN again.</source>
-          <target state="needs-adaptation">Bitte zuerst einen Lagerplatz scannen.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Falsche Eingabe. Scannen Sie die GTIN erneut.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE General Mgt - Method GetScanBinFirst - NamedType ScanBinFirstErr</note>
         </trans-unit>
@@ -173935,7 +173915,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3853089843 - Method 581747816 - NamedType 434167507" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin %1 has existing warehouse activity in location %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplatz %1 hat bereits eine bestehende Lageraktivität im Lagerort %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Phys Inventory Mgt - Method BinCodeIsValid - NamedType BinExistingWhseActTxt</note>
         </trans-unit>
@@ -174073,13 +174053,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 3420175507 - Method 2067679918 - NamedType 140748749" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin "%1" does not exist for location "%2".</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplatz "%1" existiert nicht im Lagerort "%2".</target>
           <note from="Developer" annotates="general" priority="2">%1 = Bin Code, %2 = Location Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method FillPutAwayQtyToHandleInternal - NamedType BinNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3420175507 - Method 2067679918 - NamedType 1550123095" size-unit="char" translate="yes" xml:space="preserve">
           <source>Insufficient outstanding quantity in put-away document "%1" for Item No. "%2", Variant Code "%3".</source>
-          <target state="needs-translation"/>
+          <target state="translated">Im Einlagerungsbeleg „%1“ ist für Artikel „%2“ mit Variantencode „%3“ keine ausreichende offene Menge vorhanden.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Pick Whse Mgt - Method FillPutAwayQtyToHandleInternal - NamedType MissingQtyErr</note>
         </trans-unit>
@@ -174199,13 +174179,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 2637776541 - NamedType 881205085" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin %1 does not exist in location %2.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplatz %1 existiert nicht im Lagerort %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 = scanned bin, %2 = location code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - NamedType BinNotFoundDetailedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2637776541 - NamedType 140748749" size-unit="char" translate="yes" xml:space="preserve">
           <source>The scanned bin does not exist in the selected location.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der gescannte Lagerplatz existiert im ausgewählten Lagerort nicht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - NamedType BinNotFoundErr</note>
         </trans-unit>
@@ -174505,85 +174485,85 @@
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 3768893404" size-unit="char" translate="yes" xml:space="preserve">
           <source>Barcode</source>
-          <target state="needs-translation"/>
+          <target state="translated">Barcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType BarcodeCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 2964911183" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bin Proposal</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplatzvorschlag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType BinProposalCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 3924074436" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Desc.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Artikelbeschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType ItemDescCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 3526713557" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Item</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType LastItemCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 702173035" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Scan (GTIN | Quantity | Bin)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Scan (GTIN | Menge | Stellplatz)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType LastScanCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 3035507035" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location Code</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerortcode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType LocationCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4113492544 - NamedType 2923396937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select Location</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort auswählen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE PutAway Process Def - NamedType SelectLocationLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 3526713557" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Item</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType LastItemCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 1647900477" size-unit="char" translate="yes" xml:space="preserve">
           <source>Last Scan (GTIN | Quantity)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Letzter Scan (GTIN | Menge)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType LastScanEanCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 231243935" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity Last Item</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge letzter Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType LastScanQtyCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 67058952" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location / Whse. Receipt</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort / Wareneingang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType LocationWhseReceiptCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 3462628886" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record Whs. Receipt</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wareneingang Erfassen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType RecordWhseReceiptLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 4145970014" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan/Record Location</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanne/Erfasse Lagerort</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType ScanLocationFieldLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4135627493 - NamedType 4244957555" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan/Choose Location</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanne/Wähle Lagerort</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Scan Whse Pro Def - NamedType SelectLocationButtonLbl</note>
         </trans-unit>
@@ -174667,13 +174647,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 4214260260 - NamedType 4063209351" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select Location.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort auswählen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Whse Rcpt Procs Mgt - NamedType ChooseLocationErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4214260260 - NamedType 338466375" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Receipt must be specified.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Ein Wareneingang muss angegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Whse Rcpt Procs Mgt - NamedType ChooseWhseReceiptErr</note>
         </trans-unit>
@@ -174691,13 +174671,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 4214260260 - NamedType 1821306868" size-unit="char" translate="yes" xml:space="preserve">
           <source>Invalid value scanned.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Ungültiger Wert gescannt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Whse Rcpt Procs Mgt - NamedType ScanValueIsNotValidErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4214260260 - NamedType 382357679" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Warehouse Receipt</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wareneingang scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Whse Rcpt Procs Mgt - NamedType WhseRecTxt</note>
         </trans-unit>
@@ -176293,7 +176273,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 3557636866 - NamedType 1274164796" size-unit="char" translate="yes" xml:space="preserve">
           <source>No lines are eligible for warehouse shipment creation.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Keine Zeilen sind für die Erstellung von Warenausgängen geeignet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method CreateWhseShptWithPreselectionAll - NamedType NoWarehouseShipmentLinesMsg</note>
         </trans-unit>
@@ -176431,7 +176411,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2760511460 - Method 2561585464 - NamedType 3854599119" size-unit="char" translate="yes" xml:space="preserve">
           <source>No lines are eligible for allocation.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Keine Zeilen sind für die Zuteilung geeignet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method StartAllocationWithPreselectAll - NamedType NoAllocationLinesMsg</note>
         </trans-unit>
@@ -178840,6 +178820,12 @@
           <target>Die Änderung wurde verhindert, da die neue Auftragsart %1 eine Prüfung der Saisonfarben bedingt. Diese Prüfung ist nicht nachträglich möglich. Bitte entfernen Sie die Zeilen, bevor Sie diese Auftragsart eintragen.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method UpdateOrderTypeVariable_FN - NamedType OrderTypeRequiresSeasonColoursCheckErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3439855120 - NamedType 159032139" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One or more sales lines could not be set to drop shipment. See the error details for more information.</source>
+          <target state="translated">Eine oder mehrere Verkaufszeilen konnten nicht als Direktlieferung gekennzeichnet werden. Weitere Informationen finden Sie in den Fehlerdetails.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Line Functions - NamedType SetDropShipmentForAllLinesErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3439855120 - Method 2738469715 - NamedType 2266655392" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activating Cancel for %1 line(s). Continue?</source>
@@ -213047,12 +213033,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2488649014 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>General</source>
-          <target>Allgemein</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control General - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 2488649014 - Control 995090288 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Date Filter</source>
           <target>Datumsfilter</target>
@@ -213226,6 +213206,12 @@
           <target>Warenausgänge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control Show Whse. Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2488649014 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target>Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Matrix - Control General - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2488649014 - Control 3276313895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
@@ -224305,7 +224291,7 @@
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 83954004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the last scanned GTIN, quantity and bin.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die zuletzt gescannte GTIN, die Menge und den Lagerplatz an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control LastScanText - Property ToolTip</note>
         </trans-unit>
@@ -224317,7 +224303,7 @@
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 2251168722 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the last item including its fashion attributes.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den letzten Artikel einschließlich seiner Fashion Attribute an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control LastScanValue - Property ToolTip</note>
         </trans-unit>
@@ -224329,15 +224315,13 @@
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3891454143 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current location.</source>
-          <target state="needs-adaptation">Gibt das Scanfeld für das MDE an.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Gibt den aktuellen Lagerort an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control Location - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3891454143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Location</source>
-          <target state="needs-adaptation">Lagerortcode</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
+          <target state="translated">Lagerort</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control Location - Property Caption</note>
         </trans-unit>
@@ -224367,37 +224351,37 @@
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3046013941 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the next GTIN, quantity and bin to scan.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die nächste GTIN, die Menge und den zu scannenden Lagerplatz an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control Next Scan (GTIN | Quantity | Bin) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3046013941 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Next Scan (GTIN | Quantity | Bin)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nächster Scan (GTIN | Menge | Stellplatz)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control Next Scan (GTIN | Quantity | Bin) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3504820378 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the next item including its fashion attributes.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den nächsten Artikel einschließlich seiner Fashion Attribute an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control NextItemForPutAway - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3504820378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Next Item</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nächster Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control NextItemForPutAway - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3959295684 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the selected put-away document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den ausgewählten Einlagerungsbeleg an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control PutAwayDocument - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1809363884 - Control 3959295684 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Put-away Document No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einlagerungsbelegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Put Away - Control PutAwayDocument - Property Caption</note>
         </trans-unit>
@@ -225152,8 +225136,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - Action Scan Result - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2808787888 - Action 4234426136 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Insert Quantity</source>
-          <target>Mengeneingabe</target>
+          <source>Change Quantity</source>
+          <target state="translated">Menge ändern</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - Action Insert Quantity - Property ToolTip</note>
         </trans-unit>
@@ -225164,14 +225149,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - Action Insert Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2808787888 - Action 2085121119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select Location</source>
-          <target>Lagerort auswählen</target>
+          <source>Change Location</source>
+          <target state="translated">Lagerort wechseln</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - Action Select Location - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2808787888 - Action 2085121119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select Location</source>
-          <target>Lagerort auswählen</target>
+          <source>Change Location</source>
+          <target state="translated">Lagerort wechseln</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - Action Select Location - Property Caption</note>
         </trans-unit>
@@ -238653,25 +238640,25 @@
         </trans-unit>
         <trans-unit id="Page 3076482338 - Action 1515826243 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation Proposal for all lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zuteilung vorschlagen für alle Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Allocation Proposal (all lines) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3076482338 - Action 1515826243 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocation Proposal (all lines)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zuteilung vorschlagen (alle Zeilen)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Allocation Proposal (all lines) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3076482338 - Action 4154992665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Warehouse Shipments for all lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Warenausgänge für alle Zeilen erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Create Warehouse Shipments (all lines) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3076482338 - Action 4154992665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Warehouse Shipments (all lines)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Warenausgänge erstellen (alle Zeilen)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Create Warehouse Shipments (all lines) - Property Caption</note>
         </trans-unit>
@@ -261495,7 +261482,7 @@
         </trans-unit>
         <trans-unit id="Page 680756790 - Control 1523676166 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Control MDEProcess_GTT.Quantity - Property Caption</note>
         </trans-unit>
@@ -261507,43 +261494,43 @@
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 952547501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Location</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerort wechseln</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action ChangeLocation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picture</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bild</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action Picture - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 1594621544 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Picture</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bild</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action Picture - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 2145927401 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bins</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplätze</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action ShowBinContent - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 2145927401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bins</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lagerplätze</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action ShowBinContent - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 84074407 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistics</source>
-          <target state="needs-translation"/>
+          <target state="translated">Statistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action Statistics - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 84074407 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistics</source>
-          <target state="needs-translation"/>
+          <target state="translated">Statistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action Statistics - Property Caption</note>
         </trans-unit>
@@ -261555,7 +261542,7 @@
         </trans-unit>
         <trans-unit id="Page 680756790 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Report</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bericht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Universal Scan Page - Action Category_Report - Property Caption</note>
         </trans-unit>
@@ -289255,6 +289242,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Archive Ext - Control BET FN Receiver Address - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1736498840 - NamedType 1800861374" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1736498840">
+          <source>Set drop shipment for all item lines in sales order %1?</source>
+          <target state="translated">Alle Artikelzeilen im Verkaufsauftrag %1 als Direktlieferung kennzeichnen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the sales order number.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - NamedType SetDropShipmentForAllLinesQst</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 1897481858 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>External Procedures</source>
           <target>Externe Dokumente</target>
@@ -289356,6 +289349,18 @@
           <target>Visuelle Übersicht</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Visual Overview - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1736498840 - Action 3004877777 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Marks all item lines in the sales order as drop shipment.</source>
+          <target state="translated">Kennzeichnet alle Artikelzeilen des Verkaufsauftrags als Direktlieferung.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Set Drop Shipment for All Lines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1736498840 - Action 3004877777 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Set Drop Shipment for All Lines</source>
+          <target state="translated">Direktlieferung für alle Zeilen festlegen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Action BET FN Set Drop Shipment for All Lines - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Action 3393716201 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Create new Commission lines. Existing Lines would be deleted.</source>
@@ -307767,7 +307772,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1770861512 - Field 2758479955 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1047125746">
           <source>Return Type</source>
-          <target state="needs-translation"/>
+          <target state="translated">Reklamationstyp</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Reason Ext - Field BET FN ReturnType - Property Caption</note>
         </trans-unit>
@@ -323397,33 +323402,45 @@
         </trans-unit>
         <trans-unit id="Enum 630396342 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default</source>
-          <target state="needs-translation"/>
+          <target state="translated">Standard</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Universal Scan Process - EnumValue Default - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 630396342 - EnumValue 2659373301 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Free Put Away</source>
-          <target state="needs-translation"/>
+          <target state="translated">Freie Einlagerung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Universal Scan Process - EnumValue Free Put Away - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 630396342 - EnumValue 3744273401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Free Take</source>
-          <target state="needs-translation"/>
+          <target state="translated">Freie Entnahme</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Universal Scan Process - EnumValue Free Take - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 630396342 - EnumValue 3008855665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Put Away</source>
-          <target state="needs-translation"/>
+          <target state="translated">Einlagerung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Universal Scan Process - EnumValue Put Away - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 630396342 - EnumValue 916345458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Receipt</source>
-          <target state="needs-translation"/>
+          <target state="translated">Wareneingang</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Universal Scan Process - EnumValue Scan Warehouse Receipt - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1535285714 - EnumValue 1167507281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN VAS Applies To - EnumValue Document - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1535285714 - EnumValue 56735747 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Position</source>
+          <target state="translated">Position</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN VAS Applies To - EnumValue Position - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3714292865 - EnumValue 521314001 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Agency</source>
