@@ -1035,6 +1035,28 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         }
         addlast("F&unctions")
         {
+            action("BET FN Set Drop Shipment for All Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Set Drop Shipment for All Lines';
+                ToolTip = 'Marks all item lines in the sales order as drop shipment.';
+                Image = Shipment;
+
+                trigger OnAction()
+                var
+                    BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    if not ConfirmManagement.GetResponse(StrSubstNo(SetDropShipmentForAllLinesQst, Rec."No."), false) then
+                        exit;
+
+                    BETFNSalesLineFunctions.SetDropShipmentForAllLines(Rec, true);
+                    CurrPage.Update(false);
+                end;
+            }
             action("BET FN UpdateCommission")
             {
                 Caption = 'Update Commission';
@@ -1064,6 +1086,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
             }
             actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
+            {
+            }
+            actionref("BET FN Set Drop Shipment for All Lines_Promoted"; "BET FN Set Drop Shipment for All Lines")
             {
             }
             actionref("BET FN InsertAdvancedTexts_Promoted"; "BET FN InsertAdvancedTexts")
@@ -1113,6 +1138,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        SetDropShipmentForAllLinesQst: Label 'Set drop shipment for all item lines in sales order %1?', Comment = '%1 is the sales order number.';
         Cancel_G: Boolean;
         OpenMatrix_G: Boolean;
         UseAssignedColours: Boolean;

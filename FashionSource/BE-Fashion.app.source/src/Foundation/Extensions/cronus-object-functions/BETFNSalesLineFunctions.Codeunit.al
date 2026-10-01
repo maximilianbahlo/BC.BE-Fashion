@@ -80,6 +80,53 @@ codeunit 5079401 "BET FN Sales Line Functions"
     end;
 
     /// <summary>
+    /// Sets drop shipment on all item lines for the specified open sales order.
+    /// </summary>
+    /// <param name="SalesHeader">Open sales order header whose item lines should be marked as drop shipment.</param>
+    /// <param name="NewValue">Specifies whether drop shipment should be enabled or disabled on the item lines.</param>
+    /// <remarks>Line validation errors are collected and raised after all item lines have been processed.</remarks>
+    internal procedure SetDropShipmentForAllLines(SalesHeader: Record "Sales Header"; NewValue: Boolean)
+    begin
+        SalesHeader.TestStatusOpen();
+        SetDropShipmentForAllLinesCollectErrors(SalesHeader, NewValue);
+    end;
+
+    [ErrorBehavior(ErrorBehavior::Collect)]
+    local procedure SetDropShipmentForAllLinesCollectErrors(SalesHeader: Record "Sales Header"; NewValue: Boolean)
+    var
+        SalesLine: Record "Sales Line";
+        ValidationErrors: List of [ErrorInfo];
+        DropShipmentErrorInfo: ErrorInfo;
+        ErrorCount: Integer;
+    begin
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.SetRange("Drop Shipment", false);
+        if SalesLine.FindSet(true) then
+            repeat
+                SalesLine.Validate("Drop Shipment", NewValue);
+                if HasCollectedErrors() then begin
+                    ValidationErrors := System.GetCollectedErrors(true);
+                    ErrorCount += ValidationErrors.Count();
+                end else
+                    SalesLine.Modify(true);
+            until SalesLine.Next() = 0;
+
+        if HasCollectedErrors() then begin
+            ValidationErrors := System.GetCollectedErrors(true);
+            ErrorCount += ValidationErrors.Count();
+        end;
+
+        if ErrorCount > 0 then begin
+            DropShipmentErrorInfo.Message(SetDropShipmentForAllLinesErr);
+            DropShipmentErrorInfo.DataClassification(DataClassification::SystemMetadata);
+            DropShipmentErrorInfo.ErrorType(ErrorType::Client);
+            Error(DropShipmentErrorInfo);
+        end;
+    end;
+
+    /// <summary>
     /// ExplodeLot_FN.
     /// </summary>
     /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
@@ -1623,5 +1670,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
     local procedure OnBeforeGetSingleFashionAttributesForItemNo(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
+
+    var
+        SetDropShipmentForAllLinesErr: Label 'One or more sales lines could not be set to drop shipment. See the error details for more information.';
 }
 
