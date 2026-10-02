@@ -509,12 +509,12 @@ table 5407833 "BET FN Component Providing Ln"
 
     procedure OpenTransferItemTrackingLines()
     begin
-        OpenItemTrackingLinesForLocation("Component Location Code", GetTransferItemTrackingQtyBase());
+        OpenItemTrackingLinesForLocation("Component Location Code", GetTransferItemTrackingQtyBase(), false);
     end;
 
     procedure OpenVendorItemTrackingLines()
     begin
-        OpenItemTrackingLinesForLocation("Vendor Component Location Code", GetVendorItemTrackingQtyBase());
+        OpenItemTrackingLinesForLocation("Vendor Component Location Code", GetVendorItemTrackingQtyBase(), true);
     end;
 
     procedure TestItemTrackingAssignmentsForRegistration()
@@ -534,7 +534,7 @@ table 5407833 "BET FN Component Providing Ln"
         ValidateVendorLotAssignmentsAreFree();
     end;
 
-    local procedure OpenItemTrackingLinesForLocation(SourceLocationCode: Code[10]; TrackingQuantityBase: Decimal)
+    local procedure OpenItemTrackingLinesForLocation(SourceLocationCode: Code[10]; TrackingQuantityBase: Decimal; InboundScan: Boolean)
     var
         SourceTrackingSpecification: Record "Tracking Specification";
         ItemTrackingLines: Page "Item Tracking Lines";
@@ -545,6 +545,7 @@ table 5407833 "BET FN Component Providing Ln"
         InitSourceTrackingSpecificationForLocation(SourceTrackingSpecification, TrackingQuantityBase, SourceLocationCode);
 
         ItemTrackingLines.SetSignFactor(-1);
+        ItemTrackingLines.SetInbound(InboundScan);
         ItemTrackingLines.SetSourceSpec(SourceTrackingSpecification, GetItemTrackingAvailabilityDate());
         ItemTrackingLines.RunModal();
         if SourceLocationCode = "Vendor Component Location Code" then
