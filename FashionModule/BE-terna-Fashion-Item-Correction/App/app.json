@@ -2,7 +2,7 @@
   "id": "6c23e1f7-5af6-46ac-9a32-471d7f331214",
   "name": "BE-terna Fashion Item Correction",
   "publisher": "BE-terna",
-  "version": "28.0.0.0",
+  "version": "28.5.0.0",
   "brief": "BE-terna Fashion Item Correction",
   "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "description": "This extension provides item correction functionality for the BE-terna Fashion solution",
@@ -18,7 +18,7 @@
       "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
       "name": "BE-terna Fashion",
       "publisher": "BE-terna",
-      "version": "28.0.0.0"
+      "version": "28.5.0.0"
     }
   ],
   "internalsVisibleTo": [
@@ -30,8 +30,8 @@
   ],
   "screenshots": [],
   "platform": "28.0.0.0",
-  "application": "28.0.0.0",
-  "runtime": "17.0",
+  "application": "28.5.0.0",
+  "runtime": "17.1",
   "idRanges": [
     {
       "from": 5594262,
