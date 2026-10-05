@@ -156,7 +156,7 @@ page 5407677 "BET FN MDE Free Take"
 
     trigger OnOpenPage()
     begin
-        TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgtGlobal.GetUserLocation();
+        BETFNMDEGeneralMgtGlobal.SetMDEProcessLocation(TempBETFNMDEProcess);
         BETFNMDEFreeMovementMgt.InitMDEProcessForFreeTake(TempBETFNMDEProcess);
     end;
 
@@ -173,7 +173,10 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetFreeTakeCaption());
+        if TempBETFNMDEProcess."Location Code" = '' then
+            CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetChooseLocationCaption())
+        else
+            CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetFreeTakeCaption());
         CurrPage.BETFNButton.Width('100%');
     end;
 
@@ -197,7 +200,7 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanTargetBinLabel());
+        CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreeTake(TempBETFNMDEProcess));
         CurrPage.BETFNScanField.Create();
         CurrPage.BETFNScanField.Focus();
     end;
@@ -276,6 +279,7 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure UpdateXpansionControls()
     begin
+        InitializeButton();
         CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreeTake(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
         CurrPage.BETFNScanField.Focus();

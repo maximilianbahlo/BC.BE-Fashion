@@ -30,6 +30,8 @@ codeunit 5407780 "BET FN MDE FreePutAway Pro Def" implements BETFNScanProcessDef
 
     procedure GetButtonCaption(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     begin
+        if TempBETFNMDEProcess."Location Code" = '' then
+            exit(BETFNMDEFreeMovementMgt.GetChooseLocationCaption());
         exit(BETFNMDEFreeMovementMgt.GetFreePutAwayCaption());
     end;
 
@@ -40,6 +42,7 @@ codeunit 5407780 "BET FN MDE FreePutAway Pro Def" implements BETFNScanProcessDef
 
     procedure GetScanFieldCaption(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     begin
+        InitializeProcessOnce(TempBETFNMDEProcess);
         exit(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreePutAway(TempBETFNMDEProcess));
     end;
 
@@ -133,7 +136,7 @@ codeunit 5407780 "BET FN MDE FreePutAway Pro Def" implements BETFNScanProcessDef
             exit;
         ProcessInitialized := true;
 
-        TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgt.GetUserLocation();
+        BETFNMDEGeneralMgt.SetMDEProcessLocation(TempBETFNMDEProcess);
         BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
     end;
 }

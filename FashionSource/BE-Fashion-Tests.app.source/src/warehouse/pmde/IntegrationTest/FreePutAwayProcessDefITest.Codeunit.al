@@ -4,6 +4,7 @@ using System.TestLibraries.Utilities;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
 using Microsoft.Warehouse.Structure;
+using Microsoft.Warehouse.Setup;
 
 /// <summary>
 /// Integration tests for the Free Put-away process behind
@@ -87,6 +88,7 @@ codeunit 92145 FreePutAwayProcessDefITest
         MDEBinContentAssertLib: Codeunit MDEBinContentAssert;
         MDEFixtureLib: Codeunit MDEFixture;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         IsInitialized: Boolean;
         InsufficientInventoryPatternTok: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Locked = true, Comment = '%1 = bin code, %2 = location code, %3 = item no., %4 = variant code';
         InsufficientInventoryNotReportedErr: Label 'The error text must report insufficient inventory for the Receipt Bin, item and variant. Expected to contain: "%1". Actual error text: "%2".', Comment = '%1 = expected substring, %2 = actual error text';
@@ -133,6 +135,132 @@ codeunit 92145 FreePutAwayProcessDefITest
             0,
             TempBETFNMDEProcess."Scan State",
             'Scanning the location must leave the Scan State at 0.');
+    end;
+
+    [Test]
+    procedure Process_WhenUnassignedExistingLocationIsScanned_ReturnsFalseWithError()
+    var
+        Location: Record Location;
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        ErrorText: Text;
+    begin
+        // [FEATURE] [FreePutAway] [Process]
+        // [SCENARIO] A valid existing location without a Warehouse Employee
+        //            mapping for the current user must not bypass the
+        //            user-scoped location authorization.
+
+        // [GIVEN] A valid location with no Warehouse Employee mapping
+        Initialize();
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false);
+        TempBETFNMDEProcess.Init();
+
+        // [WHEN] The unassigned location code is scanned
+        // [THEN] The scan is rejected and the process location stays empty
+        Assert.IsFalse(
+            MDEFreePutAwayScenarioLib.Scan(TempBETFNMDEProcess, Location.Code, ErrorText),
+            'A location not assigned to the current user must be rejected.');
+        Assert.AreEqual(
+            BETFNMDEGeneralMgt.GetNoValidLocationError(),
+            ErrorText,
+            'The scan must report the invalid location error.');
+        Assert.AreEqual(
+            '',
+            TempBETFNMDEProcess."Location Code",
+            'An unauthorized location must not be stored on the process.');
+    end;
+
+    [Test]
+    procedure Process_WhenAssignedLocationIsNotBinMandatory_ReturnsFalseWithError()
+    var
+        Location: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        ErrorText: Text;
+    begin
+        // [FEATURE] [FreePutAway] [Process]
+        // [SCENARIO] A location assigned to the current user is still invalid
+        //            for MDE when Bin Mandatory is disabled.
+
+        // [GIVEN] A valid location without mandatory bins, assigned to the user
+        Initialize();
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        TempBETFNMDEProcess.Init();
+
+        // [WHEN] The location code is scanned
+        // [THEN] The scan is rejected without raising an exception
+        Assert.IsFalse(
+            MDEFreePutAwayScenarioLib.Scan(TempBETFNMDEProcess, Location.Code, ErrorText),
+            'A location without mandatory bins must be rejected.');
+
+        // The standard Bin Mandatory validation is returned as scan error text
+        Assert.IsTrue(
+            StrPos(ErrorText, 'Bin Mandatory') > 0,
+            'The rejected location scan must report the Bin Mandatory validation error.');
+        Assert.AreEqual(
+            '',
+            TempBETFNMDEProcess."Location Code",
+            'A location without mandatory bins must not be stored on the process.');
+    end;
+
+    [Test]
+    procedure Process_WhenInvalidLocationIsFollowedByValidLocation_RegistersValidLocationImmediately()
+    var
+        InvalidLocation: Record Location;
+        ValidLocation: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        ErrorText: Text;
+    begin
+        // [FEATURE] [FreePutAway] [Process]
+        // [SCENARIO] A rejected location scan must not prevent the next valid
+        //            location scan from being processed.
+
+        // [GIVEN] An assigned location without mandatory bins and a valid MDE location
+        Initialize();
+        LibraryWarehouse.CreateLocationWMS(InvalidLocation, false, false, false, false, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, InvalidLocation.Code, false);
+        ValidLocation := MDEFreePutAwayScenarioLib.SetupFreePutAwayEnvironment();
+        TempBETFNMDEProcess.Init();
+
+        // [WHEN] The invalid location and then the valid location are scanned
+        Assert.IsFalse(
+            MDEFreePutAwayScenarioLib.Scan(TempBETFNMDEProcess, InvalidLocation.Code, ErrorText),
+            'The non-bin-mandatory location must be rejected.');
+        Assert.IsTrue(
+            MDEFreePutAwayScenarioLib.Scan(TempBETFNMDEProcess, ValidLocation.Code, ErrorText),
+            'The valid location must be accepted immediately after a rejected scan.');
+
+        // [THEN] The valid location is registered after the second scan
+        Assert.AreEqual(
+            ValidLocation.Code,
+            TempBETFNMDEProcess."Location Code",
+            'The valid location must be stored without requiring a repeated scan.');
+    end;
+
+    [Test]
+    procedure GetDisplayFieldValue_WhenSlotOne_ReturnsTransferBinScannedDescription()
+    var
+        Location: Record Location;
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
+    begin
+        // [FEATURE] [FreePutAway] [GetDisplayFieldValue]
+        // [SCENARIO] Slot 1 keeps exposing the scanned source-bin description,
+        //            while the source-bin code remains a separate process field.
+
+        // [GIVEN] A started Free Put-away process with distinct source-bin code and description values
+        Initialize();
+        Location := MDEFreePutAwayScenarioLib.SetupFreePutAwayEnvironment();
+        MDEFreePutAwayScenarioLib.StartFreePutAwayProcess(TempBETFNMDEProcess, Location.Code);
+        TempBETFNMDEProcess."Transfer Bin Code" := 'SOURCE-CODE';
+        TempBETFNMDEProcess."Transfer Bin Scanned Descr." := 'Source description';
+
+        // [WHEN/THEN] Slot 1 returns the stable location and description display value
+        Assert.AreEqual(
+            Location.Code + ' | Source description',
+            FreePutAwayProcessDef.GetDisplayFieldValue(1, TempBETFNMDEProcess),
+            'Slot 1 must return Transfer Bin Scanned Descr., not Transfer Bin Code.');
     end;
 
     [Test]

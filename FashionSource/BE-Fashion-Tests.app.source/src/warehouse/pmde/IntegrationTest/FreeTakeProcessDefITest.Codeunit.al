@@ -4,6 +4,7 @@ using System.TestLibraries.Utilities;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
 using Microsoft.Warehouse.Structure;
+using Microsoft.Warehouse.Setup;
 
 /// <summary>
 /// Integration tests for the Free Take process behind BET FN MDE FreeTake Pro Def.
@@ -95,6 +96,7 @@ codeunit 92138 FreeTakeProcessDefITest
         MDEBinContentAssertLib: Codeunit MDEBinContentAssert;
         MDEFixtureLib: Codeunit MDEFixture;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         IsInitialized: Boolean;
         // BETFNMDEGeneralMgt.CheckLocationMDEBuffer has no public getter for this
         // text (unlike GetMissingSourceBinErr/GetScanValueNotValid used below), so
@@ -146,6 +148,69 @@ codeunit 92138 FreeTakeProcessDefITest
             0,
             TempBETFNMDEProcess."Scan State",
             'Scanning the location must leave the Scan State at 0.');
+    end;
+
+    [Test]
+    procedure Process_WhenUnassignedExistingLocationIsScanned_ReturnsFalseWithError()
+    var
+        Location: Record Location;
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        ErrorText: Text;
+    begin
+        // [FEATURE] [FreeTake] [Process]
+        // [SCENARIO] A valid existing location without a Warehouse Employee
+        //            mapping for the current user must not bypass the
+        //            user-scoped location authorization.
+
+        // [GIVEN] A valid location with no Warehouse Employee mapping
+        Initialize();
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false);
+        TempBETFNMDEProcess.Init();
+
+        // [WHEN] The unassigned location code is scanned
+        // [THEN] The scan is rejected and the process location stays empty
+        Assert.IsFalse(
+            MDEFreeTakeScenarioLib.Scan(TempBETFNMDEProcess, Location.Code, ErrorText),
+            'A location not assigned to the current user must be rejected.');
+        Assert.AreEqual(
+            BETFNMDEGeneralMgt.GetNoValidLocationError(),
+            ErrorText,
+            'The scan must report the invalid location error.');
+        Assert.AreEqual(
+            '',
+            TempBETFNMDEProcess."Location Code",
+            'An unauthorized location must not be stored on the process.');
+    end;
+
+    [Test]
+    procedure Process_WhenAssignedLocationIsNotBinMandatory_ReturnsFalseWithError()
+    var
+        Location: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        ErrorText: Text;
+    begin
+        // [FEATURE] [FreeTake] [Process]
+        // [SCENARIO] A location assigned to the current user is still invalid
+        //            for MDE when Bin Mandatory is disabled.
+
+        // [GIVEN] A valid location without mandatory bins, assigned to the user
+        Initialize();
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        TempBETFNMDEProcess.Init();
+
+        // [WHEN/THEN] The location code is rejected with the standard Bin Mandatory validation
+        Assert.IsFalse(
+            MDEFreeTakeScenarioLib.Scan(TempBETFNMDEProcess, Location.Code, ErrorText),
+            'A location without mandatory bins must be rejected.');
+        Assert.IsTrue(
+            StrPos(ErrorText, 'Bin Mandatory') > 0,
+            'The rejected location scan must report the Bin Mandatory validation error.');
+        Assert.AreEqual(
+            '',
+            TempBETFNMDEProcess."Location Code",
+            'A location without mandatory bins must not be stored on the process.');
     end;
 
     [Test]

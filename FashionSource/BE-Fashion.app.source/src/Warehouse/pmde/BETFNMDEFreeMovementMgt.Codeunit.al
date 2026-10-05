@@ -9,6 +9,7 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        ChooseLocationLbl: Label 'Choose Location';
 
     /// <summary>
     /// Initialize MDE Buffer Table for Free Putaway.
@@ -41,10 +42,16 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     /// <returns>true if scan sucessful processed, false if scan not successful processed.</returns>
     procedure HandleScanFieldValidateFreeTake(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
+        Location: Record Location;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
         if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
+
+        if (TempBETFNMDEProcess."Location Code" = '') and Location.Get(CopyStr(Value, 1, MaxStrLen(Location.Code))) then begin
+            InitMDEProcessForFreeTake(TempBETFNMDEProcess);
+            exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+        end;
 
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
         if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin
@@ -83,10 +90,16 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     /// <returns>true, if scanned value was succesfully processed, false if not.</returns>
     procedure HandleScanFieldValidateFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
+        Location: Record Location;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
         if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
+
+        if (TempBETFNMDEProcess."Location Code" = '') and Location.Get(CopyStr(Value, 1, MaxStrLen(Location.Code))) then begin
+            InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
+            exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+        end;
 
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
 
@@ -146,8 +159,19 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
             exit(false);
         end;
 
+        if not TryTestLocationPostingAllowed(WarehouseEmployee."Location Code") then begin
+            ErrorText := GetLastErrorText();
+            exit(false);
+        end;
+
         TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
         exit(true);
+    end;
+
+    [TryFunction]
+    local procedure TryTestLocationPostingAllowed(LocationCode: Code[10])
+    begin
+        BETFNMDEGeneralMgt.TestLocationPostingAllowed(LocationCode);
     end;
 
     #region Label&Messages
@@ -172,6 +196,15 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
         FreePutAwayTxt: Label 'Free Put Away';
     begin
         exit(FreePutAwayTxt);
+    end;
+
+    /// <summary>
+    /// Returns the caption for choosing a location.
+    /// </summary>
+    /// <returns>The caption for choosing a location.</returns>
+    internal procedure GetChooseLocationCaption(): Text
+    begin
+        exit(ChooseLocationLbl);
     end;
 
     /// <summary>
@@ -203,6 +236,8 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     procedure GetPutBoxLabelFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     begin
         case true of
+            TempBETFNMDEProcess."Location Code" = '':
+                exit(BETFNMDEGeneralMgt.GetScanLocationLabel());
             TempBETFNMDEProcess."Transfer Bin Code" = '':
                 exit(BETFNMDEGeneralMgt.GetScanSourceBinLabel());
             TempBETFNMDEProcess.Barcode = '':

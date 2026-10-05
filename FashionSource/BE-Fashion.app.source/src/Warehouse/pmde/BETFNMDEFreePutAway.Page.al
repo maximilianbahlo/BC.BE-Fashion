@@ -168,7 +168,7 @@ page 5407678 "BET FN MDE Free Put Away"
 
     trigger OnOpenPage()
     begin
-        TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgtGlobal.GetUserLocation();
+        BETFNMDEGeneralMgtGlobal.SetMDEProcessLocation(TempBETFNMDEProcess);
         BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
     end;
 
@@ -187,7 +187,10 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure InitializeButton()
     begin
-        CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetFreePutAwayCaption());
+        if TempBETFNMDEProcess."Location Code" = '' then
+            CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetChooseLocationCaption())
+        else
+            CurrPage.BETFNButton.Text(BETFNMDEFreeMovementMgt.GetFreePutAwayCaption());
         CurrPage.BETFNButton.Width('100%');
     end;
 
@@ -209,7 +212,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreePutAway(TempBETFNMDEProcess));
         CurrPage.BETFNScanField.Create();
         CurrPage.BETFNScanField.Focus();
     end;
@@ -289,6 +292,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure UpdateXpansionControls()
     begin
+        InitializeButton();
         CurrPage.BETFNScanField.Caption(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreePutAway(TempBETFNMDEProcess));
         CurrPage.BETFNToggleSwitch.State(TempBETFNMDEProcess."Is Cancel");
         CurrPage.BETFNScanField.Focus();

@@ -67,6 +67,8 @@ codeunit 92139 FreePutAwayProcessDefUTest
     var
         Assert: Codeunit Assert;
         FreePutAwayCaptionLbl: Label 'Free Put Away', Locked = true;
+        ChooseLocationLbl: Label 'Choose Location', Locked = true;
+        ScanLocationLbl: Label 'Scan Location', Locked = true;
         ScanSourceBinLbl: Label 'Scan Source Bin', Locked = true;
         ScanGTINLbl: Label 'Scan GTIN', Locked = true;
         ScanTargetBinLbl: Label 'Scan Target Bin', Locked = true;
@@ -132,26 +134,44 @@ codeunit 92139 FreePutAwayProcessDefUTest
     // ------------------------------------------------------------------
 
     [Test]
-    procedure GetButtonCaption_WhenCalled_ReturnsFreePutAwayCaption()
+    procedure GetButtonCaption_WhenLocationCodeIsEmpty_ReturnsChooseLocationCaption()
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
     begin
         // [FEATURE] [FreePutAway] [GetButtonCaption]
-        // [SCENARIO] GetButtonCaption always returns the "Free Put Away" caption
-        //            via BET FN MDE Free Movement Mgt.GetFreePutAwayCaption(),
-        //            regardless of the process record's state - a plain,
-        //            dependency-free Label getter, so the literal text can be
-        //            asserted directly.
+        // [SCENARIO] GetButtonCaption returns "Choose Location" before a
+        //            location has been selected.
 
-        // [GIVEN] An initialized MDE process record
+        // [GIVEN] An MDE process record without a location
         TempBETFNMDEProcess.Init();
+
+        // [WHEN/THEN] GetButtonCaption returns 'Choose Location'
+        Assert.AreEqual(
+            ChooseLocationLbl,
+            FreePutAwayProcessDef.GetButtonCaption(TempBETFNMDEProcess),
+            'GetButtonCaption must return ''Choose Location'' when Location Code is empty.');
+    end;
+
+    [Test]
+    procedure GetButtonCaption_WhenLocationCodeIsSet_ReturnsFreePutAwayCaption()
+    var
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
+    begin
+        // [FEATURE] [FreePutAway] [GetButtonCaption]
+        // [SCENARIO] GetButtonCaption returns "Free Put Away" after a
+        //            location has been selected.
+
+        // [GIVEN] An MDE process record with a location
+        TempBETFNMDEProcess.Init();
+        TempBETFNMDEProcess."Location Code" := 'MAIN';
 
         // [WHEN/THEN] GetButtonCaption returns 'Free Put Away'
         Assert.AreEqual(
             FreePutAwayCaptionLbl,
             FreePutAwayProcessDef.GetButtonCaption(TempBETFNMDEProcess),
-            'GetButtonCaption must return ''Free Put Away''.');
+            'GetButtonCaption must return ''Free Put Away'' when Location Code is set.');
     end;
 
     // ------------------------------------------------------------------
@@ -186,23 +206,27 @@ codeunit 92139 FreePutAwayProcessDefUTest
     // single, direct call.
 
     [Test]
-    procedure GetScanFieldCaption_WhenTransferBinCodeEmpty_ReturnsScanSourceBinLabel()
+    procedure GetScanFieldCaption_WhenLocationCodeIsEmptyOnInitialization_ReturnsScanLocationLabel()
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
     begin
         // [FEATURE] [FreePutAway] [GetScanFieldCaption]
-        // [SCENARIO] With no Transfer Bin Code set, GetPutBoxLabelFreePutAway
-        //            resolves to 'Scan Source Bin'.
+        // [SCENARIO] The first call initializes the process. With no default
+        //            warehouse employee, the process remains without a
+        //            location and returns 'Scan Location'.
 
-        // [GIVEN] An initialized MDE process record with no Transfer Bin Code
+        // [GIVEN] No default warehouse employee and a freshly created process
+        //            definition instance
+        EnsureUserSetupExists();
+        EnsureNoDefaultWarehouseEmployee();
         TempBETFNMDEProcess.Init();
 
-        // [WHEN/THEN] GetScanFieldCaption returns 'Scan Source Bin'
+        // [WHEN/THEN] GetScanFieldCaption returns 'Scan Location'
         Assert.AreEqual(
-            ScanSourceBinLbl,
+            ScanLocationLbl,
             FreePutAwayProcessDef.GetScanFieldCaption(TempBETFNMDEProcess),
-            'Scan field caption must be ''Scan Source Bin'' when Transfer Bin Code is empty.');
+            'Scan field caption must be ''Scan Location'' when no location is available.');
     end;
 
     [Test]
@@ -212,11 +236,16 @@ codeunit 92139 FreePutAwayProcessDefUTest
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
     begin
         // [FEATURE] [FreePutAway] [GetScanFieldCaption]
-        // [SCENARIO] With a Transfer Bin Code set but no Barcode,
-        //            GetPutBoxLabelFreePutAway resolves to 'Scan GTIN'.
+        // [SCENARIO] After initialization, with a location and Transfer Bin
+        //            Code set but no Barcode, the caption is 'Scan GTIN'.
 
-        // [GIVEN] A Transfer Bin Code set and no Barcode
+        // [GIVEN] A process initialized without a default location, then a
+        //            location and Transfer Bin Code set
+        EnsureUserSetupExists();
+        EnsureNoDefaultWarehouseEmployee();
         TempBETFNMDEProcess.Init();
+        FreePutAwayProcessDef.GetScanFieldCaption(TempBETFNMDEProcess);
+        TempBETFNMDEProcess."Location Code" := 'MAIN';
         TempBETFNMDEProcess."Transfer Bin Code" := 'BIN-01';
 
         // [WHEN/THEN] GetScanFieldCaption returns 'Scan GTIN'
@@ -233,12 +262,16 @@ codeunit 92139 FreePutAwayProcessDefUTest
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
     begin
         // [FEATURE] [FreePutAway] [GetScanFieldCaption]
-        // [SCENARIO] With both Transfer Bin Code and Barcode set,
-        //            GetPutBoxLabelFreePutAway falls through to its else branch,
-        //            'Scan Target Bin'.
+        // [SCENARIO] After initialization, with a location, Transfer Bin Code
+        //            and Barcode set, the caption is 'Scan Target Bin'.
 
-        // [GIVEN] A Transfer Bin Code and a Barcode both set
+        // [GIVEN] A process initialized without a default location, then a
+        //            location, Transfer Bin Code and Barcode set
+        EnsureUserSetupExists();
+        EnsureNoDefaultWarehouseEmployee();
         TempBETFNMDEProcess.Init();
+        FreePutAwayProcessDef.GetScanFieldCaption(TempBETFNMDEProcess);
+        TempBETFNMDEProcess."Location Code" := 'MAIN';
         TempBETFNMDEProcess."Transfer Bin Code" := 'BIN-01';
         TempBETFNMDEProcess.Barcode := 'GTIN0000000001';
 
@@ -458,32 +491,35 @@ codeunit 92139 FreePutAwayProcessDefUTest
     // ------------------------------------------------------------------
     // GetDisplayFieldValue
     // ------------------------------------------------------------------
-    // Slot 1's success path is intentionally not covered here - see the scope
-    // note in the codeunit's documentation comment. Its failure path is
-    // deterministic and covered below.
+    // Slot 1's no-default-location path is covered below; the success path
+    // remains dependent on user setup.
 
     [Test]
-    procedure GetDisplayFieldValue_WhenSlotOneAndNoDefaultWarehouseEmployee_ThrowsError()
+    procedure GetDisplayFieldValue_WhenSlotOneAndNoDefaultWarehouseEmployee_ReturnsBlankLocation()
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
     begin
         // [FEATURE] [FreePutAway] [GetDisplayFieldValue]
-        // [SCENARIO] Slot 1 triggers InitializeProcessOnce, which calls
-        //            BET FN MDE General Mgt.GetUserLocation() with no
-        //            TryFunction guard. With no default Warehouse Employee
-        //            record for the current user, GetUserLocation() reaches
-        //            WarehouseEmployee.FindFirst() with an empty result set
-        //            and throws the platform's standard FindFirst error.
+        // [SCENARIO] Slot 1 triggers InitializeProcessOnce. With no default
+        //            Warehouse Employee record for the current user,
+        //            SetMDEProcessLocation leaves the Location Code blank.
 
         // [GIVEN] A User Setup record for the current user and no default Warehouse Employee record
         EnsureUserSetupExists();
         EnsureNoDefaultWarehouseEmployee();
         TempBETFNMDEProcess.Init();
 
-        // [WHEN/THEN] GetDisplayFieldValue raises the "no Warehouse Employee" error
-        asserterror FreePutAwayProcessDef.GetDisplayFieldValue(1, TempBETFNMDEProcess);
-        Assert.ExpectedErrorCode('DB:NothingInsideFilter');
+        // [WHEN] GetDisplayFieldValue initializes the process
+        // [THEN] The location remains blank and the display has no location value
+        Assert.AreEqual(
+            ' | ',
+            FreePutAwayProcessDef.GetDisplayFieldValue(1, TempBETFNMDEProcess),
+            'Slot 1 must show an empty location and transfer-bin description when no default warehouse employee exists.');
+        Assert.AreEqual(
+            '',
+            TempBETFNMDEProcess."Location Code",
+            'The process location must remain blank when no default warehouse employee exists.');
     end;
 
     [Test]

@@ -38,6 +38,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         WarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        Location: Record Location;
         Item: Record Item;
         IsHandled: Boolean;
         DecimalBuffer: Decimal;
@@ -105,8 +106,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
             exit(BETFNMDEScannedValue);
 
         // Lagerort
-        if StrLen(Value) <= MaxStrLen(WarehouseEmployee."Location Code") then
-            if WarehouseEmployee.Get(UserId(), CopyStr(Value, 1, MaxStrLen(WarehouseEmployee."Location Code"))) then
+        if StrLen(Value) <= MaxStrLen(Location.Code) then
+            if WarehouseEmployee.Get(UserId(), CopyStr(Value, 1, MaxStrLen(Location.Code))) then
                 exit(Enum::"BET FN MDE Scanned Value"::Location);
 
         // 8 - Kommissionierwagen
@@ -806,16 +807,13 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure TestLocationPostingAllowed(LocationCode: Code[10])
     var
         Location: Record Location;
-        // Text001_L: Label 'Location %1 is not released for the Live System.';
-        BinsNotMandatoryErr: Label '%1 has activate on location %2.', Comment = '%1 %2: location';
     begin
         if LocationCode = '' then
             exit;
         if not Location.Get(LocationCode) then
             exit;
 
-        if not Location."Bin Mandatory" then
-            Error(BinsNotMandatoryErr, Location.FieldCaption("Bin Mandatory"), Location.Code);
+        Location.TestField("Bin Mandatory", true);
         // if not Location_LT."Allow MDE Posting" then
         //  Error(StrSubstNo(Text001_L,Location_LT.Code));
     end;
@@ -1022,7 +1020,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
         UserSetup.Get(UserId());
         WarehouseEmployee.SetRange("User ID", UserSetup."User ID");
         WarehouseEmployee.SetRange(Default, true);
-        WarehouseEmployee.FindFirst();
+        if not WarehouseEmployee.FindFirst() then
+            exit('');
         Location.Get(WarehouseEmployee."Location Code");
         Clear(IsHandled);
         OnBeforeMandatoryTestField(Location, UserSetup, IsHandled);
@@ -1041,6 +1040,19 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
         LocationCode := '';
         LocationCode := GetUserLocation();
+    end;
+
+    /// <summary>
+    /// Sets the default location on an MDE process when one is available for the current user.
+    /// </summary>
+    /// <param name="TempBETFNMDEProcess">The temporary MDE process to update.</param>
+    internal procedure SetMDEProcessLocation(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    var
+        LocationCode: Code[10];
+    begin
+        Clear(TempBETFNMDEProcess."Location Code");
+        if TryGetUserLocation(LocationCode) and (LocationCode <> '') then
+            TempBETFNMDEProcess."Location Code" := LocationCode;
     end;
 
     #endregion

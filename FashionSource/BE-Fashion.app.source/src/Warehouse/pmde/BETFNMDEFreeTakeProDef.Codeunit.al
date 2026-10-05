@@ -11,7 +11,6 @@ codeunit 5407781 "BET FN MDE FreeTake Pro Def" implements BETFNScanProcessDefini
         LastScanCaptionLbl: Label 'Last Scan (Bin | Quantity | GTIN)';
         LastItemCaptionLbl: Label 'Last Item';
         ProcessInitialized: Boolean;
-        ScanFieldCaptionRequestedOnce: Boolean;
 
     procedure Process(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; ScanValue: Text; var ErrorText: Text): Boolean
     var
@@ -29,6 +28,8 @@ codeunit 5407781 "BET FN MDE FreeTake Pro Def" implements BETFNScanProcessDefini
 
     procedure GetButtonCaption(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     begin
+        if TempBETFNMDEProcess."Location Code" = '' then
+            exit(BETFNMDEFreeMovementMgt.GetChooseLocationCaption());
         exit(BETFNMDEFreeMovementMgt.GetFreeTakeCaption());
     end;
 
@@ -39,10 +40,7 @@ codeunit 5407781 "BET FN MDE FreeTake Pro Def" implements BETFNScanProcessDefini
 
     procedure GetScanFieldCaption(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     begin
-        if not ScanFieldCaptionRequestedOnce then begin
-            ScanFieldCaptionRequestedOnce := true;
-            exit(BETFNMDEGeneralMgt.GetScanTargetBinLabel());
-        end;
+        InitializeProcessOnce(TempBETFNMDEProcess);
         exit(BETFNMDEFreeMovementMgt.GetPutBoxLabelFreeTake(TempBETFNMDEProcess));
     end;
 
@@ -128,7 +126,7 @@ codeunit 5407781 "BET FN MDE FreeTake Pro Def" implements BETFNScanProcessDefini
             exit;
         ProcessInitialized := true;
 
-        TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgt.GetUserLocation();
+        BETFNMDEGeneralMgt.SetMDEProcessLocation(TempBETFNMDEProcess);
         BETFNMDEFreeMovementMgt.InitMDEProcessForFreeTake(TempBETFNMDEProcess);
     end;
 }

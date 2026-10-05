@@ -46,12 +46,9 @@ using Microsoft.Warehouse.Setup;
 ///     unit-testable.
 ///   - ExecuteAction, Action 2 "Picture", existing-item branch: opens a modal page.
 ///
-/// Design observation (not asserted as a defect, but worth flagging for the
-/// thesis): unlike BET FN MDE PutAway Process Def's Slot 1, which tolerates a
-/// missing default Warehouse Employee gracefully (no matching branch, Location
-/// Code stays blank), FreeTake's InitializeProcessOnce has no such guard and
-/// throws an unhandled error under the same condition. See
-/// GetDisplayFieldValue_WhenSlotOneAndNoDefaultWarehouseEmployee_ThrowsError.
+/// Design observation: FreeTake's Slot 1 now tolerates a missing default
+/// Warehouse Employee through SetMDEProcessLocation, leaving the Location
+/// Code blank. See GetDisplayFieldValue_WhenSlotOneAndNoDefaultWarehouseEmployee_ReturnsBlankLocation.
 ///
 /// Language note: GetButtonCaption and every branch of GetScanFieldCaption are
 /// now asserted against literal text, since BET FN MDE Free Movement
@@ -74,6 +71,7 @@ codeunit 92134 FreeTakeProcessDefUTest
     var
         Assert: Codeunit Assert;
         FreeTakeCaptionLbl: Label 'Free Take', Locked = true;
+        ChooseLocationLbl: Label 'Choose Location', Locked = true;
         ScanLocationLbl: Label 'Scan Location', Locked = true;
         ScanTargetBinLbl: Label 'Scan Target Bin', Locked = true;
         ScanSourceBinLbl: Label 'Scan Source Bin', Locked = true;
@@ -138,25 +136,44 @@ codeunit 92134 FreeTakeProcessDefUTest
     // ------------------------------------------------------------------
 
     [Test]
-    procedure GetButtonCaption_WhenCalled_ReturnsFreeTakeCaption()
+    procedure GetButtonCaption_WhenLocationCodeIsEmpty_ReturnsChooseLocationCaption()
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreeTakeProcessDef: Codeunit "BET FN MDE FreeTake Pro Def";
     begin
         // [FEATURE] [FreeTake] [GetButtonCaption]
-        // [SCENARIO] GetButtonCaption always returns the "Free Take" caption via
-        //            BET FN MDE Free Movement Mgt.GetFreeTakeCaption(), regardless
-        //            of the process record's state - a plain, dependency-free
-        //            Label getter, so the literal text can be asserted directly.
+        // [SCENARIO] GetButtonCaption returns "Choose Location" before a
+        //            location has been selected.
 
-        // [GIVEN] An initialized MDE process record
+        // [GIVEN] An MDE process record without a location
         TempBETFNMDEProcess.Init();
+
+        // [WHEN/THEN] GetButtonCaption returns 'Choose Location'
+        Assert.AreEqual(
+            ChooseLocationLbl,
+            FreeTakeProcessDef.GetButtonCaption(TempBETFNMDEProcess),
+            'GetButtonCaption must return ''Choose Location'' when Location Code is empty.');
+    end;
+
+    [Test]
+    procedure GetButtonCaption_WhenLocationCodeIsSet_ReturnsFreeTakeCaption()
+    var
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        FreeTakeProcessDef: Codeunit "BET FN MDE FreeTake Pro Def";
+    begin
+        // [FEATURE] [FreeTake] [GetButtonCaption]
+        // [SCENARIO] GetButtonCaption returns "Free Take" after a location
+        //            has been selected.
+
+        // [GIVEN] An MDE process record with a location
+        TempBETFNMDEProcess.Init();
+        TempBETFNMDEProcess."Location Code" := 'MAIN';
 
         // [WHEN/THEN] GetButtonCaption returns 'Free Take'
         Assert.AreEqual(
             FreeTakeCaptionLbl,
             FreeTakeProcessDef.GetButtonCaption(TempBETFNMDEProcess),
-            'GetButtonCaption must return ''Free Take''.');
+            'GetButtonCaption must return ''Free Take'' when Location Code is set.');
     end;
 
     // ------------------------------------------------------------------
@@ -191,25 +208,27 @@ codeunit 92134 FreeTakeProcessDefUTest
     // all of them resolve to plain Labels whose literal text is known.
 
     [Test]
-    procedure GetScanFieldCaption_WhenCalledFirstTime_ReturnsScanTargetBinLabel()
+    procedure GetScanFieldCaption_WhenCalledFirstTime_ReturnsScanLocationLabel()
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreeTakeProcessDef: Codeunit "BET FN MDE FreeTake Pro Def";
     begin
         // [FEATURE] [FreeTake] [GetScanFieldCaption]
-        // [SCENARIO] The very first call, regardless of the process record's
-        //            state, returns 'Scan Target Bin' once, due to the
-        //            ScanFieldCaptionRequestedOnce guard.
+        // [SCENARIO] The very first call initializes the process. With no
+        //            default warehouse employee, the process remains without a
+        //            location and returns 'Scan Location'.
 
-        // [GIVEN] An initialized MDE process record and a freshly created
-        // FreeTakeProcessDef instance (ScanFieldCaptionRequestedOnce = false)
+        // [GIVEN] No default warehouse employee and a freshly created process
+        //            definition instance
+        EnsureUserSetupExists();
+        EnsureNoDefaultWarehouseEmployee();
         TempBETFNMDEProcess.Init();
 
-        // [WHEN/THEN] The first call returns 'Scan Target Bin'
+        // [WHEN/THEN] The first call returns 'Scan Location'
         Assert.AreEqual(
-            ScanTargetBinLbl,
+            ScanLocationLbl,
             FreeTakeProcessDef.GetScanFieldCaption(TempBETFNMDEProcess),
-            'The first call to GetScanFieldCaption must return ''Scan Target Bin''.');
+            'The first call to GetScanFieldCaption must return ''Scan Location'' when no location is available.');
     end;
 
     [Test]
@@ -248,8 +267,8 @@ codeunit 92134 FreeTakeProcessDefUTest
         // [GIVEN] A Location Code set and no Transfer Bin Code, and a first call
         // already consumed on this instance
         TempBETFNMDEProcess.Init();
-        TempBETFNMDEProcess."Location Code" := 'MAIN';
         ConsumeFirstScanFieldCaption(FreeTakeProcessDef, TempBETFNMDEProcess);
+        TempBETFNMDEProcess."Location Code" := 'MAIN';
 
         // [WHEN/THEN] The second call returns 'Scan Target Bin'
         Assert.AreEqual(
@@ -272,9 +291,9 @@ codeunit 92134 FreeTakeProcessDefUTest
         // [GIVEN] Location Code and Transfer Bin Code set, no Bin Code, and a
         // first call already consumed on this instance
         TempBETFNMDEProcess.Init();
+        ConsumeFirstScanFieldCaption(FreeTakeProcessDef, TempBETFNMDEProcess);
         TempBETFNMDEProcess."Location Code" := 'MAIN';
         TempBETFNMDEProcess."Transfer Bin Code" := 'BIN-01';
-        ConsumeFirstScanFieldCaption(FreeTakeProcessDef, TempBETFNMDEProcess);
 
         // [WHEN/THEN] The second call returns 'Scan Source Bin'
         Assert.AreEqual(
@@ -298,10 +317,10 @@ codeunit 92134 FreeTakeProcessDefUTest
         // [GIVEN] Location Code, Transfer Bin Code and Bin Code all set, and a
         // first call already consumed on this instance
         TempBETFNMDEProcess.Init();
+        ConsumeFirstScanFieldCaption(FreeTakeProcessDef, TempBETFNMDEProcess);
         TempBETFNMDEProcess."Location Code" := 'MAIN';
         TempBETFNMDEProcess."Transfer Bin Code" := 'BIN-01';
         TempBETFNMDEProcess."Bin Code" := 'BIN-02';
-        ConsumeFirstScanFieldCaption(FreeTakeProcessDef, TempBETFNMDEProcess);
 
         // [WHEN/THEN] The second call returns 'Scan GTIN or Source Bin'
         Assert.AreEqual(
@@ -485,25 +504,20 @@ codeunit 92134 FreeTakeProcessDefUTest
     // ------------------------------------------------------------------
     // GetDisplayFieldValue
     // ------------------------------------------------------------------
-    // Slot 1's success path is intentionally not covered here - see the scope
-    // note in the codeunit's documentation comment. Its failure path is now
-    // deterministic and covered below.
+    // Slot 1's no-default-location path is covered below; the success path
+    // remains dependent on user setup.
 
     [Test]
-    procedure GetDisplayFieldValue_WhenSlotOneAndNoDefaultWarehouseEmployee_ThrowsError()
+    procedure GetDisplayFieldValue_WhenSlotOneAndNoDefaultWarehouseEmployee_ReturnsBlankLocation()
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreeTakeProcessDef: Codeunit "BET FN MDE FreeTake Pro Def";
         SlotNoLocationTargetBin: Integer;
     begin
         // [FEATURE] [FreeTake] [GetDisplayFieldValue]
-        // [SCENARIO] Slot 1 triggers InitializeProcessOnce, which calls
-        //            BET FN MDE General Mgt.GetUserLocation() with no
-        //            TryFunction guard. With no default Warehouse Employee
-        //            record for the current user, GetUserLocation() reaches
-        //            WarehouseEmployee.FindFirst() with an empty result set and
-        //            throws - unlike BET FN MDE PutAway Process Def's Slot 1,
-        //            which tolerates this case gracefully.
+        // [SCENARIO] Slot 1 triggers InitializeProcessOnce. With no default
+        //            Warehouse Employee record for the current user,
+        //            SetMDEProcessLocation leaves the Location Code blank.
 
         // [GIVEN] User Setup exists, but no default Warehouse Employee record for the current user
         EnsureUserSetupExists();
@@ -511,9 +525,16 @@ codeunit 92134 FreeTakeProcessDefUTest
         TempBETFNMDEProcess.Init();
         SlotNoLocationTargetBin := 1;
 
-        // [WHEN/THEN] GetDisplayFieldValue raises the platform FindFirst failure
-        asserterror FreeTakeProcessDef.GetDisplayFieldValue(SlotNoLocationTargetBin, TempBETFNMDEProcess);
-        Assert.ExpectedErrorCode('DB:NothingInsideFilter');
+        // [WHEN] GetDisplayFieldValue initializes the process
+        // [THEN] The location remains blank and the display has no location value
+        Assert.AreEqual(
+            ' | ',
+            FreeTakeProcessDef.GetDisplayFieldValue(SlotNoLocationTargetBin, TempBETFNMDEProcess),
+            'Slot 1 must show an empty location and transfer-bin description when no default warehouse employee exists.');
+        Assert.AreEqual(
+            '',
+            TempBETFNMDEProcess."Location Code",
+            'The process location must remain blank when no default warehouse employee exists.');
     end;
 
     [Test]
@@ -751,8 +772,8 @@ codeunit 92134 FreeTakeProcessDefUTest
 
     local procedure ConsumeFirstScanFieldCaption(var FreeTakeProcessDef: Codeunit "BET FN MDE FreeTake Pro Def"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     begin
-        // The first call only flips ScanFieldCaptionRequestedOnce - its return
-        // value is irrelevant to the tests that need the second-call behavior.
+        EnsureUserSetupExists();
+        EnsureNoDefaultWarehouseEmployee();
         FreeTakeProcessDef.GetScanFieldCaption(TempBETFNMDEProcess);
     end;
 
