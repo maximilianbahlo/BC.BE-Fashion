@@ -242,6 +242,7 @@ codeunit 92145 FreePutAwayProcessDefITest
     procedure GetDisplayFieldValue_WhenSlotOne_ReturnsTransferBinScannedDescription()
     var
         Location: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
     begin
@@ -252,6 +253,9 @@ codeunit 92145 FreePutAwayProcessDefITest
         // [GIVEN] A started Free Put-away process with distinct source-bin code and description values
         Initialize();
         Location := MDEFreePutAwayScenarioLib.SetupFreePutAwayEnvironment();
+        WarehouseEmployee.Get(UserId(), Location.Code);
+        WarehouseEmployee.Default := true;
+        WarehouseEmployee.Modify();
         MDEFreePutAwayScenarioLib.StartFreePutAwayProcess(TempBETFNMDEProcess, Location.Code);
         TempBETFNMDEProcess."Transfer Bin Code" := 'SOURCE-CODE';
         TempBETFNMDEProcess."Transfer Bin Scanned Descr." := 'Source description';
