@@ -71,6 +71,12 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(19; "Reduction Date Filter"; Date)
+        {
+            Caption = 'Reduction Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(4; "ItemRequest Compl Date Filter"; DateTime)
         {
             Caption = 'ItemRequest Completed Date Filter';
@@ -433,7 +439,8 @@ table 5079234 "BET FN Store Mgt Cue"
         field(98; "Open Price Notifications"; Integer)
         {
             CalcFormula = count("BET FN Price Notif. Entry" where("Location Code" = field("Location Filter"),
-                                                               Status = const(Open)));
+                                                               Status = const(Open),
+                                                               "Reduction Date" = field("Reduction Date Filter")));
             Caption = 'Open Price Notifications';
             Editable = false;
             FieldClass = FlowField;
@@ -442,7 +449,8 @@ table 5079234 "BET FN Store Mgt Cue"
         field(99; "Completed Price Notifications"; Integer)
         {
             CalcFormula = count("BET FN Price Notif. Entry" where("Location Code" = field("Location Filter"),
-                                                               Status = const(Completed)));
+                                                               Status = const(Completed),
+                                                               "Reduction Date" = field("Reduction Date Filter")));
             Caption = 'Completed Price Notifications';
             Editable = false;
             FieldClass = FlowField;

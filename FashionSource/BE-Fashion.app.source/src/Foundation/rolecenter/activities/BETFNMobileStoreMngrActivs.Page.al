@@ -381,6 +381,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         MissingSetupMsg: Label '%1 is missing.', Comment = '%1';
         MissingWhseEmployMsg: Label 'Default location could not be found for user %1. Please define a default location in the warehouse employee list.', Comment = '%1';
         ReplenishmentFilter: Text;
+        ReductionDateFilter: Text;
     begin
 #pragma warning disable AA0206
         IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient();
@@ -405,6 +406,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
         PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
         RestackingComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Restacking Compl Date Formula", WorkDate());
+        ReductionDateFilter := StrSubstNo('<=%1', WorkDate());
 
         // Set Date Filter for Completed Cues
         Rec.SetFilter("Location Filter", LocationFilter);
@@ -414,6 +416,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Pull Backs Compl Date Filter", '>%1', PullBacksComplDateFilter);
         Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
         Rec.SetFilter("ItemRequest Compl Date Filter", '>%1', CompleteItemRequestDateFilter);
+        Rec.SetFilter("Reduction Date Filter", ReductionDateFilter);
 
         // Set Visibilities for Cues
         WhseRcptVisible := BETFNMobStoremanagerSetup."Show Warehouse Receipt tiles";
