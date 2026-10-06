@@ -554,18 +554,11 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 
     local procedure GetRemainingAdditionalQtyForCompletion(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"): Decimal
     var
-        ProvidingSetup: Record "BET FN Providing Setup";
         AdditionalQtyCoveredByProvidedQty: Decimal;
         RemainingAdditionalQty: Decimal;
     begin
         if BETFNPurchaseComponentLine."Additional Prov. Qty." <= 0 then
             exit(0);
-
-        if not ProvidingSetup.Get() then
-            exit(BETFNPurchaseComponentLine."Additional Prov. Qty.");
-
-        if not ProvidingSetup."Enable Ext. Comp. Prov. Logic" then
-            exit(BETFNPurchaseComponentLine."Additional Prov. Qty.");
 
         AdditionalQtyCoveredByProvidedQty := MinDecimal(
             BETFNPurchaseComponentLine."Additional Prov. Qty.",
