@@ -239,31 +239,47 @@ codeunit 92145 FreePutAwayProcessDefITest
     end;
 
     [Test]
-    procedure GetDisplayFieldValue_WhenSlotOne_ReturnsTransferBinScannedDescription()
+    procedure Process_WhenSlotOneAndLocationIsPrePopulated_KeepsLocationAndReturnsDescription()
     var
         Location: Record Location;
+        DefaultLocation: Record Location;
         WarehouseEmployee: Record "Warehouse Employee";
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         FreePutAwayProcessDef: Codeunit "BET FN MDE FreePutAway Pro Def";
+        DisplayValue: Text;
     begin
         // [FEATURE] [FreePutAway] [GetDisplayFieldValue]
-        // [SCENARIO] Slot 1 keeps exposing the scanned source-bin description,
-        //            while the source-bin code remains a separate process field.
+        // [SCENARIO] Slot 1 keeps exposing the pre-populated process location
+        //            and scanned source-bin description, even when the current
+        //            user's default location is different.
 
-        // [GIVEN] A started Free Put-away process with distinct source-bin code and description values
+        // [GIVEN] A started Free Put-away process with distinct source-bin code
+        //            and description values, plus a different default location
         Initialize();
         Location := MDEFreePutAwayScenarioLib.SetupFreePutAwayEnvironment();
-        WarehouseEmployee.Get(UserId(), Location.Code);
+        WarehouseEmployee.SetRange("User ID", UserId());
+        WarehouseEmployee.SetRange(Default, true);
+        WarehouseEmployee.ModifyAll(Default, false);
+        LibraryWarehouse.CreateLocationWMS(DefaultLocation, true, false, false, false, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, DefaultLocation.Code, false);
         WarehouseEmployee.Default := true;
         WarehouseEmployee.Modify();
         MDEFreePutAwayScenarioLib.StartFreePutAwayProcess(TempBETFNMDEProcess, Location.Code);
         TempBETFNMDEProcess."Transfer Bin Code" := 'SOURCE-CODE';
         TempBETFNMDEProcess."Transfer Bin Scanned Descr." := 'Source description';
 
-        // [WHEN/THEN] Slot 1 returns the stable location and description display value
+        // [WHEN] Slot 1 is rendered
+        DisplayValue := FreePutAwayProcessDef.GetDisplayFieldValue(1, TempBETFNMDEProcess);
+
+        // [THEN] The existing process location is not replaced by the default
+        //            location, and the display value uses the scanned description
+        Assert.AreEqual(
+            Location.Code,
+            TempBETFNMDEProcess."Location Code",
+            'GetDisplayFieldValue must not replace an existing process location with the user''s default location.');
         Assert.AreEqual(
             Location.Code + ' | Source description',
-            FreePutAwayProcessDef.GetDisplayFieldValue(1, TempBETFNMDEProcess),
+            DisplayValue,
             'Slot 1 must return Transfer Bin Scanned Descr., not Transfer Bin Code.');
     end;
 

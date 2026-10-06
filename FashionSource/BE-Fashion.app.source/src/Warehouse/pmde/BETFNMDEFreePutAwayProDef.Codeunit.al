@@ -136,7 +136,8 @@ codeunit 5407780 "BET FN MDE FreePutAway Pro Def" implements BETFNScanProcessDef
             exit;
         ProcessInitialized := true;
 
-        BETFNMDEGeneralMgt.SetMDEProcessLocation(TempBETFNMDEProcess);
+        if TempBETFNMDEProcess."Location Code" = '' then
+            BETFNMDEGeneralMgt.SetMDEProcessLocation(TempBETFNMDEProcess);
         BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
     end;
 }
