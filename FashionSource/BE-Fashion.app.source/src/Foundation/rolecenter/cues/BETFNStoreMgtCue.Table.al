@@ -449,8 +449,7 @@ table 5079234 "BET FN Store Mgt Cue"
         field(99; "Completed Price Notifications"; Integer)
         {
             CalcFormula = count("BET FN Price Notif. Entry" where("Location Code" = field("Location Filter"),
-                                                               Status = const(Completed),
-                                                               "Reduction Date" = field("Reduction Date Filter")));
+                                                               Status = const(Completed)));
             Caption = 'Completed Price Notifications';
             Editable = false;
             FieldClass = FlowField;

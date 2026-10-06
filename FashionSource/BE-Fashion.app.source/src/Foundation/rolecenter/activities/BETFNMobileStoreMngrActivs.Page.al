@@ -238,6 +238,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                         BETFNPriceNotifications: Page "BET FN Price Notifications";
                     begin
                         BETFNPriceNotifications.SetLocationFilter(CopyStr(LocationFilter, 1, 10));
+                        BETFNPriceNotifications.SetReductionDateFilter(ReductionDateFilter);
                         BETFNPriceNotifications.SetStatusFilter(Enum::"BET FN Price Mgt Status"::Open);
                     end;
                 }
@@ -368,6 +369,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 #pragma warning restore AA0137
         WhseRcptVisible: Boolean;
         LocationFilter: Text;
+        ReductionDateFilter: Text;
 
     procedure GetFilterValues()
     var
@@ -381,7 +383,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         MissingSetupMsg: Label '%1 is missing.', Comment = '%1';
         MissingWhseEmployMsg: Label 'Default location could not be found for user %1. Please define a default location in the warehouse employee list.', Comment = '%1';
         ReplenishmentFilter: Text;
-        ReductionDateFilter: Text;
     begin
 #pragma warning disable AA0206
         IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient();

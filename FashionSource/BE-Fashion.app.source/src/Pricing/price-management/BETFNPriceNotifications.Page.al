@@ -263,7 +263,7 @@ page 5407572 "BET FN Price Notifications"
         else
             UseAssignedColours := false;
 
-        BETFNPriceNotificationMgt.LoadPriceNotificationPage(Rec, LocationFilter, Filtered, StatusFilter);
+        BETFNPriceNotificationMgt.LoadPriceNotifPage(Rec, LocationFilter, Filtered, StatusFilter, ReductionDateFilter);
     end;
 
     local procedure SetStyle()
@@ -309,6 +309,11 @@ page 5407572 "BET FN Price Notifications"
         CurrPage.Run();
     end;
 
+    procedure SetReductionDateFilter(NewReductionDateFilter: Text)
+    begin
+        ReductionDateFilter := NewReductionDateFilter;
+    end;
+
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNPriceNotificationMgt: Codeunit "BET FN Price Notification Mgt";
@@ -318,6 +323,7 @@ page 5407572 "BET FN Price Notifications"
         UseAssignedColours: Boolean;
         LocationFilter: Code[10];
         StatusFilter: Enum "BET FN Price Mgt Status";
+        ReductionDateFilter: Text;
         StatusColor: Text;
         Style: Text;
 }
