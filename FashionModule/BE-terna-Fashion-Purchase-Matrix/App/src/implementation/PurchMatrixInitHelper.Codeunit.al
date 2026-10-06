@@ -15,9 +15,9 @@ codeunit 5618900 "Purch Matrix Init Helper"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Colours Assigned" = R,
-        tabledata "Purchase Header" = R,
-        tabledata "Purch Matrix Header" = R;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purch Matrix Header" = r;
 
     internal procedure ReloadPurchaseHeaderForInitialize(PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header")
     var

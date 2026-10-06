@@ -8,10 +8,10 @@ codeunit 5618893 "Create Matrix Data Mgt."
 {
     Access = Public;
     Permissions =
-        tabledata "Purchase Line" = R,
-        tabledata "Purchase Order Matrix Entry" = R,
-        tabledata "Purch Matrix Header" = R,
-        tabledata "Purch Matrix Line" = R;
+        tabledata "Purchase Line" = r,
+        tabledata "Purchase Order Matrix Entry" = r,
+        tabledata "Purch Matrix Header" = r,
+        tabledata "Purch Matrix Line" = r;
 
     trigger OnRun()
     begin

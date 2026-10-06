@@ -8,7 +8,7 @@ codeunit 5618871 "C415 ReleasePurchaseDoc EH"
 {
     Access = Public;
     Permissions =
-        tabledata "Purchase Order Matrix Entry" = R;
+        tabledata "Purchase Order Matrix Entry" = r;
 
     trigger OnRun()
     begin
@@ -16,7 +16,7 @@ codeunit 5618871 "C415 ReleasePurchaseDoc EH"
 
 #pragma warning disable LC0095
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeReleasePurchaseDoc, '', false, false)]
-    local procedure OnBeforeReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var SkipCheckReleaseRestrictions: Boolean; var IsHandled: Boolean; SkipWhseRequestOperations: Boolean)
+    local procedure ReleasePurchaseDocument_OnBeforeReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
     begin
         CheckMatrixEntries(PurchaseHeader, PreviewMode);
 

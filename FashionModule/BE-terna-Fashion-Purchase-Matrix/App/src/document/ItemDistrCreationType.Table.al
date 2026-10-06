@@ -10,7 +10,7 @@ table 5618866 "Item Distr. Creation Type"
     LookupPageId = "Item Distr. Creation Types";
     DrillDownPageId = "Item Distr. Creation Types";
     Permissions =
-        tabledata "Item Distr. Creation Type" = RI;
+        tabledata "Item Distr. Creation Type" = ri;
 
     fields
     {

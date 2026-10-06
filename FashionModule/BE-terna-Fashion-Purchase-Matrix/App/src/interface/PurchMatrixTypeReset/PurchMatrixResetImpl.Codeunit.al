@@ -9,11 +9,11 @@ codeunit 5618872 PurchMatrixResetImpl implements IPurchMatrixReset
 {
     Access = Internal;
     Permissions =
-        tabledata "Purchase Header" = R,
-        tabledata "Purchase Line" = RD,
-        tabledata "Purchase Order Matrix Entry" = RD,
-        tabledata "Purch Matrix Header" = RD,
-        tabledata "Purch Matrix Line" = RD;
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = rd,
+        tabledata "Purchase Order Matrix Entry" = rd,
+        tabledata "Purch Matrix Header" = rd,
+        tabledata "Purch Matrix Line" = rd;
 
     trigger OnRun()
     begin

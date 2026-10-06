@@ -10,10 +10,10 @@ codeunit 5618864 T38PurchaseHeaderEH
 {
     Access = Public;
     Permissions =
-        tabledata "User Setup" = R;
+        tabledata "User Setup" = r;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDeleteEvent(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
+    local procedure PurchaseHeader_OnAfterDeleteEvent(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var
         PurchaseOrderMatrixMgt: Codeunit "Purchase Order Matrix Mgt";
     begin
@@ -32,7 +32,7 @@ codeunit 5618864 T38PurchaseHeaderEH
 
 #pragma warning disable LC0095
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterCopyBuyFromVendorFieldsFromVendor, '', false, false)]
-    local procedure OnAfterCopyBuyFromVendorFieldsFromVendor(var PurchaseHeader: Record "Purchase Header"; Vendor: Record Vendor; xPurchaseHeader: Record "Purchase Header")
+    local procedure PurchaseHeader_OnAfterCopyBuyFromVendorFieldsFromVendor(var PurchaseHeader: Record "Purchase Header"; Vendor: Record Vendor)
     begin
         InitDistributionDirectionFromVendor(PurchaseHeader, Vendor);
     end;
@@ -50,7 +50,7 @@ codeunit 5618864 T38PurchaseHeaderEH
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterInitRecord, '', false, false)]
-    local procedure OnAfterInitRecord(var PurchHeader: Record "Purchase Header")
+    local procedure PurchaseHeader_OnAfterInitRecord(var PurchHeader: Record "Purchase Header")
     var
         UserSetup: Record "User Setup";
     begin

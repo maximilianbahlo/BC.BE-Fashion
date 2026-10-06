@@ -13,18 +13,18 @@ codeunit 5618866 "Purch Order Matrix Item Size"
 {
     Access = Public;
     Permissions =
-        tabledata "BET FN Colours Assigned" = R,
-        tabledata "BET FN Distribution Line Purch" = RM,
-        tabledata "BET FN Size Runs Assigned" = R,
-        tabledata Date = R,
-        tabledata "Default Lot Detail Line" = R,
-        tabledata "Default Lot Header" = R,
-        tabledata "Item Variant" = R,
-        tabledata Location = R,
-        tabledata "Purchase Header" = R,
-        tabledata "Purchase Line" = RIMD,
-        tabledata "Purchase Order Matrix Entry" = R,
-        tabledata "Purch Matrix Line" = RIMD;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Distribution Line Purch" = rm,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata Date = r,
+        tabledata "Default Lot Detail Line" = r,
+        tabledata "Default Lot Header" = r,
+        tabledata "Item Variant" = r,
+        tabledata Location = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = rimd,
+        tabledata "Purchase Order Matrix Entry" = r,
+        tabledata "Purch Matrix Line" = rimd;
 
     /// <summary>
     /// Retrieves all item variants for the specified item and colour, sorted by size runs and size sequences.
@@ -735,7 +735,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
         PurchaseLine.SetRange("Expected Receipt Date", PurchaseOrderMatrixEntry."Expected Receipt Date");
         PurchaseLine.SetRange("Location Code", PurchaseOrderMatrixEntry."Source Location Code");
         PurchaseLine.SetRange("Variant Code", PurchaseOrderMatrixEntry."Matrix Recording Value");
-        PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+        PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
     end;
 
     local procedure CreatePurchaseLineFromMatrixEntry(PurchMatrixHeader: Record "Purch Matrix Header"; PurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry"; var PurchaseLine: Record "Purchase Line")
@@ -764,7 +764,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document No.", PurchMatrixHeader."Source No.");
         PurchaseLine.SetRange("Document Type", PurchMatrixHeader."Source Type");
-        PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+        PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
 
         if PurchaseLine.FindLast() then
             exit(PurchaseLine."Line No." + 10000);
@@ -827,7 +827,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
         this.CopyDefaultLotToTargetLocationLine(SourcePurchMatrixLine, TempTargetPurchMatrixLine, TempPurchaseOrderMatrixEntry);
     end;
 
-    local procedure CopyVariantQuantitiesToTargetLocationLine(PurchMatrixHeader: Record "Purch Matrix Header"; SourcePurchMatrixLine: Record "Purch Matrix Line"; TempTargetPurchMatrixLine: Record "Purch Matrix Line" temporary; var TempItemVariant: Record "Item Variant" temporary; var TempPurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary)
+    local procedure CopyVariantQuantitiesToTargetLocationLine(PurchMatrixHeader: Record "Purch Matrix Header"; SourcePurchMatrixLine: Record "Purch Matrix Line"; var TempTargetPurchMatrixLine: Record "Purch Matrix Line" temporary; var TempItemVariant: Record "Item Variant" temporary; var TempPurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary)
     var
         POMErrorHelper: Codeunit "POM Error Helper";
         SourceQuantity: Decimal;
@@ -898,7 +898,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
 
         Clear(PurchaseOrderMatrixLines);
         PurchaseOrderMatrixLines.SetData(TempPurchMatrixLine2);
-        PurchaseOrderMatrixLines.LookupMode := true;
+        PurchaseOrderMatrixLines.LookupMode(true);
 
         if PurchaseOrderMatrixLines.RunModal() <> Action::LookupOK then
             exit;
@@ -1013,7 +1013,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
         TempTargetPurchMatrixLine.SetRange("Location Code", TempSourcePurchMatrixLine2."Location Code");
     end;
 
-    local procedure CopyVariantQuantitiesToTargetColourLine(PurchMatrixHeader: Record "Purch Matrix Header"; TempSourcePurchMatrixLine2: Record "Purch Matrix Line" temporary; TargetColourCode: Code[35]; TempTargetPurchMatrixLine: Record "Purch Matrix Line" temporary; var TempItemVariant: Record "Item Variant" temporary; var TempItemVariantTarget: Record "Item Variant" temporary; var TempPurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary)
+    local procedure CopyVariantQuantitiesToTargetColourLine(PurchMatrixHeader: Record "Purch Matrix Header"; TempSourcePurchMatrixLine2: Record "Purch Matrix Line" temporary; TargetColourCode: Code[35]; var TempTargetPurchMatrixLine: Record "Purch Matrix Line" temporary; var TempItemVariant: Record "Item Variant" temporary; var TempItemVariantTarget: Record "Item Variant" temporary; var TempPurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary)
     var
         POMErrorHelper: Codeunit "POM Error Helper";
         SourceQuantity: Decimal;
@@ -1090,7 +1090,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
 
         Clear(BETFNAssignedColours);
         BETFNAssignedColours.SetTableView(BETFNColoursAssigned);
-        BETFNAssignedColours.LookupMode := true;
+        BETFNAssignedColours.LookupMode(true);
 
         if BETFNAssignedColours.RunModal() <> Action::LookupOK then
             exit;
@@ -1190,7 +1190,7 @@ codeunit 5618866 "Purch Order Matrix Item Size"
                 POMErrorHelper.ThrowDistributionHeaderNotFoundError(ItemVariant."Item No.", ItemVariant."BET FN Colour", ItemVariant."BET FN Size Run");
 
             BETFNDistributionLinePurch.Reset();
-            BETFNDistributionLinePurch.ReadIsolation := IsolationLevel::UpdLock;
+            BETFNDistributionLinePurch.ReadIsolation(IsolationLevel::UpdLock);
             BETFNDistributionLinePurch.SetRange("Allocation Type", BETFNDistributionLinePurch."Allocation Type"::Purchase);
             BETFNDistributionLinePurch.SetRange("Distribution No.", TempBETFNDistributionHdrPurch."No.");
             BETFNDistributionLinePurch.SetRange("Item No.", ItemVariant."Item No.");

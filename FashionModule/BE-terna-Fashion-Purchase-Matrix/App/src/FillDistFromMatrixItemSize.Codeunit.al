@@ -7,8 +7,8 @@ codeunit 5618877 FillDistFromMatrixItemSize
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Distribution Hdr Purch" = R,
-        tabledata "Purchase Header" = R;
+        tabledata "BET FN Distribution Hdr Purch" = r,
+        tabledata "Purchase Header" = r;
 
     procedure CopyMatrixEntriesToItemDistribution(var PurchaseHeader: Record "Purchase Header"; var TempBETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch" temporary)
     var
@@ -42,7 +42,7 @@ codeunit 5618877 FillDistFromMatrixItemSize
             exit;
 
         repeat
-            BETFNDistributionHdrPurch.ReadIsolation := IsolationLevel::UpdLock;
+            BETFNDistributionHdrPurch.ReadIsolation(IsolationLevel::UpdLock);
             if not BETFNDistributionHdrPurch.Get(TempBETFNDistributionHdrPurch."Allocation Type", TempBETFNDistributionHdrPurch."No.") then
                 POMErrorHelper.ThrowDistributionHdrPurchNotFoundError(TempBETFNDistributionHdrPurch."Allocation Type", TempBETFNDistributionHdrPurch."No.");
 
@@ -51,7 +51,7 @@ codeunit 5618877 FillDistFromMatrixItemSize
 
         // release purchase orders
         foreach OrderNo in OrdersToRelease do begin
-            PurchaseHeader.ReadIsolation := IsolationLevel::UpdLock;
+            PurchaseHeader.ReadIsolation(IsolationLevel::UpdLock);
             if not PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, OrderNo) then
                 POMErrorHelper.ThrowPurchaseHeaderNotFoundError(PurchaseHeader."Document Type"::Order, OrderNo);
 

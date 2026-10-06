@@ -12,16 +12,16 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
 {
     Access = Public;
     Permissions =
-        tabledata "BET FN Colours Assigned" = R,
-        tabledata "BET FN Lot Header" = R,
-        tabledata "BET FN Lot Line" = RI,
-        tabledata "BET FN Size Runs Assigned" = R,
-        tabledata Date = RI,
-        tabledata Location = RI,
-        tabledata "Purchase Header" = R,
-        tabledata "Purchase Line" = RIMD,
-        tabledata "Purchase Order Matrix Entry" = RIM,
-        tabledata "Purch Matrix Line" = RID;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Lot Header" = r,
+        tabledata "BET FN Lot Line" = ri,
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata Date = ri,
+        tabledata Location = ri,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = rimd,
+        tabledata "Purchase Order Matrix Entry" = rim,
+        tabledata "Purch Matrix Line" = rid;
 
     /// <summary>
     /// Prompts user to select locations for the purchase matrix, either from a location group or individual locations.
@@ -346,7 +346,7 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
 
         Clear(PurchaseOrderMatrixLines);
         PurchaseOrderMatrixLines.SetData(TempPurchMatrixLine2);
-        PurchaseOrderMatrixLines.LookupMode := true;
+        PurchaseOrderMatrixLines.LookupMode(true);
 
         if PurchaseOrderMatrixLines.RunModal() <> Action::LookupOK then
             exit;
@@ -450,7 +450,7 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
 
         Clear(BETFNAssignedColours);
         BETFNAssignedColours.SetTableView(BETFNColoursAssigned);
-        BETFNAssignedColours.LookupMode := true;
+        BETFNAssignedColours.LookupMode(true);
 
         if BETFNAssignedColours.RunModal() <> Action::LookupOK then
             exit;
@@ -913,7 +913,7 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
         PurchaseLine.SetRange("Expected Receipt Date", PurchaseOrderMatrixEntry."Expected Receipt Date");
         PurchaseLine.SetRange("Location Code", PurchaseOrderMatrixEntry."Source Location Code");
         PurchaseLine.SetRange("BET FN Lot Code", PurchaseOrderMatrixEntry."Matrix Recording Value");
-        PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+        PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
     end;
 
     local procedure CreatePurchaseLineFromMatrixEntry(PurchMatrixHeader: Record "Purch Matrix Header"; PurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry"; var PurchaseLine: Record "Purchase Line"; var NextLineNo: Integer)
@@ -938,7 +938,7 @@ codeunit 5618862 "Purch Order Matrix Item Lot"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document No.", PurchMatrixHeader."Source No.");
         PurchaseLine.SetRange("Document Type", PurchMatrixHeader."Source Type");
-        PurchaseLine.ReadIsolation := PurchaseLine.ReadIsolation::UpdLock;
+        PurchaseLine.ReadIsolation(PurchaseLine.ReadIsolation::UpdLock);
 
         if PurchaseLine.FindLast() then
             exit(PurchaseLine."Line No." + 10000);

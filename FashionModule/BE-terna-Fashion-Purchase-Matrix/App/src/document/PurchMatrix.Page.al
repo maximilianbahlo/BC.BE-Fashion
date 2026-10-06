@@ -24,8 +24,8 @@ page 5618873 "Purch Matrix"
     UsageCategory = None;
     Extensible = true;
     Permissions =
-        tabledata Item = R,
-        tabledata "Purch Matrix Header" = RM;
+        tabledata Item = r,
+        tabledata "Purch Matrix Header" = rm;
 
     layout
     {
@@ -483,11 +483,11 @@ page 5618873 "Purch Matrix"
         this.PurchaseOrderMatrixMgt.InitializePurchMatrix(PurchaseLine, Rec, TempPurchMatrixHeader);
 
         Rec.CalcFields("Buy-from Vendor Name");
-        CurrPage.Caption := Format(Rec."Source Type") + ' - ' +
+        CurrPage.Caption(Format(Rec."Source Type") + ' - ' +
                             Rec."Source No." + ', ' +
                             Rec.FieldCaption("Buy-from Vendor No.") + ': ' +
                             Rec."Buy-from Vendor No." + ' - ' +
-                            Rec."Buy-from Vendor Name";
+                            Rec."Buy-from Vendor Name");
 
         Item.SetLoadFields("No.", Description);
         if not Item.Get(Rec."Item No.") then

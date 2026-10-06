@@ -22,10 +22,10 @@ page 5618867 "Purch Order Item Size Matrix"
     UsageCategory = None;
     Extensible = true;
     Permissions =
-        tabledata "BET FN Size Runs Assigned" = R,
-        tabledata "Default Lot Header" = R,
-        tabledata "Purch Matrix Line" = R,
-        tabledata "User Setup" = R;
+        tabledata "BET FN Size Runs Assigned" = r,
+        tabledata "Default Lot Header" = r,
+        tabledata "Purch Matrix Line" = r,
+        tabledata "User Setup" = r;
 
     layout
     {
@@ -141,7 +141,7 @@ page 5618867 "Purch Order Item Size Matrix"
                         end;
 
                         Clear(DefaultLotList);
-                        DefaultLotList.LookupMode := true;
+                        DefaultLotList.LookupMode(true);
                         DefaultLotList.SetTableView(DefaultLotHeader);
 
                         if DefaultLotList.RunModal() <> Action::LookupOK then

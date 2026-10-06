@@ -13,7 +13,7 @@ codeunit 5618865 "T39 PurchaseLine EH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterDeleteEvent, '', false, false)]
-    local procedure OnAfterDeleteEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
+    local procedure PurchaseLine_OnAfterDeleteEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         PurchaseOrderMatrixMgt: Codeunit "Purchase Order Matrix Mgt";
     begin

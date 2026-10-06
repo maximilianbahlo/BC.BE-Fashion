@@ -5,7 +5,7 @@ codeunit 5618879 "Purchase Order Matrix Install"
     Access = Internal;
     Subtype = Install;
     Permissions =
-        tabledata "Purchase Order Matrix Setup" = RI;
+        tabledata "Purchase Order Matrix Setup" = ri;
 
     trigger OnRun()
     begin

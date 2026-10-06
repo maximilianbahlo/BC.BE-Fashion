@@ -8,7 +8,7 @@ codeunit 5618873 FPurchMatrixReset
 {
     Access = Public;
     Permissions =
-        tabledata "Purchase Order Matrix Setup" = R;
+        tabledata "Purchase Order Matrix Setup" = r;
 
     trigger OnRun()
     begin

@@ -20,8 +20,8 @@ page 5618863 "Purch Order Item Lot Matrix"
     UsageCategory = None;
     Extensible = true;
     Permissions =
-        tabledata "Purch Matrix Line" = R,
-        tabledata "User Setup" = R;
+        tabledata "Purch Matrix Line" = r,
+        tabledata "User Setup" = r;
 
     layout
     {

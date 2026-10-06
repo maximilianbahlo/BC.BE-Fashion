@@ -10,7 +10,7 @@ codeunit 5618868 DistributeByWeight
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Lot Line" = R;
+        tabledata "BET FN Lot Line" = r;
 
     procedure Distribute(PurchMatrixHeader: Record "Purch Matrix Header"; var TempPurchMatrixLine: Record "Purch Matrix Line" temporary; RecordVariant: Variant; var TempPurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary; DistributeByWeightStep: Enum "Distribute By Weight Step")
     var

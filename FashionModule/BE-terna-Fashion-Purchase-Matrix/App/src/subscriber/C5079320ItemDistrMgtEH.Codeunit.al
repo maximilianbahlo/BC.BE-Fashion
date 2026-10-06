@@ -12,7 +12,7 @@ codeunit 5618870 "C5079320 ItemDistrMgt EH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Item Distribution Mgt", OnBeforeCreateDistribHeaderFromPurchOrder, '', false, false)]
-    local procedure OnBeforeCreateDistribHeaderFromPurchOrder(PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    local procedure BETFNItemDistributionMgt_OnBeforeCreateDistribHeaderFromPurchOrder(PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         PurchaseOrderMatrixMgt: Codeunit "Purchase Order Matrix Mgt";
     begin

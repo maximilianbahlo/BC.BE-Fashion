@@ -66,10 +66,10 @@ tableextension 5618865 "User Setup" extends "User Setup"
         if this.TryTestField(FieldRef) then
             exit;
 
-        ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-        ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-        ErrorInfo.Title := StrSubstNo(FieldNotFilledErr, RecordRef.Caption());
-        ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
+        ErrorInfo.DataClassification(ErrorInfo.DataClassification::CustomerContent);
+        ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+        ErrorInfo.Title(StrSubstNo(FieldNotFilledErr, RecordRef.Caption()));
+        ErrorInfo.Message(StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption()));
         ActionCaption := StrSubstNo(ActionCaptionErr, RecordRef.Caption());
         ErrorInfo.AddAction(ActionCaption, Codeunit::"Purchase Order Matrix Mgt", 'OpenUserSetupPage');
         Error(ErrorInfo);

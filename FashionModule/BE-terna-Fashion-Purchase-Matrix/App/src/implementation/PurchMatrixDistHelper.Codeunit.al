@@ -13,9 +13,9 @@ codeunit 5618901 "Purch Matrix Dist Helper"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Distribution Line Purch" = R,
-        tabledata "Purchase Header" = R,
-        tabledata "Purchase Line" = R;
+        tabledata "BET FN Distribution Line Purch" = r,
+        tabledata "Purchase Header" = r,
+        tabledata "Purchase Line" = r;
 
     internal procedure ValidateSourcePurchaseHeaderForStoreDistribution(BETFNDistributionHdrPurch: Record "BET FN Distribution Hdr Purch"; var SourcePurchaseHeader: Record "Purchase Header")
     var
@@ -84,7 +84,7 @@ codeunit 5618901 "Purch Matrix Dist Helper"
         NewPurchaseLine.SetLoadFields("Line No.");
         NewPurchaseLine.SetRange("Document Type", NewPurchaseHeader."Document Type");
         NewPurchaseLine.SetRange("Document No.", NewPurchaseHeader."No.");
-        NewPurchaseLine.ReadIsolation := NewPurchaseLine.ReadIsolation::UpdLock;
+        NewPurchaseLine.ReadIsolation(NewPurchaseLine.ReadIsolation::UpdLock);
 
         if NewPurchaseLine.FindLast() then
             LineNo := NewPurchaseLine."Line No.";

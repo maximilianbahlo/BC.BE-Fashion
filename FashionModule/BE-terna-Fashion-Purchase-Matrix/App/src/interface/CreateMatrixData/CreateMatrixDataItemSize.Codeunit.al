@@ -12,7 +12,7 @@ codeunit 5618897 CreateMatrixDataItemSize
 {
     Access = Internal;
     Permissions =
-        tabledata Location = R;
+        tabledata Location = r;
     procedure CreateMatrixDataFromPurchaseLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var TempPurchMatrixHeader: Record "Purch Matrix Header" temporary; var TempPurchMatrixLine: Record "Purch Matrix Line" temporary; var TempPurchaseOrderMatrixEntry: Record "Purchase Order Matrix Entry" temporary)
     var
         TempLocation: Record Location temporary;

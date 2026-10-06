@@ -19,22 +19,22 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
 {
     Access = Public;
     Permissions =
-        tabledata "BET FN Colours Assigned" = R,
-        tabledata "BET FN Distribution Entry" = RID,
-        tabledata "BET FN Distribution Line Purch" = RM,
-        tabledata "BET FN Distribution Hdr Purch" = IM,
-        tabledata "Change Log Entry" = RID,
-        tabledata "Item Distr. Creation Type" = R,
-        tabledata "Item Variant" = R,
-        tabledata Location = R,
-        tabledata "Purchase Header" = RIM,
-        tabledata "Purchase Line" = RIM,
-        tabledata "Purchase Order Matrix Entry" = RID,
-        tabledata "Purchase Order Matrix Setup" = R,
-        tabledata "Purch Matrix Header" = RIMD,
-        tabledata "Purch Matrix Line" = RID,
-        tabledata "Purch Order Matrix Rec Lock" = RID,
-        tabledata "User Setup" = R;
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Distribution Entry" = rid,
+        tabledata "BET FN Distribution Line Purch" = rm,
+        tabledata "BET FN Distribution Hdr Purch" = im,
+        tabledata "Change Log Entry" = rid,
+        tabledata "Item Distr. Creation Type" = r,
+        tabledata "Item Variant" = r,
+        tabledata Location = r,
+        tabledata "Purchase Header" = rim,
+        tabledata "Purchase Line" = rim,
+        tabledata "Purchase Order Matrix Entry" = rid,
+        tabledata "Purchase Order Matrix Setup" = r,
+        tabledata "Purch Matrix Header" = rimd,
+        tabledata "Purch Matrix Line" = rid,
+        tabledata "Purch Order Matrix Rec Lock" = rid,
+        tabledata "User Setup" = r;
 
     trigger OnRun()
     begin
@@ -393,7 +393,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
         PurchMatrixHeader.SetCurrentKey("Source No.", "Entry No.", "Source Type");
         PurchMatrixHeader.SetRange("Source Type", SourceType);
         PurchMatrixHeader.SetRange("Source No.", SourceNo);
-        PurchMatrixHeader.ReadIsolation := PurchMatrixHeader.ReadIsolation::UpdLock;
+        PurchMatrixHeader.ReadIsolation(PurchMatrixHeader.ReadIsolation::UpdLock);
         if PurchMatrixHeader.FindLast() then
             exit(PurchMatrixHeader."Entry No." + 1)
         else
@@ -413,7 +413,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
         PurchMatrixLine.SetCurrentKey("Source No.", "Line No.", "Source Type");
         PurchMatrixLine.SetRange("Source Type", SourceType);
         PurchMatrixLine.SetRange("Source No.", SourceNo);
-        PurchMatrixLine.ReadIsolation := PurchMatrixLine.ReadIsolation::UpdLock;
+        PurchMatrixLine.ReadIsolation(PurchMatrixLine.ReadIsolation::UpdLock);
         if PurchMatrixLine.FindLast() then
             exit(PurchMatrixLine."Line No." + 10000)
         else
@@ -433,7 +433,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
         PurchaseOrderMatrixEntry.SetCurrentKey("Source No.", "Entry No.", "Source Type");
         PurchaseOrderMatrixEntry.SetRange("Source Type", SourceType);
         PurchaseOrderMatrixEntry.SetRange("Source No.", SourceNo);
-        PurchaseOrderMatrixEntry.ReadIsolation := PurchaseOrderMatrixEntry.ReadIsolation::UpdLock;
+        PurchaseOrderMatrixEntry.ReadIsolation(PurchaseOrderMatrixEntry.ReadIsolation::UpdLock);
         if PurchaseOrderMatrixEntry.FindLast() then
             exit(PurchaseOrderMatrixEntry."Entry No." + 1)
         else
@@ -1136,7 +1136,10 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
     begin
         BETFNDistributionHdrPurch.Init();
         BETFNDistributionHdrPurch.Validate("Allocation Type", BETFNDistributionHdrPurch."Allocation Type"::Purchase);
-        BETFNDistributionHdrPurch.Validate("No.", NoSeries.GetNextNo(BETFNFashionSetup.Distributions, WorkDate(), true));
+        #pragma warning disable PC0037
+        BETFNDistributionHdrPurch."No." := NoSeries.GetNextNo(BETFNFashionSetup.Distributions, WorkDate(), true);
+        BETFNDistributionHdrPurch."No. Series" := BETFNFashionSetup.Distributions;
+        #pragma warning restore PC0037
         BETFNDistributionHdrPurch.Validate("Source Document No.", PurchaseHeader."No.");
         BETFNDistributionHdrPurch.Validate("Item No.", PurchaseLine."No.");
         BETFNDistributionHdrPurch.Validate("Size Run", PurchaseLine."BET FN Size Run");
@@ -1371,7 +1374,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
 
         this.OnAfterFilterNewPurchaseHeader_CreatePurchaseOrder(SourcePurchaseHeader, BETFNDistributionLinePurch, BETFNDistributionHdrPurch, NewPurchaseHeader);
 
-        NewPurchaseHeader.ReadIsolation := NewPurchaseHeader.ReadIsolation::UpdLock;
+        NewPurchaseHeader.ReadIsolation(NewPurchaseHeader.ReadIsolation::UpdLock);
         if not NewPurchaseHeader.FindFirst() then begin
             this.CreateNewPurchaseHeaderForDistribution(SourcePurchaseHeader, BETFNDistributionLinePurch, BETFNDistributionHdrPurch, Location, NewPurchaseHeader);
             exit;
@@ -1556,7 +1559,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
 
         if DistributionEntryNo = 0 then begin
             BETFNDistributionEntry.Reset();
-            BETFNDistributionEntry.ReadIsolation := BETFNDistributionHdrPurch.ReadIsolation::UpdLock;
+            BETFNDistributionEntry.ReadIsolation(BETFNDistributionHdrPurch.ReadIsolation::UpdLock);
 
             if BETFNDistributionEntry.FindLast() then
                 DistributionEntryNo := BETFNDistributionEntry."Entry No.";
