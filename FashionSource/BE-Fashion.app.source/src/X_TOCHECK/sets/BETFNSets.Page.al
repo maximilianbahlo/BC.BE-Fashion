@@ -4,8 +4,11 @@
 /// </summary>
 page 5079362 "BET FN Sets"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#49919: Pending removal - This module is no longer used.';
+    ObsoleteTag = '28.4';
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Sets';
     DataCaptionFields = "No.";
     PageType = ListPlus;
@@ -66,6 +69,9 @@ page 5079362 "BET FN Sets"
             }
             part(Control13; "BET FN BOM Subpage")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = 'AB#49919: Pending removal - This module is no longer used.';
+                ObsoleteTag = '28.4';
                 SubPageLink = "Parent Item No." = field("No.");
             }
         }

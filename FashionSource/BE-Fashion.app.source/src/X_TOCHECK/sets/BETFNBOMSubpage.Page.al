@@ -4,6 +4,9 @@
 /// </summary>
 page 5079367 "BET FN BOM Subpage"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#49919: Pending removal - This module is no longer used.';
+    ObsoleteTag = '28.4';
     AutoSplitKey = true;
     Caption = 'Bill of Materials';
     DataCaptionFields = "Parent Item No.";
