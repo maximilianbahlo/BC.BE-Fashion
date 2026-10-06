@@ -10,8 +10,11 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
     ProcessingOnly = true;
     Extensible = true;
     Permissions = tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Advice Header" = r,
+        tabledata "BET FN Advice Line" = rim,
         tabledata "Purchase Header" = r,
         tabledata "Purchase Line" = rmi,
+        tabledata "Posted Whse. Receipt Line" = rim,
         tabledata "Warehouse Receipt Header" = rm,
         tabledata "Warehouse Receipt Line" = rm;
 
@@ -56,13 +59,17 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                     field("Order No."; OrderNo_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Purchase Order No.';
-                        ToolTip = 'Specifies the Purchase Order No.';
+                        Caption = 'Purchase Order No./Advice No.';
+                        ToolTip = 'Specifies the Purchase Order No. or Advice No.';
+                        Editable = not IsAdvice;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             PurchHeader_LT: Record "Purchase Header";
                         begin
+                            if IsAdvice then
+                                exit;
+
                             OrderNo_G := '';
 
                             PurchHeader_LT.Reset();
@@ -149,7 +156,10 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
 
     trigger OnPostReport()
     begin
-        InsertNewOrderLine();
+        if IsAdvice then
+            InsertNewAdviceLine()
+        else
+            InsertNewOrderLine();
     end;
 
     var
@@ -165,12 +175,18 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         PurchPrice_G: Decimal;
         Quantity_G: Decimal;
         ItemDescription_G: Text[100];
+        IsAdvice: Boolean;
 
     procedure GetWhsReceiptLine(WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
-        PurchHeader_LT: Record "Purchase Header";
+        AdviceLine: Record "BET FN Advice Line";
+        AdviceHeader: Record "BET FN Advice Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchHeader: Record "Purchase Header";
     begin
         Clear(WhsRecLine_GT);
+        PurchPrice_G := 0;
+        GrossSalesPrice_G := 0;
         WhsRecLine_GT := WhsRecLine_PT;
         ItemNo_G := WhsRecLine_GT."Item No.";
         VendorItemNo_G := WhsRecLine_GT."BET FN Vendor No";
@@ -179,92 +195,177 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         SizeRun_G := WhsRecLine_GT."BET FN Size Run";
         Colour_G := WhsRecLine_GT."BET FN Colour";
 
-        PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, WhsRecLine_PT."Source No.");
-        Vendor_G := PurchHeader_LT."Buy-from Vendor No.";
+        IsAdvice := WhsRecLine_GT."Source Type" = Database::"BET FN Advice Line";
+        if IsAdvice then begin
+            AdviceHeader.Get(WhsRecLine_PT."Source No.");
+            Vendor_G := AdviceHeader."Buy-from Vendor No.";
+            AdviceLine.Get(WhsRecLine_PT."Source No.", WhsRecLine_PT."Source Line No.");
+            if PurchaseLine.Get(PurchaseLine."Document Type"::Order, AdviceLine."Source No.", AdviceLine."Source Line No.") then begin
+                PurchPrice_G := PurchaseLine."Direct Unit Cost";
+                GrossSalesPrice_G := PurchaseLine."BET FN Gross Sales Price LCY";
+            end;
+        end else begin
+            PurchHeader.Get(PurchHeader."Document Type"::Order, WhsRecLine_PT."Source No.");
+            Vendor_G := PurchHeader."Buy-from Vendor No.";
+        end;
+    end;
+
+    local procedure InsertNewAdviceLine()
+    var
+        AdviceLine: Record "BET FN Advice Line";
+        NewAdviceLine: Record "BET FN Advice Line";
+        PurchaseLine: Record "Purchase Line";
+        NewPurchaseLine: Record "Purchase Line";
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        NewPostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        WhsRecHeader: Record "Warehouse Receipt Header";
+        WhsRecLine: Record "Warehouse Receipt Line";
+        AdviceMgt: Codeunit "BET FN Advice Mgt";
+        WhseCrtSrcDocAdvc: Codeunit "BET FN Whse Crt Src Doc Advc";
+        DeclareAdviceLineDataErr: Label 'You have to declare Size Run, Size, Colour and Quantity.';
+        AdviceReceiptLineNotCreatedErr: Label 'The warehouse receipt line for the new advice line could not be created.';
+    begin
+        if (SizeRun_G = '') or
+           (Size_G = '') or
+           (Colour_G = '') or
+           (Quantity_G = 0)
+        then
+            Error(DeclareAdviceLineDataErr);
+
+        WhsRecHeader.Get(WhsRecLine_GT."No.");
+        AdviceLine.Get(WhsRecLine_GT."Source No.", WhsRecLine_GT."Source Line No.");
+        PurchaseLine.Get(PurchaseLine."Document Type"::Order, AdviceLine."Source No.", AdviceLine."Source Line No.");
+        PostedWhseReceiptLine.Get(AdviceLine."Posted Whse. Receipt No.", AdviceLine."Posted Whse. Receipt Line No.");
+        OrderNo_G := PurchaseLine."Document No.";
+        CreatePurchaseLine(false, NewPurchaseLine);
+        CreateNotOrderedPostedWhseReceiptLine(PostedWhseReceiptLine, NewPurchaseLine, NewPostedWhseReceiptLine);
+        AdviceMgt.CreateNotOrderedLine(AdviceLine, NewPurchaseLine, Quantity_G, NewAdviceLine);
+        NewAdviceLine."Posted Whse. Receipt No." := NewPostedWhseReceiptLine."No.";
+        NewAdviceLine."Posted Whse. Receipt Line No." := NewPostedWhseReceiptLine."Line No.";
+        NewAdviceLine."Source No." := NewPurchaseLine."Document No.";
+        NewAdviceLine."Source Line No." := NewPurchaseLine."Line No.";
+        NewAdviceLine.Modify();
+
+        WhseCrtSrcDocAdvc.AdviceLine2ReceiptLine_FN(WhsRecHeader, NewAdviceLine);
+
+        WhsRecLine.Reset();
+        WhsRecLine.SetRange("No.", WhsRecLine_GT."No.");
+        WhsRecLine.SetRange("Source Type", Database::"BET FN Advice Line");
+        WhsRecLine.SetRange("Source No.", NewAdviceLine."Document No.");
+        WhsRecLine.SetRange("Source Line No.", NewAdviceLine."Line No.");
+        if not WhsRecLine.FindFirst() then
+            Error(AdviceReceiptLineNotCreatedErr);
+        WhsRecLine.Validate("Qty. to Receive", Quantity_G);
+        WhsRecLine.Modify();
     end;
 
     procedure InsertNewOrderLine()
     var
-        ColoursAss_LT: Record "BET FN Colours Assigned";
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        WhsRecHeader_LT: Record "Warehouse Receipt Header";
-        WhsRecLine_LT: Record "Warehouse Receipt Line";
+        CreatedPurchaseLine: Record "Purchase Line";
+    begin
+        CreatePurchaseLine(true, CreatedPurchaseLine);
+    end;
+
+    local procedure CreatePurchaseLine(CreateWarehouseReceiptLine: Boolean; var CreatedPurchaseLine: Record "Purchase Line")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        WhsRecHeader: Record "Warehouse Receipt Header";
+        WhsRecLine: Record "Warehouse Receipt Line";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
-        ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
-        DocIsToRelease_L: Boolean;
-        Window_L: Dialog;
-        LineNo_L: Integer;
-        DeclareOrderNoSizeRunErr: Label 'You have to declare Order No., Size Run, Size, Colour, Quantity, Unit Cost and Sales Price.';
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
+        DocumentWasReleased: Boolean;
+        LineNo: Integer;
+        Window: Dialog;
         InsertNewLineLbl: Label 'Insert new Line.';
+        DeclareOrderNoSizeRunErr: Label 'You have to declare Order No., Size Run, Size, Colour, Quantity, Unit Cost and Sales Price.';
     begin
         if (SizeRun_G = '') or
            (Size_G = '') or
            (Colour_G = '') or
            (Quantity_G = 0) or
-           (PurchPrice_G = 0) or
-           (GrossSalesPrice_G = 0) or
-           (OrderNo_G = '')
+           (OrderNo_G = '') or
+              (PurchPrice_G = 0) or
+              (GrossSalesPrice_G = 0)
         then
             Error(DeclareOrderNoSizeRunErr);
 
-        WhsRecHeader_LT.Reset();
-        WhsRecHeader_LT.Get(WhsRecLine_GT."No.");
-        WhsRecHeader_LT.TestField("Location Code");
-
-        Window_L.Open(InsertNewLineLbl);
-
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
-        PurchLine_LT.SetRange("Document No.", OrderNo_G);
-        PurchLine_LT.FindLast();
-        LineNo_L := PurchLine_LT."Line No." + 10000;
-
-        DocIsToRelease_L := false;
-        PurchHeader_LT.Reset();
-        PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_G);
-        if PurchHeader_LT.Status = PurchHeader_LT.Status::Released then begin
-            DocIsToRelease_L := true;
-            ReleasePurchDoc_LC.Reopen(PurchHeader_LT);
+        WhsRecHeader.Get(WhsRecLine_GT."No.");
+        WhsRecHeader.TestField("Location Code");
+        PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, OrderNo_G);
+        if PurchaseHeader.Status = PurchaseHeader.Status::Released then begin
+            DocumentWasReleased := true;
+            ReleasePurchaseDocument.Reopen(PurchaseHeader);
         end;
 
+        CreatedPurchaseLine.Reset();
+        CreatedPurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        CreatedPurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        if CreatedPurchaseLine.FindLast() then
+            LineNo := CreatedPurchaseLine."Line No.";
 
-        PurchLine_LT.Init();
-        PurchLine_LT."Document Type" := PurchHeader_LT."Document Type";
-        PurchLine_LT."Document No." := PurchHeader_LT."No.";
-        PurchLine_LT."Line No." := LineNo_L;
-        PurchLine_LT.Insert(true);
+        CreatedPurchaseLine.Init();
+        CreatedPurchaseLine."Document Type" := PurchaseHeader."Document Type";
+        CreatedPurchaseLine."Document No." := PurchaseHeader."No.";
+        CreatedPurchaseLine."Line No." := LineNo + 10000;
+        CreatedPurchaseLine.Insert(true);
+        CreatedPurchaseLine.Validate(Type, CreatedPurchaseLine.Type::Item);
+        CreatedPurchaseLine.Validate("No.", ItemNo_G);
+        CreatedPurchaseLine.Validate("Location Code", WhsRecHeader."Location Code");
+        CreatedPurchaseLine."BET FN Size Run" := SizeRun_G;
+        CreatedPurchaseLine."BET FN Size" := Size_G;
+        CreatedPurchaseLine.Validate("BET FN Colour", Colour_G);
+        CreatedPurchaseLine.Validate("Direct Unit Cost", PurchPrice_G);
+        CreatedPurchaseLine.Validate("BET FN Gross Sales Price LCY", GrossSalesPrice_G);
+        CreatedPurchaseLine.Modify();
 
-        PurchLine_LT.Validate(Type, PurchLine_LT.Type::Item);
-        PurchLine_LT.Validate("No.", ItemNo_G);
-        PurchLine_LT.Validate("Location Code", WhsRecHeader_LT."Location Code");
-        PurchLine_LT."BET FN Size Run" := SizeRun_G;
-        PurchLine_LT."BET FN Size" := Size_G;
-        PurchLine_LT.Validate("BET FN Colour", Colour_G);
+        if DocumentWasReleased then
+            ReleasePurchaseDocument.Run(PurchaseHeader);
 
-        ColoursAss_LT.Reset();
-        ColoursAss_LT.Get(ItemNo_G, Colour_G);
+        if CreateWarehouseReceiptLine then begin
+            Window.Open(InsertNewLineLbl);
+            PurchasesWarehouseMgt.PurchLine2ReceiptLine(WhsRecHeader, CreatedPurchaseLine);
+            WhsRecLine.Reset();
+            WhsRecLine.SetRange("No.", WhsRecLine_GT."No.");
+            WhsRecLine.FindLast();
+            WhsRecHeader."BET FN Allowance Overship" := true;
+            WhsRecHeader.Modify();
+            WhsRecLine.Validate("BET FN Colour");
+            WhsRecLine.Validate("Qty. to Receive", Quantity_G);
+            WhsRecLine.Modify();
+            Window.Close();
+        end;
+    end;
 
-        PurchLine_LT.Validate("Direct Unit Cost", PurchPrice_G);
-        PurchLine_LT.Validate("BET FN Gross Sales Price LCY", GrossSalesPrice_G);
-        PurchLine_LT.Modify();
+    local procedure CreateNotOrderedPostedWhseReceiptLine(SourcePostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; NewPurchaseLine: Record "Purchase Line"; var NewPostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    var
+        LineNo: Integer;
+    begin
+        NewPostedWhseReceiptLine.Reset();
+        NewPostedWhseReceiptLine.SetRange("No.", SourcePostedWhseReceiptLine."No.");
+        if NewPostedWhseReceiptLine.FindLast() then
+            LineNo := NewPostedWhseReceiptLine."Line No.";
 
-        if DocIsToRelease_L then
-            ReleasePurchDoc_LC.Run(PurchHeader_LT);
-
-        // Insert line in Warehouse Receipt
-        PurchasesWarehouseMgt.PurchLine2ReceiptLine(WhsRecHeader_LT, PurchLine_LT);
-
-        WhsRecLine_LT.Reset();
-        WhsRecLine_LT.SetRange("No.", WhsRecLine_GT."No.");
-        WhsRecLine_LT.FindLast();
-        WhsRecHeader_LT."BET FN Allowance Overship" := true;
-        WhsRecHeader_LT.Modify();
-        WhsRecLine_LT.Validate("BET FN Colour");
-        WhsRecLine_LT.Validate("Qty. to Receive", Quantity_G);
-        WhsRecLine_LT.Modify();
-
-        Window_L.Close();
+        NewPostedWhseReceiptLine.Init();
+        NewPostedWhseReceiptLine.TransferFields(SourcePostedWhseReceiptLine);
+        NewPostedWhseReceiptLine."Line No." := LineNo + 10000;
+        NewPostedWhseReceiptLine."Item No." := NewPurchaseLine."No.";
+        NewPostedWhseReceiptLine."Variant Code" := NewPurchaseLine."Variant Code";
+        NewPostedWhseReceiptLine."BET FN Size Run" := NewPurchaseLine."BET FN Size Run";
+        NewPostedWhseReceiptLine."BET FN Size" := NewPurchaseLine."BET FN Size";
+        NewPostedWhseReceiptLine."BET FN Colour" := NewPurchaseLine."BET FN Colour";
+        NewPostedWhseReceiptLine."BET FN Statistic Colour Code" := NewPurchaseLine."BET FN Statistic Colour Code";
+        NewPostedWhseReceiptLine."BET FN GTIN Code" := NewPurchaseLine."BET FN GTIN Code";
+        NewPostedWhseReceiptLine.Quantity := 0;
+        NewPostedWhseReceiptLine."Qty. (Base)" := 0;
+        NewPostedWhseReceiptLine."BET FN Amount" := 0;
+        NewPostedWhseReceiptLine."BET FN Amount LCY" := 0;
+        NewPostedWhseReceiptLine."BET FN Quantity To Rc Part QM" := 0;
+        NewPostedWhseReceiptLine."BET FN Quantity To Rcd Part QM" := 0;
+        NewPostedWhseReceiptLine."BET FN Quantity To Rc Part QM" := 0;
+        NewPostedWhseReceiptLine."BET FN Quantity To Rcd Part QM" := 0;
+        NewPostedWhseReceiptLine."BET FN Quality Check Doc Crtd" := false;
+        NewPostedWhseReceiptLine."BET FN Quality Check Doc No" := '';
+        NewPostedWhseReceiptLine.Insert();
     end;
 }
 

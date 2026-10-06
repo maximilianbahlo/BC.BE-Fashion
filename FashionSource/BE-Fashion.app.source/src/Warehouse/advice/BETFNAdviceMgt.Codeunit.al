@@ -255,6 +255,61 @@ codeunit 5079203 "BET FN Advice Mgt"
     end;
 
     /// <summary>
+    /// Create a not ordered advice line based on an existing advice line.
+    /// </summary>
+    /// <param name="AdviceLine">Source advice line.</param>
+    /// <param name="NewPurchaseLine">Purchase line containing the new item variant.</param>
+    /// <param name="Quantity">Quantity for the new line.</param>
+    /// <param name="NewAdviceLine">Created advice line.</param>
+    procedure CreateNotOrderedLine(AdviceLine: Record "BET FN Advice Line"; NewPurchaseLine: Record "Purchase Line"; Quantity: Decimal; var NewAdviceLine: Record "BET FN Advice Line")
+    var
+        Item: Record Item;
+        NextLineNo: Integer;
+        QuantityMustBePositiveErr: Label 'Quantity must be greater than zero.';
+    begin
+        if Quantity <= 0 then
+            Error(QuantityMustBePositiveErr);
+
+        NewAdviceLine.ReadIsolation(NewAdviceLine.ReadIsolation::UpdLock);
+        NewAdviceLine.Reset();
+        NewAdviceLine.SetRange("Document No.", AdviceLine."Document No.");
+        if NewAdviceLine.FindLast() then
+            NextLineNo := NewAdviceLine."Line No.";
+
+        NewAdviceLine.Init();
+        NewAdviceLine.TransferFields(AdviceLine);
+        NewAdviceLine."Line No." := NextLineNo + 10000;
+        NewAdviceLine."Posted Whse. Receipt No." := '';
+        NewAdviceLine."Posted Whse. Receipt Line No." := 0;
+        NewAdviceLine."Source No." := '';
+        NewAdviceLine."Source Line No." := 0;
+        NewAdviceLine."Item No." := NewPurchaseLine."No.";
+        Item.Get(NewPurchaseLine."No.");
+        NewAdviceLine."Item No. 2" := Item."No. 2";
+        NewAdviceLine."Variant Code" := NewPurchaseLine."Variant Code";
+        NewAdviceLine.Colour := NewPurchaseLine."BET FN Colour";
+        NewAdviceLine."Size Run" := NewPurchaseLine."BET FN Size Run";
+        NewAdviceLine.Size := NewPurchaseLine."BET FN Size";
+        NewAdviceLine."GTIN Code" := NewPurchaseLine."BET FN GTIN Code";
+        NewAdviceLine."Not orderd" := true;
+        NewAdviceLine."Quantity Received Total" := 0;
+        NewAdviceLine."Qty. Received (Base)" := 0;
+        NewAdviceLine."Qty.to Receive Part QM" := 0;
+        NewAdviceLine."Qty.to Receive Part QM (Base)" := 0;
+        NewAdviceLine."Qty. Received Part QM" := 0;
+        NewAdviceLine."Qty. Received Part QM (Base)" := 0;
+        NewAdviceLine.Canceled := false;
+        NewAdviceLine."Canceled Qty." := 0;
+        NewAdviceLine."Canceled Qty. (Base)" := 0;
+        NewAdviceLine."Missing Qty. in Adv.Finished" := 0;
+        NewAdviceLine."Miss. Qty. in Adv. Fin. (Base)" := 0;
+        NewAdviceLine."Planned Quality Quantity TMP" := 0;
+        NewAdviceLine.Validate(Quantity, Quantity);
+        NewAdviceLine.Validate("Qty. to Receive Total", Quantity);
+        NewAdviceLine.Insert();
+    end;
+
+    /// <summary>
     /// Insert Warehouse Request
     /// </summary>
     /// <param name="BETFNAdviceHeader">Record "BET FN Advice Header".</param>
