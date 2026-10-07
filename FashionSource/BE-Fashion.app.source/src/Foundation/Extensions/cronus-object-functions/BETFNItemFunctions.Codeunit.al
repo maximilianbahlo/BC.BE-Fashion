@@ -298,7 +298,10 @@ codeunit 5079410 "BET FN Item Functions"
                     ItemReference."BET FN Size" := ItemVariant."BET FN Size";
                     ItemReference."BET FN Colour" := ItemVariant."BET FN Colour";
 
+#pragma warning disable AL0432
                     OnCreateGtinBeforeInsert(ItemReference, ItemVariant, Item, BETFNFashionSetup);
+#pragma warning restore AL0432
+                    OnBeforeInsertGTIN(ItemReference, ItemVariant, Item, BETFNFashionSetup);
                     ItemReference.Insert(true);
                 end;
             until ItemVariant.Next() = 0
@@ -320,7 +323,10 @@ codeunit 5079410 "BET FN Item Functions"
                     ItemReference."Unit of Measure" := Item."Base Unit of Measure";
                     ItemReference."BET FN No. Series" := BETFNFashionSetup."GTIN Codes";
 
+#pragma warning disable AL0432
                     OnCreateGtinBeforeInsert(ItemReference, ItemVariant, Item, BETFNFashionSetup);
+#pragma warning restore AL0432
+                    OnBeforeInsertGTIN(ItemReference, ItemVariant, Item, BETFNFashionSetup);
                     ItemReference.Insert(true);
                 end;
             end;
@@ -1196,8 +1202,14 @@ codeunit 5079410 "BET FN Item Functions"
     begin
     end;
 
+    [Obsolete('#50674 Replaced by OnBeforeInsertGTIN with var ItemReference. Switch to the new event.', '28.5')]
     [IntegrationEvent(false, false)]
     local procedure OnCreateGtinBeforeInsert(ItemReference: Record "Item Reference"; ItemVariant: Record "Item Variant"; Item: Record Item; BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertGTIN(var ItemReference: Record "Item Reference"; ItemVariant: Record "Item Variant"; Item: Record Item; BETFNFashionSetup: Record "BET FN Fashion Setup")
     begin
     end;
 }
