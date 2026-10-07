@@ -9,7 +9,7 @@
         },
         {
             "action": "Default",
-            "path": "../FashionModule/.rulesets/BE-Fashion.ruleset.json"
+            "path": "../FashionModule/.rulesets/FashionModule.ruleset.json"
         }
     ]
 }
