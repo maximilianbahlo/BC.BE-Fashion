@@ -12,7 +12,7 @@ codeunit 91010 "NoSeriesAdminManagementUTest"
     TestType = UnitTest;
 
     var
-        Assert: Codeunit "Library Assert";
+        Assert: Codeunit Assert;
         NoSeriesAdminAssert: Codeunit "NoSeriesAdminAssert";
         NoSeriesAdminManagement: Codeunit "No Series Admin Management";
 

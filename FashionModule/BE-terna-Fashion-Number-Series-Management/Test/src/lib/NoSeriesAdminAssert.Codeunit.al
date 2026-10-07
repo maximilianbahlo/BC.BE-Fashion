@@ -9,7 +9,7 @@ codeunit 91011 "NoSeriesAdminAssert"
     Access = Internal;
 
     var
-        Assert: Codeunit "Library Assert";
+        Assert: Codeunit Assert;
 
     internal procedure AssertNoSeriesAdministrationNos(NoSeriesAdministration: Record "No. Series Administration"; ExpectedStartingNo: Code[20]; ExpectedEndingNo: Code[20]; ExpectedWarningNo: Code[20])
     begin

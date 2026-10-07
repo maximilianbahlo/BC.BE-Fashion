@@ -12,7 +12,7 @@ codeunit 91013 "NoSeriesAdminCreateNoSerITest"
     TestType = IntegrationTest;
 
     var
-        Assert: Codeunit "Library Assert";
+        Assert: Codeunit Assert;
         NoSeriesAdminAssert: Codeunit "NoSeriesAdminAssert";
         NoSeriesAdminFactory: Codeunit "NoSeriesAdminFactory";
         NoSeriesAdminManagement: Codeunit "No Series Admin Management";
