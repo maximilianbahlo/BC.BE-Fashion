@@ -276,6 +276,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
     /// GetShipmentsByHeaders_FN.
     /// </summary>
     /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    [Obsolete('AB#49900 Pending removal - Only called from obsoleted action "BET FN Get Sales Shipments" (#47492), replaced by standard functionality.', '28.4')]
     procedure GetShipmentsByHeaders_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
@@ -283,7 +284,9 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
+#pragma warning disable AL0432
         PostedSalesShipmentsSelection_LP: Page "BET FN Pstd Sales Shpts Selctn";
+#pragma warning restore AL0432
         GetShipmentsLbl: Label 'Get Shipments';
         GetShipmentsQst: Label 'Get %1 Shipments?', Comment = '%1';
     begin

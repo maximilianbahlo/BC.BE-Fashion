@@ -38,10 +38,13 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     /// GetReceiptHeaders_FN.
     /// </summary>
     /// <param name="PurchInvHeader_PT">Record "Purchase Header".</param>
+    [Obsolete('AB#49900 Pending removal - Only called from obsoleted action "BET FN Get Receipts" (#47492), replaced by standard functionality.', '28.4')]
     procedure GetReceiptHeaders_FN(PurchInvHeader_PT: Record "Purchase Header")
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+#pragma warning disable AL0432
         GetPurchRcpts_LP: Page "BET FN Get Purchase Receipts";
+#pragma warning restore AL0432
     begin
         // aus PAG 5079392 Fashion Purch. Invoice Subform
         // Lieferscheine holen

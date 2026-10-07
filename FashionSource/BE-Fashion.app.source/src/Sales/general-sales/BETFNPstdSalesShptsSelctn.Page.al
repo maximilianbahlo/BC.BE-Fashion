@@ -16,6 +16,9 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
     UsageCategory = None;
     Extensible = true;
     Permissions = tabledata "Sales Shipment Header" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#49900 Pending removal - Only used by obsoleted action "BET FN Get Sales Shipments" (#47492), replaced by standard functionality.';
+    ObsoleteTag = '28.4';
 
     layout
     {

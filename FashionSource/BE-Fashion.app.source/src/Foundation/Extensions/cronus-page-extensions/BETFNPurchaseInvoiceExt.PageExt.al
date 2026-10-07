@@ -202,7 +202,9 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 var
                     PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
                 begin
+#pragma warning disable AL0432
                     PurchaseHeaderFunctions_LC.GetReceiptHeaders_FN(Rec);
+#pragma warning restore AL0432
                     CurrPage.Update(false);
                 end;
             }

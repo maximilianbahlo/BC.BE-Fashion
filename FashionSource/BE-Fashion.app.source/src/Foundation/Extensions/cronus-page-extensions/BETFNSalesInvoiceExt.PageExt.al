@@ -229,7 +229,9 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                     SalesGetShipmentFunctions_LC: Codeunit "BET FN Sales Get Shpt Funcs";
                 begin
                     CurrPage.SaveRecord();
+#pragma warning disable AL0432
                     SalesGetShipmentFunctions_LC.GetShipmentsByHeaders_FN(Rec);
+#pragma warning restore AL0432
                     CurrPage.Update(false);
                 end;
             }
