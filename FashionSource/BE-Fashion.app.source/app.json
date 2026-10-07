@@ -12,7 +12,7 @@
   "url": "https://www.be-terna.com/be-fashion/",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "propagateDependencies": true,
-  "logo": "images/logo.png",
+  "logo": ".resource/logo.png",
   "dependencies": [
     {
       "id": "ad3767a6-5022-4d44-86a1-31fde3ad90d1",

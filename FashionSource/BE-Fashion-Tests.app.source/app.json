@@ -10,7 +10,7 @@
   "EULA": "https://www.be-terna.com/eula",
   "help": "https://bc.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
-  "logo": "logo.png",
+  "logo": ".resource/logo.png",
   "target": "Cloud",
   "propagateDependencies": true,
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",

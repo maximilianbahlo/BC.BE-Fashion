@@ -11,7 +11,7 @@
   "help": "https://bc.help.be-terna.com/",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
-  "logo": "images/logo.png",
+  "logo": ".resource/logo.png",
   "dependencies": [
     {
       "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",

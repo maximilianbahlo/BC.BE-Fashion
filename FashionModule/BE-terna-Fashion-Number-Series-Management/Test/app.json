@@ -9,7 +9,7 @@
   "EULA": "",
   "help": "",
   "url": "",
-  "logo": "",
+  "logo": ".resource/logo.png",
   "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
   "dependencies": [
@@ -18,12 +18,6 @@
       "name": "BE-terna Fashion Number Series Management",
       "publisher": "BE-terna",
       "version": "28.5.0.0"
-    },
-    {
-      "name": "Library Assert",
-      "version": "28.0.0.0",
-      "publisher": "Microsoft",
-      "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14"
     },
     {
       "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
