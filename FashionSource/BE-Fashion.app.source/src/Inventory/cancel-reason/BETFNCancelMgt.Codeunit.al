@@ -1,9 +1,9 @@
 ﻿codeunit 5079483 "BET FN Cancel Mgt."
 {
     Access = Internal;
-    Permissions = tabledata "BET FN Purch. Canc. Entry Ar." = i,
+    Permissions = tabledata "BET FN Purch. Canc. Entry Ar." = id,
         tabledata "BET FN Purchase Cancel Entry" = rid,
-        tabledata "BET FN Sales Canc. Entry Ar." = i,
+        tabledata "BET FN Sales Canc. Entry Ar." = id,
         tabledata "BET FN Sales Cancel Entry" = rid;
 
     #region [Sales]
@@ -63,6 +63,17 @@
                 BETFNSalesCancEntryAr."Version No." := VersionNo;
                 BETFNSalesCancEntryAr.Insert();
             until BETFNSalesCancelEntry.Next() = 0;
+    end;
+
+    internal procedure DeleteArchivedSalesCancelEntries(DocumentType: Enum "Sales Document Type"; DocumentNo: Code[20]; DocNoOccurrence: Integer; VersionNo: Integer)
+    var
+        BETFNSalesCancEntryAr: Record "BET FN Sales Canc. Entry Ar.";
+    begin
+        BETFNSalesCancEntryAr.SetRange("Document Type", DocumentType);
+        BETFNSalesCancEntryAr.SetRange("Document No.", DocumentNo);
+        BETFNSalesCancEntryAr.SetRange("Doc. No. Occurrence", DocNoOccurrence);
+        BETFNSalesCancEntryAr.SetRange("Version No.", VersionNo);
+        BETFNSalesCancEntryAr.DeleteAll();
     end;
 
     #endregion [Sales]
@@ -126,6 +137,17 @@
                 BETFNPurchCancEntryAr."Version No." := VersionNo;
                 BETFNPurchCancEntryAr.Insert();
             until BETFNPurchaseCancelEntry.Next() = 0;
+    end;
+
+    internal procedure DeleteArchivedPurchaseCancelEntries(DocumentType: Enum "Purchase Document Type"; DocumentNo: Code[20]; DocNoOccurrence: Integer; VersionNo: Integer)
+    var
+        BETFNPurchCancEntryAr: Record "BET FN Purch. Canc. Entry Ar.";
+    begin
+        BETFNPurchCancEntryAr.SetRange("Document Type", DocumentType);
+        BETFNPurchCancEntryAr.SetRange("Document No.", DocumentNo);
+        BETFNPurchCancEntryAr.SetRange("Doc. No. Occurrence", DocNoOccurrence);
+        BETFNPurchCancEntryAr.SetRange("Version No.", VersionNo);
+        BETFNPurchCancEntryAr.DeleteAll();
     end;
     #endregion [Purchase]
 }

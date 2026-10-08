@@ -12,6 +12,7 @@ using Microsoft.Sales.Archive;
 using BeTerna.Fashion.Test.LazySetup;
 using Microsoft.Sales.Setup;
 using Microsoft.Finance.GeneralLedger.Setup;
+using Microsoft.Purchases.Setup;
 // [FEATURE] [Sales] [Purchase] [Archive]
 codeunit 92016 "Archive Management ITest"
 {
@@ -33,6 +34,8 @@ codeunit 92016 "Archive Management ITest"
         PurchaseScenario: Codeunit PurchaseScenario;
         DefaultSimpleLocationCode: Code[10];
         isInitialized: Boolean;
+        OnlyLatestSalesArchiveErr: Label 'Only the latest sales archive version should be retained.';
+        OlderSalesArchiveLinesErr: Label 'Sales archive lines of older versions should be deleted.';
 
     [Test]
     procedure ArchivePurchaseOrder()
@@ -93,6 +96,48 @@ codeunit 92016 "Archive Management ITest"
         repeat
             PurchaseLineArchive.TestField("BET FN Last Archived Version", true);
         until PurchaseLineArchive.Next() = 0;
+    end;
+
+    [Test]
+    procedure ArchivePurchaseOrderKeepOnlyLatestVersion()
+    var
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        PurchaseLineArchive: Record "Purchase Line Archive";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        ArchiveManagement: Codeunit ArchiveManagement;
+        OnlyLatestPurchaseArchiveErr: Label 'Only the latest purchase archive version should be retained.';
+        OlderPurchaseArchiveLinesErr: Label 'Purchase archive lines of older versions should be deleted.';
+    begin
+        // [FEATURE] [Purchase] [Archive]
+        // [SCENARIO] Only the latest purchase archive version is retained when configured
+
+        Initialize();
+        PurchasesPayablesSetup.Get();
+        PurchasesPayablesSetup."BET FN Keep Latest Archive" := true;
+        PurchasesPayablesSetup.Modify();
+
+        Location.Get(GetDefaultSimpleLocationCode());
+        PurchaseScenario.CreateSingleLinePurchaseOrder(PurchaseHeader, Location.Code, '');
+
+        ArchiveManagement.StorePurchDocument(PurchaseHeader, false);
+        ArchiveManagement.StorePurchDocument(PurchaseHeader, false);
+
+        PurchaseHeaderArchive.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseHeaderArchive.SetRange("No.", PurchaseHeader."No.");
+        PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
+        if PurchaseHeaderArchive.Count() <> 1 then
+            Error(OnlyLatestPurchaseArchiveErr);
+        PurchaseHeaderArchive.FindFirst();
+        PurchaseHeaderArchive.TestField("Version No.", 2);
+
+        PurchaseLineArchive.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLineArchive.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLineArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
+        PurchaseLineArchive.SetRange("Version No.", 1);
+        if not PurchaseLineArchive.IsEmpty() then
+            Error(OlderPurchaseArchiveLinesErr);
     end;
 
     [Test]
@@ -159,6 +204,46 @@ codeunit 92016 "Archive Management ITest"
         LibrarySales.SetStockoutWarning(true);
     end;
 
+    [Test]
+    procedure ArchiveSalesOrderKeepOnlyLatestVersion()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeaderArchive: Record "Sales Header Archive";
+        SalesLineArchive: Record "Sales Line Archive";
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        ArchiveManagement: Codeunit ArchiveManagement;
+    begin
+        // [FEATURE] [Sales] [Archive]
+        // [SCENARIO] Only the latest sales archive version is retained when configured
+
+        Initialize();
+        SalesReceivablesSetup.Get();
+        SalesReceivablesSetup."BET FN Keep Latest Archive" := true;
+        SalesReceivablesSetup.Modify();
+
+        Location.Get(GetDefaultSimpleLocationCode());
+        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
+
+        ArchiveManagement.StoreSalesDocument(SalesHeader, false);
+        ArchiveManagement.StoreSalesDocument(SalesHeader, false);
+
+        SalesHeaderArchive.SetRange("Document Type", SalesHeader."Document Type");
+        SalesHeaderArchive.SetRange("No.", SalesHeader."No.");
+        SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+        if SalesHeaderArchive.Count() <> 1 then
+            Error(OnlyLatestSalesArchiveErr);
+        SalesHeaderArchive.FindFirst();
+        SalesHeaderArchive.TestField("Version No.", 2);
+
+        SalesLineArchive.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLineArchive.SetRange("Document No.", SalesHeader."No.");
+        SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+        SalesLineArchive.SetRange("Version No.", 1);
+        if not SalesLineArchive.IsEmpty() then
+            Error(OlderSalesArchiveLinesErr);
+    end;
+
     #region handlers
 
     [ConfirmHandler]
@@ -216,6 +301,7 @@ codeunit 92016 "Archive Management ITest"
         LibraryERMCountryData.UpdateSalesReceivablesSetup();
         LibraryERMCountryData.UpdateGeneralPostingSetup();
         LibrarySetupStorage.Save(Database::"Sales & Receivables Setup");
+        LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
         LibrarySetupStorage.Save(Database::"General Ledger Setup");
         isInitialized := true;
         Commit();

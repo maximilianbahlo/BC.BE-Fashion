@@ -6,10 +6,12 @@
 codeunit 5138683 "BET FN Archive Mgt Funcs"
 {
     Access = Public;
-    Permissions = tabledata "Purchase Header Archive" = rm,
-        tabledata "Purchase Line Archive" = rm,
-        tabledata "Sales Header Archive" = rm,
-        tabledata "Sales Line Archive" = rm;
+    Permissions = tabledata "Purchase Header Archive" = rmd,
+        tabledata "Purchase Line Archive" = rmd,
+        tabledata "Sales Header Archive" = rmd,
+        tabledata "Sales Line Archive" = rmd,
+        tabledata "Purchases & Payables Setup" = r,
+        tabledata "Sales & Receivables Setup" = r;
 
     /// <summary>
     /// Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. fakt.).
@@ -122,6 +124,72 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
             if not SalesLineArchive_LT.IsEmpty() then
                 SalesLineArchive_LT.ModifyAll("BET FN Last Archived Version", false);
         end;
+    end;
+
+    internal procedure DeleteOldPurchArchiveVersionsIfEnabled(PurchaseHeaderArchive_PT: Record "Purchase Header Archive")
+    var
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+    begin
+        PurchasesPayablesSetup.Get();
+        if not PurchasesPayablesSetup."BET FN Keep Latest Archive" then
+            exit;
+
+        DeleteOldPurchArchiveVersions(PurchaseHeaderArchive_PT);
+    end;
+
+    internal procedure DeleteOldSalesArchiveVersionsIfEnabled(SalesHeaderArchive_PT: Record "Sales Header Archive")
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+    begin
+        SalesReceivablesSetup.Get();
+        if not SalesReceivablesSetup."BET FN Keep Latest Archive" then
+            exit;
+
+        DeleteOldSalesArchiveVersions(SalesHeaderArchive_PT);
+    end;
+
+    local procedure DeleteOldPurchArchiveVersions(PurchaseHeaderArchive_PT: Record "Purchase Header Archive")
+    var
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        PurchaseLineArchive: Record "Purchase Line Archive";
+    begin
+        PurchaseHeaderArchive.SetRange("Document Type", PurchaseHeaderArchive_PT."Document Type");
+        PurchaseHeaderArchive.SetRange("No.", PurchaseHeaderArchive_PT."No.");
+        PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive_PT."Doc. No. Occurrence");
+        PurchaseHeaderArchive.SetFilter("Version No.", '<%1', PurchaseHeaderArchive_PT."Version No.");
+        if not PurchaseHeaderArchive.FindSet(true) then
+            exit;
+
+        repeat
+            PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
+            PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
+            PurchaseLineArchive.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive."Doc. No. Occurrence");
+            PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
+            PurchaseLineArchive.DeleteAll(true);
+            PurchaseHeaderArchive.Delete(true);
+        until PurchaseHeaderArchive.Next() = 0;
+    end;
+
+    local procedure DeleteOldSalesArchiveVersions(SalesHeaderArchive_PT: Record "Sales Header Archive")
+    var
+        SalesHeaderArchive: Record "Sales Header Archive";
+        SalesLineArchive: Record "Sales Line Archive";
+    begin
+        SalesHeaderArchive.SetRange("Document Type", SalesHeaderArchive_PT."Document Type");
+        SalesHeaderArchive.SetRange("No.", SalesHeaderArchive_PT."No.");
+        SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeaderArchive_PT."Doc. No. Occurrence");
+        SalesHeaderArchive.SetFilter("Version No.", '<%1', SalesHeaderArchive_PT."Version No.");
+        if not SalesHeaderArchive.FindSet(true) then
+            exit;
+
+        repeat
+            SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
+            SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
+            SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeaderArchive."Doc. No. Occurrence");
+            SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
+            SalesLineArchive.DeleteAll(true);
+            SalesHeaderArchive.Delete(true);
+        until SalesHeaderArchive.Next() = 0;
     end;
 
 }

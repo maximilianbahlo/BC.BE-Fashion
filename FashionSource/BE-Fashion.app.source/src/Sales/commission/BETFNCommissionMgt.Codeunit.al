@@ -820,6 +820,24 @@ codeunit 5079326 "BET FN Commission Mgt"
     end;
 
     /// <summary>
+    /// DeleteArchivedPurchCommissionLines.
+    /// </summary>
+    /// <param name="PurchaseHeaderArchive_PT">VAR Record "Purchase Header Archive".</param>
+    internal procedure DeleteArchivedPurchCommissionLines(var PurchaseHeaderArchive_PT: Record "Purchase Header Archive")
+    var
+        DocCommissionLineArchiv_LT: Record "BET FN Document Comm Ln Arch";
+    begin
+        DocCommissionLineArchiv_LT.Reset();
+        DocCommissionLineArchiv_LT.SetRange(Type, DocCommissionLineArchiv_LT.Type::Purchase);
+        DocCommissionLineArchiv_LT.SetRange("Document Type", PurchaseHeaderArchive_PT."Document Type");
+        DocCommissionLineArchiv_LT.SetRange("Document No.", PurchaseHeaderArchive_PT."No.");
+        DocCommissionLineArchiv_LT.SetRange("Version No.", PurchaseHeaderArchive_PT."Version No.");
+        DocCommissionLineArchiv_LT.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive_PT."Doc. No. Occurrence");
+        if not DocCommissionLineArchiv_LT.IsEmpty() then
+            DocCommissionLineArchiv_LT.DeleteAll();
+    end;
+
+    /// <summary>
     /// ResetSalesCommissionLines.
     /// </summary>
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>

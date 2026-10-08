@@ -6,6 +6,15 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
 {
     Access = Public;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header Archive", OnAfterDeleteEvent, '', false, false)]
+    local procedure SalesHeaderArchive_OnAfterDeleteEvent(var Rec: Record "Sales Header Archive"; RunTrigger: Boolean)
+    var
+        BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
+    begin
+        if RunTrigger and not Rec.IsTemporary() then
+            BETFNCancelMgt.DeleteArchivedSalesCancelEntries(Rec."Document Type", Rec."No.", Rec."Doc. No. Occurrence", Rec."Version No.");
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStoreSalesLineArchive, '', false, false)]
     local procedure ArchiveManagement_OnAfterStoreSalesLineArchive(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesHeaderArchive: Record "Sales Header Archive")
     var
@@ -33,6 +42,9 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
         // [cronus-object-functions] Set "Last archived version".
         BETFNArchiveMgtFuncs.ResetLastSalesArchiv_FN(SalesHeaderArchive);
 
+        // [cronus-object-functions] Keep only the latest archived sales document version when configured.
+        BETFNArchiveMgtFuncs.DeleteOldSalesArchiveVersionsIfEnabled(SalesHeaderArchive);
+
         // [cancel-entry] Archive cancel entries.
         BETFNCancelMgt.ArchiveSalesCancelEntries(SalesHeaderArchive."Document Type", SalesHeaderArchive."No.", SalesHeaderArchive."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
     end;
@@ -55,6 +67,18 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
         ArchiveManagementFunctions_LC.UpdatePurchaseLineQuantities(PurchaseLineArchive, PurchaseLine);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header Archive", OnAfterDeleteEvent, '', false, false)]
+    local procedure PurchaseHeaderArchive_OnAfterDeleteEvent(var Rec: Record "Purchase Header Archive"; RunTrigger: Boolean)
+    var
+        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
+    begin
+        if RunTrigger and not Rec.IsTemporary() then begin
+            CommissionMgt_LC.DeleteArchivedPurchCommissionLines(Rec);
+            BETFNCancelMgt.DeleteArchivedPurchaseCancelEntries(Rec."Document Type", Rec."No.", Rec."Doc. No. Occurrence", Rec."Version No.");
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStorePurchDocument, '', false, false)]
     local procedure ArchiveManagement_OnAfterStorePurchDocument(var PurchaseHeaderArchive: Record "Purchase Header Archive")
     var
@@ -63,6 +87,9 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
     begin
         // [cronus-object-functions] Set "Last archived version".
         BETFNArchiveMgtFuncs.ResetLastPurchArchiv_FN(PurchaseHeaderArchive);
+
+        // [cronus-object-functions] Keep only the latest archived purchase document version when configured.
+        BETFNArchiveMgtFuncs.DeleteOldPurchArchiveVersionsIfEnabled(PurchaseHeaderArchive);
 
         // [cancel-entry] Archive cancel entries.
         BETFNCancelMgt.ArchivePurchaseCancelEntries(PurchaseHeaderArchive."Document Type", PurchaseHeaderArchive."No.", PurchaseHeaderArchive."Doc. No. Occurrence", PurchaseHeaderArchive."Version No.");

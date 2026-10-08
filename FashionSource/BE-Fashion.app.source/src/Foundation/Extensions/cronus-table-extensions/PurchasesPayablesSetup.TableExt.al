@@ -14,5 +14,12 @@ tableextension 5079258 "Purchases & Payables Setup" extends "Purchases & Payable
             AllowInCustomizations = AsReadOnly;
             InitValue = true;
         }
+        field(5079201; "BET FN Keep Latest Archive"; Boolean)
+        {
+            DataClassification = SystemMetadata;
+            Caption = 'Only Keep Latest Version in Archive';
+            ToolTip = 'Specifies whether only the latest version of an archived purchase document is retained.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
 }

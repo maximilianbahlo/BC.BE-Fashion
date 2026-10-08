@@ -14,5 +14,12 @@ tableextension 5079259 "Sales & Receivables Setup" extends "Sales & Receivables 
             AllowInCustomizations = AsReadOnly;
             InitValue = true;
         }
+        field(5079201; "BET FN Keep Latest Archive"; Boolean)
+        {
+            DataClassification = SystemMetadata;
+            Caption = 'Only Keep Latest Version in Archive';
+            ToolTip = 'Specifies whether only the latest version of an archived sales document is retained.';
+            AllowInCustomizations = AsReadOnly;
+        }
     }
 }
