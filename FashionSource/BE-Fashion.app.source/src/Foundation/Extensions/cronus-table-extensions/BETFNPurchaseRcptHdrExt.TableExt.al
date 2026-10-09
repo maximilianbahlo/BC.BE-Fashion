@@ -116,11 +116,17 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Value Date Days';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
         }
         field(5079265; "BET FN Value Date Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Value Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {

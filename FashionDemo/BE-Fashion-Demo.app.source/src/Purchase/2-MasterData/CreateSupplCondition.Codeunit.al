@@ -32,7 +32,7 @@ codeunit 5241192 "Create Suppl. Condition"
         SupplierConditionCodes: List of [Code[20]];
     begin
         Clear(BETFNSupplierConditionGlobal);
-        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorTrendsetterKG(), PurchaseGeneralLabels.GetSupplierCode1Tok(), PurchaseGeneralLabels.GetSupplierDescTestLbl(), '', SeasonModule.CreateSeasonSpringSummerInYear2010(), 1, 2.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 3.96, false);
+        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorTrendsetterKG(), PurchaseGeneralLabels.GetSupplierCode1Tok(), PurchaseGeneralLabels.GetSupplierDescTestLbl(), '', SeasonModule.CreateSeasonSpringSummerInYear2010(), 1, 2.0, 2.0, 0.0, 0.0, 0.0, 3.96, false);
 
         SupplierConditionCodes.Add(Format(BETFNSupplierConditionGlobal.Type)); //PK1
         SupplierConditionCodes.Add(BETFNSupplierConditionGlobal.Code);  //PK2
@@ -45,7 +45,7 @@ codeunit 5241192 "Create Suppl. Condition"
         SupplierConditionCodes: List of [Code[20]];
     begin
         Clear(BETFNSupplierConditionGlobal);
-        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorModehausZimmermannGmbH(), PurchaseGeneralLabels.GetSupplierCode001Tok(), PurchaseGeneralLabels.GetSupplierDescStandardConditionLbl(), '', SeasonModule.CreateSeasonFullYear2019(), 1, 5.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 6.9, true);
+        CreateSupplierCondition(BETFNSupplierConditionGlobal, 0, VendorModule.CreateVendorModehausZimmermannGmbH(), PurchaseGeneralLabels.GetSupplierCode001Tok(), PurchaseGeneralLabels.GetSupplierDescStandardConditionLbl(), '', SeasonModule.CreateSeasonFullYear2019(), 1, 5.0, 2.0, 0.0, 0.0, 0.0, 6.9, true);
 
         SupplierConditionCodes.Add(Format(BETFNSupplierConditionGlobal.Type)); //PK1
         SupplierConditionCodes.Add(BETFNSupplierConditionGlobal.Code);  //PK2
@@ -58,7 +58,7 @@ codeunit 5241192 "Create Suppl. Condition"
         SupplierConditionCodes: List of [Code[20]];
     begin
         Clear(BETFNSupplierConditionGlobal);
-        CreateSupplierCondition(BETFNSupplierConditionGlobal, 1, CustomerModule.CreateCustomerTrendyWaysGmbH(), PurchaseGeneralLabels.GetSupplierCode01Tok(), PurchaseGeneralLabels.GetSupplierDescDiscountsFor1602Lbl(), '', SeasonModule.CreateSeasonAutumnWinterInYear2016(), 1, 2.0, 3.5, 0.0, 0.0, 0.0, 0, Today(), 5.43, true);
+        CreateSupplierCondition(BETFNSupplierConditionGlobal, 1, CustomerModule.CreateCustomerTrendyWaysGmbH(), PurchaseGeneralLabels.GetSupplierCode01Tok(), PurchaseGeneralLabels.GetSupplierDescDiscountsFor1602Lbl(), '', SeasonModule.CreateSeasonAutumnWinterInYear2016(), 1, 2.0, 3.5, 0.0, 0.0, 0.0, 5.43, true);
 
         SupplierConditionCodes.Add(Format(BETFNSupplierConditionGlobal.Type)); //PK1
         SupplierConditionCodes.Add(BETFNSupplierConditionGlobal.Code);  //PK2
@@ -71,7 +71,7 @@ codeunit 5241192 "Create Suppl. Condition"
 #pragma warning disable LC0088
     local procedure CreateSupplierCondition(var BETFNSupplierCondition: Record "BET FN Supplier Condition"; Type: Option; SourceNo: Code[20];
     Code: Code[10]; Description: Text[30]; PaymentTermsCode: Code[10]; Season: Code[10]; ReducingType: Option; Reduce1: Decimal;
-    Reduce2: Decimal; Reduce3: Decimal; Reduce4: Decimal; Reduce5: Decimal; ValutaDays: Integer; FixedDueDate: Date;
+    Reduce2: Decimal; Reduce3: Decimal; Reduce4: Decimal; Reduce5: Decimal;
     WholeReduce: Decimal; VendorLabelling: Boolean)
 #pragma warning restore LC0088
     begin
@@ -90,8 +90,6 @@ codeunit 5241192 "Create Suppl. Condition"
         BETFNSupplierCondition.Validate("3. Reduce %", Reduce3);
         BETFNSupplierCondition.Validate("4. Reduce %", Reduce4);
         BETFNSupplierCondition.Validate("5. Reduce %", Reduce5);
-        BETFNSupplierCondition.Validate("Valuta Days", ValutaDays);
-        BETFNSupplierCondition.Validate("Fixed Due Date", FixedDueDate);
         BETFNSupplierCondition.Validate("Whole Reduce %", WholeReduce);
         BETFNSupplierCondition.Validate("Vendor Labelling", VendorLabelling);
         BETFNSupplierCondition.Insert(true);

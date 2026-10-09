@@ -146,6 +146,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Value Date Days';
             ToolTip = 'Specifies the Valuta Days.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
             trigger OnValidate()
             var
                 TooManyValutaDaysErr: Label 'Too many value date days.';
@@ -177,6 +180,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Value Date';
             ToolTip = 'Specifies the Valuta Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
             trigger OnValidate()
             begin
                 if "Document Type" = "Document Type"::Order then begin

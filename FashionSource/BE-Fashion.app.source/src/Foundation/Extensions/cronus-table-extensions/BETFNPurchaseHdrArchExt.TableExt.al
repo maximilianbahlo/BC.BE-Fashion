@@ -99,11 +99,17 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         {
             DataClassification = CustomerContent;
             Caption = 'Value Date Days';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
         }
         field(5079265; "BET FN Value Date Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Value Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {

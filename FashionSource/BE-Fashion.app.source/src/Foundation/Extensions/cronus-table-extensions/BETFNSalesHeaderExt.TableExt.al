@@ -221,6 +221,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Valuta Days';
             ToolTip = 'Specifies the Valuta Days.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
             trigger OnValidate()
             var
                 MaximumValutaDaysErr: Label 'The maximum for valuta days is 365.';
@@ -252,6 +255,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Valuta Date';
             ToolTip = 'Specifies the Valuta Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
             trigger OnValidate()
             begin
                 if "Document Type" = "Document Type"::Order then begin

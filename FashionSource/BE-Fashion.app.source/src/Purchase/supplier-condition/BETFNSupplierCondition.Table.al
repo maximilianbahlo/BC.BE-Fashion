@@ -59,10 +59,6 @@ table 5079255 "BET FN Supplier Condition"
             Caption = 'Payment Terms Code';
             TableRelation = "Payment Terms";
             ToolTip = 'Specifies the Payment Terms Code.';
-            trigger OnValidate()
-            begin
-                TestField("Fixed Due Date", 0D);
-            end;
         }
         field(8; Description; Text[30])
         {
@@ -140,6 +136,9 @@ table 5079255 "BET FN Supplier Condition"
         {
             Caption = 'Valuta-Days';
             ToolTip = 'Specifies the Valuta Days.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
             trigger OnValidate()
             var
                 TooManyValutaDaysErr: Label 'Too many Valuta Days.';
@@ -152,6 +151,9 @@ table 5079255 "BET FN Supplier Condition"
         {
             Caption = 'Fixed Due Date';
             ToolTip = 'Specifies the Fixed Due Date.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
             trigger OnValidate()
             begin
                 TestField("Payment Terms Code", '');

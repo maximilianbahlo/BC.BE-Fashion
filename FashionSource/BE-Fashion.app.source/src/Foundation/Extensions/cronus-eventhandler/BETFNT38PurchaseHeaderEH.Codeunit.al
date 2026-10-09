@@ -86,15 +86,6 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchaseHeaderFunctions_LC.OnAfterValidateLeadTimeCalculation_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, "Document Date", false, false)]
-    local procedure PurchaseHeader_OnBeforeValidateEvent_DocumentDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    var
-        PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
-    begin
-        // [cronus-object-functions] Date calculations.
-        PurchaseHeaderFunctions_LC.OnBeforeValidateDocumentDate_FN(Rec, xRec, CurrFieldNo);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnUpdatePurchLinesByChangedFieldName, '', false, false)]
     local procedure PurchaseHeader_OnUpdatePurchLinesByChangedFieldName(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; ChangedFieldName: Text[100]; ChangedFieldNo: Integer)
     var

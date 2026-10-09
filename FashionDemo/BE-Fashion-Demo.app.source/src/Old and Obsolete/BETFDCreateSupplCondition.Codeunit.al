@@ -27,13 +27,11 @@ codeunit 5594430 "BET FD Create Suppl. Condition"
     /// <param name="Reduce3"></param>
     /// <param name="Reduce4"></param>
     /// <param name="Reduce5"></param>
-    /// <param name="ValutaDays"></param>
-    /// <param name="FixedDueDate"></param>
     /// <param name="WholeReduce"></param>
     /// <param name="VendorLabelling"></param>
     local procedure CreateSupplierCondition(var BETFNSupplierCondition: Record "BET FN Supplier Condition"; Type: Option; SourceNo: Code[20];
     Code: Code[10]; Description: Text[30]; PaymentTermsCode: Code[10]; Season: Code[10]; ReducingType: Option; Reduce1: Decimal;
-    Reduce2: Decimal; Reduce3: Decimal; Reduce4: Decimal; Reduce5: Decimal; ValutaDays: Integer; FixedDueDate: Date;
+    Reduce2: Decimal; Reduce3: Decimal; Reduce4: Decimal; Reduce5: Decimal;
     WholeReduce: Decimal; VendorLabelling: Boolean)
     begin
         BETFNSupplierCondition.Init();
@@ -49,8 +47,6 @@ codeunit 5594430 "BET FD Create Suppl. Condition"
         BETFNSupplierCondition.Validate("3. Reduce %", Reduce3);
         BETFNSupplierCondition.Validate("4. Reduce %", Reduce4);
         BETFNSupplierCondition.Validate("5. Reduce %", Reduce5);
-        BETFNSupplierCondition.Validate("Valuta Days", ValutaDays);
-        BETFNSupplierCondition.Validate("Fixed Due Date", FixedDueDate);
         BETFNSupplierCondition.Validate("Whole Reduce %", WholeReduce);
         BETFNSupplierCondition."Vendor Labelling" := VendorLabelling;
         BETFNSupplierCondition.Insert(true);
@@ -64,10 +60,10 @@ codeunit 5594430 "BET FD Create Suppl. Condition"
         BETFNSupplierCondition: Record "BET FN Supplier Condition";
     begin
         Clear(BETFNSupplierCondition);
-        CreateSupplierCondition(BETFNSupplierCondition, 0, '70009', '1', 'Test', '', '10/1', 1, 2.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 3.96, false);
+        CreateSupplierCondition(BETFNSupplierCondition, 0, '70009', '1', 'Test', '', '10/1', 1, 2.0, 2.0, 0.0, 0.0, 0.0, 3.96, false);
         Clear(BETFNSupplierCondition);
-        CreateSupplierCondition(BETFNSupplierCondition, 0, '70033', '001', 'Standard condition', '', '19/01', 1, 5.0, 2.0, 0.0, 0.0, 0.0, 0, Today(), 6.9, true);
+        CreateSupplierCondition(BETFNSupplierCondition, 0, '70033', '001', 'Standard condition', '', '19/01', 1, 5.0, 2.0, 0.0, 0.0, 0.0, 6.9, true);
         Clear(BETFNSupplierCondition);
-        CreateSupplierCondition(BETFNSupplierCondition, 1, '10200', '01', 'Discounts for 16/02', '', '16/02', 1, 2.0, 3.5, 0.0, 0.0, 0.0, 0, Today(), 5.43, true);
+        CreateSupplierCondition(BETFNSupplierCondition, 1, '10200', '01', 'Discounts for 16/02', '', '16/02', 1, 2.0, 3.5, 0.0, 0.0, 0.0, 5.43, true);
     end;
 }

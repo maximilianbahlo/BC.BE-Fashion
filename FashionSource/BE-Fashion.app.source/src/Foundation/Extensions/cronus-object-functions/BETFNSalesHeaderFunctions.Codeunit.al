@@ -573,10 +573,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateValutaDays(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // validate "Valuta Days"
-        // Übernommen aus TAB36 "Sales Header" Document Date - OnValidate().
-        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
-            SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
     /// <summary>
@@ -587,9 +583,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateValutaDays2(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // validate "Valuta Days"
-        // Übernommen aus TAB36 "Sales Header" Shipment Method Code - OnValidate().
-        SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
     /// <summary>
@@ -647,10 +640,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateShipmentDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
-        // validate "Valuta Days"
-        // Übernommen aus TAB36 "Sales Header" Shipment Date - OnValidate().
-        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
-            SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
     #region [shadow-stock]
@@ -1018,13 +1007,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
     local procedure CalcDueDateStartingDate_FN(SalesHeader_PT: Record "Sales Header") DueDateCalcStartingDate_L: Date
     begin
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
-        if SalesHeader_PT."BET FN Value Date Date" <> 0D then
-            DueDateCalcStartingDate_L := SalesHeader_PT."BET FN Value Date Date"
+        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
+            DueDateCalcStartingDate_L := SalesHeader_PT."Shipment Date"
         else
-            if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
-                DueDateCalcStartingDate_L := SalesHeader_PT."Shipment Date"
-            else
-                DueDateCalcStartingDate_L := SalesHeader_PT."Document Date";
+            DueDateCalcStartingDate_L := SalesHeader_PT."Document Date";
     end;
 
     local procedure OpenSalesOrdersWithoutCommissionLines(ShowConfirm: Boolean; var TempSalesHeader: Record "Sales Header" temporary)
@@ -1309,7 +1295,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     begin
         if SalesHeader."BET FN Supplier Condition" = '' then begin
             SalesHeader.Validate("Payment Terms Code", '');
-            SalesHeader.Validate("BET FN Value Date Days", 0);
             SalesHeader.Validate("Due Date", 0D);
             SalesHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
             SalesHeader."BET FN Discount 1 Pctg" := 0;
@@ -1324,10 +1309,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
             if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Customer, SalesHeader."Sell-to Customer No.", SalesHeader."BET FN Supplier Condition") then begin
                 if SupplierCondition_LT."Payment Terms Code" <> '' then
                     SalesHeader.Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
-                if SupplierCondition_LT."Valuta Days" <> 0 then
-                    SalesHeader.Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
-                if SupplierCondition_LT."Fixed Due Date" <> 0D then
-                    SalesHeader.Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
                 if SupplierCondition_LT.Season <> '' then
                     SalesHeader.Validate("BET FN Order Season", SupplierCondition_LT.Season);
                 SalesHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";

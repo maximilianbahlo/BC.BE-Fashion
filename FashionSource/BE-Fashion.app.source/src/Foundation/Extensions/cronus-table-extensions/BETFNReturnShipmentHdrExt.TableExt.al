@@ -98,11 +98,17 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
         {
             DataClassification = CustomerContent;
             Caption = 'Valuta Days';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
         }
         field(5079265; "BET FN Value Date Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Valuta Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+            ObsoleteTag = '28.4';
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {

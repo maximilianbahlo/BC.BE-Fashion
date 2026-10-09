@@ -266,9 +266,6 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
                     PurchaseHeader."Buy-from County" := SourcePurchaseHeader."Buy-from County";
                     PurchaseHeader."Buy-from Country/Region Code" := SourcePurchaseHeader."Buy-from Country/Region Code";
 
-                    if SourcePurchaseHeader."BET FN Value Date Days" <> 0 then
-                        PurchaseHeader.Validate("BET FN Value Date Days", SourcePurchaseHeader."BET FN Value Date Days");
-
                     PurchaseHeader."BET FN Shipping Agent Code" := SourcePurchaseHeader."BET FN Shipping Agent Code";
                     PurchaseHeader."BET FN Shipping Agt Serv Code" := SourcePurchaseHeader."BET FN Shipping Agt Serv Code";
                     PurchaseHeader."Shipment Method Code" := SourcePurchaseHeader."Shipment Method Code";

@@ -166,9 +166,6 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
                         PurchaseHeader_LT."Buy-from County" := SourcePurchaseHeader_LT."Buy-from County";
                         PurchaseHeader_LT."Buy-from Country/Region Code" := SourcePurchaseHeader_LT."Buy-from Country/Region Code";
 
-                        if SourcePurchaseHeader_LT."BET FN Value Date Days" <> 0 then
-                            PurchaseHeader_LT.Validate("BET FN Value Date Days", SourcePurchaseHeader_LT."BET FN Value Date Days");
-
                         PurchaseHeader_LT."BET FN Shipping Agent Code" := SourcePurchaseHeader_LT."BET FN Shipping Agent Code";
                         PurchaseHeader_LT."BET FN Shipping Agt Serv Code" := SourcePurchaseHeader_LT."BET FN Shipping Agt Serv Code";
                         PurchaseHeader_LT."Shipment Method Code" := SourcePurchaseHeader_LT."Shipment Method Code";

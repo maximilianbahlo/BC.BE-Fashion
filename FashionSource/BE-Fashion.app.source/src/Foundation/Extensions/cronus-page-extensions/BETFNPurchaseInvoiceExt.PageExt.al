@@ -71,10 +71,18 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Value Date Days"; Rec."BET FN Value Date Days")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                ObsoleteTag = '28.4';
             }
             field("BET FN Value Date Date"; Rec."BET FN Value Date Date")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                ObsoleteTag = '28.4';
             }
         }
 

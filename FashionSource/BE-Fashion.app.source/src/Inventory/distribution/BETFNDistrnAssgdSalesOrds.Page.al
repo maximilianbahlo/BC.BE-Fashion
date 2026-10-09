@@ -339,9 +339,17 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Valuta Days"; Rec."BET FN Value Date Days")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                    ObsoleteTag = '28.4';
                 }
                 field("Valuta Date"; Rec."BET FN Value Date Date")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                    ObsoleteTag = '28.4';
                 }
                 field("<Due Date_>"; Rec."Due Date")
                 {

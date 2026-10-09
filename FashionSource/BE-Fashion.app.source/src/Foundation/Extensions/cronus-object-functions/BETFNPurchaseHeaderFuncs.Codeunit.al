@@ -231,16 +231,13 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     local procedure CalcDueDateStartingDate_FN(PurchaseHeader_PT: Record "Purchase Header") DueDateCalcStartingDate_L: Date
     begin
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().
-        if PurchaseHeader_PT."BET FN Value Date Date" <> 0D then
-            DueDateCalcStartingDate_L := PurchaseHeader_PT."BET FN Value Date Date"
-        else
-            if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
-                if PurchaseHeader_PT."Expected Receipt Date" <> 0D then
-                    DueDateCalcStartingDate_L := PurchaseHeader_PT."Expected Receipt Date"
-                else
-                    DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date"
+        if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
+            if PurchaseHeader_PT."Expected Receipt Date" <> 0D then
+                DueDateCalcStartingDate_L := PurchaseHeader_PT."Expected Receipt Date"
             else
-                DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date";
+                DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date"
+        else
+            DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date";
     end;
 
     /// <summary>
@@ -252,8 +249,6 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     procedure OnAfterValidateExpectedReceiptDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // Übernommen aus TAB38 "Purchase Header" Expected Receipt Date - OnValidate().
-        if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
-            PurchaseHeader_PT.Validate(PurchaseHeader_PT."BET FN Value Date Days");
         if (CurrFieldNo_P = PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Expected Receipt Date")) and
         (PurchaseHeader_PT."Expected Receipt Date" <> 0D) and (Format(PurchaseHeader_PT."Lead Time Calculation") <> '')
         then
@@ -280,11 +275,14 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
     /// <param name="CurrFieldNo_P">Integer.</param>
+    [Obsolete('AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.', '28.4')]
     procedure OnBeforeValidateDocumentDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // Übernommen aus TAB38 "Purchase Header" Document Date - OnValidate().
+#pragma warning disable AL0432
         if PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::Order then
             PurchaseHeader_PT.Validate(PurchaseHeader_PT."BET FN Value Date Days");
+#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -581,7 +579,6 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     begin
         if PurchaseHeader."BET FN Supplier Condition" = '' then begin
             PurchaseHeader.Validate("Payment Terms Code", '');
-            PurchaseHeader.Validate("BET FN Value Date Days", 0);
             PurchaseHeader.Validate("Due Date", 0D);
             PurchaseHeader."BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
             PurchaseHeader."BET FN Discount 1 Pctg" := 0;
@@ -596,10 +593,6 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             if SupplierCondition_LT.Get(SupplierCondition_LT.Type::Vendor, PurchaseHeader."Buy-from Vendor No.", PurchaseHeader."BET FN Supplier Condition") then begin
                 if SupplierCondition_LT."Payment Terms Code" <> '' then  // USC 17.07.14
                     PurchaseHeader.Validate("Payment Terms Code", SupplierCondition_LT."Payment Terms Code");
-                if SupplierCondition_LT."Valuta Days" <> 0 then  // USC 17.07.14
-                    PurchaseHeader.Validate("BET FN Value Date Days", SupplierCondition_LT."Valuta Days");
-                if SupplierCondition_LT."Fixed Due Date" <> 0D then
-                    PurchaseHeader.Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
                 if SupplierCondition_LT.Season <> '' then
                     PurchaseHeader.Validate("BET FN Order Season", SupplierCondition_LT.Season);
                 PurchaseHeader."BET FN Vendor Labeling" := SupplierCondition_LT."Vendor Labelling";

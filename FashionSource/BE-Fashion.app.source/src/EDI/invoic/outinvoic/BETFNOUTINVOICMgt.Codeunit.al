@@ -346,7 +346,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         EDIPartnerCode_L: Code[10];
-        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
@@ -465,16 +464,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Due Date"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Date"));
-        end else
-            //Nettozahlungsziel in Tagen
-            if (CalcDateDifference(SalesInvoiceHeader_PT."Due Date", SalesInvoiceHeader_PT."BET FN Value Date Date") < 0)
-               and (EDIMgt_PC.ConvertInternalDate(SalesInvoiceHeader_PT."BET FN Value Date Date") = '')
-            then begin
-                EDIExportHandler_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEarlierThanErr, OUTINVOICHeader_LT.FieldCaption("Valuta Date"), SalesInvoiceHeader_PT."BET FN Value Date Date", OUTINVOICHeader_LT.FieldCaption("Payment Target Date"), SalesInvoiceHeader_PT."Due Date");
-                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Days"));
-            end;
+        end;
 
         //Extension
         CheckEDIInfoOnSlsInvHeaderExtension(EDIExportHandler_PT, SalesInvoiceHeader_PT, EDIMgt_PC);
@@ -720,7 +710,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         EDIPartnerCode_L: Code[10];
-        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
@@ -832,16 +821,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Due Date", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Date"));
-        end else
-            //Nettozahlungsziel in Tagen
-            if (CalcDateDifference(SalesCrMemoHeader_PT."Due Date", SalesCrMemoHeader_PT."BET FN Value Date Date") < 0)
-               and (EDIMgt_PC.ConvertInternalDate(SalesCrMemoHeader_PT."BET FN Value Date Date") = '')
-            then begin
-                EDIExportHandler_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(CannotBeEarlierThanErr, OUTINVOICHeader_LT.FieldCaption("Valuta Date"), SalesCrMemoHeader_PT."BET FN Value Date Date", OUTINVOICHeader_LT.FieldCaption("Payment Target Date"), SalesCrMemoHeader_PT."Due Date");
-                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Days"));
-            end;
+        end;
 
         //Extension
         CheckEDIInfoOnSlsCrMemoHeaderExtension(EDIExportHandler_PT, SalesCrMemoHeader_PT, EDIMgt_PC);
@@ -1117,10 +1097,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Invoice No." := SalesInvoiceHeader_PT."No.";
         OUTINVOICHeader_PT."Invoice Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceHeader_PT."Posting Date");
 
-        if SalesInvoiceHeader_PT."BET FN Value Date Date" = 0D then
-            ValutaDate_L := SalesInvoiceHeader_PT."Posting Date"
-        else
-            ValutaDate_L := SalesInvoiceHeader_PT."BET FN Value Date Date";
+        ValutaDate_L := SalesInvoiceHeader_PT."Document Date";
+        OnFindValutaDateForSlsInv(SalesInvoiceHeader_PT, ValutaDate_L);
 
         OUTINVOICHeader_PT."Valuta Date" := EDIMgt_LC.ConvertInternalDate(ValutaDate_L);
 
@@ -1606,10 +1584,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Invoice No." := SalesCrMemoHeader_PT."No.";
         OUTINVOICHeader_PT."Invoice Date" := EDIMgt_LC.ConvertInternalDate(SalesCrMemoHeader_PT."Posting Date");
 
-        if SalesCrMemoHeader_PT."BET FN Value Date Date" = 0D then
-            ValutaDate_L := SalesCrMemoHeader_PT."Posting Date"
-        else
-            ValutaDate_L := SalesCrMemoHeader_PT."BET FN Value Date Date";
+        ValutaDate_L := SalesCrMemoHeader_PT."Document Date";
+        OnFindValutaDateForCrMemo(SalesCrMemoHeader_PT, ValutaDate_L);
 
         OUTINVOICHeader_PT."Valuta Date" := EDIMgt_LC.ConvertInternalDate(ValutaDate_L);
 
@@ -2433,12 +2409,22 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnFindValutaDateForSlsInv(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var ValutaDate_L: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterGetResourceFromSalesInvoiceLine(SalesInvoiceLine_LT: Record "Sales Invoice Line"; Resource_LT: Record Resource; var ErrorText_P: Text; var ExitProcedure: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnFindDueDateForCrMemo(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var DueDate_L: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindValutaDateForCrMemo(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var ValutaDate_L: Date)
     begin
     end;
 

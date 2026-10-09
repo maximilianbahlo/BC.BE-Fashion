@@ -58,9 +58,17 @@ page 5079255 "BET FN Supplier Conditions"
                 }
                 field("Valuta Days"; Rec."Valuta Days")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                    ObsoleteTag = '28.4';
                 }
                 field("Fixed Due Date"; Rec."Fixed Due Date")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                    ObsoleteTag = '28.4';
                 }
                 field("Whole Reduce %"; Rec."Whole Reduce %")
                 {

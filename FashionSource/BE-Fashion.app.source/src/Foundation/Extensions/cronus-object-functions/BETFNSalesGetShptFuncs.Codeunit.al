@@ -78,8 +78,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
             SalesHeader_PT.Validate("Currency Code", SalesShipmentHeader_PT."Currency Code");
         SalesHeader_PT.Validate("Payment Terms Code", SalesShipmentHeader_PT."Payment Terms Code");
         SalesHeader_PT.Validate("Payment Method Code", SalesShipmentHeader_PT."Payment Method Code");
-        if SalesShipmentHeader_PT."BET FN Value Date Days" <> 0 then
-            SalesHeader_PT.Validate("BET FN Value Date Days", SalesShipmentHeader_PT."BET FN Value Date Days");
 
         SalesHeader_PT.Validate("Shipping Agent Code", SalesShipmentHeader_PT."Shipping Agent Code");
         SalesHeader_PT.Validate("Shipping Agent Service Code", SalesShipmentHeader_PT."Shipping Agent Service Code");
@@ -178,8 +176,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                     SalesHeader_PTT.SetRange("Payment Terms Code", SalesShipmentHeader_PT."Payment Terms Code");
                     SalesHeader_PTT.SetRange("Payment Method Code", SalesShipmentHeader_PT."Payment Method Code");
 
-                    SalesHeader_PTT.SetRange("BET FN Value Date Days", SalesShipmentHeader_PT."BET FN Value Date Days");
-                    SalesHeader_PTT.SetRange("BET FN Value Date Date", SalesShipmentHeader_PT."BET FN Value Date Date");
                     SalesHeader_PTT.SetRange("Shipping Agent Code", SalesShipmentHeader_PT."Shipping Agent Code");
                     SalesHeader_PTT.SetRange("Shipping Agent Service Code", SalesShipmentHeader_PT."Shipping Agent Service Code");
                     SalesHeader_PTT.SetRange("Invoice Disc. Code", SalesShipmentHeader_PT."Invoice Disc. Code");
@@ -211,12 +207,6 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
                     if (SalesHeader_PT."Payment Terms Code" <> SalesShipmentHeader_PT."Payment Terms Code") or
                        (SalesHeader_PT."Payment Method Code" <> SalesShipmentHeader_PT."Payment Method Code") then begin
                         Message(XOrYDifferentErr, SalesHeader_PT.FieldCaption("Payment Terms Code"), SalesHeader_PT.FieldCaption("Payment Method Code"));
-                        TransferLine_L := false;
-                    end;
-                    if (SalesHeader_PT."BET FN Value Date Days" <> SalesShipmentHeader_PT."BET FN Value Date Days") or
-                       (SalesHeader_PT."BET FN Value Date Date" <> SalesShipmentHeader_PT."BET FN Value Date Date")
-                    then begin
-                        Message(XOrYDifferentErr, SalesHeader_PT.FieldCaption("BET FN Value Date Days"), SalesHeader_PT.FieldCaption("BET FN Value Date Date"));
                         TransferLine_L := false;
                     end;
                     if (SalesHeader_PT."Shipping Agent Code" <> SalesShipmentHeader_PT."Shipping Agent Code") or

@@ -40,6 +40,10 @@ page 5079256 "BET FN Supplier Condition"
                 }
                 field("Valuta Days"; Rec."Valuta Days")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'AB#29050: Fashion Valuta solution replaced by OPPLUS Valuta calculation.';
+                    ObsoleteTag = '28.4';
                 }
                 field("Vendor Labelling"; Rec."Vendor Labelling")
                 {
