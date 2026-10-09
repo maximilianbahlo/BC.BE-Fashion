@@ -29,7 +29,18 @@ $parameters.missingDependencies | ForEach-Object {
         }
     }
     if ($parameters.ContainsKey('containerName')) {
-        Publish-BcNuGetPackageToContainer -containerName $parameters.containerName -tenant $parameters.tenant -skipVerification @publishParams
+        $trustedNuGetFeeds = $bcContainerHelperConfig.TrustedNuGetFeeds
+        try {
+            # Symbol feeds are for compilation, not installation; this also covers recursive downloads.
+            $bcContainerHelperConfig.TrustedNuGetFeeds = @($trustedNuGetFeeds | Where-Object {
+                $_.Url -notmatch '/_packaging/(AppSourceSymbols|MSSymbols)/' -and
+                $_.Url -ne $bcContainerHelperConfig.MSSymbolsNuGetFeedUrl
+            })
+            Publish-BcNuGetPackageToContainer -containerName $parameters.containerName -tenant $parameters.tenant -skipVerification @publishParams
+        }
+        finally {
+            $bcContainerHelperConfig.TrustedNuGetFeeds = $trustedNuGetFeeds
+        }
     }
     else {
         if ($parameters.ContainsKey('installedApps')) {

@@ -39,9 +39,16 @@ It verifies that:
 - The target country reaches transitive downloads.
 - Compatible apps are copied to both the symbols folder and dependency artifact folder.
 - Container name, tenant, and `skipVerification` are preserved in the container path.
+- Container downloads choose full packages even when AppSourceSymbols offers symbols with identical app IDs and versions, including transitive dependencies.
+- Other trusted app feeds remain available during container downloads.
+- Compiler-folder downloads continue to allow symbol packages.
+- Trusted feeds are restored after success, a publishing failure, or a missing installable package.
+- A dependency available only from AppSourceSymbols or MSSymbols fails instead of being installed.
 
 The test uses synthetic package metadata and manifests. Feed access, binary manifest extraction, and container publishing are replaced with local test doubles; dependency resolution remains real. No network access, credentials, Docker, or Business Central environment is required to run it.
 
-Temporary files are created in a uniquely named system temporary directory and removed afterward. The test restores the original `Secrets` environment variable and its global fixture variable.
+Temporary files are created in a uniquely named system temporary directory and removed afterward. The test restores the original `Secrets` environment variable, its global fixture variable, and the global BcContainerHelper configuration variable.
 
 This is an offline regression, not a live feed or deployment test. Production compatibility filtering depends on accurate platform/application requirements in NuGet metadata.
+
+Container overrides temporarily exclude trusted feed URLs containing `/_packaging/AppSourceSymbols/` or `/_packaging/MSSymbols/`, and the configured `MSSymbolsNuGetFeedUrl`. GitHub Packages and other trusted app feeds remain available. This is a feed-level policy, not inspection of every downloaded package: feeds retained for installation must supply full apps, not symbol-only packages.

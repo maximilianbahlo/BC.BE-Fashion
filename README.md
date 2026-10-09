@@ -85,6 +85,8 @@ The three projects' `.AL-Go/InstallMissingDependencies.ps1` overrides select dir
 
 Transitive dependencies retain the ranges declared in their NuGet metadata; the direct dependency's upper bound is not inherited. Compatibility filtering therefore requires packages to declare accurate platform/application requirements. A missing compatible direct package fails the build explicitly.
 
+Container publishing temporarily excludes AppSourceSymbols and MSSymbols trusted feeds, including the configured `MSSymbolsNuGetFeedUrl`. This prevents installation of symbol-only apps with the same app ID and version as a full app, including transitive dependencies such as License Management. GitHub Packages and other trusted app feeds remain available; they must supply installable apps. The original feeds are restored even if publishing fails. Compiler-folder builds retain access to symbol feeds.
+
 Run the offline regression check with BcContainerHelper installed:
 
 ```powershell
