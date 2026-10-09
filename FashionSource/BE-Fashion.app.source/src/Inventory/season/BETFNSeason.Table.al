@@ -48,7 +48,22 @@ table 5079230 "BET FN Season"
             Caption = 'Season Type';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 19 "SeasonType" of type Enum "BET FN Season Type".';
             ToolTip = 'Specifies the Season Type.';
+
+            trigger OnValidate()
+            begin
+                case "Season Type" of
+                    "Season Type"::"Complete Year":
+                        "SeasonType" := "BET FN Season Type"::"All Year";
+                    "Season Type"::Summer:
+                        "SeasonType" := "BET FN Season Type"::Summer;
+                    "Season Type"::Winter:
+                        "SeasonType" := "BET FN Season Type"::Winter;
+                end;
+            end;
         }
         #region [inventory-valuation]
         field(10; "Aging Sequence"; Integer)
@@ -58,6 +73,25 @@ table 5079230 "BET FN Season"
             ToolTip = 'Specifies the Aging Sequence.';
         }
         #endregion [inventory-valuation]
+        field(19; "SeasonType"; Enum "BET FN Season Type")
+        {
+            Caption = 'Season Type';
+            ToolTip = 'Specifies the Season Type.';
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case "SeasonType" of
+                    "BET FN Season Type"::"All Year":
+                        "Season Type" := "Season Type"::"Complete Year";
+                    "BET FN Season Type"::Summer:
+                        "Season Type" := "Season Type"::Summer;
+                    "BET FN Season Type"::Winter:
+                        "Season Type" := "Season Type"::Winter;
+                end;
+#pragma warning restore AL0432
+            end;
+        }
     }
 
     keys
@@ -69,7 +103,12 @@ table 5079230 "BET FN Season"
         key(Key2; "Starting Date")
         {
         }
+#pragma warning disable AL0432
         key(Key3; "Season Type")
+        {
+        }
+#pragma warning restore AL0432
+        key(Key4; "SeasonType")
         {
         }
     }
@@ -94,4 +133,3 @@ table 5079230 "BET FN Season"
         Error(RenameNotAllowedErr);
     end;
 }
-

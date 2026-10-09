@@ -343,7 +343,7 @@ page 5138634 "BET FN OTB Statistic"
                                     FiltertextArray_G[i_L] := PurchLine_LT."BET FN Main Waregroup";   // Hauptwarengruppe
                                 Database::"BET FN PDM Setup":
                                     if Season_LT.Get(PurchLine_LT."BET FN Season") then
-                                        FiltertextArray_G[i_L] := Format(Season_LT."Season Type");
+                                        FiltertextArray_G[i_L] := Format(Season_LT."SeasonType");
                             end;
 
                 TempOTBStatLine_GTT.Reset();

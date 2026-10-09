@@ -246,7 +246,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                         GOnAfterValidate(VarType_G::StartDate);
                     end;
                 }
-                field(SeasonTypeFilter; InSeasonControllingMatrix_GT."Season Type Filter")
+                field(SeasonTypeFilter; InSeasonControllingMatrix_GT.SeasonTypeFilter)
                 {
                     Caption = 'Season Type';
 
@@ -345,6 +345,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             }
         }
     }
+
 
     actions
     {
@@ -625,7 +626,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     begin
         Rec."Compression Type" := InSeasonControllingMatrix_GT."Compression Type";
         Rec."Show Ignored Items" := InSeasonControllingMatrix_GT."Show Ignored Items";
-        Rec."Season Type Filter" := InSeasonControllingMatrix_GT."Season Type Filter";
+        Rec.SeasonTypeFilter := InSeasonControllingMatrix_GT.SeasonTypeFilter;
         Rec."Reduced Filter" := InSeasonControllingMatrix_GT."Reduced Filter";
         Rec."Only With Inventory" := InSeasonControllingMatrix_GT."Only With Inventory";
         Rec."Reduction Sum" := InSeasonControllingMatrix_GT."Reduction Sum";

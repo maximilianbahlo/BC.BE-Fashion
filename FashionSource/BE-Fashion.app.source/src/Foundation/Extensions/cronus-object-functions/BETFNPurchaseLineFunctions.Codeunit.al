@@ -122,7 +122,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             if BrandsAssi_LT.Find('-') and (BrandsAssi_LT.Next() = 0) then
                 PurchaseLine_PT."BET FN Brand" := BrandsAssi_LT."Brand Code";
             if Season_LT.Get(PurchHeader_PT."BET FN Order Season") then
-                PurchaseLine_PT."BET FN Season Type" := Season_LT."Season Type";
+                PurchaseLine_PT.Validate("BET FN SeasonType", Season_LT."SeasonType");
         end;
 
 #pragma warning disable AL0432
@@ -1048,7 +1048,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             if BETFNBrandsAssigned.Find('-') and (BETFNBrandsAssigned.Next() = 0) then
                 PurchaseLine."BET FN Brand" := BETFNBrandsAssigned."Brand Code";
             if BETFNSeason.Get(PurchaseHeader."BET FN Order Season") then
-                PurchaseLine."BET FN Season Type" := BETFNSeason."Season Type";
+                PurchaseLine.Validate("BET FN SeasonType", BETFNSeason."SeasonType");
         end;
 
         OnAfterInitHeaderDefaults_FN(PurchaseLine, PurchaseHeader);
@@ -1135,7 +1135,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     procedure CopyFromItem_FN(var PurchLine: Record "Purchase Line"; Item: Record Item)
     begin
         // Copy fields from Item to PurchLine
-        PurchLine."BET FN Season Type" := Item."BET FN Season Type";
+        PurchLine.Validate("BET FN SeasonType", Item."BET FN SeasonType");
         PurchLine."Vendor Item No." := Item."Vendor Item No.";
         PurchLine."BET FN Label Type" := Item."BET FN Label Type";
         PurchLine."BET FN Season" := Item."BET FN Season";
@@ -1810,7 +1810,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         Item.SetRange("Vendor Item No.", PurchaseLine."Vendor Item No.");
         if Item.FindSet() and (Item.Next() = 0) then begin
             PurchaseLine."No." := Item."No.";
-            PurchaseLine."BET FN Season Type" := Item."BET FN Season Type";
+            PurchaseLine.Validate("BET FN SeasonType", Item."BET FN SeasonType");
             PurchaseLine."Vendor Item No." := Item."Vendor Item No.";
             PurchaseLine."BET FN Label Type" := Item."BET FN Label Type";
             PurchaseLine."BET FN Season" := Item."BET FN Season";

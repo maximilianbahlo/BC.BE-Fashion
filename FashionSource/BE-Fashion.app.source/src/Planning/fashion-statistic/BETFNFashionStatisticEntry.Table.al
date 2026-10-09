@@ -64,6 +64,40 @@ table 5138632 "BET FN Fashion Statistic Entry"
             Caption = 'Season Type';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 12 "SeasonType" of type Enum "BET FN Season Type".';
+
+            trigger OnValidate()
+            begin
+                case "Season Type" of
+                    "Season Type"::"Complete Year":
+                        SeasonType := SeasonType::"All Year";
+                    "Season Type"::Summer:
+                        SeasonType := SeasonType::Summer;
+                    "Season Type"::Winter:
+                        SeasonType := SeasonType::Winter;
+                end;
+            end;
+        }
+        field(12; SeasonType; Enum "BET FN Season Type")
+        {
+            Caption = 'Season Type';
+            InitValue = "All Year";
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case SeasonType of
+                    SeasonType::"All Year":
+                        "Season Type" := "Season Type"::"Complete Year";
+                    SeasonType::Summer:
+                        "Season Type" := "Season Type"::Summer;
+                    SeasonType::Winter:
+                        "Season Type" := "Season Type"::Winter;
+                end;
+#pragma warning restore AL0432
+            end;
         }
         field(10; "Location Group"; Code[10])
         {
@@ -285,7 +319,7 @@ table 5138632 "BET FN Fashion Statistic Entry"
             Clustered = true;
             MaintainSiftIndex = false;
         }
-        key(Key2; "Posting Date", "Location Code", Season, "Item Category Code", "Vendor No.", Brand, "Item No.", "Size Run", Size)
+        key(Key2; "Posting Date", "Location Code", Season, "Item Category Code", "Vendor No.", Brand, "Item No.", "Size Run", Size, SeasonType)
         {
             IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount";
         }
@@ -295,30 +329,30 @@ table 5138632 "BET FN Fashion Statistic Entry"
         key(Key4; "Posting Date")
         {
         }
-        key(Key5; Season, "Location Code", "Main Waregroup", "Item Category Code", "Posting Date")
+        key(Key5; Season, "Location Code", "Main Waregroup", "Item Category Code", "Posting Date", SeasonType)
         {
             IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales";
         }
-        key(Key6; "Location Code", "Main Waregroup", Brand, "Posting Date")
+        key(Key6; "Location Code", "Main Waregroup", Brand, "Posting Date", SeasonType)
         {
             IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales";
         }
-        key(Key7; Division, "Main Waregroup", "Item Category Code", "Location Code", Brand, Season, "Posting Date")
+        key(Key7; Division, "Main Waregroup", "Item Category Code", "Location Code", Brand, Season, "Posting Date", SeasonType)
         {
             IncludedFields = "A Quantity", "A Cost Amount", "A Inventory Value Sales", "S Change in GS-Prices";
         }
         key(Key8; "Location Code", "Item Category Code", "Vendor No.", Brand, "Posting Date")
         {
         }
-        key(Key9; "Item No.", "Item Category Code", "Posting Date")
+        key(Key9; "Item No.", "Item Category Code", "Posting Date", SeasonType)
         {
             IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
         }
-        key(Key10; "Location Code", "Country Code", "Location Group", "Posting Date")
+        key(Key10; "Location Code", "Country Code", "Location Group", "Posting Date", SeasonType)
         {
             IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
         }
-        key(Key11; "Item Category Code", "Price Range", "Main Waregroup", "Posting Date")
+        key(Key11; "Item Category Code", "Price Range", "Main Waregroup", "Posting Date", SeasonType)
         {
             IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
         }

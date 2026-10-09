@@ -247,6 +247,42 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Editable = false;
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 5079258 "BET FN SeasonType" of type Enum "BET FN Season Type".';
+
+            trigger OnValidate()
+            begin
+                case "BET FN Season Type" of
+                    "BET FN Season Type"::"Complete Year":
+                        "BET FN SeasonType" := "BET FN SeasonType"::"All Year";
+                    "BET FN Season Type"::Summer:
+                        "BET FN SeasonType" := "BET FN SeasonType"::Summer;
+                    "BET FN Season Type"::Winter:
+                        "BET FN SeasonType" := "BET FN SeasonType"::Winter;
+                end;
+            end;
+        }
+        field(5079258; "BET FN SeasonType"; Enum "BET FN Season Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Season Type';
+            Editable = false;
+            ToolTip = 'Specifies the Season Type.';
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case "BET FN SeasonType" of
+                    "BET FN SeasonType"::"All Year":
+                        "BET FN Season Type" := "BET FN Season Type"::"Complete Year";
+                    "BET FN SeasonType"::Summer:
+                        "BET FN Season Type" := "BET FN Season Type"::Summer;
+                    "BET FN SeasonType"::Winter:
+                        "BET FN Season Type" := "BET FN Season Type"::Winter;
+                end;
+#pragma warning restore AL0432
+            end;
         }
         field(5079265; "BET FN Brand"; Code[10])
         {

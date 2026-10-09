@@ -20,7 +20,6 @@ page 5079230 "BET FN Season"
         {
             repeater(Control1)
             {
-                ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
                     ToolTip = 'Specifies the Code.';
@@ -31,9 +30,18 @@ page 5079230 "BET FN Season"
                 field("Season To Compare"; Rec."Season To Compare")
                 {
                 }
-                field("Season Type"; Rec."Season Type")
+                field("Season Type Enum"; Rec."SeasonType")
                 {
                 }
+#pragma warning disable AL0432
+                field("Season Type"; Rec."Season Type")
+                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '28.4';
+                    ObsoleteReason = 'Replaced by field Season Type Enum. Use Season Type Enum instead.';
+                }
+#pragma warning restore AL0432
                 field("Starting Date"; Rec."Starting Date")
                 {
                 }
@@ -100,4 +108,3 @@ page 5079230 "BET FN Season"
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 }
-

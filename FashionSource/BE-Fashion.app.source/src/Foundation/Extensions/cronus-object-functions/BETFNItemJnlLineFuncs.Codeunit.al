@@ -121,7 +121,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
         // Übernommen aus TAB83
         ItemJournalLine_PT."Item Category Code" := PurchLine_PT."Item Category Code";
-        ItemJournalLine_PT."BET FN Season Type" := PurchLine_PT."BET FN Season Type";
+        ItemJournalLine_PT.Validate("BET FN SeasonType", PurchLine_PT."BET FN SeasonType");
         ItemJournalLine_PT."BET FN Colour" := PurchLine_PT."BET FN Colour";
         ItemJournalLine_PT."BET FN Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
         ItemJournalLine_PT."BET FN Size Run" := PurchLine_PT."BET FN Size Run";

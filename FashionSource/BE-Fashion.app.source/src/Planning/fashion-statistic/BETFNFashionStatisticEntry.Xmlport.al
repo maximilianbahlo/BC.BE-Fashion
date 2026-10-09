@@ -56,7 +56,7 @@ xmlport 5138632 "BET FN Fashion Statistic Entry"
                 fieldelement(Season; "Fashion Statistic Entry".Season)
                 {
                 }
-                fieldelement(SeasonType; "Fashion Statistic Entry"."Season Type")
+                fieldelement(SeasonType; "Fashion Statistic Entry".SeasonType)
                 {
                 }
                 fieldelement(FDim1; "Fashion Statistic Entry".FDim1)

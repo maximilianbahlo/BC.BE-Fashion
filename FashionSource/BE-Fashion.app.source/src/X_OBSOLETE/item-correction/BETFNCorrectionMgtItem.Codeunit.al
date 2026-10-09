@@ -349,10 +349,13 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 PurchLine_LT.ModifyAll("BET FN FDim9", Item_LT."BET FN FDim9");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim10") then
                 PurchLine_LT.ModifyAll("BET FN FDim10", Item_LT."BET FN FDim10");
+#pragma warning disable AL0432
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then begin
                 PurchLine_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
+                PurchLine_LT.ModifyAll("BET FN SeasonType", Item_LT."BET FN SeasonType");
                 PurchLine_LT.ModifyAll("BET FN Season Type", Item_LT."BET FN Season Type");
             end;
+#pragma warning restore AL0432
             OnAfterCorrectPurchaseLine(CorrectionEntry_PT, PurchLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -410,10 +413,13 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 ItemJnlLine_LT.ModifyAll("BET FN FDim9", Item_LT."BET FN FDim9");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim10") then
                 ItemJnlLine_LT.ModifyAll("BET FN FDim10", Item_LT."BET FN FDim10");
+#pragma warning disable AL0432
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then begin
+                ItemJnlLine_LT.ModifyAll("BET FN SeasonType", Item_LT."BET FN SeasonType");
                 ItemJnlLine_LT.ModifyAll("BET FN Season Type", Item_LT."BET FN Season Type");
                 ItemJnlLine_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
             end;
+#pragma warning restore AL0432
             OnAfterCorrectItemJnlLine(CorrectionEntry_PT, ItemJnlLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1731,4 +1737,3 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     begin
     end;
 }
-

@@ -63,6 +63,40 @@ table 5138633 "BET FN Purchase Statistic Ent"
             Caption = 'Season Type';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 12 "SeasonType" of type Enum "BET FN Season Type".';
+
+            trigger OnValidate()
+            begin
+                case "Season Type" of
+                    "Season Type"::"Complete Year":
+                        SeasonType := SeasonType::"All Year";
+                    "Season Type"::Summer:
+                        SeasonType := SeasonType::Summer;
+                    "Season Type"::Winter:
+                        SeasonType := SeasonType::Winter;
+                end;
+            end;
+        }
+        field(12; SeasonType; Enum "BET FN Season Type")
+        {
+            Caption = 'Season Type';
+            InitValue = "All Year";
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case SeasonType of
+                    SeasonType::"All Year":
+                        "Season Type" := "Season Type"::"Complete Year";
+                    SeasonType::Summer:
+                        "Season Type" := "Season Type"::Summer;
+                    SeasonType::Winter:
+                        "Season Type" := "Season Type"::Winter;
+                end;
+#pragma warning restore AL0432
+            end;
         }
         field(10; "Location Group"; Code[10])
         {
@@ -178,11 +212,11 @@ table 5138633 "BET FN Purchase Statistic Ent"
         key(Key2; "Expected Receipt Date")
         {
         }
-        key(Key3; Season, "Location Code", Division, "Main Waregroup", "Item Category Code", Brand, "Expected Receipt Date")
+        key(Key3; Season, "Location Code", Division, "Main Waregroup", "Item Category Code", Brand, "Expected Receipt Date", SeasonType)
         {
             IncludedFields = "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)", "Net Outstanding Amount (LCY)";
         }
-        key(Key4; Division, "Main Waregroup", "Item Category Code", "Location Code", Brand, "Expected Receipt Date")
+        key(Key4; Division, "Main Waregroup", "Item Category Code", "Location Code", Brand, "Expected Receipt Date", SeasonType)
         {
             IncludedFields = "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)", "Net Outstanding Amount (LCY)";
         }

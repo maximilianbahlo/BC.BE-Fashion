@@ -14,7 +14,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             begin
                 BETFNShowAndEditableDim();
             end;
-
         }
 
         addafter("No.")

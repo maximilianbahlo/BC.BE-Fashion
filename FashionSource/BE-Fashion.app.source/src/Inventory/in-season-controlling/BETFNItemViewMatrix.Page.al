@@ -225,7 +225,7 @@ page 5232687 "BET FN Item View Matrix"
                         GOnAfterValidate(VarTypeGlobal::StartDate);
                     end;
                 }
-                field(SeasonTypeFilter; BETFNInSeasonCtrlgMtxGlobal."Season Type Filter")
+                field(SeasonTypeFilter; BETFNInSeasonCtrlgMtxGlobal.SeasonTypeFilter)
                 {
                     Caption = 'Saison Type';
 
@@ -371,10 +371,19 @@ page 5232687 "BET FN Item View Matrix"
                     Editable = false;
                     Visible = false;
                 }
-                field("Season Type"; Rec."Season Type")
+                field("Season Type Enum"; Rec.SeasonType)
                 {
                     Visible = false;
                 }
+#pragma warning disable AL0432
+                field("Season Type"; Rec."Season Type")
+                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '28.4';
+                    ObsoleteReason = 'Replaced by field Season Type Enum. Use Season Type Enum instead.';
+                }
+#pragma warning restore AL0432
                 field("From Date"; Rec."From Date")
                 {
                 }
@@ -585,6 +594,7 @@ page 5232687 "BET FN Item View Matrix"
             }
         }
     }
+
 
     actions
     {
@@ -1005,7 +1015,7 @@ page 5232687 "BET FN Item View Matrix"
     begin
         Rec."Compression Type" := BETFNInSeasonCtrlgMtxGlobal."Compression Type";
         Rec."Show Ignored Items" := BETFNInSeasonCtrlgMtxGlobal."Show Ignored Items";
-        Rec."Season Type Filter" := BETFNInSeasonCtrlgMtxGlobal."Season Type Filter";
+        Rec.SeasonTypeFilter := BETFNInSeasonCtrlgMtxGlobal.SeasonTypeFilter;
         Rec."Reduced Filter" := BETFNInSeasonCtrlgMtxGlobal."Reduced Filter";
         Rec."Only With Inventory" := BETFNInSeasonCtrlgMtxGlobal."Only With Inventory";
         Rec."Reduction Sum" := BETFNInSeasonCtrlgMtxGlobal."Reduction Sum";

@@ -9,5 +9,6 @@ permissionset 91005 "Item Corr. Test"
     Permissions = codeunit "Item Correction ITest" = X,
         codeunit "Item Correction Mgt UTest" = X,
         codeunit "Item Correction Scenario" = X,
-        codeunit "Item Correction Mgt Factory" = X;
+        codeunit "Item Correction Mgt Factory" = X,
+        codeunit "Item Correction Test Runner" = X;
 }

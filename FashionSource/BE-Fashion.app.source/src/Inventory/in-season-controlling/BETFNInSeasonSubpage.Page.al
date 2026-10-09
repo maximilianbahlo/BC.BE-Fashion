@@ -48,9 +48,18 @@ page 5232688 "BET FN In Season Subpage"
                 field("Season Code"; Rec."Season Code")
                 {
                 }
-                field("Season Type"; Rec."Season Type")
+                field("Season Type Enum"; Rec.SeasonType)
                 {
                 }
+#pragma warning disable AL0432
+                field("Season Type"; Rec."Season Type")
+                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '28.4';
+                    ObsoleteReason = 'Replaced by field Season Type Enum. Use Season Type Enum instead.';
+                }
+#pragma warning restore AL0432
                 field(Brand; Rec.Brand)
                 {
                 }

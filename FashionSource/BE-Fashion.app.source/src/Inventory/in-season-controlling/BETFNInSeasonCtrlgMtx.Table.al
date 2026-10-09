@@ -57,7 +57,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
                 Description := Item_GT.Description;
                 Brand := Item_GT."BET FN Brand";
                 NOS := Item_GT."BET FN NOS";
-                "Season Type" := Item_GT."BET FN Season Type";
+                Validate(SeasonType, Item_GT."BET FN SeasonType");
                 "Season Code" := Item_GT."BET FN Season";
                 Validate("Vendor No.", Item_GT."Vendor No.");
                 Validate("Item Category Code", Item_GT."Item Category Code");
@@ -439,7 +439,24 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             Editable = false;
             OptionCaption = 'Complete Year,Summer,Winter, ';
             OptionMembers = "Complete Year",Summer,Winter," ";
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 133 "SeasonType" of type Enum "BET FN Season Type".';
             ToolTip = 'Specifies the Season Type.';
+
+            trigger OnValidate()
+            begin
+                case "Season Type" of
+                    "Season Type"::"Complete Year":
+                        SeasonType := SeasonType::"All Year";
+                    "Season Type"::Summer:
+                        SeasonType := SeasonType::Summer;
+                    "Season Type"::Winter:
+                        SeasonType := SeasonType::Winter;
+                    "Season Type"::" ":
+                        SeasonType := SeasonType::" ";
+                end;
+            end;
         }
         field(103; "Season Code"; Code[10])
         {
@@ -617,6 +634,28 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             Editable = false;
             ToolTip = 'Specifies the Last Reduction Date.';
         }
+        field(133; SeasonType; Enum "BET FN Season Type")
+        {
+            Caption = 'Season Type';
+            Editable = false;
+            ToolTip = 'Specifies the Season Type.';
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case SeasonType of
+                    SeasonType::"All Year":
+                        "Season Type" := "Season Type"::"Complete Year";
+                    SeasonType::Summer:
+                        "Season Type" := "Season Type"::Summer;
+                    SeasonType::Winter:
+                        "Season Type" := "Season Type"::Winter;
+                    SeasonType::" ":
+                        "Season Type" := "Season Type"::" ";
+                end;
+#pragma warning restore AL0432
+            end;
+        }
         field(134; "Gross Sales Profit %"; Decimal)
         {
             Caption = 'Gross Sales Profit %';
@@ -675,6 +714,23 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             OptionCaption = ' ,All Year,Summer,Winter';
             OptionMembers = " ","All Year",Summer,Winter;
             ToolTip = 'Specifies the Season Type Filter.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 526 "SeasonTypeFilter" of type Enum "BET FN Season Type".';
+
+            trigger OnValidate()
+            begin
+                case "Season Type Filter" of
+                    "Season Type Filter"::" ":
+                        SeasonTypeFilter := SeasonTypeFilter::" ";
+                    "Season Type Filter"::"All Year":
+                        SeasonTypeFilter := SeasonTypeFilter::"All Year";
+                    "Season Type Filter"::Summer:
+                        SeasonTypeFilter := SeasonTypeFilter::Summer;
+                    "Season Type Filter"::Winter:
+                        SeasonTypeFilter := SeasonTypeFilter::Winter;
+                end;
+            end;
         }
         field(504; "Reduced Filter"; Option)
         {
@@ -822,6 +878,27 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             MinValue = 0;
             ToolTip = 'Specifies "Sales Rate to".';
         }
+        field(526; SeasonTypeFilter; Enum "BET FN Season Type")
+        {
+            Caption = 'Season Type Filter', Comment = 'DEU="Saisonartfilter"';
+            ToolTip = 'Specifies the Season Type Filter.';
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case SeasonTypeFilter of
+                    SeasonTypeFilter::" ":
+                        "Season Type Filter" := "Season Type Filter"::" ";
+                    SeasonTypeFilter::"All Year":
+                        "Season Type Filter" := "Season Type Filter"::"All Year";
+                    SeasonTypeFilter::Summer:
+                        "Season Type Filter" := "Season Type Filter"::Summer;
+                    SeasonTypeFilter::Winter:
+                        "Season Type Filter" := "Season Type Filter"::Winter;
+                end;
+#pragma warning restore AL0432
+            end;
+        }
     }
 
     keys
@@ -859,4 +936,3 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         SkipGetLastOrderNo_G := Set_P;
     end;
 }
-

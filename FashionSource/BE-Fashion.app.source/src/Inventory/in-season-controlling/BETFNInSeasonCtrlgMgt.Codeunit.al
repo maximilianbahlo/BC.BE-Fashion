@@ -503,10 +503,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         if VendorFilter_L <> '' then
             Item_LT.SetFilter("Vendor No.", VendorFilter_L);
 
-        if ControllingMatrix_PT."Season Type Filter" <> ControllingMatrix_PT."Season Type Filter"::" " then
-            Item_LT.SetRange("BET FN Season Type", ControllingMatrix_PT."Season Type Filter" - 1)
+        if ControllingMatrix_PT.SeasonTypeFilter = ControllingMatrix_PT.SeasonTypeFilter::" " then
+            Item_LT.SetRange("BET FN SeasonType")
         else
-            Item_LT.SetRange("BET FN Season Type");
+            Item_LT.SetRange("BET FN SeasonType", ControllingMatrix_PT.SeasonTypeFilter);
 
         Item_LT.SetFilter("Item Category Code", ItemCatFilter_L);
 
@@ -1404,7 +1404,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ControllingMatrix_PT.Init();
         ControllingMatrix_PT."Entry No." := NextLineNo_P;
         ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::Spaceline;
-        ControllingMatrix_PT."Season Type" := ControllingMatrix_PT."Season Type"::" ";
+        ControllingMatrix_PT.Validate(SeasonType, Enum::"BET FN Season Type"::" ");
         ControllingMatrix_PT.Insert();
     end;
 

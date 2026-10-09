@@ -26,6 +26,8 @@
     trigger OnInstallAppPerCompany()
     var
         BETFNRetentionPolicySetup: Codeunit "BET FN Reten. Pol. Setup";
+        SeasonUpgradeMgt: Codeunit "BET FN Season Upgrade Mgt";
+        UpgradeTag: Codeunit "Upgrade Tag";
     begin
         this.FirstInsertAllSetups(); // Add new setups here
         this.InsertScanCheckSourceTables();
@@ -33,6 +35,7 @@
         this.InsertCueSetup();
         this.SetupReports();
         this.SetAutoTestMode();
+        UpgradeTag.SetUpgradeTag(SeasonUpgradeMgt.GetSeasonTypeEnumUpgradeTag());
     end;
 
     procedure FirstInsertAllSetups()

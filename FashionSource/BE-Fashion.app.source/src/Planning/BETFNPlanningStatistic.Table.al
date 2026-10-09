@@ -181,6 +181,41 @@ table 5138652 "BET FN Planning Statistic"
             FieldClass = FlowFilter;
             OptionCaption = 'Complete year,Summer,Winter';
             OptionMembers = "Complete year",Summer,Winter;
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 18 "SeasonTypeFilterEnum" of type Enum "BET FN Season Type".';
+
+            trigger OnValidate()
+            begin
+                case SeasonTypeFilter of
+                    SeasonTypeFilter::"Complete year":
+                        SetRange(SeasonTypeFilterEnum, SeasonTypeFilterEnum::"All Year");
+                    SeasonTypeFilter::Summer:
+                        SetRange(SeasonTypeFilterEnum, SeasonTypeFilterEnum::Summer);
+                    SeasonTypeFilter::Winter:
+                        SetRange(SeasonTypeFilterEnum, SeasonTypeFilterEnum::Winter);
+                end;
+            end;
+        }
+        field(18; SeasonTypeFilterEnum; Enum "BET FN Season Type")
+        {
+            Caption = 'Season Type Filter', Comment = 'DEU="Saisonartfilter"';
+            FieldClass = FlowFilter;
+            InitValue = "All Year";
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case SeasonTypeFilterEnum of
+                    SeasonTypeFilterEnum::"All Year":
+                        SetRange(SeasonTypeFilter, SeasonTypeFilter::"Complete year");
+                    SeasonTypeFilterEnum::Summer:
+                        SetRange(SeasonTypeFilter, SeasonTypeFilter::Summer);
+                    SeasonTypeFilterEnum::Winter:
+                        SetRange(SeasonTypeFilter, SeasonTypeFilter::Winter);
+                end;
+#pragma warning restore AL0432
+            end;
         }
         field(23; DivisFilter; Code[10])
         {
@@ -1003,7 +1038,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FES Sale Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1039,7 +1074,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Sale Value (Cost)';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1075,7 +1110,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Sale Value';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1092,7 +1127,7 @@ table 5138652 "BET FN Planning Statistic"
                 Season = field(SeasonFilter),
                 "Vendor No." = field(VendorFilter),
                 "Item Category Code" = field(ItemCatFilter),
-                "Season Type" = field(PriceFilter),
+                "SeasonType" = field(SeasonTypeFilterEnum),
                 Division = field(DivisFilter),
                 "Main Waregroup" = field(MainWGFilter),
                 Brand = field(BrandFilter),
@@ -1111,8 +1146,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Item No." = field(ItemFilter),
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
-                "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "Country Code" = field(CountryFilter)));
             Caption = 'FSE Purchase Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1148,7 +1182,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Purchase Value (Cost)';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1184,7 +1218,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Purchase Value';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1220,7 +1254,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Inventory Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1256,7 +1290,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Inventory Value (Cost)';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1292,7 +1326,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Inventory Value';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1328,7 +1362,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE G.S.P. Reduction';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1364,7 +1398,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Gross Discount';
             Editable = false;
             FieldClass = FlowField;
@@ -1397,7 +1431,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Change in GS-Prices';
             Editable = false;
             FieldClass = FlowField;
@@ -1432,7 +1466,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Sale Value Net';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1467,7 +1501,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Discount Net';
             Editable = false;
             FieldClass = FlowField;
@@ -1497,7 +1531,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Adjmt. Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -1528,7 +1562,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Adjmt. Value (Cost)';
             Editable = false;
             FieldClass = FlowField;
@@ -1558,7 +1592,7 @@ table 5138652 "BET FN Planning Statistic"
                 "Location Group" = field(LocationGroupFilter),
                 "Price Range" = field(PriceRangeFilter),
                 "Country Code" = field(CountryFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'FSE Adjmt. Value';
             Editable = false;
             FieldClass = FlowField;
@@ -1660,7 +1694,7 @@ table 5138652 "BET FN Planning Statistic"
                 FDim10 = field(FDim10),
                 "Location Group" = field(LocationGroupFilter),
                 "Item No." = field(ItemFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'PSE Outstanding Qty.';
             Editable = false;
             FieldClass = FlowField;
@@ -1691,7 +1725,7 @@ table 5138652 "BET FN Planning Statistic"
                 FDim10 = field(FDim10),
                 "Location Group" = field(LocationGroupFilter),
                 "Item No." = field(ItemFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'PSE Outst. Gross Sal. Amt.';
             Editable = false;
             FieldClass = FlowField;
@@ -1722,7 +1756,7 @@ table 5138652 "BET FN Planning Statistic"
                 FDim10 = field(FDim10),
                 "Location Group" = field(LocationGroupFilter),
                 "Item No." = field(ItemFilter),
-                "Season Type" = field(SeasonTypeFilter)));
+                "SeasonType" = field(SeasonTypeFilterEnum)));
             Caption = 'PSE Outstanding Amount';
             Editable = false;
             FieldClass = FlowField;

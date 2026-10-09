@@ -9,6 +9,7 @@ codeunit 5241225 "Create Season"
     var
         BETFNSeasonGlobal: Record "BET FN Season";
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
+        UnsupportedSeasonTypeErr: Label 'Unsupported season type %1.', Comment = '%1 is the season type number that is not supported.';
 
     trigger OnRun()
     var
@@ -333,6 +334,9 @@ codeunit 5241225 "Create Season"
     end;
 
     local procedure CreateSeasons(var BETFNSeason: Record "BET FN Season"; SeasonCode: Code[10]; SeasonDescription: Text[30]; StartDate: Date; EndDate: Date; SeasonType: Integer; SeasonToCompare: Code[10])
+    var
+        ErrorInfo: ErrorInfo;
+        MappedSeasonType: Enum "BET FN Season Type";
     begin
         if not BETFNSeason.Get(SeasonCode) then begin
             BETFNSeason.Init();
@@ -340,7 +344,20 @@ codeunit 5241225 "Create Season"
             BETFNSeason.Validate(Description, SeasonDescription);
             BETFNSeason.Validate("Starting Date", StartDate);
             BETFNSeason.Validate("End Date", EndDate);
-            BETFNSeason.Validate("Season Type", SeasonType);
+            case SeasonType of
+                0:
+                    MappedSeasonType := Enum::"BET FN Season Type"::"All Year";
+                1:
+                    MappedSeasonType := Enum::"BET FN Season Type"::Summer;
+                2:
+                    MappedSeasonType := Enum::"BET FN Season Type"::Winter;
+                else begin
+                    ErrorInfo.Message := StrSubstNo(UnsupportedSeasonTypeErr, SeasonType);
+                    ErrorInfo.ErrorType := ErrorType::Internal;
+                    Error(ErrorInfo);
+                end;
+            end;
+            BETFNSeason.Validate("SeasonType", MappedSeasonType);
             BETFNSeason.Validate("Season To Compare", SeasonToCompare);
             BETFNSeason.Insert(true);
         end;

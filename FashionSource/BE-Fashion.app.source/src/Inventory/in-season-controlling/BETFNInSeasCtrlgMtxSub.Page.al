@@ -122,10 +122,19 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                         Editable = false;
                         Visible = false;
                     }
-                    field("Season Type"; Rec."Season Type")
+                    field("Season Type Enum"; Rec.SeasonType)
                     {
                         Visible = false;
                     }
+#pragma warning disable AL0432
+                    field("Season Type"; Rec."Season Type")
+                    {
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteTag = '28.4';
+                        ObsoleteReason = 'Replaced by field Season Type Enum. Use Season Type Enum instead.';
+                    }
+#pragma warning restore AL0432
                     field("Campaign No."; Rec."Campaign No.")
                     {
                         Visible = false;

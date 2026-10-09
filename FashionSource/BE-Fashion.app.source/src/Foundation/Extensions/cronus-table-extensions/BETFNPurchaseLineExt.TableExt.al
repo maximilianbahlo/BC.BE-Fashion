@@ -404,6 +404,42 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
             ToolTip = 'Specifies the Season Type.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '28.4';
+            ObsoleteReason = 'Replaced by field 5079258 "BET FN SeasonType" of type Enum "BET FN Season Type".';
+
+            trigger OnValidate()
+            begin
+                case "BET FN Season Type" of
+                    "BET FN Season Type"::"Complete Year":
+                        "BET FN SeasonType" := "BET FN SeasonType"::"All Year";
+                    "BET FN Season Type"::Summer:
+                        "BET FN SeasonType" := "BET FN SeasonType"::Summer;
+                    "BET FN Season Type"::Winter:
+                        "BET FN SeasonType" := "BET FN SeasonType"::Winter;
+                end;
+            end;
+        }
+        field(5079258; "BET FN SeasonType"; Enum "BET FN Season Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Season Type';
+            ToolTip = 'Specifies the Season Type.';
+            AllowInCustomizations = AsReadOnly;
+
+            trigger OnValidate()
+            begin
+#pragma warning disable AL0432
+                case "BET FN SeasonType" of
+                    "BET FN SeasonType"::"All Year":
+                        "BET FN Season Type" := "BET FN Season Type"::"Complete Year";
+                    "BET FN SeasonType"::Summer:
+                        "BET FN Season Type" := "BET FN Season Type"::Summer;
+                    "BET FN SeasonType"::Winter:
+                        "BET FN Season Type" := "BET FN Season Type"::Winter;
+                end;
+#pragma warning restore AL0432
+            end;
         }
         field(5079260; "BET FN Cancel Posting"; Boolean)
         {

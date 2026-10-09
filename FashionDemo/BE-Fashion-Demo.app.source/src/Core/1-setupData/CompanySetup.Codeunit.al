@@ -190,7 +190,7 @@ codeunit 5241197 "Company Setup"
         Season.SetCurrentKey("Starting Date");
         Season.SetRange("Starting Date", 0D, ReferenceDate);
         Season.SetFilter("End Date", '>=%1', ReferenceDate);
-        Season.SetFilter("Season Type", '<>%1', Season."Season Type"::"Complete Year");
+        Season.SetFilter("SeasonType", '<>%1', Season."SeasonType"::"All Year");
         Season.SetLoadFields("Code");
         if Season.FindLast() then begin
             SeasonCode := Season.Code;
@@ -200,7 +200,7 @@ codeunit 5241197 "Company Setup"
         Season.SetCurrentKey("Starting Date");
         Season.SetRange("Starting Date", 0D, ReferenceDate);
         Season.SetFilter("End Date", '>=%1', ReferenceDate);
-        Season.SetRange("Season Type", Season."Season Type"::"Complete Year");
+        Season.SetRange("SeasonType", Season."SeasonType"::"All Year");
         Season.SetLoadFields("Code");
         if Season.FindLast() then begin
             SeasonCode := Season.Code;

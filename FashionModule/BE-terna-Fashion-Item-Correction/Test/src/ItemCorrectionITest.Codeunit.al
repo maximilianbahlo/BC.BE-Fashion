@@ -337,4 +337,186 @@ codeunit 91003 "Item Correction ITest"
         ItemCorrectionEntry.SetRange("Change Field", ItemVariant.FieldNo("Description 2"));
         Assert.RecordIsNotEmpty(ItemCorrectionEntry);
     end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
+    procedure PurchaseLineSeasonTypeSynchronizesAndOnlyReportsActualChanges()
+    var
+        Item: Record Item;
+        PurchaseLine: Record "Purchase Line";
+        ChangedProbe: Codeunit "Item Correction Changed Probe";
+    begin
+        // [FEATURE] [item-correction] [season]
+        // [SCENARIO] A purchase line is synchronized, a stale legacy mirror is repaired, and a synchronized line is a no-op.
+        ItemCorrectionScenario.EnableItemCorrection();
+        PrepareItemWithAllYearSeasonType(Item);
+        ItemCorrectionScenario.CreatePurchaseLineForItem(PurchaseLine, Item."No.", '');
+        PurchaseLine.Validate("BET FN SeasonType", Enum::"BET FN Season Type"::Summer);
+        PurchaseLine.Modify(true);
+
+        BindSubscription(ChangedProbe);
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(PurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No."), 'Purchase Line could not be read after item correction.');
+        Assert.AreEqual(Enum::"BET FN Season Type"::"All Year", PurchaseLine."BET FN SeasonType", 'Purchase Line Season Type must be synchronized.');
+#pragma warning disable AL0432
+        Assert.AreEqual(PurchaseLine."BET FN Season Type"::"Complete Year", PurchaseLine."BET FN Season Type", 'Purchase Line legacy Season Type must be synchronized.');
+#pragma warning restore AL0432
+        Assert.IsTrue(ChangedProbe.GetPurchaseLineChanged(), 'Changing the season type must report Changed.');
+
+#pragma warning disable AL0432
+        PurchaseLine.Validate("BET FN Season Type", PurchaseLine."BET FN Season Type"::Summer);
+#pragma warning restore AL0432
+        PurchaseLine.Modify(false);
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(PurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No."), 'Purchase Line could not be read after item correction.');
+#pragma warning disable AL0432
+        Assert.AreEqual(PurchaseLine."BET FN Season Type"::"Complete Year", PurchaseLine."BET FN Season Type", 'A stale Purchase Line legacy Season Type must be repaired.');
+#pragma warning restore AL0432
+        Assert.IsTrue(ChangedProbe.GetPurchaseLineChanged(), 'Repairing a stale Purchase Line legacy mirror must report Changed.');
+
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(PurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No."), 'Purchase Line could not be read after item correction.');
+        Assert.IsFalse(ChangedProbe.GetPurchaseLineChanged(), 'A fully synchronized Purchase Line must be a no-op.');
+        UnbindSubscription(ChangedProbe);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
+    procedure ItemJournalLineSeasonTypeSynchronizesAndOnlyReportsActualChanges()
+    var
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        ChangedProbe: Codeunit "Item Correction Changed Probe";
+    begin
+        // [FEATURE] [item-correction] [season]
+        // [SCENARIO] An item journal line is synchronized, a stale legacy mirror is repaired, and a synchronized line is a no-op.
+        ItemCorrectionScenario.EnableItemCorrection();
+        PrepareItemWithAllYearSeasonType(Item);
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", '', '', 1);
+        ItemJournalLine.Validate("BET FN SeasonType", Enum::"BET FN Season Type"::Summer);
+        ItemJournalLine.Modify(true);
+
+        BindSubscription(ChangedProbe);
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(ItemJournalLine.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name", ItemJournalLine."Line No."), 'Item Journal Line could not be read after item correction.');
+        Assert.AreEqual(Enum::"BET FN Season Type"::"All Year", ItemJournalLine."BET FN SeasonType", 'Item Journal Line Season Type must be synchronized.');
+#pragma warning disable AL0432
+        Assert.AreEqual(ItemJournalLine."BET FN Season Type"::"Complete Year", ItemJournalLine."BET FN Season Type", 'Item Journal Line legacy Season Type must be synchronized.');
+#pragma warning restore AL0432
+        Assert.IsTrue(ChangedProbe.GetItemJournalLineChanged(), 'Changing the season type must report Changed.');
+
+#pragma warning disable AL0432
+        ItemJournalLine.Validate("BET FN Season Type", ItemJournalLine."BET FN Season Type"::Summer);
+#pragma warning restore AL0432
+        ItemJournalLine.Modify(false);
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(ItemJournalLine.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name", ItemJournalLine."Line No."), 'Item Journal Line could not be read after item correction.');
+#pragma warning disable AL0432
+        Assert.AreEqual(ItemJournalLine."BET FN Season Type"::"Complete Year", ItemJournalLine."BET FN Season Type", 'A stale Item Journal Line legacy Season Type must be repaired.');
+#pragma warning restore AL0432
+        Assert.IsTrue(ChangedProbe.GetItemJournalLineChanged(), 'Repairing a stale Item Journal Line legacy mirror must report Changed.');
+
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(ItemJournalLine.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name", ItemJournalLine."Line No."), 'Item Journal Line could not be read after item correction.');
+        Assert.IsFalse(ChangedProbe.GetItemJournalLineChanged(), 'A fully synchronized Item Journal Line must be a no-op.');
+        UnbindSubscription(ChangedProbe);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
+    procedure PurchaseLineWithBlankSourceSeasonTypeIsChanged()
+    var
+        Item: Record Item;
+        PurchaseLine: Record "Purchase Line";
+        ChangedProbe: Codeunit "Item Correction Changed Probe";
+    begin
+        // [FEATURE] [item-correction] [season]
+        // [SCENARIO] A Purchase Line copies a blank source Season Type while retaining its legacy mirror.
+        ItemCorrectionScenario.EnableItemCorrection();
+        PrepareItemWithBlankSeasonType(Item);
+        ItemCorrectionScenario.CreatePurchaseLineForItem(PurchaseLine, Item."No.", '');
+        PurchaseLine.Validate("BET FN SeasonType", Enum::"BET FN Season Type"::Summer);
+#pragma warning disable AL0432
+        PurchaseLine.Validate("BET FN Season Type", PurchaseLine."BET FN Season Type"::Winter);
+#pragma warning restore AL0432
+        PurchaseLine.Modify(false);
+
+        BindSubscription(ChangedProbe);
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(PurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No."), 'Purchase Line could not be read after item correction.');
+
+        Assert.AreEqual(Enum::"BET FN Season Type"::" ", PurchaseLine."BET FN SeasonType", 'A Purchase Line must copy a blank Season Type from the source.');
+#pragma warning disable AL0432
+        Assert.AreEqual(PurchaseLine."BET FN Season Type"::Winter, PurchaseLine."BET FN Season Type", 'A Purchase Line must retain its legacy Season Type when the source is blank.');
+#pragma warning restore AL0432
+        Assert.IsTrue(ChangedProbe.GetPurchaseLineChanged(), 'A Purchase Line with a blank source Season Type must report Changed as true.');
+        UnbindSubscription(ChangedProbe);
+    end;
+
+    [Test]
+    [TransactionModel(TransactionModel::AutoCommit)]
+    procedure ItemJournalLineWithBlankSourceSeasonTypeIsChanged()
+    var
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        ChangedProbe: Codeunit "Item Correction Changed Probe";
+    begin
+        // [FEATURE] [item-correction] [season]
+        // [SCENARIO] An Item Journal Line copies a blank source Season Type while retaining its legacy mirror.
+        ItemCorrectionScenario.EnableItemCorrection();
+        PrepareItemWithBlankSeasonType(Item);
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", '', '', 1);
+        ItemJournalLine.Validate("BET FN SeasonType", Enum::"BET FN Season Type"::Summer);
+#pragma warning disable AL0432
+        ItemJournalLine.Validate("BET FN Season Type", ItemJournalLine."BET FN Season Type"::Winter);
+#pragma warning restore AL0432
+        ItemJournalLine.Modify(false);
+
+        BindSubscription(ChangedProbe);
+        ChangedProbe.Clear();
+        CreateSeasonTypeCorrectionEntry(Item);
+        ItemCorrectionFacade.StartItemCorrection(Item."No.", false);
+        Assert.IsTrue(ItemJournalLine.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name", ItemJournalLine."Line No."), 'Item Journal Line could not be read after item correction.');
+
+        Assert.AreEqual(Enum::"BET FN Season Type"::" ", ItemJournalLine."BET FN SeasonType", 'An Item Journal Line must copy a blank Season Type from the source.');
+#pragma warning disable AL0432
+        Assert.AreEqual(ItemJournalLine."BET FN Season Type"::Winter, ItemJournalLine."BET FN Season Type", 'An Item Journal Line must retain its legacy Season Type when the source is blank.');
+#pragma warning restore AL0432
+        Assert.IsTrue(ChangedProbe.GetItemJournalLineChanged(), 'An Item Journal Line with a blank source Season Type must report Changed as true.');
+        UnbindSubscription(ChangedProbe);
+    end;
+
+    local procedure PrepareItemWithBlankSeasonType(var Item: Record Item)
+    begin
+        LibraryInventory.CreateItem(Item);
+        ItemCorrectionScenario.ClearOpenCorrectionEntries(Item."No.");
+    end;
+
+    local procedure PrepareItemWithAllYearSeasonType(var Item: Record Item)
+    begin
+        LibraryInventory.CreateItem(Item);
+        Item.Validate("BET FN SeasonType", Enum::"BET FN Season Type"::"All Year");
+        Item.Modify(true);
+        ItemCorrectionScenario.ClearOpenCorrectionEntries(Item."No.");
+    end;
+
+    local procedure CreateSeasonTypeCorrectionEntry(var Item: Record Item)
+    begin
+        ItemCorrectionFacade.CreateEntryLine(Item, Item.FieldNo("BET FN SeasonType"), '', '');
+    end;
+
 }

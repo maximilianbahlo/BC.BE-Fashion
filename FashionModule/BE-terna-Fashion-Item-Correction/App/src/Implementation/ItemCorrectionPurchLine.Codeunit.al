@@ -59,7 +59,10 @@ codeunit 5594268 "ItemCorrectionPurchLine" implements "Item Correction Document"
             ItemCorrectionMgt.ChangeDataPerFieldInTables(RecordRefTarget, PurchaseLine.FieldNo("BET FN FDim9"), RecordRefItem, Item.FieldNo("BET FN FDim9"), CorrectionEntryItem, Changed);
             ItemCorrectionMgt.ChangeDataPerFieldInTables(RecordRefTarget, PurchaseLine.FieldNo("BET FN FDim10"), RecordRefItem, Item.FieldNo("BET FN FDim10"), CorrectionEntryItem, Changed);
             ItemCorrectionMgt.ChangeDataPerFieldInTables(RecordRefTarget, PurchaseLine.FieldNo("BET FN Season"), RecordRefItem, Item.FieldNo("BET FN Season"), CorrectionEntryItem, Changed);
-            ItemCorrectionMgt.ChangeDataPerFieldInTables(RecordRefTarget, PurchaseLine.FieldNo("BET FN Season Type"), RecordRefItem, Item.FieldNo("BET FN Season Type"), CorrectionEntryItem, Changed);
+            ItemCorrectionMgt.ChangeDataPerFieldInTables(RecordRefTarget, PurchaseLine.FieldNo("BET FN SeasonType"), RecordRefItem, Item.FieldNo("BET FN SeasonType"), CorrectionEntryItem, Changed);
+#pragma warning disable AL0432
+            SynchronizeSeasonTypeLegacy(RecordRefTarget, RecordRefItem, CorrectionEntryItem, Item."BET FN SeasonType", PurchaseLine.FieldNo("BET FN SeasonType"), Item.FieldNo("BET FN SeasonType"), PurchaseLine.FieldNo("BET FN Season Type"), Item.FieldNo("BET FN Season Type"), Changed);
+#pragma warning restore AL0432
 
             if TempItemVariant.Get(Item."No.", PurchaseLine."Variant Code") then begin
                 RecordRefItemVariant.GetTable(TempItemVariant);
@@ -105,11 +108,24 @@ codeunit 5594268 "ItemCorrectionPurchLine" implements "Item Correction Document"
                        Format(Item.FieldNo("BET FN FDim9")) + '|' +
                        Format(Item.FieldNo("BET FN FDim10")) + '|' +
                        Format(Item.FieldNo("BET FN Season")) + '|' +
-                       Format(Item.FieldNo("BET FN Season Type"))
+                       Format(Item.FieldNo("BET FN SeasonType"))
                        ;
 
         VariantSource := Item;
         EventBridge.OnBuildFieldFilter(FieldFilter, VariantSource);
+    end;
+
+    local procedure SynchronizeSeasonTypeLegacy(var RecordRefTarget: RecordRef; var RecordRefItem: RecordRef; var CorrectionEntryItem: Record "Item Correction Entry"; SourceSeasonType: Enum "BET FN Season Type"; TargetFieldNo: Integer; ItemFieldNo: Integer; TargetLegacyFieldNo: Integer; ItemLegacyFieldNo: Integer; var Changed: Boolean)
+    begin
+        if CorrectionEntryItem.IsEmpty() or (SourceSeasonType = Enum::"BET FN Season Type"::" ") then
+            exit;
+
+        if (RecordRefTarget.Field(TargetFieldNo).Value() <> RecordRefItem.Field(ItemFieldNo).Value()) or
+           (RecordRefTarget.Field(TargetLegacyFieldNo).Value() <> RecordRefItem.Field(ItemLegacyFieldNo).Value())
+        then begin
+            RecordRefTarget.Field(TargetFieldNo).Validate(RecordRefItem.Field(ItemFieldNo).Value());
+            Changed := true;
+        end;
     end;
 
     local procedure GetVariantsForDescriptionChange(var CorrectionEntryItem: Record "Item Correction Entry"; Item: Record Item; var TempItemVariant: Record "Item Variant")
@@ -139,6 +155,5 @@ codeunit 5594268 "ItemCorrectionPurchLine" implements "Item Correction Document"
         exit(PurchaseLine.FindSet(false));
     end;
 }
-
 
 
