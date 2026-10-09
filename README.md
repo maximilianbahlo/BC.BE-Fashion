@@ -78,3 +78,19 @@ flowchart TB
 ```
 
 In short: `FashionSource` is the base layer; changes there cascade to demo and module apps. PR builds are faster, but they are not limited to only the directly changed app because dependent apps are included. Full CI/CD is more conservative and is the authoritative check for releases, artifacts, and deployments. Shared analyzer rules belong in the root ruleset; project-specific changes belong in the matching `Fashion*/.rulesets` folder.
+
+### NuGet Dependency Compatibility
+
+The three projects' `.AL-Go/InstallMissingDependencies.ps1` overrides select direct dependencies from the required minimum version up to, but excluding, the next major version. They use BcContainerHelper's `LatestMatching` selection for direct and transitive dependencies. Compiler-folder builds forward AL-Go's installed apps, platform version, and country so packages requiring a newer Business Central platform/application are rejected.
+
+Transitive dependencies retain the ranges declared in their NuGet metadata; the direct dependency's upper bound is not inherited. Compatibility filtering therefore requires packages to declare accurate platform/application requirements. A missing compatible direct package fails the build explicitly.
+
+Run the offline regression check with BcContainerHelper installed:
+
+```powershell
+.\scripts\Tests\Test-InstallMissingDependencies.ps1
+```
+
+The check uses the installed BcContainerHelper resolver with synthetic packages and no network access. It covers all three overrides, rejects transitive Core 29 on BC 28, checks minimum versions and dependency artifact copying, and exercises container parameter forwarding without Docker.
+
+See [PowerShell Regression Tests](scripts/Tests/README.md) for prerequisites and detailed coverage.
