@@ -90,10 +90,8 @@ table 5079407 "BET FN Advice Line"
         field(7; "EAN-Code"; Code[20])
         {
             Caption = 'Barcode';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by "BET FN GTIN Code", switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

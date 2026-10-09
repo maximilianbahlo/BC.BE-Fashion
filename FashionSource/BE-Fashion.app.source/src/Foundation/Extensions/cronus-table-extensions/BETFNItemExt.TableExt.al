@@ -791,19 +791,16 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             FieldClass = FlowField;
         }
         #endregion [fashion-documents]
-
         field(5138671; "BET FN Workflow"; Boolean)
         {
             CalcFormula = exist("BET FN Model Procedure Line" where("Item No." = field("No.")));
             Caption = 'Process Chain';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37157. Pending - Substitute with "BET FN Process Chain"';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37157. Removed - Substitute with "BET FN Process Chain"';
             ObsoleteTag = '26.0';
         }
-
-
         field(5138672; "BET FN Properties"; Boolean)
         {
             CalcFormula = exist("BET FN Model Property" where("Item No." = field("No.")));

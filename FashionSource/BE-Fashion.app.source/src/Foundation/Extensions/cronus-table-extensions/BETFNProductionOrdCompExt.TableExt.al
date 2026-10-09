@@ -99,19 +99,9 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                ProdOrderComponentFunction_LC: Codeunit "BET FN Prod Ord Comp Func";
-            begin
-                if "BET FN EAN Code" <> '' then
-#pragma warning disable AL0432
-                    ProdOrderComponentFunction_LC.GetEANValues_FN("BET FN EAN Code", Rec);
-#pragma warning restore AL0432
-            end;
         }
 
         field(5079221; "BET FN GTIN Code"; Code[50])

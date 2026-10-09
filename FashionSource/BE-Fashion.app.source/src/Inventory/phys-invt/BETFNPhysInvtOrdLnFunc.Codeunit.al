@@ -49,29 +49,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
-    procedure GetEANValues_FN(EAN_P: Code[20]; var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-        ItemVariant_LT: Record "Item Variant";
-    begin
-        if EAN_P <> '' then begin
-            EAN_LT.Get(EAN_P);
-            PhysInvOrderLine_PT."Item No." := EAN_LT."Item No.";
-            PhysInvOrderLine_PT.Validate(PhysInvOrderLine_PT."Item No.");
-            PhysInvOrderLine_PT."BET FN Ident Nos Type Enum" := PhysInvOrderLine_PT."BET FN Ident Nos Type Enum"::GTIN;
-            PhysInvOrderLine_PT."BET FN EAN Code" := EAN_P;
-            ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
-            PhysInvOrderLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-            PhysInvOrderLine_PT."BET FN Size Run" := EAN_LT."Size Run";
-            PhysInvOrderLine_PT.Validate(PhysInvOrderLine_PT."BET FN Size", EAN_LT.Size);
-
-            PhysInvOrderLine_PT.Validate("BET FN Size");
-        end;
-    end;
-
     procedure GetGTINValues(GTIN: Code[50]; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         ItemReference: Record "Item Reference";
@@ -102,20 +79,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         else
             PhysInvtOrderLine_PT."BET FN Cost Amount" := (PhysInvtOrderLine_PT."Unit Cost" * PhysInvtOrderLine_PT."Pos. Qty. (Base)") -
                              (PhysInvtOrderLine_PT."Unit Cost" * PhysInvtOrderLine_PT."Neg. Qty. (Base)");
-    end;
-
-
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    procedure GetEAN_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"): Boolean
-    var
-#pragma warning disable AL0432
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        if (PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum" <> PhysInvtOrderLine_PT."BET FN Ident Nos Type Enum"::Default) and (PhysInvtOrderLine_PT."Variant Code" = '') then
-            exit;
-        if EAN_LT.GetEAN_FN(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", EAN_LT) then
-            PhysInvtOrderLine_PT."BET FN EAN Code" := EAN_LT.Code
     end;
 
     procedure GetGTIN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"): Boolean

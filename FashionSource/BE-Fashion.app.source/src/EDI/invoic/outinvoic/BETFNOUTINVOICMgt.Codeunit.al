@@ -2171,23 +2171,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             exit(0);
     end;
 
-    [Obsolete('#38215 Pending removal - Use ResetForNewExport in BET FN EDI OUT EDI Message Mgt. instead. (will be removed on version 29.0)', '26.0')]
-    procedure ReExportToFile(var BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header")
-    var
-        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
-    begin
-        BETFNOUTINVOICHeader."File created" := false;
-        BETFNOUTINVOICHeader."File Creation Date" := 0D;
-        BETFNOUTINVOICHeader."File Creation Time" := 0T;
-        BETFNOUTINVOICHeader."File Name" := '';
-        BETFNOUTINVOICHeader.Modify();
-
-        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
-        BETFNEDIExportHandler.Get(BETFNOUTINVOICHeader."Export Entry No.");
-        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
-        BETFNEDIExportHandler.Modify();
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckEDIInfoOnSlsInvHeaderExtension(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; SalesInvoiceHeader: Record "Sales Invoice Header"; BETFNEDIMgt: Codeunit "BET FN EDI Mgt")
     begin

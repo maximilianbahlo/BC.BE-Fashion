@@ -741,20 +741,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
             }
-            action("BET FN EAN")
-            {
-                ApplicationArea = All;
-                Caption = 'EAN';
-                ToolTip = 'EAN';
-                Image = BarCode;
-                RunObject = page "BET FN EAN List";
-                RunPageLink = "Item No." = field("No.");
-                RunPageView = sorting("Item No.");
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#35558: replaced by BET FN GTIN, switch to the noew action immediately';
-                ObsoleteTag = '26.3';
-            }
             action("BET FN GTIN")
             {
                 ApplicationArea = All;

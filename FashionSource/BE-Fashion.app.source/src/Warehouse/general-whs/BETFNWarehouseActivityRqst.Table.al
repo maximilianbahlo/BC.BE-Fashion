@@ -13,9 +13,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-#pragma warning disable AL0432
-        tabledata "BET FN EAN" = r,
-#pragma warning restore AL0432
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata "BET FN Sizes Assigned" = r,
         tabledata "BET FN Warehouse Activity Rqst" = rm,
@@ -416,37 +413,10 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(5232655; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
             ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                EAN_LT: Record "BET FN EAN";
-                WarehouseActivityRequestBuffer_LT: Record "BET FN Warehouse Activity Rqst";
-                ItemVariant_LT: Record "Item Variant";
-                FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-            begin
-                if ("EAN-Code" <> '') and ("EAN-Code" <> xRec."EAN-Code") then begin
-#pragma warning disable AL0432                    
-                    FashionCheckMgt_LC.CheckEANCode("EAN-Code", true);
-#pragma warning restore AL0432
-                    EAN_LT.Get("EAN-Code");
-                    case EAN_LT."EAN Type" of
-                        EAN_LT."EAN Type"::"Item Variant":
-                            begin
-                                ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
-                                WarehouseActivityRequestBuffer_LT := Rec;
-                                Validate("Item No.", EAN_LT."Item No.");
-                                Validate("Variant Code", EAN_LT."Variant Code");
-                                "EAN-Code" := WarehouseActivityRequestBuffer_LT."EAN-Code";
-                            end;
-                    end;
-                end;
-            end;
         }
         field(5232661; "GTIN Code"; Code[50])
         {
@@ -736,14 +706,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         Clear(ModelCard_LP);
         ModelCard_LP.SetTableView(Item_LT);
         ModelCard_LP.RunModal();
-    end;
-
-    [Obsolete('#38558: replaced by GetGTIN, switch to the new procedure immediately.', '26.3')]
-#pragma warning disable AL0432
-    procedure GetEAN_FN(var EAN_PT: Record "BET FN EAN"; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
-#pragma warning restore AL0432    
-    begin
-        exit(EAN_PT.GetEAN_FN(ItemNo_P, VariantCode_P, EAN_PT));
     end;
 
     procedure GetGTIN(var ItemReference: Record "Item Reference"; ItemNo: Code[20]; VariantCode: Code[10]): Boolean

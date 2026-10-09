@@ -258,52 +258,15 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
             TableRelation = if (Type = const(Item),
-                                "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
+            "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
             else
             if (Type = const(Item),
-                                         "No." = filter(= '')) "BET FN EAN".Code;
+            "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                BETFNEAN: Record "BET FN EAN";
-                PurchaseLine: Record "Purchase Line";
-                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
-                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-            begin
-                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
-                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN EAN Code"));
-
-                TestField(Type, Type::Item);
-                if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-#pragma warning disable AL0432                    
-                    BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
-#pragma warning restore AL0432
-#pragma warning disable LC0068
-                    BETFNEAN.Get("BET FN EAN Code");
-#pragma warning restore LC0068
-                    case BETFNEAN."EAN Type" of
-                        BETFNEAN."EAN Type"::"Item Variant":
-                            begin
-                                PurchaseLine := Rec;
-                                Validate("No.", BETFNEAN."Item No.");
-                                Validate("Variant Code", BETFNEAN."Variant Code");
-                                UpdateDirectUnitCost(FieldNo("BET FN EAN Code"));
-                                "BET FN EAN Code" := PurchaseLine."BET FN EAN Code";
-
-                            end;
-                        BETFNEAN."EAN Type"::Lot:
-                            begin
-                                Validate("No.", BETFNEAN."Item No.");
-                                Validate("BET FN Lot Code", BETFNEAN."Lot Code");
-                            end;
-                    end;
-                end;
-            end;
         }
         field(5079222; "BET FN GTIN Code"; Code[50])
         {
@@ -1395,12 +1358,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
     keys
     {
-        key("BET FN Key1"; "BET FN Colour", "BET FN Size Run", "BET FN Size", "BET FN EAN Code")
-        {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#38558: replaced by "BET FN Key39". Switch to the new key immediately.';
-            ObsoleteTag = '26.3';
-        }
         key("BET FN Key2"; "Document No.", "Line No.", "Document Type")
         {
             MaintainSiftIndex = false;
@@ -1431,7 +1388,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key8"; "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.", Type, "Document Type", "Document No.", "Line No.")
 #pragma warning restore AL0885, AL0836
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Pending - Key8 has fields from diffrent apps - not allowed.';
             ObsoleteTag = '26.0';
         }
@@ -1470,12 +1427,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
         key("BET FN Key27"; "Document Type", Type, "Expected Receipt Date", "Document No.", "Line No.")
         {
-        }
-        key("BET FN Key28"; "BET FN EAN Code")
-        {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#38558: replaced by "BET FN Key40". Switch to the new key immediately.';
-            ObsoleteTag = '26.3';
         }
 
         key("BET FN Key30"; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")

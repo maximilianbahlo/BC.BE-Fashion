@@ -125,9 +125,7 @@ table 5079428 "BET FN Std Unit Cost"
             CalledByFieldNo_P in [FieldNo("Variant Code")]:
                 if "Variant Code" <> '' then begin
                     ItemVariant_LT.Get("Item No.", "Variant Code");
-#pragma warning disable AL0432
-                    ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
-#pragma warning restore AL0432
+                    ItemVariant_LT.TestField("Purchasing Blocked", false);
                     "Size Run Code" := ItemVariant_LT."BET FN Size Run";
                     "Size Code" := ItemVariant_LT."BET FN Size";
                     "Colour Code" := CopyStr(ItemVariant_LT."BET FN Colour", 1, MaxStrLen("Colour Code"));
@@ -146,10 +144,7 @@ table 5079428 "BET FN Std Unit Cost"
                     CheckItemVariantExists(ItemVariant_LT, "Item No.", CopyStr("Size Run Code", 1, 10), CopyStr("Size Code", 1, 10), "Colour Code", true);
 
                     if ItemVariant_LT.Code <> "Variant Code" then
-#pragma warning disable AL0432
-                        ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
-#pragma warning restore AL0432
-
+                        ItemVariant_LT.TestField("Purchasing Blocked", false);
                     Validate("Variant Code", ItemVariant_LT.Code);
                 end else
                     if "Variant Code" <> '' then

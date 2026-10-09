@@ -35,27 +35,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         InsertStatisticRecords(Rec);
     end;
 
-    [Obsolete('#38558: replaced by CreateNewGTIN, switch to the new function immediately.', '26.3')]
-    procedure CreateNewEAN(LastEAN_P: Code[12]): Code[13]
-    var
-        PZ_L: Code[1];
-        EANString_L: Code[13];
-        IsHandled: Boolean;
-    begin
-#pragma warning disable AL0432        
-        OnBeforeCreateNewEAN(LastEAN_P, EANString_L, IsHandled);
-#pragma warning restore AL0432
-
-        if IsHandled then
-            exit(EANString_L);
-
-        EANString_L := LastEAN_P;
-        while StrLen(EANString_L) < 12 do EANString_L := CopyStr('0' + EANString_L, 1, 13);
-        PZ_L := Format(StrCheckSum(CopyStr(EANString_L, 1, 12), '131313131313'));
-        EANString_L := CopyStr(EANString_L + PZ_L, 1, 13);
-        exit(EANString_L);
-    end;
-
     procedure CreateNewGTIN(LastGTIN_P: Code[12]): Code[13]
     var
         PZ_L: Code[1];
@@ -130,85 +109,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         OnBeforeInsertNewVariant(ItemVariant, Item);
         ItemVariant.Insert(true);
         OnAfterInsertNewVariant(ItemVariant, Item);
-    end;
-
-    [Obsolete('#38558: replaced by InsertGTINRecord, switch to the new function immediately.', '26.3')]
-    procedure InsertEANRecord(ItemJournalLine_PT: Record "Item Journal Line")
-    var
-#pragma warning disable AL0432    
-        EAN2_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-        FashSetup_LT: Record "BET FN Fashion Setup";
-        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-        ItemCat_LT: Record "Item Category";
-        Vendor_LT: Record Vendor;
-    begin
-        if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Purchase) or
-          (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::"Positive Adjmt.")
-        then begin
-            FashSetup_LT.Get();
-            if FashSetup_LT."Create EAN card automaticly" then
-                if ItemJournalLine_PT."BET FN EAN Code" <> '' then
-                    if not EAN2_LT.Get(ItemJournalLine_PT."BET FN EAN Code") then begin
-                        ItemJournalLine_PT.TestField("Item No.");
-                        ItemJournalLine_PT.TestField("Item Category Code");
-                        ItemCat_LT.Get(ItemJournalLine_PT."Item Category Code");
-                        ItemJournalLine_PT.TestField("Inventory Posting Group");
-                        ItemJournalLine_PT.TestField("Unit Cost");
-                        ItemJournalLine_PT.TestField("BET FN Gross Sales Price LCY");
-                        ItemJournalLine_PT.TestField("BET FN Label Price LCY");
-                        if ItemJournalLine_PT."BET FN Identification Nos Type" <> ItemJournalLine_PT."BET FN Identification Nos Type"::Default then begin
-                            ItemJournalLine_PT.TestField("Variant Code");
-                            ItemJournalLine_PT.TestField("BET FN Colour");
-                            ItemJournalLine_PT.TestField("BET FN Season");
-                            ItemJournalLine_PT.TestField("BET FN Size Run");
-                            ItemJournalLine_PT.TestField("BET FN Size");
-                        end;
-                        EAN2_LT.Init();
-                        EAN2_LT.Code := ItemJournalLine_PT."BET FN EAN Code";
-                        EAN2_LT."Item No." := ItemJournalLine_PT."Item No.";
-                        EAN2_LT."Variant Code" := ItemJournalLine_PT."Variant Code";
-                        EAN2_LT."Unit of Measure Code" := ItemJournalLine_PT."Unit of Measure Code";
-                        EAN2_LT."Label Type" := ItemJournalLine_PT."BET FN Label Type";
-                        EAN2_LT."Item Category Code" := ItemJournalLine_PT."Item Category Code";
-                        EAN2_LT."Size Run" := ItemJournalLine_PT."BET FN Size Run";
-                        EAN2_LT.Size := ItemJournalLine_PT."BET FN Size";
-                        EAN2_LT."Colour Code" := ItemJournalLine_PT."BET FN Colour";
-                        EAN2_LT."Statistic Colour Code" := ItemJournalLine_PT."BET FN Statistic Colour Code";
-                        if Vendor_LT.Get(ItemJournalLine_PT."BET FN Vendor No") and Vendor_LT."BET FN Use Vendor Colours" then begin
-                            VendorColoursAssigned_LT.Reset();
-                            VendorColoursAssigned_LT.SetRange("Item No.", ItemJournalLine_PT."Item No.");
-                            VendorColoursAssigned_LT.SetRange("Colour Code", ItemJournalLine_PT."BET FN Colour");
-                            VendorColoursAssigned_LT.SetRange("Vendor No.", ItemJournalLine_PT."BET FN Vendor No");
-                            if VendorColoursAssigned_LT.FindFirst() then begin
-                                EAN2_LT."Vendor Colour" := VendorColoursAssigned_LT."Vendor Colour Code";
-                                EAN2_LT."Vendor Colour Desription" := VendorColoursAssigned_LT."Vendor Colour Description";
-                            end;
-                        end;
-                        EAN2_LT.Season := ItemJournalLine_PT."BET FN Season";
-                        EAN2_LT.Description := ItemJournalLine_PT.Description;
-                        EAN2_LT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
-                        EAN2_LT."Vendor No." := ItemJournalLine_PT."Source No.";
-                        EAN2_LT."Document No." := ItemJournalLine_PT."Document No.";
-                        EAN2_LT."Posting Date" := ItemJournalLine_PT."Posting Date";
-                        EAN2_LT.Brand := ItemJournalLine_PT."BET FN Brand";
-                        EAN2_LT.FDim1 := ItemJournalLine_PT."BET FN FDim1";
-                        EAN2_LT.FDim2 := ItemJournalLine_PT."BET FN FDim2";
-                        EAN2_LT.FDim3 := ItemJournalLine_PT."BET FN FDim3";
-                        EAN2_LT.FDim4 := ItemJournalLine_PT."BET FN FDim4";
-                        EAN2_LT.FDim5 := ItemJournalLine_PT."BET FN FDim5";
-                        EAN2_LT.FDim6 := ItemJournalLine_PT."BET FN FDim6";
-                        EAN2_LT.FDim7 := ItemJournalLine_PT."BET FN FDim7";
-                        EAN2_LT.FDim8 := ItemJournalLine_PT."BET FN FDim8";
-                        EAN2_LT.FDim9 := ItemJournalLine_PT."BET FN FDim9";
-                        EAN2_LT.FDim10 := ItemJournalLine_PT."BET FN FDim10";
-                        EAN2_LT."Manual EAN-Code" := true;
-#pragma warning disable AL0432                        
-                        OnBeforeInsertEANRecord(EAN2_LT, ItemJournalLine_PT);
-#pragma warning restore AL0432
-                        EAN2_LT.Insert();
-                    end;
-        end;
     end;
 
     procedure InsertGTINRecord(ItemJournalLine: Record "Item Journal Line")
@@ -680,22 +580,8 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     begin
     end;
 
-    [Obsolete('#38558: replaced by OnBeforeInsertGTINRecord, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(true, false)]
-#pragma warning disable AL0432
-    local procedure OnBeforeInsertEANRecord(EAN_PT: Record "BET FN EAN"; ItemJournalLine_PT: Record "Item Journal Line")
-    begin
-    end;
-#pragma warning restore AL0432
-
     [IntegrationEvent(true, false)]
     local procedure OnBeforeInsertGTINRecord(var ItemReference: Record "Item Reference"; ItemJournalLine_PT: Record "Item Journal Line")
-    begin
-    end;
-
-    [Obsolete('#38558: replaced by OnBeforeCreateNewGTIN, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateNewEAN(LastEAN: Code[12]; var EANString: Code[13]; var IsHandled: Boolean)
     begin
     end;
 

@@ -103,17 +103,6 @@ page 5232603 "BET FN Logistician Role Center"
                     RunObject = page "BET FN Whole Sale Availability";
                     ToolTip = 'Wholesale Availibility';
                 }
-                action("Sales Order Statistic")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Order Statistic';
-                    Image = Statistics;
-                    RunObject = page "BET FN Sales Order Stats Fltr";
-                    ToolTip = 'Sales Order Statistic';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#39647 Pending removal - whole functionality obsolete(will be removed in Version 29)';
-                    ObsoleteTag = '26.5';
-                }
                 action("Sales Orders to Ship")
                 {
                     ApplicationArea = All;

@@ -93,8 +93,6 @@ page 5407760 "BET FN EDI Participant FactBox"
     }
 
     trigger OnAfterGetRecord()
-    var
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
         Clear(UnmappedItemCategory_G);
         Clear(UnmappedSizes_G);
@@ -104,11 +102,6 @@ page 5407760 "BET FN EDI Participant FactBox"
 
         if Rec."SourceType" = Rec."SourceType"::Vendor then
             CalcValues();
-
-        this.EDIFieldsVisibility := false;
-
-        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-            this.EDIFieldsVisibility := true;
     end;
 
     var
@@ -123,29 +116,16 @@ page 5407760 "BET FN EDI Participant FactBox"
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-#pragma warning disable AL0432
-        EDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
-#pragma warning restore AL0432
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
-        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() = true then begin
-            EDIItemCategoryConversion_LT.Reset();
-            EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
-            EDIItemCategoryConversion_LT.SetFilter("Item Category Code", '%1', '');
-            if not EDIItemCategoryConversion_LT.IsEmpty() then
-                UnmappedItemCategory_G := EDIItemCategoryConversion_LT.Count();
-        end else begin
-            EDIItemCategoryConversion.Reset();
-            EDIItemCategoryConversion.SetRange("Vendor No. internal", Rec."Source No.");
-            EDIItemCategoryConversion.SetFilter("Item Category Code", '%1', '');
-#pragma warning disable LC0068
-            if not EDIItemCategoryConversion.IsEmpty() then
-#pragma warning restore LC0068
-                UnmappedItemCategory_G := EDIItemCategoryConversion.Count();
-        end;
+        EDIItemCategoryConversion_LT.Reset();
+        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
+        EDIItemCategoryConversion_LT.SetFilter("Item Category Code", '%1', '');
+        if not EDIItemCategoryConversion_LT.IsEmpty() then
+            UnmappedItemCategory_G := EDIItemCategoryConversion_LT.Count();
+
 
         EDISizeConversion_LT.Reset();
         EDISizeConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");

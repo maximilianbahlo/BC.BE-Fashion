@@ -206,52 +206,6 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         Page.Run(Page::"BET FN Mobile Item Info", TempBETFNMobileItemInfo);
     end;
 
-    /// <summary>
-    /// ShowItemSizesAndInventory.
-    /// </summary>
-    /// <param name="BETFNMobileItemInfo">Record "BET FN Mobile Item Info".</param>
-    [Obsolete('#38558: is not used and will be removed', '26.3')]
-    procedure ShowItemSizesAndInventory(BETFNMobileItemInfo: Record "BET FN Mobile Item Info")
-    var
-#pragma warning disable AL0432    
-        BETFNEAN: Record "BET FN EAN";
-#pragma warning restore AL0432
-        TempBETFNMobileItemSizes: Record "BET FN Mobile Item Sizes" temporary;
-        ItemVariant: Record "Item Variant";
-        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
-        BETFNMobileSizeInfo: Page "BET FN Mobile Size Info";
-        Counter: Integer;
-    begin
-        ItemVariant.Reset();
-        ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Sequence", "BET FN Sequence Size");
-        ItemVariant.SetRange("Item No.", BETFNMobileItemInfo."Item No.");
-        ItemVariant.SetRange("BET FN Colour", BETFNMobileItemInfo."Colour Code");
-        if ItemVariant.FindSet() then begin
-            Counter := 1;
-            repeat
-                TempBETFNMobileItemSizes.Init();
-                TempBETFNMobileItemSizes."Entry No." := Counter;
-                Counter := Counter + 1;
-                TempBETFNMobileItemSizes."Size Run Code" := ItemVariant."BET FN Size Run";
-                TempBETFNMobileItemSizes."Size Code" := ItemVariant."BET FN Size";
-                TempBETFNMobileItemSizes."Unit price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, BETFNMobileItemInfo."Item No.", ItemVariant."Code", BETFNMobileItemInfo."Location Code", '', WorkDate());
-                TempBETFNMobileItemSizes.Inventory := GetInventory(BETFNMobileItemInfo, ItemVariant);
-                TempBETFNMobileItemSizes."Variant Code" := ItemVariant.Code;
-                TempBETFNMobileItemSizes.Insert();
-            until ItemVariant.Next() = 0;
-        end;
-
-        BETFNMobileSizeInfo.LookupMode(true);
-        BETFNMobileSizeInfo.SetTemporaryRecord(TempBETFNMobileItemSizes);
-        if BETFNMobileSizeInfo.RunModal() = Action::LookupOK then begin
-            BETFNMobileSizeInfo.GetRecord(TempBETFNMobileItemSizes);
-            ItemVariant.Get(BETFNMobileItemInfo."Item No.", TempBETFNMobileItemSizes."Variant Code");
-            BETFNEAN.SetRange("Variant Code", ItemVariant.Code);
-            BETFNEAN.SetRange(Size, ItemVariant."BET FN Size");
-            ModelInsert(ItemVariant, BETFNMobileItemInfo."Location Code", BETFNEAN.Code);
-        end;
-    end;
-
     local procedure GetInventory(var BETFNMobileItemInfo: Record "BET FN Mobile Item Info"; var ItemVariant: Record "Item Variant"): Decimal
     var
         ValueEntry: Record "Value Entry";

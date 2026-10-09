@@ -34,21 +34,13 @@ page 5138642 "BET FN Planning Document D Ref"
                     Editable = false;
                 }
 #pragma warning disable AL0432
-                field(Weight; Rec.Weight)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
-                    ObsoleteTag = '26.0';
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
-                }
-#pragma warning restore AL0432
-#pragma warning disable AL0432
                 field(Percentage; Rec.Percentage)
                 {
                     Editable = false;
+                    Visible = false; 
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#50696 Pending removal - Field should alreay be removed. (will be removed in 30.0)';
+                    ObsoleteTag = '28.5';
 
                     trigger OnValidate()
                     begin

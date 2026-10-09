@@ -446,53 +446,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
             Error(EANDoesNotExistInWHSShipmentErr, IdentificationCard_PT."No.", PackageHeader_PT."No.");
     end;
 
-    [Obsolete('38558: replaced by CreatePackageLineGTIN with Item Reference parameter, switch to the new procedure immediately', '26.3')]
-#pragma warning disable AL0432    
-    procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; EAN_PT: Record "BET FN EAN"; Quantity_P: Decimal)
-#pragma warning restore AL0432
-    var
-        PackageLine_LT: Record "BET FN Package Line";
-        WhsShipHeader_LT: Record "Warehouse Shipment Header";
-        NextLineNo_L: Integer;
-    begin
-        WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
-        PackageLine_LT.Reset();
-        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        PackageLine_LT.ReadIsolation := PackageLine_LT.ReadIsolation::UpdLock;
-
-        if PackageLine_LT.FindLast() then
-            NextLineNo_L := PackageLine_LT."Line No.";
-
-        PackageLine_LT.Init();
-        PackageLine_LT."Document No." := PackageHeader_PT."No.";
-        PackageLine_LT."Line No." := NextLineNo_L + 10000;
-        PackageLine_LT.Insert(true);
-
-        PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
-        PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
-        PackageLine_LT."EAN-Code" := EAN_PT.Code;
-        PackageLine_LT."Identification Nos Type Enum" := PackageLine_LT."Identification Nos Type Enum"::GTIN;
-        PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
-        PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
-        PackageLine_LT."Size Run" := WhsShipLine_PT."BET FN Size Run";
-        PackageLine_LT.Colour := WhsShipLine_PT."BET FN Colour";
-        PackageLine_LT.Size := WhsShipLine_PT."BET FN Size";
-        PackageLine_LT."Variant Code" := WhsShipLine_PT."Variant Code";
-        PackageLine_LT."Sequence Size" := WhsShipLine_PT."BET FN Size Sequence";
-        PackageLine_LT.Quantity := Quantity_P;
-        PackageLine_LT."Source Type" := WhsShipLine_PT."Source Type";
-        PackageLine_LT."Source Subtype" := WhsShipLine_PT."Source Subtype";
-        PackageLine_LT."Source No." := WhsShipLine_PT."Source No.";
-        PackageLine_LT."Source Line No." := WhsShipLine_PT."Source Line No.";
-        PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
-        PackageLine_LT."Manual Packageline" := IsManualPackage_G;
-        PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
-#pragma warning disable AL0432        
-        OnBeforeModifyPackageLine(PackageLine_LT, WhsShipHeader_LT, WhsShipLine_PT, EAN_PT, Quantity_P, NextLineNo_L);
-#pragma warning restore AL0432
-        PackageLine_LT.Modify();
-    end;
-
     procedure CreatePackageLineGTIN(BETFNPackageHeader: Record "BET FN Package Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; ItemReference: Record "Item Reference"; Quantity: Decimal)
     var
         BETFNPackageLine: Record "BET FN Package Line";
@@ -810,14 +763,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header"; var PackageHeader_PT: Record "BET FN Package Header")
-    begin
-    end;
-
-    [Obsolete('38558: replaced by OnBeforeModifyPackageLineGTIN, switch to the new event immediately', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432    
-    local procedure OnBeforeModifyPackageLine(var BETFNPackageLine: Record "BET FN Package Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; BETFNEAN: Record "BET FN EAN"; Quantity: Decimal; var NextLineNo: Integer)
-#pragma warning restore AL0432
     begin
     end;
 

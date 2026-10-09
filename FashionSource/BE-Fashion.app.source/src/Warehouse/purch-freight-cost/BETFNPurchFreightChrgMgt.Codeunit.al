@@ -69,45 +69,6 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         ItemChargeAssgntPurch.AssignItemCharges(PurchaseLine, PurchaseLine.Quantity, PurchaseLine."Direct Unit Cost", ChargeType);
     end;
 
-    [Obsolete('#37985 Pending removal - not used anywhere (will be removed on version 29.0)', '26.1')]
-    procedure AddItemChargeLineToPurchInvCrM(BETFNININVOICHeader: Record "BET FN IN INVOIC Header"; ChargeAmount: Decimal; var PurchaseHeader: Record "Purchase Header"; ItemChargeCode: Code[20])
-    var
-        PurchaseLine: Record "Purchase Line";
-        NextLineNo: Integer;
-    begin
-        // Aus cod 5232563 "IN INVOIC Mgt."
-        // MR CZ 20.07.15
-        if ChargeAmount = 0 then
-            exit;
-
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        if PurchaseLine.FindLast() then
-            NextLineNo := PurchaseLine."Line No." + 10000
-        else
-            NextLineNo := 10000;
-
-        PurchaseLine.Reset();
-        PurchaseLine.Init();
-        PurchaseLine."Document Type" := PurchaseHeader."Document Type";
-        PurchaseLine."Document No." := PurchaseHeader."No.";
-        PurchaseLine."Line No." := NextLineNo;
-        PurchaseLine.Insert(true);
-        PurchaseLine.Validate(Type, PurchaseLine.Type::"Charge (Item)");
-        PurchaseLine.Validate("No.", ItemChargeCode);
-        PurchaseLine.Validate(Quantity, 1);
-        PurchaseLine.Validate("Direct Unit Cost", ChargeAmount);
-        PurchaseLine.Validate("Location Code", BETFNININVOICHeader."Location Code");
-        PurchaseLine.Modify();
-
-        // PurchaseLine_LT.DontOpenItemChargePage_FN(true);
-        // PurchaseLine_LT.ShowItemChargeAssgnt();
-        ShowItemChargeAssgnt_FN(PurchaseLine);
-
-        StartSuggestAssgnt(PurchaseLine, PurchaseLine.Quantity, PurchaseLine."Line Amount", 1);
-    end;
-
     local procedure ShowItemChargeAssgnt_FN(var PurchaseLine: Record "Purchase Line")
     var
         Currency: Record Currency;
@@ -171,25 +132,6 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         // ItemChargeAssgnts.Initialize(Rec,ItemChargeAssgntLineAmt);
         // ItemChargeAssgnts.RunModal();
         // CalcFields("Qty. to Assign");
-    end;
-
-    local procedure StartSuggestAssgnt(PurchaseLine: Record "Purchase Line"; TotalQtyToAssign: Decimal; TotalAmtToAssign: Decimal; Selection: Integer)
-    var
-        ItemChargeAssgntPurch: Codeunit "Item Charge Assgnt. (Purch.)";
-    begin
-        // Aus cod 5232563 "IN INVOIC Mgt."
-        // MR CZ 20.07.15
-        // Fkt. wurde aus Codeunit 5805 kopiert
-
-        // PurchLine2        = Zu-/Abschlagszeile die gerade erstellt wurde
-        // TotalQtyToAssign  = Menge die zu verteilen ist auf die EK-Rechnungszeilen
-        // TotalAmtToAssign  = Gesamtbetrag der zu verteilen ist
-        // Selection         = entsprechend ausgewählte Methode, (&Zu gleichen Teilen,&Betrag)
-
-        PurchaseLine.TestField(Type, PurchaseLine.Type::"Charge (Item)");
-
-        Clear(ItemChargeAssgntPurch);
-        ItemChargeAssgntPurch.AssignItemCharges(PurchaseLine, TotalQtyToAssign, TotalAmtToAssign, Selection);
     end;
 }
 

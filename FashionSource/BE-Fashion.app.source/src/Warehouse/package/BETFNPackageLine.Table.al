@@ -43,9 +43,8 @@ table 5079416 "BET FN Package Line"
         field(5; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

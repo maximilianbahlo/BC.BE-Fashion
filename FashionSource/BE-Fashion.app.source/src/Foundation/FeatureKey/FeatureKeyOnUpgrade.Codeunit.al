@@ -16,6 +16,7 @@ codeunit 5407605 "Feature Key OnUpgrade"
         LegacyEDIPartnerAllocationTypeLbl: Label 'Be-Fashion-37881-EDIPtnrAllocTypeEnum-20250409', Locked = true;
         LegacyIngredientContentFibreLbl: Label 'Be-Fashion-34007-IngredientContentFibre-20241210', Locked = true;
         MigrateLegacyEnabledFeatureKeysUpgradeTagLbl: Label 'Be-Fashion-FeatureKey-MigrateLegacyEnabledFeatureKeys-20250413', Locked = true;
+        EnableMandatoryFeatureKeysUpgradeTagLbl: Label 'Be-Fashion-FeatureKey-EnableMandatoryFeatureKeys-20261007', Locked = true;
         LegacyPurchasingBlockedLbl: Label 'Be-Fashion-32748-PurchasingBlocked-20250204', Locked = true;
         LegacyShippingStationLbl: Label 'Be-Fashion-5407509-ShippingStation-20250214', Locked = true;
 
@@ -26,11 +27,16 @@ codeunit 5407605 "Feature Key OnUpgrade"
     begin
         FeatureKeyFacade.RegisterFeatureKeys();
 
-        if UpgradeTag.HasUpgradeTag(GetMigrateLegacyEnabledFeatureKeysUpgradeTag()) then
-            exit;
+        if not UpgradeTag.HasUpgradeTag(GetMigrateLegacyEnabledFeatureKeysUpgradeTag()) then begin
+            MigrateLegacyEnabledFeatureKeys(FeatureKeyFacade);
+            UpgradeTag.SetUpgradeTag(GetMigrateLegacyEnabledFeatureKeysUpgradeTag());
+        end;
 
-        MigrateLegacyEnabledFeatureKeys(FeatureKeyFacade);
-        UpgradeTag.SetUpgradeTag(GetMigrateLegacyEnabledFeatureKeysUpgradeTag());
+        if not UpgradeTag.HasUpgradeTag(EnableMandatoryFeatureKeysUpgradeTagLbl) then begin
+            FeatureKeyFacade.EnableFeatureSilently(Enum::"Feature Key"::"BET FN Purchasing Blocked", false);
+            FeatureKeyFacade.EnableFeatureSilently(Enum::"Feature Key"::"BET FN EDI ItemConversion FieldLength", false);
+            UpgradeTag.SetUpgradeTag(EnableMandatoryFeatureKeysUpgradeTagLbl);
+        end;
     end;
 
     local procedure GetMigrateLegacyEnabledFeatureKeysUpgradeTag(): Code[250]
@@ -72,5 +78,6 @@ codeunit 5407605 "Feature Key OnUpgrade"
     local procedure UpgradeTag_OnGetPerDatabaseUpgradeTags(var PerDatabaseUpgradeTags: List of [Code[250]])
     begin
         PerDatabaseUpgradeTags.Add(GetMigrateLegacyEnabledFeatureKeysUpgradeTag());
+        PerDatabaseUpgradeTags.Add(EnableMandatoryFeatureKeysUpgradeTagLbl);
     end;
 }

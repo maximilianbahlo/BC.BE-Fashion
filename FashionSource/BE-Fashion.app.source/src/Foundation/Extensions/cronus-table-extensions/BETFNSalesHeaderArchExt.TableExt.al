@@ -429,7 +429,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             OptionMembers = Return,Complaint;
             OptionCaption = 'Return,Complaint';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
             ObsoleteTag = '26.3';
         }

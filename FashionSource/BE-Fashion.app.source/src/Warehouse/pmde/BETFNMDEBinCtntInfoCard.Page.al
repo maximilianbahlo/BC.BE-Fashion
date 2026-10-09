@@ -24,15 +24,6 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
                     Caption = 'Item No.';
                     ToolTip = 'Specifies the current Item No.';
                 }
-                field("BET FN First EAN"; Rec."BET FN First EAN")
-                {
-                    Caption = 'First EAN';
-                    ToolTip = 'Specifies the first EAN.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by BET FN First GTIN. Switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field("BET FN First GTIN"; Rec."BET FN First GTIN")
                 {
                 }

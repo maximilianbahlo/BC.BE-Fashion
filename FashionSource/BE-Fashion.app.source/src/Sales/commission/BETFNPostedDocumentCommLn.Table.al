@@ -79,7 +79,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Commission Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35780 - Field Removed - Use Commission Code 20 instead';
             ObsoleteTag = '26.2';
         }
@@ -105,7 +105,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
             ObsoleteTag = '26.2';
         }

@@ -6,9 +6,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-#pragma warning disable AL0432
-        tabledata "BET FN EAN" = r,
-#pragma warning restore AL0432
         tabledata "BET FN Generic Matrix" = d,
         tabledata "BET FN Identification Card" = r,
         tabledata "BET FN Item Request Head Arch" = ri,
@@ -209,9 +206,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     local procedure CheckBarcode(Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]): Integer
     var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
         IdentCard_LT: Record "BET FN Identification Card";
         ItemReference: Record "Item Reference";
     begin
@@ -220,14 +214,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
         if Barcode = '' then
             exit(0);
-
-#pragma warning disable AL0432
-        if EAN_LT.Get(Barcode) then begin
-            ItemNo := EAN_LT."Item No.";
-            VariantCode := EAN_LT."Variant Code";
-            exit(Database::"BET FN EAN");
-        end;
-#pragma warning restore AL0432
 
         ItemReference.Reset();
         ItemReference.SetRange("Reference No.", Barcode);

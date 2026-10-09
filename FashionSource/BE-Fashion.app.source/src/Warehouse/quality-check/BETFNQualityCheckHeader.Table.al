@@ -69,7 +69,7 @@ table 5407590 "BET FN Quality Check Header"
         field(4; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#29179 Pending - field will be replaced with System field (29.0)';
             ObsoleteTag = '26.0';
             ToolTip = 'Specifies the Creation Date.';

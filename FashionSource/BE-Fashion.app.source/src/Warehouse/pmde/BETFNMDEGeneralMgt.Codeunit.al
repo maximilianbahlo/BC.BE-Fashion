@@ -1286,14 +1286,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
     end;
 
-    [Obsolete('#38558: replaced by OnAfterCheckGTINValue. Switch to the new event immediately.')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432    
-    local procedure OnAfterCheckEANValue(var Value: Code[50]; var BETFNEAN: Record "BET FN EAN"; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
-#pragma warning restore AL0432
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckGTINValue(var Value: Code[50]; var ItemReference: Record "Item Reference"; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
     begin

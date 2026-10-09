@@ -627,9 +627,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         CalledQtyTxt: Label 'Called Qty.', MaxLength = 150;
         OrderQtyLotsTxt: Label 'Order Qty. /Lots', MaxLength = 150;
     begin
-#pragma warning disable AL0432
-        OnBeforeFillOutboundLine(DistribHead_PT, IsHandled);
-#pragma warning restore AL0432
         OnBeforeFillOutboundLine2(DistribHead_PT, TempColour_GT, IsHandled);
         if IsHandled then
             exit;
@@ -881,9 +878,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         IsHandled: Boolean;
         BranchNoTxt: Label 'Branch No.:';
     begin
-#pragma warning disable AL0432
-        OnBeforeFillBranchLine(DistribHead_PT, IsHandled);
-#pragma warning restore AL0432
         OnBeforeFillBranchLine2(DistribHead_PT, TempColour_GT, IsHandled);
         if IsHandled then
             exit;
@@ -1246,9 +1240,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
             OnBeforeSetAgentNoFromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT, IsHandled);
             if not IsHandled then
                 SalesHeader_PT."BET FN Agent No" := SourceSalesHeader_LT."BET FN Agent No";
-#pragma warning disable AL0432
-            OnCreateSalesHeaderfromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT);
-#pragma warning restore AL0432
             OnCreateSalesHeaderfromSourceSalesHeader2(SalesHeader_PT, SourceSalesHeader_LT, DistribLineBranch_PT, DistributionHeader_PT);
             SalesHeader_PT.Modify();
             NextLineNo_G := 10000;
@@ -1748,19 +1739,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
     end;
 
     [IntegrationEvent(false, false)]
-    [Obsolete('Use OnCreateSalesHeaderfromSourceSalesHeader2 instead.', '26.3')]
-    local procedure OnCreateSalesHeaderfromSourceSalesHeader(var SalesHeader: Record "Sales Header"; var SourceSalesHeader: Record "Sales Header")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnGetItemBeforeInsertTempColour(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var TempColour_PT: Record "BET FN Colours Assigned" temporary; var IsHandled: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Use OnBeforeFillOutboundLine2 instead.', '26.3')]
-    local procedure OnBeforeFillOutboundLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1771,12 +1750,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     [IntegrationEvent(false, false)]
     local procedure OnFillInventoryLineAfterItemSetFilters(var DistribHeader_PT: Record "BET FN Distribution Hdr Sale"; var DistribLine_PT: Record "BET FN Distribution Line Sale"; var Item_PT: Record Item)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Use OnBeforeFillBranchLine2 instead.', '26.3')]
-    local procedure OnBeforeFillBranchLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale"; var IsHandled: Boolean)
     begin
     end;
 

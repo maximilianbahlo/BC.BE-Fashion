@@ -143,19 +143,9 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             if ("Item No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
-            begin
-                if "BET FN EAN Code" <> '' then
-                    PhysInvtOrderLineFunct_LC.GetGTINValues("BET FN EAN Code", Rec)
-                else
-                    Validate("Variant Code", '');
-            end;
         }
         field(5079221; "BET FN GTIN Code"; Code[50])
         {

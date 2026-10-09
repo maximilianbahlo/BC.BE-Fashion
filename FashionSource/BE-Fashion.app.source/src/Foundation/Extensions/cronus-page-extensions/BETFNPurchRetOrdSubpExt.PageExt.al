@@ -20,14 +20,6 @@ pageextension 5407883 "BET FN Purch Ret Ord Subp Ext" extends "Purchase Return O
             {
                 ApplicationArea = All;
             }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
-                ApplicationArea = All;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-            }
             field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
             {
                 ApplicationArea = All;

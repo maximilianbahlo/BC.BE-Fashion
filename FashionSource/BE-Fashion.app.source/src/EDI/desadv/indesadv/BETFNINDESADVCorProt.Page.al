@@ -37,13 +37,6 @@ page 5079430 "BET FN IN DESADV Cor Prot"
                 field("IN DESADV Line No."; Rec."IN DESADV Line No.")
                 {
                 }
-                field(EAN; Rec.EAN)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by GTIN. Move to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field(GTIN; Rec.GTIN)
                 {
                 }

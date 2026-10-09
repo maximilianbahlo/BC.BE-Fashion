@@ -111,9 +111,6 @@
                 OnBeforeInsertPrinterSelection(PrinterSelectionTable, ShippingStationCode, ShippingStationsRelatedReports);
                 PrinterSelectionTable.Insert();
             until ShippingStationsRelatedReports.Next() = 0;
-#pragma warning disable AL0432
-        OnAfterInsertPrinterSelection(PrinterSelectionTable);
-#pragma warning restore AL0432
     end;
 
     ///<summary>
@@ -130,12 +127,6 @@
             ShippingStation."Login Date" := 0D;
             ShippingStation.Modify();
         end;
-    end;
-
-    [Obsolete('#38744. Pending removal - Wrong placed event. Will be removed at version 29.2', '26.2')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertPrinterSelection(var PrinterSelectionTable: Record "Printer Selection")
-    begin
     end;
 
     [IntegrationEvent(false, false)]

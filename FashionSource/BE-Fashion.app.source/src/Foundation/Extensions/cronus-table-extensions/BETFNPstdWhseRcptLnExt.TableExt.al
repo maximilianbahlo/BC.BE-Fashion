@@ -57,7 +57,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

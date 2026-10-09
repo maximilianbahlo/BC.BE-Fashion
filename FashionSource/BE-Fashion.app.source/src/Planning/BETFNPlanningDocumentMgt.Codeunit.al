@@ -31,7 +31,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         Date2_LT: Record Date;
         Date_LT: Record Date;
-        Counter_L: Integer;
         NoOfDateLinesMustBeEqualErr: Label 'No of date lines in planning period and reference period must be equal.';
     begin
         //### erzeugt Datums-Tabelle mit Zuordnung von:
@@ -61,17 +60,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 PlanDocDateRef_LT."Reference Date" := Date2_LT."Period Start";
                 PlanDocDateRef_LT.Insert();
             until (Date_LT.Next() = 0) or (Date2_LT.Next() = 0);
-
-        //### Gleichverteilung der Prozente:
-        PlanDocDateRef_LT.Reset();
-        PlanDocDateRef_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanDocDateRef_LT.FindSet(true) then begin
-            Counter_L := PlanDocDateRef_LT.Count();
-            repeat
-                PlanDocDateRef_LT.Percentage := 100 / Counter_L;
-                PlanDocDateRef_LT.Modify();
-            until PlanDocDateRef_LT.Next() = 0;
-        end;
     end;
 
     /// <summary>

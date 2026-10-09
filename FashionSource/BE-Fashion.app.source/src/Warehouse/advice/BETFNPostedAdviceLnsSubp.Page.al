@@ -40,14 +40,6 @@ page 5232561 "BET FN Posted Advice Lns Subp"
                 field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
                 }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    Editable = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field("GTIN Code"; Rec."GTIN Code")
                 {
                     Editable = false;

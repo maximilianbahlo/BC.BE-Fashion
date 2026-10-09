@@ -99,14 +99,8 @@ table 5079261 "BET FN Order Correction Header"
                             "Cancel Reason Code" := '';
                         end;
                     else
-#pragma warning disable AL0432
-                        OnElseCheckType(Rec, CurrFieldNo);
-#pragma warning restore AL0432
                         OnElseCheckType2(Rec, CurrFieldNo);
                 end;
-#pragma warning disable AL0432
-                OnAfterCheckType(Rec, CurrFieldNo);
-#pragma warning restore AL0432
                 OnAfterCheckType2(Rec, CurrFieldNo);
                 if Type <> xRec.Type then begin
                     FashionSetup_LT.Get();
@@ -317,18 +311,6 @@ table 5079261 "BET FN Order Correction Header"
                 end;
                 OrderCorrectionLine_LT.Modify();
             until OrderCorrectionLine_LT.Next() = 0;
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Use OnAfterCheckType2 instead', '26.3')]
-    local procedure OnAfterCheckType(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('Use OnElseCheckType2 instead', '26.3')]
-    local procedure OnElseCheckType(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

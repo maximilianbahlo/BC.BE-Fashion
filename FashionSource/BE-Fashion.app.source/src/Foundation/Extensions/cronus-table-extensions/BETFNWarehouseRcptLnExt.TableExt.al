@@ -92,7 +92,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

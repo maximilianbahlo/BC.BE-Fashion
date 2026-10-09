@@ -36,7 +36,7 @@ table 5079207 "BET FN Sizes Total"
         {
             Caption = 'Transfer To Cash Reg.';
             ToolTip = 'Specifies if size is transfered to Cash Register.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
             ObsoleteTag = '26.4';
         }
@@ -51,14 +51,6 @@ table 5079207 "BET FN Sizes Total"
         key(Key2; Sequence, "Code")
         {
         }
-#pragma warning disable AL0432
-        key(Key3; "Transfer To Cash Reg.")
-#pragma warning restore AL0432
-        {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
-            ObsoleteTag = '26.4';
-        }
     }
 
     fieldgroups
@@ -72,13 +64,6 @@ table 5079207 "BET FN Sizes Total"
         SizesAssigned_LT.Reset();
         SizesAssigned_LT.SetRange(Size, Code);
         SizesAssigned_LT.DeleteAll(true);
-    end;
-
-    trigger OnModify()
-    begin
-#pragma warning disable AL0432
-        "Transfer To Cash Reg." := false;
-#pragma warning restore AL0432
     end;
 }
 

@@ -152,7 +152,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
 
             Caption = 'Ship-to Contact';
             ToolTip = 'Specifies the Ship-to Contact.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Field will be removed in future release. Use "Ship-to Contact Name" instead.';
             ObsoleteTag = '26.4';
         }

@@ -55,31 +55,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    /// <summary>
-    /// GetEANValues_FN.
-    /// </summary>
-    /// <param name="EANNo_P">Code[20].</param>
-    /// <param name="ReqLine_PT">VAR Record "Requisition Line".</param>
-    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
-    procedure GetEANValues_FN(EANNo_P: Code[20]; var ReqLine_PT: Record "Requisition Line")
-    var
-#pragma warning disable AL0432
-        EANCard_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        // Übernommen aus TAB246
-        if EANCard_LT.Get(EANNo_P) then begin
-            ReqLine_PT."No." := EANCard_LT."Item No.";
-            ReqLine_PT.Validate(ReqLine_PT."No.");
-            ReqLine_PT."BET FN EAN Code" := EANNo_P;
-            ReqLine_PT."BET FN Colour" := EANCard_LT."Colour Code";
-            ReqLine_PT."BET FN Size Run" := EANCard_LT."Size Run";
-            ReqLine_PT."BET FN Size" := EANCard_LT.Size;
-            ReqLine_PT.Validate(ReqLine_PT."BET FN Size");
-            ReqLine_PT."BET FN Ident Nos Type Enum" := ReqLine_PT."BET FN Ident Nos Type Enum"::GTIN;
-        end;
-    end;
-
     procedure GetGTINValues(GTIN: Code[50]; var RequisitionLine: Record "Requisition Line")
     var
         ItemReference: Record "Item Reference";
@@ -98,28 +73,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine.Validate(RequisitionLine."BET FN Size");
             RequisitionLine."BET FN Ident Nos Type Enum" := RequisitionLine."BET FN Ident Nos Type Enum"::GTIN;
         end;
-    end;
-
-    /// <summary>
-    /// GetEANCode_FN.
-    /// </summary>
-    /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    procedure GetEANCode_FN(var RequisitionLine_PT: Record "Requisition Line")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        // Übernommen aus TAB246
-        EAN_LT.SetCurrentKey("Item No.");
-        EAN_LT.SetRange("Item No.", RequisitionLine_PT."No.");
-        EAN_LT.SetRange("Size Run", RequisitionLine_PT."BET FN Size Run");
-        EAN_LT.SetRange(Size, RequisitionLine_PT."BET FN Size");
-        EAN_LT.SetRange("Colour Code", RequisitionLine_PT."BET FN Colour");
-        EAN_LT.SetRange("Vendor No.", RequisitionLine_PT."Vendor No.");
-        if EAN_LT.FindFirst() then
-            RequisitionLine_PT."BET FN EAN Code" := EAN_LT.Code;
     end;
 
     procedure GetGTIN(var RequisitionLine: Record "Requisition Line")

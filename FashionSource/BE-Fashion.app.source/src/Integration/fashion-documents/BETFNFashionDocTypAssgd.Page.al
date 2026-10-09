@@ -44,13 +44,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 field("Create thumbnail"; Rec."Create thumbnail")
                 {
                 }
-                field("Shrink Image"; Rec."Shrink Image")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38279 Pending removal - functionality moved to field "Create thumbnail" (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                    Visible = false;
-                }
                 field("Shared Key IS"; AzSharedKey)
                 {
                     Caption = 'Az Shared Key';

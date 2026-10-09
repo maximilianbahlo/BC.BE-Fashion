@@ -123,75 +123,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_LT.CalcSums(Quantity);
         QtyTotalScanned_P := LogisticCorrectionLine_LT.Quantity;
     end;
-
-    [Obsolete('replaced by BETFNLogisticCorrection.Report', '26.3')]
-    procedure GetCompletlyInventory(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; Confirm_P: Boolean)
-    var
-        LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
-        Item_LT: Record Item;
-        ConfirmManagement: Codeunit "Confirm Management";
-        InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
-        Window_L: Dialog;
-        NextLineNo_L: Integer;
-        CalculateInventoryTxt: Label 'Calculate Inventory';
-        CancelledByUserErr: Label 'Cancelled by User.';
-        FinishedTxt: Label 'Finished.';
-        LinesAlreadyExistErr: Label 'There are already lines existing.';
-        AddToLogisticCorrectionQst: Label 'Do you want to add the complete inventory of Location %1 to the inventory correction? Continue.', Comment = '%1';
-
-        IsHandled: Boolean;
-    begin
-        LogisticCorrectionHeader_PT.TestField("Location Code");
-        LogisticCorrectionHeader_PT.TestField("Gen. Bus. Posting Group");
-        if LogisticCorrectionHeader_PT."Entry Type" = LogisticCorrectionHeader_PT."Entry Type"::"Negative Adjmt." then
-            LogisticCorrectionHeader_PT.TestField("Reason Code");
-
-        LogisticCorrectionHeader_PT.TestField("Posting Date");
-
-        LogisticCorrectionLine_LT.Reset();
-        LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
-        if not LogisticCorrectionLine_LT.IsEmpty() then
-            Error(LinesAlreadyExistErr);
-
-        if Confirm_P then
-            if not ConfirmManagement.GetResponse(StrSubstNo(AddToLogisticCorrectionQst, LogisticCorrectionHeader_PT."Location Code"), true) then
-                Error(CancelledByUserErr);
-
-        OnBeforeOpenInventoryPerLocationQuery(LogisticCorrectionHeader_PT, LogisticCorrectionLine_LT, Confirm_P, IsHandled);
-        if not IsHandled then begin
-            // statt:
-            // InventoryPerLocation_LQ.SetRange(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
-            InventoryPerLocation_LQ.SetRange(LocationCode, LogisticCorrectionHeader_PT."Location Code");
-            InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-            InventoryPerLocation_LQ.Open();
-            NextLineNo_L := 10000;
-
-            if GuiAllowed() then
-                Window_L.Open(CalculateInventoryTxt);
-
-            while InventoryPerLocation_LQ.Read() do begin
-                if InventoryPerLocation_LQ.InventoryQty_Sum <> 0 then begin
-                    LogisticCorrectionLine_LT.Init();
-                    LogisticCorrectionLine_LT."Document No." := LogisticCorrectionHeader_PT."No.";
-                    LogisticCorrectionLine_LT."Line No." := NextLineNo_L;
-                    LogisticCorrectionLine_LT.Validate("Item No.", InventoryPerLocation_LQ.ItemNo);
-                    LogisticCorrectionLine_LT.Validate("Variant Code", InventoryPerLocation_LQ.VariantCode);
-                    LogisticCorrectionLine_LT.Validate(Quantity, InventoryPerLocation_LQ.InventoryQty_Sum);
-                    LogisticCorrectionLine_LT.Insert(true);
-                end;
-
-                NextLineNo_L += 10000;
-            end;
-
-
-            if GuiAllowed() then
-                Window_L.Close();
-
-            if Confirm_P then
-                Message(FinishedTxt);
-        end;
-    end;
-
     #region [pmde]
 
     procedure CreateLogisticCorrectionHeader(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LocationCode_P: Code[10]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; PostingDate_P: Date; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20])
@@ -342,24 +273,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     #endregion [shadow-stock]
 
     #region Events
-    [Obsolete('#38558: replaced by OnBeforeInsertGTINFromBarcodeToLogisticCorrDocumentline. Switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning Disable AL0432    
-    local procedure OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode: Code[20]; IsCancel: Boolean; LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
-#pragma warning Restore AL0432
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertGTINFromBarcodeToLogisticCorrDocumentline(var Barcode: Code[20]; IsCancel: Boolean; LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#38558: replaced by OnGetLastScanInfoGTIN. Switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning Disable AL0432
-    local procedure OnGetLastScanInfo(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; EAN: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
-#pragma warning Restore AL0432    
     begin
     end;
 
@@ -369,6 +284,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#50696 Pending removal - Not used anymore (will be removed in 30.0)', '28.5')]    
     local procedure OnBeforeOpenInventoryPerLocationQuery(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var LogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; Confirm: Boolean; var IsHandled: Boolean)
     begin
     end;

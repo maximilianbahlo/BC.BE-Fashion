@@ -33,8 +33,8 @@ table 5407708 "BET FN Export Schedule"
             OptionCaption = 'Day,Week,Monthly First,Year';
             OptionMembers = Day,Week,"Monthly First",Year;
             ToolTip = 'Specifies the Recurrence.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37884 Pending - Replaced by enum: use Interval instead (Removed-On-Version)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37884 Removed - Replaced by enum: use Interval instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
         field(60; Interval; Enum "BET FN EDI Interval")

@@ -405,13 +405,6 @@ xmlport 5138633 "BET FN Planning Setup Complete"
                 fieldelement(TYPE_04; "Planning Type"."Layout Template")
                 {
                 }
-                fieldelement(TYPE_05; "Planning Type"."Company Plan")
-                {
-
-                }
-                fieldelement(TYPE_06; "Planning Type"."Purchase Plan")
-                {
-                }
                 fieldelement(TYPE_07; "Planning Type".Level1)
                 {
                 }

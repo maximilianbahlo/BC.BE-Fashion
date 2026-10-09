@@ -140,49 +140,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
         exit(true);
     end;
-
-
-    /// <summary>
-    /// LookUpBarCode.
-    /// </summary>
-    /// <param name="EAN_PT">VAR Record "BET FN EAN".</param>
-    /// <param name="Item_PT">VAR Record Item.</param>
-    /// <param name="InputBarcode_P">Text.</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#38558: replaced by LookUpBarCode with Item Reference parameter, switch to the new procedure immediately.', '26.3')]
-#pragma warning disable AL0432    
-    procedure LookUpBarCode(var EAN_PT: Record "BET FN EAN"; var Item_PT: Record Item; InputBarcode_P: Text): Boolean
-    var
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        ItemVariant_LT: Record "Item Variant";
-    begin
-        if InputBarcode_P <> '' then begin
-            if not EAN_LT.Get(InputBarcode_P) then begin
-                Clear(EAN_PT);
-                exit(false);
-            end else
-                EAN_PT := EAN_LT;
-            if not ItemVariant_LT.Get(EAN_PT."Item No.", EAN_PT."Variant Code") then
-                Clear(ItemVariant_LT);
-            if not Item_PT.Get(EAN_PT."Item No.") then
-                Clear(Item_PT);
-
-        end else begin
-            if not (Page.RunModal(0, EAN_LT) = Action::LookupOK) then begin
-                Clear(EAN_PT);
-                exit(false);
-            end;
-            EAN_PT := EAN_LT;
-            if not ItemVariant_LT.Get(EAN_PT."Item No.", EAN_PT."Variant Code") then
-                Clear(ItemVariant_LT);
-            if not Item_PT.Get(EAN_PT."Item No.") then
-                Clear(Item_PT);
-        end;
-        exit(true);
-    end;
-
-    procedure LookUpBarCode(var ItemReference: Record "Item Reference"; var Item: Record Item; InputBarcode: Text): Boolean
+   procedure LookUpBarCode(var ItemReference: Record "Item Reference"; var Item: Record Item; InputBarcode: Text): Boolean
     var
         ItemReference2: Record "Item Reference";
         ItemVariant: Record "Item Variant";

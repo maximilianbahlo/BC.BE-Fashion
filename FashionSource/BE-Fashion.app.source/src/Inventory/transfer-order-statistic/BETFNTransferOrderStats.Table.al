@@ -5,7 +5,7 @@
 table 5407540 "BET FN Transfer Order Stats"
 {
 
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#36361 Pending - Module not used/ not working properly (Will be removed-On-Version 29)';
     ObsoleteTag = '26.0';
     Caption = 'Transfer Order Statistic';
@@ -347,7 +347,6 @@ table 5407540 "BET FN Transfer Order Stats"
     procedure OpenFilterPageAsRunModal(TranferFromCodeAsFilter_P: Code[20]; TranferToCodeAsFilter_P: Code[20])
     var
         TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
-        TranferOrderStatisticFil_LP: Page "BET FN Transfer Ord Stats Fltr";
     begin
         // Fkt. um in der Page die nachfolgende Statistikpage über OK und nicht über den obigen Button zu starten
         // aktuell werden die übergebenen Filter TranferFromCodeAsFilter_P & TranferToCodeAsFilter_P nicht weiter verwendet
@@ -358,20 +357,19 @@ table 5407540 "BET FN Transfer Order Stats"
             Commit(); // persist the created transfer order statistics before continuing
         end;
 
-        Clear(TranferOrderStatisticFil_LP);
-        TranferOrderStatisticFil_LP.Editable(true);
-        TranferOrderStatisticFil_LP.LookupMode(true);
-#pragma warning disable PC0018
-        TranferOrderStatisticFil_LP.SetRecord(TransferOrderStatistic_LT);
-#pragma warning restore PC0018
-        TranferOrderStatisticFil_LP.RunModal();
+        //         Clear(TranferOrderStatisticFil_LP);
+        //         TranferOrderStatisticFil_LP.Editable(true);
+        //         TranferOrderStatisticFil_LP.LookupMode(true);
+        // #pragma warning disable PC0018
+        //         TranferOrderStatisticFil_LP.SetRecord(TransferOrderStatistic_LT);
+        // #pragma warning restore PC0018
+        //         TranferOrderStatisticFil_LP.RunModal();
     end;
 
     procedure OpenTransferOrderStatistic(DocumentNoFilter_P: Text; TransferfromCodeFilter_P: Text; TransfertoCodeFilter_P: Text; OrderSeasonFilter_P: Text; StatusFilter_P: Text; ShipmentDateFilter_P: Text; ReceiptDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text)
     var
         TempTransferOrderStatistic_LTT: Record "BET FN Transfer Order Stats" temporary;
         TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
-        TransferOrderStatistic_LP: Page "BET FN Transfer Order Stats";
     begin
         TransferOrderStatistic_LT.Reset();
         TransferOrderStatistic_LT.SetFilter("Document No. Filter", DocumentNoFilter_P);
@@ -391,109 +389,13 @@ table 5407540 "BET FN Transfer Order Stats"
         TempTransferOrderStatistic_LTT.CreateLinesWithQuery(TransferOrderStatistic_LT, TempTransferOrderStatistic_LTT);
 
         // Temp. Rec anzeigen....
-        Clear(TransferOrderStatistic_LP);
-        TransferOrderStatistic_LP.CopyTempRec(TempTransferOrderStatistic_LTT);
-        TransferOrderStatistic_LP.RunModal();
+        // Clear(TransferOrderStatistic_LP);
+        // TransferOrderStatistic_LP.CopyTempRec(TempTransferOrderStatistic_LTT);
+        // TransferOrderStatistic_LP.RunModal();
     end;
 
     procedure CreateLinesWithQuery(var TransferOrderStatisticFilter_PT: Record "BET FN Transfer Order Stats"; var TransferOrderStatisticTemp_PT: Record "BET FN Transfer Order Stats")
-    var
-        SalesOrderStatistic_LT: Record "BET FN Sales Order Statistic";
-        TransferOrderStatistic_LQ: Query "BET FN Transfer Order Stats";
-        Nextcounter_L: Integer;
     begin
-        Nextcounter_L := 10;
-        TransferOrderStatisticTemp_PT.DeleteAll();
-
-        Clear(TransferOrderStatistic_LQ);
-        TransferOrderStatistic_LQ.SetFilter(No_Filter, TransferOrderStatisticFilter_PT.GetFilter("Document No. Filter"));
-        TransferOrderStatistic_LQ.SetFilter(Transfer_from_Code_Filter, TransferOrderStatisticFilter_PT.GetFilter("Transfer-from Code Filter"));
-        TransferOrderStatistic_LQ.SetFilter(Transfer_to_Code_Filter, TransferOrderStatisticFilter_PT.GetFilter("Transfer-to Code Filter"));
-        TransferOrderStatistic_LQ.SetFilter(Status_Filter, TransferOrderStatisticFilter_PT.GetFilter("Status Filter"));
-        TransferOrderStatistic_LQ.SetFilter(ItemNo_Filter, TransferOrderStatisticFilter_PT.GetFilter("Item No. Filter"));
-        //!!TransferOrderStatistic_LQ.SetFilter(ItemNo_2_Filter,
-        TransferOrderStatistic_LQ.SetFilter(Colour_Filter, TransferOrderStatisticFilter_PT.GetFilter("Colour Filter"));
-        TransferOrderStatistic_LQ.SetFilter(Size_Run_Filter, TransferOrderStatisticFilter_PT.GetFilter("Size Run Filter"));
-        //!!TransferOrderStatistic_LQ.SetFilter(Season_Filter,
-        TransferOrderStatistic_LQ.SetFilter(Shipment_Date_Filter, TransferOrderStatisticFilter_PT.GetFilter("Shipment Date Filter"));
-        TransferOrderStatistic_LQ.SetFilter(Receipt_Date_Filter, TransferOrderStatisticFilter_PT.GetFilter("Receipt Date Filter"));
-        TransferOrderStatistic_LQ.Open();
-        while TransferOrderStatistic_LQ.Read() do begin
-
-            TransferOrderStatisticTemp_PT.Init();
-            TransferOrderStatisticTemp_PT."Entry No." := Nextcounter_L;
-            Nextcounter_L += 10;
-
-            TransferOrderStatisticTemp_PT."Document No." := TransferOrderStatistic_LQ.No;
-            TransferOrderStatisticTemp_PT."Transfer-from Code" := TransferOrderStatistic_LQ.Transfer_from_Code;
-            TransferOrderStatisticTemp_PT."Transfer-from Name" := TransferOrderStatistic_LQ.Transfer_from_Name;
-            TransferOrderStatisticTemp_PT."Transfer-from Name 2" := TransferOrderStatistic_LQ.Transfer_from_Name_2;
-            TransferOrderStatisticTemp_PT."Transfer-from Address" := TransferOrderStatistic_LQ.Transfer_from_Address;
-            TransferOrderStatisticTemp_PT."Transfer-from Address 2" := TransferOrderStatistic_LQ.Transfer_from_Address_2;
-            TransferOrderStatisticTemp_PT."Transfer-from Post Code" := TransferOrderStatistic_LQ.Transfer_from_Post_Code;
-            TransferOrderStatisticTemp_PT."Transfer-from City" := TransferOrderStatistic_LQ.Transfer_from_City;
-            TransferOrderStatisticTemp_PT."Trsf.-from Country/Region Code" := TransferOrderStatistic_LQ.Trsf_from_Country_Region_Code;
-            TransferOrderStatisticTemp_PT."Transfer-to Code" := TransferOrderStatistic_LQ.Transfer_to_Code;
-            TransferOrderStatisticTemp_PT."Transfer-to Name" := TransferOrderStatistic_LQ.Transfer_to_Name;
-            TransferOrderStatisticTemp_PT."Transfer-to Name 2" := TransferOrderStatistic_LQ.Transfer_to_Name_2;
-            TransferOrderStatisticTemp_PT."Transfer-to Address" := TransferOrderStatistic_LQ.Transfer_to_Address;
-            TransferOrderStatisticTemp_PT."Transfer-to Address 2" := TransferOrderStatistic_LQ.Transfer_to_Address_2;
-            TransferOrderStatisticTemp_PT."Transfer-to Post Code" := TransferOrderStatistic_LQ.Transfer_to_Post_Code;
-            TransferOrderStatisticTemp_PT."Transfer-to City" := TransferOrderStatistic_LQ.Transfer_to_City;
-            TransferOrderStatisticTemp_PT."Trsf.-to Country/Region Code" := TransferOrderStatistic_LQ.Trsf_to_Country_Region_Code;
-            TransferOrderStatisticTemp_PT.Status := TransferOrderStatistic_LQ.Status;
-            TransferOrderStatisticTemp_PT."Item No." := TransferOrderStatistic_LQ.ItemNo;
-            TransferOrderStatisticTemp_PT."Item No. 2" := TransferOrderStatistic_LQ.ItemNo_2;
-            TransferOrderStatisticTemp_PT."Item Description" := TransferOrderStatistic_LQ.Description;
-            TransferOrderStatisticTemp_PT."Item Description 2" := TransferOrderStatistic_LQ.Description_2;
-            TransferOrderStatisticTemp_PT."Size Run" := TransferOrderStatistic_LQ.Size_Run;
-            TransferOrderStatisticTemp_PT.Colour := TransferOrderStatistic_LQ.Colour;
-            TransferOrderStatisticTemp_PT."Colour Description" := TransferOrderStatistic_LQ.Colour_Description;
-            TransferOrderStatisticTemp_PT."Shipment Date" := TransferOrderStatistic_LQ.Shipment_Date;
-            TransferOrderStatisticTemp_PT."Receipt Date" := TransferOrderStatistic_LQ.Receipt_Date;
-
-            // Werte berechnen...............................................................................................
-            TransferOrderStatisticTemp_PT.Quantity := TransferOrderStatistic_LQ.Sum_Quantity;
-            TransferOrderStatisticTemp_PT."Outstanding Quantity" := TransferOrderStatistic_LQ.Sum_Outstanding_Quantity;
-            TransferOrderStatisticTemp_PT."Quantity Shipped" := TransferOrderStatistic_LQ.Sum_Quantity_Shipped;
-            TransferOrderStatisticTemp_PT."Quantity Received" := TransferOrderStatistic_LQ.Sum_Quantity_Received;
-
-            TransferOrderStatisticTemp_PT."Quantity in Whs. Shipment" := SalesOrderStatistic_LT.CalcQtyInWhseShipment(Database::"Transfer Line",
-                                                                                                                      1,
-                                                                                                                      TransferOrderStatisticTemp_PT."Document No.",
-                                                                                                                      TransferOrderStatisticTemp_PT."Item No.",
-                                                                                                                      TransferOrderStatisticTemp_PT.Colour,
-                                                                                                                      TransferOrderStatisticTemp_PT."Size Run",
-                                                                                                                      TransferOrderStatisticTemp_PT."Transfer-from Code");
-
-            TransferOrderStatisticTemp_PT."Quantity in Whs. Receipt" := CalcQtyInWhseReceipt(Database::"Transfer Line",
-                                                                                                                       1,
-                                                                                                                       TransferOrderStatisticTemp_PT."Document No.",
-                                                                                                                       TransferOrderStatisticTemp_PT."Item No.",
-                                                                                                                       TransferOrderStatisticTemp_PT.Colour,
-                                                                                                                       TransferOrderStatisticTemp_PT."Size Run",
-                                                                                                                       TransferOrderStatisticTemp_PT."Transfer-to Code");
-
-            TransferOrderStatisticTemp_PT.Insert();
-        end;
-    end;
-
-    local procedure CalcQtyInWhseReceipt(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; ItemNo: Code[20]; ColourCode: Code[35]; SizeRun: Code[10]; LocationCode: Code[10]): Decimal
-    var
-        WarehouseReceiptLine: Record "Warehouse Receipt Line";
-    begin
-        WarehouseReceiptLine.Reset();
-        WarehouseReceiptLine.SetCurrentKey("Source No.", "Item No.", "BET FN Colour", "BET FN Size Run", "Location Code", "Source Type", "Source Subtype");
-        WarehouseReceiptLine.SetRange("Source Type", SourceType);
-        WarehouseReceiptLine.SetRange("Source Subtype", SourceSubtype);
-        WarehouseReceiptLine.SetRange("Source No.", SourceNo);
-        WarehouseReceiptLine.SetRange("Item No.", ItemNo);
-        WarehouseReceiptLine.SetRange("BET FN Colour", ColourCode);
-        WarehouseReceiptLine.SetRange("BET FN Size Run", SizeRun);
-        WarehouseReceiptLine.SetRange("Location Code", LocationCode);
-        WarehouseReceiptLine.CalcSums(Quantity);
-
-        exit(WarehouseReceiptLine.Quantity);
     end;
 
     procedure SetFlowFiltersOnTempRec(var TransferOrderStatistic_PT: Record "BET FN Transfer Order Stats"; FilterFieldOption_P: Option "Document No. Filter","Transfer-from Code Filter","Transfer-to Code Filter","Shipment Date Filter","Receipt Date Filter","Order Season Filter","Status Filter","Item No. Filter","Size Run Filter","Colour Filter","Item No. 2 Filter"; FilterFieldValue_P: Text)

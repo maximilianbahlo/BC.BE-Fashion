@@ -6,6 +6,8 @@ using System.Environment;
 codeunit 5407566 "EDI ItemConversion FieldLength" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
+    Subtype = Upgrade;
+
     Permissions = tabledata "BET FN EDI Item Category Con" = ri,
         tabledata "BET FN Feature Key" = r,
         tabledata "BET FN EDI Item Category Conv" = r,

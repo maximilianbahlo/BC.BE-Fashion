@@ -8,15 +8,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
     {
         addbefore("Sell-to Customer No.")
         {
-            field("BET FN Return Type"; Rec."BET FN Return Type")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
-                ObsoleteTag = '26.3';
-                Visible = false;
-            }
-
             field("BET FN ReturnType"; Rec."BET FN ReturnType")
             {
                 ApplicationArea = All;
@@ -280,33 +271,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
     actions
     {
-        addafter("Cred&it Memos")
-        {
-            action("BET FN Cred&it Memos")
-            {
-                ApplicationArea = All;
-                Caption = 'Credit Memos';
-                ToolTip = 'Credit Memos';
-                Image = CreditMemo;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#37852 Pending removal - Reason (29.0)';
-                ObsoleteTag = '26.0';
-
-                trigger OnAction()
-                var
-                    AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
-                begin
-                    // [licensing]
-                    BETFNLicenseCheckMgt.CheckLicense();
-
-                    Clear(AvailabilityCalcMgt_LC);
-#pragma warning disable AL0432
-                    AvailabilityCalcMgt_LC.ShowSalesCrMemoFromReturnOrder(Rec."No.");
-#pragma warning restore AL0432
-                end;
-            }
-        }
-
         addafter(GetPostedDocumentLinesToReverse)
         {
             action("BET FN Register Return Order")

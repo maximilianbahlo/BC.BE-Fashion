@@ -159,18 +159,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     RunPageLink = "No." = field("No.");
                     ShortcutKey = 'Shift+F7';
                 }
-                action(Statistics)
-                {
-                    Caption = 'Statistics';
-                    ToolTip = 'Statistics';
-                    Image = Statistics;
-                    RunObject = page "Purchase Receipt Statistics";
-                    RunPageLink = "No." = field("No.");
-                    ShortcutKey = 'F7';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#39895 Pending removal - In promoted actions moved to "Stats".';
-                    ObsoleteTag = '26.5';
-                }
                 action("Co&mments")
                 {
                     Caption = 'Comments';

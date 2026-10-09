@@ -36,13 +36,6 @@ page 5407686 "BET FN MDE Whse Rec Scan Stat"
                 field("Variant Text"; Rec."Variant Text")
                 {
                 }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field("GTIN Code"; Rec."GTIN Code")
                 {
                 }

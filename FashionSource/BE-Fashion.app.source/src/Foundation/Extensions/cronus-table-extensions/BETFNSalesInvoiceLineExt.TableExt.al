@@ -99,7 +99,7 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

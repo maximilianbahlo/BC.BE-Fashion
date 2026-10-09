@@ -37,14 +37,6 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             {
                 ApplicationArea = All;
             }
-            field("BET FN Blocked For Purchase"; Rec."BET FN Blocked For Purchase")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#32748 - field will be removed. Use BC standard field "Purchasing Blocked" instead. Activate in FN Feature Management.';
-                ObsoleteTag = '25.3';
-                Visible = BETFNBlockedForPurchasingVisible;
-            }
             field("BET FN Inventory"; Rec."BET FN Inventory")
             {
                 ApplicationArea = All;
@@ -188,13 +180,4 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             }
         }
     }
-    var
-        BETFNBlockedForPurchasingVisible: Boolean;
-
-    trigger OnOpenPage()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
-    begin
-        BETFNBlockedForPurchasingVisible := not BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled();
-    end;
 }

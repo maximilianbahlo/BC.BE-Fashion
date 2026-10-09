@@ -370,17 +370,6 @@ page 5232620 "BET FN Fashion Role Center"
                     ToolTip = 'Ingredients';
                     RunObject = page "BET FN Ingredient List";
                 }
-                action("EAN List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'EAN Codes';
-                    ToolTip = 'Open the list of EAN Codes.';
-                    RunObject = page "BET FN EAN List";
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35558: replaced by GTIN List, switch to the new action immediately';
-                    ObsoleteTag = '26.3';
-                }
                 action("GTIN List")
                 {
                     ApplicationArea = All;
@@ -683,28 +672,6 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Sample Types';
                     ToolTip = 'Sample Types.';
                     RunObject = page "BET FN Sample Type";
-                }
-                action("Model Procedure Tasks")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Model Procedure Tasks';
-                    ToolTip = 'Model Procedure Tasks.';
-                    Visible = false;
-                    RunObject = page "BET FN Model Procedure Tasks";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain (26.0)';
-                    ObsoleteTag = '26.5';
-                }
-                action("Model Procedure Template")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Model Procedure Template';
-                    ToolTip = 'Model Procedure Template.';
-                    Visible = false;
-                    RunObject = page "BET FN Model Procedure Tmplt";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Removed to Page Process Chain Task';
-                    ObsoleteTag = '26.0';
                 }
                 action("Admeasurement Scale Templates2")
                 {

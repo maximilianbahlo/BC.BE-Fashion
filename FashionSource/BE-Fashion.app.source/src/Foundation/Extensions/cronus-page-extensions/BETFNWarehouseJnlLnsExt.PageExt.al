@@ -28,14 +28,6 @@ pageextension 5079229 "BET FN Warehouse Jnl Lns Ext" extends "Warehouse Journal 
             {
                 ApplicationArea = All;
             }
-            field("BET FN EAN"; Rec."BET FN EAN")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN GTIN, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-                Visible = false;
-            }
             field("BET FN GTIN"; Rec."BET FN GTIN")
             {
                 ApplicationArea = All;

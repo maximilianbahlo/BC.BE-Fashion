@@ -89,7 +89,7 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
             else
             if ("Item No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

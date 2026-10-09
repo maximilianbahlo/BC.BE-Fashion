@@ -50,24 +50,7 @@ page 5232619 "BET FN PDM Activities"
                 {
                 }
             }
-            cuegroup(Tasks)
-            {
-                Caption = 'Tasks';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#37157 Removed to  Process Chain';
-                ObsoleteTag = '26.0';
-
-                field("Model Procedure Tasks open"; Rec."Model Procedure Tasks open")
-                {
-                    ApplicationArea = All;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Removed to  Process Chain';
-                    ObsoleteTag = '26.0';
-                }
-            }
-            cuegroup("Orders and Whse. Receipts")
+           cuegroup("Orders and Whse. Receipts")
             {
                 Caption = 'Orders and Whse. Receipts';
                 field("Sample Orders"; Rec."Sample Orders")

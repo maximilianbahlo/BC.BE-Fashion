@@ -284,46 +284,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         end;
     end;
 
-    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequence no mgt call in init', '26.4')]
-    procedure InsertEntriesFromReduction2(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; var NextEntryNo_P: Integer; PriceCorrection: Boolean)
-    var
-        Item_LT: Record Item;
-        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
-    begin
-        // VK-Lagerwertposten aus Brutto-Preisabschrift
-        StockValueEntry_GT.Init();
-        StockValueEntry_GT."Entry No." := SequenceNoMgt.GetNextSeqNo(Database::"BET FN Stock Value Entry");
-        StockValueEntry_GT."Posting Date" := PostingDate_P;
-        StockValueEntry_GT."Item No." := ItemLedgerEntry_PT."Item No.";
-        StockValueEntry_GT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
-        StockValueEntry_GT."Location Code" := ItemLedgerEntry_PT."Location Code";
-        StockValueEntry_GT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
-        StockValueEntry_GT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
-        StockValueEntry_GT.Positive := ItemLedgerEntry_PT.Positive;
-        StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::Reduction;
-        StockValueEntry_GT."Valued Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
-        StockValueEntry_GT."Valuation Price" := ValuationPrice_P;
-        StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valued Quantity" * StockValueEntry_GT."Valuation Price";
-        StockValueEntry_GT."Reduction (Expected)" := -StockValueEntry_GT."Sales Stock Value";
-        StockValueEntry_GT."Reduction (Actual)" := 0;
-        StockValueEntry_GT."Reduction Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
-        StockValueEntry_GT.Expected := true;
-        StockValueEntry_GT."Equation Location Code" := ItemLedgerEntry_PT."BET FN Equation Location Code";
-        StockValueEntry_GT."Document No." := DocumentNo_P;
-        StockValueEntry_GT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
-        StockValueEntry_GT.Size := ItemLedgerEntry_PT."BET FN Size";
-        StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
-        StockValueEntry_GT."GTIN Code" := ItemLedgerEntry_PT."BET FN GTIN Code";
-        Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-        StockValueEntry_GT."Ident Numbers Type Enum" := Item_LT."BET FN Ident Nos Type Enum";
-        StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
-        StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
-        StockValueEntry_GT."Price Correction" := PriceCorrection;
-        if StockValueEntry_GT."Price Correction" then
-            StockValueEntry_GT."Reduction (Expected)" := 0;
-        StockValueEntry_GT.Insert();
-    end;
-
     internal procedure InsertEntriesFromReduction2(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; PriceCorrection: Boolean)
     var
         Item_LT: Record Item;
@@ -426,41 +386,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         end;
     end;
 
-    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequence no mgt call in init', '26.4')]
-    procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PstdPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextStockValueEntryNo_P: Integer)
-    var
-        StockValueEntry_LT: Record "BET FN Stock Value Entry";
-        NewValuationPrice_L: Decimal;
-        OldValuationPrice_L: Decimal;
-    begin
-        BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Skip Stock Value Entries" then
-            exit;
-        // Insert stock value entries for posted price mgt detail line.
-        StockValueEntry_LT.Reset();
-        StockValueEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
-        if not StockValueEntry_LT.IsEmpty() then begin
-            StockValueEntry_LT.CalcSums("Valuation Price");
-            OldValuationPrice_L := StockValueEntry_LT."Valuation Price";
-        end else
-            Clear(OldValuationPrice_L);
-
-        NewValuationPrice_L := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" - OldValuationPrice_L;
-
-        PriceMgtDetailLine_PT.Quantity := PriceMgtDetailLine_PT.Quantity + ItemLedgerEntry_PT."Remaining Quantity";
-
-        PriceMgtDetailLine_PT."Inventory Sales Value" := PriceMgtDetailLine_PT."Inventory Sales Value"
-                                                          + OldValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity";
-        PriceMgtDetailLine_PT."New Inventory Sales Value" := PriceMgtDetailLine_PT."New Inventory Sales Value"
-                                                              + (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" * ItemLedgerEntry_PT."Remaining Quantity");
-
-        PriceMgtDetailLine_PT."Reduction Amount" := PriceMgtDetailLine_PT."Reduction Amount"
-                                                    - (NewValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity");
-
-        if NewValuationPrice_L <> 0 then
-            InsertEntriesFromReduction2(ItemLedgerEntry_PT, WorkDate(), NewValuationPrice_L, PstdPriceManagement_PT."No.", PstdPriceManagement_PT."Price Correction");
-    end;
-
     internal procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PstdPriceManagement_PT: Record "BET FN Posted Price Mgt Header")
     var
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
@@ -502,14 +427,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             ItemLedgerEntry."BET FN Transfer Correction" := true;
             InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
         end;
-    end;
-
-    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequence no mgt call in init', '26.4')]
-    procedure GetLastStockValueEntryNo(): Decimal
-    var
-        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
-    begin
-        exit(SequenceNoMgt.GetNextSeqNo(Database::"BET FN Stock Value Entry"));
     end;
 
     local procedure GetFashionSetup()

@@ -159,7 +159,7 @@ table 5079328 "BET FN Commission Calcu Ln"
             Editable = false;
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
             ObsoleteTag = '26.2';
         }

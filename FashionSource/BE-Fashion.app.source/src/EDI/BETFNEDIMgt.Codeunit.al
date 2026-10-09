@@ -82,20 +82,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         Line := Format(CharBuffer) + Line;
     end;
 
-
-    /// <summary>
-    /// Moves a processed file to the archive directory.
-    /// </summary>
-    /// <param name="FullFileName">Full path of the file to be archived.</param>
-    [Obsolete('#38725: use ArchiveEDIFile instead', '26.4')]
-    procedure ArchiveFile(FullFileName: Text[2048])
-    var
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-    begin
-        this.GetHandler(BETFNEDIStorage);
-        BETFNEDIStorage.ArchiveFile(FullFileName);
-    end;
-
     [ErrorBehavior(ErrorBehavior::Collect)]
     procedure ArchiveEDIFile(var FullFileName: Text[2048])
     var
@@ -2244,53 +2230,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         Commit(); // finish the processing transaction before returning failure
         exit(false);
     end;
-
-    [Obsolete('#32422 The procedure is no longer needed.', '26.0')]
-    procedure UpdateInboundConversions(VendorNo_P: Code[20]; EDIPartnerCode_P: Code[10])
-    var
-        EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
-        EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-#pragma warning disable AL0432
-        EDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
-#pragma warning restore AL0432
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
-        EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
-        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
-    begin
-        EDIColourConversion_LT.Reset();
-        EDIColourConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIColourConversion_LT.IsEmpty() then
-            EDIColourConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-
-        EDISizeConversion_LT.Reset();
-        EDISizeConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDISizeConversion_LT.IsEmpty() then
-            EDISizeConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-
-        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() = true then begin
-            EDIItemCategoryConversion_LT.Reset();
-            EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-            if not EDIItemCategoryConversion_LT.IsEmpty() then
-                EDIItemCategoryConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end else begin
-            EDIItemCategoryConversion.Reset();
-            EDIItemCategoryConversion.SetRange("Vendor No. internal", VendorNo_P);
-            if not EDIItemCategoryConversion.IsEmpty() then
-                EDIItemCategoryConversion.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end;
-
-        EDIBrandConversion_LT.Reset();
-        EDIBrandConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIBrandConversion_LT.IsEmpty() then
-            EDIBrandConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-
-        EDISeasonConversion_LT.Reset();
-        EDISeasonConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDISeasonConversion_LT.IsEmpty() then
-            EDISeasonConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-    end;
-
     procedure IsConvertCharacters(FileEncoding: Enum "BET FN EDI File Encoding"): Boolean
     begin
         if FileEncoding in [FileEncoding::"UTF-8", FileEncoding::"UTF-16"] then

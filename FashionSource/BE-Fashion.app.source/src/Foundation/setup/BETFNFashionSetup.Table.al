@@ -60,7 +60,7 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Create EAN card automatically';
             InitValue = true;
             ToolTip = 'Specifies if EAN-codes will be automatically created.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558 replaced by Create GTIN automatically. Move to the new field immedialely.';
             ObsoleteTag = '26.3';
         }
@@ -104,7 +104,7 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'EAN Codes';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the EAN-Codes.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '26.3';
             ObsoleteReason = '#38558 replaced by GTIN Codes. Move to the new field immedialely.';
         }
@@ -355,8 +355,8 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(65; "Use Calendar for Purchase"; Boolean)
         {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37944 Pending - No functionality behind field (will be removed on version 29)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37944 Removed - No functionality behind field';
             ObsoleteTag = '26.0';
             Caption = 'Use Calendar for Purchase';
             ToolTip = 'Specifies if Calendar is used for Purchase.';
@@ -745,8 +745,8 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Process Chain Nos.';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the number-series for Process Chains.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37157 Pending removal - Moved to process Chain';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37157 Removed - Moved to process Chain';
             ObsoleteTag = '26.1';
         }
         field(613; "Delivery Distribution Nos."; Code[20])

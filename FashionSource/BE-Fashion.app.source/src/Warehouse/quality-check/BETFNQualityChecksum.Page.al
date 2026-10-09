@@ -64,12 +64,6 @@ page 5232670 "BET FN Quality Checksum"
                 field("First Shipment Date"; Rec."First Shipment Date")
                 {
                 }
-                field("Creation Date"; Rec."Creation Date")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#29179 Pending - field will be replaced with System field (29.0)';
-                    ObsoleteTag = '26.0';
-                }
                 field("Withdrawal exists"; Rec."Withdrawal exists")
                 {
                     Visible = false;

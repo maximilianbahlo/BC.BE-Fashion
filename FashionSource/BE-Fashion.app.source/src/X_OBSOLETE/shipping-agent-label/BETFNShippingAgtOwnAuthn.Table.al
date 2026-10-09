@@ -71,17 +71,12 @@ table 5232721 "BET FN Shipping Agt Own Authn"
             Caption = 'UPS negotiated Rates';
         }
     }
-
     keys
     {
         key(Key1; "Interface Type", "Own Auth. Type", "Own Auth. Code")
         {
             Clustered = true;
         }
-    }
-
-    fieldgroups
-    {
     }
 }
 

@@ -34,7 +34,6 @@ codeunit 5241210 "No Series Labels"
         KORRSTORNOTok: Label 'KORRSTORNO', Locked = true, MaxLength = 20;
         KORRSTOPlusTok: Label 'KORRSTO+', Locked = true, MaxLength = 20;
         VKVERTEILETok: Label 'VKVERTEILE', Locked = true, MaxLength = 20;
-        LIEFERKETTTok: Label 'LIEFERKETT', Locked = true, MaxLength = 20;
         ORDERVORSCTok: Label 'ORDERVORSC', Locked = true, MaxLength = 20;
         ORDSPLITTok: Label 'ORDSPLIT', Locked = true, MaxLength = 20;
         LAGKORRTok: Label 'LAG-KORR', Locked = true, MaxLength = 20;
@@ -71,7 +70,6 @@ codeunit 5241210 "No Series Labels"
         SalesOrderCorrectionsLbl: Label 'Sales Order Corrections', MaxLength = 100;
         PostedSalesOrderCorrectionsLbl: Label 'Posted Sales Order Corrections', MaxLength = 100;
         SalesDistributionLbl: Label 'Sales Distribution', MaxLength = 100;
-        ProcessChainsLbl: Label 'Process Chains', MaxLength = 100;
         OrderProposalsLbl: Label 'Order Proposals', MaxLength = 100;
         OrderSplitsLbl: Label 'Order Splits', MaxLength = 100;
         LogisticCorrectionsLbl: Label 'Logistic Corrections', MaxLength = 100;
@@ -206,11 +204,6 @@ codeunit 5241210 "No Series Labels"
     procedure GetVKVERTEILETok(): Code[20]
     begin
         exit(VKVERTEILETok);
-    end;
-
-    procedure GetLIEFERKETTTok(): Code[20]
-    begin
-        exit(LIEFERKETTTok);
     end;
 
     procedure GetORDERVORSCTok(): Code[20]
@@ -382,11 +375,6 @@ codeunit 5241210 "No Series Labels"
     procedure GetSalesDistributionLbl(): Text[100]
     begin
         exit(SalesDistributionLbl);
-    end;
-
-    procedure GetProcessChainsLbl(): Text[100]
-    begin
-        exit(ProcessChainsLbl);
     end;
 
     procedure GetOrderProposalsLbl(): Text[100]

@@ -339,13 +339,6 @@ page 5079200 "BET FN Fashion Setup"
                 field("Filter empty lines (Purchase)"; Rec."Filter empty lines (Purchase)")
                 {
                 }
-                field("Use Calendar for Purchase"; Rec."Use Calendar for Purchase")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37944 Pending - No functionality behind field (will be removed on version 29)';
-                    ObsoleteTag = '26.0';
-                }
                 field("Img Attachment Type (Purchase)"; Rec."Img Attachment Type (Purchase)")
                 {
                 }
@@ -435,13 +428,6 @@ page 5079200 "BET FN Fashion Setup"
                     ObsoleteTag = '27.5';
                     Visible = false;
                 }
-                field("Create EAN card automaticly"; Rec."Create EAN card automaticly")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '26.3';
-                    ObsoleteReason = '#38558 replaced by GTIN Codes. Move to the new field immedialely.';
-                    Visible = false;
-                }
                 field("Create GTIN automatically"; Rec."Create GTIN automatically")
                 {
                 }
@@ -489,13 +475,6 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Single Ident Nos."; Rec."Single Ident Nos.")
                 {
-                }
-                field("EAN Codes"; Rec."EAN Codes")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '26.3';
-                    ObsoleteReason = '#38558 replaced by GTIN Codes. Move to the new field immedialely.';
-                    Visible = false;
                 }
                 field("GTIN Codes"; Rec."GTIN Codes")
                 {
@@ -571,13 +550,6 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Reg. Inv. Restacking Nos."; Rec."Reg. Inv. Restacking Nos.")
                 {
-                }
-                field("Process Chain Nos."; Rec."Process Chain Nos.")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending removal - Moved to process chain';
-                    ObsoleteTag = '26.1';
                 }
                 field("Order Proposal Nos."; Rec."Order Proposal Nos.")
                 {

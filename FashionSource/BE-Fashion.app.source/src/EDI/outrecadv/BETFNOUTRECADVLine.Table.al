@@ -10,7 +10,7 @@ table 5232663 "BET FN OUT RECADV Line"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37393 Pending - OUT RECADV message will be omitted from the system.';
     ObsoleteTag = '25.5';
 

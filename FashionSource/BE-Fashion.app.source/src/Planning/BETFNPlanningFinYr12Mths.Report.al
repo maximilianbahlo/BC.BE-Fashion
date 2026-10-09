@@ -211,14 +211,7 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
     begin
         PlanDoc_LT.Get(DocNo_P);
         PlanType_LT.Get(PlanDoc_LT."Planning Type");
-#pragma warning disable AL0432
-        if PlanType_LT."Company Plan" then begin
-#pragma warning restore AL0432
-            CompanyDocNo_G := PlanDoc_LT."No.";
-            FinancialYear_G := PlanDoc_LT."Financial Year";
-            ReportCaption_G := 'Geschäftsjahresplanung - ' + FinancialYear_G;
-        end else
-            Error(ReportAvailForGlPlanningErr);
+        Error(ReportAvailForGlPlanningErr);
     end;
 }
 

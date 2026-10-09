@@ -86,28 +86,6 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
                 exit(false);
     end;
 
-    /// <summary>
-    /// Returns an EAN for the item no. and variant code of the assembly header.
-    /// </summary>
-    /// <param name="AssemblyHeader_PT"></param>
-    [Obsolete('#38558: replaced by GetGTIN, switch to the new function immediately.', '26.3')]
-    procedure GetEAN_FN(var AssemblyHeader_PT: Record "Assembly Header")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        if (AssemblyHeader_PT."Variant Code" = '') or (AssemblyHeader_PT."Item No." = '') then
-            exit;
-
-        EAN_LT.Reset();
-        EAN_LT.SetCurrentKey("Item No.", "Variant Code");
-        EAN_LT.SetRange("Item No.", AssemblyHeader_PT."Item No.");
-        EAN_LT.SetRange("Variant Code", AssemblyHeader_PT."Variant Code");
-        if EAN_LT.Find('-') and (EAN_LT.Next() = 0) then
-            AssemblyHeader_PT."BET FN EAN Code" := EAN_LT.Code
-    end;
-
     procedure GetGTIN(var AssemblyHeader: Record "Assembly Header")
     var
         ItemReference: Record "Item Reference";

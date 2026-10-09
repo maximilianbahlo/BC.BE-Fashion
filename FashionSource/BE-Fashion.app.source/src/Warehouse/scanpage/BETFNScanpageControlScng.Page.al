@@ -2158,20 +2158,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         end;
     end;
 
-    [Obsolete('This method is obsolete. Please use ClosePageFunction() in Codeunit "BET FN Shpg Stat Function".', '26.2')]
-    procedure ClosePageFunction()
-    var
-        ShippingStation: Record "BET FN Shipping Station";
-    begin
-        ShippingStation.Reset();
-        ShippingStation.SetRange("User ID", UserId());
-        if ShippingStation.FindFirst() then begin
-            ShippingStation."User ID" := '';
-            ShippingStation."Login Date" := 0D;
-            ShippingStation.Modify();
-        end;
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnDirectShipmentPosting_OnBeforeWhsePostShipFNRun(var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt")
     begin

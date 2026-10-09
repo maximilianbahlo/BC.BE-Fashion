@@ -29,7 +29,7 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             Caption = 'EAN Code';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

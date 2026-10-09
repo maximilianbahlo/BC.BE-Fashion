@@ -40,13 +40,6 @@ page 5407596 "BET FN Store S. Return Order"
                         exit(Rec.LookupSellToCustomerName(Text));
                     end;
                 }
-                field("BET FN Return Type"; Rec."BET FN Return Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
 
                 field("BET FN ReturnType"; Rec."BET FN ReturnType")
                 {

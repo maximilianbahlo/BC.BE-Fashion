@@ -137,37 +137,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                EAN_LT: Record "BET FN EAN";
-                TransferLineBuffer_LT: Record "Transfer Line";
-                FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-            begin
-                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
-                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, FieldNo("BET FN EAN Code"));
-
-                if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-#pragma warning disable AL0432                    
-                    FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
-#pragma warning restore AL0432                    
-#pragma warning disable LC0068
-                    EAN_LT.Get("BET FN EAN Code");
-#pragma warning restore LC0068
-                    case EAN_LT."EAN Type" of
-                        EAN_LT."EAN Type"::"Item Variant":
-                            begin
-                                TransferLineBuffer_LT := Rec;
-                                Validate("Item No.", EAN_LT."Item No.");
-                                Validate("Variant Code", EAN_LT."Variant Code");
-                                "BET FN EAN Code" := TransferLineBuffer_LT."BET FN EAN Code";
-                            end;
-                    end;
-                end;
-            end;
         }
         field(5079221; "BET FN GTIN Code"; Code[50])
         {

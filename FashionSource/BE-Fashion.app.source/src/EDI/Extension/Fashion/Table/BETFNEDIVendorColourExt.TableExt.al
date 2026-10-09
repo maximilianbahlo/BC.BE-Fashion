@@ -6,7 +6,7 @@ tableextension 5079242 "BET FN EDI Vendor Colour Ext" extends "BET FN Vendor Col
         {
             Caption = 'PRICAT Colour and Description';
             DataClassification = CustomerContent;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'This field is no longer needed as the information is available in "Vendor Colour Description 2".';
             ObsoleteTag = '26.3';
         }

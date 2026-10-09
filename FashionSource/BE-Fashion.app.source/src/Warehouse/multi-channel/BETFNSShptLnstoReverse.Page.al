@@ -54,13 +54,6 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
                 field("BET FN Size"; Rec."BET FN Size")
                 {
                 }
-                field("BET FN EAN Code"; Rec."BET FN EAN Code")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
                 {
                 }

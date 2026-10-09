@@ -953,20 +953,6 @@ page 5079217 "BET FN Bundle Card"
                 {
                     Caption = 'Fashion Details';
                     Image = ViewDetails;
-                    action(EAN)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'EAN';
-                        ToolTip = 'EAN';
-                        Image = BarCode;
-                        RunObject = page "BET FN EAN List";
-                        RunPageLink = "Item No." = field("No.");
-                        RunPageView = sorting("Item No.");
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new action immediately.';
-                        ObsoleteTag = '26.3';
-                    }
                     action(GTIN)
                     {
                         ApplicationArea = All;

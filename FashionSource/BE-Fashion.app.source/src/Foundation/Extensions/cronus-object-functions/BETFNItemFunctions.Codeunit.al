@@ -115,119 +115,6 @@ codeunit 5079410 "BET FN Item Functions"
         OnAfterCopyDefaultValuesFromItemCategory(ItemCategory, Item, xItem);
     end;
 
-    /// <summary>
-    /// CreateEANCards_FN.
-    /// </summary>
-    /// <param name="Item">Record Item.</param>
-    [Obsolete('#38558: replaced by CreateGTINs, switch to the new function immediately.', '26.3')]
-    procedure CreateEANCards_FN(Item: Record Item)
-    var
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-#pragma warning disable AL0432        
-        BETFNEAN2: Record "BET FN EAN";
-        BETFNEAN: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
-        ItemVariant: Record "Item Variant";
-        Vendor: Record Vendor;
-        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
-        NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        IsHandled: Boolean;
-    begin
-#pragma warning disable AL0432        
-        OnBeforeCreateEANCards_FN(Item, IsHandled);
-#pragma warning restore AL0432        
-        if IsHandled then
-            exit;
-
-        // Übernommen aus TAB27
-
-        ItemVariant.SetRange("Item No.", Item."No.");
-        BETFNFashionSetup.Get();
-        if BETFNFashionSetup."EAN Codes" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("EAN Codes"));
-        OnCreateEANCardsBeforeFindItemVariant(ItemVariant, Item);
-        if ItemVariant.Find('-') then
-            repeat
-                BETFNEAN2.Reset();
-                BETFNEAN2.SetCurrentKey("Item No.", "Variant Code");
-                BETFNEAN2.SetRange("Item No.", ItemVariant."Item No.");
-                BETFNEAN2.SetRange("Variant Code", ItemVariant.Code);
-                if BETFNEAN2.IsEmpty() then begin
-                    BETFNEAN.Init();
-                    BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
-#pragma warning disable AL0432                    
-                    BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
-#pragma warning restore AL0432
-
-                    BETFNEAN."Item No." := Item."No.";
-                    BETFNEAN."Vendor No." := Item."Vendor No.";
-                    BETFNEAN."Vendor Item No. 50" := Item."Vendor Item No.";
-
-                    BETFNEAN.Description := Item.Description;
-                    BETFNEAN.Season := Item."BET FN Season";
-                    BETFNEAN."Unit of Measure Code" := Item."Base Unit of Measure";
-                    BETFNEAN."Item Category Code" := Item."Item Category Code";
-                    BETFNEAN."Label Type" := Item."BET FN Label Type";
-                    BETFNEAN."No. Series" := BETFNFashionSetup."EAN Codes";
-
-                    BETFNEAN."Variant Code" := ItemVariant.Code;
-                    BETFNEAN."Size Run" := ItemVariant."BET FN Size Run";
-                    BETFNEAN.Size := ItemVariant."BET FN Size";
-                    BETFNEAN."Colour Code" := ItemVariant."BET FN Colour";
-
-                    BETFNColoursAssigned.Reset();
-                    BETFNColoursAssigned.SetRange("Item No.", ItemVariant."Item No.");
-                    BETFNColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
-                    if BETFNColoursAssigned.FindFirst() then
-                        BETFNEAN."Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
-
-                    if Vendor.Get(Item."Vendor No.") then
-                        if Vendor."BET FN Use Vendor Colours" then begin
-                            BETFNVendorColoursAssigned.Reset();
-                            BETFNVendorColoursAssigned.SetRange("Item No.", Item."No.");
-                            BETFNVendorColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
-                            BETFNVendorColoursAssigned.SetRange("Vendor No.", Item."Vendor No.");
-                            if BETFNVendorColoursAssigned.Find('-') and (BETFNVendorColoursAssigned.Next() = 0) then begin
-                                BETFNEAN."Vendor Colour" := BETFNVendorColoursAssigned."Vendor Colour Code";
-                                BETFNEAN."Vendor Colour Desription" := BETFNVendorColoursAssigned."Vendor Colour Description";
-                            end;
-                        end;
-
-                    OnCreateEANCardsBeforeInsert(BETFNEAN, ItemVariant, Item, Vendor, BETFNColoursAssigned, BETFNVendorColoursAssigned, BETFNFashionSetup);
-                    BETFNEAN.Insert();
-                end;
-            until ItemVariant.Next() = 0
-        else
-            if Item."BET FN Ident Nos Type Enum" = Item."BET FN Ident Nos Type Enum"::Default then begin
-                BETFNEAN2.Reset();
-                BETFNEAN2.SetCurrentKey("Item No.", "Variant Code");
-                BETFNEAN2.SetRange("Item No.", Item."No.");
-                if BETFNEAN2.IsEmpty() then begin
-                    BETFNEAN.Init();
-                    BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
-#pragma warning disable AL0432                    
-                    BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
-#pragma warning restore AL0432
-
-                    BETFNEAN."Item No." := Item."No.";
-                    BETFNEAN."Vendor No." := Item."Vendor No.";
-                    BETFNEAN."Vendor Item No. 50" := Item."Vendor Item No.";
-
-                    BETFNEAN.Description := Item.Description;
-                    BETFNEAN.Season := Item."BET FN Season";
-                    BETFNEAN."Unit of Measure Code" := Item."Base Unit of Measure";
-                    BETFNEAN."Item Category Code" := Item."Item Category Code";
-                    BETFNEAN."Label Type" := Item."BET FN Label Type";
-                    BETFNEAN."No. Series" := BETFNFashionSetup."EAN Codes";
-
-                    BETFNEAN.Insert();
-                end;
-            end;
-    end;
-
     procedure OpenCreateVariants(ItemNo: Code[20])
     var
         Item: Record Item;
@@ -1159,12 +1046,6 @@ codeunit 5079410 "BET FN Item Functions"
     begin
     end;
 
-    [Obsolete('#38558: replaced by OnBeforeCreateGTINs. Switch to the new function immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateEANCards_FN(Item_PT: Record Item; var IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateGTINs(Item: Record Item; var IsHandled: Boolean)
     begin
@@ -1191,13 +1072,17 @@ codeunit 5079410 "BET FN Item Functions"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#50696 Pending removal - Not used anymore (will be removed in 30.0)', '28.5')]
     local procedure OnCreateEANCardsBeforeFindItemVariant(var ItemVariant: Record "Item Variant"; Item: Record Item)
     begin
     end;
 
+    [Obsolete('#50696 Pending removal - Not used anymore (will be removed in 30.0)', '28.5')]
     [IntegrationEvent(false, false)]
 #pragma warning disable AL0432
+#pragma warning disable AL0433
     local procedure OnCreateEANCardsBeforeInsert(var BETFNEAN: Record "BET FN EAN"; ItemVariant: Record "Item Variant"; Item: Record Item; Vendor: Record Vendor; BETFNColoursAssigned: Record "BET FN Colours Assigned"; BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; BETFNFashionSetup: Record "BET FN Fashion Setup")
+#pragma warning restore AL0433
 #pragma warning restore AL0432
     begin
     end;

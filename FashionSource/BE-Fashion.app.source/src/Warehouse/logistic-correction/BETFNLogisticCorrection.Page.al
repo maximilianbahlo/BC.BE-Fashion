@@ -192,19 +192,6 @@ page 5407658 "BET FN Logistic Correction"
                     }
                 }
             }
-
-            group(Informationen)
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#37900 - Pending removal -  Group is removed (Refactoring)';
-                ObsoleteTag = '26.2';
-            }
-            group(Values)
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#37900 - Pending removal -  Group is removed (Refactoring)';
-                ObsoleteTag = '26.2';
-            }
         }
         area(FactBoxes)
         {
@@ -257,27 +244,6 @@ page 5407658 "BET FN Logistic Correction"
             {
                 Caption = 'Functions';
                 Image = "Action";
-                action("Get completly Inventory")
-                {
-                    Caption = 'Get completly Inventory';
-                    ToolTip = 'Get completly Inventory';
-                    Image = GetEntries;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37900 - Pending removal -  Action is replaced by Get Inventory (Refactoring)';
-                    ObsoleteTag = '26.2';
-
-                    trigger OnAction()
-                    var
-                        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
-
-                    begin
-                        Clear(LogisticCorrectionMgt_LC);
-#pragma warning disable AL0432 //Req #37900
-                        LogisticCorrectionMgt_LC.GetCompletlyInventory(Rec, true);
-#pragma warning restore AL0432 //Req #37900
-                    end;
-                }
 
                 action("Get Inventory")
                 {
@@ -358,14 +324,6 @@ page 5407658 "BET FN Logistic Correction"
             group(Category_Process)
             {
                 Caption = 'Process';
-#pragma warning disable AL0432 //Req #37900
-                actionref("Get completly Inventory_Promoted"; "Get completly Inventory")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37900 - Pending removal -  Action is replaced by Get Inventory (Refactoring)';
-                    ObsoleteTag = '26.2';
-                }
-#pragma warning restore AL0432 //Req #37900
                 actionref("Get Inventory_Promoted"; "Get Inventory")
                 {
                 }

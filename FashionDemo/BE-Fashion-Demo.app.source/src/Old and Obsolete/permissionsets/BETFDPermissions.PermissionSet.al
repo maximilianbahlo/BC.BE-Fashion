@@ -27,7 +27,6 @@ permissionset 5594430 "BET FD Permissions"
         codeunit "BET FD Create Deficiency" = X,
         codeunit "BET FD Create Demo Data" = X,
         codeunit "BET FD Create Division" = X,
-        codeunit "BET FD Create EAN" = X,
         codeunit "BET FD Create EDI Error Code" = X,
         codeunit "BET FD Create EDI Partner" = X,
         codeunit "BET FD Create EDI Setup" = X,

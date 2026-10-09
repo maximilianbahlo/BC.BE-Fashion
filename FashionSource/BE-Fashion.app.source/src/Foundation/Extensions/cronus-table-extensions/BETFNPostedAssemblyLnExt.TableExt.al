@@ -48,7 +48,7 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
                                             Size = field("BET FN Size"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

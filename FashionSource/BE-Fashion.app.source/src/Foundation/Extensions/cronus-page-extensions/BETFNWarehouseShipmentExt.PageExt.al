@@ -724,6 +724,10 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             actionref("BET FN Delivery Information_Promoted"; "BET FN Delivery Information")
 #pragma warning restore AL0432
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#39159 Pending removal - Will be removed at version 29.3';
+                ObsoleteTag = '26.3';
+
             }
         }
     }

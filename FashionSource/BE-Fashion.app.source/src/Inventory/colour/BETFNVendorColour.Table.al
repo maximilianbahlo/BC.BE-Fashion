@@ -82,8 +82,8 @@ table 5079214 "BET FN Vendor Colour"
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
             ToolTip = 'Specifies the Edit Statistic Colour Code.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#38220 Pending removal - "Statistic Colour Code" is used instead';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#38220 Removed - "Statistic Colour Code" is used instead';
             ObsoleteTag = '26.3';
         }
         field(9; "Statistic Colour Description"; Text[30])

@@ -13,7 +13,7 @@ table 5079411 "BET FN Sales Order Statistic"
     Permissions = tabledata "BET FN Sales Order Statistic" = rid,
         tabledata "Sales Header" = r,
         tabledata "Warehouse Shipment Line" = r;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#39647 Pending removal - whole funktionality obsolete(will be removed in Version 29)';
     ObsoleteTag = '26.5';
 
@@ -379,7 +379,6 @@ table 5079411 "BET FN Sales Order Statistic"
     procedure OpenFilterPageAsRunModal(CustomerNoAsFilter_P: Code[20])
     var
         SalesOrderStatistic_LT: Record "BET FN Sales Order Statistic";
-        SalesOrderStatisticFilter_LP: Page "BET FN Sales Order Stats Fltr";
     begin
         // Fkt. um in der Page die nachfolgende Statistikpage über OK und nicht über den obigen Button zu starten!!!
         if not SalesOrderStatistic_LT.FindFirst() then begin
@@ -388,19 +387,12 @@ table 5079411 "BET FN Sales Order Statistic"
             SalesOrderStatistic_LT.Insert();
             Commit(); // persist the statistic record before opening the follow-up statistics page
         end;
-
-        Clear(SalesOrderStatisticFilter_LP);
-        SalesOrderStatisticFilter_LP.Editable(true);
-        SalesOrderStatisticFilter_LP.LookupMode(true);
-        SalesOrderStatisticFilter_LP.SetRecord(SalesOrderStatistic_LT);
-        SalesOrderStatisticFilter_LP.RunModal();
     end;
 
     procedure OpenSalesOrderStatistik(DocumentNoFilter_P: Text; SelltoCustomerNoFilter_P: Text; LocationCodeFilter_P: Text; OrderTypeFilter_P: Text; StatusFilter_P: Text; OrderSeasonFilter_P: Text; ShipmentDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; BrandFilter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text; AgentFilter_P: Text; LatestWhsShipmentDateFilter_P: Text; CancelReasonFilter_P: Text)
     var
         SalesOrderStatistic_LT: Record "BET FN Sales Order Statistic";
         TempSalesOrderStatistic_LTT: Record "BET FN Sales Order Statistic" temporary;
-        SalesOrderStatistic_LP: Page "BET FN Sales Order Statistic";
     begin
         SalesOrderStatistic_LT.Reset();
         SalesOrderStatistic_LT.SetFilter("Document No. Filter", DocumentNoFilter_P);
@@ -422,11 +414,6 @@ table 5079411 "BET FN Sales Order Statistic"
         // Temp. Rec erzeugen....
         TempSalesOrderStatistic_LTT.DeleteAll();
         TempSalesOrderStatistic_LTT.CreateLinesWithQuery(SalesOrderStatistic_LT, TempSalesOrderStatistic_LTT);
-
-        // Temp. Rec anzeigen....
-        Clear(SalesOrderStatistic_LP);
-        SalesOrderStatistic_LP.CopyTempRec(TempSalesOrderStatistic_LTT);
-        SalesOrderStatistic_LP.RunModal();
     end;
 
     procedure CreateLinesWithQuery(var SalesOrderStatisticFilter_PT: Record "BET FN Sales Order Statistic"; var SalesOrderStatisticTemp_PT: Record "BET FN Sales Order Statistic")

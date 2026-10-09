@@ -129,7 +129,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

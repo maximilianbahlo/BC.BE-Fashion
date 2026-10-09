@@ -15,15 +15,6 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
         TotalBoxesTxt: Label 'Total No. of Boxes';
 
     /// <summary>
-    /// OnInitPage.
-    /// </summary>
-    [Obsolete('#38521 Pending removal - procedure not used (will be removed on version 29)', '26.1')]
-    procedure OnInitPage()
-    begin
-        BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
-    end;
-
-    /// <summary>
     /// UpdateChart.
     /// </summary>
     /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>

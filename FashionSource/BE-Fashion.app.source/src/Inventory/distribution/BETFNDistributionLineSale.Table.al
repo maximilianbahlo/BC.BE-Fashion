@@ -3735,9 +3735,6 @@ table 5079292 "BET FN Distribution Line Sale"
         DistribLineBranch_LT.SetRange("Attached to", "Attached to");
         DistribLineBranch_LT.SetFilter("Line No.", '<>%1', "Line No.");   // since the value of the Rec is not yet in the database
 
-#pragma warning disable AL0432
-        OnAfterCalcRestQtyDistributionLineAddFilters(DistribHeader_LT, DistribLineActualQty_LT, DistribLineBranch_LT, DistribLineRestQty_LT, ChangedFieldNo_P, Value_P, RecAmount_L);
-#pragma warning restore AL0432
         OnAfterCalcRestQtyDistributionLineAddFilters2(Rec, DistribHeader_LT, DistribLineActualQty_LT, DistribLineBranch_LT, DistribLineRestQty_LT, ChangedFieldNo_P, Value_P, RecAmount_L);
 
         Recref1_LTR.GetTable(DistribLineRestQty_LT);
@@ -3984,12 +3981,6 @@ table 5079292 "BET FN Distribution Line Sale"
             if Value_P = '0' then
                 Value_P := '';
         end;
-    end;
-
-    [IntegrationEvent(false, false)]
-    [Obsolete('OnAfterCalcRestQtyDistributionLineAddFilters will be removed in a future version. Use OnAfterCalcRestQtyDistributionLineAddFilters2 instead.', '26.3')]
-    local procedure OnAfterCalcRestQtyDistributionLineAddFilters(DistribHeader_PT: Record "BET FN Distribution Hdr Sale"; var DistribLineActualQty_PT: Record "BET FN Distribution Line Sale"; var DistribLineBranch_PT: Record "BET FN Distribution Line Sale"; var DistribLineRestQty_PT: Record "BET FN Distribution Line Sale"; ChangedFieldNo_P: Integer; Value_P: Code[10]; var RecAmount_P: Decimal)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

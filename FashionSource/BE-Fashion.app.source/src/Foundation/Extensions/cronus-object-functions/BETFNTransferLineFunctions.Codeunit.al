@@ -329,24 +329,6 @@ codeunit 5079406 "BET FN Transfer Line Functions"
                 end;
     end;
 
-    /// <summary>
-    /// GetEAN_FN.
-    /// </summary>
-    /// <param name="TransferLine_PT">VAR Record "Transfer Line".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    procedure GetEAN_FN(var TransferLine_PT: Record "Transfer Line"): Boolean
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        if (TransferLine_PT."BET FN Identification Nos Type" <> TransferLine_PT."BET FN Identification Nos Type"::Default) and (TransferLine_PT."Variant Code" = '') then
-            exit;
-        if EAN_LT.GetEAN_FN(TransferLine_PT."Item No.", TransferLine_PT."Variant Code", EAN_LT) then
-            TransferLine_PT."BET FN EAN Code" := EAN_LT.Code
-    end;
-
     procedure GetGTIN(var TransferLine: Record "Transfer Line"): Boolean
     var
         ItemReference: Record "Item Reference";

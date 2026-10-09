@@ -97,36 +97,9 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                EAN_LT: Record "BET FN EAN";
-                ItemVariant_LT: Record "Item Variant";
-                WarehouseActivityLineBuffer_LT: Record "Warehouse Activity Line";
-                FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-            begin
-#pragma warning disable LC0068              
-                // Fashion WHS...
-                if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-#pragma warning disable AL0432                    
-                    FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
-#pragma warning restore AL0432
-                    EAN_LT.Get("BET FN EAN Code");
-                    case EAN_LT."EAN Type" of
-                        EAN_LT."EAN Type"::"Item Variant":
-                            begin
-                                ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
-                                WarehouseActivityLineBuffer_LT := Rec;
-                                Validate("Item No.", EAN_LT."Item No.");
-                                Validate("Variant Code", EAN_LT."Variant Code");
-                                "BET FN EAN Code" := WarehouseActivityLineBuffer_LT."BET FN EAN Code";
-                            end;
-                    end;
-                end;
-#pragma warning restore LC0068  
-            end;
         }
         field(5232663; "BET FN GTIN Code"; Code[50])
         {

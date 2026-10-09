@@ -49,13 +49,6 @@ page 5407772 "BET FN OUT INVRPT Entries"
                 field(Colour; Rec.Colour)
                 {
                 }
-                field(EAN; Rec.EAN)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: Replaced by GTIN. Move to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field(GTIN; Rec.GTIN)
                 {
                 }

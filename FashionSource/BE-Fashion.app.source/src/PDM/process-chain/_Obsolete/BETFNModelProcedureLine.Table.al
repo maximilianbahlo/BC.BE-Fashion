@@ -5,8 +5,6 @@
 table 5138678 "BET FN Model Procedure Line"
 {
     Caption = 'Model Procedure Line';
-    DrillDownPageId = "BET FN Model Procedure Line";
-    LookupPageId = "BET FN Model Procedure Line";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
@@ -27,7 +25,7 @@ table 5138678 "BET FN Model Procedure Line"
         tabledata "Sales Header" = rmi,
         tabledata "Sales Line" = ri,
         tabledata "Vendor" = r;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';
 
@@ -49,7 +47,6 @@ table 5138678 "BET FN Model Procedure Line"
             ToolTip = 'Specifies the Confirmed Date.';
             trigger OnValidate()
             var
-                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
             begin
                 if not SkipStatusCheck then begin
                     CheckOrderStatus(Rec);
@@ -62,26 +59,26 @@ table 5138678 "BET FN Model Procedure Line"
                         Status := Status::Open;
                 end;
 
-                if ("Confirmed Date" <> xRec."Confirmed Date") then begin
-                    if ("Confirmed Date" <> 0D) then begin
-                        Status := Status::Finished;
+                // if ("Confirmed Date" <> xRec."Confirmed Date") then begin
+                //     if ("Confirmed Date" <> 0D) then begin
+                //         Status := Status::Finished;
 
-                        CalcProcessChainDue(Rec, true);
+                //         CalcProcessChainDue(Rec, true);
 
-                        BETFNModelProcedureLine.Reset();
-                        BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
-                        BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
-                        BETFNModelProcedureLine.SetRange("Line No.", LastLineNo);
-                        if BETFNModelProcedureLine.FindLast() then
-                            ReCalcProcessChainDue(BETFNModelProcedureLine);
-                    end;
+                //         // BETFNModelProcedureLine.Reset();
+                //         // BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
+                //         // BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
+                //         // BETFNModelProcedureLine.SetRange("Line No.", LastLineNo);
+                //         // if BETFNModelProcedureLine.FindLast() then
+                //         //     ReCalcProcessChainDue(BETFNModelProcedureLine);
+                //     end;
 
-                    //Aktualisiere Bestellung
-                    if ("Document Type" = "Document Type"::Order) and
-                       ("Document No." <> '')
-                    then
-                        UpdatePurchOrderDates("Document No.");
-                end;
+                //     //Aktualisiere Bestellung
+                //     // if ("Document Type" = "Document Type"::Order) and
+                //     //    ("Document No." <> '')
+                //     // then
+                //     //     UpdatePurchOrderDates("Document No.");
+                // end;
 
             end;
         }
@@ -207,31 +204,6 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Start Date';
             ToolTip = 'Specifies the Start Date.';
-            trigger OnValidate()
-            var
-                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
-            begin
-                if ("Start Date" <> xRec."Start Date") and
-                   ("Confirmed Date" = 0D)
-                then
-                    if ("Start Date" <> 0D) then begin
-                        CalcProcessChainPlanned(Rec, true);
-
-                        BETFNModelProcedureLine.Reset();
-                        BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
-                        BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
-                        BETFNModelProcedureLine.SetRange("Line No.", LastLineNo);
-                        if BETFNModelProcedureLine.FindLast() then
-                            ReCalcProcessChainPlanned(BETFNModelProcedureLine, true);
-
-                    end;
-
-                if CurrFieldNo = FieldNo("Start Date") then
-                    if "Start Date" = 0D then
-                        "Manual Start Date" := false
-                    else
-                        "Manual Start Date" := true;
-            end;
         }
         field(40; "Due Date"; Date)
         {
@@ -247,22 +219,10 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Dependency';
             ToolTip = 'Specifies the Dependency.';
-            trigger OnLookup()
-            var
-                BETFNModelProcedureLine: Record "BET FN Model Procedure Line";
-            begin
-                BETFNModelProcedureLine.Reset();
-                BETFNModelProcedureLine.SetRange("Item No.", "Item No.");
-                BETFNModelProcedureLine.SetRange("Process Chain No.", "Process Chain No.");
-                BETFNModelProcedureLine.SetFilter("Line No.", '>%1', "Line No.");
-                if Page.RunModal(0, BETFNModelProcedureLine) = Action::LookupOK then
-                    Dependency := BETFNModelProcedureLine."Task Code";
-            end;
         }
         field(44; "Document Type"; Enum "BET FN Model Procedure Doc Typ")
         {
             Caption = 'Document Type';
-            InitValue = "Order";
             ToolTip = 'Specifies the Document Type.';
         }
         field(45; "Document No."; Code[20])
@@ -419,10 +379,6 @@ table 5138678 "BET FN Model Procedure Line"
         {
             MaintainSiftIndex = false;
         }
-        key(Key7; "Item No.", "Document No.", "Document Type")
-        {
-            MaintainSiftIndex = false;
-        }
         key(Key8; "Item No.", "Line No.")
         {
         }
@@ -547,7 +503,7 @@ table 5138678 "BET FN Model Procedure Line"
         IsHandled := false;
         OnBeforeSetModelProcedureLineFinishedFromPurchaseHeader(BETFNModelProcedureLine, PurchHeader, IsHandled);
         if not IsHandled then begin
-            BETFNModelProcedureLine."Document Type" := PurchHeader."Document Type";
+            //BETFNModelProcedureLine."Document Type" := PurchHeader."Document Type";
             BETFNModelProcedureLine."Document No." := PurchHeader."No.";
             BETFNModelProcedureLine.Status := BETFNModelProcedureLine.Status::Finished;
             BETFNModelProcedureLine.Modify();
@@ -845,35 +801,7 @@ table 5138678 "BET FN Model Procedure Line"
     end;
 
     procedure OpenDocument(ModProcLine_LT: Record "BET FN Model Procedure Line")
-    var
-        PurchHead_LT: Record "Purchase Header";
-        SalesHead_LT: Record "Sales Header";
     begin
-        if ModProcLine_LT."Document No." <> '' then
-            case ModProcLine_LT."Kind of receiver" of
-                ModProcLine_LT."Kind of receiver"::Vendor:
-                    case ModProcLine_LT."Document Type" of
-                        ModProcLine_LT."Document Type"::Order:
-                            begin
-                                PurchHead_LT.Reset();
-                                PurchHead_LT.SetRange("Document Type", PurchHead_LT."Document Type"::Order);
-                                PurchHead_LT.SetRange("No.", ModProcLine_LT."Document No.");
-                                PurchHead_LT.Find('-');
-                                Page.RunModal(Page::"Purchase Order", PurchHead_LT);
-                            end;
-                    end;
-                ModProcLine_LT."Kind of receiver"::Customer:
-                    case ModProcLine_LT."Document Type" of
-                        ModProcLine_LT."Document Type"::Order:
-                            begin
-                                SalesHead_LT.Reset();
-                                SalesHead_LT.SetRange("Document Type", SalesHead_LT."Document Type"::Order);
-                                SalesHead_LT.SetRange("No.", ModProcLine_LT."Document No.");
-                                if SalesHead_LT.Find('-') then
-                                    Page.RunModal(Page::"Sales Order", SalesHead_LT);
-                            end;
-                    end;
-            end
     end;
 
     procedure CreateCustomerSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
@@ -935,7 +863,7 @@ table 5138678 "BET FN Model Procedure Line"
         end;
         SalesHead_LT.Modify();
 
-        ModProcLine_PT."Document Type" := SalesHead_LT."Document Type";
+        //ModProcLine_PT."Document Type" := SalesHead_LT."Document Type";
         ModProcLine_PT."Document No." := SalesHead_LT."No.";
         ModProcLine_PT.Status := ModProcLine_PT.Status::Finished;
         ModProcLine_PT.Modify();
@@ -1467,7 +1395,7 @@ table 5138678 "BET FN Model Procedure Line"
             exit;
         ProcLine_LT.SetRange("Item No.", PurchLine_LT."No.");
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        ProcLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
+        // ProcLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         if not ProcLine_LT.IsEmpty() then begin
             ProcLine_LT.SetRange("Table ID", TableNo_P);
             ProcLine_LT.SetRange("Field ID", FieldNo_P);

@@ -417,8 +417,8 @@ table 5079440 "BET FN EDI Setup"
             OptionCaption = 'Sales Shipment,Posted Warehouse Shipment,Purchase Return Shipment';
             OptionMembers = "Sales Shipment","Posted Warehouse Shipment","Purchase Return Shipment";
             ToolTip = 'Specifies the OUT DESADV Source Type.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37921 Pending - Replaced by enum: use OUT DESADV SourceType instead (Removed-On-Version)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37921 Removed - Replaced by enum: use OUT DESADV SourceType instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
         field(1270; "OUT DESADV SourceType"; Enum "BET FN EDI OUTDESADV SrcTyp.")
@@ -755,8 +755,8 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Import File Encoding';
             InitValue = "UTF-8";
             ToolTip = 'Specifies the encoding of the import file';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37882 Pending - Replaced by enum: use ImportFileEncoding instead (Removed-On-Version)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37882 Removed - Replaced by enum: use ImportFileEncoding instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
         field(3120; ImportFileEncoding; Enum "BET FN EDI File Encoding")
@@ -772,8 +772,8 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'Export File Encoding';
             InitValue = "UTF-8";
             ToolTip = 'Specifies the encoding of the export file.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37882 Pending - Replaced by enum: use ExportFileEncoding instead (Removed-On-Version)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37882 Removed - Replaced by enum: use ExportFileEncoding instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
         field(3130; ExportFileEncoding; Enum "BET FN EDI File Encoding")
@@ -789,8 +789,8 @@ table 5079440 "BET FN EDI Setup"
             OptionCaption = 'Windows (CR LF),Unix/Linux/Android (LF)';
             InitValue = "Windows";
             ToolTip = 'Specifies which line break type (windows-style/unix-style) is used in the export file.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37883 Pending - Replaced by enum: use ExportFileLineBreak instead (Removed-On-Version)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37883 Removed - Replaced by enum: use ExportFileLineBreak instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }
         field(3140; ExportFileLineBreak; Enum "BET FN EDI File Line Break")

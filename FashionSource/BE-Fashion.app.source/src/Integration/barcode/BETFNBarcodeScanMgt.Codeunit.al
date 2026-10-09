@@ -678,57 +678,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Barcode_P := '';
     end;
 
-    [Obsolete('#38558: replaced by CheckBarcodeEx, switch to the new procedure immediately. CAUTION: the new procedure has a different return type.')]
-    procedure CheckBarcode(Barcode_P: Code[20]; var ItemNo_P: Code[20]; var VariantCode_P: Code[10]): Integer
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        IdentCard_LT: Record "BET FN Identification Card";
-        ItemReference_LT: Record "Item Reference";
-        ItemIdentifier_LT: Record "Item Identifier";
-        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
-    begin
-        ItemNo_P := '';
-        VariantCode_P := '';
-
-        if Barcode_P = '' then
-            exit(0);
-
-        if EAN_LT.Get(Barcode_P) then begin
-            ItemNo_P := EAN_LT."Item No.";
-            VariantCode_P := EAN_LT."Variant Code";
-            exit(Database::"BET FN EAN");
-        end;
-
-        if IdentCard_LT.Get(Barcode_P) then begin
-            ItemNo_P := IdentCard_LT."Item No.";
-            VariantCode_P := IdentCard_LT."Variant Code";
-            exit(Database::"BET FN Identification Card");
-        end;
-
-        ItemReference_LT.Reset();
-        ItemReference_LT.SetCurrentKey("Reference No.", "Reference Type", "Reference Type No.");
-        ItemReference_LT.SetRange("Reference No.", Barcode_P);
-        ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::"Bar Code");
-        if ItemReference_LT.FindSet() and (ItemReference_LT.Next() = 0) then begin
-            ItemNo_P := ItemReference_LT."Item No.";
-            VariantCode_P := ItemReference_LT."Variant Code";
-            exit(Database::"Item Reference")
-        end;
-
-        if ItemIdentifier_LT.Get(Barcode_P) then begin
-            ItemNo_P := ItemIdentifier_LT."Item No.";
-            VariantCode_P := ItemIdentifier_LT."Variant Code";
-            exit(Database::"Item Identifier")
-        end;
-
-        if BETFNWhseReceiptPHeader.Get(Barcode_P) then
-            exit(Database::"BET FN Whse. Receipt P. Header");
-        exit(0);
-    end;
-
-
     procedure CheckBarcodeEx(Barcode: Code[50]; var ItemNo: Code[20]; var VariantCode: Code[10]): Enum "BET FN Barcode Scan Source"
     var
         BETFNIdentificationCard: Record "BET FN Identification Card";

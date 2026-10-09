@@ -28,13 +28,6 @@ page 5407751 "BET FN EDI Partner Card"
                 {
                     Editable = false;
                 }
-                field("Message Sender Type"; Rec."Message Sender Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
-                }
                 field(MessageSenderType; Rec.MessageSenderType)
                 {
                 }
@@ -43,13 +36,6 @@ page 5407751 "BET FN EDI Partner Card"
                 }
                 field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
-                }
-                field("Message Receiver Type"; Rec."Message Receiver Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37902 Pending - Replace by enum: use MessageReceiverType instead (Removed-On-Version)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
                 }
                 field(MessageReceiverType; Rec.MessageReceiverType)
                 {
@@ -399,13 +385,6 @@ page 5407751 "BET FN EDI Partner Card"
                 group("Verarbeitung OUT DESADV")
                 {
                     Caption = 'Process';
-                    field("Send Package Data"; Rec."Send Package Data")
-                    {
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#37778 Pending - replaced by enum: use SendPackageData instead (Removed-On-Version)';
-                        ObsoleteTag = '26.0';
-                        Visible = false;
-                    }
                     field("SendPackageDate"; Rec."SendPackageData")
                     {
                     }
@@ -492,7 +471,9 @@ page 5407751 "BET FN EDI Partner Card"
                         end
                         else begin
                             BETFNItemHrchyConvRecOld.SetRange("EDI Partner Code", Rec.Code); // Apply filter
+#pragma warning disable AL0432
                             PAGE.Run(Page::"BET FN EDI Ptnr ItemHrchy Conv", BETFNItemHrchyConvRecOld);
+#pragma warning restore AL0432
                         end
                     end;
                 }
@@ -515,7 +496,9 @@ page 5407751 "BET FN EDI Partner Card"
                         end
                         else begin
                             BETFNProdGrConvRecOld.SetRange("EDI Partner Code", Rec.Code); // Apply filter
+#pragma warning disable AL0432
                             PAGE.Run(Page::"BET FN EDI Ptnr Prod Gr Convs", BETFNProdGrConvRecOld);
+#pragma warning restore AL0432
                         end
                     end;
                 }

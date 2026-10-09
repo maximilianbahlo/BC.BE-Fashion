@@ -995,12 +995,6 @@ page 5407563 "BET FN Mobile Contact List"
             {
                 Caption = 'Synchronize';
                 Visible = CRMIntegrationEnabled or CDSIntegrationEnabled;
-                group("Category_Office 365")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
-                    ObsoleteTag = '26.0';
-                }
                 group(Category_Coupling)
                 {
                     Caption = 'Coupling';

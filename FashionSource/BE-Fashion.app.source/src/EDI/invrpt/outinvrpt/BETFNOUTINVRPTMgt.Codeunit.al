@@ -1345,23 +1345,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         exit(Result);
     end;
 
-    [Obsolete('#38242 Pending removal - Replaced; use ResetForNewExport in "BET FN OUT INVRPT EDI Msg." instead (will be removed on version 29.0)', '26.0')]
-    procedure ReExportToFile(var BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header")
-    var
-        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
-    begin
-        BETFNOUTINVRPTHeader."File created" := false;
-        BETFNOUTINVRPTHeader."File Creation Date" := 0D;
-        BETFNOUTINVRPTHeader."File Creation Time" := 0T;
-        BETFNOUTINVRPTHeader."File Name" := '';
-        BETFNOUTINVRPTHeader.Modify();
-
-        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
-        BETFNEDIExportHandler.Get(BETFNOUTINVRPTHeader."Export Entry No.");
-        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
-        BETFNEDIExportHandler.Modify();
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeExportGlobalTempRecToFile(SummarizedExport: Boolean; var TempOUTINVRPTHeader: Record "BET FN OUT INVRPT Header" temporary; HideDialog: Boolean; var IsHandled: Boolean)
     begin

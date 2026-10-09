@@ -141,8 +141,8 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'Shrink Image';
             ToolTip = 'Specifies if an image will be shrunk for the thumbnail.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#38279 Pending removal - functionality moved to field "Create thumbnail" (will be removed on version 29)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#38279 Removed - functionality moved to field "Create thumbnail" (will be removed on version 29)';
             ObsoleteTag = '26.5';
         }
 

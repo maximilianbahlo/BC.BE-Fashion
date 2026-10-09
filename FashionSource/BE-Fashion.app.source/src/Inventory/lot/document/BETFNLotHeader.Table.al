@@ -22,9 +22,7 @@ table 5079211 "BET FN Lot Header"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-#pragma warning disable AL0432
-    Permissions = tabledata "BET FN EAN" = r,
-#pragma warning restore AL0432
+    Permissions =
         tabledata "BET FN Lot Detail Line" = rd,
         tabledata "BET FN Lot Header" = rm,
         tabledata "BET FN Lot Line" = r,
@@ -129,6 +127,15 @@ table 5079211 "BET FN Lot Header"
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Colours.';
         }
+        field(20; "EAN-Code"; Code[20])
+        {
+            Caption = 'EAN Code';
+            TableRelation = "BET FN EAN";
+            ToolTip = 'Specifies the EAN Code.';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#38558 replaced by GTIN Code. Switch to the new field immediately.';
+            ObsoleteTag = '26.3';
+        }
         field(12; "Total Quantity (Base)"; Decimal)
         {
 
@@ -192,24 +199,6 @@ table 5079211 "BET FN Lot Header"
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
-        }
-        field(20; "EAN-Code"; Code[20])
-        {
-            Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#38558 replaced by GTIN Code. Switch to the new field immediately.';
-            ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                BETFNEAN: Record "BET FN EAN";
-            begin
-                if "EAN-Code" <> '' then begin
-                    BETFNEAN.Get("EAN-Code");
-                    BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::Lot);
-                end;
-            end;
         }
         field(22; "GTIN Code"; Code[50])
         {
@@ -518,71 +507,6 @@ table 5079211 "BET FN Lot Header"
                         Found := false;
                 end;
             end;
-        end;
-    end;
-
-    [Obsolete('#38558 replaced by CreateGTINCard. Switch to the new procedure immediately.', '26.3')]
-    procedure CreateEANCard(LotHead_PT: Record "BET FN Lot Header")
-    var
-#pragma warning disable AL0432    
-        BETFNEAN2: Record "BET FN EAN";
-        BETFNEAN: Record "BET FN EAN";
-#pragma warning restore AL0432
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
-        Item: Record Item;
-        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
-        NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        EANLodeLengthErr: Label 'EAN Code length has to be equal than 12 characters without checksum';
-    begin
-        Item.Get(LotHead_PT."Item No.");
-        BETFNFashionSetup.Get();
-        if BETFNFashionSetup."EAN Codes" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("EAN Codes"));
-        BETFNEAN2.Reset();
-        BETFNEAN2.SetCurrentKey("Item No.");
-        BETFNEAN2.SetRange("Item No.", LotHead_PT."Item No.");
-        BETFNEAN2.SetRange("EAN Type", BETFNEAN2."EAN Type"::Lot);
-        BETFNEAN2.SetRange("Size Run", LotHead_PT."Size Run");
-        BETFNEAN2.SetRange("Lot Code", LotHead_PT."Lot Code");
-        if BETFNEAN2.IsEmpty() then begin
-            BETFNEAN.Init();
-            BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
-            if StrLen(BETFNEAN.Code) > 12 then
-                Error(EANLodeLengthErr);
-#pragma warning disable AL0432                
-            BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
-#pragma warning restore AL0432
-            BETFNEAN."Size Run" := LotHead_PT."Size Run";
-            BETFNEAN."EAN Type" := BETFNEAN."EAN Type"::Lot;
-
-            BETFNEAN."Lot Code" := LotHead_PT."Lot Code";
-
-            LotHead_PT.CalcFields(LotHead_PT."No. of Colours");
-            if LotHead_PT."No. of Colours" = 1 then begin
-                BETFNLotDetailLine.Reset();
-                BETFNLotDetailLine.SetRange("Item No.", LotHead_PT."Item No.");
-                BETFNLotDetailLine.SetRange("Lot Code", LotHead_PT."Lot Code");
-                BETFNLotDetailLine.FindFirst();
-                BETFNEAN."Colour Code" := BETFNLotDetailLine.Colour;
-            end;
-            BETFNEAN."Item No." := Item."No.";
-            BETFNEAN."Vendor No." := Item."Vendor No.";
-            BETFNEAN."Vendor Item No. 50" := Item."Vendor Item No.";
-
-            BETFNEAN.Description := Item.Description;
-            BETFNEAN.Season := Item."BET FN Season";
-            BETFNEAN."Item Category Code" := Item."Item Category Code";
-            BETFNEAN."Label Type" := Item."BET FN Label Type";
-            BETFNEAN."No. Series" := BETFNFashionSetup."EAN Codes";
-
-            BETFNEAN.Description := Item.Description;
-            BETFNEAN.Season := Item."BET FN Season";
-
-            BETFNEAN.Insert();
-            "EAN-Code" := BETFNEAN.Code;
-            Modify();
         end;
     end;
 

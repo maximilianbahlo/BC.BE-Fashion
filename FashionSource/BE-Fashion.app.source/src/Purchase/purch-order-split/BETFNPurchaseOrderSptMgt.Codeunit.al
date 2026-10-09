@@ -497,31 +497,6 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     end;
 #pragma warning restore LC0048
 
-#pragma warning disable AL0432
-
-    [Obsolete('#37157 Pending removal - Not Used', '26.0')]
-    procedure UpdatePlannedQtyProcessChain(ProcessChainNo_P: Code[20]; OrderNo_P: Code[20]; ItemNo_P: Code[20]; ColourCode_P: Code[35])
-    var
-        ModelProcedureLine_LT: Record "BET FN Model Procedure Line";
-        PurchaseLine_LT: Record "Purchase Line";
-    begin
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
-        PurchaseLine_LT.SetRange("Document No.", OrderNo_P);
-        PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-        PurchaseLine_LT.SetRange("No.", ItemNo_P);
-        PurchaseLine_LT.SetRange("BET FN Colour", ColourCode_P);
-        if not PurchaseLine_LT.IsEmpty() then begin
-            PurchaseLine_LT.CalcSums(Quantity);
-            ModelProcedureLine_LT.Reset();
-            ModelProcedureLine_LT.SetRange("Process Chain No.", ProcessChainNo_P);
-            if not ModelProcedureLine_LT.IsEmpty() then
-                ModelProcedureLine_LT.ModifyAll(Quantity, PurchaseLine_LT.Quantity);
-        end;
-    end;
-#pragma warning restore AL0432
-
     local procedure CheckAssignedOrders(PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
@@ -709,7 +684,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
         PurchaseOrderSplitHeader_PT.Validate(Finished, true);
         PurchaseOrderSplitHeader_PT.Modify();
-        
+
         OnAfterFinishOrderSplitDocument(PurchaseOrderSplitHeader_PT);
     end;
 

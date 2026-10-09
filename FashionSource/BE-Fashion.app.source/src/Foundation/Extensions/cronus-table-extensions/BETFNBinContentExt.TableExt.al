@@ -112,7 +112,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the First EAN.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN First GTIN. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

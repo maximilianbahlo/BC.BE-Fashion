@@ -233,7 +233,6 @@ page 5079450 "BET FN IN PRICAT"
                     RunObject = page "BET FN EDI Item Category Con";
                     RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
                     ShortcutKey = 'Ctrl+3';
-                    Visible = ItemCategoryNewActionVisible;
                 }
                 action("&Sizes")
                 {
@@ -334,16 +333,6 @@ page 5079450 "BET FN IN PRICAT"
             }
         }
     }
-
-    var
-        ItemCategoryNewActionVisible: Boolean;
-
-    trigger OnOpenPage()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
-    begin
-        ItemCategoryNewActionVisible := BETFNFeatureKeyMgt.IsCronusEDIFieldLengthEnabled();
-    end;
 
     local procedure ProcessINPRICAT(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; IgnoreErrorLines: Boolean)
     var

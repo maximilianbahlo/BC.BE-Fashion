@@ -467,9 +467,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         ItemReference: Record "Item Reference";
-#pragma warning disable AL0432
-        BETFNEAN: Record "BET FN EAN";
-#pragma warning restore AL0432
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
@@ -519,11 +516,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         //EAN
         IsHandled := false;
-#pragma warning disable AL0432
-        Clear(BETFNEAN);
-        OnCheckEDIInfoInSalesLineBeforeCheckEAN(SalesLine_PT, BETFNEAN, IsHandled);
-#pragma warning restore AL0432
-
         OnCheckEDIInfoInSalesLineBeforeCheckGTIN(SalesLine_PT, ItemReference, IsHandled);
 
         if not IsHandled then
@@ -814,9 +806,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     var
         Brands_LT: Record "BET FN Brand";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-#pragma warning disable AL0432        
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
         ItemReference: Record "Item Reference";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -838,11 +827,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
         IsHandled := false;
 
-#pragma warning disable AL0432
-        Clear(EAN_LT);  // only dummy
-        OnBeforeCreatePRICATLineFromSalesLine(SalesLine_PT, OUTPRICATLine_LT, EDIPartner_LT, Item_LT, ColoursAssigned_LT, EAN_LT, Season_LT, Customer_LT, IsHandled);
-#pragma warning restore AL0432
-
         OnBeforeCreatePRICATLineFromSalesLineGTIN(SalesLine_PT, OUTPRICATLine_LT, EDIPartner_LT, Item_LT, ColoursAssigned_LT, ItemReference, Season_LT, Customer_LT, IsHandled);
 
         if not IsHandled then begin
@@ -855,11 +839,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             Item_LT.Get(SalesLine_PT."No.");
             ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour");
             IsHandled := false;
-
-#pragma warning disable AL0432
-            Clear(EAN_LT);  // only dummy
-            OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT, EAN_LT, IsHandled);
-#pragma warning restore AL0432            
 
             OnCreatePRICATLineFromSalesLineBeforeGetGTIN(SalesLine_PT, ItemReference, IsHandled);
 
@@ -1203,26 +1182,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     begin
     end;
 
-#pragma warning disable AL0432
-    [Obsolete('Replaced by OnCheckEDIInfoInSalesLineBeforeCheckGTIN, switch to the new event immediately', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCheckEDIInfoInSalesLineBeforeCheckEAN(var SalesLine: Record "Sales Line"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
-    begin
-    end;
-#pragma warning restore AL0432
-
     [IntegrationEvent(false, false)]
     local procedure OnCheckEDIInfoInSalesLineBeforeCheckGTIN(var SalesLine: Record "Sales Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
     begin
     end;
-
-#pragma warning disable AL0432
-    [Obsolete('Replaced by OnCreatePRICATLineFromSalesLineBeforeGetGTIN, switch to the new event immediately', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCreatePRICATLineFromSalesLineBeforeGetEAN(var SalesLine: Record "Sales Line"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
-    begin
-    end;
-#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePRICATLineFromSalesLineBeforeGetGTIN(var SalesLine: Record "Sales Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
@@ -1273,14 +1236,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     local procedure OnCheckEDIInfoInSalesLineBeforeColour(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
-
-#pragma warning disable AL0432
-    [Obsolete('Replaced by OnBeforeCreatePRICATLineFromSalesLineGTIN, switch to the new event immediately', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreatePRICATLineFromSalesLine(var SalesLine: Record "Sales Line"; var OUTPRICATLine: Record "BET FN OUT PRICAT Line"; EDIPartner: Record "BET FN EDI Partner"; var Item: Record Item; var ColoursAssigned: Record "BET FN Colours Assigned"; var EAN: Record "BET FN EAN"; var Season: Record "BET FN Season"; var Customer: Record Customer; var IsHandled: Boolean)
-    begin
-    end;
-#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePRICATLineFromSalesLineGTIN(var SalesLine: Record "Sales Line"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; BETFNEDIPartner: Record "BET FN EDI Partner"; var Item: Record Item; var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var ItemReference: Record "Item Reference"; var BETFNSeason: Record "BET FN Season"; var Customer: Record Customer; var IsHandled: Boolean)

@@ -7,6 +7,8 @@ using System.Environment;
 codeunit 5407568 "Purchasing Blocked" implements "I Register Feature Key", "I Feature Key Data Upgrade"
 {
     Access = Internal;
+    Subtype = Upgrade;
+
     Permissions = tabledata "BET FN Feature Key" = r,
         tabledata "Company" = r,
         tabledata "Feature Key" = i,

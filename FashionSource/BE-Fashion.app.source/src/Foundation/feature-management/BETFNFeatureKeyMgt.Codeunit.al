@@ -3,7 +3,6 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN EDI Item Category Con" = ri,
-        tabledata "BET FN EDI Item Category Conv" = r,
         tabledata "BET FN EDI Ptnr ItemHrchy Conv" = r,
         tabledata "BET FN EDI Ptnr ItemHrchyConv" = rid,
         tabledata "BET FN EDI Ptnr Prod Gr Conv" = r,
@@ -45,12 +44,6 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Cronus Warehouse Posting");
         this.OnIsCronusWhseShipmentPostingEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
-
-    [Obsolete('#37755 Pending removal - will be removed (29.0)', '26.0')]
-    procedure IsCronusOverReceiptHandlingEnabled() FeatureEnabled: Boolean;
-    begin
-    end;
-
     procedure IsCronusEDIFieldLengthEnabled() FeatureEnabled: Boolean;
     var
         FeatureKeyFacade: Codeunit "Feature Key Facade";
@@ -404,12 +397,6 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     #region [publisher]
     [IntegrationEvent(false, false)]
     local procedure OnIsCronusWhseShipmentPostingEnabled(var Result: Boolean)
-    begin
-    end;
-
-    [Obsolete('#37755 Pending removal - will be removed (29.0)', '26.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnIsCronusOverReceiptHandlingEnabled(var Result: Boolean)
     begin
     end;
 

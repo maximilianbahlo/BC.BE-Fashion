@@ -270,21 +270,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     BETFNScanCheckMgt.DeleteScanCheck(Database::"Transfer Header", 0, Rec."No.", true);
                 end;
             }
-            action("BET FN Scan Documents")
-            {
-                ObsoleteState = Pending;
-                ObsoleteTag = '26.0';
-                ObsoleteReason = '#26273 Pending removal - action will be removed. (29.0)';
-                Visible = false;
-                ApplicationArea = All;
-                Caption = 'Scan Documents';
-                ToolTip = 'Show all scan documents for the current transfer order.';
-                Image = ShowList;
-                RunObject = page "BET FN Scan Check List";
-                RunPageLink = "Source No." = field("No.");
-                RunPageView = sorting("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
-            }
-
             #endregion [scancheck]
 
             action("BET FN Get completly Inventory")
@@ -380,15 +365,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 actionref("BET FN Delete Scan Document_Promoted"; "BET FN Delete Scan Document")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755. Pending - Action got removed (29.0)';
-                    ObsoleteTag = '26';
-                    Visible = false;
-                }
-#pragma warning restore AL0432
             }
         }
 

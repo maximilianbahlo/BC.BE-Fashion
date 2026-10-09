@@ -25,26 +25,9 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
             ToolTip = 'Specifies the EAN.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                EAN_LT: Record "BET FN EAN";
-            begin
-                // Fashion WHS...
-                if "BET FN EAN" <> '' then begin
-#pragma warning disable LC0068
-                    if EAN_LT.Get("BET FN EAN") then begin
-#pragma warning restore LC0068
-                        Validate("Item No.", EAN_LT."Item No.");
-                        Validate("Variant Code", EAN_LT."Variant Code");
-                    end;
-                end else begin
-                    Validate("Variant Code", '');
-                    Validate("Item No.", '');
-                end;
-            end;
         }
         field(5232663; "BET FN GTIN"; Code[50])
         {

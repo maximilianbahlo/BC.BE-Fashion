@@ -721,30 +721,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     begin
     end;
 
-    [Obsolete('#37755 Pending removal - not needed anymore (29.0)', '26.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCopyFromFamilyOnAfterInitProdOrderLine(ProductionOrder: Record "Production Order"; FamilyLine: Record "Family Line"; var ProdOrderLine: Record "Prod. Order Line")
-    begin
-    end;
-
-    [Obsolete('#37755 Pending removal - not needed anymore (29.0)', '26.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCopyFromFamilyOnAfterInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line")
-    begin
-    end;
-
-    [Obsolete('#37755 Pending removal - not needed anymore (29.0)', '26.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCopyFromFamilyOnAfterFamilyLineSetFilters(var FamilyLine: Record "Family Line"; ProductionOrder: Record "Production Order")
-    begin
-    end;
-
-    [Obsolete('#37755 Pending removal - not needed anymore (29.0)', '26.0')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCopyFromFamilyOnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; FamilyLine: Record "Family Line")
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnCopyFromSalesOrderOnBeforeSalesPlanLineInsert(var SalesLine: Record "Sales Line"; var SalesPlanningLine: Record "Sales Planning Line")
     begin

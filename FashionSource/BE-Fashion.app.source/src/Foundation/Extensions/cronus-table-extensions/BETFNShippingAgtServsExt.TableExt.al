@@ -16,7 +16,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             InitValue = "Lie Goods";
             OptionCaption = 'Hang Goods,Lie Goods';
             OptionMembers = "Hang Goods","Lie Goods";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -24,7 +24,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
         {
             DataClassification = CustomerContent;
             Caption = 'Free of Charge';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -32,7 +32,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
         {
             DataClassification = CustomerContent;
             Caption = 'Our Account No.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -40,7 +40,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
         {
             DataClassification = CustomerContent;
             Caption = 'Bill of Lading';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -50,7 +50,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             Caption = 'Bill of Lading Form';
             OptionCaption = ' ,General,Nedlloyd,Fashionet';
             OptionMembers = " ",General,Nedlloyd,Fashionet;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -69,7 +69,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             DataClassification = CustomerContent;
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -78,7 +78,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             DataClassification = CustomerContent;
             Caption = 'Entry Point Code';
             TableRelation = "Entry/Exit Point";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }
@@ -87,7 +87,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             DataClassification = CustomerContent;
             Caption = 'Exit Point Code';
             TableRelation = "Entry/Exit Point";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#36504 pending removal - Reason: unnecessary (will be removed on version 29.1))';
             ObsoleteTag = '26.1';
         }

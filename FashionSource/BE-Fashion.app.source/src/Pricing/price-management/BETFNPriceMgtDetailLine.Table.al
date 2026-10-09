@@ -72,7 +72,7 @@ table 5079253 "BET FN Price Mgt Detail Line"
         {
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

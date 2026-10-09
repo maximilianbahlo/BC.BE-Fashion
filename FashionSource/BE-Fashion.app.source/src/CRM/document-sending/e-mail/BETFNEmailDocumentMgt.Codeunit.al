@@ -95,57 +95,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         Message(EmailWasSentMsg);
     end;
 
-    [Obsolete('#35373 Pending removal - Reason: Use CreateEmailDocumentEntryWithSourceNo instead (will be removed on version 29.3)', '26.3')]
-    /// <summary>
-    /// Creates a new Email document entry.
-    /// </summary>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceSystemId"></param>
-    /// <param name="Manual"></param>
-    /// <returns>The entry no. of the newly created email document entry.</returns>
-    procedure CreateEmailDocumentEntry(SourceType: Integer; SourceSystemId: Guid; Manual: Boolean): Integer
-    begin
-#pragma warning disable AL0432
-        exit(CreateEmailDocumentEntry(SourceType, SourceSystemId, Manual, "BET FN Email Doc. Entry Type"::Default));
-#pragma warning restore AL0432
-    end;
-
-    [Obsolete('#35373 Pending removal - Reason: Use CreateEmailDocumentEntryWithSourceNo instead (will be removed on version 29.3)', '26.3')]
-    /// <summary>
-    /// Creates a new Email document entry.
-    /// </summary>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceSystemId"></param>
-    /// <param name="Manual"></param>
-    /// <param name="EntryType"></param>
-    /// <returns>The entry no. of the newly created email document entry.</returns>
-    procedure CreateEmailDocumentEntry(SourceType: Integer; SourceSystemId: Guid; Manual: Boolean; EntryType: Enum "BET FN Email Doc. Entry Type"): Integer
-    var
-        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
-        EntryNo: Integer;
-    begin
-        //direkter Aufruf C 80 mit manual = false
-        if SourceType = 0 then
-            exit;
-
-        //Prüfung ob E-Mail Versand notwendig
-        if not Manual then
-            if not CheckSendEmailNecessary(SourceType, SourceSystemId) then
-                exit;
-
-        if ExistsEmailDocumentEntry(SourceType, SourceSystemId, EntryType, EntryNo) then
-            exit(EntryNo);
-
-        BETFNEmailDocumentEntry.Init();
-        BETFNEmailDocumentEntry."Source Type" := SourceType;
-        BETFNEmailDocumentEntry."Source SystemId" := SourceSystemId;
-        BETFNEmailDocumentEntry."Created Entry Manual" := Manual;
-        BETFNEmailDocumentEntry."Entry Type" := EntryType;
-        BETFNEmailDocumentEntry.Insert(true);
-
-        exit(BETFNEmailDocumentEntry."Entry No.");
-    end;
-
     /// <summary>
     /// Creates a new Email document entry.
     /// </summary>

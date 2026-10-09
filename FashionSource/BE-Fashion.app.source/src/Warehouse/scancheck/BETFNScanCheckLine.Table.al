@@ -255,10 +255,8 @@ table 5407679 "BET FN Scan Check Line"
         field(5079220; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
             ToolTip = 'Specifies the current EAN for this item.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

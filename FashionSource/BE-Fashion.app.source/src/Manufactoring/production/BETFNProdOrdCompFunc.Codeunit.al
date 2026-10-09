@@ -41,30 +41,6 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
                     end;
     end;
 
-    [Obsolete('#38558: replaced by GetGTINValues, switch to the new procedure immediately.', '26.3')]
-    procedure GetEANValues_FN(EANNo_P: Code[20]; var ProdLine_PT: Record "Prod. Order Component")
-    var
-#pragma warning disable AL0432
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNFashionSetup.Get();
-        if not BETFNFashionSetup."Use FN Production Handling" then
-            exit;
-        if EAN_LT.Get(EANNo_P) then begin
-            ProdLine_PT."Item No." := EAN_LT."Item No.";
-            ProdLine_PT.Validate(ProdLine_PT."Item No.");
-            ProdLine_PT."BET FN EAN Code" := EANNo_P;
-            ProdLine_PT."BET FN Colour" := EAN_LT."Colour Code";
-            ProdLine_PT."BET FN Size Run" := EAN_LT."Size Run";
-            ProdLine_PT."BET FN Size" := EAN_LT.Size;
-            ProdLine_PT."BET FN Identification Nos Type" := ProdLine_PT."BET FN Identification Nos Type"::EAN;
-
-            ProdLine_PT.Validate("BET FN Size");
-        end;
-    end;
-
     procedure GetGTINValues(GTINNo: Code[50]; var ProdOrderComponent: Record "Prod. Order Component")
     var
         ItemReference: Record "Item Reference";

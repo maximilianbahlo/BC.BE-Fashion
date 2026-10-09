@@ -95,7 +95,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the value of the EAN Code field.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

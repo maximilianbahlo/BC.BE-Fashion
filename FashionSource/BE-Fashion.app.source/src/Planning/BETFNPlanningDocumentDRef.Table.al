@@ -44,7 +44,7 @@ table 5138647 "BET FN Planning Document D Ref"
         {
             Caption = 'Weight';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '26.0';
             ObsoleteReason = '#19247 Removed - field will be removed in future updates';
             ToolTip = 'Specifies the Weight.';

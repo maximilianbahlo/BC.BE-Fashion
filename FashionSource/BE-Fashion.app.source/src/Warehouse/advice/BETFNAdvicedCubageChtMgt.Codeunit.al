@@ -14,15 +14,6 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
         TotalCubageTxt: Label 'Total Cubage';
 
     /// <summary>
-    /// OnInitPage.
-    /// </summary>
-    [Obsolete('#38521 Pending removal - procedure not used (will be removed on version 29)', '26.1')]
-    procedure OnInitPage()
-    begin
-        BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
-    end;
-
-    /// <summary>
     /// UpdateChart.
     /// </summary>
     /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>

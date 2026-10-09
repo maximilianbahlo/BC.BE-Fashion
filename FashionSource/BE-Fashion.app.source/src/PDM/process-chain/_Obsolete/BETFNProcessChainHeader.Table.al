@@ -5,21 +5,16 @@
 table 5138688 "BET FN Process Chain Header"
 {
     Caption = 'Process Chain Header';
-    DrillDownPageId = "BET FN Process Chain List";
-    LookupPageId = "BET FN Process Chain List";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Fashion Setup" = r,
-        tabledata "BET FN Model Proc Tmplt Ln" = r,
-        tabledata "BET FN Model Procedure Line" = rmid,
-        tabledata "BET FN Model Procedure Tasks" = r,
         tabledata "BET FN Process Chain Header" = rmi,
         tabledata "Purchase Header" = r,
         tabledata "Purchase Line" = r,
         tabledata "Vendor" = r;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37157 Removed to  Process Chain';
     ObsoleteTag = '26.0';
 
@@ -124,31 +119,6 @@ table 5138688 "BET FN Process Chain Header"
             Caption = 'Assigned Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             ToolTip = 'Specifies the Assigned Order No.';
-            trigger OnValidate()
-            var
-                ProcLine_LT: Record "BET FN Model Procedure Line";
-                PurchLine_LT: Record "Purchase Line";
-                ItemNoNotIncludedErr: Label 'Item No. %1 is not included in Purchase Order %2.', Comment = '%1, %2';
-            begin
-                if ("Assigned Order No." <> '') and (CurrFieldNo = FieldNo("Assigned Order No.")) then begin
-                    PurchLine_LT.Reset();
-                    PurchLine_LT.SetCurrentKey("Document No.");
-                    PurchLine_LT.SetRange("Document No.", "Assigned Order No.");
-                    PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
-                    PurchLine_LT.SetRange("No.", "Item No.");
-                    PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-                    if PurchLine_LT.IsEmpty() then
-                        Error(ItemNoNotIncludedErr, "Item No.", "Assigned Order No.");
-                end;
-
-                ProcLine_LT.Reset();
-                ProcLine_LT.SetRange(ProcLine_LT."Item No.", "Item No.");
-                ProcLine_LT.SetRange(ProcLine_LT."Process Chain No.", "No.");
-                if ProcLine_LT.FindSet(true) then begin
-                    ProcLine_LT.ModifyAll("Document Type", ProcLine_LT."Document Type"::Order);
-                    ProcLine_LT.ModifyAll("Document No.", "Assigned Order No.");
-                end;
-            end;
         }
         field(7; "Active Version"; Boolean)
         {
@@ -391,10 +361,9 @@ table 5138688 "BET FN Process Chain Header"
             BETFNModelProcedureLine.Duration := BETModelProcTmpltLn.Duration;
             BETFNModelProcedureLine.Dependency := BETModelProcTmpltLn.Dependency;
             BETFNModelProcedureLine.Validate("Sample Type", BETModelProcTmpltLn."Sample Type");
-            if ProcessChainHeader."Assigned Order No." <> '' then begin
-                BETFNModelProcedureLine."Document Type" := BETFNModelProcedureLine."Document Type"::Order;
+            if ProcessChainHeader."Assigned Order No." <> '' then
+                // BETFNModelProcedureLine."Document Type" := BETFNModelProcedureLine."Document Type"::Order;
                 BETFNModelProcedureLine."Document No." := ProcessChainHeader."Assigned Order No.";
-            end;
             BETFNModelProcedureLine."Calculation Condition" := BETModelProcTmpltLn."Calculation Condition";
             BETFNModelProcedureLine."Affects Ending Date" := BETModelProcTmpltLn."Affects Ending Date";
             BETFNModelProcedureLine."Active Version" := ProcessChainHeader."Active Version";

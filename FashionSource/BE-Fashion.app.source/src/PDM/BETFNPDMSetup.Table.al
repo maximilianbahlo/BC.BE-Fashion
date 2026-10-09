@@ -63,17 +63,15 @@ table 5138661 "BET FN PDM Setup"
         {
             Caption = 'Use Style Card';
             ToolTip = 'Specifies the Use Style Card.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37157 Pending - Never used in the system';
             ObsoleteTag = '26.5';
 
         }
         field(16; "Default Item Procedure"; Code[10])
         {
-            Caption = 'Default Item Procedure';
-            TableRelation = "BET FN Model Procedure Tmplt";
             ToolTip = 'Specifies the Default Item Procedure.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37157 Pending - Not used anymore';
             ObsoleteTag = '26.5';
         }

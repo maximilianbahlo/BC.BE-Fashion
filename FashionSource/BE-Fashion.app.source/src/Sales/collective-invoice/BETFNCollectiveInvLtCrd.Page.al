@@ -129,24 +129,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                     InvoiceListMgt_GC.CancelInvoiceList(Rec, false, true);
                 end;
             }
-            action("Create EDI Data")
-            {
-                Caption = 'Create OUT INVOIC';
-                ToolTip = 'Create OUT INVOIC';
-                Image = CreateDocument;
-                Visible = false;
-                Enabled = false;
-
-                ObsoleteState = Pending;
-                ObsoleteReason = '#37669 Pending - moved to EDI  (29.0)';
-                ObsoleteTag = '26.0';
-                trigger OnAction()
-                begin
-#pragma warning disable AL0432
-                    CallCreateEDIINVOIC();
-#pragma warning restore AL0432
-                end;
-            }
             action(Release)
             {
                 Caption = 'Release';
@@ -248,17 +230,5 @@ page 5407840 "BET FN Collective Inv Lt Crd"
 
     var
         InvoiceListMgt_GC: Codeunit "BET FN Collective Inv Lt Mgt";
-
-    /// <summary>
-    /// CallCreateEDIINVOIC.
-    /// </summary>
-    [Obsolete('#37669 Pending removal - moved to EDI (29.0)', '26.0')]
-    procedure CallCreateEDIINVOIC()
-    begin
-        Clear(InvoiceListMgt_GC);
-#pragma warning disable AL0432
-        InvoiceListMgt_GC.CreateEDIINVOIC(Rec, true);
-#pragma warning restore AL0432
-    end;
 }
 

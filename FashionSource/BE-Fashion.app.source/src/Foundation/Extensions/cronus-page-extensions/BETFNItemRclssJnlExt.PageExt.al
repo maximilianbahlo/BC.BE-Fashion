@@ -29,14 +29,6 @@ pageextension 5407714 "BET FN Item Rclss Jnl Ext" extends "Item Reclass. Journal
             {
                 ApplicationArea = All;
             }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-                Visible = false;
-            }
             field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
             {
                 ApplicationArea = All;

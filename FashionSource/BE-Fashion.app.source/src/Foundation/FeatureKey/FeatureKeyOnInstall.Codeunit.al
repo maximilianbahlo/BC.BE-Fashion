@@ -11,5 +11,7 @@ codeunit 5407606 "Feature Key OnInstall"
         FeatureKeyFacade: Codeunit "Feature Key Facade";
     begin
         FeatureKeyFacade.RegisterFeatureKeys();
+        FeatureKeyFacade.EnableFeatureSilently(Enum::"Feature Key"::"BET FN Purchasing Blocked", false);
+        FeatureKeyFacade.EnableFeatureSilently(Enum::"Feature Key"::"BET FN EDI ItemConversion FieldLength", false);
     end;
 }

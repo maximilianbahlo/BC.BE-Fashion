@@ -67,13 +67,6 @@ page 5232629 "BET FN Posted Advice Lines"
                 field(Size; Rec.Size)
                 {
                 }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 field("GTIN Code"; Rec."GTIN Code")
                 {
                     Visible = false;

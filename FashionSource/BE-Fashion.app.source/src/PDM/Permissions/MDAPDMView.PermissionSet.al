@@ -24,18 +24,8 @@ permissionset 5079364 "MDA-PDM - View"
         tabledata "BET FN Material Description" = R,
         tabledata "BET FN Material Producer" = R,
         tabledata "BET FN Material Season Colours" = R,
-#pragma warning disable AL0432
-        tabledata "BET FN Model Proc Tmplt Ln" = R,
-        tabledata "BET FN Model Procedure Line" = R,
-        tabledata "BET FN Model Procedure Tasks" = R,
-        tabledata "BET FN Model Procedure Tmplt" = R,
-        tabledata "BET FN Model Status Mtx Items" = R,
-#pragma warning restore AL0432
         tabledata "BET FN PDM Cue" = R,
         tabledata "BET FN PDM Setup" = R,
-#pragma warning disable AL0432
-        tabledata "BET FN Process Chain Header" = R,
-#pragma warning restore AL0432
         tabledata "BET FN Sample Type" = R,
         tabledata "BET FN Status Colours" = R,
         tabledata "BET FN Washing Labels" = R,

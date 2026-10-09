@@ -14,14 +14,6 @@ codeunit 5407572 "BET FN Feature Key Mig"
     begin
         FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN Cronus Warehouse Posting");
     end;
-
-    procedure IsCronusEDIFieldLengthEnabled() FeatureEnabled: Boolean
-    var
-        FeatureKeyFacade: Codeunit "Feature Key Facade";
-    begin
-        FeatureEnabled := FeatureKeyFacade.IsFeatureEnabled(Enum::"Feature Key"::"BET FN EDI ItemConversion FieldLength");
-    end;
-
     procedure IsIngredientContentFibreEnabled() FeatureEnabled: Boolean
     var
         FeatureKeyFacade: Codeunit "Feature Key Facade";

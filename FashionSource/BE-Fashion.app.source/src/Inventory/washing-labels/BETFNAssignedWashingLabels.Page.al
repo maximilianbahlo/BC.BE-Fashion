@@ -49,12 +49,6 @@ page 5079345 "BET FN Assigned Washing Labels"
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
                 }
-                field(Picture; Rec."Picture Media")
-                {
-                    ObsoleteTag = '25.2';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Showing media in a list is not supported.';
-                }
                 field(Sequence; Rec.Sequence)
                 {
                     Editable = false;

@@ -8,7 +8,7 @@ table 5407672 "BET FN Transport Medium"
     DataClassification = CustomerContent;
     ObsoleteReason = '#35376 - Transport Medium not used anymore';
     ObsoleteTag = '25.1';
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
 
     fields
     {

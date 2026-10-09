@@ -325,14 +325,6 @@
     begin
     end;
 
-    [Obsolete('38558: replaced by OnScanEANBeforeGetGTIN, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432
-    local procedure OnScanEANBeforeGetEAN(var BETFNEAN: Record "BET FN EAN"; var ScanField: Code[20]; var IsHandled: Boolean; var SkipCheck: Boolean)
-#pragma warning restore AL0432
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnScanEANBeforeGetGTIN(var ItemReference: Record "Item Reference"; var ScanField: Code[20]; var IsHandled: Boolean; var SkipCheck: Boolean)
     begin
@@ -340,14 +332,6 @@
 
     [IntegrationEvent(false, false)]
     local procedure OnScanEANBeforeQtyCheck(BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf."; ItemVariant: Record "Item Variant"; var OutstQty: Decimal)
-    begin
-    end;
-
-    [Obsolete('38558: replaced by OnScanEANAfterCreateScanLineGTIN, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432
-    local procedure OnScanEANAfterCreateScanLine(var BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line"; var BETFNPackagePreSBLine2: Record "BET FN Package Pre. S. B. Line"; ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN"; BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf.")
-#pragma warning restore AL0432
     begin
     end;
 

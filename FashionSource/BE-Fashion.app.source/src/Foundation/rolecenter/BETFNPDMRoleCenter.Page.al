@@ -254,17 +254,6 @@ page 5232618 "BET FN PDM Role Center"
                     RunObject = page "BET FN Ingredient List";
                     ToolTip = 'Ingredients';
                 }
-                action("EAN List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'EAN Codes';
-                    RunObject = page "BET FN EAN List";
-                    ToolTip = 'Open the list of EAN Codes.';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35558: replaced by GTIN List, switch to the new action immediately';
-                    ObsoleteTag = '26.3';
-                }
                 action("GTIN List")
                 {
                     ApplicationArea = All;
@@ -496,18 +485,6 @@ page 5232618 "BET FN PDM Role Center"
                     RunObject = page "Routing List";
                     ToolTip = 'Routing List';
                 }
-                action(Employees)
-                {
-                    ApplicationArea = All;
-                    Caption = '', Locked = true;
-                    RunObject = page "Salespersons/Purchasers";
-                    ToolTip = 'Employees';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
-                    ObsoleteTag = '26.0';
-                }
-
             }
             group("PDM Setup")
             {
@@ -528,29 +505,6 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Sample Types';
                     RunObject = page "BET FN Sample Type";
                     ToolTip = 'Sample Types';
-                }
-                action("Model Procedure Tasks")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Model Procedure Tasks';
-                    RunObject = page "BET FN Model Procedure Tasks";
-                    ToolTip = 'Model Procedure Tasks';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Removed to  Process Chain Tasks';
-                    ObsoleteTag = '26.0';
-
-                }
-                action("Model Procedure Template")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Model Procedure Template';
-                    RunObject = page "BET FN Model Procedure Tmplt";
-                    ToolTip = 'Model Procedure Template';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Removed to  Process Chain Templates';
-                    ObsoleteTag = '26.0';
                 }
                 action("Admeasurement Scale Templates")
                 {

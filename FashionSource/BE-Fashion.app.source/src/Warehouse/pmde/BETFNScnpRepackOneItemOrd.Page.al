@@ -930,23 +930,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             exit(true);
     end;
 
-
-    /// <summary>
-    /// GetSize.
-    /// </summary>
-    /// <param name="Size_P">Code[20].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('replaced with Get_Size(Size_P:Code[10])', '26.3')]
-    procedure GetSize(Size_P: Code[20]): Boolean
-    begin
-        if not Size_GT.Get(Size_P) then begin
-            SetError(StrSubstNo(NoSizeErr, Size_P));
-            ClearValues(2);
-            exit(false);
-        end else
-            exit(true);
-    end;
-
     /// <summary>
     /// GetSize.
     /// </summary>
@@ -1237,24 +1220,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     begin
     end;
 
-    [Obsolete('#38558: replaced by OnAfterScanGTIN, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432    
-    local procedure OnAfterScanEAN(var Hint: Text; BETFNEAN: Record "BET FN EAN"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
-#pragma warning restore AL0432    
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterScanGTIN(var Hint: Text; ItemReference: Record "Item Reference"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
-    begin
-    end;
-
-    [Obsolete('#38558: replaced by OnAfterScanShippingUnitsGTIN, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432
-    local procedure OnAfterScanShippingUnits(var Hint: Text; BETFNEAN: Record "BET FN EAN"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line")
-#pragma warning restore AL0432
     begin
     end;
 

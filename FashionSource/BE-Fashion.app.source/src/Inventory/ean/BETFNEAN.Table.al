@@ -6,14 +6,12 @@ table 5079220 "BET FN EAN"
 {
     Caption = 'EAN Code';
     DataCaptionFields = "Code", "Item No.";
-    DrillDownPageId = "BET FN EAN List";
-    LookupPageId = "BET FN EAN List";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     ObsoleteState = Pending;
-    ObsoleteReason = '#38558: BET FN EAN table is replaced by Item Reference table. All source code must be changed to use the Item Reference table.';
+    ObsoleteReason = '#38558: BET FN EAN table is removed and replaced by Item Reference table. All source code must be changed to use the Item Reference table.';
     ObsoleteTag = '26.3';
 
     fields
@@ -23,30 +21,6 @@ table 5079220 "BET FN EAN"
             Caption = 'Code';
             NotBlank = true;
             ToolTip = 'Specifies the Code.';
-            trigger OnValidate()
-            var
-                LengthInvalidErr: Label 'You have to enter 12 figures. Check digit will be added.';
-                IsHandled: Boolean;
-            begin
-                this.OnValidateEANCode(Rec, xRec, IsHandled);
-                if IsHandled then
-                    exit;
-
-                if Code = '' then begin
-                    this.BETFNFashionSetup.Get();
-                    this.BETFNFashionSetup.TestField(this.BETFNFashionSetup."EAN Codes");
-                    if this.NoSeries.AreRelated(this.BETFNFashionSetup."EAN Codes", CopyStr(xRec."Vendor Item No. 50", 1, 20)) then
-                        "No. Series" := xRec."No. Series"
-                    else
-                        "No. Series" := this.BETFNFashionSetup."EAN Codes";
-                    Code := this.NoSeries.GetNextNo("No. Series", WorkDate());
-                end;
-
-                if (StrLen(Code) <> 12) then
-                    Error(LengthInvalidErr)
-                else
-                    this.CreateNewEAN();
-            end;
         }
         field(2; "Item No."; Code[20])
         {
@@ -177,8 +151,8 @@ table 5079220 "BET FN EAN"
         field(20; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#29271 Pending - field will be replaced with field Vendor Item No 50';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#29271 Removed - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '26.0';
             ToolTip = 'Specifies the Vendor Item No.';
         }
@@ -477,14 +451,6 @@ table 5079220 "BET FN EAN"
         key(Key3; "Item No.", "Vendor Colour", "Size Run", Size, "Vendor No.")
         {
         }
-#pragma warning disable AL0432
-        key(Key4; "Vendor No.", "Vendor Item No.")
-        {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#35577 Pending - not needed anymore, replaced by Vendor No 50  (29.0)';
-            ObsoleteTag = '26.0';
-        }
-#pragma warning restore AL0432
         key(Key5; "Vendor No.", "Vendor Item No. 50")
         {
         }
@@ -530,12 +496,9 @@ table 5079220 "BET FN EAN"
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNEAN: Record "BET FN EAN";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         Item: Record Item;
         ItemUnitOfMeasure: Record "Item Unit of Measure";
-        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
-        NoSeries: Codeunit "No. Series";
 
     local procedure GetItem()
     begin
@@ -582,15 +545,6 @@ table 5079220 "BET FN EAN"
     /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldBETFNEAN: Record "BET FN EAN"): Boolean
     begin
-        this.BETFNEAN.Reset();
-        this.BETFNEAN := Rec;
-        this.BETFNFashionSetup.Get();
-        this.BETFNFashionSetup.TestField("EAN Codes");
-        if this.NoSeries.LookupRelatedNoSeries(this.BETFNFashionSetup."EAN Codes", OldBETFNEAN."No. Series", this.BETFNEAN."No. Series") then begin
-            Rec := this.BETFNEAN;
-            Rec.Code := this.NoSeries.GetNextNo(this.BETFNFashionSetup."EAN Codes");
-            exit(true);
-        end;
     end;
 
     /// <summary>
@@ -601,7 +555,7 @@ table 5079220 "BET FN EAN"
         EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
     begin
 #pragma warning disable AL0432        
-        Code := this.BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(Code, 1, 12));
+        // Code := this.BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(Code, 1, 12));
 #pragma warning restore AL0432
         this.BETFNEAN.Reset();
         this.BETFNEAN.SetRange(this.BETFNEAN.Code, Code);
@@ -644,7 +598,9 @@ table 5079220 "BET FN EAN"
     end;
 
     [IntegrationEvent(false, false)]
+#pragma warning disable AA0228
     local procedure OnValidateEANCode(var BETFNEAN: Record "BET FN EAN"; var xBETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+#pragma warning restore AA0228
     begin
     end;
 

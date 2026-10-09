@@ -87,7 +87,7 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

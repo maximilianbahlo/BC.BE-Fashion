@@ -51,15 +51,6 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
                 Caption = 'Lot No.';
                 Visible = false;
             }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
-                ApplicationArea = All;
-                Editable = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-                Visible = false;
-            }
             field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
             {
                 ApplicationArea = All;

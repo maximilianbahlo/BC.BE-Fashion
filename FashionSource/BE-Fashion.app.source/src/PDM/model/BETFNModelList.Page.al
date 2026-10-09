@@ -22,8 +22,6 @@ page 5138689 "BET FN Model List"
         tabledata "BET FN Colour Position Matrix" = r,
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Model Property" = r,
-#pragma warning disable AL0432
-        tabledata "BET FN Process Chain Header" = ri,
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata "Item" = r;
 
@@ -231,48 +229,6 @@ page 5138689 "BET FN Model List"
                         RecordRef.GetTable(Rec);
                         BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                     end;
-                }
-                action(ProcessChainNew)
-                {
-                    Caption = 'Process Chain';
-                    ToolTip = 'Process Chain';
-                    Image = NewSparkle;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Removed to  Process Chain';
-                    ObsoleteTag = '26.0';
-
-
-                    trigger OnAction()
-                    var
-                        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
-                    begin
-                        BETFNProcessChainHeader.Reset();
-                        BETFNProcessChainHeader.SetCurrentKey("Item No.");
-                        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
-                        if not BETFNProcessChainHeader.FindFirst() then begin
-                            BETFNProcessChainHeader.Init();
-                            BETFNProcessChainHeader."No." := '';
-                            BETFNProcessChainHeader."Item No." := Rec."No.";
-                            BETFNProcessChainHeader.Insert(true);
-                        end;
-                        Commit(); // persist the current changes before opening the page
-                        Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
-                    end;
-                }
-                action(ProcessChain)
-                {
-                    Caption = 'Process Chain';
-                    ToolTip = 'Process Chain';
-                    Image = Approve;
-                    RunObject = page "BET FN Process Chain List";
-                    RunPageLink = "Item No." = field("No.");
-                    RunPageView = sorting("Item No.");
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Removed to  Process Chain';
-                    ObsoleteTag = '26.0';
-
                 }
                 action(PropertiesNew)
                 {
@@ -843,19 +799,6 @@ page 5138689 "BET FN Model List"
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
-                    action(EAN)
-                    {
-                        Caption = 'EAN';
-                        ToolTip = 'EAN';
-                        Image = BarCode;
-                        RunObject = page "BET FN EAN List";
-                        RunPageLink = "Item No." = field("No.");
-                        RunPageView = sorting("Item No.");
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new action immediately.';
-                        ObsoleteTag = '26.3';
-                        Visible = false;
-                    }
                     action(GTIN)
                     {
                         Caption = 'GTIN';
@@ -1257,30 +1200,6 @@ page 5138689 "BET FN Model List"
                         BETFNItemFunctions.OpenCreateVariants(Rec."No.");
                     end;
                 }
-                action("Create &EAN Numbers")
-                {
-                    Caption = 'Create EAN Codes';
-                    ToolTip = 'Create EAN Codes';
-                    Image = BarCode;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by Create GTIN Numbers, switch to the new action immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-
-                    trigger OnAction()
-                    var
-                        BETFNItemFunctions: Codeunit "BET FN Item Functions";
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        CreateEanCardQst: Label 'Create EAN Codes now?';
-                    begin
-                        if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
-                            exit;
-#pragma warning disable AL0432                            
-                        BETFNItemFunctions.CreateEANCards_FN(Rec);
-#pragma warning restore AL0432
-                    end;
-                }
-
                 action("Create &GTIN Numbers")
                 {
                     ApplicationArea = All;
@@ -1330,22 +1249,6 @@ page 5138689 "BET FN Model List"
                 actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
                 {
                 }
-#pragma warning disable AL0432
-
-                actionref(ProcessChainNew_Promoted; ProcessChainNew)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
-                    ObsoleteTag = '26.0';
-                }
-                actionref(ProcessChain_Promoted; ProcessChain)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
-                    ObsoleteTag = '26.0';
-
-                }
-#pragma warning restore AL0432
                 actionref(PropertiesNew_Promoted; PropertiesNew)
                 {
                 }
@@ -1654,14 +1557,5 @@ page 5138689 "BET FN Model List"
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
         ItemCategoryCodeVisible: Boolean;
-
-    protected var
-        [Obsolete('#37157 Pending removal - not needed anymore (29.0)', '26.0')]
-#pragma warning disable AA0137
-        ProcessChainNewVisible_G: Boolean;
-
-        [Obsolete('#37157 Pending removal - not needed anymore (29.0)', '26.0')]
-        ProcessChainVisible_G: Boolean;
-#pragma warning restore AA0137
 }
 

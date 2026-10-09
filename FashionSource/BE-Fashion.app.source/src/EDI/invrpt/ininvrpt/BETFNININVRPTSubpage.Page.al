@@ -206,19 +206,6 @@ page 5079473 "BET FN IN INVRPT Subpage"
                         CurrPage.Update(false);
                     end;
                 }
-                action(EANs)
-                {
-                    Caption = 'EAN Codes';
-                    ToolTip = 'Open the list of EAN Codes.';
-                    Image = ListPage;
-                    RunObject = page "BET FN EAN List";
-                    RunPageLink = "Item No." = field("Item No. (internal)"),
-                                  "Variant Code" = field("Variant Code (internal)");
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTINs. Switch to the new action immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 action(GTINs)
                 {
                     ApplicationArea = All;

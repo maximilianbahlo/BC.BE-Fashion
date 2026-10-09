@@ -6,13 +6,11 @@ table 5079331 "BET FN Sales Line Matrix"
 {
     Caption = 'Sales Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
-    DrillDownPageId = "BET FN Sales Line Matrix";
-    LookupPageId = "BET FN Sales Line Matrix";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#39901 Pending removal - Use table "BET FN Matrix Buffer" (will be removed in version 29.0)';
     ObsoleteTag = '26.5';
     Permissions = tabledata "BET FN Colours Assigned" = r,

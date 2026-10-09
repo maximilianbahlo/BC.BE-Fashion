@@ -388,16 +388,7 @@ page 5407520 "BET FN Item Search"
                 SubPageLink = "Item No." = field("Item No.");
                 SubPageView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
             }
-#pragma warning disable AL0432
-            part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
-            {
-                SubPageLink = "Item No." = field("Item No.");
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558 replaced by GTIN_Ctrl. Switch to the new factbox immediately.';
-                ObsoleteTag = '26.3';
-            }
-#pragma warning restore AL0432            
+     
             part(GTIN_Ctrl; "BET FN It. Search GTIN FactBox")
             {
                 Provider = Control5079224;

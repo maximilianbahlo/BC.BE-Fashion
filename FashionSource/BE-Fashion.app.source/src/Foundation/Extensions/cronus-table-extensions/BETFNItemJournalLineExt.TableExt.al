@@ -113,30 +113,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             TableRelation = if ("Item No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
-            ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
-                ControlNo_L: Code[1];
-                LengthMustBeErr: Label 'Length must be 13.';
-                WrongEANErr: Label 'Wrong EAN.';
-            begin
-                if "BET FN EAN Code" <> '' then begin
-                    if StrLen("BET FN EAN Code") <> 13 then
-                        Error(LengthMustBeErr);
-                    ControlNo_L := CopyStr("BET FN EAN Code", 13, 1);
-                    if ControlNo_L <> Format(StrCheckSum(CopyStr("BET FN EAN Code", 1, 12), '131313131313')) then
-                        Error(WrongEANErr);
-#pragma warning disable AL0432                        
-                    ItemJournalLineFunctions_LC.GetEANValues_FN("BET FN EAN Code", Rec);
-#pragma warning restore AL0432                    
-                    if "Entry Type" = "Entry Type"::Transfer then
-                        "Unit Amount" := 0;
-                end;
-            end;
+            ObsoleteTag = '26.3';            
         }
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
@@ -371,7 +350,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Sale Time';
             ToolTip = 'Specifies the Sale Time.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
             ObsoleteTag = '26.4';
         }
@@ -380,7 +359,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Cash Register No.';
             ToolTip = 'Specifies the Cash Register No.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
             ObsoleteTag = '26.4';
         }

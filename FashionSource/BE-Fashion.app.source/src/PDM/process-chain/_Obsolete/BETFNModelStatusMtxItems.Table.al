@@ -12,7 +12,7 @@ table 5138699 "BET FN Model Status Mtx Items"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37157 Pending - Not Used';
     ObsoleteTag = '26.0';
 

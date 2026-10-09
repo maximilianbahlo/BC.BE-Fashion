@@ -135,13 +135,6 @@ page 5079332 "BET FN Freight Document"
             }
             group(Information)
             {
-                group(Control5079227)
-                {
-                    ShowCaption = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
-                    ObsoleteTag = '26.0';
-                }
                 group(Control5079223)
                 {
                     ShowCaption = false;

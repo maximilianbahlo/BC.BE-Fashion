@@ -132,17 +132,9 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
-            begin
-                if "BET FN EAN Code" <> '' then
-                    PhysInvtRecordLineFunc_LC.GetGTINValues("BET FN EAN Code", Rec);
-            end;
         }
         field(5079236; "BET FN GTIN Code"; Code[50])
         {
@@ -200,7 +192,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'EAN Code (Phys. Invt. File)';
             ToolTip = 'Specifies the EAN-Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code Phys Inv File. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

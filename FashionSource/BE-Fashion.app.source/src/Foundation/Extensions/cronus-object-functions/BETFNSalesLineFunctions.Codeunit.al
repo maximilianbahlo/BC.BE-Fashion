@@ -272,31 +272,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 exit(false);
     end;
 
-    /// <summary>
-    /// GetEAN_FN.
-    /// </summary>
-    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    procedure GetEAN_FN(var SalesLine_PT: Record "Sales Line"): Boolean
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        IsHandled: Boolean;
-    begin
-        IsHandled := false;
-
-        if IsHandled then
-            exit;
-        // Übernommen aus TAB37
-        if ((SalesLine_PT."BET FN Ident Nos Type Enum" <> SalesLine_PT."BET FN Ident Nos Type Enum"::Default) and (SalesLine_PT."Variant Code" = '')) or (SalesLine_PT.Type <> SalesLine_PT.Type::Item) then
-            exit;
-        if EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then
-            SalesLine_PT."BET FN EAN Code" := EAN_LT.Code
-
-    end;
-
     procedure GetGTIN(var SalesLine: Record "Sales Line"): Boolean
     var
         ItemReference: Record "Item Reference";
@@ -560,28 +535,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         if UnitCost <> 0 then
             SalesLine.Validate("Unit Cost (LCY)", UnitCost);
-    end;
-
-    /// <summary>
-    /// MatrixOpenPrefacing_FN.
-    /// </summary>
-    /// <param name="SalesLine_PT">Record "Sales Line".</param>
-    [Obsolete('#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2" (will be removed on 29)', '26.5')]
-    procedure MatrixOpenPrefacing_FN(SalesLine_PT: Record "Sales Line")
-    var
-#pragma warning disable AL0432
-        MatrixLine_LT: Record "BET FN Sales Line Matrix";
-        SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
-#pragma warning restore AL0432
-    begin
-        // Übernommen aus TAB37
-        SalesLine_PT.TestField(Type, SalesLine_PT.Type::Item);
-        SalesLine_PT.TestField("No.");
-        MatrixLine_LT.CreateLines(SalesLine_PT, true);
-        Commit(); // persist the created changes before opening the page
-        SalesLineMatrix_LP.DefPrefacing(SalesLine_PT, true);
-        SalesLineMatrix_LP.RunModal();
-        Clear(SalesLineMatrix_LP);
     end;
 
     /// <summary>

@@ -216,36 +216,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                BETFNEAN: Record "BET FN EAN";
-                SalesLine: Record "Sales Line";
-                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
-                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
-            begin
-                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
-                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN EAN Code"));
-
-                TestField(Type, Type::Item);
-                if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-#pragma warning disable AL0432                    
-                    BETFNFashionCheckMgt.CheckEANCode("BET FN EAN Code", true);
-#pragma warning restore AL0432
-#pragma warning disable LC0068
-                    BETFNEAN.Get("BET FN EAN Code");
-#pragma warning restore LC0068
-                    BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::"Item Variant");
-                    SalesLine := Rec;
-                    Validate("No.", BETFNEAN."Item No.");
-                    Validate("Variant Code", BETFNEAN."Variant Code");
-
-                    "BET FN EAN Code" := SalesLine."BET FN EAN Code";
-                    UpdateUnitPrice(FieldNo("BET FN EAN Code"));
-                end;
-            end;
         }
         field(5079221; "BET FN GTIN Code"; Code[50])
         {
@@ -597,6 +570,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ObsoleteReason = 'Removed';
             ObsoleteState = Removed;
         }
+        #region [distribution]
         field(5079384; "BET FN Outstd Qty In Whse Base"; Decimal)
         {
 
@@ -610,10 +584,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Editable = false;
             FieldClass = FlowField;
             ObsoleteTag = '26.4';
-            ObsoleteReason = 'Pending removal - Use field 5750 "Whse. Outstanding Qty. (Base) on sales line instead. Will be on BC 29.0.';
-            ObsoleteState = Pending;
+            ObsoleteReason = 'Removed - Use field 5750 "Whse. Outstanding Qty. (Base) on sales line instead. Will be on BC 29.0.';
+            ObsoleteState = Removed;
         }
-        #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -1223,13 +1196,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
         key("BET FN Key18"; "BET FN Order Type Variable", "BET FN Status", "BET FN Block Order", "BET FN Priority", "BET FN Order Date")
         {
-        }
-
-        key("BET FN Key23"; "BET FN EAN Code")
-        {
-            ObsoleteState = Pending;
-            ObsoleteReason = '#38558: replaced by "BET FN Key28". Switch to the new key immediately.';
-            ObsoleteTag = '26.3';
         }
         key(BETFNKey24; "Sell-to Customer No.", Type, "Shipment Date", "Document Type", "Document No.", "Line No.")
         {

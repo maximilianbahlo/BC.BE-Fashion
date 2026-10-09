@@ -30,24 +30,6 @@ page 5138649 "BET FN Planning Type"
                 field("Layout Template"; Rec."Layout Template")
                 {
                 }
-#pragma warning disable AL0432
-                field("Company Plan"; Rec."Company Plan")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
-                    Editable = false;
-                }
-                field("Purchase Plan"; Rec."Purchase Plan")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
-                    Editable = false;
-                }
-#pragma warning restore AL0432
                 field(Level1; Rec.Level1)
                 {
                 }

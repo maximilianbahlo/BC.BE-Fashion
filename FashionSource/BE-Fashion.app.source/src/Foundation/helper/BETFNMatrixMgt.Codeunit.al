@@ -681,7 +681,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         ItemVariant_LT: Record "Item Variant";
         PurchaseHeader_LT: Record "Purchase Header";
         Vendor_LT: Record Vendor;
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         RecRef_LTR: RecordRef;
     begin
         if not (CurrentMatrixBuffer_PT."Line Type" in [CurrentMatrixBuffer_PT."Line Type"::Quantity,
@@ -715,12 +714,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 ItemVariant_LT.SetCurrentKey("Item No.", Code);
                 ItemVariant_LT.SetRange("Item No.", CurrentMatrixBuffer_PT."Item No.");
                 if MatrixBuffer_PT."Source Type" = Database::"Purchase Line" then
-                    if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
-                        ItemVariant_LT.SetRange("Purchasing Blocked", false)
-                    else
-#pragma warning disable AL0432
-                        ItemVariant_LT.SetRange("BET FN Blocked For Purchase", false);
-#pragma warning restore AL0432
+                    ItemVariant_LT.SetRange("Purchasing Blocked", false);
+
                 if ItemVariant_LT.IsEmpty() and (FieldNo_P = MatrixBuffer_PT.FieldNo("Field 1")) then
                     exit(true);
 

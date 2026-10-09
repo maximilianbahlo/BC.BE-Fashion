@@ -37,7 +37,7 @@ table 5079490 "BET FN IN DESADV Cor Prot"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Replaced by GTIN. Move to the new field immediately.';
             ObsoleteTag = '26.3';
         }

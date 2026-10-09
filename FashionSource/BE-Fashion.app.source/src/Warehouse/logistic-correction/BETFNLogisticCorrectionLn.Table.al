@@ -10,9 +10,6 @@ table 5407654 "BET FN Logistic Correction Ln"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-#pragma warning disable AL0432
-        tabledata "BET FN EAN" = r,
-#pragma warning restore AL0432
         tabledata "BET FN Logistic Correction Hdr" = r,
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata "BET FN Sizes Assigned" = r,
@@ -196,21 +193,9 @@ table 5407654 "BET FN Logistic Correction Ln"
                                          "Variant Code" = filter(<> '')) "BET FN EAN" where("Item No." = field("Item No."),
                                                                                  "Variant Code" = field("Variant Code"));
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                EAN_LT: Record "BET FN EAN";
-            begin
-                if "EAN-Code" <> '' then begin
-                    if not EAN_LT.Get("EAN-Code") then
-                        Clear(EAN_LT);
-                    "Item No." := EAN_LT."Item No.";
-                    "EAN-Code" := EAN_LT.Code;
-                    Validate("Variant Code", EAN_LT."Variant Code");
-                end;
-            end;
         }
         field(28; "GTIN Code"; Code[50])
         {
@@ -571,19 +556,6 @@ table 5407654 "BET FN Logistic Correction Ln"
             end;
         end;
 
-    end;
-
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new procedure immediately.', '26.3')]
-    local procedure GetEAN(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"): Boolean
-    var
-#pragma warning Disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning Restore AL0432
-    begin
-        if (LogisticCorrectionLine_PT."Variant Code" = '') then
-            exit;
-        if EAN_LT.GetEAN_FN(LogisticCorrectionLine_PT."Item No.", LogisticCorrectionLine_PT."Variant Code", EAN_LT) then
-            LogisticCorrectionLine_PT."EAN-Code" := EAN_LT.Code
     end;
 
     local procedure GetGTIN(var BETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln"): Boolean

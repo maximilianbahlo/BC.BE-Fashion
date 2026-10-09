@@ -29,21 +29,6 @@ page 5138670 "BET FN PDM Setup"
                 field("Transfer Location Code"; Rec."Transfer Location Code")
                 {
                 }
-                field("Use Style Card"; Rec."Use Style Card")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Never used in the system';
-                    ObsoleteTag = '26.5';
-
-                }
-                field("Default Item Procedure"; Rec."Default Item Procedure")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Not used anymore';
-                    ObsoleteTag = '26.5';
-                }
                 field("Show Details Page"; Rec."Show Details Page")
                 {
                 }

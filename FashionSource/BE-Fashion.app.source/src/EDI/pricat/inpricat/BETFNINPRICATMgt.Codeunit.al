@@ -11,9 +11,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         tabledata "BET FN EDI Colour Conversion" = rmi,
         tabledata "BET FN EDI Error Codes Setup" = r,
         tabledata "BET FN EDI Item Category Con" = ri,
-#pragma warning disable AL0432
-        tabledata "BET FN EDI Item Category Conv" = ri,
-#pragma warning restore AL0432
         tabledata "BET FN EDI Partner" = r,
         tabledata "BET FN EDI Season Conversion" = ri,
         tabledata "BET FN EDI Setup" = r,
@@ -913,9 +910,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion";
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
-#pragma warning disable AL0432
-        BETFNEDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
-#pragma warning restore AL0432
         BETFNEDIItemCatConversion: Record "BET FN EDI Item Category Con";
         BETFNEDIPartner: Record "BET FN EDI Partner";
         BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion";
@@ -925,7 +919,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Vendor: Record Vendor;
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
         FieldLengthTooShortErr: Label 'Field length in Vendor Colour table too short.';
         NoEDIPartnerFoundErr: Label 'No EDI Partner found for Vendor %1.', Comment = '%1: Vendor';
         ErrorText: Text[250];
@@ -1055,67 +1048,37 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             BETFNINPRICATLine."Colour Description (int.)" := BETFNINPRICATLine."Colour Description";
         end;
 
-        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then begin
-            //Artikelkategoriekonvertierung NEW
+
+        //Artikelkategoriekonvertierung NEW
 #pragma warning disable PC0013
-            if not BETFNEDIItemCatConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
-               BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
+        if not BETFNEDIItemCatConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
+           BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
 #pragma warning restore PC0013
             then begin
-                BETFNEDIItemCatConversion.Init();
-                BETFNEDIItemCatConversion."Vendor No. internal" := Vendor."No.";
-                BETFNEDIItemCatConversion."Vendor Item Category Code" := BETFNINPRICATLine."Product Group Code Vendor";
-                BETFNEDIItemCatConversion."BTE Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code BTE", 1, MaxStrLen(BETFNEDIItemCatConversion."BTE Item Category Code"));
-                BETFNEDIItemCatConversion."MODA Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code DTB", 1, MaxStrLen(BETFNEDIItemCatConversion."MODA Item Category Code"));
-                BETFNEDIItemCatConversion."Creation Date" := WorkDate();
-                BETFNEDIItemCatConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
-                BETFNEDIItemCatConversion.Insert();
+            BETFNEDIItemCatConversion.Init();
+            BETFNEDIItemCatConversion."Vendor No. internal" := Vendor."No.";
+            BETFNEDIItemCatConversion."Vendor Item Category Code" := BETFNINPRICATLine."Product Group Code Vendor";
+            BETFNEDIItemCatConversion."BTE Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code BTE", 1, MaxStrLen(BETFNEDIItemCatConversion."BTE Item Category Code"));
+            BETFNEDIItemCatConversion."MODA Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code DTB", 1, MaxStrLen(BETFNEDIItemCatConversion."MODA Item Category Code"));
+            BETFNEDIItemCatConversion."Creation Date" := WorkDate();
+            BETFNEDIItemCatConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+            BETFNEDIItemCatConversion.Insert();
 
-                //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
+            //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
+            BETFNINPRICATLine."Has Error" := true;
+        end else
+            //Fehlertext, da Konvertierung nicht vorhanden
+            if BETFNEDIItemCatConversion."Item Category Code" = '' then begin
                 BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
                                                     BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
                 BETFNINPRICATLine."Has Error" := true;
-            end else
-                //Fehlertext, da Konvertierung nicht vorhanden
-                if BETFNEDIItemCatConversion."Item Category Code" = '' then begin
-                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
-                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
-                    BETFNINPRICATLine."Has Error" := true;
-                end;
+            end;
 
-            BETFNINPRICATLine."Item Category (internal)" := BETFNEDIItemCatConversion."Item Category Code"; //New Variant
-        end else begin
-            //Artikelkategoriekonvertierung OLD
-#pragma warning disable PC0013
-            if not BETFNEDIItemCategoryConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
-               BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
-#pragma warning restore PC0013
-            then begin
+        BETFNINPRICATLine."Item Category (internal)" := BETFNEDIItemCatConversion."Item Category Code"; //New Variant
 
-                BETFNEDIItemCategoryConversion.Init();
-                BETFNEDIItemCategoryConversion."Vendor No. internal" := Vendor."No.";
-                BETFNEDIItemCategoryConversion."Vendor Item Category Code" := BETFNINPRICATLine."Product Group Code Vendor";
-                BETFNEDIItemCategoryConversion."BTE Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code BTE", 1, MaxStrLen(BETFNEDIItemCategoryConversion."BTE Item Category Code"));
-                BETFNEDIItemCategoryConversion."MODA Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code DTB", 1, MaxStrLen(BETFNEDIItemCategoryConversion."MODA Item Category Code"));
-                BETFNEDIItemCategoryConversion."Creation Date" := WorkDate();
-                BETFNEDIItemCategoryConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
-                BETFNEDIItemCategoryConversion.Insert();
 
-                //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
-                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
-                BETFNINPRICATLine."Has Error" := true;
-
-            end else
-                //Fehlertext, da Konvertierung nicht vorhanden
-                if BETFNEDIItemCategoryConversion."Item Category Code" = '' then begin
-                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
-                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
-                    BETFNINPRICATLine."Has Error" := true;
-                end;
-
-            BETFNINPRICATLine."Item Category (internal)" := BETFNEDIItemCategoryConversion."Item Category Code"; //New Variant
-        end;
 
         //Größenkonvertierung
         if not BETFNEDISizeConversion.Get(Vendor."No.", BETFNINPRICATLine."Size 1", BETFNINPRICATLine."Size 2",
@@ -1130,11 +1093,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             BETFNEDISizeConversion."BTE Item Category Code" := BETFNINPRICATLine."Product Group Code BTE";
             BETFNEDISizeConversion."MODA Item Category Code" := BETFNINPRICATLine."Product Group Code DTB";
             BETFNEDISizeConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+            BETFNEDISizeConversion."Item Category Code" := BETFNEDIItemCatConversion."Item Category Code";
 
-            if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-                BETFNEDISizeConversion."Item Category Code" := BETFNEDIItemCatConversion."Item Category Code"
-            else
-                BETFNEDISizeConversion."Item Category Code" := BETFNEDIItemCategoryConversion."Item Category Code";
 
             BETFNEDISizeConversion.Insert();
 
@@ -1146,8 +1106,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end else begin
             SkipSizeConversionError := false;
 
-            if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-                OnBeforeThrowSizeConversionErrorEx(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion, SkipSizeConversionError);
+            OnBeforeThrowSizeConversionErrorEx(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion, SkipSizeConversionError);
 
             if not SkipSizeConversionError then
                 //Fehlertext, da Konvertierung nicht vorhanden
@@ -1160,8 +1119,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 end;
         end;
 
-        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-            OnAfterCreateConversionsSizeConversationUpdated(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion);
+        OnAfterCreateConversionsSizeConversationUpdated(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion);
 
         BETFNINPRICATLine."Size Run (internal)" := BETFNEDISizeConversion."Size Run (internal)";
         BETFNINPRICATLine."Size (internal)" := BETFNEDISizeConversion."Size (internal)";
@@ -1582,9 +1540,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure FillAssocTables(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Item: Record Item)
     var
-#pragma warning disable AL0432
-        BETFNEAN: Record "BET FN EAN";
-#pragma warning restore AL0432
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         ItemReference: Record "Item Reference";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
@@ -1652,10 +1607,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ItemReference."Variant Code" := CodeBuffer;
 
         SkipEanInsert := false;
-#pragma warning disable AL0432
-        Clear(BETFNEAN);    // only dummy
-        this.OnBeforeFillAssocTablesInsertEAN(BETFNINPRICATLine, BETFNEAN, SkipEanInsert);
-#pragma warning restore AL0432
 
         this.OnBeforeFillAssocTablesInsertGTIN(BETFNINPRICATLine, ItemReference, SkipEanInsert);
 
@@ -2414,14 +2365,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     local procedure OnAfterFillAssocTablesGetColoursAssigned(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item; var ColoursAssigned_LT: Record "BET FN Colours Assigned")
     begin
     end;
-
-#pragma warning disable AL0432
-    [Obsolete('#38558: replaced by OnBeforeFillAssocTablesInsertGTIN, move to the new event immediately', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeFillAssocTablesInsertEAN(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EAN_PT: Record "BET FN EAN"; var SkipEanInsert: Boolean)
-    begin
-    end;
-#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFillAssocTablesInsertGTIN(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var ItemReference: Record "Item Reference"; var SkipGTINInsert: Boolean)

@@ -197,14 +197,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     CurrPage.Update();
                 end;
             }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-                Visible = false;
-            }
             field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
             {
                 ApplicationArea = All;
@@ -753,78 +745,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNPurchLineMatrixLot.SetPurchaseLine(Rec, IsCompleteDocument_P, ShowAllColours_P);
         BETFNPurchLineMatrixLot.RunModal();
     end;
-
-
-    /// <summary>
-    /// BETFNCancelSelectedLines.
-    /// </summary>
-    /// <param name="IsCancel">Boolean.</param>
-    [Obsolete('#38921 Pending removal- Moved. Use BETFNCancelSelectedLines in CU "BET FN Purchase Line Functions" instead', '26.3')]
-    procedure BETFNCancelSelectedLines(IsCancel: Boolean)
-    var
-        BETFNCancelReason: Record "BET FN Cancel Reason";
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        PurchaseLine2: Record "Purchase Line";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
-        ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
-        CancelledTxt: Label 'Canceled...';
-        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
-        PurchaseLineCount: Integer;
-    begin
-        PurchaseLine.Reset();
-        CurrPage.SetSelectionFilter(PurchaseLine);
-        PurchaseLineCount := PurchaseLine.Count();
-        if PurchaseLine.FindFirst() then begin
-            PurchaseHeader.Get(PurchaseLine."Document Type", PurchaseLine."Document No.");
-            PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
-
-            if IsCancel then begin
-                if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
-                    exit;
-
-                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, PurchaseLineCount), false) then
-                    exit;
-            end else begin
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                    if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
-                        exit;
-
-                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, PurchaseLineCount), false) then
-                    exit;
-            end;
-
-            PurchaseLine.FindSet(true);
-            Clear(BETFNDialogMgt);
-            BETFNDialogMgt.OpenDialog(PurchaseLineCount, CancelledTxt);
-            repeat
-                BETFNDialogMgt.UpdateDialog(50);
-                PurchaseLine2 := PurchaseLine;
-
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                    PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-
-                if IsCancel then begin
-                    PurchaseLine2.Validate("BET FN Canceled", true);
-                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                        if PurchaseLine2."BET FN Canceled Quantity" > 0 then
-                            PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-                end else begin
-                    PurchaseLine2.Validate("BET FN Canceled", false);
-                    PurchaseLine2."BET FN Cancel Reason Code" := '';
-                end;
-
-                PurchaseLine2.Modify();
-            until PurchaseLine.Next() = 0;
-            BETFNDialogMgt.CloseDialog();
-
-#pragma warning disable AL0432
-            BETFNOnAfterCancelSelectedLines(PurchaseHeader);
-#pragma warning restore AL0432
-        end;
-    end;
-
     procedure BETFNSetVendorColourVisible(VendorNo: Code[20])
     var
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
@@ -861,12 +781,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     [Obsolete('#37315 Pending removal - Remove Use OnBeforeTestPurchLineFields in CU "BET FN Create Items From Order" instead', '27.3')]
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#38921 Pending removal - Moved. Use BETFNOnAfterCancelSelectedLines in CU "BET FN Purchase Line Functions" instead', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure BETFNOnAfterCancelSelectedLines(PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }

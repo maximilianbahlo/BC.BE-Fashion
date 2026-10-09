@@ -46,5 +46,4 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
             }
         }
     }
-
 }

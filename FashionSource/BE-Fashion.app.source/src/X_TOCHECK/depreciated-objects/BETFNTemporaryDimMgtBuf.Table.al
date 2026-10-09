@@ -7,7 +7,7 @@ table 5079402 "BET FN Temporary Dim Mgt Buf"
 
     Caption = 'Temp DimMgm Buffer';
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = 'This page is no longer used.';
     ObsoleteTag = '25.3';
 

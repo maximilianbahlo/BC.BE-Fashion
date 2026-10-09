@@ -64,13 +64,6 @@ page 5594068 "BET FN Whse. Cockpit Bin Conts"
                 {
                     ToolTip = 'Specifies the Size Code.';
                 }
-                field(FirstEAN; Rec."BET FN First EAN")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by BET FN First GTIN, switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field("BET FN First GTIN"; Rec."BET FN First GTIN")
                 {
                 }

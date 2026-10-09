@@ -7,13 +7,11 @@ table 5138677 "BET FN Model Procedure Tasks"
     // ML FD 20.04.12 Fields 65201..65206
 
     Caption = 'Model Procedur Taks';
-    DrillDownPageId = "BET FN Model Procedure Tasks";
-    LookupPageId = "BET FN Model Procedure Tasks";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37157 Removed to Table Process Chain Task';
     ObsoleteTag = '26.0';
 

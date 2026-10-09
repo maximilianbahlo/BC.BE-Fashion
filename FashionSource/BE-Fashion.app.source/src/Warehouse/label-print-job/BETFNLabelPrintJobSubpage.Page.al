@@ -53,13 +53,6 @@ page 5079322 "BET FN Label Print Job Subpage"
                 field("Print Size"; Rec."Print Size")
                 {
                 }
-                field(EAN; Rec.EAN)
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN. Switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 field(GTIN; Rec.GTIN)
                 {
                 }

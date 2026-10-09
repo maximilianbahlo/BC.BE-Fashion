@@ -69,34 +69,10 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
                                             Size = field("BET FN Size"));
             ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                AssemblyLine_LT: Record "Assembly Line";
-                EAN_LT: Record "BET FN EAN";
-                FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-            begin
-                TestField(Type, Type::Item);
-                if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
-#pragma warning disable AL0432                    
-                    FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
-#pragma warning restore AL0432                    
-#pragma warning disable LC0068
-                    EAN_LT.Get("BET FN EAN Code");
-#pragma warning restore LC0068
-                    case EAN_LT."EAN Type" of
-                        EAN_LT."EAN Type"::"Item Variant":
-                            begin
-                                AssemblyLine_LT := Rec;
-                                Validate("No.", EAN_LT."Item No.");
-                                Validate("Variant Code", EAN_LT."Variant Code");
-                                "BET FN EAN Code" := AssemblyLine_LT."BET FN EAN Code";
-                            end;
-                    end;
-                end;
-            end;
+
         }
 
         field(5079206; "BET FN GTIN Code"; Code[50])

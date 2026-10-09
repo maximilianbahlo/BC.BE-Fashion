@@ -845,55 +845,6 @@ page 5138653 "BET FN Planning View"
                     Visible = Visible029_G;
                 }
 
-#pragma warning disable AL0433
-#pragma warning disable AL0433
-                field("Ref. S.Price Init. Inv."; Rec."Ref. S.Price Init. Inv.")
-#pragma warning restore AL0433
-#pragma warning restore AL0433
-                {
-                    CaptionClass = CaptionArray_G[31];
-                    Editable = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AA0218
-#pragma warning disable AL0433
-                field("Plan S.Price Init. Inv."; Rec."Plan S.Price Init. Inv.")
-#pragma warning restore AL0433
-#pragma warning restore AA0218
-                {
-                    Editable = false;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AL0433
-                field("Ref. S.Price Closing Inv."; Rec."Ref. S.Price Closing Inv.")
-#pragma warning restore AL0433
-                {
-                    CaptionClass = CaptionArray_G[32];
-                    Editable = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AL0433
-                field("Plan S.Price Closing Inv."; Rec."Plan S.Price Closing Inv.")
-#pragma warning restore AL0433
-                {
-                    Editable = false;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-
-                }
                 field("Ref. P.Price Sales"; Rec."Ref. P.Price Sales")
                 {
                     CaptionClass = CaptionArray_G[33];
@@ -924,53 +875,6 @@ page 5138653 "BET FN Planning View"
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible033_G;
                 }
-#pragma warning disable AL0433
-                field("Ref. P.Price Init. Inv."; Rec."Ref. P.Price Init. Inv.")
-#pragma warning restore AL0433
-                {
-                    CaptionClass = CaptionArray_G[35];
-                    Editable = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AA0218
-                field("Plan P.Price Init. Inv."; Rec."Plan P.Price Init. Inv.")
-#pragma warning restore AA0218
-                {
-                    Editable = false;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AL0433
-#pragma warning disable AL0433
-                field("Ref. P.Price Closing Inv."; Rec."Ref. P.Price Closing Inv.")
-#pragma warning restore AL0433
-#pragma warning restore AL0433
-                {
-                    CaptionClass = CaptionArray_G[36];
-                    Editable = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AL0433
-                field("Plan P.Price Closing Inv."; Rec."Plan P.Price Closing Inv.")
-#pragma warning restore AL0433
-                {
-                    Editable = false;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-
-                }
                 field("Ref. Inv. Turnover"; Rec."Ref. Inv. Turnover")
                 {
                     CaptionClass = CaptionArray_G[37];
@@ -995,34 +899,11 @@ page 5138653 "BET FN Planning View"
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible038_G;
                 }
-#pragma warning disable AL0433
-                field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
-#pragma warning restore AL0433
-                {
-                    CaptionClass = CaptionArray_G[41];
-                    DecimalPlaces = 1 : 1;
-                    Editable = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
-                }
-#pragma warning disable AL0433
-#pragma warning disable AA0218
-                field("Plan Calc. Init. Inv. %"; Rec."Plan Calc. Init. Inv. %")
-#pragma warning restore AA0218
-#pragma warning restore AL0433
-                {
-                    DecimalPlaces = 0 : 2;
-                    Editable = false;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
 
-                }
+
+#pragma warning disable AL0433
                 field("Ref. Calc. Closing Inv. %"; Rec."Plan Calc. Init. Inv. %")
+#pragma warning restore AL0433
                 {
                     CaptionClass = CaptionArray_G[42];
                     DecimalPlaces = 1 : 1;
@@ -1035,21 +916,7 @@ page 5138653 "BET FN Planning View"
                     ObsoleteTag = '27.5';
                     ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
-#pragma warning disable AL0433
-#pragma warning disable AA0218
-                field("Plan Calc. Closing Inv. %"; Rec."Plan Calc. Closing Inv. %")
-#pragma warning restore AA0218
-#pragma warning restore AL0433
-                {
-                    DecimalPlaces = 0 : 2;
-                    Editable = false;
-                    StyleExpr = LineChangedStyle_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#Pending removal - not used anymore (will be removed on version 29)';
-                    ObsoleteTag = '26.5';
 
-                }
             }
             group(Total)
             {

@@ -121,17 +121,6 @@ page 5232601 "BET FN Sales Agent Role Center"
                     RunObject = page "BET FN Item Availability Mtx";
                     ToolTip = 'View the availability for an item.';
                 }
-                action("Sales Order Statistic")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Order Statistic';
-                    Image = Statistics;
-                    RunObject = page "BET FN Sales Order Stats Fltr";
-                    ToolTip = 'Sales Order Statistic';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#39647 Pending removal - whole functionality obsolete(will be removed in Version 29)';
-                    ObsoleteTag = '26.5';
-                }
                 action("Wholesale Availibility")
                 {
                     ApplicationArea = All;

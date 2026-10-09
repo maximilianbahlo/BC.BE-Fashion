@@ -57,9 +57,8 @@ table 5581072 "BET FN Package Pre. S. B. Line"
         field(8; "EAN Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."), "Variant Code" = field("Variant Code"));
             ToolTip = 'Specifies the EAN Code of the scanned item.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

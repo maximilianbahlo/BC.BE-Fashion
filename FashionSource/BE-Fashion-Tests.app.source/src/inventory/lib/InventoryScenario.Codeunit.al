@@ -470,44 +470,6 @@ codeunit 92001 InventoryScenario
         BETFNAdvancedTextMgtLn.Insert(true);
     end;
 
-    /// <summary>
-    /// Create internal "instore EAN" for item variant.
-    /// https://de.wikipedia.org/wiki/European_Article_Number#Instore-Artikelnummern_(ehem._EAN-Codes)
-    /// </summary>
-    /// <param name="ItemVariant"></param>
-    /// <param name="BETFNEAN"></param>
-    [Obsolete('#38558: replaced by CreateGTIN. Switch to the new procedure immediately.', '26.3')]
-#pragma warning disable AL0432    
-    procedure CreateEAN(ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN")
-#pragma warning restore AL0432
-    var
-        // EAN: Record "BET FN EAN";
-        StrNumber: Text;
-        // Weight: Text[12];
-        // CheckSum: Text;
-        i: Integer;
-    // IntBuffer: Integer;
-    begin
-        //init random function with guid
-        LibraryRandom.Init();
-
-        if ItemVariant."BET FN Sequence" < 10 then begin
-            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
-            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 1); // first digit of variant code
-        end else begin
-            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
-            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 2); // first 2 digit of variant code
-        end;
-        for i := 0 to 4 do
-            StrNumber := StrNumber + Format(LibraryRandom.RandIntInRange(0, 9));
-
-        BETFNEAN.Init();
-        BETFNEAN.Validate(Code, StrNumber);
-        BETFNEAN.Validate("Item No.", ItemVariant."Item No.");
-        BETFNEAN.Validate("Variant Code", ItemVariant.Code);
-        BETFNEAN.Insert(true);
-    end;
-
     procedure CreateGTIN(ItemVariant: Record "Item Variant"; ItemReference: Record "Item Reference")
     var
         StrNumber: Text;

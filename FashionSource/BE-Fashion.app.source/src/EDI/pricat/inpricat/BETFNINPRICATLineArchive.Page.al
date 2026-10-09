@@ -106,13 +106,6 @@ page 5079466 "BET FN IN PRICAT Line Archive"
                 field("EAN existing"; Rec."EAN existing")
                 {
                 }
-                field("New internal EAN-Code"; Rec."New internal EAN-Code")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by New internal GTIN Code. Move to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 field("New internal GTIN Code"; Rec."New internal GTIN Code")
                 {
                     Visible = false;
@@ -456,19 +449,6 @@ page 5079466 "BET FN IN PRICAT Line Archive"
     {
         area(Processing)
         {
-            action(EANs)
-            {
-                Caption = 'EAN Codes';
-                ToolTip = 'Open the list of EAN Codes.';
-                Image = ListPage;
-                RunObject = page "BET FN EAN List";
-                RunPageLink = "Item No." = field("Item No. (internal)"),
-                              "Variant Code" = field("Variant Code (internal)");
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by GTINs. Switch to the new action immediately.';
-                ObsoleteTag = '26.3';
-            }
             action(GTINs)
             {
                 ApplicationArea = All;
@@ -495,15 +475,6 @@ page 5079466 "BET FN IN PRICAT Line Archive"
             {
                 Caption = 'Process';
 
-#pragma warning disable AL0432
-                actionref(EANs_Promoted; EANs)
-#pragma warning restore AL0432
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTINs. Switch to the new actionref immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 actionref(GTINs_Promoted; GTINs)
                 {
                 }

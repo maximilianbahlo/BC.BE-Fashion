@@ -489,7 +489,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanStat_LT: Record "BET FN Planning Statistic";
         PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
@@ -641,56 +640,12 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         CalcRefValues(PlanView2_LT, PlanDoc_LT);
 
         //### Preise und Spannen vom Vorjahr übernehmen (nicht bei Kontrollbeleg!!)
-        if PlanSetup_LT.IsEmpty() then
-            GetRefPricesAndMargins(PlanView2_LT);
+        // if PlanSetup_LT.IsEmpty() procedure was obsoleted
+        //     GetRefPricesAndMargins(PlanView2_LT);
 
         OnAfterCalcRefViewData(PlanView_PT, TotalSalesAmount_P);
 
         PlanView2_LT.Modify();
-    end;
-
-    /// <summary>
-    /// GetRefPricesAndMargins.
-    /// </summary>
-    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
-
-    [Obsolete('Pending removal - not used anymore (will be removed on version 29)', '26.5')]
-    procedure GetRefPricesAndMargins(var PlanView_RT: Record "BET FN Planning View")
-    begin
-
-        // //### Preise nicht vom Vorjahr übernehmen, da sonst bei Menge = 0 und Wert = 0
-        // //### die Zahlen nicht stimmen
-
-        // if Round(PlanView_RT."Plan S.Price Sales", 0.01) = 0 then
-        //     PlanView_RT."Plan S.Price Sales" := PlanView_RT."Ref. S.Price Sales";
-        // if Round(PlanView_RT."Plan S.Price incl. Discount", 0.01) = 0 then
-        //     PlanView_RT."Plan S.Price incl. Discount" := PlanView_RT."Ref. S.Price incl. Discount";
-        // if Round(PlanView_RT."Plan S.Price Purchase", 0.01) = 0 then
-        //     PlanView_RT."Plan S.Price Purchase" := PlanView_RT."Ref. S.Price Purchase";
-        // if Round(PlanView_RT."Plan S.Price Init. Inv.", 0.01) = 0 then
-        //     PlanView_RT."Plan S.Price Init. Inv." := PlanView_RT."Ref. S.Price Init. Inv.";
-        // if Round(PlanView_RT."Plan S.Price Closing Inv.", 0.01) = 0 then
-        //     PlanView_RT."Plan S.Price Closing Inv." := PlanView_RT."Ref. S.Price Closing Inv.";
-        // if Round(PlanView_RT."Plan P.Price Sales", 0.01) = 0 then
-        //     PlanView_RT."Plan P.Price Sales" := PlanView_RT."Ref. P.Price Sales";
-        // if Round(PlanView_RT."Plan P.Price Purchase", 0.01) = 0 then
-        //     PlanView_RT."Plan P.Price Purchase" := PlanView_RT."Ref. P.Price Purchase";
-        // if Round(PlanView_RT."Plan P.Price Init. Inv.", 0.01) = 0 then
-        //     PlanView_RT."Plan P.Price Init. Inv." := PlanView_RT."Ref. P.Price Init. Inv.";
-        // if Round(PlanView_RT."Plan P.Price Closing Inv.", 0.01) = 0 then
-        //     PlanView_RT."Plan P.Price Closing Inv." := PlanView_RT."Ref. P.Price Closing Inv.";
-
-
-        // //if Round("Plan Sp% Umsatz", 0.01) = 0 then
-        // PlanView_RT."Plan Calc. Sales %" := PlanView_RT."Ref. Calc. Sales %";
-        // //if Round("Plan Sp% Umsatz mit PÄ", 0.01) = 0 then
-        // PlanView_RT."Plan Calc. Sales incl. Disc. %" := PlanView_RT."Ref. Calc. Sales incl. Disc. %";
-        // //if Round("Plan Sp% WE (Limit)", 0.01) = 0 then
-        // PlanView_RT."Plan Calc. Purchase %" := PlanView_RT."Ref. Calc. Purchase %";
-        // //if Round("Plan Sp% Anfangsbestand", 0.01) = 0 then
-        // PlanView_RT."Plan Calc. Init. Inv. %" := PlanView_RT."Ref. Calc. Init. Inv. %";
-        // //if Round("Plan Sp% Endbestand", 0.01) = 0 then
-        // PlanView_RT."Plan Calc. Closing Inv. %" := PlanView_RT."Ref. Calc. Closing Inv. %";
     end;
 
     /// <summary>

@@ -200,7 +200,7 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Ship-to Contact';
             ToolTip = 'Specifies the Ship-to Contact.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Field will be removed in future release. Use "Ship-to Contact Name" instead.';
             ObsoleteTag = '26.4';
         }

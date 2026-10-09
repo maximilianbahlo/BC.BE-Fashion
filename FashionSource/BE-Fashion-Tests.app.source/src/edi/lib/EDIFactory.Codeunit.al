@@ -92,21 +92,6 @@ codeunit 92012 EDIFactory
         BETFNEDIColourConversion.Insert(true);
     end;
 
-#pragma warning disable AL0432
-    procedure CreateEDIItemCatConv(var BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
-#pragma warning restore AL0432
-    begin
-        BETFNEDIItemCategoryConv.Init();
-        BETFNEDIItemCategoryConv."Vendor No. internal" := VendorNo;
-        BETFNEDIItemCategoryConv."Vendor Item Category Code" := VendorItemCatCode;
-        BETFNEDIItemCategoryConv."BTE Item Category Code" := BTEItemCatCode;
-        BETFNEDIItemCategoryConv."MODA Item Category Code" := MODAItemCatCode;
-        BETFNEDIItemCategoryConv."Creation Date" := WorkDate();
-        BETFNEDIItemCategoryConv."EDI Partner Code" := EDIPartnerCode;
-        BETFNEDIItemCategoryConv.Validate("Item Category Code", ItemCategoryCodeInternal);
-        BETFNEDIItemCategoryConv.Insert(true);
-    end;
-
     procedure CreateEDIItemCatConversion(var BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
     begin
         BETFNEDIItemCategoryCon.Init();
@@ -236,4 +221,3 @@ codeunit 92012 EDIFactory
 
     #endregion Initialize Functions
 }
-

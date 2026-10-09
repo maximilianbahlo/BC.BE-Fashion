@@ -456,17 +456,6 @@ page 5407555 "BET FN Item Search Mobile"
                 Visible = false;
                 Enabled = false;
             }
-#pragma warning disable AL0432
-            part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
-#pragma warning restore AL0432
-            {
-                SubPageLink = "Item No." = field("Item No.");
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal - (will be removed on version 29)';
-                ObsoleteTag = '26.5';
-            }
             part(GTIN_Ctrl; "BET FN It. Search GTIN FactBox")
             {
                 SubPageLink = "Item No." = field("Item No.");

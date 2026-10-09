@@ -227,27 +227,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
     /// <summary>
-    /// VendorOversizeSurcharge_FN.
-    /// </summary>
-    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
-    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
-    [Obsolete('Replaced by V16 Price Calculation.', '17.0')]
-    procedure VendorOversizeSurcharge_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
-    var
-        VendorOversize_LT: Record "BET FN Vendor Oversizes";
-    begin
-        if (PurchaseLine_PT."BET FN Size Run" <> '') and (PurchaseLine_PT."BET FN Size" <> '') then begin
-            GetPurchHeader(PurchaseLine_PT, PurchaseHeader_PT);
-            VendorOversize_LT.SetRange("Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
-            VendorOversize_LT.SetRange("Size Run", PurchaseLine_PT."BET FN Size Run");
-            VendorOversize_LT.SetRange(Size, PurchaseLine_PT."BET FN Size");
-            VendorOversize_LT.SetFilter("Oversize Charge %", '>0');
-            if VendorOversize_LT.FindFirst() then
-                PurchaseLine_PT."Direct Unit Cost" := PurchaseLine_PT."Direct Unit Cost" * (1 + VendorOversize_LT."Oversize Charge %" / 100);
-        end;
-    end;
-
-    /// <summary>
     /// CheckChangeConsiInvLine_FN.
     /// </summary>
     /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
@@ -435,24 +414,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             else
                 exit(false);
 
-    end;
-
-    /// <summary>
-    /// GetEAN_FN.
-    /// </summary>
-    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    procedure GetEAN_FN(var PurchaseLine_PT: Record "Purchase Line"): Boolean
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-    begin
-        if ((PurchaseLine_PT."BET FN Ident Nos Type Enum" <> PurchaseLine_PT."BET FN Ident Nos Type Enum"::Default) and (PurchaseLine_PT."Variant Code" = '')) or (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) then
-            exit;
-        if EAN_LT.GetEAN_FN(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", EAN_LT) then
-            PurchaseLine_PT."BET FN EAN Code" := EAN_LT.Code
     end;
 
     procedure GetGTIN(var PurchaseLine: Record "Purchase Line"): Boolean
@@ -801,7 +762,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         ItemVariant_LT: Record "Item Variant";
         Vendor_LT: Record Vendor;
-        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
         CreateVariantsAndMore_LC: Codeunit "BET FN Create Vrnts And More";
         IsHandled, ItemVariantTestFieldPurchBlockedIsHandled : Boolean;
     begin
@@ -827,12 +787,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     ItemVariantTestFieldPurchBlockedIsHandled := false;
                     OnBeforeVerifyFnAttrTestFieldVariantPurchBlocked(PurchaseLine, PurchHeader, ItemVariant_LT, Vendor_LT, CalledByFieldNo, ItemVariantTestFieldPurchBlockedIsHandled);
                     if not ItemVariantTestFieldPurchBlockedIsHandled then
-                        if BETFNFeatureKeyMig.IsPurchasingBlockedEnabled() then
-                            ItemVariant_LT.TestField("Purchasing Blocked", false)
-                        else
-#pragma warning disable AL0432
-                        ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
-#pragma warning restore AL0432
+                        ItemVariant_LT.TestField("Purchasing Blocked", false);
                     PurchaseLine."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
                     PurchaseLine."BET FN Size" := ItemVariant_LT."BET FN Size";
                     PurchaseLine."BET FN Colour" := ItemVariant_LT."BET FN Colour";
@@ -868,12 +823,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         ItemVariantTestFieldPurchBlockedIsHandled := false;
                         OnBeforeVerifyFnAttrTestFieldVariantPurchBlocked(PurchaseLine, PurchHeader, ItemVariant_LT, Vendor_LT, CalledByFieldNo, ItemVariantTestFieldPurchBlockedIsHandled);
                         if not ItemVariantTestFieldPurchBlockedIsHandled then
-                            if BETFNFeatureKeyMig.IsPurchasingBlockedEnabled() then
-                                ItemVariant_LT.TestField("Purchasing Blocked", false)
-                            else
-#pragma warning disable AL0432
-                        ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
-#pragma warning restore AL0432
+                            ItemVariant_LT.TestField("Purchasing Blocked", false)
+
                     end;
                     PurchaseLine.Validate("Variant Code", ItemVariant_LT.Code);
                 end else
@@ -1278,16 +1229,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
     /// <summary>
-    /// SetGLQty.
-    /// </summary>
-    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
-    [Obsolete('#37216 Pending removal - replaced by Default G/L Account Quantity in  Purchases & Payables Setup', '25.4')]
-    procedure SetGLQty(var PurchaseLine_PT: Record "Purchase Line")
-    begin
-        // Set qty = 1     
-    end;
-
-    /// <summary>
     /// CalcAmountLCY.
     /// </summary>
     /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
@@ -1358,34 +1299,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         end;
                 end;
             end;
-    end;
-
-    [Obsolete('#21730 use UpdCanceledAmountLCY_FN instead, procedure will be removed in future updates', '25.2')]
-    /// <summary>
-    /// CalcCanceledAmountLCY_FN.
-    /// </summary>
-    /// <param name="PurchaseLineSave_PT">Record "Purchase Line".</param>
-    /// <returns>Return value of type Decimal.</returns>
-    procedure CalcCanceledAmountLCY_FN(PurchaseLineSave_PT: Record "Purchase Line"): Decimal
-    var
-        Currency_LT: Record Currency;
-        CurrExchRate_LT: Record "Currency Exchange Rate";
-        PurchHeader_LT: Record "Purchase Header";
-    begin
-        if PurchaseLineSave_PT.Quantity <> 0 then begin
-            GetPurchHeader(PurchaseLineSave_PT, PurchHeader_LT);
-            if PurchHeader_LT."Currency Code" <> '' then begin
-                Currency_LT.Get(PurchHeader_LT."Currency Code");
-                exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(PurchaseLineSave_PT.GetDate(), Currency_LT.Code, (PurchaseLineSave_PT."Line Amount" /
-                  PurchaseLineSave_PT.Quantity) * PurchaseLineSave_PT."BET FN Canceled Quantity", PurchHeader_LT."Currency Factor"),
-                  Currency_LT."Amount Rounding Precision"))
-            end else begin
-                Currency_LT.InitRoundingPrecision();
-                exit(Round((PurchaseLineSave_PT."Line Amount" / PurchaseLineSave_PT.Quantity) * PurchaseLineSave_PT."BET FN Canceled Quantity",
-                  Currency_LT."Amount Rounding Precision"));
-            end;
-        end else
-            exit(0);
     end;
 
     /// <summary>

@@ -466,19 +466,6 @@ page 5232585 "BET FN Ingredient List"
                         RunObject = page "BET FN Assigned Size Runs";
                         RunPageLink = "Item No." = field("No.");
                     }
-                    action(EAN)
-                    {
-                        Caption = 'EAN';
-                        ToolTip = 'EAN';
-                        Image = BarCode;
-                        RunObject = page "BET FN EAN List";
-                        RunPageLink = "Item No." = field("No.");
-                        RunPageView = sorting("Item No.");
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new field immediately.';
-                        ObsoleteTag = '26.3';
-                    }
                     action(GTIN)
                     {
                         Caption = 'GTIN';
@@ -815,27 +802,6 @@ page 5232585 "BET FN Ingredient List"
                         ItemFunctions_LC.OpenCreateVariants(Rec."No.");
                     end;
                 }
-                action("Create &EAN Numbers")
-                {
-                    Caption = 'Create EAN Codes';
-                    ToolTip = 'Create EAN Codes';
-                    Image = BarCode;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by Create GTIN Numbers, switch to the new action immediately.';
-                    ObsoleteTag = '26.3';
-                    trigger OnAction()
-                    var
-                        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        CreateEanCardQst: Label 'Create EAN Codes now?';
-                    begin
-                        if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
-                            exit;
-#pragma warning disable AL0432                            
-                        ItemFunctions_LC.CreateEANCards_FN(Rec);
-#pragma warning restore AL0432
-                    end;
-                }
                 action("Create &GTIN Numbers")
                 {
                     Caption = 'Create GTIN Codes';
@@ -878,14 +844,6 @@ page 5232585 "BET FN Ingredient List"
                 actionref("Create &Variants_Promoted"; "Create &Variants")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Create &EAN Numbers_Promoted"; "Create &EAN Numbers")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by Create GTIN Numbers_Promoted, switch to the new action immediately.';
-                    ObsoleteTag = '26.3';
-                }
-#pragma warning restore AL0432
                 actionref("Create &GTIN Numbers_Promoted"; "Create &GTIN Numbers")
                 {
                 }

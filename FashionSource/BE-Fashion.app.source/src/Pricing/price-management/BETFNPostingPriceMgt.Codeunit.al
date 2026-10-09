@@ -261,26 +261,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
             PriceMgtDetailLine_LT.DeleteAll();
     end;
 
-    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequnce no mgt call in init', '26.4')]
-    local procedure GetLastPriceMgtEntryNo(): Integer
-    var
-        SequenceNoMgt: Codeunit "Sequence No. Mgt.";
-    begin
-        exit(SequenceNoMgt.GetNextSeqNo(Database::"BET FN Price Mgt Entry"));
-    end;
-
-    [Obsolete('#38796 Pending removal - not needed anymore after refactoring to sequnce no mgt call in init', '26.4')]
-    local procedure GetLastEntryNosAndLockTables(var NextPriceMgtEntryNo_P: Integer; var NextStockValueEntryNo_P: Integer)
-    var
-        StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
-    begin
-#pragma warning disable AA0248
-#pragma warning disable AL0432
-        NextPriceMgtEntryNo_P := GetLastPriceMgtEntryNo();
-#pragma warning restore AL0432
-#pragma warning restore AA0248
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostPriceManagement(var PriceManagement: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
     begin

@@ -48,13 +48,6 @@ page 5407750 "BET FN EDI Partner List"
                 {
                     ToolTip = 'Specifies the IN INVOIC Process Type.';
                 }
-                field("Message Sender Type"; Rec."Message Sender Type")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
-                }
                 field(MessageSenderType; Rec.MessageSenderType)
                 {
                 }
@@ -98,7 +91,9 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Item Hierarchy Conversion';
                     ToolTip = 'Item Hierarchy Conversion';
                     Image = Category;
+#pragma warning disable AL0432
                     RunObject = page "BET FN EDI Ptnr ItemHrchy Conv";
+#pragma warning restore AL0432
                     RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Product Group")
@@ -106,7 +101,9 @@ page 5407750 "BET FN EDI Partner List"
                     Caption = 'Product Group';
                     ToolTip = 'Product Group';
                     Image = Category;
+#pragma warning disable AL0432
                     RunObject = page "BET FN EDI Ptnr Prod Gr Convs";
+#pragma warning restore AL0432
                     RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action(Season)

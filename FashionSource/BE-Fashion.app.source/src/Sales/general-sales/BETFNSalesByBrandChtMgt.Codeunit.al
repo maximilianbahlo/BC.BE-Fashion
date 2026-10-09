@@ -12,12 +12,6 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
         BETFNChartMgtFunctions: Codeunit "BET FN Chart Mgt Functions";
         TotalSalesLCYTxt: Label 'Total Sales (LCY)';
 
-    [Obsolete('#38521 Pending removal - procedure not used (will be removed on version 29)', '26.1')]
-    procedure OnInitPage()
-    begin
-        BETFNChartMgtFunctions.GetChartSetupForCurrentUser();
-    end;
-
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         BETFNUserChartPeriodSetup: Record "BET FN User Chart Period Setup";

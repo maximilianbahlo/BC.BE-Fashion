@@ -11,7 +11,7 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run tmp.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Replaced by field BET FN Size Run';
             ObsoleteTag = '26.3';
         }
@@ -19,7 +19,7 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
         {
             DataClassification = CustomerContent;
             Caption = 'Size tmp.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Replaced by field BET FN Size';
             ObsoleteTag = '26.3';
         }
@@ -27,7 +27,7 @@ tableextension 5407860 "BET FN Item Reference Ext" extends "Item Reference"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour tmp.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Replaced by field BET FN Colour Code';
             ObsoleteTag = '26.3';
         }

@@ -1792,29 +1792,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AvailabilityMatrixLine_PT.Modify();
     end;
 
-    [Obsolete('#38183 Pending removal - Reason (will be removed on version 29.0)', '26.0')]
-    procedure ShowSalesInvoicesFromOrder(SalesOrderNo_P: Code[20])
-    var
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-    begin
-        SalesInvoiceLine_LT.Reset();
-        SalesInvoiceLine_LT.SetCurrentKey("Order No.", "Order Line No.", "Posting Date");
-        SalesInvoiceLine_LT.SetRange("Order No.", SalesOrderNo_P);
-        if SalesInvoiceLine_LT.Find('-') then
-            repeat
-                SalesInvoiceHeader_LT.Get(SalesInvoiceLine_LT."Document No.");
-                if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceHeader_LT."No.") then begin
-                    TempSalesInvoiceHeader_LTT.Init();
-                    TempSalesInvoiceHeader_LTT.TransferFields(SalesInvoiceHeader_LT);
-                    TempSalesInvoiceHeader_LTT.Insert();
-                end;
-            until SalesInvoiceLine_LT.Next() = 0;
-
-        Page.Run(Page::"Posted Sales Invoices", TempSalesInvoiceHeader_LTT);
-    end;
-
     procedure ShowPostWhsShipFromOrder(SalesOrderNo_P: Code[20])
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
@@ -2641,35 +2618,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(ItemVariant_LT.IsEmpty());
     end;
 
-    [Obsolete('#37852 Pending removal - Reason (29.0)', '26.0')]
-    procedure ShowSalesCrMemoFromReturnOrder(SalesReturnOrderNo_P: Code[20])
-    var
-        ReturnReceiptHeader_LT: Record "Return Receipt Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-    begin
-        ReturnReceiptHeader_LT.Reset();
-        ReturnReceiptHeader_LT.SetCurrentKey("Return Order No.");
-        ReturnReceiptHeader_LT.SetRange("Return Order No.", SalesReturnOrderNo_P);
-        if ReturnReceiptHeader_LT.FindSet() then
-            repeat
-                SalesCrMemoLine_LT.Reset();
-                SalesCrMemoLine_LT.SetCurrentKey("Return Receipt No.", "Return Receipt Line No.");
-                SalesCrMemoLine_LT.SetRange("Return Receipt No.", ReturnReceiptHeader_LT."No.");
-                if SalesCrMemoLine_LT.FindSet() then
-                    repeat
-                        SalesCrMemoHeader_LT.Get(SalesCrMemoLine_LT."Document No.");
-                        if not TempSalesCrMemoHeader_LTT.Get(SalesCrMemoHeader_LT."No.") then begin
-                            TempSalesCrMemoHeader_LTT.Init();
-                            TempSalesCrMemoHeader_LTT.TransferFields(SalesCrMemoHeader_LT);
-                            TempSalesCrMemoHeader_LTT.Insert();
-                        end;
-                    until SalesCrMemoLine_LT.Next() = 0;
-            until ReturnReceiptHeader_LT.Next() = 0;
-
-        Page.Run(Page::"Posted Sales Credit Memos", TempSalesCrMemoHeader_LTT);
-    end;
     #region Event Publisher
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInitCalculation(var SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLineTemp_PT: Record "BET FN Availability Matrix Ln"; IsEditable_P: Boolean; SizeCode_P: Code[10]; var CompanyName_P: Text[30]; var IsHandled: Boolean)

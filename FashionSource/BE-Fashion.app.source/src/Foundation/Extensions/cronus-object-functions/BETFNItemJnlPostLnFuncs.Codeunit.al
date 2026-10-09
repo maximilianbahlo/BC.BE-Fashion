@@ -503,27 +503,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     end;
 
     /// <summary>
-    /// CreateEDIExportEntriesFromItemLedgerEntry.
-    /// </summary>
-    /// <param name="ItemLedgerEntry_PT">VAR Record "Item Ledger Entry".</param>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#37985 Pending removal - moved into EDI (will be removed on version 29.1)', '26.1')]
-    procedure CreateEDIExportEntriesFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var ItemJournalLine_PT: Record "Item Journal Line")
-    var
-        OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
-        OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
-    begin
-        // Errichten von EDI Export Entries bei Buchung eines Artikelpostens
-        Clear(OUTSLSRPTMgt_LC);
-        OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromItemLedgerEntry(ItemLedgerEntry_PT, ItemJournalLine_PT);
-
-        Clear(OUTINVRPTMgt_LC);
-        OUTINVRPTMgt_LC.CreateOutInvrptEntryTransferFromItemLedgerEntry(ItemLedgerEntry_PT);
-        Clear(OUTINVRPTMgt_LC);
-        OUTINVRPTMgt_LC.CreateOutInvrptEntryAdjustmentFromItemLedgerEntry(ItemLedgerEntry_PT);
-    end;
-
-    /// <summary>
     /// FillFNFieldsInInsertTransferEntry.
     /// </summary>
     /// <param name="NewItemLedgerEntry_PT">VAR Record "Item Ledger Entry".</param>

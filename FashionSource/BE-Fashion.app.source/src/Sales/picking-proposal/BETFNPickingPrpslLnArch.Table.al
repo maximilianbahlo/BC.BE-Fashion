@@ -46,9 +46,7 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
         field(7; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by "BET FN GTIN Code", switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

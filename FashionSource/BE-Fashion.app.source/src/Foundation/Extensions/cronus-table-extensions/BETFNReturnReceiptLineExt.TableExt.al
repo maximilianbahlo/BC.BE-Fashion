@@ -100,7 +100,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

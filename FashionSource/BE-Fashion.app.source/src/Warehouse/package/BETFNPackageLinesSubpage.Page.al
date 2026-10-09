@@ -23,13 +23,6 @@ page 5232551 "BET FN Package Lines Subpage"
                 field("Shipment Line No."; Rec."Shipment Line No.")
                 {
                 }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 field("GTIN Code"; Rec."GTIN Code")
                 {
                 }

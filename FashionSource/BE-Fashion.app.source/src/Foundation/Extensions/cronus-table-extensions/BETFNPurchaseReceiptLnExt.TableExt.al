@@ -128,7 +128,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

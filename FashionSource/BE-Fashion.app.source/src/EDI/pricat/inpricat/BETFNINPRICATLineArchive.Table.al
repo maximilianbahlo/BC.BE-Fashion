@@ -64,7 +64,7 @@ table 5079452 "BET FN IN PRICAT Line Archive"
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
             ToolTip = 'Specifies the New internal EAN-Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Replaced by New internal GTIN Code. Move to the new field immediately.';
             ObsoleteTag = '26.3';
         }

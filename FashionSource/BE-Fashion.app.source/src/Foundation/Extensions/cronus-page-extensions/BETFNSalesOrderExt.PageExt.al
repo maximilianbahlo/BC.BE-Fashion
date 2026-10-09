@@ -691,29 +691,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                         BETFNDistributionForm.Run();
                     end;
                 }
-                action("BET FN Distribution &Assigned Orders2")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Distribution Assigned Orders';
-                    ToolTip = 'Distribution Assigned Orders';
-                    Image = View;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37729 Pending - no longer needed';
-                    ObsoleteTag = '26.0';
-                    trigger OnAction()
-                    var
-                        SalesHeader: Record "Sales Header";
-                        BETFNDistributionAssignedSalesOrders: Page "BET FN Distrn Assgd Sales Ords";
-                    begin
-                        Clear(BETFNDistributionAssignedSalesOrders);
-                        SalesHeader := Rec;
-                        SalesHeader.SetRecFilter();
-                        BETFNDistributionAssignedSalesOrders.SetTableView(SalesHeader);
-                        BETFNDistributionAssignedSalesOrders.LookupMode(true);
-                        BETFNDistributionAssignedSalesOrders.Run();
-                    end;
-                }
                 action("BET FN Distribution &Assigned Orders")
                 {
                     AccessByPermission = tabledata "BET FN Distribution Hdr Sale" = r;

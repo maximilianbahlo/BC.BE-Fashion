@@ -144,17 +144,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
                     CurrPage.Close();
                 end;
             }
-            action("BET FN Scan Documents")
-            {
-                ObsoleteState = Pending;
-                ObsoleteTag = '26.0';
-                ObsoleteReason = '#26273 Pending removal - action will be removed in future updates. (29.0)';
-                Caption = 'Scan Documents';
-                ToolTip = 'Show all scan documents for the current transfer order.';
-                Visible = false;
-                Image = ShowList;
-                RunObject = page "BET FN Scan Check";
-            }
             action("Finish Restacking Scan Request")
             {
                 Caption = 'Finish Restacking Scan Request';
@@ -183,14 +172,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 actionref("Finish Restacking Scan Request_Promoted"; "Finish Restacking Scan Request")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteTag = '26.0';
-                    ObsoleteReason = '#26273 Pending removal - action will be removed in future updates. (29.0)';
-                }
-#pragma warning restore AL0432
             }
             group(Category_Report)
             {

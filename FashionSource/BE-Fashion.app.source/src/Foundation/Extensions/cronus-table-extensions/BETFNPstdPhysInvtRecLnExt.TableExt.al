@@ -81,7 +81,7 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }
@@ -126,7 +126,7 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code (Phys. Invt. File)';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code Phys Inv File. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

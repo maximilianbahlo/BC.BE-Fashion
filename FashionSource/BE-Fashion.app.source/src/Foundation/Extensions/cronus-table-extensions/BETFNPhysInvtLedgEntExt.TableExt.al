@@ -78,7 +78,7 @@ tableextension 5407868 "BET FN Phys Invt Ledg Ent Ext" extends "Phys. Inventory 
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

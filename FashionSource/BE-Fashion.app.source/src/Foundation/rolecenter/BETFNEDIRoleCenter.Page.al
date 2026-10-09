@@ -246,16 +246,6 @@ page 5232615 "BET FN EDI Role Center"
                     ToolTip = 'Items';
                     RunObject = page "Item List";
                 }
-                action("EAN List")
-                {
-                    Caption = 'EAN Codes';
-                    ToolTip = 'Open the list of EAN Codes.';
-                    RunObject = page "BET FN EAN List";
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35558: replaced by GTIN List, switch to the new action immediately';
-                    ObsoleteTag = '26.3';
-                }
                 action("GTIN List")
                 {
                     ApplicationArea = All;

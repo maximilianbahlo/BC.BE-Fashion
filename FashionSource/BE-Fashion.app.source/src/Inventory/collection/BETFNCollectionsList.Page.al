@@ -76,25 +76,6 @@ page 5138724 "BET FN Collections List"
                     RunObject = page "BET FN Collection Delivery Tms";
                     RunPageLink = "Collection Code" = field("No.");
                 }
-                action("Status Controlling")
-                {
-                    Caption = 'Status Controlling';
-                    ToolTip = 'Status Controlling';
-                    Image = Status;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
-                    ObsoleteTag = '26.0';
-
-                    trigger OnAction()
-                    var
-                        ModelStatusMatrix_LP: Page "BET FN Model Status Matrix";
-                    begin
-                        ModelStatusMatrix_LP.DefCollection(Rec."No.");
-                        ModelStatusMatrix_LP.RunModal();
-                        Clear(ModelStatusMatrix_LP);
-                    end;
-                }
                 action("Process Chain Status Tasks Matrix")
                 {
                     Caption = 'Process Chain Status Tasks Matrix by Item';
@@ -117,21 +98,6 @@ page 5138724 "BET FN Collections List"
             group(Category_Process)
             {
                 Caption = 'Process';
-#pragma warning disable AL0432
-
-                actionref("Status Controlling_Promoted"; "Status Controlling")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
-                    ObsoleteTag = '26.0';
-                }
-                actionref("Process_Chain_Status_Tasks_Matrix_Promoted"; "Process Chain Status Tasks Matrix")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain';
-                    ObsoleteTag = '26.0';
-                }
-#pragma warning restore AL0432
             }
         }
     }

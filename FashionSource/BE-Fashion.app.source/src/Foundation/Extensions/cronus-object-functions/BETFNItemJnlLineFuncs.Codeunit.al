@@ -249,40 +249,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
-    /// <summary>
-    /// InitFields_FN.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
-    [Obsolete('#38946 Pending removal - Parameter must be "var", replaced by procedure ClearFields_FN', '26.3')]
-    procedure InitFields_FN(ItemJournalLine_PT: Record "Item Journal Line")
-    begin
-        // Übernommen aus TAB83
-        ItemJournalLine_PT."BET FN Colour" := '';
-        ItemJournalLine_PT."BET FN Size Run" := '';
-        ItemJournalLine_PT."BET FN Size" := '';
-        ItemJournalLine_PT."BET FN Gross Sales Price LCY" := 0;
-        ItemJournalLine_PT."BET FN Valuation Price" := 0;
-        ItemJournalLine_PT."BET FN Label Price LCY" := 0;
-        ItemJournalLine_PT."BET FN GTIN Code" := '';
-        ItemJournalLine_PT."BET FN Season" := '';
-        ItemJournalLine_PT."BET FN Brand" := '';
-        ItemJournalLine_PT."BET FN Label Type" := '';
-        ItemJournalLine_PT."BET FN Vendor No" := '';
-        ItemJournalLine_PT."BET FN Statistic Colour Code" := '';
-        ItemJournalLine_PT."BET FN Vendor Item No 50" := '';
-        ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" := 0;
-        ItemJournalLine_PT."BET FN Gross Staff Disc Gr LCY" := 0;
-        ItemJournalLine_PT."BET FN Sale Time" := 0T;
-        ItemJournalLine_PT."BET FN Cash Register No" := '';
-        ItemJournalLine_PT."BET FN Source Document No" := '';
-        ItemJournalLine_PT."BET FN Source Purchaser Code" := '';
-        ItemJournalLine_PT."BET FN From Import" := false;
-        ItemJournalLine_PT."BET FN Staff Discount Pctg" := 0;
-        ItemJournalLine_PT."BET FN New Gross Sales Pr LCY" := 0;
-        ItemJournalLine_PT."BET FN New Valuation Price" := 0;
-
-    end;
-
     internal procedure ClearFields_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         ItemJournalLine_PT."BET FN Colour" := '';
@@ -300,10 +266,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Vendor Item No 50" := '';
         ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" := 0;
         ItemJournalLine_PT."BET FN Gross Staff Disc Gr LCY" := 0;
-#pragma warning disable AL0432
-        ItemJournalLine_PT."BET FN Sale Time" := 0T;
-        ItemJournalLine_PT."BET FN Cash Register No" := '';
-#pragma warning restore AL0432
         ItemJournalLine_PT."BET FN Source Document No" := '';
         ItemJournalLine_PT."BET FN Source Purchaser Code" := '';
         ItemJournalLine_PT."BET FN From Import" := false;
@@ -321,7 +283,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         Variant_LT: Record "Item Variant";
         CreateNewVariants_LC: Codeunit "BET FN Create Vrnts And More";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         UnknownVariantErr: Label 'Unknown variant.';
     begin
         // Übernommen aus TAB83
@@ -348,12 +309,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                     //   (JournalLine_PT."Entry Type" = JournalLine_PT."Entry Type"::"Positive Adjmt.")
                     then
                         if Variant_LT.FindFirst() then begin
-                            if BETFNFeatureKeyMgt.IsPurchasingBlockedEnabled() then
-                                Variant_LT.TestField("Purchasing Blocked", false)
-                            else
-#pragma warning disable AL0432
-                        Variant_LT.TestField("BET FN Blocked For Purchase", false);
-#pragma warning restore AL0432
+                            Variant_LT.TestField("Purchasing Blocked", false);
                             JournalLine_PT.Validate("Variant Code", Variant_LT.Code)
                         end else begin
                             JournalLine_PT."Variant Code" := CreateNewVariants_LC.CreateNewVariant(JournalLine_PT."Item No.",
@@ -408,29 +364,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
-    /// <summary>
-    /// GetEANValues_FN.
-    /// </summary>
-    /// <param name="EANNo_P">Code[20].</param>
-    /// <param name="JournalLine_PT">VAR Record "Item Journal Line".</param>
-    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
-    procedure GetEANValues_FN(EANNo_P: Code[20]; var JournalLine_PT: Record "Item Journal Line")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        // Übernommen aus TAB83
-        if JournalLine_PT."Entry Type" in [JournalLine_PT."Entry Type"::Sale, JournalLine_PT."Entry Type"::"Negative Adjmt."] then
-            EAN_LT.Get(EANNo_P);
-        if EAN_LT.Get(EANNo_P) then begin
-            JournalLine_PT."Item No." := EAN_LT."Item No.";
-            JournalLine_PT.Validate(JournalLine_PT."Item No.");
-            JournalLine_PT."BET FN EAN Code" := EANNo_P;
-            JournalLine_PT.Validate(JournalLine_PT."Variant Code", EAN_LT."Variant Code");
-        end;
-    end;
-
     procedure GetGTINValues(GTIN_P: Code[50]; var ItemJournalLine: Record "Item Journal Line")
     var
         ItemReference: Record "Item Reference";
@@ -444,25 +377,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine.Validate(ItemJournalLine."Item No.");
         ItemJournalLine."BET FN GTIN Code" := GTIN_P;
         ItemJournalLine.Validate(ItemJournalLine."Variant Code", ItemReference."Variant Code");
-    end;
-
-    /// <summary>
-    /// GetEAN_FN.
-    /// </summary>
-    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    procedure GetEAN_FN(var ItemJournalLine_PT: Record "Item Journal Line"): Boolean
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        // Übernommen aus TAB83
-        if (ItemJournalLine_PT."BET FN Ident Nos Type Enum" <> ItemJournalLine_PT."BET FN Ident Nos Type Enum"::Default) and (ItemJournalLine_PT."Variant Code" = '') then
-            exit;
-        if EAN_LT.GetEAN_FN(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", EAN_LT) then
-            ItemJournalLine_PT."BET FN EAN Code" := EAN_LT.Code
     end;
 
     procedure GetGTIN(var ItemJournalLine: Record "Item Journal Line"): Boolean

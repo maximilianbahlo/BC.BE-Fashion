@@ -246,69 +246,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         OnAfterGetVariant(WhsReceiptLine_PT);
     end;
 
-    [Obsolete('Replaced by Crouns Over-Receipt module', '26.5')]
-    procedure ChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
-    var
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-        ReleasePurchDocument_LC: Codeunit "Release Purchase Document";
-        IsHandled: Boolean;
-        IsToRelease_L: Boolean;
-    begin
-        IsHandled := false;
-#pragma warning disable AL0432
-        OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT, IsHandled);
-#pragma warning restore AL0432
-
-        if IsHandled then
-            exit;
-        if (WarehouseReceiptLine_PT."Source Type" = 39) and (WarehouseReceiptLine_PT."Source Subtype" = 1) then begin
-            Clear(PurchLine_LT);
-
-            Clear(IsToRelease_L);
-
-            PurchLine_LT.Get(WarehouseReceiptLine_PT."Source Subtype", WarehouseReceiptLine_PT."Source No.", WarehouseReceiptLine_PT."Source Line No.");
-            PurchHeader_LT.Get(PurchLine_LT."Document Type", PurchLine_LT."Document No.");
-
-            if (WarehouseReceiptLine_PT."Qty. to Receive" > PurchLine_LT."Outstanding Quantity") and
-              (PurchHeader_LT.Status = PurchHeader_LT.Status::Released)
-            then begin
-                ReleasePurchDocument_LC.Reopen(PurchHeader_LT);
-                IsToRelease_L := true;
-            end;
-
-            PurchLine_LT.Get(WarehouseReceiptLine_PT."Source Subtype", WarehouseReceiptLine_PT."Source No.", WarehouseReceiptLine_PT."Source Line No.");
-            // PurchLine_LT.NonPriceActualization_FN(true);
-            // PurchLine_LT.WareHouseAllowOvership_FN(true);
-            // PurchLine_LT.WareHouseAllowChangeQty_FN(true);
-            // PurchHeader_LT."No Price Actualization" := true;
-            // PurchHeader_LT."Whse. Allow Overship" := true;
-            // PurchHeader_LT."Whse. Allow Change Qty." := true;
-            // PurchHeader_LT.Modify();
-            PurchaseLineFlags_LC.SetFashNoPriceActualizing(true);
-            PurchaseLineFlags_LC.SetWhseAllowOvership(true);
-            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-
-            PurchLine_LT.Validate(PurchLine_LT."Qty. to Receive", WarehouseReceiptLine_PT."Qty. to Receive");
-
-            PurchLine_LT.UpdateUnitCost();
-            PurchLine_LT.UpdateAmounts();
-
-            PurchLine_LT.Modify();
-
-            // Reset flags
-            PurchaseLineFlags_LC.SetFashNoPriceActualizing(false);
-            PurchaseLineFlags_LC.SetWhseAllowOvership(false);
-            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
-
-            if IsToRelease_L then
-                ReleasePurchDocument_LC.Run(PurchHeader_LT);
-
-            Clear(PurchLine_LT);
-        end;
-    end;
-
     /// <summary>
     /// FillWhseRcptLineFields_FN.
     /// </summary>
@@ -612,13 +549,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     local procedure OnAfterCheckQuantities_FN(WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
-
-    [Obsolete('Replaced by Crouns Over-Receipt module', '26.5')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateVariantCode_BETFN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin

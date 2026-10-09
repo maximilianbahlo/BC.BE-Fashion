@@ -12,9 +12,6 @@ page 5407761 "BET FN EDI PRICAT FactBox"
     Extensible = true;
     Permissions = tabledata "BET FN EDI Brand Conversion" = r,
         tabledata "BET FN EDI Item Category Con" = r,
-#pragma warning disable AL0432
-        tabledata "BET FN EDI Item Category Conv" = r,
-#pragma warning restore AL0432
         tabledata "BET FN EDI Season Conversion" = r,
         tabledata "BET FN EDI Size Conversion" = r;
 
@@ -73,13 +70,9 @@ page 5407761 "BET FN EDI PRICAT FactBox"
     procedure CalcValues()
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
-#pragma warning disable AL0432
-        EDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
-#pragma warning restore AL0432
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mig";
     begin
         if EDISizeConversion_LT.Get(Rec."Vendor No.",
                                     Rec."Size 1",
@@ -92,21 +85,11 @@ page 5407761 "BET FN EDI PRICAT FactBox"
             SizeRun_G := EDISizeConversion_LT."Size Run (internal)";
         end;
 
-        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-#pragma warning disable PC0013
-            if EDIItemCategoryConversion_LT.Get(Rec."Vendor No.",
-                                                        Rec."Product Group Code Vendor",
-                                            Rec."Product Group Code BTE",
-                                            Rec."Product Group Code DTB") then
-                ItemCategoryCode_G := EDIItemCategoryConversion_LT."Item Category Code"
-            else
-                if EDIItemCategoryConversion.Get(Rec."Vendor No.",
-                                                            Rec."Product Group Code Vendor",
-                                                            Rec."Product Group Code BTE",
-                                                            Rec."Product Group Code DTB") then
-#pragma warning restore PC0013
-                    ItemCategoryCode_G := EDIItemCategoryConversion."Item Category Code";
-
+        if EDIItemCategoryConversion_LT.Get(Rec."Vendor No.",
+                                        Rec."Product Group Code Vendor",
+                                        Rec."Product Group Code BTE",
+                                        CopyStr(Rec."Product Group Code DTB",1,MaxStrLen(EDIItemCategoryConversion_LT."MODA Item Category Code"))) then
+            ItemCategoryCode_G := EDIItemCategoryConversion_LT."Item Category Code";
         if EDISeasonConversion_LT.Get(Rec."Vendor No.",
                                       Rec.Season)
         then

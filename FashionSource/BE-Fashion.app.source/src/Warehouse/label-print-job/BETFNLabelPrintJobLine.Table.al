@@ -9,10 +9,8 @@ table 5079321 "BET FN Label Print Job Line"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-#pragma warning disable AL0432
-    Permissions = tabledata "BET FN EAN" = r,
-#pragma warning restore AL0432
-        tabledata "BET FN Label Print Job Header" = r,
+
+    Permissions = tabledata "BET FN Label Print Job Header" = r,
         tabledata "BET FN Label Print Job Trkg Ln" = rd,
         tabledata "Item" = r,
         tabledata "Item Reference" = r;
@@ -203,30 +201,10 @@ table 5079321 "BET FN Label Print Job Line"
         field(24; EAN; Code[20])
         {
             Caption = 'EAN';
-            TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
             ObsoleteTag = '26.3';
-
-            trigger OnValidate()
-            var
-                EAN: Record "BET FN EAN";
-                FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
-            begin
-                if Rec.EAN <> xRec.EAN then
-                    if Rec.EAN = '' then
-                        Validate("Variant Code", '')
-                    else begin
-#pragma warning disable AL0432
-                        FashionCheckMgt.CheckEANCode(Rec.EAN, true);
-#pragma warning restore AL0432
-                        EAN.Get(Rec.EAN);
-                        EAN.TestField("EAN Type", EAN."EAN Type"::"Item Variant");
-                        Validate("Item No.", EAN."Item No.");
-                        Validate("Variant Code", EAN."Variant Code");
-                    end;
-            end;
         }
         field(26; GTIN; Code[50])
         {
@@ -356,23 +334,6 @@ table 5079321 "BET FN Label Print Job Line"
             Error(CantModifyErr, FieldCaption_P);
     end;
 
-    [Obsolete('#38558: replaced by GetGTIN, switch to the new procedure immediately.', '26.3')]
-    local procedure GetEAN(var LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
-    begin
-        EAN_LT.Reset();
-        EAN_LT.SetRange("Item No.", LabelPrintJobLine_PT."Item No.");
-        EAN_LT.SetRange("Variant Code", LabelPrintJobLine_PT."Variant Code");
-#pragma warning disable AL0432        
-        OnBeforeFindEAN(EAN_LT, LabelPrintJobLine_PT);
-#pragma warning restore AL0432
-        if EAN_LT.FindFirst() then
-            LabelPrintJobLine_PT.EAN := EAN_LT.Code;
-    end;
-
     local procedure GetGTIN(var BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line")
     var
         ItemReference: Record "Item Reference";
@@ -394,14 +355,6 @@ table 5079321 "BET FN Label Print Job Line"
     begin
         if CurrFieldNo <> 0 then
             LabelPrintJobMgt_LC.GetSalesPriceForLabelPrintJobLine(LabelPrintJobLine_PT);
-    end;
-
-    [Obsolete('#38558: replaced by OnBeforeFindGTIN, switch to the new event immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-#pragma warning disable AL0432
-    local procedure OnBeforeFindEAN(var EAN_PT: Record "BET FN EAN"; LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
-#pragma warning restore AL0432    
-    begin
     end;
 
     [IntegrationEvent(false, false)]

@@ -34,14 +34,9 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Own GLN,Customer,Vendor, ';
             OptionMembers = "Own GLN",Customer,Vendor," ";
             ToolTip = 'Specifies the Message Sender Type.';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
+            ObsoleteState = Removed;
+            ObsoleteReason = '#37902: Replaced by enum: use MessageSenderType instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
-            trigger OnValidate()
-            begin
-                if xRec."Message Sender Type" <> "Message Sender Type" then
-                    "Message Sender" := '';
-            end;
         }
         field(30; MessageSenderType; Enum "BET FN EDI Message Entity Type")
         {
@@ -85,14 +80,9 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = 'Own GLN,Customer,Vendor,, ';
             OptionMembers = "Own GLN",Customer,Vendor,," ";
             ToolTip = 'Specifies the Message Receiver Type.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37902 Pending - Replaced by enum: use MessageReceiverType instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
-            trigger OnValidate()
-            begin
-                if "Message Receiver Type" <> xRec."Message Receiver Type" then
-                    "Message Receiver" := '';
-            end;
         }
         field(70; MessageReceiverType; Enum "BET FN EDI Message Entity Type")
         {
@@ -410,11 +400,11 @@ table 5407700 "BET FN EDI Partner"
             OptionCaption = ' ,No Package,Basic,Detail';
             OptionMembers = "No Package",Basic,Detail;
             ToolTip = 'Specifies if the package data should be sent.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37778 Pending - Replaced by enum: use SendPackageData field instead';
             ObsoleteTag = '26.0';
         }
-        field(11010; "SendPackageData"; Enum "BET FN EDI Send Package Data")
+        field(11010; SendPackageData; Enum "BET FN EDI Send Package Data")
         {
             Caption = 'Send Package Data';
             ToolTip = 'Specifies if the package data should be sent.';

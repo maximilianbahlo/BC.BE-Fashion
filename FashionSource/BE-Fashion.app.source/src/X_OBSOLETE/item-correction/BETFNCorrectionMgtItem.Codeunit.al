@@ -11,9 +11,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     Permissions = tabledata "BET FN Brands Assigned" = ri,
         tabledata "BET FN Correction Entry Item" = rmi,
-#pragma warning disable AL0432
-        tabledata "BET FN EAN" = m,
-#pragma warning restore AL0432
         tabledata "BET FN Identification Card" = m,
         tabledata "BET FN Item Category Vendor" = ri,
         tabledata "BET FN Posted Price Mgt Ln" = m,
@@ -179,9 +176,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     procedure StartCorrection(CorrectionEntry_PT: Record "BET FN Correction Entry Item"): Boolean
     var
         BrandsAssigned_LT: Record "BET FN Brands Assigned";
-#pragma warning disable AL0432        
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432
         IdentCard_LT: Record "BET FN Identification Card";
         ItemCatVendor_LT: Record "BET FN Item Category Vendor";
         StocktakingDeprInv_LT: Record "BET FN Stocktaking Depr Invt";
@@ -963,47 +957,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
           PhysInvRecLine_LT.ModifyAll(Division,Item_LT.Division);
         */
 
-#pragma warning disable AL0432
-        IsHandled := false;
-        OnBeforeCorrectEAN(CorrectionEntry_PT, EAN_LT, Item_LT, ItemVariant, IsHandled);
-        if not IsHandled then begin
-            EAN_LT.Reset();
-            EAN_LT.SetCurrentKey("Item No.");
-            EAN_LT.SetRange("Item No.", Item_LT."No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
-                EAN_LT.ModifyAll("Vendor No.", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                EAN_LT.ModifyAll("Vendor Item No. 50", Item_LT."Vendor Item No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
-                EAN_LT.ModifyAll(Brand, Item_LT."BET FN Brand");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
-                EAN_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim1") then
-                EAN_LT.ModifyAll(FDim1, Item_LT."BET FN FDim1");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim2") then
-                EAN_LT.ModifyAll(FDim2, Item_LT."BET FN FDim2");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim3") then
-                EAN_LT.ModifyAll(FDim3, Item_LT."BET FN FDim3");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim4") then
-                EAN_LT.ModifyAll(FDim4, Item_LT."BET FN FDim4");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim5") then
-                EAN_LT.ModifyAll(FDim5, Item_LT."BET FN FDim5");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim6") then
-                EAN_LT.ModifyAll(FDim6, Item_LT."BET FN FDim6");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim7") then
-                EAN_LT.ModifyAll(FDim7, Item_LT."BET FN FDim7");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim8") then
-                EAN_LT.ModifyAll(FDim8, Item_LT."BET FN FDim8");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim9") then
-                EAN_LT.ModifyAll(FDim9, Item_LT."BET FN FDim9");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN FDim10") then
-                EAN_LT.ModifyAll(FDim10, Item_LT."BET FN FDim10");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then
-                EAN_LT.ModifyAll(Season, Item_LT."BET FN Season");
-            OnAfterCorrectEAN(CorrectionEntry_PT, EAN_LT, Item_LT, ItemVariant);
-        end;
-#pragma warning restore AL0432        
-
         IsHandled := false;
         OnBeforeCorrectIdentCard(CorrectionEntry_PT, IdentCard_LT, Item_LT, ItemVariant, IsHandled);
         if not IsHandled then begin
@@ -1557,20 +1510,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     local procedure OnAfterCorrectReturnRecLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var ReturnReceiptLine: Record "Return Receipt Line"; Item: Record Item; ItemVariant: Record "Item Variant")
     begin
     end;
-
-#pragma warning disable AL0432
-    [Obsolete('#38558: EAN will be removed from item correction since it is replaced by Item Reference. There are no fields to correct on the table Item Reference.', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCorrectEAN(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; BETFNEAN: Record "BET FN EAN"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#38558: EAN will be removed from item correction since it is replaced by Item Reference. There are no fields to correct on the table Item Reference.', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterCorrectEAN(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNEAN: Record "BET FN EAN"; Item: Record Item; ItemVariant: Record "Item Variant");
-    begin
-    end;
-#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCorrectIdentCard(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; BETFNIdentificationCard: Record "BET FN Identification Card"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)

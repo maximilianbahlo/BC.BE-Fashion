@@ -54,18 +54,6 @@ pageextension 5079281 "Proc Chain Salesp/Purchaser" extends "Salespersons/Purcha
                         ProcessChainMatrix.ShowProcessChainTasksbyResponsiblePerson(Rec.Code);
                     end;
                 }
-                action("BET FN Model Status Matrix1")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37157 Pending - Moved to Process Chain Update';
-                    ObsoleteTag = '26.0';
-                    ApplicationArea = All;
-                    Caption = 'Model Status Matrix';
-                    ToolTip = 'Model Status Matrix';
-                    Image = Status;
-                    Visible = false;
-                    RunObject = page "BET FN Model Status Matrix";
-                }
             }
         }
         addlast(Category_Category4)
@@ -77,15 +65,11 @@ pageextension 5079281 "Proc Chain Salesp/Purchaser" extends "Salespersons/Purcha
             {
             }
 #pragma warning disable AL0432
-            actionref("BET FN Employees To Do List_Promoted1"; "BET FN Employees To Do List")
-            {
-            }
-            actionref("BET FN Model Status Matrix_Promoted1"; "BET FN Model Status Matrix1")
+            actionref("BET FN Employees To Do List_Promoted1"; "BET FN Prcess Chain Task Matrix")
             {
                 ObsoleteState = Pending;
-                ObsoleteReason = '#37157 Pending - Moved to Process Chain Update';
-                ObsoleteTag = '26.0';
-
+                ObsoleteReason = 'Pending removal';
+                ObsoleteTag = '28.5';
             }
 #pragma warning restore AL0432
         }

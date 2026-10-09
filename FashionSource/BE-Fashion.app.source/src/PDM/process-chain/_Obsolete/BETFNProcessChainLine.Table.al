@@ -5,15 +5,11 @@
 table 5079439 "BET FN Process Chain Line"
 {
     Caption = 'Model Procedure Line';
-#pragma warning disable PC0017
-    DrillDownPageId = "BET FN Model Procedure Line";
-    LookupPageId = "BET FN Model Procedure Line";
-#pragma warning restore PC0017
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';
 
@@ -33,43 +29,6 @@ table 5079439 "BET FN Process Chain Line"
         {
             Caption = 'Confirmed Date';
             ToolTip = 'Specifies the Confirmed Date.';
-            trigger OnValidate()
-            var
-                ModProcLine_LT: Record "BET FN Model Procedure Line";
-            begin
-                if not SkipStatusCheck_G then
-                    //CheckOrderStatus(Rec);
-
-                    if ("Confirmed Date" <> 0D) and
-                       ("Confirmed Date" <> xRec."Confirmed Date")
-                    then
-                        Status := Status::Finished
-                    else
-                        Status := Status::Open;
-
-
-                if ("Confirmed Date" <> xRec."Confirmed Date") then begin
-                    if ("Confirmed Date" <> 0D) then begin
-                        Status := Status::Finished;
-
-                        CalcProcessChainDue(Rec, true);
-
-                        ModProcLine_LT.Reset();
-                        ModProcLine_LT.SetRange("Item No.", "Item No.");
-                        ModProcLine_LT.SetRange("Process Chain No.", "Process Chain No.");
-                        ModProcLine_LT.SetRange("Line No.", LastLineNo_G);
-                        if ModProcLine_LT.FindLast() then
-                            ReCalcProcessChainDue(ModProcLine_LT);
-                    end;
-
-                    //Aktualisiere Bestellung
-                    if ("Document Type" = "Document Type"::Order) and
-                       ("Document No." <> '')
-                    then
-                        UpdatePurchOrderDates("Document No.");
-                end;
-
-            end;
         }
         field(5; "Line No."; Integer)
         {
@@ -248,7 +207,6 @@ table 5079439 "BET FN Process Chain Line"
         field(44; "Document Type"; Enum "BET FN Model Procedure Doc Typ")
         {
             Caption = 'Document Type';
-            InitValue = "Order";
             ToolTip = 'Specifies the Document Type.';
         }
         field(45; "Document No."; Code[20])
@@ -427,7 +385,6 @@ table 5079439 "BET FN Process Chain Line"
 
     var
         CalledByRelease_G: Boolean;
-        SkipStatusCheck_G: Boolean;
         CalledByLineNo_G: Integer;
         LastLineNo_G: Integer;
 
@@ -513,7 +470,7 @@ table 5079439 "BET FN Process Chain Line"
         PurchHead_LT.Validate("Expected Receipt Date", SourceDate_P);
         PurchHead_LT.Modify();
 
-        ModProcLine_PT."Document Type" := PurchHead_LT."Document Type";
+        //ModProcLine_PT."Document Type" := PurchHead_LT."Document Type";
         ModProcLine_PT."Document No." := PurchHead_LT."No.";
         ModProcLine_PT.Status := ModProcLine_PT.Status::Finished;
         ModProcLine_PT.Modify();
@@ -831,35 +788,7 @@ table 5079439 "BET FN Process Chain Line"
     end;
 
     procedure OpenDocument(ModProcLine_LT: Record "BET FN Model Procedure Line")
-    var
-        PurchHead_LT: Record "Purchase Header";
-        SalesHead_LT: Record "Sales Header";
     begin
-        if ModProcLine_LT."Document No." <> '' then
-            case ModProcLine_LT."Kind of receiver" of
-                ModProcLine_LT."Kind of receiver"::Vendor:
-                    case ModProcLine_LT."Document Type" of
-                        ModProcLine_LT."Document Type"::Order:
-                            begin
-                                PurchHead_LT.Reset();
-                                PurchHead_LT.SetRange("Document Type", PurchHead_LT."Document Type"::Order);
-                                PurchHead_LT.SetRange("No.", ModProcLine_LT."Document No.");
-                                PurchHead_LT.Find('-');
-                                Page.RunModal(Page::"Purchase Order", PurchHead_LT);
-                            end;
-                    end;
-                ModProcLine_LT."Kind of receiver"::Customer:
-                    case ModProcLine_LT."Document Type" of
-                        ModProcLine_LT."Document Type"::Order:
-                            begin
-                                SalesHead_LT.Reset();
-                                SalesHead_LT.SetRange("Document Type", SalesHead_LT."Document Type"::Order);
-                                SalesHead_LT.SetRange("No.", ModProcLine_LT."Document No.");
-                                if SalesHead_LT.Find('-') then
-                                    Page.RunModal(Page::"Sales Order", SalesHead_LT);
-                            end;
-                    end;
-            end
     end;
 
     procedure CreateCustomerSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
@@ -921,7 +850,6 @@ table 5079439 "BET FN Process Chain Line"
         end;
         SalesHead_LT.Modify();
 
-        ModProcLine_PT."Document Type" := SalesHead_LT."Document Type";
         ModProcLine_PT."Document No." := SalesHead_LT."No.";
         ModProcLine_PT.Status := ModProcLine_PT.Status::Finished;
         ModProcLine_PT.Modify();
@@ -1222,11 +1150,6 @@ table 5079439 "BET FN Process Chain Line"
 
                 CalcProcessChainDue(ModProcLine_LT, false); //rekursiver Aufruf für untergeordnete Aufgaben
             until ModProcLine_LT.Next() = 0;
-    end;
-
-    procedure SetSkipStatusCheck()
-    begin
-        SkipStatusCheck_G := true;
     end;
 
     procedure SetCalledByRelease()
@@ -1550,7 +1473,6 @@ table 5079439 "BET FN Process Chain Line"
         ProcLine_LT.SetRange("Item No.", PurchLine_LT."No.");
         //end;
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        ProcLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         if not ProcLine_LT.IsEmpty() then begin
             ProcLine_LT.SetRange("Table ID", TableNo_P);
             ProcLine_LT.SetRange("Field ID", FieldNo_P);

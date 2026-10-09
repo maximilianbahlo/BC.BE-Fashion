@@ -6,7 +6,7 @@ table 5407530 "BET FN Item Inventory Built"
 {
     Caption = 'Item Inventory Built';
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = 'This page is no longer used.';
     ObsoleteTag = '25.3';
 

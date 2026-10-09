@@ -26,13 +26,6 @@ permissionset 5079415 "MDA-PDM - Edit"
         tabledata "BET FN Material Description" = RIMD,
         tabledata "BET FN Material Producer" = RIMD,
         tabledata "BET FN Material Season Colours" = RIMD,
-#pragma warning disable AL0432
-        tabledata "BET FN Model Procedure Line" = RIMD,
-        tabledata "BET FN Model Status Mtx Items" = RIMD,
-#pragma warning restore AL0432,
         tabledata "BET FN PDM Cue" = RIMD,
-#pragma warning disable AL0432
-    tabledata "BET FN Process Chain Header" = RIMD,
-#pragma warning restore AL0432
         tabledata "BET FN Washing Labels Assigned" = RIMD;
 }

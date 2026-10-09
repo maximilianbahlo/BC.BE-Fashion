@@ -7,14 +7,12 @@ table 5079325 "BET FN Commission Line"
     // [commission]
 
     Caption = 'Commission Code Line';
-    DrillDownPageId = "BET FN Commission Lines";
-    LookupPageId = "BET FN Commission Lines";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
 
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#35780: Change in Primary KeyThe table "BET FN Commission Line" is no longer used. Use the "BET FN Commission Line 2" table instead.';
     ObsoleteTag = '26.2';
 

@@ -67,29 +67,9 @@ table 5079336 "BET FN Document Commission Ln"
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Commission Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35780 - Field Removed - Use Commission Code 20 instead';
             ObsoleteTag = '26.2';
-            trigger OnValidate()
-            var
-                User: Record User;
-            begin
-                "Commission %" := 0;
-
-                if not "Manual Commission" then begin
-                    "Manual Commission" := true;
-                    "Changing Date" := CurrentDateTime();
-                    User.Get(UserSecurityId());
-                    "Changed by" := User."User Name";
-                end else
-                    if "Original Commission Code" = "Commission Code" then begin
-                        "Manual Commission" := false;
-                        "Changing Date" := 0DT;
-                        "Changed by" := '';
-                        if "Commission Code" = '' then
-                            "Commission %" := "Original Commission %";
-                    end;
-            end;
         }
         field(15; "Commission %"; Decimal)
         {
@@ -132,7 +112,7 @@ table 5079336 "BET FN Document Commission Ln"
             TableRelation = "BET FN Commission";
             ToolTip = 'Specifies the Original Commission Code.';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#35780 - Field Removed - Use Original Commission Code 20 instead';
             ObsoleteTag = '26.2';
         }

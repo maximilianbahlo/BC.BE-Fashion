@@ -13,6 +13,8 @@ table 5079376 "BET FN Feature Data Update Sts"
     ObsoleteState = Pending;
     ObsoleteReason = '#47029 will be removed and a new feature key management is introduced in the Be-Terna core app.';
     ObsoleteTag = '27.1';
+    Permissions =
+        tabledata "BET FN Feature Data Update Sts" = R;
 
     fields
     {

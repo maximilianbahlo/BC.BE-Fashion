@@ -1081,23 +1081,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT.Modify();
     end;
 
-    [Obsolete('#38284 Pending removal - Use ResetForNewExport in "BET FN OUT EDI Message Mgt." instead. (will be removed on version 29.0)', '26.1')]
-    procedure ReExportToFile(var BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header")
-    var
-        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
-    begin
-        BETFNOUTDESADVHeader."File created" := false;
-        BETFNOUTDESADVHeader."File Creation Date" := 0D;
-        BETFNOUTDESADVHeader."File Creation Time" := 0T;
-        BETFNOUTDESADVHeader."File Name" := '';
-        BETFNOUTDESADVHeader.Modify();
-
-        BETFNEDIExportHandler.ReadIsolation := BETFNEDIExportHandler.ReadIsolation::UpdLock;
-        BETFNEDIExportHandler.Get(BETFNOUTDESADVHeader."Export Entry No.");
-        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
-        BETFNEDIExportHandler.Modify();
-    end;
-
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

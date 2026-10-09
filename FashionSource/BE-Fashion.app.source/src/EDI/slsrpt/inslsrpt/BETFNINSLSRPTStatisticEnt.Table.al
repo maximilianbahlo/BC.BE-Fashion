@@ -145,7 +145,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code;
             ToolTip = 'Specifies the value of the EAN Code field.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'Replaced by GTIN. Swtich to the new field Immediately.';
             ObsoleteTag = '26.3';
         }

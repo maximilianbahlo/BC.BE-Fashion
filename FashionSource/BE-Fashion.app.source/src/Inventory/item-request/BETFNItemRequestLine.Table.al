@@ -11,9 +11,6 @@ table 5079284 "BET FN Item Request Line"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Colours Assigned" = r,
-#pragma warning disable AL0432
-        tabledata "BET FN EAN" = r,
-#pragma warning restore AL0432
         tabledata "BET FN Item Request Header" = r,
         tabledata "BET FN Size Runs Assigned" = r,
         tabledata "BET FN Sizes Assigned" = r,
@@ -316,30 +313,9 @@ table 5079284 "BET FN Item Request Line"
             Caption = 'EAN-Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code of the item.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
-            trigger OnValidate()
-            var
-                EAN: Record "BET FN EAN";
-                BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
-                EANBuffer: Code[20];
-            begin
-                TestStatusOpen();
-                if ("EAN-Code" <> '') and ("EAN-Code" <> xRec."EAN-Code") then begin
-#pragma warning disable AL0432                    
-                    BETFNFashionCheckMgt.CheckEANCode("EAN-Code", true);
-#pragma warning restore AL0432                    
-                    EAN.Get("EAN-Code");
-                    EAN.TestField("EAN Type", EAN."EAN Type"::"Item Variant");
-                    EANBuffer := "EAN-Code";
-                    Validate("Item No.", EAN."Item No.");
-                    Validate("Variant Code", EAN."Variant Code");
-
-                    "EAN-Code" := EANBuffer;
-                    UpdateUnitPrice(FieldNo("EAN-Code"));
-                end;
-            end;
         }
         field(33; "GTIN Code"; Code[50])
         {
@@ -590,21 +566,6 @@ table 5079284 "BET FN Item Request Line"
                     if BETFNItemRequestLine."Variant Code" <> '' then
                         BETFNItemRequestLine.Validate("Variant Code", '');
         end;
-    end;
-
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-    local procedure GetEAN(var BETFNItemRequestLine: Record "BET FN Item Request Line"): Boolean
-    var
-#pragma warning disable AL0432    
-        EAN: Record "BET FN EAN";
-#pragma warning restore AL0432        
-    begin
-        EAN.Reset();
-        EAN.SetCurrentKey("Item No.", "Variant Code");
-        EAN.SetRange("Item No.", BETFNItemRequestLine."Item No.");
-        EAN.SetRange("Variant Code", BETFNItemRequestLine."Variant Code");
-        if EAN.Find('-') and (EAN.Next() = 0) then
-            "EAN-Code" := EAN.Code
     end;
 
     local procedure GetGTIN(var BETFNItemRequestLine: Record "BET FN Item Request Line"): Boolean

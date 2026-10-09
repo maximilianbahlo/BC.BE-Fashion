@@ -824,7 +824,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         #endregion
         field(5079200; "UPS own Auth. Count"; Integer)
         {
-            CalcFormula = count("BET FN Shipping Agt Own Authn" where("Interface Type" = const(UPS)));
+            CalcFormula = count("BET FN Shipping Agt Own Authn");
             Caption = 'UPS own Auth. Count';
             Editable = false;
             FieldClass = FlowField;

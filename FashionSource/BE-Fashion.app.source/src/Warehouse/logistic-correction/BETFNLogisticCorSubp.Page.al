@@ -49,13 +49,6 @@ page 5407659 "BET FN Logistic Cor Subp"
                 field(Size; Rec.Size)
                 {
                 }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN. Switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                }
                 field("GTIN Code"; Rec."GTIN Code")
                 {
                     Visible = false;

@@ -25,13 +25,6 @@ page 5232678 "BET FN Quality Check Ovv FactB"
                 {
                     ToolTip = 'Specifies the Creation Date.';
                 }
-                field("Item No."; Rec."Item No.")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#42555 - field will be removed from page';
-                    ObsoleteTag = '26.5';
-                }
                 field("Quality Check Rating"; Rec."Quality Check Rating")
                 {
                 }

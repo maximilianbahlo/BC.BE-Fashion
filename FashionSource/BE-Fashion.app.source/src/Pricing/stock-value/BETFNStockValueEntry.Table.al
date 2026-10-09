@@ -153,10 +153,8 @@ table 5232589 "BET FN Stock Value Entry"
         field(33; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

@@ -158,51 +158,6 @@ page 5407685 "BET FN Scan Check Brick"
                             Visible = InfoField4Vis_G;
                         }
                     }
-                    group(Status)
-                    {
-                        Caption = 'Status';
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed (29.0).';
-                        ObsoleteTag = '26.0';
-                        field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
-                        {
-                            ToolTip = 'Specifies the value of the Scan Finished field.';
-                            Caption = 'Scan Finished';
-                            Editable = false;
-
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
-                            ObsoleteTag = '26.0';
-                        }
-                        field(ApprovalNeeded; ScanCheckHeader_GT."Approval needed")
-                        {
-                            Caption = 'Approval needed';
-                            Editable = false;
-
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
-                            ObsoleteTag = '26.0';
-                        }
-                        field(DocumentApproved; ScanCheckHeader_GT."Document is approved")
-                        {
-                            Caption = 'Document is approved';
-                            Editable = false;
-
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
-                            ObsoleteTag = '26.0';
-                        }
-                        field(DocumentPosted; ScanCheckHeader_GT."Document Posted")
-                        {
-                            Caption = 'Document Posted';
-                            Editable = false;
-
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed. (29.0)';
-                            ObsoleteTag = '26.0';
-                        }
-                    }
                 }
 
                 group(Control50023)
@@ -339,16 +294,6 @@ page 5407685 "BET FN Scan Check Brick"
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
-                }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    ToolTip = 'Specifies the value of the EAN-Code field.';
-                    Editable = false;
-                    StyleExpr = StyleNormalField_G;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
                 }
                 field("GTIN Code"; Rec."GTIN Code")
                 {

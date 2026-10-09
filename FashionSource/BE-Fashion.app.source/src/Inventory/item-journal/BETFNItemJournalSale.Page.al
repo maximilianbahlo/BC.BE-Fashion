@@ -84,13 +84,6 @@ page 5079404 "BET FN Item Journal Sale"
                 field(Size; Rec."BET FN Size")
                 {
                 }
-                field("EAN-Code"; Rec."BET FN EAN Code")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
                 {
                 }
@@ -132,20 +125,6 @@ page 5079404 "BET FN Item Journal Sale"
                 field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
                     ToolTip = 'Specifies the Indirect Cost %.';
-                    Visible = false;
-                }
-                field("Cash Register No."; Rec."BET FN Cash Register No")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
-                    ObsoleteTag = '26.4';
-                    Visible = false;
-                }
-                field("Sale Time"; Rec."BET FN Sale Time")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#39684 Pending removal - not used anymore (29.0)';
-                    ObsoleteTag = '26.4';
                     Visible = false;
                 }
                 field("Salespers./Purch. Code"; Rec."Salespers./Purch. Code")

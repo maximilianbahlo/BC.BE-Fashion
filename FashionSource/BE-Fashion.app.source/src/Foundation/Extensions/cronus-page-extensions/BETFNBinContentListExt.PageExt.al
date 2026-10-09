@@ -74,14 +74,6 @@ pageextension 5407688 "BET FN Bin Content List Ext" extends "Bin Contents List"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("BET FN First EAN"; Rec."BET FN First EAN")
-            {
-                ApplicationArea = All;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN First GTIN, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-            }
             field("BET FN First GTIN"; Rec."BET FN First GTIN")
             {
                 ApplicationArea = All;

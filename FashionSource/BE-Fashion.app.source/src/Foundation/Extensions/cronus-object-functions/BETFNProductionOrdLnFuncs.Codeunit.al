@@ -65,36 +65,6 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
-    /// <summary>
-    /// GetEANValues_FN.
-    /// </summary>
-    /// <param name="EANNoCode_P">Code[20].</param>
-    /// <param name="ProdLine_PT">VAR Record "Prod. Order Line".</param>
-    [Obsolete('#38558: replaced by GetGTINValues. Switch to the new function immediately.', '26.3')]
-    procedure GetEANValues_FN(EANNoCode_P: Code[20]; var ProdLine_PT: Record "Prod. Order Line")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNFashionSetup.Get();
-        if not BETFNFashionSetup."Use FN Production Handling" then
-            exit;
-        // aus TAB5406 Prod. Order Line
-        if EAN_LT.Get(EANNoCode_P) then begin
-            ProdLine_PT."Item No." := EAN_LT."Item No.";
-            ProdLine_PT.Validate(ProdLine_PT."Item No.");
-            ProdLine_PT."BET FN EAN Code" := EANNoCode_P;
-            ProdLine_PT."BET FN Colour" := EAN_LT."Colour Code";
-            ProdLine_PT."BET FN Size Run" := EAN_LT."Size Run";
-            ProdLine_PT."BET FN Size" := EAN_LT.Size;
-            ProdLine_PT."BET FN Identification Nos Type" := ProdLine_PT."BET FN Identification Nos Type"::EAN;
-
-            ProdLine_PT.Validate("BET FN Size");
-        end;
-    end;
-
     procedure GetGTINValues(GTINCode: Code[50]; var ProdOrderLine: Record "Prod. Order Line")
     var
         ItemReference: Record "Item Reference";

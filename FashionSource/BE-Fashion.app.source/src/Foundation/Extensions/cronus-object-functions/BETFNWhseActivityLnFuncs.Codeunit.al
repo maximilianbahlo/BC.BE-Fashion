@@ -238,22 +238,6 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         ModelCard_LP.RunModal();
     end;
 
-    /// <summary>
-    /// GetEAN_FN.
-    /// </summary>
-    /// <param name="EAN_PT">VAR Record "BET FN EAN".</param>
-    /// <param name="ItemNo_P">Code[20].</param>
-    /// <param name="VariantCode_P">Code[10].</param>
-    /// <returns>Return value of type Boolean.</returns>
-    [Obsolete('#38558: replaced by GetGTIN. Switch to the new function immediately.', '26.3')]
-#pragma warning disable AL0432
-    procedure GetEAN_FN(var EAN_PT: Record "BET FN EAN"; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Boolean
-#pragma warning restore AL0432
-    begin
-        // Fashion WHS...
-        exit(EAN_PT.GetEAN_FN(ItemNo_P, VariantCode_P, EAN_PT));
-    end;
-
     procedure GetGTIN(var ItemReference: Record "Item Reference"; ItemNo: Code[20]; VariantCode: Code[10]): Boolean
 #pragma warning restore AL0432
     begin

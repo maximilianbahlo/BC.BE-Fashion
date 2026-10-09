@@ -301,10 +301,8 @@ table 5407675 "BET FN Regd Whse Activ Rqst"
         field(5232655; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by "GTIN Code", switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

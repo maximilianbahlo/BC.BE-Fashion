@@ -14,6 +14,9 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
     SourceTable = "BET FN EDI Ptnr Prod Gr Conv";
 #pragma warning restore AL0432
     Extensible = true;
+    ObsoleteReason = 'Page is obsolete as Source Table is obsolete.';
+    ObsoleteState = Pending;
+    ObsoleteTag = '26.0';
 
     layout
     {

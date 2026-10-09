@@ -497,19 +497,6 @@ page 5079318 "BET FN Bundle List"
                 {
                     Caption = 'Fashion Details';
                     Image = ViewDetails;
-                    action(EAN)
-                    {
-                        Caption = 'EAN';
-                        ToolTip = 'EAN';
-                        Image = BarCode;
-                        RunObject = page "BET FN EAN List";
-                        RunPageLink = "Item No." = field("No.");
-                        RunPageView = sorting("Item No.");
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#38558: replaced by GTIN, switch to the new action immediately.';
-                        ObsoleteTag = '26.3';
-                    }
                     action(GTIN)
                     {
                         Caption = 'GTIN';

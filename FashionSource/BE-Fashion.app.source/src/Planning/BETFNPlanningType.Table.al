@@ -41,7 +41,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Company Plan';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '26.0';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Company Plan.';
@@ -50,7 +50,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Purchase Plan';
 
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '26.0';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
             ToolTip = 'Specifies the Purchase Plan.';

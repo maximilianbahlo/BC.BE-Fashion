@@ -177,7 +177,6 @@ page 5079452 "BET FN IN PRICAT List"
                 RunPageLink = "Vendor No. internal" = field("Vendor No.");
                 RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
                 ShortcutKey = 'Ctrl+3';
-                Visible = ItemCategoryNewActionVisible;
             }
             action("&Sizes")
             {
@@ -258,14 +257,4 @@ page 5079452 "BET FN IN PRICAT List"
             }
         }
     }
-
-    var
-        ItemCategoryNewActionVisible: Boolean;
-
-    trigger OnOpenPage()
-    var
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
-    begin
-        ItemCategoryNewActionVisible := BETFNFeatureKeyMgt.IsCronusEDIFieldLengthEnabled();
-    end;
 }

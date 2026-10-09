@@ -782,34 +782,6 @@ codeunit 5079260 "BET FN Helpers - Setup"
     end;
 
     /// <summary>
-    /// EnableUseCalendarForPurchase.
-    /// </summary>
-    [Obsolete('#37944 Pending removal - No functionality behind field (will be removed on version 29)', '26.0')]
-    procedure EnableUseCalendarForPurchase()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Use Calendar for Purchase" := true;
-        BETFNFashionSetup.Modify();
-    end;
-
-    /// <summary>
-    /// DisableUseCalendarForPurchase.
-    /// </summary>
-    [Obsolete('#37944 Pending removal - No functionality behind field (will be removed on version 29)', '26.0')]
-    procedure DisableUseCalendarForPurchase()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNFashionSetup.ReadIsolation := BETFNFashionSetup.ReadIsolation::UpdLock;
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Use Calendar for Purchase" := false;
-        BETFNFashionSetup.Modify();
-    end;
-
-    /// <summary>
     /// EnableUseVendorColourAsInternal.
     /// </summary>
     procedure EnableUseVendorColourAsInternal()

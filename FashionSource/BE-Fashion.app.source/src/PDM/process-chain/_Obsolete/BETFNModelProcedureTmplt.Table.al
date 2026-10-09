@@ -7,14 +7,12 @@ table 5138675 "BET FN Model Procedure Tmplt"
     // Fashion PK
 
     Caption = 'Model Procedur Template';
-    DrillDownPageId = "BET FN Model Procedure Tmplt";
-    LookupPageId = "BET FN Model Procedure Tmplt";
     DataClassification = CustomerContent;
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     Permissions = tabledata "BET FN Model Proc Tmplt Ln" = rd;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37157 Removed due to Process Chain Otimization';
     ObsoleteTag = '26.0';
 

@@ -73,14 +73,6 @@ page 5079211 "BET FN Lot Card"
                         Enabled = false;
                         Visible = false;
                     }
-                    field("EAN-Code"; Rec."EAN-Code")
-                    {
-                        Editable = false;
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
-                        ObsoleteTag = '26.3';
-                    }
                     field("GTIN Code"; Rec."GTIN Code")
                     {
                         Editable = false;
@@ -120,30 +112,6 @@ page 5079211 "BET FN Lot Card"
             group("F&unctions")
             {
                 Caption = 'Functions';
-                action("Create &EAN")
-                {
-                    Caption = 'Create EAN';
-                    ToolTip = 'Create EAN';
-                    Image = BarCode;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new action immediately.';
-                    ObsoleteTag = '26.3';
-
-                    trigger OnAction()
-                    var
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        CreateEanCardQst: Label 'Create EAN Codes now?';
-                    begin
-                        if Rec."EAN-Code" = '' then begin
-                            if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
-                                exit;
-#pragma warning disable AL0432                                
-                            Rec.CreateEANCard(Rec);
-#pragma warning restore AL0432
-                        end;
-                    end;
-                }
                 action("Create &GTIN")
                 {
                     Caption = 'Create GTIN';
@@ -199,15 +167,6 @@ page 5079211 "BET FN Lot Card"
 
                 actionref("Add New Colours_Promoted"; "Add New Colours")
                 {
-                }
-#pragma warning disable AL0432                
-                actionref("Create &EAN_Promoted"; "Create &EAN")
-#pragma warning restore AL0432                               
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by Create &EAN_Promoted. Switch to the new actionref immediately.';
-                    ObsoleteTag = '26.3';
                 }
                 actionref("Create &GTIN_Promoted"; "Create &GTIN")
                 {

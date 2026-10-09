@@ -134,9 +134,8 @@ table 5079290 "BET FN Item Request Line Arch"
         field(30; "EAN-Code"; Code[20])
         {
             Caption = 'EAN-Code';
-            TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN Code of the line.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by GTIN Code. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

@@ -115,11 +115,9 @@ table 5232715 "BET FN Picking Proposal Line"
         field(7; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
-            ValidateTableRelation = false;
             ToolTip = 'Specifies the EAN Code.';
             ObsoleteReason = '#38558: replaced by "BET FN GTIN Code", switch to the new field immediately.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteTag = '26.3';
         }
         field(8; "GTIN Code"; Code[50])

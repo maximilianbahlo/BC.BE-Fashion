@@ -77,7 +77,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'Buy-from Vendor Name';
             ToolTip = 'Specifies the Buy-from Vendor Name.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38868 Removed - field will be replaced with field 27 "Buy-from Vendor Name 100"';
             ObsoleteTag = '26.2';
         }

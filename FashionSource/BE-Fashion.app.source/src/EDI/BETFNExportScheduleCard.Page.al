@@ -37,18 +37,6 @@ page 5407765 "BET FN Export Schedule Card"
             }
             group(Zeitplan)
             {
-                field(Recurrence; Rec.Recurrence)
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37884 Pending - Replaced by enum: use Interval instead (Removed-On-Version)';
-                    ObsoleteTag = '26.0';
-
-                    trigger OnValidate()
-                    begin
-                        DaysEditable_G := (Rec.Recurrence = Rec.Recurrence::Week);
-                    end;
-                }
                 field(Interval; Rec.Interval)
                 {
                     trigger OnValidate()

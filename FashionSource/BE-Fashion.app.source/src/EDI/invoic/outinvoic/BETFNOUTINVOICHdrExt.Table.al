@@ -29,7 +29,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
             Editable = false;
             OptionCaption = 'Sales Invoice,Sales Credit Memo';
             OptionMembers = "Sales Invoice","Sales Credit Memo";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37924 Pending - Replaced by enum: use SourceType instead (Removed-On-Version)';
             ObsoleteTag = '26.0';
         }

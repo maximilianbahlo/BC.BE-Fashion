@@ -1244,6 +1244,13 @@
         exit('Be-Fashion-29641-UpdateItemAndColourDescription-20240130');
     end;
 
+    local procedure GetUpdateColourAndItemDescriptionTag(): Code[250]
+    begin
+        // #29640
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29640-UpdateColourAndItemDescription-20240131');
+    end;
+
     [Obsolete('#37755 Pending removal - Reason (29.0)', '26.0')]
     procedure UpdateColourAndItemDescription()
     var
@@ -1256,11 +1263,11 @@
         DataTransferCopyfields.CopyFields();
     end;
 
-    local procedure GetUpdateColourAndItemDescriptionTag(): Code[250]
+    local procedure GetTransferINORDERSLineArchiveTag(): Code[250]
     begin
-        // #29640
+        // #30818
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit('Be-Fashion-29640-UpdateColourAndItemDescription-20240131');
+        exit('Be-Fashion-30818-TransferINORDERSLineArchive-20240313');
     end;
 
     [Obsolete('#37755 Pending removal - is removed (29.0)', '26.0')]
@@ -1280,13 +1287,6 @@
                     BETFNINORDERSLineArchive2.Insert(false, true);
                 end;
             until BETFNINORDERSLineArchive.Next() = 0;
-    end;
-
-    local procedure GetTransferINORDERSLineArchiveTag(): Code[250]
-    begin
-        // #30818
-        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-        exit('Be-Fashion-30818-TransferINORDERSLineArchive-20240313');
     end;
 
     local procedure GetCronusEDIFieldLengthTag(): Code[50]
@@ -2367,7 +2367,9 @@
             exit;
 
         repeat
+#pragma warning disable AL0603
             BETFNOUTINVOICHdrExt."SourceType" := Enum::"BET FN EDI OUT INVOIC SrcType".FromInteger(BETFNOUTINVOICHdrExt."Source Type" + 1);
+#pragma warning restore AL0603
             BETFNOUTINVOICHdrExt.Modify();
         until BETFNOUTINVOICHdrExt.Next() = 0;
     end;

@@ -91,13 +91,6 @@ page 5232567 "BET FN Package Archive"
                         Editable = false;
                     }
                 }
-                group(Control5079231)
-                {
-                    ShowCaption = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37755 Pending - not needed anymore (29.0)';
-                    ObsoleteTag = '26.0';
-                }
             }
             part(Control5079213; "BET FN Package Lines Arch Subp")
             {

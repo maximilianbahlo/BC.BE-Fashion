@@ -31,25 +31,11 @@ page 5407759 "BET FN EDI Partner Order Type"
                 field("OUT ORDERS Code"; Rec."OUT ORDERS Code")
                 {
                 }
-                field("Create OUT ORDER"; Rec."Create OUT ORDER")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37987 Pending - Replaced by enum: use CreateOUTORDERS instead (Removed-On-Version)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
-                }
                 field("CreateOUTORDERS"; Rec."CreateOUTORDERS")
                 {
                 }
                 field("Create OUT ORDRSP"; Rec."Create OUT ORDRSP")
                 {
-                }
-                field("Create OUT PRICAT"; Rec."Create OUT PRICAT")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#37987 Pending - Replaced by enum: use CreateOUTPRICAT instead (Removed-On-Version)';
-                    ObsoleteTag = '26.0';
-                    Visible = false;
                 }
                 field("CreateOUTPRICAT"; Rec."CreateOUTPRICAT")
                 {

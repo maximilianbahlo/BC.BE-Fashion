@@ -113,16 +113,5 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
             TransRcptHeader.PrintRecords(false);
         end;
     end;
-
-    [Obsolete('#39897 - will be removed in the future', '26.5')]
-    procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")
-    var
-        ToLoca_LT: Record Location;
-        TransitLoca_LT: Record Location;
-    begin
-        TransitLoca_LT.Get(TransHeader_PT."In-Transit Code");
-        ToLoca_LT.Get(TransHeader_PT."Transfer-to Code");
-        TransitLoca_LT.TestField("BET FN Type", ToLoca_LT."BET FN Type");
-    end;
 }
 

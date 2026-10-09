@@ -126,7 +126,7 @@ table 5407709 "BET FN EDI Export Entry"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ToolTip = 'Specifies the EAN.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: Replaced by GTIN. Move to the new field immediately.';
             ObsoleteTag = '26.3';
         }
@@ -169,7 +169,7 @@ table 5407709 "BET FN EDI Export Entry"
         field(116; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#37433 - is nowhere used and will be removed in future updates';
             ObsoleteTag = '26.1';
         }

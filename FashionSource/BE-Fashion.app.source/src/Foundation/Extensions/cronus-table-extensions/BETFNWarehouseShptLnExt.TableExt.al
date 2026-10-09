@@ -89,7 +89,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
             ToolTip = 'Specifies the EAN Code.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN. Switch to the new field immediately.';
             ObsoleteTag = '26.3';
         }

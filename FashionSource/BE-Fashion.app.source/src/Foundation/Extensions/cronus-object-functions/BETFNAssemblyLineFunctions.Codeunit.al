@@ -313,28 +313,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         exit(TempPurchaseLine_LTT."Direct Unit Cost");
     end;
 
-    /// <summary>
-    /// Aus TAB901 Assembly Line.
-    /// </summary>
-    /// <param name="AssemblyLine_PT"></param>
-    [Obsolete('#38558: replaced by GetGTIN, switch to the new function immediately.', '26.3')]
-    procedure GetEAN(var AssemblyLine_PT: Record "Assembly Line")
-    var
-#pragma warning disable AL0432    
-        EAN_LT: Record "BET FN EAN";
-#pragma warning restore AL0432        
-    begin
-        if (AssemblyLine_PT."Variant Code" = '') or (AssemblyLine_PT.Type <> AssemblyLine_PT.Type::Item) then
-            exit;
-
-        EAN_LT.Reset();
-        EAN_LT.SetCurrentKey("Item No.", "Variant Code");
-        EAN_LT.SetRange("Item No.", AssemblyLine_PT."No.");
-        EAN_LT.SetRange("Variant Code", AssemblyLine_PT."Variant Code");
-        if EAN_LT.Find('-') and (EAN_LT.Next() = 0) then
-            AssemblyLine_PT."BET FN EAN Code" := EAN_LT.Code
-    end;
-
     procedure GetGTIN(var AssemblyLine: Record "Assembly Line")
     var
         ItemReference: Record "Item Reference";

@@ -873,7 +873,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             OptionMembers = Return,Complaint;
             OptionCaption = 'Return,Complaint';
             ToolTip = 'Specifies the type of the return order.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#38662 Pending - Replaced by enum: use "BET FN ReturnType" instead';
             ObsoleteTag = '26.3';
         }

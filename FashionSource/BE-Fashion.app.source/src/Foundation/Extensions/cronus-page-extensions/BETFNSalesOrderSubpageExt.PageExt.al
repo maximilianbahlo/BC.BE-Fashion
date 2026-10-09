@@ -47,14 +47,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
             }
-            field("BET FN EAN Code"; Rec."BET FN EAN Code")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#38558: replaced by BET FN GTIN Code, swtich to the new field immediately';
-                ObsoleteTag = '26.3';
-                Visible = false;
-            }
             field("BET FN GTIN Code"; Rec."BET FN GTIN Code")
             {
                 ApplicationArea = All;
@@ -259,28 +251,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                     begin
                         SalesLineFunctions_LC.BETFNCallSalesLineMatrix(Rec, false, true);
-                    end;
-                }
-                action("BET FN Matrix Delivery")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Matrix Delivery';
-                    ToolTip = 'Matrix Delivery';
-                    Image = ShowMatrix;
-                    ShortcutKey = 'Alt+F8';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2" (will be removed on 29)';
-                    ObsoleteTag = '26.5';
-
-                    trigger OnAction()
-                    begin
-                        // [licensing]
-                        BETFNLicenseCheckMgt.CheckLicense();
-
-#pragma warning disable AL0432
-                        BETFNMatrixOpenStockReceipt();
-#pragma warning restore AL0432
                     end;
                 }
                 action("BET FN Activate Cancel")
@@ -499,146 +469,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     end;
 
     /// <summary>
-    /// BETFNMatrixOpenPrefacing.
-    /// </summary>
-    [Obsolete('#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2 " (will be removed on 29)', '26.5')]
-    procedure BETFNMatrixOpenPrefacing()
-    var
-#pragma warning disable AL0432
-        BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
-        BETFNSalesLineMatrixPage: Page "BET FN Sales Line Matrix";
-#pragma warning restore AL0432
-    begin
-        Rec.TestField(Type, Rec.Type::Item);
-
-        Rec.TestField("No.");
-        BETFNSalesLineMatrix.CreateLines(Rec, true);
-        Commit(); // persist the generated sales line matrix before opening it
-        BETFNSalesLineMatrix.SetRange("Document Class", BETFNSalesLineMatrix."Document Class"::Sale);
-        BETFNSalesLineMatrix.SetRange("Document Type", BETFNSalesLineMatrix."Document Type"::Order);
-        BETFNSalesLineMatrix.SetRange("Document No.", Rec."Document No.");
-        BETFNSalesLineMatrix.SetFilter("Line Type", '<>%1&<>%2', BETFNSalesLineMatrix."Line Type"::"Unit Cost",
-                                                             BETFNSalesLineMatrix."Line Type"::"Gross S. Price");
-
-        BETFNSalesLineMatrixPage.DefPrefacing(Rec, true);
-        BETFNSalesLineMatrixPage.RunModal();
-        Clear(BETFNSalesLineMatrixPage);
-    end;
-
-    /// <summary>
-    /// BETFNMatrixOpenStockReceipt.
-    /// </summary>
-    [Obsolete('#39901 Pending removal - Use Page "BET FN Sales Line Matrix 2 " (will be removed on 29)', '26.5')]
-    procedure BETFNMatrixOpenStockReceipt()
-    var
-#pragma warning disable AL0432
-        BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
-        BETFNSalesLineMatrixPage: Page "BET FN Sales Line Matrix";
-#pragma warning restore AL0432
-    begin
-        Rec.TestField(Type, Rec.Type::Item);
-
-        Rec.TestField("No.");
-        BETFNSalesLineMatrix.CreateLines(Rec, false);
-        Commit(); // persist the generated sales line matrix before opening it
-        BETFNSalesLineMatrix.SetRange("Document Class", BETFNSalesLineMatrix."Document Class"::Sale);
-        BETFNSalesLineMatrix.SetRange("Document Type", BETFNSalesLineMatrix."Document Type"::Order);
-        BETFNSalesLineMatrix.SetRange("Document No.", Rec."Document No.");
-        BETFNSalesLineMatrix.SetFilter("Line Type", '<>%1&<>%2', BETFNSalesLineMatrix."Line Type"::"Unit Cost", BETFNSalesLineMatrix."Line Type"::"Gross S. Price");
-
-        BETFNSalesLineMatrixPage.DefPrefacing(Rec, false);
-        BETFNSalesLineMatrixPage.RunModal();
-        Clear(BETFNSalesLineMatrixPage);
-    end;
-
-    [Obsolete('#38920 Pending removal- Moved. Use BETFNCancelSelectedLines in CU "BET FN Sales Line Functions" instead (will be removed on version 29)', '26.3')]
-    /// <summary>
-    /// BETFNCancelSelectedLines.
-    /// </summary>
-    /// <param name="IsCancel">Boolean.</param>
-    procedure BETFNCancelSelectedLines(IsCancel: Boolean)
-    var
-        BETFNCancelReason: Record "BET FN Cancel Reason";
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesLine2: Record "Sales Line";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
-        ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
-        CancelledTxt: Label 'Canceled...';
-        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
-        SalesLineCount: Integer;
-    begin
-        SalesLine.Reset();
-        CurrPage.SetSelectionFilter(SalesLine);
-        SalesLineCount := SalesLine.Count();
-        if SalesLine.FindFirst() then begin
-            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-#pragma warning disable AL0432
-            BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine, SalesHeader, IsCancel);
-#pragma warning restore AL0432
-            SalesHeader.TestStatusOpen();
-
-            if IsCancel then begin
-                if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
-                    exit;
-
-                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, SalesLineCount), false) then
-                    exit;
-            end else begin
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                    if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
-                        exit;
-
-                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, SalesLineCount), false) then
-                    exit;
-            end;
-
-            SalesLine.FindSet(true);
-            Clear(BETFNDialogMgt);
-            BETFNDialogMgt.OpenDialog(SalesLineCount, CancelledTxt);
-            repeat
-                BETFNDialogMgt.UpdateDialog(50);
-                SalesLine2 := SalesLine;
-#pragma warning disable AL0432
-                BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader, SalesLine2, IsCancel);
-#pragma warning restore AL0432
-
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                    SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-
-                if IsCancel then begin
-                    SalesLine2.Validate("BET FN Canceled", true);
-                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                        if SalesLine2."BET FN Canceled Quantity" > 0 then
-                            SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-                end else
-                    SalesLine2.Validate("BET FN Canceled", false);
-
-                SalesLine2.Modify();
-#pragma warning disable AL0432
-                BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader, SalesLine2, IsCancel);
-#pragma warning restore AL0432
-            until SalesLine.Next() = 0;
-            BETFNDialogMgt.CloseDialog();
-        end;
-    end;
-
-    /// <summary>
-    /// BETFNCallSalesLineMatrix.
-    /// </summary>
-    /// <param name="IsCompleteDocument">Boolean.</param>
-    /// <param name="ShowAllColours">Boolean.</param>
-    [Obsolete('#39901 Pending removal - Use SalesLineFunctions_LC.BETFNCallSalesLineMatrix (will be removed on 29)', '26.5')]
-    procedure BETFNCallSalesLineMatrix(IsCompleteDocument: Boolean; ShowAllColours: Boolean)
-    var
-        BETFNSalesLineMatrix2: Page "BET FN Sales Line Matrix 2";
-    begin
-        BETFNSalesLineMatrix2.SetSalesLine(Rec, IsCompleteDocument, ShowAllColours);
-        BETFNSalesLineMatrix2.Run();
-    end;
-
-    /// <summary>
     /// BETFNCallDistribShipDate.
     /// </summary>
     procedure BETFNCallDistribShipDate()
@@ -686,24 +516,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             exit(SalesLineLocal."Line No." + 10000)
         else
             exit(10000);
-    end;
-
-    [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen in CU "BET FN Sales Line Functions" (will be removed on version 31)', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
-    begin
-    end;
-
-    [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLineAfterSalesLine2Modify in CU "BET FN Sales Line Functions" (will be removed on version 31)', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
-    begin
-    end;
-
-    [Obsolete('#38920 Pending removal - Moved. Use BETFNOnCancelSelectedLineAfterSalesLine2Get in CU "BET FN Sales Line Functions" instead (will be removed on version 31)', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
-    begin
     end;
 
     [IntegrationEvent(false, false)]

@@ -52,13 +52,6 @@ page 5079288 "BET FN Stock Shlf Prot Ent"
                 field("Lot No."; Rec."Lot No.")
                 {
                 }
-                field("EAN-Code"; Rec."EAN-Code")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#38558: replaced by GTIN Code, switch to the new field immediately.';
-                    ObsoleteTag = '26.3';
-                    Visible = false;
-                }
                 field("GTIN Code"; Rec."GTIN Code")
                 {
                 }

@@ -1110,28 +1110,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtRecordingHeader_PT.Modify(true);
     end;
 
-    [Obsolete('#38553: replaced by CreateNewPhysInvRecordLineGTIN. Switch to the new procedure immediately.', '26.3')]
-    procedure CreateNewPhysInvRecordLineEAN(EAN_P: Code[20]; QtyCount_P: Code[10]; ShelfBinCode_P: Code[10]; LocationCode_P: Code[10]; RespEmployee_P: Code[20]; PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var NextLineNo_P: Integer)
-    var
-        PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
-    begin
-        PhysInvtRecordingLine_LT.Init();
-        PhysInvtRecordingLine_LT."Order No." := PhysInvtRecordingHeader_PT."Order No.";
-        PhysInvtRecordingLine_LT."Recording No." := PhysInvtRecordingHeader_PT."Recording No.";
-        PhysInvtRecordingLine_LT."Line No." := NextLineNo_P;
-        NextLineNo_P += 100;
-
-        PhysInvtRecordingLine_LT."BET FN EAN Code Phys Invt File" := EAN_P;
-        PhysInvtRecordingLine_LT."BET FN Loc Code Phys Invt File" := LocationCode_P;
-        PhysInvtRecordingLine_LT."BET FN Quantity Phys Invt File" := QtyCount_P;
-        PhysInvtRecordingLine_LT."BET FN Inventory Zone" := ShelfBinCode_P;
-        PhysInvtRecordingLine_LT."Person Recorded" := RespEmployee_P;
-
-        PhysInvtRecordingLine_LT."BET FN Import Type" := PhysInvtRecordingLine_LT."BET FN Import Type"::"Import File";
-
-        PhysInvtRecordingLine_LT.Insert();
-    end;
-
     procedure CreateNewPhysInvRecordLineGTIN(GTIN: Code[50]; QtyCount: Code[10]; ShelfBinCode: Code[10]; LocationCode: Code[10]; RespEmployee: Code[20]; PhysInvtRecordingHeader: Record "Phys. Invt. Record Header"; var NextLineNo: Integer)
     var
         PhysInvtRecordLine: Record "Phys. Invt. Record Line";
@@ -1586,12 +1564,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckLocationCode(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
-    begin
-    end;
-
-    [Obsolete('#38558: replaced by GetGTIN. Switch to event OnCheckInventoryRecordingLineBeforeCheckGtin immediately.', '26.3')]
-    [IntegrationEvent(false, false)]
-    local procedure OnCheckInventoryRecordingLineBeforeCheckEan(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; var IsHandled: Boolean)
     begin
     end;
 

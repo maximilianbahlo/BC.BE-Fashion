@@ -319,17 +319,6 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     ToolTip = 'Pull Backs';
                     RunObject = page "BET FN Pull Back List";
                 }
-                action("EAN List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'EAN Codes';
-                    RunObject = page "BET FN EAN List";
-                    ToolTip = 'Open the list of EAN Codes.';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#35558: replaced by GTIN List, switch to the new action immediately';
-                    ObsoleteTag = '26.3';
-                }
                 action("GTIN List")
                 {
                     ApplicationArea = All;
