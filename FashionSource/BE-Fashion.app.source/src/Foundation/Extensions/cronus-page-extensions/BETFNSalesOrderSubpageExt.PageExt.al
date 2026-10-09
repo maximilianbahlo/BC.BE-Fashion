@@ -198,6 +198,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         {
             action("BET FN InsertAdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = rim;
                 ApplicationArea = All;
                 Caption = 'Insert Advanced Texts (Fashion)';
                 ToolTip = 'Insert Advanced Texts';
@@ -219,6 +220,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             }
             action("BET FN EditAdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = rim;
                 ApplicationArea = All;
                 Caption = 'Edit Advanced Texts';
                 ToolTip = 'Edit Advanced Texts';
@@ -353,6 +355,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 }
                 action("BET FN Distribution Shipment Dates")
                 {
+                    AccessByPermission = tabledata "BET FN Distribution Hdr Sale" = r;
                     ApplicationArea = All;
                     Caption = 'Distribution Shipment Dates';
                     ToolTip = 'Distribution Shipment Dates';
@@ -372,6 +375,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         {
             action("BET FN DocCommissionLines")
             {
+                AccessByPermission = tabledata "BET FN Commission" = r;
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 ToolTip = 'Commission Lines';
@@ -385,6 +389,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             }
             action("BET FN Value Added Service")
             {
+                AccessByPermission = tabledata "BET FN Value Added Serv. Ass." = r;
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 ToolTip = 'Value Added Services';

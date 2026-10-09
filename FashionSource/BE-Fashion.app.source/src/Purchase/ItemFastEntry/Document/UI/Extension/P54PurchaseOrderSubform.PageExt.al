@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Inventory.ItemFastEntry.Document;
 
+using Microsoft.Inventory.Item;
 using Microsoft.Purchases.Document;
 
 pageextension 5079273 "P54 Purchase Order Subform" extends "Purchase Order Subform"
@@ -10,6 +11,7 @@ pageextension 5079273 "P54 Purchase Order Subform" extends "Purchase Order Subfo
         {
             action("BET FN Item Fast Entry")
             {
+                AccessByPermission = tabledata Item = rim;
                 ApplicationArea = All;
                 Caption = 'Item Fast Entry';
                 Image = Item;

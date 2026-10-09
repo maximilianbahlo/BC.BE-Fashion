@@ -208,50 +208,60 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                 field("BET FN Receiving Location Code"; Rec."BET FN Receiving Location Code")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                 }
                 field("BET FN Receiving Name"; Rec."BET FN Receiving Name")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving Name 2"; Rec."BET FN Receiving Name 2")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving Address"; Rec."BET FN Receiving Address")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving Address 2"; Rec."BET FN Receiving Address 2")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving City"; Rec."BET FN Receiving City")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving County"; Rec."BET FN Receiving County")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving Post Code"; Rec."BET FN Receiving Post Code")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving Country/Region Code"; Rec."BET FN Rec. Country/Region")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
                 field("BET FN Receiving Contact"; Rec."BET FN Receiving Contact")
                 {
+                    AccessByPermission = tabledata "BET FN Sales Channel" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                 }
@@ -462,6 +472,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             // }
             part("BET FN Value Added Services FB"; "BET FN Value Add Serv Ass FB")
             {
+                AccessByPermission = tabledata "BET FN Value Added Serv. Ass." = r;
                 ApplicationArea = All;
                 Caption = 'VAS';
                 SubPageLink = "Source Table" = const(Database::"Sales Header"), "Source SystemId" = field("SystemId");
@@ -469,6 +480,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             part("BET FN VAS Item Lines FB"; "BET FN Value Add Serv Ass FB")
             {
+                AccessByPermission = tabledata "BET FN Value Added Serv. Ass." = r;
                 ApplicationArea = All;
                 Caption = 'VAS Item';
                 UpdatePropagation = Both;
@@ -494,6 +506,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             part("BET FN ICDS Factbox"; "BET FN ICDS Factbox")
             {
+                AccessByPermission = tabledata "BET FN Intercompany Setup" = r;
                 ApplicationArea = All;
                 Visible = Rec."BET FN IC Drop Shipping";
             }
@@ -504,6 +517,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             field("BET FN Sales Channel Code"; Rec."BET FN Sales Channel Code")
             {
                 ApplicationArea = All;
+                AccessByPermission = tabledata "BET FN Sales Channel" = r;
 
                 trigger OnValidate()
                 var
@@ -526,6 +540,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             action("BET FN Label Print Jobs")
             {
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 Image = PrintChecklistReport;
@@ -537,6 +552,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN &External Procedures")
             {
+                AccessByPermission = tabledata "BET FN Fashion Document" = r;
                 ApplicationArea = All;
                 Caption = 'External Procedures';
                 ToolTip = 'External Procedures';
@@ -554,6 +570,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN Value Added Services")
             {
+                AccessByPermission = tabledata "BET FN Value Added Serv. Ass." = r;
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
                 ToolTip = 'Value Added Services';
@@ -571,6 +588,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN Item Request")
             {
+                AccessByPermission = tabledata "BET FN Item Request Header" = r;
                 ApplicationArea = All;
                 Caption = 'Item Requests';
                 ToolTip = 'Item Requests';
@@ -582,6 +600,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN Order Block Changelog Entries")
             {
+                AccessByPermission = tabledata "BET FN Customer Block Reason" = r;
                 ApplicationArea = All;
                 Caption = 'Order Block Changelog Entries';
                 ToolTip = 'View the history of block changes for this sales order.';
@@ -595,6 +614,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             action("BET FN Create  (Pick.Prop.)")
             {
+                AccessByPermission = tabledata "BET FN Picking Proposal Header" = rim;
                 ApplicationArea = All;
                 Caption = 'Create Whs.Ship. (Pick.Prop.)';
                 ToolTip = 'Creates a picking proposal for all order lines with a shipment date less than or equal to the work date. The lines are allocated, and if sufficient allocable inventory is available, a warehouse shipment is created.';
@@ -638,6 +658,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Caption = 'Distribution';
                 action("BET FN Distribution For This Order")
                 {
+                    AccessByPermission = tabledata "BET FN Distribution Hdr Sale" = r;
                     ApplicationArea = All;
                     Caption = 'Distribution for this Order';
                     ToolTip = 'Distribution for this Order';
@@ -649,6 +670,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 }
                 action("BET FN Distribution &Shipment Dates")
                 {
+                    AccessByPermission = tabledata "BET FN Distribution Hdr Sale" = r;
                     ApplicationArea = All;
                     Caption = 'Distribution Shipment Dates';
                     ToolTip = 'Distribution Shipment Dates';
@@ -694,6 +716,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 }
                 action("BET FN Distribution &Assigned Orders")
                 {
+                    AccessByPermission = tabledata "BET FN Distribution Hdr Sale" = r;
                     ApplicationArea = All;
                     Caption = 'Distribution Assigned Orders';
                     ToolTip = 'Distribution Assigned Orders';
@@ -706,6 +729,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN InsertAdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = rim;
                 ApplicationArea = All;
                 Caption = 'Insert Advanced Texts (Fashion)';
                 ToolTip = 'Insert Advanced Texts';
@@ -730,6 +754,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Caption = 'Advanced Texts';
                 action("BET FN EditAdvancedTexts")
                 {
+                    AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = rim;
                     ApplicationArea = All;
                     Caption = 'Edit Advanced Texts';
                     ToolTip = 'Edit Advanced Texts';
@@ -753,6 +778,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             action("BET FN SetCustomerBlockReason")
             {
+                AccessByPermission = tabledata "BET FN Customer Block Reason" = r;
                 ApplicationArea = All;
                 Caption = 'Set/modify customer block reason';
                 ToolTip = 'Set/modify customer block reason';
@@ -774,6 +800,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             action("BET FN Create Purchase Orders (Special)")
             {
+                AccessByPermission = tabledata "Purchase Header" = rim;
                 ApplicationArea = All;
                 Caption = 'Create Purchase Orders (Special)';
                 ToolTip = 'Create Purchase Orders (Special)';
@@ -799,6 +826,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             action("BET FN Create Label Print Job")
             {
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = rim;
                 ApplicationArea = All;
                 Caption = 'Create Label Print Job';
                 Image = PrintForm;
@@ -837,6 +865,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN Create &Keep In Stock Qties.")
             {
+                AccessByPermission = tabledata "BET FN Keep In Stock Qties" = rim;
                 ApplicationArea = All;
                 Caption = 'Create Keep in Stock Qties.';
                 ToolTip = 'Create Keep in Stock Qties.';
@@ -977,6 +1006,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Caption = 'Print/Send';
                 action("BET FN Send item request mail")
                 {
+                    AccessByPermission = tabledata "BET FN Item Request Header" = r;
                     ApplicationArea = All;
                     Caption = 'Send item request info mail';
                     ToolTip = 'Send an e-mail to the customer to inform them about existing item requests.';
@@ -1059,6 +1089,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             action("BET FN UpdateCommission")
             {
+                AccessByPermission = tabledata "BET FN Commission Line 2" = rim;
                 Caption = 'Update Commission';
                 ToolTip = 'Create new Commission lines. Existing Lines would be deleted.';
                 Image = RefreshLines;

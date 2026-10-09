@@ -278,6 +278,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
             field("BET FN Component Price LCY"; Rec."BET FN Component Price LCY")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Visible = false;
             }
@@ -354,6 +355,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         {
             field("BET FN Component Providing D"; Rec."BET FN Component Providing D")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Editable = false;
             }
@@ -372,7 +374,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Image = ShowMatrix;
                 ShortcutKey = 'Alt+L';
 
-
                 trigger OnAction()
                 begin
                     // [licensing]
@@ -387,6 +388,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         {
             action("BET FN Create Item")
             {
+                AccessByPermission = tabledata Item = rim;
                 ApplicationArea = All;
                 Caption = 'Create Item';
                 ToolTip = 'Create Item from Purchase Line. Required fields are Vendor Item No., Item Category, Size Run, Colour, Season, Description, Unit Cost. Additional fields may also be required depending on setup and vendor settings';
@@ -408,6 +410,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         {
             action("BET FN DocCommissionLines")
             {
+                AccessByPermission = tabledata "BET FN Commission" = r;
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 ToolTip = 'Commission Lines';
@@ -425,6 +428,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         {
             action("BET FN Identification Reservation Entries")
             {
+                AccessByPermission = tabledata "BET FN Identification Card" = r;
                 ApplicationArea = All;
                 Caption = 'Ident Reservation Entries';
                 ToolTip = 'Ident Reservation Entries';
@@ -440,6 +444,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
             action("BET FN New Vendor Item With Old Vendor Item No")
             {
+                AccessByPermission = tabledata Item = rim;
                 ApplicationArea = All;
                 Caption = 'New Vendor Item with old Vendor Item No.';
                 ToolTip = 'New Vendor Item with old Vendor Item No.';
@@ -455,6 +460,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
             action("BET FN Component Lines")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Component Lines';
                 ToolTip = 'Component Lines';
@@ -505,6 +511,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         {
             action("BET FN InsertAdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = rim;
                 ApplicationArea = All;
                 Caption = 'Insert Advanced Texts';
                 ToolTip = 'Insert Advanced Texts';
@@ -525,6 +532,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             }
             action("BET FN EditAdvancedTexts")
             {
+                AccessByPermission = tabledata "BET FN Advanced Text Mgt Hdr" = rm;
                 ApplicationArea = All;
                 Caption = 'Edit Advanced Texts';
                 ToolTip = 'Edit Advanced Texts';
@@ -639,7 +647,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         LotFieldsVisible := BETFNFashionCheckMgt.GetLotVisibility(Page::"Purchase Order Subform");
     end;
 
-trigger OnNewRecord(BelowxRec: Boolean)
+    trigger OnNewRecord(BelowxRec: Boolean)
     var
         InventorySetup: Record "Inventory Setup";
     begin

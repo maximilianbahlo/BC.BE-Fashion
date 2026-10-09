@@ -10,6 +10,7 @@ pageextension 5079499 "BET FN Sales Order" extends "Sales Order"
                 Caption = 'EDI';
                 action("BET FN Create OUT ORDRSP")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Export Handler" = rim;
                     ApplicationArea = All;
                     Caption = 'Create OUT ORDRSP';
                     ToolTip = 'Create OUT ORDRSP';
@@ -38,6 +39,7 @@ pageextension 5079499 "BET FN Sales Order" extends "Sales Order"
                 Caption = 'EDI';
                 action("BET FN OUT ORDRSP")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Export Handler" = rim;
                     ApplicationArea = All;
                     Caption = 'OUT ORDRSP';
                     ToolTip = 'OUT ORDRSP';

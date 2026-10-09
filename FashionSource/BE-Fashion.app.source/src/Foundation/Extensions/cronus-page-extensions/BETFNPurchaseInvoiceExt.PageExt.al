@@ -144,6 +144,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
         {
             action("BET FN Consignment &Invoice Entries")
             {
+                AccessByPermission = tabledata "BET FN Consignment Invoice Ent" = r;
                 ApplicationArea = All;
                 Caption = 'Consignment Invoice Entries';
                 ToolTip = 'Consignment Invoice Entries';
@@ -159,6 +160,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
         {
             action("BET FN CalcOverheadRate")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Calculate Overhead Rate';
                 ToolTip = 'Calculate Overhead Rate';
@@ -227,6 +229,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             }
             action("BET FN Get OUT SLSRPT Entries")
             {
+                AccessByPermission = tabledata "BET FN EDI Export Entry" = r;
                 ApplicationArea = All;
                 Caption = 'Get OUT SLSRPT Entries';
                 ToolTip = 'Get OUT SLSRPT Entries';

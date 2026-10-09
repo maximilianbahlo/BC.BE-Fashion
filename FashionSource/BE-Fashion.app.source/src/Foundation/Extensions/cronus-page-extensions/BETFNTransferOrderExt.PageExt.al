@@ -348,6 +348,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 Caption = 'Item Request';
                 action("BET FN Reject Item Request Def")
                 {
+                    AccessByPermission = tabledata "BET FN Item Request Header" = r;
                     ApplicationArea = All;
                     Caption = 'Reject';
                     ToolTip = 'Reject this Transfer Order. If you modified the quantity and the requested quantity differs than you will reject partly otherwise completely.';

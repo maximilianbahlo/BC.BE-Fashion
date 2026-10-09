@@ -66,6 +66,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 field("BET FN Component Providing D"; Rec."BET FN Component Providing D")
                 {
                     ApplicationArea = All;
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 }
             }
         }
@@ -74,6 +75,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             part("BET FN Purchase Component Subp"; "BET FN Purchase Component Subp")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "Document Type" = field("Document Type"),
@@ -117,16 +119,19 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Caption = 'EDI';
                 field("BET FN EDI Number Order Vfyn"; Rec."BET FN EDI Number Order Vfyn")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("BET FN EDI Order No Vendor"; Rec."BET FN EDI Order No Vendor")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("BET FN Send As EDI"; Rec."BET FN Send As EDI")
                 {
+                    AccessByPermission = tabledata "BET FN EDI Setup" = r;
                     ApplicationArea = All;
                     Importance = Additional;
                     Visible = false;
@@ -145,35 +150,43 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     }
                     field("BET FN Agency Name"; Rec."BET FN Agency Name")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                         Importance = Promoted;
                     }
                     field("BET FN Agency Name 2"; Rec."BET FN Agency Name 2")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                     }
                     field("BET FN Agency Address"; Rec."BET FN Agency Address")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                     }
                     field("BET FN Agency Address 2"; Rec."BET FN Agency Address 2")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                     }
                     field("BET FN Agency City"; Rec."BET FN Agency City")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                     }
                     field("BET FN Agency Posting Code"; Rec."BET FN Agency Posting Code")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                     }
                     field("BET FN Agency County"; Rec."BET FN Agency County")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                     }
                     field("BET FN Agency Country Rgn Code"; Rec."BET FN Agency Country Rgn Code")
                     {
+                        AccessByPermission = tabledata "BET FN Agencies Assigned" = r;
                         ApplicationArea = All;
                         Importance = Promoted;
                     }
@@ -188,6 +201,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     }
                     field("BET FN Factory Name"; Rec."BET FN Factory Name")
                     {
+                        AccessByPermission = tabledata "BET FN Factories Assigned" = r;
                         ApplicationArea = All;
                         Importance = Promoted;
                     }
@@ -284,6 +298,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 }
                 field("BET FN Comp. Prov. Finished"; Rec."BET FN Comp. Prov. Finished")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                 }
 
@@ -327,6 +342,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             part("BET FN ICDS Factbox"; "BET FN ICDS Factbox")
             {
+                AccessByPermission = tabledata "BET FN Intercompany Setup" = r;
                 ApplicationArea = All;
                 Visible = Rec."BET FN IC Drop Shipping";
             }
@@ -339,6 +355,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN Statistic")
             {
+                AccessByPermission = tabledata "BET FN Planning Setup" = r;
                 ApplicationArea = All;
                 Caption = 'OTB Statistic';
                 ToolTip = 'OTB Statistic';
@@ -406,6 +423,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN &External Procedures")
             {
+                AccessByPermission = tabledata "BET FN Fashion Document" = r;
                 ApplicationArea = All;
                 Caption = 'External Procedures';
                 ToolTip = 'External Procedures';
@@ -477,6 +495,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Identification Nos")
             {
+                AccessByPermission = tabledata "BET FN Identification Card" = r;
                 ApplicationArea = All;
                 Caption = 'Ident Nos.';
                 ToolTip = 'Ident Nos.';
@@ -488,6 +507,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Label Print Jobs")
             {
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = r;
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 Image = PrintChecklistReport;
@@ -499,6 +519,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Advices2")
             {
+                AccessByPermission = tabledata "BET FN Advice Header" = r;
                 ApplicationArea = All;
                 Caption = 'Advices';
                 ToolTip = 'Advices';
@@ -509,6 +530,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Advices")
             {
+                AccessByPermission = tabledata "BET FN Advice Header" = r;
                 ApplicationArea = All;
                 Caption = 'Posted Advices';
                 ToolTip = 'Posted Advices';
@@ -519,6 +541,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Quality Check Documents")
             {
+                AccessByPermission = tabledata "BET FN Quality Check Setup" = r;
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
                 ToolTip = 'Quality Checks';
@@ -528,6 +551,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Component Providings")
             {
+                AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Component Providings';
                 ToolTip = 'Component Providings';
@@ -550,6 +574,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN Verteilerposten")
             {
+                AccessByPermission = tabledata "BET FN Distribution Hdr Purch" = r;
                 ApplicationArea = All;
                 Caption = 'Distribution Entries';
                 ToolTip = 'Distribution Entries';
@@ -583,6 +608,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN Order Split Single Sizes")
             {
+                AccessByPermission = tabledata "BET FN Purchase Order Spt Hdr" = rimd;
                 ApplicationArea = All;
                 Caption = 'Create Order Split';
                 ToolTip = 'Create an order split to transfer remaining quantities of single sizes to a new purchase order.';
@@ -605,6 +631,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN Create Label Print Job")
             {
+                AccessByPermission = tabledata "BET FN Label Print Job Header" = rimd;
                 ApplicationArea = All;
                 Caption = 'Create Label Print Job';
                 Image = PrintForm;
@@ -674,6 +701,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Create &Keep In Stock Qties.")
             {
+                AccessByPermission = tabledata "BET FN Keep In Stock Qties" = rimd;
                 ApplicationArea = All;
                 Caption = 'Create Keep in Stock Qties.';
                 ToolTip = 'Create Keep in Stock Qties.';
@@ -703,6 +731,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 action("BET FN Show Component List")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Show Component List';
                     ToolTip = 'Shows a summary of all components included in this purchase order.';
@@ -722,6 +751,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 action("BET FN Update Bom List")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Update the purchase components.';
                     ToolTip = 'Update the purchase components. \Existing purchase components are deleted.';
@@ -737,6 +767,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
                 action("BET FNFinish Production Order")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Finish Purchase Order';
                     ToolTip = 'Purchase order will be finished and the remaining provided quantities will be posted out of the producer location.';
@@ -751,6 +782,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 }
                 action("BET FN Cancel Component Providing")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Cancel Component Providing';
                     ToolTip = 'Cancel Component Providing';
@@ -765,6 +797,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 }
                 action("BET FN Comp. Prov. Posting Entries")
                 {
+                    AccessByPermission = tabledata "BET FN Component Providing Hdr" = r;
                     ApplicationArea = All;
                     Caption = 'Component Providing Posting Entries';
                     ToolTip = 'Open the posting evidence entries for this purchase order.';
@@ -781,6 +814,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
             action("BET FN Create Identification Numbers")
             {
+                AccessByPermission = tabledata "BET FN Identification Card" = rim;
                 ApplicationArea = All;
                 Caption = 'Create Ident Numbers';
                 ToolTip = 'Create Ident Numbers';
@@ -827,6 +861,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN &Distribute By Branch")
             {
+                AccessByPermission = tabledata "BET FN Distribution Hdr Purch" = rim;
                 ApplicationArea = All;
                 Caption = 'Distribute by Branches';
                 ToolTip = 'Distribute by Branches';
@@ -877,6 +912,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         {
             action("BET FN Order Split List")
             {
+                AccessByPermission = tabledata "BET FN Purchase Order Spt Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Order Splits';
                 ToolTip = 'Order Splits';
@@ -886,6 +922,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             }
             action("BET FN Splited Purchase Orders")
             {
+                AccessByPermission = tabledata "BET FN Purchase Order Spt Hdr" = r;
                 ApplicationArea = All;
                 Caption = 'Purchase Split Orders';
                 ToolTip = 'Show the attached purchase split orders for this purchase order.';
