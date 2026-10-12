@@ -1,3 +1,5 @@
+using BeTerna.Fashion.Warehouse;
+
 /// <summary>
 /// [cronus-page-extensions]
 /// Modules: 
@@ -228,6 +230,14 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
+            part("BET FN Attached Documents List"; "Doc. Attachment List Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Documents';
+                UpdatePropagation = Both;
+                SubPageLink = "Table ID" = const(7316),
+                              "No." = field("No.");
+            }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
@@ -285,6 +295,26 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     BETFNLicenseCheckMgt.CheckLicense();
 
                     VisualDocMgt.ShowVisualDocOverview(Database::"Warehouse Receipt Line", 0, Rec."No.", VisualDocSortingBy::" ");
+                end;
+            }
+            action("BET FN Send To OCR")
+            {
+                ApplicationArea = All;
+                Caption = 'Send To OCR';
+                ToolTip = 'Sends the warehouse receipt to OCR for processing.';
+                Image = SendTo;
+
+                trigger OnAction()
+                var
+                    OCRMgt: Codeunit "BET FN Warehouse Receipt OCR";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    CurrPage.SaveRecord();
+                    OCRMgt.SendToOCR(Rec."No.");
+                    Rec.Get(Rec."No.");
+                    CurrPage.Update(false);
                 end;
             }
         }
@@ -468,6 +498,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             {
             }
             actionref("BET FN Visual Overview_Promoted"; "BET FN Visual Overview")
+            {
+            }
+            actionref("BET FN Send To OCR_Promoted"; "BET FN Send To OCR")
             {
             }
         }
