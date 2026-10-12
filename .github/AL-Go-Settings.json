@@ -5,7 +5,7 @@
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
   "artifact": "bcartifacts/Sandbox/29.0.54011.56057/de/latest",
   "repoVersion": "29.0",
-  "versioningStrategy": 19,
+  "versioningStrategy": 16,
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
