@@ -20,11 +20,11 @@
     "continuousDelivery": false,
     "mainAppFolder": "BE-terna-Fashion-Item-Correction/App",
     "includeDependencies": [
-      "BE-terna_BE-Fashion_28.*.app",
-      "BE-terna_BE-terna Barcode Service_28.0.*.app",
-      "BE-terna_BE-terna Controladdins_28.0.*.app",
-      "BE-terna_BE-terna Shipping Labels_28.0.*.app",
-      "BE-terna_BE-terna Core_28.0.*.app"
+      "BE-terna_BE-Fashion_29.*.app",
+      "BE-terna_BE-terna Barcode Service_29.0.*.app",
+      "BE-terna_BE-terna Controladdins_29.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_29.0.*.app",
+      "BE-terna_BE-terna Core_29.0.*.app"
     ]
   },
   "appFolders": [
@@ -42,6 +42,5 @@
     "BET F2W",
     "BETF2W"
   ],
-  "failOn": "warning",
-  "repoVersion": "28.5"
+  "failOn": "warning"
 }

@@ -60,7 +60,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     var
         WAIREventLog: Record "WAIR Event Log";
         BETFNBrand: Record "BET FN Brand";
-        BrandWRG: Record "Brand WRG";
+        TempBrandWRG: Record "Brand WRG";
         BrandApiHandlerWRG: Codeunit "Brand Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
@@ -71,7 +71,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Brands, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportBrands(IsHandled, FullLoad, BrandWRG);
+        OnBeforeExportBrands(IsHandled, FullLoad, TempBrandWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 BETFNBrand.SetCurrentKey("BET F2W Sync with WAIR");
@@ -80,17 +80,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if BETFNBrand.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(BETFNBrand.Count(), ExportingBrandLbl);
                 repeat
-                    CreateBrandWRGFromBrand(BETFNBrand, BrandWRG);
+                    CreateBrandWRGFromBrand(BETFNBrand, TempBrandWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNBrand.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := BrandWRG.Count();
+        TotalRecords := TempBrandWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := BrandApiHandlerWRG.Send(BrandWRG, FullLoad);
+            IsSuccessful := BrandApiHandlerWRG.Send(TempBrandWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -126,7 +126,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportMerchandiseCategories(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        MerchandiseCategoryWRG: Record "Merchandise Category WRG";
+        TempMerchandiseCategoryWRG: Record "Merchandise Category WRG";
         MerchCatApiHandlerWRG: Codeunit "Merch. Cat. Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
@@ -136,22 +136,22 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::"Merchandise Categories", WAIRTransactionType::"Add Data");
 
-        OnBeforeExportMerchandiseCategories(IsHandled, FullLoad, MerchandiseCategoryWRG);
+        OnBeforeExportMerchandiseCategories(IsHandled, FullLoad, TempMerchandiseCategoryWRG);
         if not IsHandled then begin
             //Divisions
-            CreateMerchCatWRGFromDivisions(FullLoad, MerchandiseCategoryWRG, BETFNDialogMgt);
+            CreateMerchCatWRGFromDivisions(FullLoad, TempMerchandiseCategoryWRG, BETFNDialogMgt);
 
             //Main Waregroups
-            CreateMerchCatWRGFromMainWaregroups(FullLoad, MerchandiseCategoryWRG, BETFNDialogMgt);
+            CreateMerchCatWRGFromMainWaregroups(FullLoad, TempMerchandiseCategoryWRG, BETFNDialogMgt);
 
             //Item Categories  
-            CreateMerchCatWRGFromItemCategories(FullLoad, MerchandiseCategoryWRG, BETFNDialogMgt);
+            CreateMerchCatWRGFromItemCategories(FullLoad, TempMerchandiseCategoryWRG, BETFNDialogMgt);
         end;
 
-        TotalRecords := MerchandiseCategoryWRG.Count();
+        TotalRecords := TempMerchandiseCategoryWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := MerchCatApiHandlerWRG.Send(MerchandiseCategoryWRG, FullLoad);
+            IsSuccessful := MerchCatApiHandlerWRG.Send(TempMerchandiseCategoryWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -313,7 +313,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportCollections(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        CollectionWRG: Record "Collection WRG";
+        TempCollectionWRG: Record "Collection WRG";
         BETFNCollectionHeader: Record "BET FN Collection Header";
         CollectionApiHandlerWRG: Codeunit "Collection Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -325,7 +325,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Collections, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportCollections(IsHandled, FullLoad, CollectionWRG);
+        OnBeforeExportCollections(IsHandled, FullLoad, TempCollectionWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 BETFNCollectionHeader.SetCurrentKey("BET F2W Sync with WAIR");
@@ -334,17 +334,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if BETFNCollectionHeader.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(BETFNCollectionHeader.Count(), ExportingCollectionLbl);
                 repeat
-                    CreateCollectionWRGFromCollectionHeader(CollectionWRG, BETFNCollectionHeader);
+                    CreateCollectionWRGFromCollectionHeader(TempCollectionWRG, BETFNCollectionHeader);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNCollectionHeader.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := CollectionWRG.Count();
+        TotalRecords := TempCollectionWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := CollectionApiHandlerWRG.Send(CollectionWRG, FullLoad);
+            IsSuccessful := CollectionApiHandlerWRG.Send(TempCollectionWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -382,7 +382,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportColors(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        ColorWRG: Record "Color WRG";
+        TempColorWRG: Record "Color WRG";
         BETFNColour: Record "BET FN Colour";
         ColorApiHandlerWRG: Codeunit "Color Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -394,7 +394,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Colors, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportColors(IsHandled, FullLoad, ColorWRG);
+        OnBeforeExportColors(IsHandled, FullLoad, TempColorWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 BETFNColour.SetCurrentKey("BET F2W Sync with WAIR");
@@ -403,17 +403,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if BETFNColour.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(BETFNColour.Count(), ExportingColorLbl);
                 repeat
-                    CreateColorWRGFromFNColour(ColorWRG, BETFNColour);
+                    CreateColorWRGFromFNColour(TempColorWRG, BETFNColour);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNColour.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := ColorWRG.Count();
+        TotalRecords := TempColorWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := ColorApiHandlerWRG.Send(ColorWRG, FullLoad);
+            IsSuccessful := ColorApiHandlerWRG.Send(TempColorWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -449,7 +449,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
         WAIREventLog: Record "WAIR Event Log";
         UnitofMeasure: Record "Unit of Measure";
         UnitOfMeasureToModify: Record "Unit of Measure";
-        UnitOfMeasureWRG: Record "Unit Of Measure WRG";
+        TempUnitOfMeasureWRG: Record "Unit Of Measure WRG";
         UoMApiHandlerWRG: Codeunit "UoM Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
@@ -460,7 +460,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::"Units of Measure", WAIRTransactionType::"Add Data");
 
-        OnBeforeExportUnitsOfMeasure(IsHandled, FullLoad, UnitOfMeasureWRG);
+        OnBeforeExportUnitsOfMeasure(IsHandled, FullLoad, TempUnitOfMeasureWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 UnitofMeasure.SetCurrentKey("BET F2W Sync with WAIR");
@@ -469,17 +469,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if UnitofMeasure.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(UnitofMeasure.Count(), ExportingUoMLbl);
                 repeat
-                    ExportUnitOfMeasureToWRG(UnitofMeasure, UnitOfMeasureToModify, UnitOfMeasureWRG);
+                    ExportUnitOfMeasureToWRG(UnitofMeasure, UnitOfMeasureToModify, TempUnitOfMeasureWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until UnitofMeasure.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := UnitOfMeasureWRG.Count();
+        TotalRecords := TempUnitOfMeasureWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := UoMApiHandlerWRG.Send(UnitOfMeasureWRG, FullLoad);
+            IsSuccessful := UoMApiHandlerWRG.Send(TempUnitOfMeasureWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -512,7 +512,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     var
         WAIREventLog: Record "WAIR Event Log";
         BETFNMaterial: Record "BET FN Material";
-        MaterialWRG: Record "Material WRG";
+        TempMaterialWRG: Record "Material WRG";
         MaterialApiHandlerWRG: Codeunit "Material Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
@@ -523,7 +523,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Materials, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportMaterials(IsHandled, FullLoad, MaterialWRG);
+        OnBeforeExportMaterials(IsHandled, FullLoad, TempMaterialWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 BETFNMaterial.SetCurrentKey("BET F2W Sync with WAIR");
@@ -532,17 +532,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if BETFNMaterial.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(BETFNMaterial.Count(), ExportingMaterialLbl);
                 repeat
-                    CreateMaterialWRGFromMaterial(BETFNMaterial, MaterialWRG);
+                    CreateMaterialWRGFromMaterial(BETFNMaterial, TempMaterialWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNMaterial.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := MaterialWRG.Count();
+        TotalRecords := TempMaterialWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := MaterialApiHandlerWRG.Send(MaterialWRG, FullLoad);
+            IsSuccessful := MaterialApiHandlerWRG.Send(TempMaterialWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -577,7 +577,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     var
         WAIREventLog: Record "WAIR Event Log";
         BETFNSeason: Record "BET FN Season";
-        SeasonWRG: Record "Season WRG";
+        TempSeasonWRG: Record "Season WRG";
         SeasonApiHandlerWRG: Codeunit "Season Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
@@ -588,7 +588,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Seasons, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportSeasons(IsHandled, FullLoad, SeasonWRG);
+        OnBeforeExportSeasons(IsHandled, FullLoad, TempSeasonWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 BETFNSeason.SetCurrentKey("BET F2W Sync with WAIR");
@@ -597,17 +597,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if BETFNSeason.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(BETFNSeason.Count(), ExportingSeasonLbl);
                 repeat
-                    CreateSeasonWRGFromSeason(BETFNSeason, SeasonWRG);
+                    CreateSeasonWRGFromSeason(BETFNSeason, TempSeasonWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNSeason.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := SeasonWRG.Count();
+        TotalRecords := TempSeasonWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := SeasonApiHandlerWRG.Send(SeasonWRG, FullLoad);
+            IsSuccessful := SeasonApiHandlerWRG.Send(TempSeasonWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -641,7 +641,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportSizes(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        SizeWRG: Record "Size WRG";
+        TempSizeWRG: Record "Size WRG";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         SizeApiHandlerWRG: Codeunit "Size Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -653,7 +653,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Sizes, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportSizes(IsHandled, FullLoad, SizeWRG);
+        OnBeforeExportSizes(IsHandled, FullLoad, TempSizeWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 BETFNSizesAssigned.SetCurrentKey("BET F2W Sync with WAIR");
@@ -662,17 +662,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if BETFNSizesAssigned.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(BETFNSizesAssigned.Count(), ExportingSizesLbl);
                 repeat
-                    CreateSizeWRGFromSizesAssigned(SizeWRG, BETFNSizesAssigned);
+                    CreateSizeWRGFromSizesAssigned(TempSizeWRG, BETFNSizesAssigned);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNSizesAssigned.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := SizeWRG.Count();
+        TotalRecords := TempSizeWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := SizeApiHandlerWRG.Send(SizeWRG, FullLoad);
+            IsSuccessful := SizeApiHandlerWRG.Send(TempSizeWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -721,13 +721,13 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     var
         WAIREventLog: Record "WAIR Event Log";
         Item: Record Item;
-        ItemWRG: Record "Item WRG";
-        ItemAttributeWRG: Record "Item Attribute WRG";
-        ItemStyleAttributeWRG: Record "Item Style Attribute WRG";
-        ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG";
-        ItemSkuBarcodeWRG: Record "Item Sku Barcode WRG";
-        ItemCategoryWRG: Record "Item Category WRG";
-        ItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG";
+        TempItemWRG: Record "Item WRG";
+        TempItemAttributeWRG: Record "Item Attribute WRG";
+        TempItemStyleAttributeWRG: Record "Item Style Attribute WRG";
+        TempItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG";
+        TempItemSkuBarcodeWRG: Record "Item Sku Barcode WRG";
+        TempItemCategoryWRG: Record "Item Category WRG";
+        TempItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG";
         ItemApiHandlerWRG: Codeunit "Item Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsSuccessful: Boolean;
@@ -738,7 +738,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Items, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportItems(IsHandled, ItemWRG, ItemAttributeWRG, ItemStyleAttributeWRG, ItemStockKeepingUnitWRG, ItemSkuBarcodeWRG, ItemCategoryWRG, ItemUnitOfMeasureWRG);
+        OnBeforeExportItems(IsHandled, TempItemWRG, TempItemAttributeWRG, TempItemStyleAttributeWRG, TempItemStockKeepingUnitWRG, TempItemSkuBarcodeWRG, TempItemCategoryWRG, TempItemUnitOfMeasureWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 Item.SetCurrentKey("BET F2W Sync with WAIR");
@@ -748,24 +748,24 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if Item.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(Item.Count(), ExportingItemsLbl);
                 repeat
-                    CreateItemWRGsFromItem(Item, ItemWRG, ItemStockKeepingUnitWRG, ItemSkuBarcodeWRG, ItemUnitOfMeasureWRG);
+                    CreateItemWRGsFromItem(Item, TempItemWRG, TempItemStockKeepingUnitWRG, TempItemSkuBarcodeWRG, TempItemUnitOfMeasureWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until Item.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := ItemWRG.Count();
+        TotalRecords := TempItemWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
             IsSuccessful := ItemApiHandlerWRG.Send(
-                    ItemWRG,
-                    ItemAttributeWRG,
-                    ItemStyleAttributeWRG,
-                    ItemStockKeepingUnitWRG,
-                    ItemSkuBarcodeWRG,
-                    ItemCategoryWRG,
-                    ItemUnitOfMeasureWRG
+                    TempItemWRG,
+                    TempItemAttributeWRG,
+                    TempItemStyleAttributeWRG,
+                    TempItemStockKeepingUnitWRG,
+                    TempItemSkuBarcodeWRG,
+                    TempItemCategoryWRG,
+                    TempItemUnitOfMeasureWRG
                     );
 
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
@@ -920,7 +920,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportLocations(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        LocationWRG: Record "Location WRG";
+        TempLocationWRG: Record "Location WRG";
         Location: Record Location;
         LocationApiHandlerWRG: Codeunit "Location Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -932,7 +932,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Locations, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportLocations(IsHandled, FullLoad, LocationWRG);
+        OnBeforeExportLocations(IsHandled, FullLoad, TempLocationWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 Location.SetCurrentKey("BET F2W Sync with WAIR");
@@ -942,17 +942,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if Location.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(Location.Count(), ExportingLocationsLbl);
                 repeat
-                    CreateLocationWRGFromLocation(LocationWRG, Location);
+                    CreateLocationWRGFromLocation(TempLocationWRG, Location);
                     BETFNDialogMgt.UpdateDialog(0);
                 until Location.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := LocationWRG.Count();
+        TotalRecords := TempLocationWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := LocationApiHandlerWRG.Send(LocationWRG, FullLoad);
+            IsSuccessful := LocationApiHandlerWRG.Send(TempLocationWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -995,7 +995,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportStockTargets(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        StockTargetWRG: Record "Stock Target WRG";
+        TempStockTargetWRG: Record "Stock Target WRG";
         KeepInStockQty: Record "BET FN Keep In Stock Qties";
         StockTargetApiHandlerWRG: Codeunit "Stock Targets Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -1007,7 +1007,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::"Stock Targets", WAIRTransactionType::"Add Data");
 
-        OnBeforeExportStockTargets(IsHandled, FullLoad, StockTargetWRG);
+        OnBeforeExportStockTargets(IsHandled, FullLoad, TempStockTargetWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 KeepInStockQty.SetCurrentKey("BET F2W Sync with WAIR");
@@ -1017,17 +1017,17 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if KeepInStockQty.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(KeepInStockQty.Count(), ExportingKeepInStockLbl);
                 repeat
-                    CreateStockTargetWRGFromKeepInStockQty(StockTargetWRG, KeepInStockQty);
+                    CreateStockTargetWRGFromKeepInStockQty(TempStockTargetWRG, KeepInStockQty);
                     BETFNDialogMgt.UpdateDialog(0);
                 until KeepInStockQty.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := StockTargetWRG.Count();
+        TotalRecords := TempStockTargetWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := StockTargetApiHandlerWRG.Send(StockTargetWRG, FullLoad);
+            IsSuccessful := StockTargetApiHandlerWRG.Send(TempStockTargetWRG, FullLoad);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
@@ -1078,7 +1078,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportImages(FullLoad: Boolean; SendUrl: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        ImageWRG: Record "Image WRG";
+        TempImageWRG: Record "Image WRG";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         ImageApiHandlerWRG: Codeunit "Image Api Handler WRG";
         ImageUrlApiHandlerWRG: Codeunit "Image Url Api Handler WRG";
@@ -1091,7 +1091,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Images, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportImages(IsHandled, ImageWRG);
+        OnBeforeExportImages(IsHandled, TempImageWRG);
         if not IsHandled then begin
             FashionDocumentSetFilters(FullLoad, SendUrl, BETFNFashionDocument);
             OnExportImagesOnBeforeFindFashionDocuments(BETFNFashionDocument);
@@ -1099,20 +1099,20 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), ExportingImagesLbl);
                 repeat
-                    CreateImageWRGFromFashionDocument(ImageWRG, BETFNFashionDocument);
+                    CreateImageWRGFromFashionDocument(TempImageWRG, BETFNFashionDocument);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNFashionDocument.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := ImageWRG.Count();
+        TotalRecords := TempImageWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
             if not SendUrl then
-                IsSuccessful := ImageApiHandlerWRG.Send(ImageWRG)
+                IsSuccessful := ImageApiHandlerWRG.Send(TempImageWRG)
             else
-                IsSuccessful := ImageUrlApiHandlerWRG.Send(ImageWRG);
+                IsSuccessful := ImageUrlApiHandlerWRG.Send(TempImageWRG);
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 

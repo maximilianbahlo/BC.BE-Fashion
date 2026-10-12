@@ -31,10 +31,10 @@
     "continuousDelivery": false,
     "mainAppFolder": "BE-Fashion.app.source",
     "includeDependencies": [
-      "BE-terna_BE-terna Barcode Service_28.0.*.app",
-      "BE-terna_BE-terna Controladdins_28.0.*.app",
-      "BE-terna_BE-terna Shipping Labels_28.0.*.app",
-      "BE-terna_BE-terna Core_28.0.*.app"
+      "BE-terna_BE-terna Barcode Service_29.0.*.app",
+      "BE-terna_BE-terna Controladdins_29.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_29.0.*.app",
+      "BE-terna_BE-terna Core_29.0.*.app"
     ]
   },
   "bcpTestFolders": [],
@@ -42,6 +42,5 @@
     "BET FN",
     "BETFN"
   ],
-  "failOn": "warning",
-  "repoVersion": "28.5"
+  "failOn": "warning"
 }

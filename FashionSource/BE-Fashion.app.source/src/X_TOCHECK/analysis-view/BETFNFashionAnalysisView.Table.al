@@ -89,11 +89,13 @@ table 5079342 "BET FN Fashion Analysis View"
 
             trigger OnValidate()
             begin
+#pragma warning disable AL0603
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 1 Code", 13, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
                 ModifyDim2(FieldCaption("Dimension 1 Code"), "Dimension 1 Code", xRec."Dimension 1 Code");
                 Modify();
+#pragma warning restore AL0603
             end;
         }
         field(14; "Dimension 2 Code"; Code[20])
@@ -103,11 +105,13 @@ table 5079342 "BET FN Fashion Analysis View"
 
             trigger OnValidate()
             begin
+#pragma warning disable AL0603
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 2 Code", 14, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
                 ModifyDim2(FieldCaption("Dimension 2 Code"), "Dimension 2 Code", xRec."Dimension 2 Code");
                 Modify();
+#pragma warning restore AL0603
             end;
         }
         field(15; "Dimension 3 Code"; Code[20])
@@ -117,11 +121,13 @@ table 5079342 "BET FN Fashion Analysis View"
 
             trigger OnValidate()
             begin
+#pragma warning disable AL0603
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 3 Code", 15, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
                 ModifyDim2(FieldCaption("Dimension 3 Code"), "Dimension 3 Code", xRec."Dimension 3 Code");
                 Modify();
+#pragma warning restore AL0603
             end;
         }
         field(16; "Dimension 4 Code"; Code[20])
@@ -131,11 +137,13 @@ table 5079342 "BET FN Fashion Analysis View"
 
             trigger OnValidate()
             begin
+#pragma warning disable AL0603
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 4 Code", 16, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
                 ModifyDim2(FieldCaption("Dimension 4 Code"), "Dimension 4 Code", xRec."Dimension 4 Code");
                 Modify();
+#pragma warning restore AL0603
             end;
         }
         field(18; "Refresh When Unblocked"; Boolean)

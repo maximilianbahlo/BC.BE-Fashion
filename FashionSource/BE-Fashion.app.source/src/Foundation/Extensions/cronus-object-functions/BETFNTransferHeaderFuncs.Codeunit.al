@@ -62,7 +62,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if Location_LT."Require Pick" or Location_LT."Require Shipment" then begin
             // Analog zur Prüfung im "OnValidate" des Felds "Direct Shipment"
             InventorySetup_LT.Get();
-            if InventorySetup_LT."Direct Transfer Posting" <> InventorySetup_LT."Direct Transfer Posting"::"Direct Transfer" then
+            if InventorySetup_LT."Direct Transfer Posting Type" <> InventorySetup_LT."Direct Transfer Posting Type"::"Direct Transfer" then
                 exit;
         end;
 
@@ -70,7 +70,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if Location_LT."Require Put-away" or Location_LT."Require Receive" then begin
             // Analog zur Prüfung im "OnValidate" des Felds "Direct Shipment"
             InventorySetup_LT.Get();
-            if InventorySetup_LT."Direct Transfer Posting" <> InventorySetup_LT."Direct Transfer Posting"::"Direct Transfer" then
+            if InventorySetup_LT."Direct Transfer Posting Type" <> InventorySetup_LT."Direct Transfer Posting Type"::"Direct Transfer" then
                 exit;
         end;
 

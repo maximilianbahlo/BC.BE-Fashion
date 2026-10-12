@@ -361,7 +361,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
         InventorySetup.Get();
 
-        if InventorySetup."Direct Transfer Posting" = InventorySetup."Direct Transfer Posting"::"Receipt and Shipment" then begin
+        if InventorySetup."Direct Transfer Posting Type" = InventorySetup."Direct Transfer Posting Type"::"Shipment and Receipt" then begin
             TransferHeader.VerifyNoOutboundWhseHandlingOnLocation(TransferHeader."Transfer-from Code");
             //TransferHeader.VerifyNoInboundWhseHandlingOnLocation(TransferHeader."Transfer-to Code");
             exit(true);

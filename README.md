@@ -9,6 +9,10 @@
 ## Project Overview
 BE-terna Fashion provides Business Central solutions for the fashion industry. The primary language is AL.
 
+## AL-Go Versioning
+
+The repository uses AL-Go `versioningStrategy` `19` (`16+3`). This keeps Major and Minor consistent across projects using the repository setting; the Build component comes from each app's `app.json`, and Revision comes from the GitHub Actions run number.
+
 ## Repository at a Glance
 
 | Area | Purpose | Notes |

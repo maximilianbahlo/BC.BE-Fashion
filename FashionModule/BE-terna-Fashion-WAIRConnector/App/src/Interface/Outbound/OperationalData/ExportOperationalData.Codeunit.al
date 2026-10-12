@@ -42,8 +42,8 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     procedure ExportTransfers(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        TransferWRG: Record "Transfer WRG";
-        TransferLineWRG: Record "Transfer Line WRG";
+        TempTransferWRG: Record "Transfer WRG";
+        TempTransferLineWRG: Record "Transfer Line WRG";
         SalesHeader: Record "Sales Header";
         TransferApiHandlerWRG: Codeunit "Transfer Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -54,18 +54,18 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Operational Data", WAIRDataType::Transfers, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportTransfers(IsHandled, FullLoad, TransferWRG, TransferLineWRG);
+        OnBeforeExportTransfers(IsHandled, FullLoad, TempTransferWRG, TempTransferLineWRG);
         if not IsHandled then begin
-            CreateTransfersWRGFromTransferHeaders(TransferWRG, TransferLineWRG, BETFNDialogMgt);
-            CreateTransfersWRGFromSalesHeaderTransCust(TransferWRG, TransferLineWRG, SalesHeader, BETFNDialogMgt);
-            CreateTransfersWRGFromSalesHeaderShadowCust(TransferWRG, TransferLineWRG, SalesHeader, BETFNDialogMgt);
-            CreateTransfersWRGFromRestackingRequests(TransferWRG, TransferLineWRG, BETFNDialogMgt);
+            CreateTransfersWRGFromTransferHeaders(TempTransferWRG, TempTransferLineWRG, BETFNDialogMgt);
+            CreateTransfersWRGFromSalesHeaderTransCust(TempTransferWRG, TempTransferLineWRG, SalesHeader, BETFNDialogMgt);
+            CreateTransfersWRGFromSalesHeaderShadowCust(TempTransferWRG, TempTransferLineWRG, SalesHeader, BETFNDialogMgt);
+            CreateTransfersWRGFromRestackingRequests(TempTransferWRG, TempTransferLineWRG, BETFNDialogMgt);
         end;
 
-        TotalRecords := TransferWRG.Count();
+        TotalRecords := TempTransferWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := TransferApiHandlerWRG.Send(TransferWRG, TransferLineWRG, FullLoad);
+            IsSuccessful := TransferApiHandlerWRG.Send(TempTransferWRG, TempTransferLineWRG, FullLoad);
         WAIRManagement.FinishEventLog(WAIREventLog, IsSuccessful ? WAIRResult::Success : WAIRResult::Fail, TotalRecords);
         if not IsSuccessful then
             Message(FailedSendErr);
@@ -315,8 +315,8 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     procedure ExportPurchase(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        PurchaseOrderWRG: Record "Purchase Order WRG";
-        PurchaseOrderLineWRG: Record "Purchase Order Line WRG";
+        TempPurchaseOrderWRG: Record "Purchase Order WRG";
+        TempPurchaseOrderLineWRG: Record "Purchase Order Line WRG";
         PurchaseOrderApiHandlerWRG: Codeunit "Purchase Order Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsSuccessful: Boolean;
@@ -326,16 +326,16 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Operational Data", WAIRDataType::Purchases, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportPurchaseOrders(IsHandled, FullLoad, PurchaseOrderWRG, PurchaseOrderLineWRG);
+        OnBeforeExportPurchaseOrders(IsHandled, FullLoad, TempPurchaseOrderWRG, TempPurchaseOrderLineWRG);
         if not IsHandled then begin
-            CreatePurchaseOrderWRGFromPurchOrder(PurchaseOrderWRG, PurchaseOrderLineWRG, BETFNDialogMgt);
-            CreatePurchaseOrderWRGFromAdvice(PurchaseOrderWRG, PurchaseOrderLineWRG, BETFNDialogMgt);
+            CreatePurchaseOrderWRGFromPurchOrder(TempPurchaseOrderWRG, TempPurchaseOrderLineWRG, BETFNDialogMgt);
+            CreatePurchaseOrderWRGFromAdvice(TempPurchaseOrderWRG, TempPurchaseOrderLineWRG, BETFNDialogMgt);
         end;
 
-        TotalRecords := PurchaseOrderWRG.Count();
+        TotalRecords := TempPurchaseOrderWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := PurchaseOrderApiHandlerWRG.Send(PurchaseOrderWRG, PurchaseOrderLineWRG, FullLoad);
+            IsSuccessful := PurchaseOrderApiHandlerWRG.Send(TempPurchaseOrderWRG, TempPurchaseOrderLineWRG, FullLoad);
         WAIRManagement.FinishEventLog(WAIREventLog, IsSuccessful ? WAIRResult::Success : WAIRResult::Fail, TotalRecords);
         if not IsSuccessful then
             Message(FailedSendErr);
@@ -490,7 +490,7 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     procedure ExportStocks()
     var
         WAIREventLog: Record "WAIR Event Log";
-        StockWRG: Record "Stock WRG";
+        TempStockWRG: Record "Stock WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         StockApiHandlerWRG: Codeunit "Stock Api Handler WRG";
         ItemStockPrSKUandLoc: Query "Item Stock Pr SKU and Loc";
@@ -503,30 +503,30 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Operational Data", WAIRDataType::Stock, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportStocks(StockWRG, IsHandled);
+        OnBeforeExportStocks(TempStockWRG, IsHandled);
         if not IsHandled then begin
             StockDateTime := CurrentDateTime();
             ItemStockPrSKUandLoc.Open();
 
             BETFNDialogMgt.OpenQueryDialog(ExportStockLbl);
             while ItemStockPrSKUandLoc.Read() do begin
-                StockWRG.Init();
-                StockWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(ItemStockPrSKUandLoc.Location_Code));
-                StockWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(ItemStockPrSKUandLoc.Item_No_, ItemStockPrSKUandLoc.Variant_Code));
-                StockWRG.Validate("Stock DateTime", StockDateTime); //From WAIR: The stockDateTime field is only used to determine the datetime for the mutation we create on our end.
-                StockWRG.Validate(Quantity, ItemStockPrSKUandLoc.OnHandQuantity);
-                OnExportStocksOnBeforeInsertStockWRG(StockWRG, ItemStockPrSKUandLoc);
-                StockWRG.Insert(true);
+                TempStockWRG.Init();
+                TempStockWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(ItemStockPrSKUandLoc.Location_Code));
+                TempStockWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(ItemStockPrSKUandLoc.Item_No_, ItemStockPrSKUandLoc.Variant_Code));
+                TempStockWRG.Validate("Stock DateTime", StockDateTime); //From WAIR: The stockDateTime field is only used to determine the datetime for the mutation we create on our end.
+                TempStockWRG.Validate(Quantity, ItemStockPrSKUandLoc.OnHandQuantity);
+                OnExportStocksOnBeforeInsertStockWRG(TempStockWRG, ItemStockPrSKUandLoc);
+                TempStockWRG.Insert(true);
                 BETFNDialogMgt.UpdateQueryDialogAsDonut(100);
             end;
             ItemStockPrSKUandLoc.Close();
             BETFNDialogMgt.CloseDialog();
         end;
 
-        TotalRecords := StockWRG.Count();
+        TotalRecords := TempStockWRG.Count();
         IsSuccessful := TotalRecords = 0;
         if TotalRecords > 0 then
-            IsSuccessful := StockApiHandlerWRG.Send(StockWRG);
+            IsSuccessful := StockApiHandlerWRG.Send(TempStockWRG);
         WAIRManagement.FinishEventLog(WAIREventLog, IsSuccessful ? WAIRResult::Success : WAIRResult::Fail, TotalRecords);
         if not IsSuccessful then
             Message(FailedSendErr);

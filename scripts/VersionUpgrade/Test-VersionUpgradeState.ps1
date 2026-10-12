@@ -1,6 +1,9 @@
 <#
 .SYNOPSIS
     Validates the local state after a BC.BE-Fashion version upgrade.
+.DESCRIPTION
+    Validates repository and effective project repoVersion settings, including
+    project settings that inherit the repository version.
 #>
 [CmdletBinding()]
 param(

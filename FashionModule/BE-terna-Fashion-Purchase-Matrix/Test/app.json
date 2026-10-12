@@ -2,7 +2,7 @@
   "id": "74a6d9ad-4170-42b0-830a-98c1e60b8e3b",
   "name": "BE-terna Fashion Purchase Matrix Test",
   "publisher": "BE-terna",
-  "version": "28.5.0.0",
+  "version": "29.0.0.0",
   "brief": "BE-terna Fashion Purchase Matrix",
   "description": "This extension provides Purchase Matrix functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
   "privacyStatement": "https://www.be-terna.com/legal",
@@ -17,25 +17,25 @@
       "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
       "publisher": "Microsoft",
       "name": "Library Variable Storage",
-      "version": "28.0.0.0"
+      "version": "29.0.0.0"
     },
     {
       "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
       "publisher": "Microsoft",
       "name": "Tests-TestLibraries",
-      "version": "28.0.0.0"
+      "version": "29.0.0.0"
     },
     {
       "id": "fa1f460a-452f-4338-a340-a229f90c2a19",
       "name": "BE-terna Fashion Purchase Matrix",
       "publisher": "BE-terna",
-      "version": "28.5.0.0"
+      "version": "29.0.0.0"
     }
   ],
   "screenshots": [],
-  "platform": "28.0.0.0",
-  "application": "28.5.0.0",
-  "runtime": "17.1",
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "runtime": "18.0",
   "supportedLocales": [
     "en-US",
     "de-DE"
