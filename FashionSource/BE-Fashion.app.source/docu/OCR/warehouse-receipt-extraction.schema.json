@@ -6,7 +6,7 @@
         "schemaVersion": {
             "type": "string",
             "enum": [
-                "1.3"
+                "1.4"
             ]
         },
         "documents": {
@@ -31,12 +31,6 @@
                             "null"
                         ]
                     },
-                    "documentDate": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
                     "expectedReceiptDate": {
                         "type": [
                             "string",
@@ -44,12 +38,6 @@
                         ]
                     },
                     "vendorNumber": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "vendorName": {
                         "type": [
                             "string",
                             "null"
@@ -102,9 +90,6 @@
                                         "null"
                                     ]
                                 },
-                                "description": {
-                                    "type": "string"
-                                },
                                 "sizeRun": {
                                     "type": [
                                         "string",
@@ -117,19 +102,7 @@
                                         "null"
                                     ]
                                 },
-                                "color": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
                                 "colorCode": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "colorDescription": {
                                     "type": [
                                         "string",
                                         "null"
@@ -144,12 +117,6 @@
                                 "quantity": {
                                     "type": "number"
                                 },
-                                "unit": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
                                 "sourcePage": {
                                     "type": [
                                         "integer",
@@ -161,15 +128,11 @@
                                 "sourcePosition",
                                 "purchaseOrderNumber",
                                 "itemNumber",
-                                "description",
                                 "sizeRun",
                                 "size",
-                                "color",
                                 "colorCode",
-                                "colorDescription",
                                 "gtin",
                                 "quantity",
-                                "unit",
                                 "sourcePage"
                             ],
                             "additionalProperties": false
@@ -185,10 +148,8 @@
                 "required": [
                     "documentType",
                     "documentNumber",
-                    "documentDate",
                     "expectedReceiptDate",
                     "vendorNumber",
-                    "vendorName",
                     "vendorShipmentNumber",
                     "vendorInvoiceNumber",
                     "printedTotalQuantity",

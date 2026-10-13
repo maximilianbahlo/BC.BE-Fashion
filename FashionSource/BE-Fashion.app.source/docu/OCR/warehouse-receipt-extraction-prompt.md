@@ -17,9 +17,9 @@ Rules:
 9. A value visually aligned with `Kred.-Liefernummer` is `vendorShipmentNumber` even when extracted text places it near `Lieferscheinnummer`. If `Lieferscheinnummer` itself is blank, `documentNumber` is `null`.
 10. Every returned item line must have a numeric quantity. Read it only from the quantity cell visually aligned with that same item row, never from PDF text order, and interpret German decimal commas correctly. When a table shows both ordered and delivered quantities, use the delivered quantity. Use `0` only when the visual quantity cell for that row is clearly present and blank; add a warning when the cell or alignment is unreadable or ambiguous.
 11. Extract `printedTotalQuantity` only from an explicitly printed, labelled total of the whole document or consignment such as `Gesamtmenge`, `Total quantity`, `Consignment total`, or `Total ... pieces/pcs`. Never use page subtotals, page reconciliations, carry-forward totals (`Übertrag`), per-order subtotals, or ordered quantities, and never calculate it from the extracted lines; return `null` when no such total is printed on the page or its meaning is ambiguous.
-12. For each line, extract explicitly printed `itemNumber`, `sizeRun`, `size`, `colorCode`, `colorDescription`, and `gtin` separately. Return `null` for values that are not printed. A column headed `GG`, `Größengang`, `Größenleiste`, or `Size run` is the size run; whenever such a column exists, return its row value (e.g. `DG`) as `sizeRun` for every line.
+12. For each line, extract explicitly printed `itemNumber`, `sizeRun`, `size`, `colorCode`, and `gtin` separately. Return `null` for values that are not printed. A column headed `GG`, `Größengang`, `Größenleiste`, or `Size run` is the size run; whenever such a column exists, return its row value (e.g. `DG`) as `sizeRun` for every line.
 12a. An identifier can wrap inside its table cell onto the next text line (e.g. item number `FN500000` followed by `2` in the same cell or directly below it in the same column with no other values in that row). Join such fragments without spaces (`FN5000002`) and never return a truncated identifier.
-13. Keep descriptions, sizes, colors, and units as printed. Do not map them to Business Central master data. Do not translate colour descriptions or combine the colour code with `colorDescription`. When no separate colour column exists but the description contains a clearly delimited colour segment such as `Sapporo skirt / 001 White`, return `colorCode` `001`, `colorDescription` `White`, and `color` `001 White`. Never derive a colour code from a colour name alone.
+13. Keep sizes as printed. Do not map them to Business Central master data. When no separate colour column exists but the description contains a clearly delimited colour segment such as `Sapporo skirt / 001 White`, return `colorCode` `001`. Never derive a colour code from a colour name alone.
 14. Map `Kred.-Rechnungsnummer` or `Supplier invoice no.` to `vendorInvoiceNumber`. Never substitute the delivery-note number or supplier delivery number.
 15. Do not infer an item number or a Business Central purchase line number.
 16. Associate each line with its explicitly printed purchase order number. Return `null` when no line-level or unambiguous section-level association exists.
@@ -35,7 +35,7 @@ The runtime supplies, per page, the page's text lines as `content` and its detec
 The consumer must validate the result against Business Central. The model result is not permission to modify or post records.
 
 - Verify that every purchase order exists and belongs to the extracted vendor.
-- Match lines against open purchase lines using purchase order number plus available description, size, color, quantity, and unit.
+- Match lines against warehouse receipt lines using purchase order number, item number, colour code, size, and size run (or a unique GTIN).
 - Do not accept a match solely from semantic similarity when multiple purchase lines remain possible.
 - Present missing, duplicate, or conflicting matches for user review.
 - When an explicitly printed total differs from the extracted line sum, require user confirmation before applying the line quantities. The delivery-note line quantities remain independent of purchase-order quantities.
@@ -45,95 +45,23 @@ The consumer must validate the result against Business Central. The model result
 
 ```json
 {
-  "schemaVersion": "1.3",
+  "schemaVersion": "1.4",
   "documents": [
     {
       "documentType": "delivery_note",
       "documentNumber": "EL-0001",
-      "documentDate": "2026-10-12",
       "expectedReceiptDate": null,
       "vendorNumber": "70004",
-      "vendorName": "Fashion Europe International",
       "vendorShipmentNumber": "KL-2026-0001",
       "vendorInvoiceNumber": "KR-2026-0001",
       "printedTotalQuantity": 155,
       "purchaseOrderNumbers": ["106030", "106037"],
       "lines": [
-        {
-          "sourcePosition": "1",
-          "purchaseOrderNumber": "106030",
-          "itemNumber": "FN5000001",
-          "description": "Hose Slim",
-          "sizeRun": "DG",
-          "size": "28",
-          "color": "Rot",
-          "colorCode": "001",
-          "colorDescription": "Rot",
-          "gtin": null,
-          "quantity": 50,
-          "unit": "Stk",
-          "sourcePage": 1
-        },
-        {
-          "sourcePosition": "2",
-          "purchaseOrderNumber": "106030",
-          "itemNumber": "FN5000001",
-          "description": "Hose Slim",
-          "sizeRun": "DG",
-          "size": "29",
-          "color": "Rot",
-          "colorCode": "001",
-          "colorDescription": "Rot",
-          "gtin": null,
-          "quantity": 40,
-          "unit": "Stk",
-          "sourcePage": 1
-        },
-        {
-          "sourcePosition": "3",
-          "purchaseOrderNumber": "106030",
-          "itemNumber": "FN5000004",
-          "description": "Rock Sapporo",
-          "sizeRun": "DG",
-          "size": "42",
-          "color": "Pink",
-          "colorCode": "002",
-          "colorDescription": "Pink",
-          "gtin": null,
-          "quantity": 30,
-          "unit": "Stk",
-          "sourcePage": 1
-        },
-        {
-          "sourcePosition": "4",
-          "purchaseOrderNumber": "106037",
-          "itemNumber": "FN5000002",
-          "description": "Hose PERFECT SLIM",
-          "sizeRun": "DG",
-          "size": "34",
-          "color": "Rot",
-          "colorCode": "001",
-          "colorDescription": "Rot",
-          "gtin": null,
-          "quantity": 20,
-          "unit": "Stk",
-          "sourcePage": 1
-        },
-        {
-          "sourcePosition": "5",
-          "purchaseOrderNumber": "106037",
-          "itemNumber": "FN5000002",
-          "description": "Hose PERFECT SLIM",
-          "sizeRun": "DG",
-          "size": "36",
-          "color": "Rot",
-          "colorCode": "001",
-          "colorDescription": "Rot",
-          "gtin": null,
-          "quantity": 15,
-          "unit": "Stk",
-          "sourcePage": 1
-        }
+        { "sourcePosition": "1", "purchaseOrderNumber": "106030", "itemNumber": "FN5000001", "sizeRun": "DG", "size": "28", "colorCode": "001", "gtin": null, "quantity": 50, "sourcePage": 1 },
+        { "sourcePosition": "2", "purchaseOrderNumber": "106030", "itemNumber": "FN5000001", "sizeRun": "DG", "size": "29", "colorCode": "001", "gtin": null, "quantity": 40, "sourcePage": 1 },
+        { "sourcePosition": "3", "purchaseOrderNumber": "106030", "itemNumber": "FN5000004", "sizeRun": "DG", "size": "42", "colorCode": "002", "gtin": null, "quantity": 30, "sourcePage": 1 },
+        { "sourcePosition": "4", "purchaseOrderNumber": "106037", "itemNumber": "FN5000002", "sizeRun": "DG", "size": "34", "colorCode": "001", "gtin": null, "quantity": 20, "sourcePage": 1 },
+        { "sourcePosition": "5", "purchaseOrderNumber": "106037", "itemNumber": "FN5000002", "sizeRun": "DG", "size": "36", "colorCode": "001", "gtin": null, "quantity": 15, "sourcePage": 1 }
       ],
       "warnings": []
     }

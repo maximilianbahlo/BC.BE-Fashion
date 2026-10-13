@@ -11,6 +11,8 @@ Warehouse Receipt OCR extracts data from PDF and image attachments on a warehous
 | `BET FN Warehouse Receipt OCR` (5581075) | Entry point `SendToOCR`: reads attachments, calls the client per attachment, passes all extracted documents to the apply codeunit, downloads the diagnostic JSON. |
 | `BET FN Whse. Rcpt. OCR Client` (5581067) | `ExtractDocument`: validates setup, runs Document Intelligence `prebuilt-layout` once per attachment, then calls the Foundry Responses API once per page and returns one extraction result per page. |
 | `BET FN Whse. Rcpt. OCR Prompt` (5581068) | `BuildRequest`: extraction prompt, page evidence, and strict JSON schema. |
+| `BET FN Whse. Rcpt. OCR Page` (5581070) | Background session per page: sends the prepared request and stores response, error, and duration in the buffer. |
+| `BET FN Whse. Rcpt. OCR Buffer` (table 5581079) | Exchanges page requests and responses between the OCR session and the page sessions; rows are deleted after each attachment. |
 | `BET FN Whse. Rcpt. OCR Apply` (5581069) | `Apply`: header values, purchase-order validation, source documents, line matching, printed-total check, over-receipt limit, quantities to receive. |
 | `BET FN Whse. Rcpt. OCR Setup` (table/page) | Endpoints, model deployment, and isolated API key. |
 
@@ -18,7 +20,7 @@ Warehouse Receipt OCR extracts data from PDF and image attachments on a warehous
 
 1. Find PDF, PNG, JPG, and JPEG attachments for the warehouse receipt.
 2. Analyze every attachment once through Azure Document Intelligence `prebuilt-layout`.
-3. For every page, send only that page's text lines and compact tables (row, column, kind, content) to the Foundry Responses API. A single call for a long document stopped returning lines after the first table (20 of 189 lines on a 10-page delivery advice); per-page calls keep each output small.
+3. For every page, send only that page's text lines and compact tables (row, column, kind, content) to the Foundry Responses API. A single call for a long document stopped returning lines after the first table (20 of 189 lines on a 10-page delivery advice); per-page calls keep each output small. The page requests run in parallel background sessions (max. 5 at a time, 5-minute limit) and exchange data through `BET FN Whse. Rcpt. OCR Buffer`. The buffer is committed before the sessions start; no other data has been written at that point. Sequential calls took ~9 s per page (~90 s for 10 pages).
 4. Parse the strict extraction JSON of every page and retain the attachment filename with its page results.
 5. Combine scalar header values across all extracted documents and pages. Reject conflicting non-empty values.
 6. Collect unique purchase order numbers without truncating identifiers.
@@ -31,7 +33,7 @@ Warehouse Receipt OCR extracts data from PDF and image attachments on a warehous
 13. Collect all lines above the configured over-receipt maximum and ask once for all of them.
 14. Set `Qty. to Receive` on every receipt line (0 for lines not on the delivery note).
 15. Write available values to `Vendor Shipment No.`, `BET FN Vendor Invoice No`, and `BET FN Expected Receipt Date`; leave existing fields unchanged when OCR returned `null`. This runs last because advice processing may copy its own vendor shipment number to the receipt.
-16. Download the combined extraction JSON for diagnostics.
+16. Download the combined extraction JSON for diagnostics, including `durations.layout`, `durations.pages[]` per attachment, and `applyDuration` (includes time spent in confirmation dialogs).
 
 If the user rejects the first confirmation, nothing is applied. The diagnostic JSON is still downloaded.
 
@@ -40,7 +42,8 @@ If the user rejects the first confirmation, nothing is applied. The diagnostic J
 | Codeunit | Method | Responsibility |
 | --- | --- | --- |
 | OCR | `SendToOCR` | Coordinates extraction, apply, and diagnostic download. |
-| Client | `ExtractDocument`, `ExtractPage` | One layout analysis per attachment, one Foundry call per page. |
+| Client | `ExtractDocument`, `BuildPageRequest`, `ExtractPagesInParallel` | One layout analysis per attachment, one model call per page in parallel background sessions. |
+| Client | `SendExtractionRequest` | Sends one prepared page request; called by `BET FN Whse. Rcpt. OCR Page`. |
 | Client | `AnalyzeLayout`, `BuildPageEvidence`, `CompactTable` | Document Intelligence `prebuilt-layout` with bounded polling (max. 30 s); page text lines plus compact tables of that page. |
 | Client | `Send`, `GetOutputText` | Generic HTTP call with API key header; reads the Responses API output text. |
 | Prompt | `BuildRequest`, `GetExtractionPrompt`, `BuildExtractionSchema` | Request body, extraction rules, strict output contract. |
@@ -77,7 +80,7 @@ If the user rejects the first confirmation, nothing is applied. The diagnostic J
 | `expectedReceiptDate` | `BET FN Expected Receipt Date` | Applied when available |
 | `printedTotalQuantity` | None | Validated against the extracted line sum when available |
 | `documentNumber` | None | Groups pages for the printed-total check; diagnostic otherwise |
-| `vendorNumber`, `vendorName` | None | Diagnostic only |
+| `vendorNumber` | None | Diagnostic only |
 
 The extracted vendor number is not validated separately. Each extracted purchase order is already validated against an open warehouse request for the warehouse receipt vendor, location, and currency. This existing validation is the authoritative vendor check and prevents orders from another vendor from being retrieved. OCR vendor fields remain diagnostic and must not block an otherwise valid purchase-order result.
 
