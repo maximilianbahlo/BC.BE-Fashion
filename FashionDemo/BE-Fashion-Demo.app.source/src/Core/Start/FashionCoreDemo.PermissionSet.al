@@ -21,6 +21,7 @@ permissionset 5594409 "Fashion Core Demo"
         codeunit "Create Return Reason" = X,
         codeunit "Create Sales Pn/Purch" = X,
         codeunit "Create Shipment Method" = X,
+        codeunit "Create Shipping Agent" = X,
         codeunit "Create Shipping Cost" = X,
         codeunit "Create Shipping Unit" = X,
         codeunit "Fashion Dimension" = X,

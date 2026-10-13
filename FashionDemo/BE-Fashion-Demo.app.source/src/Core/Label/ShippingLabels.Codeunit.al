@@ -26,7 +26,26 @@ codeunit 5241182 "Shipping Labels"
         Parcel2Lbl: Label 'Parcel 2', MaxLength = 30;
 
         // Shipping Carriers
+        DHLTok: Label 'DHL', Locked = true, MaxLength = 10;
         UPSTok: Label 'UPS', Locked = true, MaxLength = 10;
+        StandardShippingAgentServiceCodeTok: Label 'STANDARD', Locked = true, MaxLength = 10;
+        StandardShippingAgentServiceDescriptionLbl: Label 'Standard', MaxLength = 100;
+
+        // Shipment Methods
+        CostAndFreightShipmentMethodCodeTok: Label 'CFR', Locked = true, MaxLength = 10;
+        CostAndFreightShipmentMethodDescriptionLbl: Label 'Cost and Freight', MaxLength = 100;
+        PickupShipmentMethodCodeTok: Label 'ABHOLUNG', Locked = true, MaxLength = 10; //TODO Englisch
+        FreeCarrierShipmentMethodCodeTok: Label 'FCA', Locked = true, MaxLength = 10;
+        WarehouseShipmentMethodCodeTok: Label 'EXW', Locked = true, MaxLength = 10;
+        WarehouseShipmentMethodDescriptionLbl: Label 'Ex Works', MaxLength = 100;
+        DeliveryShipmentMethodCodeTok: Label 'LIEFERUNG', Locked = true, MaxLength = 10;
+        DeliveryShipmentMethodDescriptionLbl: Label 'Delivery', MaxLength = 100;
+        DeliveredDutyPaidShipmentMethodCodeTok: Label 'DDP', Locked = true, MaxLength = 10;
+        DeliveredDutyPaidShipmentMethodDescriptionLbl: Label 'Delivered Duty Paid', MaxLength = 100;
+        FreeOnBoardShipmentMethodCodeTok: Label 'FOB', Locked = true, MaxLength = 10;
+        FreeOnBoardShipmentMethodDescriptionLbl: Label 'Free On Board', MaxLength = 100;
+        CostInsuranceFreightShipmentMethodCodeTok: Label 'CIF', Locked = true, MaxLength = 10;
+        CostInsuranceFreightShipmentMethodDescriptionLbl: Label 'Cost Insurance and Freight', MaxLength = 100;
 
 
     // Shipping Unit Codes
@@ -112,8 +131,94 @@ codeunit 5241182 "Shipping Labels"
     end;
 
     // Shipping Carriers
+    procedure GetDHLTok(): Code[10]
+    begin
+        exit(DHLTok);
+    end;
+
     procedure GetUPSTok(): Code[10]
     begin
         exit(UPSTok);
+    end;
+
+    procedure GetStandardShippingAgentServiceCodeTok(): Code[10]
+    begin
+        exit(StandardShippingAgentServiceCodeTok);
+    end;
+
+    procedure GetStandardShippingAgentServiceDescriptionLbl(): Text[100]
+    begin
+        exit(StandardShippingAgentServiceDescriptionLbl);
+    end;
+
+    // Shipment Methods
+    procedure GetCostAndFreightShipmentMethodCode(): Code[10]
+    begin
+        exit(CostAndFreightShipmentMethodCodeTok);
+    end;
+
+    procedure GetCostAndFreightShipmentMethodDescription(): Text[100]
+    begin
+        exit(CostAndFreightShipmentMethodDescriptionLbl);
+    end;
+
+    procedure GetPickupShipmentMethodCode(): Code[10]
+    begin
+        exit(PickupShipmentMethodCodeTok);
+    end;
+
+    procedure GetFreeCarrierShipmentMethodCode(): Code[10]
+    begin
+        exit(FreeCarrierShipmentMethodCodeTok);
+    end;
+
+    procedure GetWarehouseShipmentMethodCode(): Code[10]
+    begin
+        exit(WarehouseShipmentMethodCodeTok);
+    end;
+
+    procedure GetWarehouseShipmentMethodDescription(): Text[100]
+    begin
+        exit(WarehouseShipmentMethodDescriptionLbl);
+    end;
+
+    procedure GetDeliveryShipmentMethodCode(): Code[10]
+    begin
+        exit(DeliveryShipmentMethodCodeTok);
+    end;
+
+    procedure GetDeliveryShipmentMethodDescription(): Text[100]
+    begin
+        exit(DeliveryShipmentMethodDescriptionLbl);
+    end;
+
+    procedure GetDeliveredDutyPaidShipmentMethodCode(): Code[10]
+    begin
+        exit(DeliveredDutyPaidShipmentMethodCodeTok);
+    end;
+
+    procedure GetDeliveredDutyPaidShipmentMethodDescription(): Text[100]
+    begin
+        exit(DeliveredDutyPaidShipmentMethodDescriptionLbl);
+    end;
+
+    procedure GetFreeOnBoardShipmentMethodCode(): Code[10]
+    begin
+        exit(FreeOnBoardShipmentMethodCodeTok);
+    end;
+
+    procedure GetFreeOnBoardShipmentMethodDescription(): Text[100]
+    begin
+        exit(FreeOnBoardShipmentMethodDescriptionLbl);
+    end;
+
+    procedure GetCostInsuranceFreightShipmentMethodCode(): Code[10]
+    begin
+        exit(CostInsuranceFreightShipmentMethodCodeTok);
+    end;
+
+    procedure GetCostInsuranceFreightShipmentMethodDescription(): Text[100]
+    begin
+        exit(CostInsuranceFreightShipmentMethodDescriptionLbl);
     end;
 }

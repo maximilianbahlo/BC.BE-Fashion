@@ -130,6 +130,18 @@ codeunit 5241273 "Create GTIN"
             until Item.Next() = 0;
     end;
 
+    procedure CreateGTINsForItem(ItemNo: Code[20])
+    var
+        Item: Record Item;
+        ReferenceType: Enum "Item Reference Type";
+    begin
+        if not Item.Get(ItemNo) then
+            exit;
+
+        ReferenceType := ReferenceType::"BET FN GTIN";
+        EnsureGTINsForItem(Item, ReferenceType);
+    end;
+
     local procedure EnsureGTINsForItem(Item: Record Item; ReferenceType: Enum "Item Reference Type")
     var
         ItemVariant: Record "Item Variant";

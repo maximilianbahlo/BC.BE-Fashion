@@ -11,9 +11,9 @@ codeunit 5241191 "Create Over Receipt"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Order Type" = R,
+        tabledata "BET FN Order Type" = r,
         tabledata Item = rm,
-        tabledata "Item Variant" = R,
+        tabledata "Item Variant" = r,
         tabledata "Over-Receipt Code" = ri,
         tabledata "Purchase Header" = rim,
         tabledata "Purchase Line" = rim,

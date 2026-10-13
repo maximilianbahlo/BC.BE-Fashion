@@ -1081,6 +1081,12 @@ codeunit 5594424 "Create Item Variant"
         CreateItemBlouseThreadsVariant4();
         CreateItemBlouseThreadsVariant5();
         CreateItemBlouseThreadsVariant6();
+        CreateItemTshirtBasicRaimentVariant1();
+        CreateItemTshirtBasicRaimentVariant2();
+        CreateItemTshirtBasicRaimentVariant3();
+        CreateItemVestKopenhagenCrestVariant1();
+        CreateItemVestKopenhagenCrestVariant11();
+        CreateItemVestKopenhagenCrestVariant12();
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
@@ -1287,10 +1293,7 @@ codeunit 5594424 "Create Item Variant"
         CreateItemSweatshirtVortexVariant4();
         CreateItemSweatshirtVortexVariant5();
         CreateItemSweatshirtVortexVariant6();
-        CreateItemTshirtBasicRaimentVariant1();
         CreateItemTshirtBasicRaimentVariant10();
-        CreateItemTshirtBasicRaimentVariant2();
-        CreateItemTshirtBasicRaimentVariant3();
         CreateItemTshirtBasicRaimentVariant4();
         CreateItemTshirtBasicRaimentVariant5();
         CreateItemTshirtBasicRaimentVariant6();
@@ -1311,10 +1314,7 @@ codeunit 5594424 "Create Item Variant"
         CreateItemVestRadiantVariant22();
         CreateItemVestRadiantVariant23();
         CreateItemVestRadiantVariant24();
-        CreateItemVestKopenhagenCrestVariant1();
         CreateItemVestKopenhagenCrestVariant10();
-        CreateItemVestKopenhagenCrestVariant11();
-        CreateItemVestKopenhagenCrestVariant12();
         CreateItemVestKopenhagenCrestVariant2();
         CreateItemVestKopenhagenCrestVariant3();
         CreateItemVestKopenhagenCrestVariant4();
@@ -17134,7 +17134,7 @@ codeunit 5594424 "Create Item Variant"
     // Item: 70087
     // Item: 70088
     // Item: 700891
-    local procedure CreateItemVariant(var ItemVariant: Record "Item Variant"; Code: Code[10]; ItemNo: Code[20]; SizeRun: Code[10]; Size: Code[10]; SequenceSize: Integer; Colour: Code[35]; StatisticColorCode: Code[10]; Sequence: Integer)
+    internal procedure CreateItemVariant(var ItemVariant: Record "Item Variant"; Code: Code[10]; ItemNo: Code[20]; SizeRun: Code[10]; Size: Code[10]; SequenceSize: Integer; Colour: Code[35]; StatisticColorCode: Code[10]; Sequence: Integer)
     begin
         if ItemGlobal."No." <> ItemNo then
             if not ItemGlobal.Get(ItemNo) then

@@ -11,13 +11,13 @@ codeunit 5241197 "Company Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = RM,
+        tabledata "BET FN Fashion Setup" = rm,
         tabledata "BET FN Season" = r,
-        tabledata "Company Information" = RM,
+        tabledata "Company Information" = rm,
         tabledata "Purchases & Payables Setup" = rm,
         tabledata "Sales & Receivables Setup" = rm,
         tabledata System.Environment.Configuration."Feature Data Update Status" = r,
-        tabledata System.Environment.Configuration."Feature Key" = RM,
+        tabledata System.Environment.Configuration."Feature Key" = rm,
         tabledata "User Setup" = ri;
 
     var

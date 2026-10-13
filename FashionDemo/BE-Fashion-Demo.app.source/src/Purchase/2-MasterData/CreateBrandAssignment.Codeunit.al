@@ -7,7 +7,7 @@ codeunit 5399175 "Create Brand Assignment"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Brands Assigned" = RI;
+        tabledata "BET FN Brands Assigned" = ri;
 
     var
         BrandModule: Codeunit "Create Brand";

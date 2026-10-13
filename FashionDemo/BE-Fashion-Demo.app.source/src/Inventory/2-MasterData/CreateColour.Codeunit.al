@@ -6,8 +6,8 @@ codeunit 5241262 "Create Colour"
     Access = Internal;
     Permissions =
         tabledata "BET FN Colour" = ri,
-        tabledata "BET FN Colours Assigned" = RI,
-        tabledata "BET FN Statistic Colour" = RI;
+        tabledata "BET FN Colours Assigned" = ri,
+        tabledata "BET FN Statistic Colour" = ri;
 
     var
         BETFNColourGlobal: Record "BET FN Colour";
@@ -2746,11 +2746,23 @@ codeunit 5241262 "Create Colour"
         ColourList: List of [Code[35]];
     begin
         Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemOuterFabricD51963Crest(), CreateColourWhite());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemOuterFabricD51963Crest(), CreateColourRed());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemOuterFabricD51963Crest(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemOuterFabricD51963Crest(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemOuterFabricD51963Crest(), CreateColourBlack());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
@@ -2770,6 +2782,14 @@ codeunit 5241262 "Create Colour"
 
         Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn30Crest(), CreateColourRed());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn30Crest(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn30Crest(), CreateColourBlue());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Clear(BETFNColoursAssignedGlobal);
@@ -2800,6 +2820,14 @@ codeunit 5241262 "Create Colour"
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn50Crest(), CreateColourRed());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn50Crest(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn50Crest(), CreateColourBlack());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
@@ -2827,6 +2855,10 @@ codeunit 5241262 "Create Colour"
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn75Crest(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemPremiumYarn75Crest(), CreateColourBlack());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
@@ -2838,11 +2870,23 @@ codeunit 5241262 "Create Colour"
         ColourList: List of [Code[35]];
     begin
         Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperBandElastic(), CreateColourWhite());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperBandElastic(), CreateColourRed());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperBandElastic(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperBandElastic(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperBandElastic(), CreateColourBlack());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Clear(BETFNColoursAssignedGlobal);
@@ -2860,6 +2904,22 @@ codeunit 5241262 "Create Colour"
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSizelabelDetail(), CreateColourWhite());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSizelabelDetail(), CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSizelabelDetail(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSizelabelDetail(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSizelabelDetail(), CreateColourRed());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
@@ -2869,6 +2929,22 @@ codeunit 5241262 "Create Colour"
     begin
         Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemCareLabel(), CreateColourWhite());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemCareLabel(), CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemCareLabel(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemCareLabel(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemCareLabel(), CreateColourRed());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
@@ -2882,6 +2958,22 @@ codeunit 5241262 "Create Colour"
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemHangtag(), CreateColourWhite());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemHangtag(), CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemHangtag(), CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemHangtag(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemHangtag(), CreateColourRed());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
@@ -2890,6 +2982,10 @@ codeunit 5241262 "Create Colour"
         ColourList: List of [Code[35]];
     begin
         Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperCrest(), CreateColourWhite());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperCrest(), CreateColourRed());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
@@ -2897,6 +2993,62 @@ codeunit 5241262 "Create Colour"
         CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperCrest(), CreateColourGray());
         ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
 
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperCrest(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemZipperCrest(), CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoOuterFabric67130Cerulean() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemOuterFabric67130Cerulean(), ColourList);
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoIronOnFleeceG813() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemIronOnFleeceG813(), ColourList);
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoNetLiningForBags() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemNetLiningForBags(), ColourList);
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoKragenfleece() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemKragenfleece(), ColourList);
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoMetalButton() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemMetalButton(), ColourList);
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoZipperCenterConicGrip() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemZipperCenterConicGrip(), ColourList);
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
@@ -3172,6 +3324,29 @@ codeunit 5241262 "Create Colour"
         BETFNColoursAssigned.Validate("Item No.", ItemNo);
         BETFNColoursAssigned.Validate("Colour Code", ColourCode);
         BETFNColoursAssigned.Insert(true);
+    end;
+
+    local procedure CreateIngredientVariantColoursAssigned(ItemNo: Code[20]; var ColourList: List of [Code[35]])
+    begin
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemNo, CreateColourWhite());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemNo, CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemNo, CreateColourGray());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemNo, CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemNo, CreateColourRed());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
     end;
 
     procedure CreateStatisticColours(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])

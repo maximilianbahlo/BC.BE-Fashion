@@ -56,8 +56,10 @@ codeunit 5241230 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Modul
         CreateItemTracking: Codeunit "Create Item Tracking";
         CreateItemCategory: Codeunit "Create Item Category";
         CreateItemCategorySizeRun: Codeunit "Create Item Category Size Run";
+        CreateIngredientVariant: Codeunit "Create Ingredient Variant";
         CreateItemVariant: Codeunit "Create Item Variant";
         CreateLocation: Codeunit "Create Fashion Location";
+        CreateIngredientGTIN: Codeunit "Create Ingredient GTIN";
         CreateGTIN: Codeunit "Create GTIN";
         CreateLot: Codeunit "Create Fashion Demo Lot";
         CreateLotAssigned: Codeunit "Create Lot Assigned";
@@ -86,8 +88,10 @@ codeunit 5241230 "BE-Fashion Inventory Impl" implements "Contoso Demo Data Modul
         CreateFashionItem.Run();
         CreateSeasonColour.Run();
         CreateItemVariant.Run();
+        CreateIngredientVariant.Run();
         CreateLocation.Run();
         CreateGTIN.Run();
+        CreateIngredientGTIN.Run();
         CreateLot.Run();
         CreateLotAssigned.Run();
         CreateAvailabilityEntries.Run();

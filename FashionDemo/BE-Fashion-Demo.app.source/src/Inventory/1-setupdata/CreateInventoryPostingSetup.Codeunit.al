@@ -7,8 +7,8 @@ codeunit 5241221 "Create Inventory Posting Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "Inventory Posting Group" = Ri,
-        tabledata "Inventory Posting Setup" = RI;
+        tabledata "Inventory Posting Group" = ri,
+        tabledata "Inventory Posting Setup" = ri;
 
     var
         LocLbl: Codeunit "Inventory General Label Mgmt";
@@ -83,6 +83,7 @@ codeunit 5241221 "Create Inventory Posting Setup"
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc01ATok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc03Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc03ATok());
+        CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc99Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc101Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc102Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc103Tok());

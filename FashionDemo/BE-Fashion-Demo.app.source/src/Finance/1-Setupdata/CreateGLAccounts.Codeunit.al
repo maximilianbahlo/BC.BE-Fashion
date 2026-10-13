@@ -9,7 +9,7 @@ codeunit 5241216 "Create GL Accounts"
 {
     Access = Internal;
     Permissions =
-        tabledata "G/L Account" = RI,
+        tabledata "G/L Account" = ri,
         tabledata "Gen. Product Posting Group" = ri,
         tabledata "VAT Business Posting Group" = ri;
 

@@ -7,8 +7,8 @@ codeunit 5241276 "Create Transfer Route"
 {
     Access = Internal;
     Permissions =
-        tabledata Location = RIM,
-        tabledata "Transfer Route" = RI;
+        tabledata Location = rim,
+        tabledata "Transfer Route" = ri;
 
     var
         LabelMgmt: Codeunit "Inventory General Label Mgmt";

@@ -14,11 +14,11 @@ codeunit 5594425 "Create Fashion Location"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = RM,
-        tabledata "BET FN Location Assigned" = RI,
-        tabledata "BET FN Location Group" = RI,
-        tabledata "BET FN Zone Assigned" = RI,
-        tabledata "BET FN Zone Group" = RI,
+        tabledata "BET FN Fashion Setup" = rm,
+        tabledata "BET FN Location Assigned" = ri,
+        tabledata "BET FN Location Group" = ri,
+        tabledata "BET FN Zone Assigned" = ri,
+        tabledata "BET FN Zone Group" = ri,
         tabledata Bin = rim,
         tabledata "Bin Type" = ri,
         tabledata Location = rim,
@@ -67,6 +67,7 @@ codeunit 5594425 "Create Fashion Location"
         //CreateLocations
         CreateLocationCentralWarehouseWholesale();
         CreateLocationCentralWarehouseRetail();
+        CreateLocationComponentWarehouse();
         CreateLocationFloatingGoodsCentralWarehouse();
         CreateLocationCentralWarehouseBinManaged();
         CreateLocationFloatingGoodsForWarehouse03();
@@ -259,6 +260,22 @@ codeunit 5594425 "Create Fashion Location"
         exit(LocationGlobal.Code);
     end;
 
+    procedure CreateLocationComponentWarehouse(): Code[10]
+    begin
+        UpdateFashionLocationSetup();
+        if not LocationGlobal.Get(LabelMgmt.GetLoc99Tok()) then begin
+            CreateLocation(LocationGlobal, LabelMgmt.GetLoc99Tok(), LabelMgmt.GetComponentWarehouseLbl(), false, false, false, true, true); //WE/WA
+            CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), ContactLabels.GetContactBevadaVadinaTok(), ItemModule.GetPhoneTok(), LabelMgmt.GetEmailLbl());
+            CreateLocationFashionInfo(LocationGlobal, LocationGlobal."BET FN Type"::"Whole Sale", true, true, false, false, '');
+            LocationGlobal."BET FN Description" := LabelMgmt.GetComponentWarehouseLbl();
+            LocationGlobal.Modify(false);
+        end;
+
+        if not LocationGlobal.Get(LabelMgmt.GetLoc99Tok()) then
+            Error(LocationNotFoundErr, LabelMgmt.GetLoc99Tok());
+        exit(LocationGlobal.Code);
+    end;
+
     procedure CreateLocationLeipzig(): Code[10]
     begin
         UpdateFashionLocationSetup();
@@ -443,7 +460,6 @@ codeunit 5594425 "Create Fashion Location"
             LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);
-
     end;
 
     //Location Groups
@@ -862,7 +878,7 @@ codeunit 5594425 "Create Fashion Location"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Location, OnBeforeInsertEvent, '', false, false)]
-    local procedure OnBeforeInsertLocation(var Rec: Record Location)
+    local procedure Location_OnBeforeInsertEvent(var Rec: Record Location)
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin

@@ -475,17 +475,10 @@ codeunit 5399152 "Inventory Item Labels"
         ItemFN5000127Tok: Label 'FN5000127', Locked = true, MaxLength = 20;
         ItemFN5000128Tok: Label 'FN5000128', Locked = true, MaxLength = 20;
         ItemFN5000129Tok: Label 'FN5000129', Locked = true, MaxLength = 20;
-
         ItemFN5000130Tok: Label 'FN5000130', Locked = true, MaxLength = 20;
-
         ItemFN5000131Tok: Label 'FN5000131', Locked = true, MaxLength = 20;
-
         ItemFN5000132Tok: Label 'FN5000132', Locked = true, MaxLength = 20;
-
-        ItemFN5000133Tok: Label 'FN5000133', Locked = true, MaxLength = 20;
-
         ItemFN5000134Tok: Label 'FN5000134', Locked = true, MaxLength = 20;
-
         ItemFN5000135Tok: Label 'FN5000135', Locked = true, MaxLength = 20;
         ItemFN5000136Tok: Label 'FN5000136', Locked = true, MaxLength = 20;
         ItemFN5000137Tok: Label 'FN5000137', Locked = true, MaxLength = 20;
@@ -497,11 +490,8 @@ codeunit 5399152 "Inventory Item Labels"
         ItemFN5000143Tok: Label 'FN5000143', Locked = true, MaxLength = 20;
         ItemFN5000144Tok: Label 'FN5000144', Locked = true, MaxLength = 20;
         ItemFN5000145Tok: Label 'FN5000145', Locked = true, MaxLength = 20;
-
         ItemFN5000146Tok: Label 'FN5000146', Locked = true, MaxLength = 20;
-
         ItemFN5000147Tok: Label 'FN5000147', Locked = true, MaxLength = 20;
-        ItemFN5000148Tok: Label 'FN5000148', Locked = true, MaxLength = 20;
         ItemFN5000149Tok: Label 'FN5000149', Locked = true, MaxLength = 20;
         ItemFN5000150Tok: Label 'FN5000150', Locked = true, MaxLength = 20;
         ItemFN5000151Tok: Label 'FN5000151', Locked = true, MaxLength = 20;
@@ -526,19 +516,13 @@ codeunit 5399152 "Inventory Item Labels"
         ItemFN5000170Tok: Label 'FN5000170', Locked = true, MaxLength = 20;
         ItemFN5000171Tok: Label 'FN5000171', Locked = true, MaxLength = 20;
         ItemFN5000172Tok: Label 'FN5000172', Locked = true, MaxLength = 20;
-        ItemFN5000173Tok: Label 'FN5000173', Locked = true, MaxLength = 20;
         ItemFN5000174Tok: Label 'FN5000174', Locked = true, MaxLength = 20;
-        ItemFN5000175Tok: Label 'FN5000175', Locked = true, MaxLength = 20;
         ItemFN5000176Tok: Label 'FN5000176', Locked = true, MaxLength = 20;
         ItemFN5000177Tok: Label 'FN5000177', Locked = true, MaxLength = 20;
         ItemFN5000178Tok: Label 'FN5000178', Locked = true, MaxLength = 20;
         ItemFN5000179Tok: Label 'FN5000179', Locked = true, MaxLength = 20;
         ItemFN5000180Tok: Label 'FN5000180', Locked = true, MaxLength = 20;
-        ItemFN5000181Tok: Label 'FN5000181', Locked = true, MaxLength = 20;
         ItemFN5000182Tok: Label 'FN5000182', Locked = true, MaxLength = 20;
-        ItemFN5000183Tok: Label 'FN5000183', Locked = true, MaxLength = 20;
-
-
         ItemFN5000184Tok: Label 'FN5000184', Locked = true, MaxLength = 20;
         ItemFN5000185Tok: Label 'FN5000185', Locked = true, MaxLength = 20;
         ItemFN5000186Tok: Label 'FN5000186', Locked = true, MaxLength = 20;
@@ -621,12 +605,6 @@ codeunit 5399152 "Inventory Item Labels"
         ItemCategory935Tok: Label '935', Locked = true, MaxLength = 20;
         ItemCategory936Tok: Label '936', Locked = true, MaxLength = 20;
         ItemCategory938Tok: Label '938', Locked = true, MaxLength = 20;
-        CreateItem5000050DescLbl: Label '5000050', MaxLength = 100;
-        CreateItem5000081DescLbl: Label '5000081', MaxLength = 100;
-        CreateItem5000146DescLbl: Label '5000146', MaxLength = 100;
-        CreateItem5000148DescLbl: Label '5000148', MaxLength = 100;
-        CreateItem500169DescLbl: Label '500169', MaxLength = 100;
-        CreateItem500174DescLbl: Label '500174', MaxLength = 100;
         CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads', MaxLength = 100;
         CreateItemCostumeEpicDescLbl: Label 'Costume Epic', MaxLength = 100;
         CreateItemCostumeRiftDescLbl: Label 'Costume Rift', MaxLength = 100;
@@ -667,36 +645,6 @@ codeunit 5399152 "Inventory Item Labels"
     //Getters
 
     //region Migrated description getters
-
-    procedure GetCreateItem5000050DescLbl(): Text[100]
-    begin
-        exit(CreateItem5000050DescLbl);
-    end;
-
-    procedure GetCreateItem5000081DescLbl(): Text[100]
-    begin
-        exit(CreateItem5000081DescLbl);
-    end;
-
-    procedure GetCreateItem5000146DescLbl(): Text[100]
-    begin
-        exit(CreateItem5000146DescLbl);
-    end;
-
-    procedure GetCreateItem5000148DescLbl(): Text[100]
-    begin
-        exit(CreateItem5000148DescLbl);
-    end;
-
-    procedure GetCreateItem500169DescLbl(): Text[100]
-    begin
-        exit(CreateItem500169DescLbl);
-    end;
-
-    procedure GetCreateItem500174DescLbl(): Text[100]
-    begin
-        exit(CreateItem500174DescLbl);
-    end;
 
     procedure GetCreateItemBlouseThreadsDescLbl(): Text[100]
     begin
@@ -1886,11 +1834,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemFN5000132Tok);
     end;
 
-    procedure GetItemFN5000133Tok(): Code[20]
-    begin
-        exit(ItemFN5000133Tok);
-    end;
-
     procedure GetItemFN5000134Tok(): Code[20]
     begin
         exit(ItemFN5000134Tok);
@@ -1961,12 +1904,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetItemFN5000147Tok(): Code[20]
     begin
         exit(ItemFN5000147Tok);
-    end;
-
-
-    procedure GetItemFN5000148Tok(): Code[20]
-    begin
-        exit(ItemFN5000148Tok);
     end;
 
     procedure GetItemFN5000149Tok(): Code[20]
@@ -2092,19 +2029,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemFN5000172Tok);
     end;
 
-    procedure GetItemFN5000173Tok(): Code[20]
-    begin
-        exit(ItemFN5000173Tok);
-    end;
-
     procedure GetItemFN5000174Tok(): Code[20]
     begin
         exit(ItemFN5000174Tok);
-    end;
-
-    procedure GetItemFN5000175Tok(): Code[20]
-    begin
-        exit(ItemFN5000175Tok);
     end;
 
     procedure GetItemFN5000176Tok(): Code[20]
@@ -2132,19 +2059,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemFN5000180Tok);
     end;
 
-    procedure GetItemFN5000181Tok(): Code[20]
-    begin
-        exit(ItemFN5000181Tok);
-    end;
-
     procedure GetItemFN5000182Tok(): Code[20]
     begin
         exit(ItemFN5000182Tok);
-    end;
-
-    procedure GetItemFN5000183Tok(): Code[20]
-    begin
-        exit(ItemFN5000183Tok);
     end;
 
     procedure GetItemFN5000184Tok(): Code[20]

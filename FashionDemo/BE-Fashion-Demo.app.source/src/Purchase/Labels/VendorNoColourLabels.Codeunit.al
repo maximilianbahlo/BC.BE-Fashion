@@ -203,7 +203,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItem0815123Tok: Label 'VendorItem0815123', Locked = true, MaxLength = 20;
         VendorItem0879Tok: Label 'VendorItem0879', Locked = true, MaxLength = 20;
         VendorItem0945988Tok: Label 'VendorItem0945988', Locked = true, MaxLength = 20;
-        VendorItem1020099Tok: Label 'VendorItem1020099', Locked = true, MaxLength = 20;
         VendorItem1040224Tok: Label 'VendorItem1040224', Locked = true, MaxLength = 50;
         VendorItem10467Tok: Label 'VendorItem10467', Locked = true, MaxLength = 20;
         VendorItem10547Tok: Label 'VendorItem10547', Locked = true, MaxLength = 20;
@@ -224,7 +223,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItem12347789ITok: Label 'VendorItem12347789I', Locked = true, MaxLength = 20;
         VendorItem12475Tok: Label 'VendorItem12475', Locked = true, MaxLength = 20;
         VendorItem1850Tok: Label 'VendorItem1850', Locked = true, MaxLength = 20;
-        VendorItem1901500Tok: Label 'VendorItem1901500', Locked = true, MaxLength = 20;
         VendorItem20100419Tok: Label 'VendorItem20100419', Locked = true, MaxLength = 20;
         VendorItem20120111Tok: Label 'VendorItem20120111', Locked = true, MaxLength = 20;
         VendorItem2012113001Tok: Label 'VendorItem2012113001', Locked = true, MaxLength = 20;
@@ -251,7 +249,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItem25074Tok: Label 'VendorItem25074', Locked = true, MaxLength = 20;
         VendorItem2975Tok: Label 'VendorItem2975', Locked = true, MaxLength = 20;
         VendorItem32023Tok: Label 'VendorItem32023', Locked = true, MaxLength = 20;
-        VendorItem32023ATok: Label 'VendorItem32023A', Locked = true, MaxLength = 20;
         VendorItem3239045Tok: Label 'VendorItem3239045', Locked = true, MaxLength = 20;
         VendorItem343906Tok: Label 'VendorItem343906', Locked = true, MaxLength = 20;
         VendorItem37183137Tok: Label 'VendorItem37183137', Locked = true, MaxLength = 30;
@@ -317,7 +314,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         // ========================================
         // SPECIAL LABELS
         // ========================================
-        AlinaLbl: Label 'Alina', MaxLength = 50;
         DalomaHubertusLbl: Label 'DalomaHubertus', MaxLength = 20;
         Sarah25145Lbl: Label 'Sarah25145', MaxLength = 50;
 
@@ -1221,26 +1217,14 @@ codeunit 5241264 "Vendor No/Colour Labels"
     // VENDOR ITEM NUMBERS
     // ========================================
 
-    procedure GetVendorItem1901500Tok(): Code[20]
-    begin
-        exit(VendorItem1901500Tok);
-    end;
-
     procedure GetVendorItem32023Tok(): Code[20]
     begin
         exit(VendorItem32023Tok);
     end;
 
-
-
     procedure GetVendorItem37183137Tok(): Text[30]
     begin
         exit(VendorItem37183137Tok);
-    end;
-
-    procedure GetVendorItem1020099Tok(): Code[20]
-    begin
-        exit(VendorItem1020099Tok);
     end;
 
     procedure GetVendorItemTinaTok(): Code[20]
@@ -1667,11 +1651,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem20160704Tok);
     end;
 
-    procedure GetVendorItem32023ATok(): Code[20]
-    begin
-        exit(VendorItem32023ATok);
-    end;
-
     procedure GetVendorItem54023Tok(): Code[20]
     begin
         exit(VendorItem54023Tok);
@@ -1778,11 +1757,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     // ========================================
     // SPECIAL LABELS
     // ========================================
-
-    procedure GetAlinaLbl(): Text[50]
-    begin
-        exit(AlinaLbl);
-    end;
 
     procedure GetDalomaHubertusLbl(): Code[20]
     begin

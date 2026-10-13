@@ -29,7 +29,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", OnCompanyInitialize, '', false, false)]
-    local procedure OnCompanyInitialize() // Creates default Fashion Demo Data Setup on company init
+    local procedure "Company-Initialize_OnCompanyInitialize"() // Creates default Fashion Demo Data Setup on company init
     var
         DefaultSetupCreation: Codeunit "Default Setup Creation";
     begin
@@ -50,13 +50,24 @@ codeunit 5241274 "Demo Tool Event Subscribers"
         DefaultSetupCreation.CreateFashionContosoCompatibility();
     end;
 
+    // During Contoso demo data generation, Microsoft demo items can be posted without Fashion gross sales values.
+    // Manual postings after generation still run the normal stock-value check.
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Stock Value Entries Mgt", OnBeforeCheckNonGrossSalesValueFoundForPosting, '', false, false)]
+    local procedure "BET FN Stock Value Entries Mgt_OnBeforeCheckNonGrossSalesValueFoundForPosting"(var IsHandled: Boolean)
+    var
+        BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
+    begin
+        if BETFNContosoDemoToolSI.GetIsContosoDemoDataOnCompanyInitTransaction() then
+            IsHandled := true;
+    end;
+
     // === Demo time reduction (variant 1, largest single lever: ~3 min saved) ===
     // In demo mode, skips the expensive average unit cost calculation per item journal line.
     // Sets UnitCost := 0 and IsHandled := true so the caller automatically falls back to the ApplyPrice path,
     // which sets the correct demo prices directly from the item card. Functionally equivalent for demo data,
     // because no previous-period history exists for the average lookup during initial inventory.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Key Data Calculate Mgt", OnBeforeGetAverageUnitCostForItemJnlLine, '', false, false)]
-    local procedure KeyDataCalculateMgt_OnBeforeGetAverageUnitCostForItemJnlLine(var UnitCost: Decimal; var Result: Boolean; var IsHandled: Boolean)
+    local procedure "BET FN Key Data Calculate Mgt_OnBeforeGetAverageUnitCostForItemJnlLine"(var UnitCost: Decimal; var Result: Boolean; var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -73,7 +84,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // sales headers in demo mode. Without this bypass, demo data generation would get stuck
     // on a modal question (Confirmed := false -> as if the user clicked No).
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeConfirmKeepExistingDimensions, '', false, false)]
-    local procedure SalesHeader_OnBeforeConfirmKeepExistingDimensions(var Confirmed: Boolean; var IsHandled: Boolean)
+    local procedure "Sales Header_OnBeforeConfirmKeepExistingDimensions"(var Confirmed: Boolean; var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -86,7 +97,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // === Demo time reduction ===
     // Counterpart to the above: the same confirmation dialog on purchase headers.
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeConfirmKeepExistingDimensions, '', false, false)]
-    local procedure PurchaseHeader_OnBeforeConfirmKeepExistingDimensions(var Confirmed: Boolean; var IsHandled: Boolean)
+    local procedure "Purchase Header_OnBeforeConfirmKeepExistingDimensions"(var Confirmed: Boolean; var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -116,7 +127,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // The demo setup builds and rebuilds Fashion dimensions several times; without this bypass, every rewrite
     // would fail on a "dimension is already used" check. The check remains active in production use.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Fashion Dimension Mgt.", OnBeforeCheckFashionDimensionChangeInFashionSetup, '', false, false)]
-    local procedure FashionDimMgt_OnBeforeCheckFashionDimensionChangeInFashionSetup(var IsHandled: Boolean)
+    local procedure "BET FN Fashion Dimension Mgt._OnBeforeCheckFashionDimensionChangeInFashionSetup"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -129,7 +140,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // Otherwise, the standard "shipment date is before work date" warning would appear
     // for every demo sales line and block the run.
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeCheckShipmentDateBeforeWorkDate, '', false, false)]
-    local procedure SalesLine_OnBeforeCheckShipmentDateBeforeWorkDate(var IsHandled: Boolean)
+    local procedure "Sales Line_OnBeforeCheckShipmentDateBeforeWorkDate"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -143,7 +154,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // The master data values themselves are still validated normally; only the correction history
     // for artificially newly created demo data is not written, and BET FN To Correct remains unchanged.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Correction Mgt Item", OnBeforeCreateEntryLine, '', false, false)]
-    local procedure CorrectionMgtItem_OnBeforeCreateEntryLine(var IsHandled: Boolean)
+    local procedure "BET FN Correction Mgt Item_OnBeforeCreateEntryLine"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -156,7 +167,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // variant validation (for example manual description flags) still runs; only the history entry is suppressed
     // for initial demo data.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Correction Mgt Item", OnBeforeCreateItemVariantEntryLine, '', false, false)]
-    local procedure CorrectionMgtItem_OnBeforeCreateItemVariantEntryLine(var IsHandled: Boolean)
+    local procedure "BET FN Correction Mgt Item_OnBeforeCreateItemVariantEntryLine"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -172,7 +183,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // demo generation, so the check is guaranteed to be empty and can be disabled without loss.
     // Main CPU-profile cost driver of this path: ~24.5 s per demo run.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Record Restriction Mgt.", OnBeforeItemJournalLineCheckItemPostRestrictions, '', false, false)]
-    local procedure RecRestrict_OnBeforeItemJournalLineCheckItemPostRestrictions(var IsHandled: Boolean)
+    local procedure "Record Restriction Mgt._OnBeforeItemJournalLineCheckItemPostRestrictions"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -184,7 +195,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // Counterpart to the item journal bypass above on sales headers. Suppresses the Restricted Record lookup
     // before each sales post in demo mode (very small individual contribution, but consistent coverage).
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Record Restriction Mgt.", OnBeforeSalesHeaderCheckSalesPostRestrictions, '', false, false)]
-    local procedure RecRestrict_OnBeforeSalesHeaderCheckSalesPostRestrictions(var IsHandled: Boolean)
+    local procedure "Record Restriction Mgt._OnBeforeSalesHeaderCheckSalesPostRestrictions"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin
@@ -196,7 +207,7 @@ codeunit 5241274 "Demo Tool Event Subscribers"
     // Counterpart to the item journal bypass above on purchase headers. Suppresses the Restricted Record lookup
     // before each purchase post in demo mode (very small individual contribution, but consistent coverage).
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Record Restriction Mgt.", OnBeforePurchaseHeaderCheckPurchasePostRestrictions, '', false, false)]
-    local procedure RecRestrict_OnBeforePurchaseHeaderCheckPurchasePostRestrictions(var IsHandled: Boolean)
+    local procedure "Record Restriction Mgt._OnBeforePurchaseHeaderCheckPurchasePostRestrictions"(var IsHandled: Boolean)
     var
         BETFNContosoDemoToolSI: Codeunit "BET FN Contoso Demo Tool SI";
     begin

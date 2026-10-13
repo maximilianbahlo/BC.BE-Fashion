@@ -1,8 +1,6 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
 using BeTerna.Fashion.Demo.Inventory;
-using BeTerna.Fashion.Demo.Tool;
-using Microsoft.Purchases.Setup;
 using Microsoft.Purchases.Vendor;
 
 codeunit 5241239 "Purchase No. Series Setup"

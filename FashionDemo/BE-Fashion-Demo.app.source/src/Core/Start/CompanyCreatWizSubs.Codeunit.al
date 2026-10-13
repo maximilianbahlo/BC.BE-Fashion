@@ -12,7 +12,7 @@ codeunit 5241280 "Company CreatWiz Subs"
     Permissions = tabledata "Fashion Demo Data Setup" = rim;
 
     [EventSubscriber(ObjectType::Page, Page::"Company Creation Wizard", OnAfterCreateNewCompany, '', false, false)]
-    local procedure OnAfterCreateNewCompany(NewCompanyData: Enum "Company Demo Data Type"; NewCompanyName: Text[30])
+    local procedure "Company Creation Wizard_OnAfterCreateNewCompany"(NewCompanyData: Enum "Company Demo Data Type"; NewCompanyName: Text[30])
     var
         FashionDemoDataSetupOld: Record "Fashion Demo Data Setup";
         FashionDemoDataSetupNew: Record "Fashion Demo Data Setup";

@@ -10,18 +10,7 @@ codeunit 5241204 "Create Shipment Method"
 
     var
         ShipmentMethodGlobal: Record "Shipment Method";
-        CFRTok: Label 'CFR', Locked = true;
-        CFRLbl: Label 'Costs and freight';
-        EXWTok: Label 'EXW', Locked = true;
-        ShipmentMethodDDPTok: Label 'DDP', Locked = true;
-        ShipmentMethodDeliveredDutyPaidLbl: Label 'Delivered Duty Paid';
-        ShipmentMethodFOBTok: Label 'FOB', Locked = true;
-        ShipmentMethodFreeOnBoardLbl: Label 'Free On Board';
-        ShipmentMethodCIFTok: Label 'CIF', Locked = true;
-        ShipmentMethodCostInsuranceFreightLbl: Label 'Cost Insurance and Freight';
-        EXWLbl: Label 'From Warehouse';
-        DeliveryLbl: Label 'LIEFERUNG';
-        DeliveryDescLbl: Label 'Delivery';
+        ShipmentMethodLabels: Codeunit "Shipping Labels";
 
     trigger OnRun()
     var
@@ -41,42 +30,52 @@ codeunit 5241204 "Create Shipment Method"
     procedure CreateCostAndFreightShipmentMethod(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, CFRTok, CFRLbl, true);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodLabels.GetCostAndFreightShipmentMethodCode(), ShipmentMethodLabels.GetCostAndFreightShipmentMethodDescription(), true);
         exit(ShipmentMethodGlobal.Code);
+    end;
+
+    procedure GetPickupShipmentMethodCode(): Code[10]
+    begin
+        exit(ShipmentMethodLabels.GetPickupShipmentMethodCode());
+    end;
+
+    procedure GetFreeCarrierShipmentMethodCode(): Code[10]
+    begin
+        exit(ShipmentMethodLabels.GetFreeCarrierShipmentMethodCode());
     end;
 
     procedure CreateWarehouseShipmentMethod(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, EXWTok, EXWLbl, false);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodLabels.GetWarehouseShipmentMethodCode(), ShipmentMethodLabels.GetWarehouseShipmentMethodDescription(), false);
         exit(ShipmentMethodGlobal.Code);
     end;
 
     procedure CreateDeliveryShipmentMethod(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, DeliveryLbl, DeliveryDescLbl, false);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodLabels.GetDeliveryShipmentMethodCode(), ShipmentMethodLabels.GetDeliveryShipmentMethodDescription(), false);
         exit(ShipmentMethodGlobal.Code);
     end;
 
     procedure CreateShipmentMethodDeliveredDutyPaid(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodDDPTok, ShipmentMethodDeliveredDutyPaidLbl, true);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodLabels.GetDeliveredDutyPaidShipmentMethodCode(), ShipmentMethodLabels.GetDeliveredDutyPaidShipmentMethodDescription(), true);
         exit(ShipmentMethodGlobal.Code);
     end;
 
     procedure CreateShipmentMethodFreeOnBoard(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodFOBTok, ShipmentMethodFreeOnBoardLbl, false);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodLabels.GetFreeOnBoardShipmentMethodCode(), ShipmentMethodLabels.GetFreeOnBoardShipmentMethodDescription(), false);
         exit(ShipmentMethodGlobal.Code);
     end;
 
     procedure CreateShipmentMethodCostInsuranceFreight(): Code[10]
     begin
         Clear(ShipmentMethodGlobal);
-        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodCIFTok, ShipmentMethodCostInsuranceFreightLbl, true);
+        CreateShipmentMethod(ShipmentMethodGlobal, ShipmentMethodLabels.GetCostInsuranceFreightShipmentMethodCode(), ShipmentMethodLabels.GetCostInsuranceFreightShipmentMethodDescription(), true);
         exit(ShipmentMethodGlobal.Code);
     end;
 

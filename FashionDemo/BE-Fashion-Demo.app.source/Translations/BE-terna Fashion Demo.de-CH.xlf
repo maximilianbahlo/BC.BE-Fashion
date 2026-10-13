@@ -3,9 +3,9 @@
   <file datatype="xml" source-language="en-US" target-language="de-CH" original="BE-terna Fashion Demo.g.xlf">
     <body>
       <group id="body">
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 3215852568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 3215852568 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Consignment</source>
-          <target>BE-Fashion Consignment</target>
+          <target>BE-Fashion Konsignation</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Consignment - EnumValue BET FN Fashion Consignment - Property Caption</note>
         </trans-unit>
@@ -285,11 +285,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Posting Setup - NamedType AVISDIFFDescriptionLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2263052685 - NamedType 880920382" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
-          <source>AVISDIFF</source>
-          <target>AVISDIFF</target>
+        <trans-unit id="Codeunit 2263052685 - NamedType 3464069398" size-unit="char" translate="yes" xml:space="preserve">
+          <source>KBS RAW</source>
+          <target>KBS Rohware</target>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Posting Setup - NamedType AVISDIFFLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Create Posting Setup - NamedType KBSRAWDescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 323355310 - NamedType 3813352253" size-unit="char" translate="yes" xml:space="preserve">
           <source>INCORRECT</source>
@@ -976,7 +976,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Company Creat Wiz - Control BETFNDataCreationType - Property Caption</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 2329712744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 2329712744 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Core</source>
           <target>BE-Fashion Core</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1006,7 +1006,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Finance Labels - NamedType GLAccountInventoryChangesLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 2140888401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 2140888401 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Finance</source>
           <target>BE-Fashion Finance</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5038,6 +5038,12 @@
           <target>Vortex</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType VortexLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 3959091923" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Component Warehouse</source>
+          <target>Komponentenlager</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType ComponentWarehouseLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 3288977578" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>WebShop</source>
@@ -14891,9 +14897,9 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory Size Labels - NamedType WomensSizesLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 3411000047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 3411000047 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Inventory</source>
-          <target>BE-Fashion Inventory</target>
+          <target>BE-Fashion Lager</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Inventory - EnumValue BET FN Fashion Inventory - Property Caption</note>
         </trans-unit>
@@ -14903,13 +14909,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Fashion Inventory Demo - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3654809653 - NamedType 2497788715" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Providing</source>
+          <target>Bereitstellung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Manufactoring No. Label - NamedType KSBTokDescLbl</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 1328935731 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+          <source>BE-Manufactoring</source>
+          <target>BE-Fashion Fertigung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Manufactoring - EnumValue BET FN Manufactoring - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PermissionSet 3815472352 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fashion Manufactoring Demo</source>
+          <target>Fashion Fertigung Demo</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BE-Fashion Manufactoring - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2763614604 - NamedType 4110803063" maxwidth="20" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item Requests</source>
           <target>Artikelanfragen</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Merchandise Labels - NamedType ItemRequestsLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 1452261856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 1452261856 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion MerchandiseMgt</source>
           <target>BE-Fashion MerchandiseMgt</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -14921,7 +14945,7 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet Fashion MerchandiseMgt Demo - Property Caption</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 3281140872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 3281140872 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-POCs</source>
           <target>BE-POCs</target>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -15059,9 +15083,9 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Pricing Labels - NamedType WholesaleSwitzerlandLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 3190759953 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 3190759953 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Pricing</source>
-          <target>BE-Fashion Pricing</target>
+          <target>BE-Fashion Preisfindung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Pricing - EnumValue BET FN Fashion Pricing - Property Caption</note>
         </trans-unit>
@@ -15888,9 +15912,9 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Vendor No/Colour Labels - NamedType VendorColourWS_HellLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 2847899352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 2847899352 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Purchase</source>
-          <target>BE-Fashion Purchase</target>
+          <target>BE-Fashion Einkauf</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Purchase - EnumValue BET FN Fashion Purchase - Property Caption</note>
         </trans-unit>
@@ -16956,9 +16980,9 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit VAS Labels - NamedType UseSewnInLabelLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 672765241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 672765241 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Sales</source>
-          <target>BE-Fashion Sales</target>
+          <target>BE-Fashion Verkauf</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Sales - EnumValue BET FN Fashion Sales - Property Caption</note>
         </trans-unit>
@@ -17064,20 +17088,6 @@
           <target>Die Demodaten können nur mit Deutsch (Deutschland) als globaler Sprache erstellt werden. Aktuelle Sprache: %1. Bitte ändern Sie die globale Sprache auf Deutsch (Deutschland) und versuchen Sie es erneut.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Current Language Name</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Demo Tool Helper - Method ValidateGlobalLanguage - NamedType LanguageNotSupportedErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3064673726 - NamedType 2622191209" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Default</source>
-          <target>Standard</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ensure Item Journal Batch - NamedType FashionDefaultBatchDescriptionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3064673726 - NamedType 3991529352" maxwidth="80" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item</source>
-          <target>Artikel</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="NAB AL Tool Refresh Xlf" annotates="general" priority="3"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Ensure Item Journal Batch - NamedType FashionItemJournalDescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3079332134 - NamedType 1075421739" size-unit="char" translate="yes" xml:space="preserve">
           <source>Field "%1" must be part of the primary key in the Table "%2".</source>
@@ -17248,9 +17258,9 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType SmallTestsLbl</note>
         </trans-unit>
-        <trans-unit id="EnumExtension 2173085071 - EnumValue 1523262062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
+        <trans-unit id="EnumExtension 3815472352 - EnumValue 1523262062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 2207723152">
           <source>BE-Fashion Warehouse</source>
-          <target>BE-Fashion Warehouse</target>
+          <target>BE-Fashion Logistik</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BE-Fashion Warehouse - EnumValue BET FN Fashion Warehouse - Property Caption</note>
         </trans-unit>

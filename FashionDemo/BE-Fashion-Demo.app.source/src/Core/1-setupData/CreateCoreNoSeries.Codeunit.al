@@ -8,8 +8,8 @@ codeunit 5241198 "Create Core No Series"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = RIM,
-        tabledata "No. Series" = RI;
+        tabledata "BET FN Fashion Setup" = rim,
+        tabledata "No. Series" = ri;
 
     var
         NoSeriesLine: Record "No. Series Line";
