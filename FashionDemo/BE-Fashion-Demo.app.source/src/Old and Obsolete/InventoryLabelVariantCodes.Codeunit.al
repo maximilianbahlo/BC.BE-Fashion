@@ -1,7 +1,7 @@
 #pragma warning disable AA0247
 namespace BeTerna.Fashion.Demo.Inventory;
 
-codeunit 5241228 "Inventory Label Variant Codes"
+codeunit 5240928 "Inventory Label Variant Codes"
 {
     SingleInstance = true;
     Access = Public;

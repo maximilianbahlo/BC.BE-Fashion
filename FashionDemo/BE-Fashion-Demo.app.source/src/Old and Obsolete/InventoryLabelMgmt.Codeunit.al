@@ -497,6 +497,36 @@ codeunit 5594499 "Inventory Label Mgmt"
 
     // === Locations & Warehouses ===
 
+    procedure GetFNDemoGenPostingGroupTok(): Text[30]
+    begin
+        exit(CentralWarehouseBinManagedLbl);
+    end;
+
+    procedure GetCreateItemSkirtDescLbl(): Text[30]
+    begin
+        exit(CentralWarehouseBinManagedLbl);
+    end;
+
+    procedure GetOuterFabricD51963Lbl(): Text[30]
+    begin
+        exit(CentralWarehouseBinManagedLbl);
+    end;
+
+    procedure GetCreateItemDunagreesMosaicDescLbl(): Text[30]
+    begin
+        exit(CentralWarehouseBinManagedLbl);
+    end;
+
+    procedure GetCreateItemTshirtClassicDescLbl(): Text[30]
+    begin
+        exit(CentralWarehouseBinManagedLbl);
+    end;
+
+    procedure GetCreateItemTshirtShirtNexusDescLbl(): Text[30]
+    begin
+        exit(CentralWarehouseBinManagedLbl);
+    end;
+
     procedure GetCentralWarehouseBinManagedLbl(): Text[30]
     begin
         exit(CentralWarehouseBinManagedLbl);

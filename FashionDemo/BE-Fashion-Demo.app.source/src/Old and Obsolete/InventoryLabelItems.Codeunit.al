@@ -968,6 +968,11 @@ codeunit 5594423 "Inventory Label Items"
         exit(CreateItemPulloverDrapes2DescLbl);
     end;
 
+    procedure GetCreateItemSkirtDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantBrendaPulseDescLbl);
+    end;
+
     procedure GetCreateItemPulloverDrapesDescLbl(): Text[100]
     begin
         exit(CreateItemPulloverDrapesDescLbl);
