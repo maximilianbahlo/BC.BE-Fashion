@@ -24,6 +24,11 @@ table 5581078 "BET FN Whse. Rcpt. OCR Setup"
             Caption = 'Model Deployment';
             ToolTip = 'Specifies the deployment name of the model used to extract warehouse receipt documents.';
         }
+        field(4; "Azure AI Services Endpoint"; Text[250])
+        {
+            Caption = 'Azure AI Services Endpoint';
+            ToolTip = 'Specifies the Azure AI Services endpoint used for document layout analysis, for example https://resource.cognitiveservices.azure.com.';
+        }
     }
 
     keys

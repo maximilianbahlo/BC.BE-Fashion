@@ -33,6 +33,13 @@ page 5581084 "BET FN Whse. Rcpt. OCR Setup"
                         Rec.Modify(true);
                     end;
                 }
+                field("Azure AI Services Endpoint"; Rec."Azure AI Services Endpoint")
+                {
+                    trigger OnValidate()
+                    begin
+                        Rec.Modify(true);
+                    end;
+                }
                 field(ApiKeyInput; ApiKeyInput)
                 {
                     Caption = 'API Key';
