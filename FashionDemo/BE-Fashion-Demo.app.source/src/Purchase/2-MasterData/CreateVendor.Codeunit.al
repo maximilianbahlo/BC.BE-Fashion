@@ -216,6 +216,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70007Tok(), VendorNameLabels.GetFashionistaAGLbl(), AddressLabels.GetAddressAugustBebelStrasseTok(), AddressLabels.GetPostCode04275Tok(), AddressLabels.GetCityLeipzigLbl(), '', ContactLabels.GetSimoneGärtnerLbl(), '', CountryRegionModule.CreateGermany(), VendorCommonLabels.GetVATRegNoDE999999999Tok(), '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms1Month8DaysTok(), CreateShipmentMethod.CreateWarehouseShipmentMethod(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), VendorCommonLabels.GetEDIPartnerCodeBEDAVTok());
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -230,6 +231,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70302Tok(), VendorNameLabels.GetFashionistasHavenKGLbl(), AddressLabels.GetAddressBuergerstrasse8Tok(), AddressLabels.GetPostCode04277SpaceTok(), AddressLabels.GetCityLeipzigLbl(), '', '', '', '', '', '', '', '', '', '', '', '', '', '', '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -237,6 +239,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70303Tok(), VendorNameLabels.GetModehausZuberGmbHLbl(), AddressLabels.GetAddressLutherplatz14Tok(), AddressLabels.GetPostCode04318SpaceTok(), AddressLabels.GetCityLeipzigLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', '', '', '', '', '', '', '', '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -244,6 +247,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70304Tok(), VendorNameLabels.GetFashionistasParadiseAGLbl(), AddressLabels.GetAddressMozartweg20Tok(), AddressLabels.GetPostCode04158SpaceTok(), AddressLabels.GetCityLeipzigLbl(), '', '', '', '', '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -373,6 +377,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70022Tok(), VendorNameLabels.GetModehausBeckerKGLbl(), AddressLabels.GetAddressBeethovenweg16Tok(), AddressLabels.GetPostCode80802Tok(), AddressLabels.GetCityMnchenLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -618,6 +623,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo81142Tok(), VendorNameLabels.GetStyleImportExportLbl(), AddressLabels.GetAddressPostfach49Tok(), '', AddressLabels.GetCityLichtenvoordeLbl(), '', '', '', CountryRegionModule.CreateNetherlands(), '', '', '', AddressLabels.GetAddress2GalileiStraat10Lbl(), '', '', '', '', InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetEULbl(), '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -695,6 +701,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo70305Tok(), VendorNameLabels.GetChicCoutureSpALbl(), AddressLabels.GetAddressViaRoma23Tok(), AddressLabels.GetPostCode59013Tok(), AddressLabels.GetCityMontemurloPoLbl(), '', '', '', CountryRegionModule.CreateItaly(), '', '', '', '', '', '', '', '', '', '', '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -808,6 +815,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo81174Tok(), VendorNameLabels.GetPhoenixCoutureLbl(), AddressLabels.GetAddressCivicCenterTok(), AddressLabels.GetPostCode00000Tok(), AddressLabels.GetCityLahoreLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreatePakistan(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -836,6 +844,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo81288Tok(), VendorNameLabels.GetHauteHassanLbl(), AddressLabels.GetAddressPostfachPOBTok(), AddressLabels.GetPostCode600001Tok(), AddressLabels.GetCityChennaiLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateIndia(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms1Month8DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -871,6 +880,7 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNoLabels.GetVendorNo81328Tok(), VendorNameLabels.GetMaxTrendCoLbl(), AddressLabels.GetAddressYatapDongPundangKuTok(), '', AddressLabels.GetCityKyungkiDoLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateKorea(), '', '', '', AddressLabels.GetAddress2SeongNamCityLbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
+        AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
         exit(VendorGlobal."No.");
     end;
 
@@ -983,6 +993,16 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         AddUseVendorColours(VendorGlobal, '70014');
+    end;
+
+    local procedure AddProdComponentLocationCodes(var Vendor: Record Vendor; VendorNo: Code[20])
+    var
+        FashionLocation: Codeunit "Create Fashion Location";
+    begin
+        if not Vendor.Get(VendorNo) then
+            exit;
+        Vendor.Validate("BET FN Prodctn Comp Loc Code", FashionLocation.CreateLocationComponentWarehouse());
+        Vendor.Modify(true);
     end;
 }
 

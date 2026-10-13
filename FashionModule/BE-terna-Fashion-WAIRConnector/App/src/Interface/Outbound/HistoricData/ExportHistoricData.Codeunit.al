@@ -136,9 +136,9 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     var
         WAIREventLog: Record "WAIR Event Log";
         ItemLedgerEntry: Record "Item Ledger Entry";
-        SalesOrderWRG: Record "Sales Order WRG";
-        SalesOrderLineWRG: Record "Sales Order Line WRG";
-        DiscountWRG: Record "Discount WRG";
+        TempSalesOrderWRG: Record "Sales Order WRG";
+        TempSalesOrderLineWRG: Record "Sales Order Line WRG";
+        TempDiscountWRG: Record "Discount WRG";
         FashionWAIRSetup: Record "Fashion-WAIR Setup";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         SalesApiHandlerWRG: Codeunit "Sales Api Handler WRG";
@@ -150,12 +150,12 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Historical Data", WAIRDataType::Sales, WAIRTransactionType::"Add Data");
 
-        ClearExportContainer(SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+        ClearExportContainer(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
 
         FashionWAIRSetup.ReadIsolation(IsolationLevel::UpdLock);
         GetWAIRSetup(FashionWAIRSetup);
 
-        OnBeforeExportSalesILE(ItemLedgerEntry, IsHandled, SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+        OnBeforeExportSalesILE(ItemLedgerEntry, IsHandled, TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
         if not IsHandled then begin
             // Sales data from Item Ledger Entries for own stores and ecom (no wholesale)
             SalesItemLedgerEntriesSetFilters(FromEntryNo, ToEntryNo, ItemLedgerEntry);
@@ -165,16 +165,16 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count(), StrSubstNo(ExportingSalesLbl, CurrBatch, TotalBatches));
                 repeat
-                    CreateSalesWRGFromItemLedgerEntry(ItemLedgerEntry, SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+                    CreateSalesWRGFromItemLedgerEntry(ItemLedgerEntry, TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until ItemLedgerEntry.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := SalesOrderWRG.Count();
+        TotalRecords := TempSalesOrderWRG.Count();
         if TotalRecords > 0 then begin
-            IsSuccessful := SalesApiHandlerWRG.Send(SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+            IsSuccessful := SalesApiHandlerWRG.Send(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
 
             if IsSuccessful and (ItemLedgerEntry."Entry No." >= FashionWAIRSetup."Last ILE No. Historic Sales") then begin
                 FashionWAIRSetup.Validate("Last ILE No. Historic Sales", ItemLedgerEntry."Entry No.");
@@ -276,9 +276,9 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     local procedure ExportSalesSLSRPTEntriesBatch(FromEntryNo: Integer; ToEntryNo: Integer; CurrBatch: Integer; TotalBatches: Integer): Boolean
     var
         WAIREventLog: Record "WAIR Event Log";
-        SalesOrderWRG: Record "Sales Order WRG";
-        SalesOrderLineWRG: Record "Sales Order Line WRG";
-        DiscountWRG: Record "Discount WRG";
+        TempSalesOrderWRG: Record "Sales Order WRG";
+        TempSalesOrderLineWRG: Record "Sales Order Line WRG";
+        TempDiscountWRG: Record "Discount WRG";
         FashionWAIRSetup: Record "Fashion-WAIR Setup";
         BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -291,12 +291,12 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Historical Data", WAIRDataType::Sales, WAIRTransactionType::"Add Data");
 
-        ClearExportContainer(SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+        ClearExportContainer(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
 
         FashionWAIRSetup.ReadIsolation(IsolationLevel::UpdLock);
         GetWAIRSetup(FashionWAIRSetup);
 
-        OnBeforeExportSalesSLSRPT(BETFNINSLSRPTStatisticEnt, IsHandled, SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+        OnBeforeExportSalesSLSRPT(BETFNINSLSRPTStatisticEnt, IsHandled, TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
         if not IsHandled then begin
             // SLSRPT Statistic with summarized sales data from foreign areas and consignment
             SLSRPTStatisticEntriesSetFilters(FromEntryNo, ToEntryNo, BETFNINSLSRPTStatisticEnt);
@@ -305,16 +305,16 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(BETFNINSLSRPTStatisticEnt.Count(), StrSubstNo(ExportingSLSRPTLbl, CurrBatch, TotalBatches));
                 repeat
-                    CreateSalesWRGFromSLSRPRTStatisticEntry(SalesOrderWRG, SalesOrderLineWRG, DiscountWRG, BETFNINSLSRPTStatisticEnt, IsHandled);
+                    CreateSalesWRGFromSLSRPRTStatisticEntry(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG, BETFNINSLSRPTStatisticEnt, IsHandled);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNINSLSRPTStatisticEnt.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
             end;
         end;
 
-        TotalRecords := SalesOrderWRG.Count();
+        TotalRecords := TempSalesOrderWRG.Count();
         if TotalRecords > 0 then begin
-            IsSuccessful := SalesApiHandlerWRG.Send(SalesOrderWRG, SalesOrderLineWRG, DiscountWRG);
+            IsSuccessful := SalesApiHandlerWRG.Send(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
 
             StoreLastExportedSLSRPTStatisticEntryNo(FashionWAIRSetup, BETFNINSLSRPTStatisticEnt, IsSuccessful);
         end else
@@ -596,7 +596,7 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     var
         WAIREventLog: Record "WAIR Event Log";
         ItemLedgerEntry: Record "Item Ledger Entry";
-        StockMutationWRG: Record "Stock Mutation WRG";
+        TempStockMutationWRG: Record "Stock Mutation WRG";
         FashionWAIRSetup: Record "Fashion-WAIR Setup";
         StockMutationApiHandlerWRG: Codeunit "Stock Mutation Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -608,13 +608,13 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Historical Data", WAIRDataType::"Stock Mutations", WAIRTransactionType::"Add Data");
 
-        StockMutationWRG.Reset();
-        StockMutationWRG.DeleteAll(false);
+        TempStockMutationWRG.Reset();
+        TempStockMutationWRG.DeleteAll(false);
 
         FashionWAIRSetup.ReadIsolation(IsolationLevel::UpdLock);
         GetWAIRSetup(FashionWAIRSetup);
 
-        OnBeforeExportStockMutations(ItemLedgerEntry, IsHandled, StockMutationWRG);
+        OnBeforeExportStockMutations(ItemLedgerEntry, IsHandled, TempStockMutationWRG);
         if not IsHandled then begin
             ItemLedgerEntry.Reset();
             if ToEntryNo > 0 then
@@ -628,9 +628,9 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
                 BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count(), StrSubstNo(ExportingStockMutationsLbl, CurrBatch, TotalBatches));
 
                 repeat
-                    FillStockMutationFromItemLedgerEntry(ItemLedgerEntry, StockMutationWRG);
-                    OnExportStockMutationsOnBeforeInsertBuffer(ItemLedgerEntry, StockMutationWRG);
-                    StockMutationWRG.Insert(true);
+                    FillStockMutationFromItemLedgerEntry(ItemLedgerEntry, TempStockMutationWRG);
+                    OnExportStockMutationsOnBeforeInsertBuffer(ItemLedgerEntry, TempStockMutationWRG);
+                    TempStockMutationWRG.Insert(true);
 
                     BETFNDialogMgt.UpdateDialog(0);
                 until ItemLedgerEntry.Next() = 0;
@@ -638,9 +638,9 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
             end;
         end;
 
-        TotalRecords := StockMutationWRG.Count();
+        TotalRecords := TempStockMutationWRG.Count();
         if TotalRecords > 0 then begin
-            IsSuccessful := StockMutationApiHandlerWRG.Send(StockMutationWRG);
+            IsSuccessful := StockMutationApiHandlerWRG.Send(TempStockMutationWRG);
 
             StoreLastExportedItemLedgerEntryNo(ItemLedgerEntry, FashionWAIRSetup, IsSuccessful);
         end else

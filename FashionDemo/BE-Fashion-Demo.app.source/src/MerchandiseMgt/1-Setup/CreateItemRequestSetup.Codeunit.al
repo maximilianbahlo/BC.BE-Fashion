@@ -6,7 +6,7 @@ codeunit 5241186 "Create Item Request Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Item Request Setup" = RIM;
+        tabledata "BET FN Item Request Setup" = rim;
 
     trigger OnRun()
     begin

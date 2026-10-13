@@ -171,8 +171,10 @@ page 5232578 "BET FN Model Assigned Colours"
                     trigger OnAction()
                     var
                         BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                        ValidateColourPictureQst: Label 'Do you want to validate the colour pictures? The validation might take time.';
                     begin
-                        BETFNColourFunctionsFN.ValidateColourPictureInColourAssigned();
+                        if Confirm(ValidateColourPictureQst) then
+                            BETFNColourFunctionsFN.ValidateColourPictureInColourAssigned();
                     end;
                 }
             }
@@ -185,9 +187,17 @@ page 5232578 "BET FN Model Assigned Colours"
 
                 actionref("Run Validate Colour Pictures_Promoted"; "Run Validate Colour Pictures")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#50097 Pending removal - action is no longer promoted';
+                    ObsoleteTag = '28.4';
                 }
                 actionref("&Delete Colour Picture_Promoted"; "&Delete Colour Picture")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#50097 Pending removal - action is no longer promoted';
+                    ObsoleteTag = '28.4';
                 }
                 actionref("&Season_Promoted"; "&Season")
                 {

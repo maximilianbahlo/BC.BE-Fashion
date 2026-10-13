@@ -1,6 +1,9 @@
 <#
 .SYNOPSIS
     Builds a machine-readable plan for a BC.BE-Fashion version upgrade.
+.DESCRIPTION
+    Includes repository AL-Go settings and resolves project repoVersion values
+    from the repository when no explicit project override exists.
 #>
 [CmdletBinding()]
 param(
@@ -94,19 +97,29 @@ $internalDependencies = @(
     }
 )
 
-$settings = @(
+$globalSettingsPath = Join-Path $root '.github/AL-Go-Settings.json'
+$globalSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath $globalSettingsPath | ConvertFrom-Json -ErrorAction Stop
+$settingsFiles = @(
+    Get-Item -LiteralPath $globalSettingsPath
     Get-ChildItem -LiteralPath $root -Recurse -Force -File -Filter settings.json |
         Where-Object { $_.FullName -match '[\\/]\.AL-Go[\\/]settings\.json$' } |
-        Sort-Object FullName |
-        ForEach-Object {
-            $value = Get-Content -Raw -Encoding UTF8 -LiteralPath $_.FullName | ConvertFrom-Json -ErrorAction Stop
-            [pscustomobject]@{
-                Path = [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/')
-                RepoVersion = [string]$value.repoVersion
-                Artifact = [string]$value.artifact
-                VersioningStrategy = [string]$value.versioningStrategy
-            }
+        Sort-Object FullName
+)
+$settings = @(
+    foreach ($file in $settingsFiles) {
+        $value = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName | ConvertFrom-Json -ErrorAction Stop
+        $repoVersion = if ($value.PSObject.Properties.Name -contains 'repoVersion') {
+            [string]$value.repoVersion
+        } else {
+            [string]$globalSettings.repoVersion
         }
+        [pscustomobject]@{
+            Path = [IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')
+            RepoVersion = $repoVersion
+            Artifact = [string]$value.artifact
+            VersioningStrategy = [string]$value.versioningStrategy
+        }
+    }
 )
 
 $gitBranch = git -C $root branch --show-current

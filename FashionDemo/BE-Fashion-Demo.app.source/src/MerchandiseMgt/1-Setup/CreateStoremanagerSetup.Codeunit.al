@@ -7,9 +7,9 @@ codeunit 5241187 "Create Storemanager Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Location Assigned" = R,
-        tabledata "BET FN Mob Storemanager Setup" = RIM,
-        tabledata "Warehouse Employee" = RI;
+        tabledata "BET FN Location Assigned" = r,
+        tabledata "BET FN Mob Storemanager Setup" = rim,
+        tabledata "Warehouse Employee" = ri;
 
     trigger OnRun()
     begin

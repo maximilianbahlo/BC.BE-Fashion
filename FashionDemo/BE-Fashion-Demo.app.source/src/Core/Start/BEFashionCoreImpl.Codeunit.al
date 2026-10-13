@@ -43,6 +43,7 @@ codeunit 5241211 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
         CreateReturnReason: Codeunit "Create Return Reason";
         CreateShipmentMethod: Codeunit "Create Shipment Method";
         CreateSalesPnPurch: Codeunit "Create Sales Pn/Purch";
+        CreateShippingAgent: Codeunit "Create Shipping Agent";
         CreateShippingUnit: Codeunit "Create Shipping Unit";
         CreateShippingCost: Codeunit "Create Shipping Cost";
     begin
@@ -52,6 +53,7 @@ codeunit 5241211 "BE-Fashion Core Impl" implements "Contoso Demo Data Module"
         CreateReturnReason.Run();
         CreateShipmentMethod.Run();
         CreateSalesPnPurch.Run();
+        CreateShippingAgent.Run();
         CreateShippingUnit.Run();
         CreateShippingCost.Run();
     end;

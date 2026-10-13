@@ -6,8 +6,8 @@ codeunit 5241263 "Create Rounded Price"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Rounded Prices Header" = RI,
-        tabledata "BET FN Rounded Prices Line" = RI;
+        tabledata "BET FN Rounded Prices Header" = ri,
+        tabledata "BET FN Rounded Prices Line" = ri;
 
     var
         BETFNRoundedPricesHeaderGlobal: Record "BET FN Rounded Prices Header";

@@ -6,7 +6,7 @@ codeunit 5399173 "Create Item Category Vendor"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Item Category Vendor" = RI;
+        tabledata "BET FN Item Category Vendor" = ri;
 
     var
         ItemCategoryModule: Codeunit "Create Item Category";

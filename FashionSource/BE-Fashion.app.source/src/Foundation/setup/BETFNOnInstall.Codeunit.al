@@ -35,7 +35,8 @@
         this.InsertCueSetup();
         this.SetupReports();
         this.SetAutoTestMode();
-        UpgradeTag.SetUpgradeTag(SeasonUpgradeMgt.GetSeasonTypeEnumUpgradeTag());
+        if not UpgradeTag.HasUpgradeTag(SeasonUpgradeMgt.GetSeasonTypeEnumUpgradeTag()) then
+            UpgradeTag.SetUpgradeTag(SeasonUpgradeMgt.GetSeasonTypeEnumUpgradeTag());
     end;
 
     procedure FirstInsertAllSetups()

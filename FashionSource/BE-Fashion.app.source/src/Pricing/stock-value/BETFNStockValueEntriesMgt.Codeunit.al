@@ -59,6 +59,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         ReductionExp_L: Decimal;
         TotalApplQty_L: Decimal;
         ValuationPrice_L: Decimal;
+        IsHandled: Boolean;
         NonGrossSalesValueFoundForPostingErr: Label 'Non Gross Sales Value found for posting %1 (Item %2, Variant %3, Quantity %4).', Comment = '%1 %2 %3 %4';
     begin
         ValuationPrice_L := 0;
@@ -137,10 +138,12 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             end;
         end;
         // Prüfung, dass bei Zugängen jeglicher Art ein Lagerwert VK-Eingetragen ist....
+        OnBeforeCheckNonGrossSalesValueFoundForPosting(StockValueEntry_GT, IsHandled);
         if StockValueEntry_GT."Valued Quantity" > 0 then
             if not BETFNFashionSetup."Non Gross Sales Price necess." then
-                if StockValueEntry_GT."Sales Stock Value" = 0 then
-                    Error(NonGrossSalesValueFoundForPostingErr, StockValueEntry_GT."Item Ledger Entry Type", StockValueEntry_GT."Item No.", StockValueEntry_GT."Variant Code", StockValueEntry_GT."Valued Quantity");
+                if not IsHandled then
+                    if StockValueEntry_GT."Sales Stock Value" = 0 then
+                        Error(NonGrossSalesValueFoundForPostingErr, StockValueEntry_GT."Item Ledger Entry Type", StockValueEntry_GT."Item No.", StockValueEntry_GT."Variant Code", StockValueEntry_GT."Valued Quantity");
 
         StockValueEntry_GT.Insert();
 
@@ -437,6 +440,11 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
             GotFashionSetup := true;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckNonGrossSalesValueFoundForPosting(var BETFNStockValueEntry: Record "BET FN Stock Value Entry"; var IsHandled: Boolean)
+    begin
     end;
 }
 

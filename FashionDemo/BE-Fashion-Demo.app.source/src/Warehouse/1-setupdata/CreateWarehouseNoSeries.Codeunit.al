@@ -10,11 +10,11 @@ codeunit 5241256 "Create Warehouse No Series"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN BE Warehouse Setup" = RIM,
-        tabledata "BET FN Fashion Setup" = RM,
-        tabledata "Warehouse Journal Batch" = RI,
-        tabledata "Warehouse Journal Template" = RI,
-        tabledata "Warehouse Setup" = RIM;
+        tabledata "BET FN BE Warehouse Setup" = rim,
+        tabledata "BET FN Fashion Setup" = rm,
+        tabledata "Warehouse Journal Batch" = ri,
+        tabledata "Warehouse Journal Template" = ri,
+        tabledata "Warehouse Setup" = rim;
 
     var
         NoSeries: Record "No. Series";

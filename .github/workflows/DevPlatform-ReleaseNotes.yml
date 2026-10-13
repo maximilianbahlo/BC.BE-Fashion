@@ -1,0 +1,31 @@
+name: DevPlatform Release Notes
+
+on:
+  workflow_run:
+    workflows: ["Create release"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        required: true
+      solution:
+        description: One solution key (optional, default all)
+        required: false
+      dry-run:
+        description: "Artifact only, no docs PR"
+        type: boolean
+        default: false
+
+jobs:
+  release-notes:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    uses: BE-terna-OneBC/BE-DevPlatform/.github/workflows/release-notes.yml@release/1.0.0
+    with:
+      tag: ${{ inputs.tag || 'latest' }}
+      solution: ${{ inputs.solution || '' }}
+      dry-run: ${{ inputs.dry-run || false }}
+    secrets:
+      DEVPLATFORM_APP_PRIVATE_KEY: ${{ secrets.DEVPLATFORM_APP_PRIVATE_KEY }}
+      RELEASE_NOTES_FOUNDRY_ENDPOINT: ${{ secrets.RELEASE_NOTES_FOUNDRY_ENDPOINT }}
+      RELEASE_NOTES_FOUNDRY_API_KEY: ${{ secrets.RELEASE_NOTES_FOUNDRY_API_KEY }}

@@ -11,8 +11,8 @@ codeunit 5241183 "Mod Item Category Postinggrp"
     Access = Internal;
     Permissions =
         tabledata "BET FN Vendor Consgt Condition" = ri,
-        tabledata Item = RM,
-        tabledata "Item Category" = RM,
+        tabledata Item = rm,
+        tabledata "Item Category" = rm,
         tabledata Vendor = rm;
 
     var

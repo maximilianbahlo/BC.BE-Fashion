@@ -22,7 +22,7 @@ page 5232577 "BET FN Model Variants FactB"
             }
             field("No. of Colours"; Rec."BET FN No Of Colours")
             {
-                DrillDownPageId = "BET FN Model Assigned Colours";
+                DrillDownPageId = "BET FN Assigned Colours";
             }
             field("Nos. of Washing Labels"; Rec."BET FN No Of Washing Labels")
             {

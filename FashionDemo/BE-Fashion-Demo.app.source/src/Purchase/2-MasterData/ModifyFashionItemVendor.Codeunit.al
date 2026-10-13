@@ -21,15 +21,43 @@ codeunit 5241267 "Modify Fashion Item Vendor"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
+        ModifyItemVendor(InventoryModule.CreateItemPantsSlimRift(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemPantPerfectSlimQuasar(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemJeggingsSlimFitEnigma(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemSkirtSapporoCrest(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateRockSapporo_With_VAS(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemSkirtAlinaMirage(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemBlousePeggyNebula(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemShirtPatternedMytikas(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemShirtElvioZephyr(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemFrehUpVervo(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemRunnersJacketMen(), VendorModule.CreateVendorModehausZuberGmbH(), '');
+        ModifyItemVendor(InventoryModule.CreateItemEPTestMirage(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemOuterFabricD51963Crest(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemPremiumYarn30Crest(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemPremiumYarn50Crest(), VendorModule.CreateVendorModehausBeckerKG(), '');
+        ModifyItemVendor(InventoryModule.CreateItemPremiumYarn75Crest(), VendorModule.CreateVendorMaxTrendCo(), '');
+        ModifyItemVendor(InventoryModule.CreateItemZipperBandElastic(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemSizelabelDetail(), VendorModule.CreateVendorPhoenixCouture(), '');
+        ModifyItemVendor(InventoryModule.CreateItemCareLabel(), VendorModule.CreateVendorStyleImportExport(), '');
+        ModifyItemVendor(InventoryModule.CreateItemHangtag(), VendorModule.CreateVendorStyleImportExport(), '');
+        ModifyItemVendor(InventoryModule.CreateItemZipperCrest(), VendorModule.CreateVendorHauteHassan(), '');
+        ModifyItemVendor(InventoryModule.CreateItemOuterFabric67130Cerulean(), VendorModule.CreateVendorModehausZuberGmbH(), VendorNoLabels.GetVendorItem67130Tok());
+        ModifyItemVendor(InventoryModule.CreateItemIronOnFleeceG813(), VendorModule.CreateVendorFashionistasParadiseAG(), VendorNoLabels.GetVendorItemG813Tok());
+        ModifyItemVendor(InventoryModule.CreateItemNetLiningForBags(), VendorModule.CreateVendorHauteHassan(), VendorNoLabels.GetVendorItem1850Tok());
+        ModifyItemVendor(InventoryModule.CreateItemMetalButton(), VendorModule.CreateVendorFashionistaAG(), '');
+        ModifyItemVendor(InventoryModule.CreateItemZipperCenterConicGrip(), VendorModule.CreateVendorFashionistasHavenKG(), VendorNoLabels.GetVendorItem0945988Tok());
+        ModifyItemVendor(InventoryModule.CreateItemAufstickerCouture(), VendorModule.CreateVendorPhoenixCouture(), VendorNoLabels.GetVendorItem016546512Tok());
+        ModifyItemVendor(InventoryModule.CreateItemKragenfleece(), VendorModule.CreateVendorChicCoutureSpA(), VendorNoLabels.GetVendorItem6000Tok());
+        ModifyItemVendor(InventoryModule.CreateItemTshirtBasicRaiment(), VendorModule.CreateVendorFashionJetDistributionConcept(), VendorNoLabels.GetVendorItem5155390367Tok());
+        ModifyItemVendor(InventoryModule.CreateItemVestKopenhagenCrest(), VendorModule.CreateVendorHauteHassan(), VendorNoLabels.GetVendorItem1100308Tok());
+
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
-        ModifyItemVendor(InventoryModule.CreateItemSkirtSapporoCrest(), VendorModule.CreateVendorFashionFocusGroup(), VendorNoLabels.GetVendorItem32023Tok());
-        ModifyItemVendor(InventoryModule.CreateItemSkirtAlinaMirage(), VendorModule.CreateVendorModeguruAG(), VendorNoLabels.GetAlinaLbl());
         ModifyItemVendor(InventoryModule.CreateItemSkirtPeggNebula(), VendorModule.CreateVendorEleganzBoutiqueGmbH(), VendorNoLabels.GetVendorItem37183137Tok());
         ModifyItemVendor(InventoryModule.CreateItemBlousePeruVerve(), VendorModule.CreateVendorModehausFischerKG(), ItemModule.GetBlousePeruLbl());
         ModifyItemVendor(InventoryModule.CreateItemBlouseBoliviaVerve(), VendorModule.CreateVendorModehausFischerKG(), ItemModule.GetBlouseBoliviaLbl());
-        ModifyItemVendor(InventoryModule.CreateItemBlousePeggyNebula(), VendorModule.CreateVendorEleganzBoutiqueGmbH(), VendorNoLabels.GetVendorItem1020099Tok());
         ModifyItemVendor(InventoryModule.CreateItemPantQuasar(), VendorModule.CreateVendorOUTDOOR(), VendorNoLabels.GetVendorItemTinaTok());
         ModifyItemVendor(InventoryModule.CreateItemCarolinePulse(), VendorModule.CreateVendorStyleEssenceCoLtd(), VendorNoLabels.GetVendorItem5809850Tok());
         ModifyItemVendor(InventoryModule.CreateItemPantPosh(), VendorModule.CreateVendorModehausZieglerKG(), VendorNoLabels.GetVendorItemProduct425baTok());
@@ -39,12 +67,10 @@ codeunit 5241267 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemPulloverZenaCouture(), VendorModule.CreateVendorStyleEssenceCoLtd(), VendorNoLabels.GetVendorItem080410Tok());
         ModifyItemVendor(InventoryModule.CreateItemPulloverTurinApparel(), VendorModule.CreateVendorFashionistasEmporiumAG(), VendorNoLabels.GetVendorItem101000911Tok());
         ModifyItemVendor(InventoryModule.CreateItemPulloverTurinApparel(), VendorModule.CreateVendorFashionJetDistributionConcept(), VendorNoLabels.GetVendorItem51553903Tok());
-        ModifyItemVendor(InventoryModule.CreateItemTshirtBasicRaiment(), VendorModule.CreateVendorFashionJetDistributionConcept(), VendorNoLabels.GetVendorItem5155390367Tok());
         ModifyItemVendor(InventoryModule.CreateItemTshirtShirtRift(), VendorModule.CreateVendorFashionistaAG(), VendorNoLabels.GetVendorItem12345Tok());
         ModifyItemVendor(InventoryModule.CreateItemTshirtLotOpal(), VendorModule.CreateVendorFashionEmpireKG(), VendorNoLabels.GetVendorItemJosefineTok());
         ModifyItemVendor(InventoryModule.CreateItemLongtopRhapsody(), VendorModule.CreateVendorGlanzUndGlamourAG(), VendorNoLabels.GetVendorItem12475Tok());
         ModifyItemVendor(InventoryModule.CreateItemVestRadiant(), VendorModule.CreateVendorFashionQueenGmbH(), VendorNoLabels.GetVendorItem72504Tok());
-        ModifyItemVendor(InventoryModule.CreateItemVestKopenhagenCrest(), VendorModule.CreateVendorHauteHassan(), VendorNoLabels.GetVendorItem1100308Tok());
         ModifyItemVendor(InventoryModule.CreateItemJacketNoir(), VendorModule.CreateVendorFashionistaZoneKG(), VendorNoLabels.GetVendorItem4938Tok());
         ModifyItemVendor(InventoryModule.CreateItemBlazerVortex(), VendorModule.CreateVendorDashingTextileCoLtd(), VendorNoLabels.GetVendorItem918840Tok());
         ModifyItemVendor(InventoryModule.CreateItemBlazerPeggyEpic(), VendorModule.CreateVendorEPIC(), VendorNoLabels.GetVendorItem110230Tok());
@@ -67,14 +93,12 @@ codeunit 5241267 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemStableSilverRingElysium(), VendorModule.CreateVendorSchickSchnGmbH(), VendorNoLabels.GetVendorItem3874Tok());
         ModifyItemVendor(InventoryModule.CreateItemRingDream(), VendorModule.CreateVendorEleganzBoutiqueGmbH(), VendorNoLabels.GetVendorItem4584234Tok());
         ModifyItemVendor(InventoryModule.CreateItemWomensShoesEleganceMirage(), VendorModule.CreateVendorModeguruAG(), VendorNoLabels.GetVendorItem0509012Tok());
-        ModifyItemVendor(InventoryModule.CreateItemShirtPatternedMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtPatternedRetroMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtStretchMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtFinePatternMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemMensSuitSimonZephyr(), VendorModule.CreateVendorFashionFocusGroup(), '');
         ModifyItemVendor(InventoryModule.CreateItemMensSuitFlintZephyr(), VendorModule.CreateVendorFashionFocusGroup(), '');
-        ModifyItemVendor(InventoryModule.CreateItemShirtElvioZephyr(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemShirtBlackLineBusinessZephyr(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
         ModifyItemVendor(InventoryModule.CreateItemPocketSquareEon(), VendorModule.CreateVendorHauteHassan(), '');
         ModifyItemVendor(InventoryModule.CreateItemNecktieSlimMytikas(), VendorModule.CreateVendorHerrenhemdGmbHCoKG(), '');
@@ -136,28 +160,10 @@ codeunit 5241267 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemNitroTeamEnchant(), VendorModule.CreateVendorFashionTextileAG(), '830015');
         ModifyItemVendor(InventoryModule.CreateItemJoggingSuitXFitRhapsody(), VendorModule.CreateVendorGlanzUndGlamourAG(), VendorNoLabels.GetVendorItemTFD160129P1Tok());
         ModifyItemVendor(InventoryModule.CreateItemSkirtCrest(), VendorModule.CreateVendorFashionFocusGroup(), VendorNoLabels.GetVendorItem32023Tok());
-        ModifyItemVendor(InventoryModule.CreateItemOuterFabricD51963Crest(), VendorModule.CreateVendorHauteHassan(), '');
-        ModifyItemVendor(InventoryModule.CreateItemPremiumYarn30Crest(), VendorModule.CreateVendorHauteHassan(), '');
-        ModifyItemVendor(InventoryModule.CreateItemPremiumYarn50Crest(), VendorModule.CreateVendorModehausBeckerKG(), '');
-        ModifyItemVendor(InventoryModule.CreateItemPremiumYarn75Crest(), VendorModule.CreateVendorMaxTrendCo(), '');
-        ModifyItemVendor(InventoryModule.CreateItemZipperBandElastic(), VendorModule.CreateVendorHauteHassan(), '');
-        ModifyItemVendor(InventoryModule.CreateItemSizelabelDetail(), VendorModule.CreateVendorPhoenixCouture(), '');
-        ModifyItemVendor(InventoryModule.CreateItemCareLabel(), VendorModule.CreateVendorStyleImportExport(), '');
-        ModifyItemVendor(InventoryModule.CreateItemHangtag(), VendorModule.CreateVendorStyleImportExport(), '');
-        ModifyItemVendor(InventoryModule.CreateItemZipperCrest(), VendorModule.CreateVendorHauteHassan(), '');
         ModifyItemVendor(InventoryModule.CreateItemCupBraPetal(), VendorModule.CreateVendorFashionistaBoutiqueKG(), VendorNoLabels.GetVendorItem20160704Tok());
         ModifyItemVendor(InventoryModule.CreateItemTopDrapes(), VendorModule.CreateVendorFashionEmpireGmbH(), '');
-        ModifyItemVendor(InventoryModule.CreateItemRunnersJacketMen(), VendorModule.CreateVendorHereihaTextilGmbH(), '');
-        ModifyItemVendor(InventoryModule.CreateItemOuterFabric67130Cerulean(), VendorModule.CreateVendorModehausZuberGmbH(), VendorNoLabels.GetVendorItem67130Tok());
-        ModifyItemVendor(InventoryModule.CreateItemIronOnFleeceG813(), VendorModule.CreateVendorFashionistasParadiseAG(), VendorNoLabels.GetVendorItemG813Tok());
-        ModifyItemVendor(InventoryModule.CreateItemNetLiningForBags(), VendorModule.CreateVendorHauteHassan(), VendorNoLabels.GetVendorItem1850Tok());
-        ModifyItemVendor(InventoryModule.CreateItemKragenfleece(), VendorModule.CreateVendorChicCoutureSpA(), VendorNoLabels.GetVendorItem6000Tok());
-        ModifyItemVendor(InventoryModule.CreateItemMetalButton(), VendorModule.CreateVendorFashionistaAG(), '');
-        ModifyItemVendor(InventoryModule.CreateItemZipperCenterConicGrip(), VendorModule.CreateVendorFashionistasHavenKG(), VendorNoLabels.GetVendorItem0945988Tok());
-        ModifyItemVendor(InventoryModule.CreateItemEPTestMirage(), VendorModule.CreateVendorModeguruAG(), VendorNoLabels.GetAlinaLbl());
         ModifyItemVendor(InventoryModule.CreateItemTestDurchschnittNexus(), VendorModule.CreateVendorFashionEmpireGmbH(), '');
         ModifyItemVendor(InventoryModule.CreateItemPantsPaninoRhapsody(), VendorModule.CreateVendorGlanzUndGlamourAG(), VendorNoLabels.GetVendorItemPU764217842187Tok());
-        ModifyItemVendor(InventoryModule.CreateItemAufstickerCouture(), VendorModule.CreateVendorModehausMllerKG(), VendorNoLabels.GetVendorItem016546512Tok());
         ModifyItemVendor(InventoryModule.CreateItemSkirtSusiInstyle(), VendorModule.CreateVendorFashionistaAG(), VendorNoLabels.GetVendorItem20100419Tok());
         ModifyItemVendor(InventoryModule.CreateItemClothTestRift(), VendorModule.CreateVendorModehausZwlferGmbH(), VendorNoLabels.GetVendorItemCloth123456Tok());
         ModifyItemVendor(InventoryModule.CreateItemPantNoir(), VendorModule.CreateVendorFashionistaZoneKG(), VendorNoLabels.GetVendorItem20120111Tok());
@@ -169,9 +175,6 @@ codeunit 5241267 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemBlouseThreads(), VendorModule.CreateVendorFashionEmpireGmbH(), VendorNoLabels.GetVendorItem1111Tok());
 
         //Consignment Items for Elegance GMBH Pakistan
-        ModifyItemVendor(InventoryModule.CreateItemPantsSlimRift(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
-        ModifyItemVendor(InventoryModule.CreateItemPantPerfectSlimQuasar(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItem1901500Tok());
-        ModifyItemVendor(InventoryModule.CreateItemJeggingsSlimFitEnigma(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
         ModifyItemVendor(InventoryModule.CreateItemCarolineStretchJeansPulse(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItem1040224Tok());
         ModifyItemVendor(InventoryModule.CreateItemPumpsStellar(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
         ModifyItemVendor(InventoryModule.CreateItemPulloverDidrickZeohyr(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
@@ -189,7 +192,6 @@ codeunit 5241267 "Modify Fashion Item Vendor"
         ModifyItemVendor(InventoryModule.CreateItemSlimFitJeansOrlandoOdysee(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
         ModifyItemVendor(InventoryModule.CreateItemBlazerStructuredKnitOdysee(), VendorModule.CreateVendorEleganceGMBHPakistan(), '');
         ModifyItemVendor(InventoryModule.CreateItemSkirtPulse(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItemSH001234Tok());
-        ModifyItemVendor(InventoryModule.CreateItemFrehUpVervo(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItem32023ATok());
         ModifyItemVendor(InventoryModule.CreateItemSatinLook20Vervo(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItem54023Tok());
         ModifyItemVendor(InventoryModule.CreateItemFlyAndCare40Vervo(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItem89045Tok());
         ModifyItemVendor(InventoryModule.CreateItemCountryClubVervo(), VendorModule.CreateVendorEleganceGMBHPakistan(), VendorNoLabels.GetVendorItem25074Tok());
@@ -205,7 +207,9 @@ codeunit 5241267 "Modify Fashion Item Vendor"
 
         Item.Validate("Vendor No.", VendorNo);
         if VendorItemNo <> '' then
-            Item.Validate("Vendor Item No.", VendorItemNo);
+            Item.Validate("Vendor Item No.", VendorItemNo)
+        else
+            Item.Validate("Vendor Item No.", '');
         Item.Modify(true);
     end;
 }

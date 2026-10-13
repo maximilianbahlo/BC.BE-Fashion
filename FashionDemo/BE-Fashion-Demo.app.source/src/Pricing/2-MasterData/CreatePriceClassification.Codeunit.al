@@ -6,8 +6,8 @@ codeunit 5241236 "Create Price Classification"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Price Class Rngs" = RI,
-        tabledata "BET FN Price Classification" = RI;
+        tabledata "BET FN Price Class Rngs" = ri,
+        tabledata "BET FN Price Classification" = ri;
 
     var
         BETFNPriceClassRngsGlobal: Record "BET FN Price Class Rngs";

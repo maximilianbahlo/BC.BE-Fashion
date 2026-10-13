@@ -5,7 +5,7 @@ codeunit 5594418 "Create Season Colour"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Season Colour" = RI;
+        tabledata "BET FN Season Colour" = ri;
 
     var
         BETFNSeasonColourGlobal: Record "BET FN Season Colour";

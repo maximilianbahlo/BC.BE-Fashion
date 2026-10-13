@@ -13,6 +13,7 @@ codeunit 5399153 "Inventory General Label Mgmt"
         CentralWarehouseBinManagedLbl: Label 'CentralWarehouseBinManaged', MaxLength = 30;
         CentralWarehouseRetailLbl: Label 'CentralWarehouseRetail', MaxLength = 30;
         CentralWarehouseWholesaleLbl: Label 'CentralWarehouseWholesale', MaxLength = 30;
+        ComponentWarehouseLbl: Label 'Component Warehouse', MaxLength = 30;
         DescBranchStoreBerlinLbl: Label 'Branch Store Berlin', MaxLength = 50;
         DescBranchStoreCologneLbl: Label 'Branch Store Cologne', MaxLength = 50;
         DescBranchStoreDarmstadtLbl: Label 'Branch Store Darmstadt', MaxLength = 50;
@@ -52,6 +53,7 @@ codeunit 5399153 "Inventory General Label Mgmt"
         Loc04Tok: Label '04', Locked = true, MaxLength = 10;
         Loc05Tok: Label '05', Locked = true, MaxLength = 10;
         Loc06Tok: Label '06', Locked = true, MaxLength = 10;
+        Loc99Tok: Label '99', Locked = true, MaxLength = 10;
         Loc101Tok: Label '101', Locked = true, MaxLength = 10;
         Loc102Tok: Label '102', Locked = true, MaxLength = 10;
         Loc103Tok: Label '103', Locked = true, MaxLength = 10;
@@ -366,13 +368,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         VVKTok: Label 'VVK', Locked = true, MaxLength = 10;
 
         // === Production BOM ===
-        ProdBOMNo0818Tok: Label '0818', Locked = true, MaxLength = 20;
-        ProdBOMNo5000151Tok: Label '5000151', Locked = true, MaxLength = 20;
-        ProdBOMNo5000152Tok: Label '5000152', Locked = true, MaxLength = 20;
-        ProdBOMNo5000153Tok: Label '5000153', Locked = true, MaxLength = 20;
-        ProdBOMNo5000155Tok: Label '5000155', Locked = true, MaxLength = 20;
-        ProdBOMNoF00020Tok: Label 'F00020', Locked = true, MaxLength = 20;
-        ProdBOMNoF00030Tok: Label 'F00030', Locked = true, MaxLength = 20;
 
         // === Routing ===
         RoutingNoA00010Tok: Label 'A00010', Locked = true, MaxLength = 20;
@@ -408,7 +403,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         BETernaFashionLbl: Label 'BeTerna Fashion', MaxLength = 30;
         BinocularsBD10x52BRLbl: Label 'Binoculars BD 10 x 52 BR', MaxLength = 50;
         DatabaseLbl: Label 'Database', MaxLength = 10;
-        DefaultBatchTok: Label 'DEFAULT', MaxLength = 10, Locked = true;
         DetailLbl: Label 'Detail', MaxLength = 10;
         EingTok: Label 'Eing', Locked = true, MaxLength = 10;
         EinlagkommLbl: Label 'Einlagkomm', MaxLength = 10;
@@ -429,7 +423,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         IngredientsLbl: Label 'Ingredients', MaxLength = 30;
         InStyleLbl: Label 'InStyle', MaxLength = 10;
         InvoiceLbl: Label 'Invoice', MaxLength = 10;
-        ItemJournalTemplateTok: Label 'ITEM', MaxLength = 10, Locked = true;
         KarinaLbl: Label 'Karina', MaxLength = 20;
         KoutureLbl: Label 'Kouture', MaxLength = 10;
         LabelLbl: Label 'Label', MaxLength = 10;
@@ -490,6 +483,11 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetCentralWarehouseWholesaleLbl(): Text[30]
     begin
         exit(CentralWarehouseWholesaleLbl);
+    end;
+
+    procedure GetComponentWarehouseLbl(): Text[30]
+    begin
+        exit(ComponentWarehouseLbl);
     end;
 
     procedure GetDescBranchStoreBerlinLbl(): Text[50]
@@ -685,6 +683,11 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetLoc06Tok(): Code[10]
     begin
         exit(Loc06Tok);
+    end;
+
+    procedure GetLoc99Tok(): Code[10]
+    begin
+        exit(Loc99Tok);
     end;
 
     procedure GetLoc101Tok(): Code[10]
@@ -2184,41 +2187,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
 
     // === Production BOM ===
 
-    procedure GetProdBOMNo0818Tok(): Code[20]
-    begin
-        exit(ProdBOMNo0818Tok);
-    end;
-
-    procedure GetProdBOMNo5000151Tok(): Code[20]
-    begin
-        exit(ProdBOMNo5000151Tok);
-    end;
-
-    procedure GetProdBOMNo5000152Tok(): Code[20]
-    begin
-        exit(ProdBOMNo5000152Tok);
-    end;
-
-    procedure GetProdBOMNo5000153Tok(): Code[20]
-    begin
-        exit(ProdBOMNo5000153Tok);
-    end;
-
-    procedure GetProdBOMNo5000155Tok(): Code[20]
-    begin
-        exit(ProdBOMNo5000155Tok);
-    end;
-
-    procedure GetProdBOMNoF00020Tok(): Code[20]
-    begin
-        exit(ProdBOMNoF00020Tok);
-    end;
-
-    procedure GetProdBOMNoF00030Tok(): Code[20]
-    begin
-        exit(ProdBOMNoF00030Tok);
-    end;
-
     // === Routing ===
 
     procedure GetRoutingNoA00010Tok(): Code[20]
@@ -2357,11 +2325,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(DatabaseLbl);
     end;
 
-    procedure GetDefaultBatchTok(): Code[10]
-    begin
-        exit(DefaultBatchTok);
-    end;
-
     procedure GetDetailLbl(): Code[10]
     begin
         exit(DetailLbl);
@@ -2460,11 +2423,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetInvoiceLbl(): Code[10]
     begin
         exit(InvoiceLbl);
-    end;
-
-    procedure GetItemJournalTemplateTok(): Code[10]
-    begin
-        exit(ItemJournalTemplateTok);
     end;
 
     procedure GetKarinaLbl(): Code[20]

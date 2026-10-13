@@ -5,7 +5,7 @@ using Microsoft.Projects.Resources.Resource;
 codeunit 5241224 "Create Ressources"
 {
     Access = Internal;
-    Permissions = tabledata Resource = RIM;
+    Permissions = tabledata Resource = rim;
 
     var
         ResourceGlobal: Record Resource;

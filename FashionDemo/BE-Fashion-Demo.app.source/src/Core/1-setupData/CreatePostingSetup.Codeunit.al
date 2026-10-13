@@ -1,29 +1,29 @@
 namespace BeTerna.Fashion.Demo.Core;
 
 using BeTerna.Fashion.Demo.Tool;
-using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Foundation.AuditCodes;
-using Microsoft.Foundation.NoSeries;
-using Microsoft.Foundation.UOM;
 
 codeunit 5241199 "Create Posting Setup"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Fashion Setup" = RM,
-        tabledata "Reason Code" = RI;
+        tabledata "BET FN Fashion Setup" = rm,
+        tabledata "Reason Code" = ri;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         SharedLabelProvider: Codeunit "Shared Label Provider";
-        AVISDIFFLbl: Label 'AVISDIFF', MaxLength = 10;
+        AVISDIFFTok: Label 'AVISDIFF', Locked = true, MaxLength = 10;
         AVISDIFFDescriptionLbl: Label 'Different Advice';
+        KBSRAWTok: Label 'KBS-RAW', Locked = true, MaxLength = 10;
+        KBSRAWDescriptionLbl: Label 'KBS RAW';
 
 
     trigger OnRun()
     begin
         ConfigureFashionSetupPostingOptions();
         CreateDiffAdviceReasonCodeGroups();
+        CreateKBSRAWReasonCodeGroups();
         SetupAdviceProcess();
     end;
 
@@ -44,7 +44,7 @@ codeunit 5241199 "Create Posting Setup"
         if not BETFNFashionSetup.Get() then
             exit;
         BETFNFashionSetup.Validate("Dif. AdviceGenB. Posting Group", SharedLabelProvider.GetInlandLbl());
-        BETFNFashionSetup.Validate("Dif. Advice Reason Code", AVISDIFFLbl);
+        BETFNFashionSetup.Validate("Dif. Advice Reason Code", AVISDIFFTok);
         BETFNFashionSetup.Modify(false);
     end;
 
@@ -58,11 +58,21 @@ codeunit 5241199 "Create Posting Setup"
         DiffrentAvisReasonCode.Insert(false);
     end;
 
-    local procedure CreateDiffAdviceReasonCodeGroups()
+    local procedure CreateDiffAdviceReasonCodeGroups(): Code[20]
     var
         DiffrentAvisReasonCode: Record "Reason Code";
     begin
         Clear(DiffrentAvisReasonCode);
-        CreateDiffAdviceReasonCodeGroup(DiffrentAvisReasonCode, AVISDIFFLbl, AVISDIFFDescriptionLbl);
+        CreateDiffAdviceReasonCodeGroup(DiffrentAvisReasonCode, AVISDIFFTok, AVISDIFFDescriptionLbl);
+        exit(AVISDIFFTok);
+    end;
+
+    procedure CreateKBSRAWReasonCodeGroups(): Code[20]
+    var
+        ReasonCode: Record "Reason Code";
+    begin
+        Clear(ReasonCode);
+        CreateDiffAdviceReasonCodeGroup(ReasonCode, KBSRAWTok, KBSRAWDescriptionLbl);
+        exit(KBSRAWTok);
     end;
 }

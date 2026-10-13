@@ -54,7 +54,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if (TransferHeader_PT."Transfer-from Code" = '') or (TransferHeader_PT."Transfer-to Code" = '') then
             exit;
 
-        if TransferHeader_PT."In-Transit Code" <> '' then
+        if (TransferHeader_PT."In-Transit Code" <> '') or TransferHeader_PT."Direct Transfer" then
             exit;
 
         // Prüfe Bedingungen für Direct Transfer
@@ -62,7 +62,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if Location_LT."Require Pick" or Location_LT."Require Shipment" then begin
             // Analog zur Prüfung im "OnValidate" des Felds "Direct Shipment"
             InventorySetup_LT.Get();
-            if InventorySetup_LT."Direct Transfer Posting" <> InventorySetup_LT."Direct Transfer Posting"::"Direct Transfer" then
+            if InventorySetup_LT."Direct Transfer Posting Type" <> InventorySetup_LT."Direct Transfer Posting Type"::"Direct Transfer" then
                 exit;
         end;
 
@@ -70,7 +70,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if Location_LT."Require Put-away" or Location_LT."Require Receive" then begin
             // Analog zur Prüfung im "OnValidate" des Felds "Direct Shipment"
             InventorySetup_LT.Get();
-            if InventorySetup_LT."Direct Transfer Posting" <> InventorySetup_LT."Direct Transfer Posting"::"Direct Transfer" then
+            if InventorySetup_LT."Direct Transfer Posting Type" <> InventorySetup_LT."Direct Transfer Posting Type"::"Direct Transfer" then
                 exit;
         end;
 
@@ -99,11 +99,18 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     /// </summary>
     /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
     procedure DisableDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
+    var
+        InTransitCode: Code[10];
     begin
         // "Direkte Umlagerung" deaktivieren, wenn ein Transitlagerort angegeben ist
         if TransferHeader_PT."No." <> '' then
-            if TransferHeader_PT."In-Transit Code" <> '' then
+            if (TransferHeader_PT."In-Transit Code" <> '') and TransferHeader_PT."Direct Transfer" then begin
+                // BC29 subcontracting reloads route defaults when disabling direct transfer.
+                InTransitCode := TransferHeader_PT."In-Transit Code";
                 TransferHeader_PT.Validate("Direct Transfer", false);
+                if TransferHeader_PT."In-Transit Code" <> InTransitCode then
+                    TransferHeader_PT.Validate("In-Transit Code", InTransitCode);
+            end;
     end;
 
     /// <summary>
@@ -537,4 +544,3 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     begin
     end;
 }
-

@@ -1,9 +1,11 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v9.2/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
   "type": "AppSource App",
-  "templateSha": "778522d20bf9b21903b3357c3ea191ed97a94d62",
+  "templateSha": "2fe76ea957d364d5d7a7892fc4081404fa3a69b7",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
-  "artifact": "bcartifacts/Sandbox/28.5.54151.55594/de/latest",
+  "artifact": "bcartifacts/Sandbox/29.0.54011.56057/de/latest",
+  "repoVersion": "29.0",
+  "versioningStrategy": 16,
   "runNumberOffset": 200000,
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
@@ -12,7 +14,7 @@
     ".github/*"
   ],
   "incrementalBuilds": {
-    "onPush": false,
+    "onPush": true,
     "onPull_Request": true,
     "onSchedule": false,
     "retentionDays": 30,

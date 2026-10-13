@@ -3,6 +3,8 @@ namespace BeTerna.Fashion.Demo.Purchase;
 using BeTerna.Fashion.Demo.Inventory;
 using BeTerna.Fashion.Demo.Tool;
 using BeTerna.Fashion.Demo.Warehouse;
+using Microsoft.DemoData.Inventory;
+using Microsoft.DemoTool.Helpers;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Journal;
 using Microsoft.Inventory.Ledger;
@@ -249,13 +251,17 @@ codeunit 5594426 "Create Inventory for Item"
         WarehouseJournalLine: Record "Warehouse Journal Line";
         WMSManagement: Codeunit "WMS Management";
         BETFNWhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
+        ContosoUtilities: Codeunit "Contoso Utilities";
+        CreateItemJournalTemplate: Codeunit "Create Item Journal Template";
+        EnsureItemJournalBatch: Codeunit "Ensure Item Journal Batch";
         ItemJournalTemplateType: Enum "Item Journal Template Type";
         PostingBinCode: Code[20];
         IsHandled: Boolean;
     begin
+        EnsureItemJournalBatch.EnsureDefaultItemJournalBatch();
         ItemJournalLine.Init();
-        ItemJournalLine.Validate("Journal Template Name", LabelMgmt.GetItemJournalTemplateTok());
-        ItemJournalLine.Validate("Journal Batch Name", LabelMgmt.GetDefaultBatchTok());
+        ItemJournalLine.Validate("Journal Template Name", CreateItemJournalTemplate.ItemJournalTemplate());
+        ItemJournalLine.Validate("Journal Batch Name", ContosoUtilities.GetDefaultBatchNameLbl());
         ItemJournalLine.Validate("Posting Date", WorkDate());
         ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
         ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());

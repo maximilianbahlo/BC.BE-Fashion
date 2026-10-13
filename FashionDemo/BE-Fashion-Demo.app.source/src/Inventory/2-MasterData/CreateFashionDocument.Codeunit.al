@@ -11,10 +11,10 @@ codeunit 5594420 "Create Fashion Document"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Attachment Type" = RI,
-        tabledata "BET FN Fashion Doc Src Tabs" = RI,
-        tabledata "BET FN Fashion Doc Typ Assgd" = RI,
-        tabledata "BET FN Type Of Send Document" = RI;
+        tabledata "BET FN Attachment Type" = ri,
+        tabledata "BET FN Fashion Doc Src Tabs" = ri,
+        tabledata "BET FN Fashion Doc Typ Assgd" = ri,
+        tabledata "BET FN Type Of Send Document" = ri;
 
     var
         BETFNFashionDocSrcTabsGlobal: Record "BET FN Fashion Doc Src Tabs";

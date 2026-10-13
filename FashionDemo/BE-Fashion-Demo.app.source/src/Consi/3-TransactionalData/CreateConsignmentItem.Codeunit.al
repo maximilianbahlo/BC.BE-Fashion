@@ -17,10 +17,10 @@ codeunit 5241196 "Create Consignment Item"
     Access = Internal;
     Permissions =
         tabledata "BET FN Order Type" = r,
-        tabledata Item = R,
+        tabledata Item = r,
         tabledata "Sales Header" = im,
-        tabledata "Sales Invoice Header" = R,
-        tabledata "Sales Invoice Line" = R,
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Sales Invoice Line" = r,
         tabledata "Sales Line" = i;
 
     var

@@ -1,6 +1,9 @@
 <#
 .SYNOPSIS
     Applies approved BC.BE-Fashion version changes while preserving file layout.
+.DESCRIPTION
+    Updates the repository repoVersion and explicit project overrides while
+    leaving project settings that inherit the repository version unchanged.
 #>
 [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
 param(
@@ -41,6 +44,7 @@ $utf8WithoutBom = New-Object System.Text.UTF8Encoding($false)
 $changedFiles = New-Object System.Collections.Generic.List[string]
 
 function Set-FileText {
+    [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory = $true)][string]$Path,
         [Parameter(Mandatory = $true)][string]$OldText,
@@ -64,11 +68,11 @@ function Set-JsonStringProperty {
     )
 
     $pattern = [regex]::new('(?m)^(\s*"' + [regex]::Escape($Name) + '"\s*:\s*")[^"]*(")')
-    $matches = $pattern.Matches($Text)
-    if ($Required -and $matches.Count -eq 0) {
+    $propertyMatches = $pattern.Matches($Text)
+    if ($Required -and $propertyMatches.Count -eq 0) {
         throw "Expected a '$Name' property."
     }
-    if ($matches.Count -eq 0) { return $Text }
+    if ($propertyMatches.Count -eq 0) { return $Text }
     return $pattern.Replace($Text, '${1}' + $Value + '${2}', 1)
 }
 
@@ -117,11 +121,16 @@ foreach ($entry in $manifests.Values) {
     Set-FileText -Path $file.FullName -OldText $oldText -NewText $newText
 }
 
+$globalSettingsPath = Join-Path $root '.github/AL-Go-Settings.json'
+$oldText = Get-Content -Raw -Encoding UTF8 -LiteralPath $globalSettingsPath
+$newText = Set-JsonStringProperty -Text $oldText -Name 'repoVersion' -Value $TargetVersion -Required
+Set-FileText -Path $globalSettingsPath -OldText $oldText -NewText $newText
+
 $settingsFiles = Get-ChildItem -LiteralPath $root -Recurse -Force -File -Filter settings.json |
     Where-Object { $_.FullName -match '[\\/]\.AL-Go[\\/]settings\.json$' }
 foreach ($file in $settingsFiles) {
     $oldText = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
-    $newText = Set-JsonStringProperty -Text $oldText -Name 'repoVersion' -Value $TargetVersion -Required
+    $newText = Set-JsonStringProperty -Text $oldText -Name 'repoVersion' -Value $TargetVersion
     Set-FileText -Path $file.FullName -OldText $oldText -NewText $newText
 }
 

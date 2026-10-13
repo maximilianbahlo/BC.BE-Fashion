@@ -2,7 +2,7 @@
   "id": "a792c339-5211-42e7-9af2-30c75efa4b7b",
   "name": "BE-terna Fashion EDI",
   "publisher": "Be-terna",
-  "version": "28.5.0.0",
+  "version": "29.0.0.0",
   "brief": "BE-terna Fashion EDI",
   "description": "This extension provides EDI (Electronic Data Interchange) functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
   "privacyStatement": "https://www.be-terna.com/legal",
@@ -17,7 +17,7 @@
       "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
       "name": "BE-terna Fashion",
       "publisher": "BE-terna",
-      "version": "28.5.0.0"
+      "version": "29.0.0.0"
     }
   ],
   "internalsVisibleTo": [
@@ -28,9 +28,9 @@
     }
   ],
   "screenshots": [],
-  "platform": "28.0.0.0",
-  "application": "28.5.0.0",
-  "runtime": "17.1",
+  "platform": "29.0.0.0",
+  "application": "29.0.0.0",
+  "runtime": "18.0",
   "supportedLocales": [
     "en-US",
     "de-DE"

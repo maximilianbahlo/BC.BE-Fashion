@@ -35,7 +35,7 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
     procedure RetrieveStockTargets()
     var
         WAIREventLog: Record "WAIR Event Log";
-        RecommendedStockTargetWRG: Record "Recommended Stock Target WRG";
+        TempRecommendedStockTargetWRG: Record "Recommended Stock Target WRG";
         TempWRStockTargetHeaderToProcess: Record "WR Stock Target Header" temporary;
         RecommStockTargetApiHandlerWRG: Codeunit RecommStockTargetApiHandlerWRG;
         LastForeCastDate: DateTime;
@@ -45,14 +45,14 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Inbound, WAIREventType::Recommendation, WAIRDataType::"Stock Targets", WAIRTransactionType::"Request Data");
 
-        IsSuccessful := RecommStockTargetApiHandlerWRG.Retrieve(RecommendedStockTargetWRG);
+        IsSuccessful := RecommStockTargetApiHandlerWRG.Retrieve(TempRecommendedStockTargetWRG);
         if IsSuccessful then begin
-            RecommendedStockTargetWRG.SetCurrentKey("Forecast Date");
-            if RecommendedStockTargetWRG.FindSet() then begin
+            TempRecommendedStockTargetWRG.SetCurrentKey("Forecast Date");
+            if TempRecommendedStockTargetWRG.FindSet() then begin
                 Clear(LastForeCastDate);
                 repeat
-                    ImportStockTargetFromWAIR(RecommendedStockTargetWRG, TempWRStockTargetHeaderToProcess, LastForeCastDate);
-                until RecommendedStockTargetWRG.Next() = 0;
+                    ImportStockTargetFromWAIR(TempRecommendedStockTargetWRG, TempWRStockTargetHeaderToProcess, LastForeCastDate);
+                until TempRecommendedStockTargetWRG.Next() = 0;
 
                 GetSetup();
                 if FashionWAIRSetup."WR Stock Target Processing" then
@@ -60,7 +60,7 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
             end;
         end;
 
-        TotalRecords := RecommendedStockTargetWRG.Count();
+        TotalRecords := TempRecommendedStockTargetWRG.Count();
         WAIRManagement.FinishEventLog(WAIREventLog, IsSuccessful ? WAIRResult::Success : WAIRResult::Fail, TotalRecords);
         if not IsSuccessful then
             Message(FailedRetrieveErr);

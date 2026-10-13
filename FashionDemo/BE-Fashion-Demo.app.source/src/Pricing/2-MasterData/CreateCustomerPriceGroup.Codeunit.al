@@ -8,7 +8,7 @@ codeunit 5241235 "Create Customer Price Group"
 {
     Access = Internal;
     Permissions =
-tabledata "Customer Discount Group" = RI,
+tabledata "Customer Discount Group" = ri,
         tabledata "Customer Price Group" = rim;
 
     var

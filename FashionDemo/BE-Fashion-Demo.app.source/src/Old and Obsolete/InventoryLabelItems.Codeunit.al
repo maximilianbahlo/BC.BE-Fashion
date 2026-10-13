@@ -828,6 +828,27 @@ codeunit 5594423 "Inventory Label Items"
         exit(CreateItem2DescLbl);
     end;
 
+    procedure GetOuterFabricD51963Lbl(): Text[100]
+    begin
+        exit(CreateItem2DescLbl);
+    end;
+
+    procedure GetCreateItemTshirtShirtNexusDescLbl(): Text[100]
+    begin
+        exit(CreateItem2DescLbl);
+    end;
+
+    procedure GetCreateItemTshirtClassicDescLbl(): Text[100]
+    begin
+        exit(CreateItem2DescLbl);
+    end;
+
+    procedure GetCreateItemDunagreesMosaicDescLbl(): Text[100]
+    begin
+        exit(CreateItem2DescLbl);
+    end;
+
+
     procedure GetCreateItem5000050DescLbl(): Text[100]
     begin
         exit(CreateItem5000050DescLbl);
@@ -966,6 +987,11 @@ codeunit 5594423 "Inventory Label Items"
     procedure GetCreateItemPulloverDrapes2DescLbl(): Text[100]
     begin
         exit(CreateItemPulloverDrapes2DescLbl);
+    end;
+
+    procedure GetCreateItemSkirtDescLbl(): Text[100]
+    begin
+        exit(CreateItemPantBrendaPulseDescLbl);
     end;
 
     procedure GetCreateItemPulloverDrapesDescLbl(): Text[100]

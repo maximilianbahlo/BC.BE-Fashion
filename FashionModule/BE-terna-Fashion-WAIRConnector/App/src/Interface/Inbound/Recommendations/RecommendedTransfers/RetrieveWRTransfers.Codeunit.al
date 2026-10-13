@@ -40,7 +40,7 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
     procedure RetrieveWRTransfers()
     var
         WAIREventLog: Record "WAIR Event Log";
-        RecommendedTransferWRG: Record "Recommended Transfer WRG";
+        TempRecommendedTransferWRG: Record "Recommended Transfer WRG";
         WRTransferHeader: Record "WR Transfer Header";
         RecommendedTransferApiHndlrWRG: Codeunit RecommendedTransferApiHndlrWRG;
         TotalRecords: Integer;
@@ -51,13 +51,13 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
 
         GetSetup();
 
-        IsSuccessful := RecommendedTransferApiHndlrWRG.Retrieve(RecommendedTransferWRG, FashionWAIRSetup."WR Transfer Last Confirmed DT");
+        IsSuccessful := RecommendedTransferApiHndlrWRG.Retrieve(TempRecommendedTransferWRG, FashionWAIRSetup."WR Transfer Last Confirmed DT");
         if IsSuccessful then
-            if RecommendedTransferWRG.FindSet() then begin
-                CreateWRTransferHeader(RecommendedTransferWRG, WRTransferHeader);
+            if TempRecommendedTransferWRG.FindSet() then begin
+                CreateWRTransferHeader(TempRecommendedTransferWRG, WRTransferHeader);
                 repeat
-                    CreateWRTransferLines(RecommendedTransferWRG, WRTransferHeader);
-                until RecommendedTransferWRG.Next() = 0;
+                    CreateWRTransferLines(TempRecommendedTransferWRG, WRTransferHeader);
+                until TempRecommendedTransferWRG.Next() = 0;
 
                 FashionWAIRSetup.Validate("WR Transfer Last Confirmed DT", CurrentDateTime());
                 FashionWAIRSetup.Modify(false);
@@ -66,7 +66,7 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
                     ProcessTransfers(WRTransferHeader);
             end;
 
-        TotalRecords := RecommendedTransferWRG.Count();
+        TotalRecords := TempRecommendedTransferWRG.Count();
         WAIRManagement.FinishEventLog(WAIREventLog, IsSuccessful ? WAIRResult::Success : WAIRResult::Fail, TotalRecords);
         if not IsSuccessful then
             Message(FailedRetrieveErr);
