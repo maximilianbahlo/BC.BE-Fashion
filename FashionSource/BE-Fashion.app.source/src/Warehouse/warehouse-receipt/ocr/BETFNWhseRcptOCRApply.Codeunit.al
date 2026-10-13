@@ -22,7 +22,6 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         PurchaseOrderNoMissingErr: Label 'No purchase order number was extracted.';
         MissingLineValueErr: Label 'No %1 was extracted for delivery-note line %2.', Comment = '%1 = field name, %2 = source position';
         NegativeLineQuantityErr: Label 'The quantity for delivery-note line %1 cannot be negative.', Comment = '%1 = source position';
-        QuantityColumnsMismatchErr: Label 'Delivery-note line %1: the extracted delivered quantity %2 does not equal the ordered quantity %3 plus the variance %4. The quantity columns were probably confused. Run OCR again. No receipt quantities were changed.', Comment = '%1 = source position, %2 = delivered quantity, %3 = ordered quantity, %4 = variance';
         NoMatchingReceiptLineErr: Label 'No warehouse receipt line matches delivery-note line %1 (purchase order %2, item %3, colour %4, size run %5, size %6, GTIN %7).', Comment = '%1 = source position, %2 = purchase order, %3 = item, %4 = colour, %5 = size run, %6 = size, %7 = GTIN';
         AmbiguousReceiptLineErr: Label 'More than one warehouse receipt line matches delivery-note line %1 (purchase order %2, item %3, colour %4, size run %5, size %6, GTIN %7).', Comment = '%1 = source position, %2 = purchase order, %3 = item, %4 = colour, %5 = size run, %6 = size, %7 = GTIN';
         PrintedTotalQuantityMismatchQst: Label 'Document %1 prints a total quantity of %2, but its extracted delivery-note lines total %3. Continue with the extracted line quantities?', Comment = '%1 = document number, %2 = printed total quantity, %3 = extracted line total';
@@ -212,7 +211,6 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         Quantity := QuantityToken.AsValue().AsDecimal();
         if Quantity < 0 then
             Error(NegativeLineQuantityErr, SourcePosition);
-        CheckQuantityColumns(LineObject, SourcePosition, Quantity);
 
         MatchCount := FindWarehouseReceiptLine(WarehouseReceiptLine, WarehouseReceiptNo, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
         if MatchCount = 0 then
@@ -224,23 +222,6 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             CurrentQuantity := 0;
         LineQuantities.Set(WarehouseReceiptLine."Line No.", CurrentQuantity + Quantity);
         exit(Quantity);
-    end;
-
-    // Detects a confused ordered/delivered column when the document also prints ordered quantity and variance.
-    local procedure CheckQuantityColumns(LineObject: JsonObject; SourcePosition: Text; Quantity: Decimal)
-    var
-        OrderedToken: JsonToken;
-        VarianceToken: JsonToken;
-    begin
-        if not LineObject.Get('orderedQuantity', OrderedToken) then
-            exit;
-        if not LineObject.Get('varianceQuantity', VarianceToken) then
-            exit;
-        if OrderedToken.AsValue().IsNull() or VarianceToken.AsValue().IsNull() then
-            exit;
-
-        if Quantity <> OrderedToken.AsValue().AsDecimal() + VarianceToken.AsValue().AsDecimal() then
-            Error(QuantityColumnsMismatchErr, SourcePosition, Quantity, OrderedToken.AsValue().AsDecimal(), VarianceToken.AsValue().AsDecimal());
     end;
 
     // Unique GTIN first, then item + colour + size (+ size run when printed). Returns the match count.

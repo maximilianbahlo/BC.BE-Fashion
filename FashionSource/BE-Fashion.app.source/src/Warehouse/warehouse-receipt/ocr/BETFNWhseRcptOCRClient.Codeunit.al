@@ -11,7 +11,7 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         OCRSetup: Record "BET FN Whse. Rcpt. OCR Setup";
         SetupMissingErr: Label 'Set up Warehouse Receipt OCR before sending attachments.';
         ApiKeyMissingErr: Label 'Enter the API key on the Warehouse Receipt OCR Setup page.';
-        RequestFailedErr: Label 'The request for attachment %1 could not be sent.', Comment = '%1 = attachment file name';
+        RequestFailedErr: Label 'The request for attachment %1 could not be sent: %2', Comment = '%1 = attachment file name, %2 = technical error';
         ServiceErrorErr: Label 'The OCR service returned HTTP status %1: %2', Comment = '%1 = HTTP status code, %2 = response body';
         InvalidServiceResponseErr: Label 'The OCR service returned an invalid response.';
         NoOutputErr: Label 'The OCR service response does not contain extracted output.';
@@ -221,8 +221,10 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         RequestHeaders.Add(ApiKeyHeaderName, OCRSetup.GetApiKey());
 
         Clear(Response);
+        // Model calls for dense pages can exceed the 100 s default.
+        Client.Timeout(300000);
         if not Client.Send(Request, Response) then
-            Error(RequestFailedErr, FileName);
+            Error(RequestFailedErr, FileName, GetLastErrorText());
 
         Response.Content().ReadAs(ResponseText);
         if not Response.IsSuccessStatusCode() then

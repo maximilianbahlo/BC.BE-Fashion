@@ -53,11 +53,11 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         Prompt.AppendLine('Extract only explicitly visible values. Never invent, complete, translate, reconcile, or infer identifiers.');
         Prompt.AppendLine('Return null for missing, empty, or placeholder values. Preserve identifiers as strings and retain leading zeroes.');
         Prompt.AppendLine('Normalize a complete unambiguous date to YYYY-MM-DD; otherwise retain the visible value.');
-        Prompt.AppendLine('Every returned item line must have a numeric quantity. Read it only from the quantity cell visually aligned with that same item row, never from PDF text order, and interpret German decimal commas correctly. Use 0 only when the visual quantity cell for that row is clearly present and blank; add a warning when the cell or alignment is unreadable or ambiguous.');
-        Prompt.AppendLine('quantity is always the delivered quantity (Delivered, Geliefert, Liefermenge, Qty delivered). When a table also shows an ordered quantity (Ordered, Bestellt, Bestellmenge), never use the ordered column for quantity, even when headers overlap or are garbled. Return the ordered value as orderedQuantity and a printed difference column (Variance, Delta, Abweichung, Differenz) as varianceQuantity with its sign; a dash in the difference column means 0. Delivered = ordered + variance identifies the delivered column. Return null for orderedQuantity or varianceQuantity when that column is not printed.');
+        Prompt.AppendLine('Every returned item line must have a numeric quantity. Read it only from the quantity cell visually aligned with that same item row, never from PDF text order, and interpret German decimal commas correctly. When a table shows both ordered and delivered quantities, use the delivered quantity. Use 0 only when the visual quantity cell for that row is clearly present and blank; add a warning when the cell or alignment is unreadable or ambiguous.');
         Prompt.AppendLine('Extract printedTotalQuantity only from an explicitly printed, labelled total of the whole document or consignment such as Gesamtmenge, Total quantity, Consignment total, or Total ... pieces/pcs. Never use page subtotals, page reconciliations, carry-forward totals (Übertrag), per-order subtotals, or ordered quantities, and never calculate it from the extracted lines; return null when no such total is printed on this page or its meaning is ambiguous.');
         Prompt.AppendLine('Keep descriptions, sizes, colors, and units as printed. Do not infer Business Central item or purchase line numbers.');
         Prompt.AppendLine('For each line, extract the explicitly printed item number, size run, size, colour code, colour description, and GTIN into their separate fields. Return null for each value that is not printed.');
+        Prompt.AppendLine('An identifier can wrap inside its table cell onto the next text line, for example item number "FN500000" followed by "2" in the same cell or directly below it in the same column with no other values in that row. Join such fragments without spaces ("FN5000002") and never return a truncated identifier.');
         Prompt.AppendLine('A column headed GG, Größengang, Größenleiste, or Size run is the size run. Whenever such a column exists, return its row value as sizeRun for every line, for example "DG"; never leave sizeRun null when that cell is filled.');
         Prompt.AppendLine('Do not translate colour descriptions or combine the colour code with colorDescription. The legacy color field may retain the complete printed colour value.');
         Prompt.AppendLine('When no separate colour column exists but the description contains a clearly delimited colour segment such as "Sapporo skirt / 001 White", the printed code is explicitly visible: return colorCode "001", colorDescription "White", and color "001 White". Do not derive a colour code from a colour name alone.');
@@ -92,8 +92,6 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         AddField(LineProperties, LineRequired, 'colorDescription', NullableType('string'));
         AddField(LineProperties, LineRequired, 'gtin', NullableType('string'));
         AddField(LineProperties, LineRequired, 'quantity', SimpleType('number'));
-        AddField(LineProperties, LineRequired, 'orderedQuantity', NullableType('number'));
-        AddField(LineProperties, LineRequired, 'varianceQuantity', NullableType('number'));
         AddField(LineProperties, LineRequired, 'unit', NullableType('string'));
         AddField(LineProperties, LineRequired, 'sourcePage', NullableType('integer'));
 
@@ -110,7 +108,7 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         AddField(DocumentProperties, DocumentRequired, 'lines', ArrayType(ObjectType(LineProperties, LineRequired)));
         AddField(DocumentProperties, DocumentRequired, 'warnings', ArrayType(SimpleType('string')));
 
-        AddField(RootProperties, RootRequired, 'schemaVersion', EnumType('1.4'));
+        AddField(RootProperties, RootRequired, 'schemaVersion', EnumType('1.3'));
         AddField(RootProperties, RootRequired, 'documents', ArrayType(ObjectType(DocumentProperties, DocumentRequired)));
         exit(ObjectType(RootProperties, RootRequired));
     end;
