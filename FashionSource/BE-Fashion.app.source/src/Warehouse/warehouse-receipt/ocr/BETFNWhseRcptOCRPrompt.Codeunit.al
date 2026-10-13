@@ -55,12 +55,11 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         Prompt.AppendLine('Normalize a complete unambiguous date to YYYY-MM-DD; otherwise retain the visible value.');
         Prompt.AppendLine('Every returned item line must have a numeric quantity. Read it only from the quantity cell visually aligned with that same item row, never from PDF text order, and interpret German decimal commas correctly. When a table shows both ordered and delivered quantities, use the delivered quantity. Use 0 only when the visual quantity cell for that row is clearly present and blank; add a warning when the cell or alignment is unreadable or ambiguous.');
         Prompt.AppendLine('Extract printedTotalQuantity only from an explicitly printed, labelled total of the whole document or consignment such as Gesamtmenge, Total quantity, Consignment total, or Total ... pieces/pcs. Never use page subtotals, page reconciliations, carry-forward totals (Übertrag), per-order subtotals, or ordered quantities, and never calculate it from the extracted lines; return null when no such total is printed on this page or its meaning is ambiguous.');
-        Prompt.AppendLine('Keep descriptions, sizes, colors, and units as printed. Do not infer Business Central item or purchase line numbers.');
-        Prompt.AppendLine('For each line, extract the explicitly printed item number, size run, size, colour code, colour description, and GTIN into their separate fields. Return null for each value that is not printed.');
+        Prompt.AppendLine('Keep sizes as printed. Do not infer Business Central item or purchase line numbers.');
+        Prompt.AppendLine('For each line, extract the explicitly printed item number, size run, size, colour code, and GTIN into their separate fields. Return null for each value that is not printed.');
         Prompt.AppendLine('An identifier can wrap inside its table cell onto the next text line, for example item number "FN500000" followed by "2" in the same cell or directly below it in the same column with no other values in that row. Join such fragments without spaces ("FN5000002") and never return a truncated identifier.');
         Prompt.AppendLine('A column headed GG, Größengang, Größenleiste, or Size run is the size run. Whenever such a column exists, return its row value as sizeRun for every line, for example "DG"; never leave sizeRun null when that cell is filled.');
-        Prompt.AppendLine('Do not translate colour descriptions or combine the colour code with colorDescription. The legacy color field may retain the complete printed colour value.');
-        Prompt.AppendLine('When no separate colour column exists but the description contains a clearly delimited colour segment such as "Sapporo skirt / 001 White", the printed code is explicitly visible: return colorCode "001", colorDescription "White", and color "001 White". Do not derive a colour code from a colour name alone.');
+        Prompt.AppendLine('When no separate colour column exists but the description contains a clearly delimited colour segment such as "Sapporo skirt / 001 White", the printed code is explicitly visible: return colorCode "001". Do not derive a colour code from a colour name alone.');
         Prompt.AppendLine('Associate lines only with explicitly printed purchase order numbers; otherwise use null.');
         Prompt.AppendLine('Keep multiple documents on this page separate and in source order. Set sourcePage to the page number stated with the layout JSON.');
         Prompt.AppendLine('Add short warnings for ambiguous, contradictory, unreadable, or incomplete data.');
@@ -81,26 +80,21 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         DocumentRequired: JsonArray;
         LineRequired: JsonArray;
     begin
+        // Only fields used by Business Central or diagnostics; output length dominates the response time.
         AddField(LineProperties, LineRequired, 'sourcePosition', NullableType('string'));
         AddField(LineProperties, LineRequired, 'purchaseOrderNumber', NullableType('string'));
         AddField(LineProperties, LineRequired, 'itemNumber', NullableType('string'));
-        AddField(LineProperties, LineRequired, 'description', SimpleType('string'));
         AddField(LineProperties, LineRequired, 'sizeRun', NullableType('string'));
         AddField(LineProperties, LineRequired, 'size', NullableType('string'));
-        AddField(LineProperties, LineRequired, 'color', NullableType('string'));
         AddField(LineProperties, LineRequired, 'colorCode', NullableType('string'));
-        AddField(LineProperties, LineRequired, 'colorDescription', NullableType('string'));
         AddField(LineProperties, LineRequired, 'gtin', NullableType('string'));
         AddField(LineProperties, LineRequired, 'quantity', SimpleType('number'));
-        AddField(LineProperties, LineRequired, 'unit', NullableType('string'));
         AddField(LineProperties, LineRequired, 'sourcePage', NullableType('integer'));
 
         AddField(DocumentProperties, DocumentRequired, 'documentType', EnumType('delivery_note,packing_list,goods_receipt,transport_document,purchase_order,unknown'));
         AddField(DocumentProperties, DocumentRequired, 'documentNumber', NullableType('string'));
-        AddField(DocumentProperties, DocumentRequired, 'documentDate', NullableType('string'));
         AddField(DocumentProperties, DocumentRequired, 'expectedReceiptDate', NullableType('string'));
         AddField(DocumentProperties, DocumentRequired, 'vendorNumber', NullableType('string'));
-        AddField(DocumentProperties, DocumentRequired, 'vendorName', NullableType('string'));
         AddField(DocumentProperties, DocumentRequired, 'vendorShipmentNumber', NullableType('string'));
         AddField(DocumentProperties, DocumentRequired, 'vendorInvoiceNumber', NullableType('string'));
         AddField(DocumentProperties, DocumentRequired, 'printedTotalQuantity', NullableType('number'));
@@ -108,7 +102,7 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         AddField(DocumentProperties, DocumentRequired, 'lines', ArrayType(ObjectType(LineProperties, LineRequired)));
         AddField(DocumentProperties, DocumentRequired, 'warnings', ArrayType(SimpleType('string')));
 
-        AddField(RootProperties, RootRequired, 'schemaVersion', EnumType('1.3'));
+        AddField(RootProperties, RootRequired, 'schemaVersion', EnumType('1.4'));
         AddField(RootProperties, RootRequired, 'documents', ArrayType(ObjectType(DocumentProperties, DocumentRequired)));
         exit(ObjectType(RootProperties, RootRequired));
     end;
