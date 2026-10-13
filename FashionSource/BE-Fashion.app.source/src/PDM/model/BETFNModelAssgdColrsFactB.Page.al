@@ -70,7 +70,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
                 Caption = 'Assigned Colours';
                 ToolTip = 'Assigned Colours';
                 Image = EditList;
-                RunObject = page "BET FN Model Assigned Colours";
+                RunObject = page "BET FN Assigned Colours";
                 RunPageLink = "Item No." = field("Item No.");
             }
             action("Season Colours")

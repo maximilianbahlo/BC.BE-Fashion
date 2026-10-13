@@ -64,6 +64,10 @@ page 5079216 "BET FN Assigned Colours"
                 field("Comparison Colour Code"; Rec."Comparison Colour Code")
                 {
                 }
+                field(Picture; Rec.Picture)
+                {
+                    ToolTip = 'Specifies the Picture.';
+                }
                 field("RGB Value"; Rec."RGB Value")
                 {
                     Visible = false;
@@ -150,6 +154,48 @@ page 5079216 "BET FN Assigned Colours"
         }
         area(Processing)
         {
+            group("&Functions")
+            {
+                Caption = 'Functions';
+                action("&Delete Colour Picture")
+                {
+                    Caption = 'Delete Colour Picture';
+                    ToolTip = 'Delete Colour Picture';
+                    Image = Delete;
+
+                    trigger OnAction()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        DeletePictureQst: Label 'Do you want to delete the picture of item %1, assigned colour %2?', Comment = '%1 = Item No., %2 = Colour Code';
+                    begin
+                        if Rec.Picture.HasValue() then
+                            if ConfirmManagement.GetResponse(StrSubstNo(DeletePictureQst, Rec."Item No.", Rec."Colour Code"), false) then begin
+                                Clear(Rec.Picture);
+                                CurrPage.SaveRecord();
+                            end;
+                    end;
+                }
+            }
+            group("Validate Colour Picture")
+            {
+                Caption = 'Validate Colour Pictures';
+                action("Run Validate Colour Pictures")
+                {
+                    AccessByPermission = tabledata "BET FN Colours Assigned" = m;
+                    Caption = 'Run Validate Colour Pictures';
+                    ToolTip = 'Run Validate Colour Pictures';
+                    Image = UpdateDescription;
+
+                    trigger OnAction()
+                    var
+                        BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
+                        ValidateColourPictureQst: Label 'Do you want to validate the colour pictures? The validation might take time.';
+                    begin
+                        if Confirm(ValidateColourPictureQst) then
+                            BETFNColourFunctionsFN.ValidateColourPictureInColourAssigned();
+                    end;
+                }
+            }
             group("Correct RGB Values")
             {
                 Caption = 'Correct RGB Values';

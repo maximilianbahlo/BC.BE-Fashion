@@ -138,13 +138,28 @@ codeunit 5407590 "BET FN Colour Functions FN"
     procedure ValidateColourPictureInColourAssigned()
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ProcessedCount: Integer;
+        ValidatingColourPicturesLbl: Label 'Validating colour pictures';
     begin
         BETFNColoursAssigned.Reset();
-        if BETFNColoursAssigned.FindSet() then
+        if BETFNColoursAssigned.FindSet(true) then begin
+            ProcessedCount := 0;
+            BETFNDialogMgt.OpenDialog(BETFNColoursAssigned.Count(), ValidatingColourPicturesLbl);
             repeat
                 BETFNColoursAssigned.Validate("RGB Value");
                 BETFNColoursAssigned.Modify();
+
+                ProcessedCount += 1;
+                BETFNDialogMgt.UpdateDialog(0);
+
+                // commit periodically to avoid locking the whole table for the duration of the run
+                if ProcessedCount mod 100 = 0 then
+                    Commit();
             until BETFNColoursAssigned.Next() = 0;
+
+            BETFNDialogMgt.CloseDialog();
+        end;
     end;
 
     /// <summary>
