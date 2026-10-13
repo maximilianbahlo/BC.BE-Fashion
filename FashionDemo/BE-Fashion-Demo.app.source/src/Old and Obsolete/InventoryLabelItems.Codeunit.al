@@ -828,6 +828,11 @@ codeunit 5594423 "Inventory Label Items"
         exit(CreateItem2DescLbl);
     end;
 
+    procedure GetOuterFabricD51963Lbl(): Text[100]
+    begin
+        exit(OuterFabricD51963Lbl);
+    end;
+
     procedure GetCreateItem5000050DescLbl(): Text[100]
     begin
         exit(CreateItem5000050DescLbl);

@@ -14,7 +14,7 @@
     ".github/*"
   ],
   "incrementalBuilds": {
-    "onPush": false,
+    "onPush": true,
     "onPull_Request": true,
     "onSchedule": false,
     "retentionDays": 30,

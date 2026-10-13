@@ -493,13 +493,14 @@ codeunit 5594499 "Inventory Label Mgmt"
         WsFrontLbl: Label 'WsFront', MaxLength = 10;
         ZephyrLbl: Label 'Zephyr', MaxLength = 10;
         ZonePrefixTok: Label 'ZonePrefix', MaxLength = 20;
+        OBSOELTELbl: Label 'OBSOLETE', MaxLength = 10;
 #pragma warning restore AA0240
 
     // === Locations & Warehouses ===
 
-    procedure GetFNDemoGenPostingGroupTok(): Text[30]
+    procedure GetFNDemoGenPostingGroupTok(): Code[10]
     begin
-        exit(CentralWarehouseBinManagedLbl);
+        exit(OBSOELTELbl);
     end;
 
     procedure GetCreateItemSkirtDescLbl(): Text[30]
