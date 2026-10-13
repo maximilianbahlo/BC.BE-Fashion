@@ -6,6 +6,7 @@ namespace BeTerna.Fashion.Warehouse;
 codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
 {
     Access = Internal;
+    Permissions = tabledata "BET FN Whse. Rcpt. OCR Buffer" = RIMD;
 
     var
         OCRSetup: Record "BET FN Whse. Rcpt. OCR Setup";
@@ -19,6 +20,9 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         LayoutOperationMissingErr: Label 'The document layout service did not return an operation location.';
         LayoutAnalysisFailedErr: Label 'Document layout analysis failed: %1', Comment = '%1 = service response';
         LayoutAnalysisTimeoutErr: Label 'Document layout analysis did not finish in time.';
+        PageFailedErr: Label 'Page %1 could not be extracted: %2', Comment = '%1 = page number, %2 = error message';
+        PageTimeoutErr: Label 'Page %1 was not extracted in time.', Comment = '%1 = page number';
+        SessionNotStartedErr: Label 'The background session for this page could not be started.';
 
     /// <summary>
     /// Analyzes the layout of one attachment once and extracts every page with a separate model call,
@@ -26,21 +30,27 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
     /// </summary>
     /// <param name="Base64Data">Base64-encoded attachment content.</param>
     /// <param name="FileName">Attachment file name.</param>
+    /// <param name="Timings">Returns the layout and per-page durations for diagnostics.</param>
     /// <returns>One extraction result per page, each conforming to the strict extraction schema.</returns>
-    procedure ExtractDocument(Base64Data: Text; FileName: Text): JsonArray
+    procedure ExtractDocument(Base64Data: Text; FileName: Text; var Timings: JsonObject): JsonArray
     var
         AnalyzeResult: JsonObject;
         PageResults: JsonArray;
+        PageDurations: JsonArray;
         Tables: JsonArray;
         PagesToken: JsonToken;
         PageToken: JsonToken;
         TablesToken: JsonToken;
+        Requests: List of [Text];
+        StartTime: DateTime;
         PageNumber: Integer;
         PageCount: Integer;
     begin
         LoadSetup();
 
+        StartTime := CurrentDateTime();
         AnalyzeResult := AnalyzeLayout(Base64Data, FileName);
+        Timings.Add('layout', Format(CurrentDateTime() - StartTime));
         if not AnalyzeResult.Get('pages', PagesToken) then
             Error(InvalidServiceResponseErr);
         if AnalyzeResult.Get('tables', TablesToken) then
@@ -49,27 +59,129 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         PageCount := PagesToken.AsArray().Count();
         foreach PageToken in PagesToken.AsArray() do begin
             PageNumber := GetInteger(PageToken.AsObject(), 'pageNumber');
-            PageResults.Add(ExtractPage(FileName, PageNumber, PageCount, BuildPageEvidence(PageToken.AsObject(), Tables, PageNumber)));
+            Requests.Add(BuildPageRequest(FileName, PageNumber, PageCount, BuildPageEvidence(PageToken.AsObject(), Tables, PageNumber)));
         end;
+
+        PageResults := ExtractPagesInParallel(FileName, Requests, PageDurations);
+        Timings.Add('pages', PageDurations);
         exit(PageResults);
     end;
 
-    local procedure ExtractPage(FileName: Text; PageNumber: Integer; PageCount: Integer; PageEvidence: Text): JsonObject
+    /// <summary>Sends one prepared page request to the Responses API; called from the background page sessions.</summary>
+    /// <param name="RequestText">Complete Responses API request body.</param>
+    /// <param name="FileName">Attachment file name used in error messages.</param>
+    /// <returns>The extraction JSON text produced by the model.</returns>
+    procedure SendExtractionRequest(RequestText: Text; FileName: Text): Text
     var
-        OCRPrompt: Codeunit "BET FN Whse. Rcpt. OCR Prompt";
         Response: HttpResponseMessage;
-        RequestJson: JsonObject;
-        ExtractionResult: JsonObject;
-        RequestText: Text;
         ResponseText: Text;
     begin
-        RequestJson := OCRPrompt.BuildRequest(OCRSetup."Model Deployment", FileName, PageNumber, PageCount, PageEvidence);
-        RequestJson.WriteTo(RequestText);
+        LoadSetup();
         ResponseText := Send('POST', DelChr(OCRSetup."Azure OpenAI Endpoint", '>', '/') + '/responses', RequestText, 'api-key', FileName, Response);
+        exit(GetOutputText(ReadJson(ResponseText)));
+    end;
 
-        if not ExtractionResult.ReadFrom(GetOutputText(ReadJson(ResponseText))) then
-            Error(InvalidExtractionResultErr, FileName);
-        exit(ExtractionResult);
+    local procedure BuildPageRequest(FileName: Text; PageNumber: Integer; PageCount: Integer; PageEvidence: Text): Text
+    var
+        OCRPrompt: Codeunit "BET FN Whse. Rcpt. OCR Prompt";
+        RequestText: Text;
+    begin
+        OCRPrompt.BuildRequest(OCRSetup."Model Deployment", FileName, PageNumber, PageCount, PageEvidence).WriteTo(RequestText);
+        exit(RequestText);
+    end;
+
+    // Each page runs in its own background session; the buffer is the only channel between the sessions.
+    local procedure ExtractPagesInParallel(FileName: Text; Requests: List of [Text]; var PageDurations: JsonArray): JsonArray
+    var
+        OCRBuffer: Record "BET FN Whse. Rcpt. OCR Buffer";
+        PageResults: JsonArray;
+        ExtractionResult: JsonObject;
+        BatchId: Guid;
+        Deadline: DateTime;
+        ErrorText: Text;
+        PageNo: Integer;
+        StartedPages: Integer;
+        FinishedPages: Integer;
+    begin
+        BatchId := CreateGuid();
+        for PageNo := 1 to Requests.Count() do begin
+            OCRBuffer.Init();
+            OCRBuffer."Batch ID" := BatchId;
+            OCRBuffer."Page No." := PageNo;
+            OCRBuffer."File Name" := CopyStr(FileName, 1, MaxStrLen(OCRBuffer."File Name"));
+            OCRBuffer.SetRequest(Requests.Get(PageNo));
+            OCRBuffer.Insert();
+        end;
+        // Background sessions only see committed rows; nothing else has been written in this transaction yet.
+        Commit();
+
+        StartedPages := 0;
+        Deadline := CurrentDateTime() + 300000;
+        repeat
+            FinishedPages := CountFinishedPages(BatchId);
+            while (StartedPages < Requests.Count()) and (StartedPages - FinishedPages < MaxParallelPages()) do begin
+                StartedPages += 1;
+                StartPageSession(BatchId, StartedPages);
+            end;
+            if FinishedPages < Requests.Count() then
+                Sleep(500);
+        until (FinishedPages = Requests.Count()) or (CurrentDateTime() > Deadline);
+
+        SelectLatestVersion(Database::"BET FN Whse. Rcpt. OCR Buffer");
+        for PageNo := 1 to Requests.Count() do
+            if ErrorText = '' then begin
+                OCRBuffer.Get(BatchId, PageNo);
+                case true of
+                    not OCRBuffer.Finished:
+                        ErrorText := StrSubstNo(PageTimeoutErr, PageNo);
+                    OCRBuffer."Error Message" <> '':
+                        ErrorText := StrSubstNo(PageFailedErr, PageNo, OCRBuffer."Error Message");
+                    else begin
+                        Clear(ExtractionResult);
+                        if ExtractionResult.ReadFrom(OCRBuffer.GetResponse()) then begin
+                            PageResults.Add(ExtractionResult);
+                            PageDurations.Add(Format(OCRBuffer.Duration));
+                        end else
+                            ErrorText := StrSubstNo(InvalidExtractionResultErr, FileName);
+                    end;
+                end;
+            end;
+
+        OCRBuffer.SetRange("Batch ID", BatchId);
+        OCRBuffer.DeleteAll();
+        Commit();
+        if ErrorText <> '' then
+            Error(ErrorInfo.Create(ErrorText));
+        exit(PageResults);
+    end;
+
+    local procedure StartPageSession(BatchId: Guid; PageNo: Integer)
+    var
+        OCRBuffer: Record "BET FN Whse. Rcpt. OCR Buffer";
+        SessionId: Integer;
+    begin
+        OCRBuffer.Get(BatchId, PageNo);
+        if StartSession(SessionId, Codeunit::"BET FN Whse. Rcpt. OCR Page", CompanyName(), OCRBuffer, 300000) then
+            exit;
+
+        OCRBuffer."Error Message" := CopyStr(SessionNotStartedErr, 1, MaxStrLen(OCRBuffer."Error Message"));
+        OCRBuffer.Finished := true;
+        OCRBuffer.Modify();
+    end;
+
+    local procedure CountFinishedPages(BatchId: Guid): Integer
+    var
+        OCRBuffer: Record "BET FN Whse. Rcpt. OCR Buffer";
+    begin
+        OCRBuffer.SetRange("Batch ID", BatchId);
+        OCRBuffer.SetRange(Finished, true);
+        exit(OCRBuffer.Count());
+    end;
+
+    // Business Central limits concurrent background sessions per user.
+    local procedure MaxParallelPages(): Integer
+    begin
+        exit(5);
     end;
 
     local procedure AnalyzeLayout(Base64Data: Text; FileName: Text): JsonObject

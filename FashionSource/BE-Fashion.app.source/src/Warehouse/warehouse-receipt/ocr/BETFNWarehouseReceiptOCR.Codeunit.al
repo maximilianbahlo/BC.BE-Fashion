@@ -28,6 +28,8 @@ codeunit 5581075 "BET FN Warehouse Receipt OCR"
         OCRClient: Codeunit "BET FN Whse. Rcpt. OCR Client";
         OCRApply: Codeunit "BET FN Whse. Rcpt. OCR Apply";
         AttachmentResult: JsonObject;
+        Timings: JsonObject;
+        StartTime: DateTime;
         PageResults: JsonArray;
         AttachmentResults: JsonArray;
         Documents: JsonArray;
@@ -48,7 +50,8 @@ codeunit 5581075 "BET FN Warehouse Receipt OCR"
             TempBlob.CreateOutStream(AttachmentOutStream);
             DocumentAttachment.ExportToStream(AttachmentOutStream);
             TempBlob.CreateInStream(AttachmentInStream);
-            PageResults := OCRClient.ExtractDocument(Base64Convert.ToBase64(AttachmentInStream), DocumentAttachment."File Name");
+            Clear(Timings);
+            PageResults := OCRClient.ExtractDocument(Base64Convert.ToBase64(AttachmentInStream), DocumentAttachment."File Name", Timings);
 
             foreach PageResultToken in PageResults do begin
                 PageResultToken.AsObject().Get('documents', DocumentsToken);
@@ -58,15 +61,18 @@ codeunit 5581075 "BET FN Warehouse Receipt OCR"
 
             Clear(AttachmentResult);
             AttachmentResult.Add('fileName', DocumentAttachment."File Name");
+            AttachmentResult.Add('durations', Timings);
             AttachmentResult.Add('pages', PageResults);
             AttachmentResults.Add(AttachmentResult);
         until DocumentAttachment.Next() = 0;
 
+        StartTime := CurrentDateTime();
         OCRApply.Apply(WarehouseReceiptNo, Documents);
-        DownloadResult(WarehouseReceiptNo, AttachmentResults);
+        // Includes the time the user needs for confirmation dialogs.
+        DownloadResult(WarehouseReceiptNo, AttachmentResults, Format(CurrentDateTime() - StartTime));
     end;
 
-    local procedure DownloadResult(WarehouseReceiptNo: Code[20]; AttachmentResults: JsonArray)
+    local procedure DownloadResult(WarehouseReceiptNo: Code[20]; AttachmentResults: JsonArray; ApplyDuration: Text)
     var
         TempBlob: Codeunit "Temp Blob";
         Result: JsonObject;
@@ -75,6 +81,7 @@ codeunit 5581075 "BET FN Warehouse Receipt OCR"
         DownloadFileName: Text;
     begin
         Result.Add('warehouseReceiptNo', WarehouseReceiptNo);
+        Result.Add('applyDuration', ApplyDuration);
         Result.Add('attachments', AttachmentResults);
         TempBlob.CreateOutStream(ResultOutStream, TextEncoding::UTF8);
         Result.WriteTo(ResultOutStream);
