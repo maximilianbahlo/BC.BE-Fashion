@@ -9,8 +9,6 @@ codeunit 5241261 "Shared Label Provider"
         InlandLbl: Label 'Inland', MaxLength = 10;
         VAT19Tok: Label 'VAT19', Locked = true, MaxLength = 20;
         RohmatTok: Label 'Rohmat', Locked = true, MaxLength = 20;
-        FNDemoDescriptionLbl: Label 'Fashion Demonstration Data', MaxLength = 100;
-
 
     procedure GetHandelLbl(): Code[20]
     begin
@@ -32,8 +30,4 @@ codeunit 5241261 "Shared Label Provider"
         exit(RohmatTok);
     end;
 
-    procedure GetFNDemoDescriptionLbl(): Text[100]
-    begin
-        exit(FNDemoDescriptionLbl);
-    end;
 }

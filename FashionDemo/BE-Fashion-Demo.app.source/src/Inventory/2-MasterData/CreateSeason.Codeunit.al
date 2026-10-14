@@ -352,8 +352,8 @@ codeunit 5241225 "Create Season"
                 2:
                     MappedSeasonType := Enum::"BET FN Season Type"::Winter;
                 else begin
-                    ErrorInfo.Message := StrSubstNo(UnsupportedSeasonTypeErr, SeasonType);
-                    ErrorInfo.ErrorType := ErrorType::Internal;
+                    ErrorInfo.Message(StrSubstNo(UnsupportedSeasonTypeErr, SeasonType));
+                    ErrorInfo.ErrorType(ErrorType::Internal);
                     Error(ErrorInfo);
                 end;
             end;

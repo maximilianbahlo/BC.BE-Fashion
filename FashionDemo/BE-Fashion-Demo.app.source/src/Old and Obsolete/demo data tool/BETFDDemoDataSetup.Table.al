@@ -4,7 +4,7 @@
 #pragma warning disable AA0247
 table 5594430 "BET FD Demo Data Setup"
 {
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = '#37634 Replaced by new demo data creation framework. (I did it better)';
     ObsoleteTag = '27.0';
 
