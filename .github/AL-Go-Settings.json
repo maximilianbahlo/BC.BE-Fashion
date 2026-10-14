@@ -11,7 +11,8 @@
   "generateDependencyArtifact": true,
   "useProjectDependencies": true,
   "fullBuildPatterns": [
-    ".github/*"
+    ".github/*",
+    "build/scripts/*"
   ],
   "incrementalBuilds": {
     "onPush": true,
@@ -25,9 +26,13 @@
     "release/*"
   ],
   "projects": [
-    "FashionSource",
-    "FashionDemo",
-    "FashionModule"
+    "build/projects/FashionSource",
+    "build/projects/FashionDemo",
+    "build/projects/FashionModule-EDI",
+    "build/projects/FashionModule-ItemCorrection",
+    "build/projects/FashionModule-NumberSeriesManagement",
+    "build/projects/FashionModule-PurchaseMatrix",
+    "build/projects/FashionModule-WAIRConnector"
   ],
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",

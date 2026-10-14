@@ -29,7 +29,7 @@ pwsh -NoProfile -File .\scripts\Tests\Test-InstallMissingDependencies.ps1
 
 ## Coverage
 
-[Test-InstallMissingDependencies.ps1](Test-InstallMissingDependencies.ps1) exercises the dependency overrides in `FashionSource`, `FashionDemo`, and `FashionModule` using the real installed BcContainerHelper resolver.
+[Test-InstallMissingDependencies.ps1](Test-InstallMissingDependencies.ps1) exercises the shared dependency override `build/scripts/InstallMissingDependencies.ps1` through the wrapper of every AL-Go project below `build/projects` (`FashionSource`, `FashionDemo`, and the `FashionModule-*` projects) using the real installed BcContainerHelper resolver.
 
 It verifies that:
 

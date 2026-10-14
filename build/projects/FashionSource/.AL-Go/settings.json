@@ -5,21 +5,21 @@
   "enableAppSourceCop": true,
   "enableUICop": true,
   "enableCodeCop": true,
-  "rulesetFile": "../.rulesets/FashionSource.ruleset.json",
+  "rulesetFile": "../../../.rulesets/FashionSource.ruleset.json",
   "customCodeCops": [
-    "../.alcops/ALCops.ApplicationCop.dll",
-    "../.alcops/ALCops.DocumentationCop.dll",
-    "../.alcops/ALCops.FormattingCop.dll",
-    "../.alcops/ALCops.LinterCop.dll",
-    "../.alcops/ALCops.PlatformCop.dll",
-    "../.alcops/ALCops.TestAutomationCop.dll",
-    "../.alcops/ALCops.Common.dll"
+    "../../../.alcops/ALCops.ApplicationCop.dll",
+    "../../../.alcops/ALCops.DocumentationCop.dll",
+    "../../../.alcops/ALCops.FormattingCop.dll",
+    "../../../.alcops/ALCops.LinterCop.dll",
+    "../../../.alcops/ALCops.PlatformCop.dll",
+    "../../../.alcops/ALCops.TestAutomationCop.dll",
+    "../../../.alcops/ALCops.Common.dll"
   ],
   "appFolders": [
-    "BE-Fashion.app.source"
+    "../../../FashionSource/BE-Fashion.app.source"
   ],
   "testFolders": [
-    "BE-Fashion-Tests.app.source"
+    "../../../FashionSource/BE-Fashion-Tests.app.source"
   ],
   "DeliverToNugetSourceCode": {
     "Branches": [
@@ -29,11 +29,11 @@
   "deliverToAppSource": {
     "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
     "continuousDelivery": false,
-    "mainAppFolder": "BE-Fashion.app.source",
+    "mainAppFolder": "../../../FashionSource/BE-Fashion.app.source",
     "includeDependencies": [
       "BE-terna_BE-terna Barcode Service_29.0.*.app",
       "BE-terna_BE-terna Controladdins_29.0.*.app",
-      "BE-terna_BE-terna Shipping Labels_29.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_28.0.*.app",
       "BE-terna_BE-terna Core_29.0.*.app"
     ]
   },

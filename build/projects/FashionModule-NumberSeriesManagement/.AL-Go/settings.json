@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
+  "country": "de",
+  "projectName": "FashionModule-NumberSeriesManagement",
+  "enableAppSourceCop": true,
+  "enableUICop": true,
+  "enableCodeCop": true,
+  "rulesetFile": "../../../.rulesets/FashionModule.ruleset.json",
+  "customCodeCops": [
+    "../../../.alcops/ALCops.ApplicationCop.dll",
+    "../../../.alcops/ALCops.DocumentationCop.dll",
+    "../../../.alcops/ALCops.FormattingCop.dll",
+    "../../../.alcops/ALCops.LinterCop.dll",
+    "../../../.alcops/ALCops.PlatformCop.dll",
+    "../../../.alcops/ALCops.TestAutomationCop.dll",
+    "../../../.alcops/ALCops.Common.dll"
+  ],
+  "appFolders": [
+    "../../../FashionModule/BE-terna-Fashion-Number-Series-Management/App"
+  ],
+  "testFolders": [
+    "../../../FashionModule/BE-terna-Fashion-Number-Series-Management/Test"
+  ],
+  "deliverToAppSource": {
+    "productId": "b0b3ce1a-6659-4df9-845b-ea85ec906b06",
+    "continuousDelivery": false,
+    "mainAppFolder": "../../../FashionModule/BE-terna-Fashion-Number-Series-Management/App",
+    "includeDependencies": []
+  },
+  "appSourceCopMandatoryAffixes": [
+    "BET FN",
+    "BETFN"
+  ],
+  "failOn": "warning"
+}

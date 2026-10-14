@@ -31,7 +31,7 @@ try {
     $globalSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $globalSettingsPath
     $globalSettingsText = [regex]::Replace($globalSettingsText, '("repoVersion"\s*:\s*")[^"]*(")', '${1}0.0${2}')
     [IO.File]::WriteAllText($globalSettingsPath, $globalSettingsText, $utf8WithoutBom)
-    $projectSettingsPath = Join-Path $temporaryRoot 'FashionModule/.AL-Go/settings.json'
+    $projectSettingsPath = Join-Path $temporaryRoot 'build/projects/FashionModule-ItemCorrection/.AL-Go/settings.json'
     $projectSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $projectSettingsPath
     $projectSettings = $projectSettingsText | ConvertFrom-Json
     if ($projectSettings.PSObject.Properties.Name -contains 'repoVersion') {
@@ -40,7 +40,7 @@ try {
         $projectSettingsText = $projectSettingsText.Insert($projectSettingsText.IndexOf('{') + 1, "`n  `"repoVersion`": `"0.0`",")
     }
     [IO.File]::WriteAllText($projectSettingsPath, $projectSettingsText, $utf8WithoutBom)
-    $inheritedSettingsPath = Join-Path $temporaryRoot 'FashionSource/.AL-Go/settings.json'
+    $inheritedSettingsPath = Join-Path $temporaryRoot 'build/projects/FashionSource/.AL-Go/settings.json'
     $inheritedSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $inheritedSettingsPath
     $editorParameters = @{
         RootPath = $temporaryRoot
@@ -95,7 +95,7 @@ try {
     if ((Get-Content -Raw -Encoding UTF8 -LiteralPath $inheritedSettingsPath) -cne $inheritedSettingsText) {
         throw 'Inherited project settings were changed unnecessarily.'
     }
-    $inheritedSettings = $plan.ALGoSettings | Where-Object Path -eq 'FashionSource/.AL-Go/settings.json'
+    $inheritedSettings = $plan.ALGoSettings | Where-Object Path -eq 'build/projects/FashionSource/.AL-Go/settings.json'
     if ($inheritedSettings.RepoVersion -ne $editorParameters.TargetVersion) {
         throw 'The planner did not resolve the inherited repoVersion.'
     }

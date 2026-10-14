@@ -2,32 +2,30 @@
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
   "country": "de",
   "projectName": "FashionDemo",
-  "skipUpgrade": true,
-  "doNotPublishApps": true,
   "useCompilerFolder": true,
   "enableAppSourceCop": true,
   "enableUICop": true,
   "enableCodeCop": true,
-  "rulesetFile": "../.rulesets/FashionDemo.ruleset.json",
+  "rulesetFile": "../../../.rulesets/FashionDemo.ruleset.json",
   "customCodeCops": [
-    "../.alcops/ALCops.ApplicationCop.dll",
-    "../.alcops/ALCops.DocumentationCop.dll",
-    "../.alcops/ALCops.FormattingCop.dll",
-    "../.alcops/ALCops.LinterCop.dll",
-    "../.alcops/ALCops.PlatformCop.dll",
-    "../.alcops/ALCops.TestAutomationCop.dll",
-    "../.alcops/ALCops.Common.dll"
+    "../../../.alcops/ALCops.ApplicationCop.dll",
+    "../../../.alcops/ALCops.DocumentationCop.dll",
+    "../../../.alcops/ALCops.FormattingCop.dll",
+    "../../../.alcops/ALCops.LinterCop.dll",
+    "../../../.alcops/ALCops.PlatformCop.dll",
+    "../../../.alcops/ALCops.TestAutomationCop.dll",
+    "../../../.alcops/ALCops.Common.dll"
   ],
   "appFolders": [
-    "BE-Fashion-Demo.app.source"
+    "../../../FashionDemo/BE-Fashion-Demo.app.source"
   ],
   "testFolders": [],
   "deliverToAppSource": {
     "productId": "ea30dbdd-b61d-4195-997b-871903254d79",
     "continuousDelivery": false,
-    "mainAppFolder": "BE-Fashion-Demo.app.source",
+    "mainAppFolder": "../../../FashionDemo/BE-Fashion-Demo.app.source",
     "includeDependencies": [
-      "BE-terna_BE-Fashion_29.*.app",
+      "BE-terna_BE-terna Fashion_29.*.app",
       "BE-terna_BE-terna Barcode Service_29.0.*.app",
       "BE-terna_BE-terna Controladdins_29.0.*.app",
       "BE-terna_BE-terna Shipping Labels_29.0.*.app",

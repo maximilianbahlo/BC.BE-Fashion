@@ -124,8 +124,9 @@ try {
     & $module {
         param($repositoryRoot)
         $fixture = $global:DependencySelectionFixture
-        foreach ($project in @('FashionSource', 'FashionDemo', 'FashionModule')) {
-            $scriptPath = Join-Path $repositoryRoot "$project\.AL-Go\InstallMissingDependencies.ps1"
+        $projectsRoot = Join-Path $repositoryRoot 'build\projects'
+        foreach ($project in @(Get-ChildItem -LiteralPath $projectsRoot -Directory | Select-Object -ExpandProperty Name)) {
+            $scriptPath = Join-Path $projectsRoot "$project\.AL-Go\InstallMissingDependencies.ps1"
             $folder = Join-Path $fixture.testRoot "$project-symbols"
             $artifactFolder = Join-Path $fixture.testRoot "$project-artifacts"
             $parameters = @{

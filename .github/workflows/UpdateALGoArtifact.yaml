@@ -37,7 +37,7 @@ jobs:
       - name: Resolve and update artifact setting
         id: update-settings
         run: |
-          ./scripts/ALGoArtifact/Update-ALGoArtifactSetting.ps1 -RepoVersionSettingsPath 'FashionSource/.AL-Go/settings.json'
+          ./scripts/ALGoArtifact/Update-ALGoArtifactSetting.ps1 -RepoVersionSettingsPath 'build/projects/FashionSource/.AL-Go/settings.json'
 
       - name: Create or update pull request
         if: steps.update-settings.outputs.changed == 'true'

@@ -56,8 +56,8 @@ parameter details are needed. Do not install missing tooling without approval.
   without a separate explicit answer to: "Should I update the submodules'
   dependency on the Fashion app to <target-version>?" Pass
   `-IncludeFashionDependencies` only after approval.
-- For major upgrades, manually review
-  `FashionSource/.AL-Go/settings.json` `deliverToAppSource.includeDependencies`.
+- For major upgrades, manually review `deliverToAppSource.includeDependencies`
+  in every `build/projects/*/.AL-Go/settings.json`.
   The editor intentionally does not guess external package versions.
 - Never request credentials. Never stash, discard, reset, overwrite unrelated
   changes, rename branches, amend commits, or run `CronusConfig.ps1`.

@@ -22,10 +22,11 @@ user-invokable: true
 ## Workspace Context
 
 This workspace uses multi-project-repo AL-Go setup:
-- **BE-Fashion.app.source** (main app - Source/)
-- **BE-Fashion-Tests.app.source** (test app - Source/)
-- **BE-Fashion-Demo.app.source** (demo dataset - Demo/)
-- Separate .AL-Go folders for Source/ and Demo/ configurations
+- **BE-Fashion.app.source** (main app - FashionSource/)
+- **BE-Fashion-Tests.app.source** (test app - FashionSource/)
+- **BE-Fashion-Demo.app.source** (demo dataset - FashionDemo/)
+- **FashionModule/*/App** and **/Test** (standalone add-on modules, one AppSource offer each)
+- AL-Go project folders live in build/projects/<Project>/.AL-Go (FashionSource, FashionDemo, FashionModule-*); appFolders/testFolders point to the source folders via ../../../
 - Shared .github/ folder with AL-Go-Settings.json
 
 ## Approach to Problem-Solving

@@ -11,7 +11,7 @@ BE-terna Fashion provides Business Central solutions for the fashion industry. T
 
 ## AL-Go Versioning
 
-The repository uses AL-Go `versioningStrategy` `19` (`16+3`). This keeps Major and Minor consistent across projects using the repository setting; the Build component comes from each app's `app.json`, and Revision comes from the GitHub Actions run number.
+The repository uses AL-Go `versioningStrategy` `16`. This keeps Major and Minor consistent across projects using the repository setting; the Build component comes from each app's `app.json`, and Revision comes from the GitHub Actions run number.
 
 ## Repository at a Glance
 
@@ -19,7 +19,8 @@ The repository uses AL-Go `versioningStrategy` `19` (`16+3`). This keeps Major a
 | --- | --- | --- |
 | `FashionSource` | Core product source | Contains the main BE-terna Fashion app and its test app. |
 | `FashionDemo` | Demo data app | Depends on the core Fashion app and is not published from the build. |
-| `FashionModule` | Add-on feature apps | Contains Number Series Management, EDI, and related test apps. |
+| `FashionModule` | Add-on feature apps | Contains standalone module apps (EDI, Item Correction, Number Series Management, Purchase Matrix, WAIRConnector) and their test apps. |
+| `build/projects` | AL-Go projects | One `.AL-Go` folder per project; each project is delivered as its own AppSource offer. |
 | `.github` | AL-Go and GitHub workflows | Controls PR validation, CI/CD, delivery, and repository-wide build settings. |
 | `.rulesets` | Shared analyzer rules | Root-level aggregators combine shared and project-specific rulesets. |
 
@@ -50,11 +51,16 @@ The repository uses AL-Go `versioningStrategy` `19` (`16+3`). This keeps Major a
 
 ```mermaid
 flowchart TB
-  Repo["BC.BE-Fashion Repository"] --> ALGo["AL-Go project list: FashionSource, FashionDemo, FashionModule"]
+  Repo["BC.BE-Fashion Repository"] --> ALGo["AL-Go projects in build/projects: FashionSource, FashionDemo, FashionModule-*"]
   ALGo --> FS["FashionSource: core BE-terna Fashion app and BE-terna Fashion Tests"]
   FS --> FD["FashionDemo: demo dataset app, depends on BE-terna Fashion, doNotPublishApps=true"]
-  FS --> FM["FashionModule: standalone feature apps for Number Series Management and EDI, plus test apps, depends on BE-terna Fashion"]
+  FS --> FM["FashionModule-EDI, -ItemCorrection, -PurchaseMatrix, -WAIRConnector: one standalone module app plus test app each, depends on BE-terna Fashion"]
+  ALGo --> FMN["FashionModule-NumberSeriesManagement: standalone module app plus test app, no Fashion dependency"]
 ```
+
+Each AL-Go project (`build/projects/<Project>/.AL-Go/settings.json`) is one AppSource offer with its own `deliverToAppSource` setting. The source folders stay in place; `appFolders`, `testFolders`, and `mainAppFolder` reference them via `../../../`. Use the `projects` input of the Publish To AppSource workflow to deliver a single module or all projects.
+
+The custom AL-Go overrides `PipelineInitialize.ps1` and `InstallMissingDependencies.ps1` have a single implementation in `build/scripts/`. Each project's `.AL-Go` folder only contains a wrapper that forwards `$parameters` to it, so changes are made once in `build/scripts/`. `cloudDevEnv.ps1` and `localDevEnv.ps1` remain per project because they are AL-Go system files maintained by Update AL-Go System Files.
 
 ### Pipeline Behavior
 
@@ -66,7 +72,7 @@ flowchart LR
   Incremental --> PRBuild["Builds changed apps and all apps depending on them; unchanged apps can come from baseline artifacts"]
   CI --> Full["incrementalBuilds.onPush=false"]
   Full --> FullBuild["Full build of the relevant AL-Go projects, including artifacts, signing, and delivery/deployment checks"]
-  Change --> FullPattern["fullBuildPatterns: .github/*"]
+  Change --> FullPattern["fullBuildPatterns: .github/*, build/scripts/*"]
   FullPattern --> ForcedFull["Relevant GitHub/AL-Go file changes force a conservative full build"]
 ```
 
@@ -74,7 +80,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  ProjectSettings["Fashion*/.AL-Go/settings.json"] --> RootAggregator["rulesetFile points to a root aggregator: ../.rulesets/FashionSource.ruleset.json, ../.rulesets/FashionDemo.ruleset.json, or ../.rulesets/FashionModule.ruleset.json"]
+  ProjectSettings["build/projects/*/.AL-Go/settings.json"] --> RootAggregator["rulesetFile points to a root aggregator: ../../../.rulesets/FashionSource.ruleset.json, ../../../.rulesets/FashionDemo.ruleset.json, or ../../../.rulesets/FashionModule.ruleset.json"]
   RootAggregator --> Common["Root shared rules: .rulesets/BE-Fashion.common.ruleset.json with AA, AC, AS, AW, DC, FC, LC, PC"]
   RootAggregator --> ProjectLocal["Project-local rules: Fashion*/.rulesets/BE-Fashion.ruleset.json with project-specific rules"]
   Common --> SharedImpact["Changes affect all projects that include the common aggregator"]
@@ -85,7 +91,7 @@ In short: `FashionSource` is the base layer; changes there cascade to demo and m
 
 ### NuGet Dependency Compatibility
 
-The three projects' `.AL-Go/InstallMissingDependencies.ps1` overrides select direct dependencies from the required minimum version up to, but excluding, the next major version. They use BcContainerHelper's `LatestMatching` selection for direct and transitive dependencies. Compiler-folder builds forward AL-Go's installed apps, platform version, and country so packages requiring a newer Business Central platform/application are rejected.
+The shared `build/scripts/InstallMissingDependencies.ps1` override (invoked by each project's `build/projects/*/.AL-Go/InstallMissingDependencies.ps1` wrapper) selects direct dependencies from the required minimum version up to, but excluding, the next major version. They use BcContainerHelper's `LatestMatching` selection for direct and transitive dependencies. Compiler-folder builds forward AL-Go's installed apps, platform version, and country so packages requiring a newer Business Central platform/application are rejected.
 
 Transitive dependencies retain the ranges declared in their NuGet metadata; the direct dependency's upper bound is not inherited. Compatibility filtering therefore requires packages to declare accurate platform/application requirements. A missing compatible direct package fails the build explicitly.
 
