@@ -80,6 +80,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
             LogisticCorrectionLine_LT."Line No." := NextLineNo_L;
             LogisticCorrectionLine_LT.Insert(true);
 
+            LogisticCorrectionLine_LT.Validate("Entry Type", LogisticCorrectionHeader_PT."Entry Type");
             LogisticCorrectionLine_LT.Validate("Item No.", ItemReference."Item No.");
             LogisticCorrectionLine_LT.Validate("Variant Code", ItemReference."Variant Code");
             LogisticCorrectionLine_LT.Validate(Quantity, 1);
