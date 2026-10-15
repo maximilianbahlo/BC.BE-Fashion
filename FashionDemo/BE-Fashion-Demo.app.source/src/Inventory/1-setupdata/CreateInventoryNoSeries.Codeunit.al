@@ -11,6 +11,7 @@ codeunit 5241220 "Create Inventory No Series"
     Access = Internal;
     Permissions =
         tabledata "Inventory Setup" = rm,
+        tabledata "Resources Setup" = rim,
         tabledata "VAT Business Posting Group" = ri,
         tabledata "VAT Posting Setup" = ri,
         tabledata "VAT Product Posting Group" = ri;
@@ -147,7 +148,17 @@ codeunit 5241220 "Create Inventory No Series"
 
     local procedure RessourcesSetup()
     begin
-        ResourcesSetup.Validate("Resource Nos.", 'RES');
+        if not ResourcesSetup.Get() then begin
+            ResourcesSetup.Init();
+            ResourcesSetup.Insert(false);
+        end;
+        if ResourcesSetup."Resource Nos." <> '' then
+            exit;
+
+        Clear(NoSeries);
+        CoreNo.CreateNoSeriesCode(NoSeries, 'RES', 'Resources', true, false, 'R0010', 'R9990');
+        ResourcesSetup.Validate("Resource Nos.", NoSeries.Code);
+        ResourcesSetup.Modify(true);
     end;
 
     local procedure CreateVATPostingGroupNoSeries()

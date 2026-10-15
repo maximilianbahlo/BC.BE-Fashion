@@ -29,5 +29,4 @@ codeunit 5241261 "Shared Label Provider"
     begin
         exit(RohmatTok);
     end;
-
 }

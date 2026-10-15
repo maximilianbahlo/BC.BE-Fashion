@@ -5,7 +5,7 @@ using BeTerna.PDM.ProcessChain.Setup;
 codeunit 5399157 "Create Process Chain Setup"
 {
     Access = Internal;
-    Permissions = tabledata "Process Chain Setup" = ri;
+    Permissions = tabledata "Process Chain Setup" = rim;
 
     var
         ProcessChainSetup: Record "Process Chain Setup";
@@ -18,8 +18,13 @@ codeunit 5399157 "Create Process Chain Setup"
 
     local procedure CreateSetup()
     begin
-        if ProcessChainSetup.Get() then
+        if ProcessChainSetup.Get() then begin
+            if ProcessChainSetup."Process Chain Document Nos" = '' then begin
+                ProcessChainSetup."Process Chain Document Nos" := CreateMerchandiseNoSeries.CreateProcessChainDocumentNoSeries();
+                ProcessChainSetup.Modify(false);
+            end;
             exit;
+        end;
 
         ProcessChainSetup.Init();
         ProcessChainSetup."Process Chain Document Nos" := CreateMerchandiseNoSeries.CreateProcessChainDocumentNoSeries();

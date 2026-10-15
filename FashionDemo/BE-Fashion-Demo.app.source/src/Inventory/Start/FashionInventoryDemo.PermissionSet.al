@@ -68,7 +68,6 @@ permissionset 5594451 "Fashion Inventory Demo"
         codeunit "Inventory Setup Steps" = X,
         codeunit "Inventory Size Labels" = X,
         codeunit "Inventory Variant Code Labels" = X,
-        codeunit "Lot Labels" = X,
         tabledata "Availability Entry" = rIMD,
         tabledata "BET FN Accessory" = rIMD,
         tabledata "BET FN Admeasurement Scale" = rIMD,

@@ -8,13 +8,12 @@ codeunit 5241281 "Create Fashion Demo Lot"
 {
     Access = Internal;
     Permissions = tabledata "Default Lot Detail Line" = rim,
-        tabledata "Default Lot Header" = ri;
+        tabledata "Default Lot Header" = rim;
 
     var
         BETFNDefaultLotHeader: Record "Default Lot Header";
         DefaultLotDetailLine: Record "Default Lot Detail Line";
         SizeRunModule: Codeunit "Create Size Run";
-        LotLabelModule: Codeunit "Lot Labels";
         SizeModule: Codeunit "Create Size";
         SizeCodeByKey: Dictionary of [Text, Code[10]];
         SizeCodeCacheInitialized: Boolean;
@@ -49,7 +48,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensSize34to56();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode001Tok(), 'Default Lot 001', 1, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 001', 1, SizeRunCode));
     end;
 
     internal procedure CreateLot002(): Code[10]
@@ -57,7 +56,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensSize34to56();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode002Tok(), 'Default Lot 002', 2, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 002', 2, SizeRunCode));
     end;
 
     internal procedure CreateLot003(): Code[10]
@@ -65,7 +64,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunMensSize44to66();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode003Tok(), 'Default Lot 003', 3, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 003', 3, SizeRunCode));
     end;
 
     internal procedure CreateLot004(): Code[10]
@@ -73,7 +72,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensShoesEu36to42();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode004Tok(), 'Default Lot 004', 4, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 004', 4, SizeRunCode));
     end;
 
     internal procedure CreateLot005(): Code[10]
@@ -81,7 +80,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensSize34to56();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode005Tok(), 'Default Lot 005', 5, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 005', 5, SizeRunCode));
     end;
 
     internal procedure CreateLot006(): Code[10]
@@ -89,7 +88,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunMensSize44to66();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode006Tok(), 'Default Lot 006', 6, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 006', 6, SizeRunCode));
     end;
 
     internal procedure CreateLot007(): Code[10]
@@ -97,7 +96,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensShoesEu36to42();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode007Tok(), 'Default Lot 007', 7, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 007', 7, SizeRunCode));
     end;
 
     internal procedure CreateLot008(): Code[10]
@@ -105,7 +104,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensSize34to56();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode008Tok(), 'Default Lot 008', 8, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 008', 8, SizeRunCode));
     end;
 
     internal procedure CreateLot009(): Code[10]
@@ -113,7 +112,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunMensShoesEu39to47();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode009Tok(), 'Default Lot 009', 9, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 009', 9, SizeRunCode));
     end;
 
     internal procedure CreateLot010(): Code[10]
@@ -121,7 +120,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunWomensSize34to56();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode010Tok(), 'Default Lot 010', 10, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 010', 10, SizeRunCode));
     end;
 
     internal procedure CreateLot011(): Code[10]
@@ -129,7 +128,7 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunUnisexXxsToXxxl();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode011Tok(), 'Default Lot 011', 11, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 011', 11, SizeRunCode));
     end;
 
     internal procedure CreateLot012(): Code[10]
@@ -137,27 +136,32 @@ codeunit 5241281 "Create Fashion Demo Lot"
         SizeRunCode: Code[10];
     begin
         SizeRunCode := SizeRunModule.CreateSizeRunUnisexXxsToXxxl();
-        exit(CreateLotByVariant(LotLabelModule.GetLotCode012Tok(), 'Default Lot 012', 12, SizeRunCode));
+        exit(CreateLotByVariant('Default Lot 012', 12, SizeRunCode));
     end;
 
-    local procedure CreateLotByVariant(LotCode: Code[20]; LotDescription: Text[50]; LotVariant: Integer; SizeRunCode: Code[10]): Code[10]
+    local procedure CreateLotByVariant(LotDescription: Text[50]; LotVariant: Integer; SizeRunCode: Code[10]): Code[10]
     begin
         Clear(BETFNDefaultLotHeader);
-        CreateLot(BETFNDefaultLotHeader, LotCode, LotDescription, Enum::"Lot Size Run Type"::"Size Run", SizeRunCode);
+        CreateLot(BETFNDefaultLotHeader, LotDescription, Enum::"Lot Size Run Type"::"Size Run", SizeRunCode);
         CreateLotSizes(BETFNDefaultLotHeader."No.", SizeRunCode, LotVariant);
         exit(CopyStr(BETFNDefaultLotHeader."No.", 1, 10));
     end;
 
-    internal procedure CreateLot(var DefaultLotHeader: Record "Default Lot Header"; LotCode: Code[20]; LotDescription: Text[50]; SourceType: Enum "Lot Size Run Type"; SourceCode: Code[10])
+    internal procedure CreateLot(var DefaultLotHeader: Record "Default Lot Header"; LotDescription: Text[50]; SourceType: Enum "Lot Size Run Type"; SourceCode: Code[10])
     begin
-        if not DefaultLotHeader.Get(LotCode) then begin
-            DefaultLotHeader.Init();
-            DefaultLotHeader.Validate("No.", LotCode);
-            DefaultLotHeader.Validate(Description, LotDescription);
-            DefaultLotHeader.Validate("Source Type", SourceType);
-            DefaultLotHeader.Validate("Source Code", SourceCode);
-            DefaultLotHeader.Insert(true);
+        DefaultLotHeader.SetRange(Description, LotDescription);
+        if DefaultLotHeader.FindFirst() then begin
+            DefaultLotHeader.SetRange(Description);
+            exit;
         end;
+        DefaultLotHeader.SetRange(Description);
+
+        DefaultLotHeader.Init();
+        DefaultLotHeader.Insert(true);
+        DefaultLotHeader.Validate(Description, LotDescription);
+        DefaultLotHeader.Validate("Source Type", SourceType);
+        DefaultLotHeader.Validate("Source Code", SourceCode);
+        DefaultLotHeader.Modify(true);
     end;
 
     local procedure CreateLotSizes(LotCode: Code[20]; SizeRun: Code[10]; LotVariant: Integer)

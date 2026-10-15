@@ -8,7 +8,6 @@ codeunit 5399161 "Create Process Chain Hdr"
     Permissions = tabledata "Process Chain Hdr" = ri;
 
     var
-        ProcessChainHdr: Record "Process Chain Hdr";
         ProcessChainLabels: Codeunit "Process Chain Labels";
 
     trigger OnRun()
@@ -18,42 +17,45 @@ codeunit 5399161 "Create Process Chain Hdr"
         CreateRecord3();
     end;
 
-    local procedure CreateRecord1()
+    procedure CreateRecord1(): Code[20]
+    var
+        ProcessChainHdr: Record "Process Chain Hdr";
     begin
-        if not ProcessChainHdr.Get(ProcessChainLabels.GetPcHdr001Tok()) then begin
-            ProcessChainHdr.Init();
-            ProcessChainHdr."No." := ProcessChainLabels.GetPcHdr001Tok();
-            ProcessChainHdr."No. Series" := ProcessChainLabels.GetProcessChainHdrNoTok();
-            ProcessChainHdr."Date Calculation Direction" := ProcessChainHdr."Date Calculation Direction"::Forward;
-            ProcessChainHdr."Task Sequence" := ProcessChainHdr."Task Sequence"::Serial;
-            ProcessChainHdr."Start/End Date for Calculation" := Today();
-            ProcessChainHdr.Insert(true);
-        end;
+        exit(FindOrCreate(ProcessChainLabels.GetPcHdrForwardSerialLbl(), ProcessChainHdr."Date Calculation Direction"::Forward, ProcessChainHdr."Task Sequence"::Serial, Today()));
     end;
 
-    local procedure CreateRecord2()
+    procedure CreateRecord2(): Code[20]
+    var
+        ProcessChainHdr: Record "Process Chain Hdr";
     begin
-        if not ProcessChainHdr.Get(ProcessChainLabels.GetPcHdr002Tok()) then begin
-            ProcessChainHdr.Init();
-            ProcessChainHdr."No." := ProcessChainLabels.GetPcHdr002Tok();
-            ProcessChainHdr."No. Series" := ProcessChainLabels.GetProcessChainHdrNoTok();
-            ProcessChainHdr."Date Calculation Direction" := ProcessChainHdr."Date Calculation Direction"::Backward;
-            ProcessChainHdr."Task Sequence" := ProcessChainHdr."Task Sequence"::Parallel;
-            ProcessChainHdr."Start/End Date for Calculation" := Today() + 7;
-            ProcessChainHdr.Insert(true);
-        end;
+        exit(FindOrCreate(ProcessChainLabels.GetPcHdrBackwardParallelLbl(), ProcessChainHdr."Date Calculation Direction"::Backward, ProcessChainHdr."Task Sequence"::Parallel, Today() + 7));
     end;
 
-    local procedure CreateRecord3()
+    procedure CreateRecord3(): Code[20]
+    var
+        ProcessChainHdr: Record "Process Chain Hdr";
     begin
-        if not ProcessChainHdr.Get(ProcessChainLabels.GetPcHdr003Tok()) then begin
-            ProcessChainHdr.Init();
-            ProcessChainHdr."No." := ProcessChainLabels.GetPcHdr003Tok();
-            ProcessChainHdr."No. Series" := ProcessChainLabels.GetProcessChainHdrNoTok();
-            ProcessChainHdr."Date Calculation Direction" := ProcessChainHdr."Date Calculation Direction"::Forward;
-            ProcessChainHdr."Task Sequence" := ProcessChainHdr."Task Sequence"::Serial;
-            ProcessChainHdr."Start/End Date for Calculation" := Today() - 7;
-            ProcessChainHdr.Insert(true);
-        end;
+        exit(FindOrCreate(ProcessChainLabels.GetPcHdrForwardSerialPastLbl(), ProcessChainHdr."Date Calculation Direction"::Forward, ProcessChainHdr."Task Sequence"::Serial, Today() - 7));
+    end;
+
+#pragma warning disable LC0088
+    local procedure FindOrCreate(Description: Text[50]; DateCalculationDirection: Option; TaskSequence: Option; StartEndDate: Date): Code[20]
+#pragma warning restore LC0088
+    var
+        ProcessChainHdr: Record "Process Chain Hdr";
+        ExistingProcessChainHdr: Record "Process Chain Hdr";
+    begin
+        ExistingProcessChainHdr.SetLoadFields("No.");
+        ExistingProcessChainHdr.SetRange(Description, Description);
+        if ExistingProcessChainHdr.FindFirst() then
+            exit(ExistingProcessChainHdr."No.");
+
+        ProcessChainHdr.Init();
+        ProcessChainHdr.Description := Description;
+        ProcessChainHdr."Date Calculation Direction" := DateCalculationDirection;
+        ProcessChainHdr."Task Sequence" := TaskSequence;
+        ProcessChainHdr."Start/End Date for Calculation" := StartEndDate;
+        ProcessChainHdr.Insert(true);
+        exit(ProcessChainHdr."No.");
     end;
 }

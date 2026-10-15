@@ -12,6 +12,7 @@ codeunit 5241188 "Create Merchandise No Series"
         NoSeries: Record "No. Series";
         CreateCoreNoSeries: Codeunit "Create Core No Series";
         MerchandiseLabels: Codeunit "Merchandise Labels";
+        ProcessChainLabels: Codeunit "Process Chain Labels";
 
     trigger OnRun()
     begin
@@ -35,10 +36,10 @@ codeunit 5241188 "Create Merchandise No Series"
     begin
         Clear(NoSeries);
 
-        if NoSeries.Get('PROC') then
+        if NoSeries.Get(ProcessChainLabels.GetProcessChainHdrNoTok()) then
             exit(NoSeries.Code);
 
-        CreateCoreNoSeries.CreateNoSeriesCode(NoSeries, 'PROC', 'Process Chain Document ', true, false, 'PROC0001', 'PROC9999');
+        CreateCoreNoSeries.CreateNoSeriesCode(NoSeries, ProcessChainLabels.GetProcessChainHdrNoTok(), 'Process Chain Document ', true, false, 'PROC0001', 'PROC9999');
         exit(NoSeries.Code);
     end;
 }

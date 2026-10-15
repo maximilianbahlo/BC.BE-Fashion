@@ -601,7 +601,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantsSlimRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000001Tok(), ItemModule.GetPantSlimLbl(), ItemModule.GetPantSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.08403, 0.00000, Enum::"Costing Method"::FIFO, 12.76336, 0.00000, 12.12800, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreateChina(), true, LabelMgmt.GetRoutingNoA00010Tok(), LabelMgmt.GetTariffNo61034110000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPantSlimLbl(), ItemModule.GetPantSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.08403, 0.00000, Enum::"Costing Method"::FIFO, 12.76336, 0.00000, 12.12800, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreateChina(), true, LabelMgmt.GetRoutingNoA00010Tok(), LabelMgmt.GetTariffNo61034110000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYear2019(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 119.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -609,7 +609,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantPerfectSlimQuasar(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000002Tok(), ItemModule.GetPantPerfectSlimLbl(), ItemModule.GetPantPerfectSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 12.12850, 0.00000, 12.12826, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreateChina(), true, LabelMgmt.GetRoutingNoA00010Tok(), LabelMgmt.GetTariffNo61034110000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPantPerfectSlimLbl(), ItemModule.GetPantPerfectSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 12.12850, 0.00000, 12.12826, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreateChina(), true, LabelMgmt.GetRoutingNoA00010Tok(), LabelMgmt.GetTariffNo61034110000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2021(), CreateBrand.CreateQuasarBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -617,7 +617,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemJeggingsSlimFitEnigma(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000003Tok(), ItemModule.GetJeggingsSlimFitLbl(), ItemModule.GetJeggingsSlimFitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.40600, 0.00000, Enum::"Costing Method"::FIFO, 10.41000, 0.00000, 10.41000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61046110000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetJeggingsSlimFitLbl(), ItemModule.GetJeggingsSlimFitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.40600, 0.00000, Enum::"Costing Method"::FIFO, 10.41000, 0.00000, 10.41000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61046110000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2021(), CreateBrand.CreateEnigmaBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -625,7 +625,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtSapporoCrest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000004Tok(), ItemModule.GetSkirtSapporoLbl(), ItemModule.GetSkirtSapporoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 159.50000, 88.80878, Enum::"Costing Method"::FIFO, 15.00000, 63.80000, 50.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateIndia(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkirtSapporoLbl(), ItemModule.GetSkirtSapporoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 159.50000, 88.80878, Enum::"Costing Method"::FIFO, 15.00000, 63.80000, 50.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateIndia(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYear2019(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 234.56000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -633,7 +633,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtAlinaMirage(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000005Tok(), ItemModule.GetSkirtAlinaLbl(), ItemModule.GetCreateItemSkirtAlinaMirageDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.00000, 52.40000, Enum::"Costing Method"::FIFO, 59.60000, 59.60000, 45.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateGermany(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkirtAlinaLbl(), ItemModule.GetCreateItemSkirtAlinaMirageDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.00000, 52.40000, Enum::"Costing Method"::FIFO, 59.60000, 59.60000, 45.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateGermany(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYear2019(), CreateBrand.CreateMirageBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -641,7 +641,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtPeggNebula(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000006Tok(), ItemModule.GetSkirtPeggLbl(), ItemModule.GetSkirtPeggLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.00000, 52.40000, Enum::"Costing Method"::FIFO, 15.60000, 15.60000, 29.90000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateIndia(), false, '', LabelMgmt.GetTariffNo61069010000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkirtPeggLbl(), ItemModule.GetSkirtPeggLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.00000, 52.40000, Enum::"Costing Method"::FIFO, 15.60000, 15.60000, 29.90000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateIndia(), false, '', LabelMgmt.GetTariffNo61069010000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYear2019(), CreateBrand.CreateNebulaBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 39.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -649,7 +649,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlousePeruVerve(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000007Tok(), ItemModule.GetBlousePeruLbl(), ItemModule.GetBlousePeruLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 199.00000, 53.85691, Enum::"Costing Method"::FIFO, 77.16366, 79.60000, 79.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG102Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), CountryRegionModule.CreateEgypt(), false, '', LabelMgmt.GetTariffNo61069010000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlousePeruLbl(), ItemModule.GetBlousePeruLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 199.00000, 53.85691, Enum::"Costing Method"::FIFO, 77.16366, 79.60000, 79.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG102Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), CountryRegionModule.CreateEgypt(), false, '', LabelMgmt.GetTariffNo61069010000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreateVerveBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -657,7 +657,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlouseBoliviaVerve(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000008Tok(), ItemModule.GetBlouseBoliviaLbl(), ItemModule.GetBlouseBoliviaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), CountryRegionModule.CreateEgypt(), true, '', LabelMgmt.GetTariffNo61069010000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlouseBoliviaLbl(), ItemModule.GetBlouseBoliviaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), CountryRegionModule.CreateEgypt(), true, '', LabelMgmt.GetTariffNo61069010000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreateVerveBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -665,7 +665,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlousePeggyNebula(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000009Tok(), ItemModule.GetBlousePeggyLbl(), ItemModule.GetBlousePeggyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.00000, 52.40000, Enum::"Costing Method"::FIFO, 19.60000, 19.60000, 19.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG102Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlousePeggyLbl(), ItemModule.GetBlousePeggyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.00000, 52.40000, Enum::"Costing Method"::FIFO, 19.60000, 19.60000, 19.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG102Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreateNebulaBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -673,7 +673,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantQuasar(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000010Tok(), LabelMgmt.GetQuasarLbl(), ItemModule.GetCreateItemPantQuasarDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.90000, 52.40000, Enum::"Costing Method"::FIFO, 35.96000, 35.96000, 35.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG103Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetQuasarLbl(), ItemModule.GetCreateItemPantQuasarDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.90000, 52.40000, Enum::"Costing Method"::FIFO, 35.96000, 35.96000, 35.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG103Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreateQuasarBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -681,7 +681,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCarolinePulse(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000011Tok(), ItemModule.GetCarolineLbl(), ItemModule.GetCarolineLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.50000, 75.00509, Enum::"Costing Method"::FIFO, 31.40117, 31.60000, 31.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG103Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCarolineLbl(), ItemModule.GetCarolineLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.50000, 75.00509, Enum::"Costing Method"::FIFO, 31.40117, 31.60000, 31.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG103Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreatePulseBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -689,7 +689,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantPosh(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000012Tok(), LabelMgmt.GetPoshLbl(), ItemModule.GetCreateItemPantPoshDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 119.00000, 52.40000, Enum::"Costing Method"::FIFO, 47.60000, 47.60000, 47.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG103Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetPoshLbl(), ItemModule.GetCreateItemPantPoshDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 119.00000, 52.40000, Enum::"Costing Method"::FIFO, 47.60000, 47.60000, 47.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG103Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreatePoshBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 119.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -697,7 +697,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemJeansPantheon(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000013Tok(), LabelMgmt.GetPantheonLbl(), ItemModule.GetCreateItemJeansPantheonDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.50000, 52.40000, Enum::"Costing Method"::FIFO, 59.80000, 59.80000, 59.80000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG104Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetPantheonLbl(), ItemModule.GetCreateItemJeansPantheonDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.50000, 52.40000, Enum::"Costing Method"::FIFO, 59.80000, 59.80000, 59.80000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG104Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2019(), CreateBrand.CreatePantheonBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -705,7 +705,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCarolineStretchJeansPulse(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000014Tok(), ItemModule.GetCarolineStretchJeansLbl(), ItemModule.GetCarolineStretchJeansLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 100.00000, 70.64543, Enum::"Costing Method"::FIFO, 24.66771, 24.65000, 32.34147, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), CountryRegionModule.CreateEquatorialGuinea(), true, '', LabelMgmt.GetTariffNo61046210000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCarolineStretchJeansLbl(), ItemModule.GetCarolineStretchJeansLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 100.00000, 70.64543, Enum::"Costing Method"::FIFO, 24.66771, 24.65000, 32.34147, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), CountryRegionModule.CreateEquatorialGuinea(), true, '', LabelMgmt.GetTariffNo61046210000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreatePulseBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensJeans(), 100.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -713,7 +713,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantBrendaPulse(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000015Tok(), ItemModule.GetPantBrendaLbl(), ItemModule.GetPantBrendaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 139.50000, 75.26165, Enum::"Costing Method"::FIFO, 29.00000, 29.00000, 29.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPantBrendaLbl(), ItemModule.GetPantBrendaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 139.50000, 75.26165, Enum::"Costing Method"::FIFO, 29.00000, 29.00000, 29.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreatePulseBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateComfortFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -721,7 +721,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShortsBermudaCapriDream(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000016Tok(), ItemModule.GetShortsBermudaCapriLbl(), ItemModule.GetShortsBermudaCapriLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 41.90000, 52.40000, Enum::"Costing Method"::FIFO, 16.76000, 16.76000, 16.76000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG105Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetShortsBermudaCapriLbl(), ItemModule.GetShortsBermudaCapriLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 41.90000, 52.40000, Enum::"Costing Method"::FIFO, 16.76000, 16.76000, 16.76000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG105Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateDreamBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensSportwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -729,7 +729,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverZenaCouture(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000017Tok(), ItemModule.GetPulloverZenaLbl(), ItemModule.GetPulloverZenaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 145.00000, 74.55862, Enum::"Costing Method"::FIFO, 31.00000, 31.00000, 31.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG106Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPulloverZenaLbl(), ItemModule.GetPulloverZenaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 145.00000, 74.55862, Enum::"Costing Method"::FIFO, 31.00000, 31.00000, 31.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG106Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateCoutureBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 69.90000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -737,7 +737,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverTurinApparel(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000018Tok(), ItemModule.GetPulloverTurinLbl(), ItemModule.GetPulloverTurinLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 179.00000, 67.75698, Enum::"Costing Method"::FIFO, 48.50000, 36.72000, 48.50000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG106Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), CountryRegionModule.CreatePakistan(), true, '', LabelMgmt.GetTariffNo61102099000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPulloverTurinLbl(), ItemModule.GetPulloverTurinLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 179.00000, 67.75698, Enum::"Costing Method"::FIFO, 48.50000, 36.72000, 48.50000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG106Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), CountryRegionModule.CreatePakistan(), true, '', LabelMgmt.GetTariffNo61102099000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateArcaneBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 109.90000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, FashionDimensionModule.CreateLooseFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -745,7 +745,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateSweatshirtVortex(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000019Tok(), LabelMgmt.GetVortexLbl(), ItemModule.GetCreateSweatshirtVortexDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 52.50000, 52.40000, Enum::"Costing Method"::FIFO, 21.00000, 21.00000, 21.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG107Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySweatshirt(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetVortexLbl(), ItemModule.GetCreateSweatshirtVortexDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 52.50000, 52.40000, Enum::"Costing Method"::FIFO, 21.00000, 21.00000, 21.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG107Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySweatshirt(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVortexBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -753,7 +753,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtBasicRaiment(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000020Tok(), ItemModule.GetTshirtBasicLbl(), ItemModule.GetTshirtBasicLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 17.00000, 17.00000, 17.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetTshirtBasicLbl(), ItemModule.GetTshirtBasicLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 17.00000, 17.00000, 17.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2025(), CreateBrand.CreateRaimentBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -761,7 +761,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtShirtRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000022Tok(), LabelMgmt.GetRiftLbl(), ItemModule.GetCreateItemTshirtShirtRiftDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 14.99000, 36.80854, Enum::"Costing Method"::FIFO, 7.96000, 7.96000, 7.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG108Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRiftLbl(), ItemModule.GetCreateItemTshirtShirtRiftDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 14.99000, 36.80854, Enum::"Costing Method"::FIFO, 7.96000, 7.96000, 7.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG108Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 14.99000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -769,7 +769,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtLotOpal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000023Tok(), ItemModule.GetTshirtLotLbl(), ItemModule.GetTshirtLotLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.90000, 0.00000, Enum::"Costing Method"::FIFO, 19.96000, 19.96000, 19.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG108Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), CountryRegionModule.CreateAzerbaijan(), false, '', LabelMgmt.GetTariffNo61091000100Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetTshirtLotLbl(), ItemModule.GetTshirtLotLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.90000, 0.00000, Enum::"Costing Method"::FIFO, 19.96000, 19.96000, 19.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG108Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), CountryRegionModule.CreateAzerbaijan(), false, '', LabelMgmt.GetTariffNo61091000100Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateOpalBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -777,7 +777,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLongtopRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000024Tok(), ItemModule.GetLongtopLbl(), ItemModule.GetLongtopLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 99.95000, 60.00000, Enum::"Costing Method"::FIFO, 39.98000, 39.98000, 39.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG109Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryTopLongTop(), CountryRegionModule.CreatePakistan(), false, '', LabelMgmt.GetTariffNo61099020000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLongtopLbl(), ItemModule.GetLongtopLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 99.95000, 60.00000, Enum::"Costing Method"::FIFO, 39.98000, 39.98000, 39.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG109Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryTopLongTop(), CountryRegionModule.CreatePakistan(), false, '', LabelMgmt.GetTariffNo61099020000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -785,7 +785,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemVestRadiant(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000025Tok(), LabelMgmt.GetRadiantLbl(), ItemModule.GetCreateItemVestRadiantDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 79.90000, 52.40000, Enum::"Costing Method"::FIFO, 31.96000, 31.96000, 31.97000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG110Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryVest(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRadiantLbl(), ItemModule.GetCreateItemVestRadiantDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 79.90000, 52.40000, Enum::"Costing Method"::FIFO, 31.96000, 31.96000, 31.97000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG110Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryVest(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateRadiantBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -793,7 +793,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemVestKopenhagenCrest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000026Tok(), ItemModule.GetVestKopenhagenLbl(), ItemModule.GetVestKopenhagenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 25.12605, 66.17057, Enum::"Costing Method"::FIFO, 8.50000, 0.00000, 8.50000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryVest(), CountryRegionModule.CreateBangladesh(), true, '', LabelMgmt.GetTariffNo61101031000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetVestKopenhagenLbl(), ItemModule.GetVestKopenhagenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 25.12605, 66.17057, Enum::"Costing Method"::FIFO, 8.50000, 0.00000, 8.50000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryVest(), CountryRegionModule.CreateBangladesh(), true, '', LabelMgmt.GetTariffNo61101031000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2023(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -801,7 +801,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemJacketNoir(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000027Tok(), ItemModule.GetLeatherJacketLbl(), ItemModule.GetLeatherJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 4999.00000, 53.24397, Enum::"Costing Method"::FIFO, 1964.14610, 1999.60000, 1999.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLeatherJacketLbl(), ItemModule.GetLeatherJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 4999.00000, 53.24397, Enum::"Costing Method"::FIFO, 1964.14610, 1999.60000, 1999.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateNoirBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -809,7 +809,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlazerVortex(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000028Tok(), ItemModule.GetBlazerVortexLbl(), ItemModule.GetBlazerVortexLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 179.90000, 73.83182, Enum::"Costing Method"::FIFO, 39.56013, 39.56000, 39.56000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlazerVortexLbl(), ItemModule.GetBlazerVortexLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 179.90000, 73.83182, Enum::"Costing Method"::FIFO, 39.56013, 39.56000, 39.56000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVortexBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -817,7 +817,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlazerPeggyEpic(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000029Tok(), ItemModule.GetBlazerPeggyLbl(), ItemModule.GetBlazerPeggyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 239.00000, 52.40000, Enum::"Costing Method"::FIFO, 95.60000, 95.60000, 95.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlazerPeggyLbl(), ItemModule.GetBlazerPeggyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 239.00000, 52.40000, Enum::"Costing Method"::FIFO, 95.60000, 95.60000, 95.60000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateEpicBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -825,7 +825,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemJacketFurEdgeOdyssey(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000030Tok(), ItemModule.GetJacketFurEdgeLbl(), ItemModule.GetJacketFurEdgeLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 119.00000, 0.00000, Enum::"Costing Method"::FIFO, 47.60000, 47.60000, 47.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetJacketFurEdgeLbl(), ItemModule.GetJacketFurEdgeLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 119.00000, 0.00000, Enum::"Costing Method"::FIFO, 47.60000, 47.60000, 47.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateOdysseyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 119.00000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -833,7 +833,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemIndoorBlazerPanache(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000031Tok(), ItemModule.GetIndoorBlazerLbl(), ItemModule.GetIndoorBlazerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.00000, 52.40008, Enum::"Costing Method"::FIFO, 35.59994, 35.60000, 35.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetIndoorBlazerLbl(), ItemModule.GetIndoorBlazerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.00000, 52.40008, Enum::"Costing Method"::FIFO, 35.59994, 35.60000, 35.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreatePanacheBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
 
         exit(ItemGlobal."No.");
@@ -842,7 +842,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlazerSignoraStitch(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000032Tok(), ItemModule.GetBlazerSignoraLbl(), ItemModule.GetBlazerSignoraLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 99.50000, 0.00000, Enum::"Costing Method"::FIFO, 20.00000, 20.00000, 20.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlazerSignoraLbl(), ItemModule.GetBlazerSignoraLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 99.50000, 0.00000, Enum::"Costing Method"::FIFO, 20.00000, 20.00000, 20.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG111Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateStitchBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 50.00000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -850,7 +850,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemDressWithoutSleevesObsidian(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000033Tok(), ItemModule.GetDressWithoutSleevesLbl(), ItemModule.GetDressWithoutSleevesLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 59.00000, 52.40000, Enum::"Costing Method"::FIFO, 23.60000, 23.60000, 23.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG112Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDress(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetDressWithoutSleevesLbl(), ItemModule.GetDressWithoutSleevesLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 59.00000, 52.40000, Enum::"Costing Method"::FIFO, 23.60000, 23.60000, 23.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG112Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDress(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateObsidianBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -858,7 +858,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemDressWhimsy(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000034Tok(), ItemModule.GetDressWhimsyLbl(), ItemModule.GetDressWhimsyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.00000, 61.21076, Enum::"Costing Method"::FIFO, 29.01044, 35.60000, 29.01039, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG112Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDress(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetDressWhimsyLbl(), ItemModule.GetDressWhimsyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.00000, 61.21076, Enum::"Costing Method"::FIFO, 29.01044, 35.60000, 29.01039, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG112Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDress(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateWhimsyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -866,7 +866,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCostumeRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000035Tok(), LabelMgmt.GetRiftLbl(), ItemModule.GetCreateItemCostumeRiftDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 60.00000, Enum::"Costing Method"::FIFO, 151.60000, 151.60000, 151.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRiftLbl(), ItemModule.GetCreateItemCostumeRiftDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 60.00000, Enum::"Costing Method"::FIFO, 151.60000, 151.60000, 151.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -874,7 +874,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCostumeEpic(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000036Tok(), LabelMgmt.GetEpicLbl(), ItemModule.GetCreateItemCostumeEpicDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 595.00000, 0.00000, Enum::"Costing Method"::FIFO, 238.00000, 238.00000, 238.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetEpicLbl(), ItemModule.GetCreateItemCostumeEpicDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 595.00000, 0.00000, Enum::"Costing Method"::FIFO, 238.00000, 238.00000, 238.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEpicBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -882,7 +882,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSetPeggyNebula(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000037Tok(), ItemModule.GetSetPeggyLbl(), ItemModule.GetSetPeggyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.00000, 0.00000, Enum::"Costing Method"::FIFO, 35.60000, 35.60000, 35.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSetPeggyLbl(), ItemModule.GetSetPeggyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 89.00000, 0.00000, Enum::"Costing Method"::FIFO, 35.60000, 35.60000, 35.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateNebulaBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -890,7 +890,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCostumeEleganceMirage(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000038Tok(), ItemModule.GetCostumeEleganceLbl(), ItemModule.GetCostumeEleganceLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 399.00000, 0.00000, Enum::"Costing Method"::FIFO, 159.60000, 159.60000, 159.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCostumeEleganceLbl(), ItemModule.GetCostumeEleganceLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 399.00000, 0.00000, Enum::"Costing Method"::FIFO, 159.60000, 159.60000, 159.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG113Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCostume(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateMirageBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 399.00000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -898,7 +898,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensCoatEmber(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000039Tok(), LabelMgmt.GetEmberLbl(), ItemModule.GetCreateItemWomensCoatEmberDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 459.00000, 60.00000, Enum::"Costing Method"::FIFO, 183.60000, 183.60000, 183.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG114Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCoat(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetEmberLbl(), ItemModule.GetCreateItemWomensCoatEmberDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 459.00000, 60.00000, Enum::"Costing Method"::FIFO, 183.60000, 183.60000, 183.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG114Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCoat(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Group Ident", SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEmberBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 459.00000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -907,7 +907,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSwimsuitOutdoor(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000040Tok(), LabelMgmt.GetOutdoorLbl(), ItemModule.GetCreateItemSwimsuitOutdoorDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 0.00000, Enum::"Costing Method"::FIFO, 79.80000, 79.80000, 52.24127, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG115Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPantsSuit(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetOutdoorLbl(), ItemModule.GetCreateItemSwimsuitOutdoorDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 0.00000, Enum::"Costing Method"::FIFO, 79.80000, 79.80000, 52.24127, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG115Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPantsSuit(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateOutdoorBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -915,7 +915,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSwimsuitRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000041Tok(), LabelMgmt.GetRiftLbl(), ItemModule.GetCreateItemSwimsuitRiftDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.95000, 60.00000, Enum::"Costing Method"::FIFO, 19.98000, 19.98000, 19.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG118Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySwimwear(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRiftLbl(), ItemModule.GetCreateItemSwimsuitRiftDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.95000, 60.00000, Enum::"Costing Method"::FIFO, 19.98000, 19.98000, 19.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG118Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySwimwear(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensSportwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -923,7 +923,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBodyZest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000042Tok(), ItemModule.GetBodyLbl(), ItemModule.GetBodyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 69.90000, 0.00000, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG119Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryLingeriBodice(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBodyLbl(), ItemModule.GetBodyLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 69.90000, 0.00000, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG119Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryLingeriBodice(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateZestBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensSportwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -931,7 +931,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWalkiePetal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000043Tok(), ItemModule.GetWalkieLbl(), ItemModule.GetWalkieLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 18.00000, 0.00000, Enum::"Costing Method"::FIFO, 7.20000, 7.20000, 7.20000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG119Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryLingeriBodice(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetWalkieLbl(), ItemModule.GetWalkieLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 18.00000, 0.00000, Enum::"Costing Method"::FIFO, 7.20000, 7.20000, 7.20000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG119Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryLingeriBodice(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreatePetalBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensSportwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -939,7 +939,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemClothSarahRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000044Tok(), ItemModule.GetClothSarahLbl(), ItemModule.GetClothSarahLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryScarf(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetClothSarahLbl(), ItemModule.GetClothSarahLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryScarf(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Group Ident", SeasonModule.CreateSeasonAutumnWinterInYear2023(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -947,7 +947,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBagRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000045Tok(), ItemModule.GetBagLbl(), ItemModule.GetBagLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 34.90000, 52.40000, Enum::"Costing Method"::FIFO, 13.96000, 13.96000, 13.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG122Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBag(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBagLbl(), ItemModule.GetBagLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 34.90000, 52.40000, Enum::"Costing Method"::FIFO, 13.96000, 13.96000, 13.96000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG122Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBag(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 34.90000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -955,7 +955,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemStableSilverRingElysium(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000046Tok(), ItemModule.GetStableSilverRingLbl(), ItemModule.GetStableSilverRingLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 59.90000, 0.00000, Enum::"Costing Method"::FIFO, 23.96000, 23.96000, 23.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG123Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRing(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetStableSilverRingLbl(), ItemModule.GetStableSilverRingLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 59.90000, 0.00000, Enum::"Costing Method"::FIFO, 23.96000, 23.96000, 23.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG123Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRing(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateElysiumBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -963,7 +963,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemRingDream(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000047Tok(), ItemModule.GetRingLbl(), ItemModule.GetRingLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 79.00000, 0.00000, Enum::"Costing Method"::FIFO, 31.60000, 31.60000, 31.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG123Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRing(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetRingLbl(), ItemModule.GetRingLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 79.00000, 0.00000, Enum::"Costing Method"::FIFO, 31.60000, 31.60000, 31.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG123Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRing(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateDreamBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -971,7 +971,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensShoesEleganceMirage(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000048Tok(), ItemModule.GetWomensShoesEleganceLbl(), ItemModule.GetWomensShoesEleganceLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.00000, 0.00000, Enum::"Costing Method"::FIFO, 59.60000, 59.60000, 59.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG125Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensShoes(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensShoesEleganceLbl(), ItemModule.GetWomensShoesEleganceLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.00000, 0.00000, Enum::"Costing Method"::FIFO, 59.60000, 59.60000, 59.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG125Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensShoes(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateMirageBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupWomensShoe(), 149.0000, LabelTypeModule.CreateLabelTypeStickOnSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -979,7 +979,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtPatternedMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000049Tok(), ItemModule.GetShirtPatternedLbl(), ItemModule.GetShirtPatternedLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 9.25000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtPatternedLbl(), ItemModule.GetShirtPatternedLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 9.25000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 0.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -987,7 +987,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000050Tok(), LabelMgmt.GetMytikasLbl(), ItemModule.GetCreateItemShirtMytikasDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetMytikasLbl(), ItemModule.GetCreateItemShirtMytikasDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -995,7 +995,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtPatternedRetroMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000051Tok(), ItemModule.GetShirtPatternedRetroLbl(), ItemModule.GetShirtPatternedRetroLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtPatternedRetroLbl(), ItemModule.GetShirtPatternedRetroLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1003,7 +1003,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtStretchMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000052Tok(), ItemModule.GetShirtStretchLbl(), ItemModule.GetShirtStretchLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtStretchLbl(), ItemModule.GetShirtStretchLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1011,7 +1011,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtFinePatternMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000053Tok(), ItemModule.GetShirtFinePatternLbl(), ItemModule.GetShirtFinePatternLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtFinePatternLbl(), ItemModule.GetShirtFinePatternLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1019,7 +1019,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPumpsStellar(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000054Tok(), ItemModule.GetPumpsLbl(), ItemModule.GetPumpsLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 18.00000, 0.00000, 18.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensShoes(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo64032000000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPumpsLbl(), ItemModule.GetPumpsLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 18.00000, 0.00000, 18.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensShoes(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo64032000000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateStellarBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupWomensShoe(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1027,7 +1027,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemMensSuitSimonZephyr(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000055Tok(), ItemModule.GetMensSuitSimonLbl(), ItemModule.GetMensSuitSimonLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 68.60158, Enum::"Costing Method"::FIFO, 100.00000, 596.00000, 100.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), CountryRegionModule.CreateTurkmenistan(), false, '', LabelMgmt.GetTariffNo61031200000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetMensSuitSimonLbl(), ItemModule.GetMensSuitSimonLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 68.60158, Enum::"Costing Method"::FIFO, 100.00000, 596.00000, 100.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), CountryRegionModule.CreateTurkmenistan(), false, '', LabelMgmt.GetTariffNo61031200000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateZephyrBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensSuit(), 0.00000, '', true, true, false, FashionDimensionModule.CreateModernFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1035,7 +1035,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverDidrickZeohyr(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000056Tok(), ItemModule.GetPulloverDidrickLbl(), ItemModule.GetPulloverDidrickLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.95000, 58.38349, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPullover(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPulloverDidrickLbl(), ItemModule.GetPulloverDidrickLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.95000, 58.38349, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPullover(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateZephyrBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensKnitwear(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1043,7 +1043,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemMensSuitFlintZephyr(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000057Tok(), ItemModule.GetMensSuitFlintLbl(), ItemModule.GetMensSuitFlintLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 68.60158, Enum::"Costing Method"::FIFO, 100.00000, 596.00000, 100.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), CountryRegionModule.CreateTurkmenistan(), false, '', LabelMgmt.GetTariffNo61031200000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetMensSuitFlintLbl(), ItemModule.GetMensSuitFlintLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 379.00000, 68.60158, Enum::"Costing Method"::FIFO, 100.00000, 596.00000, 100.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), CountryRegionModule.CreateTurkmenistan(), false, '', LabelMgmt.GetTariffNo61031200000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateZephyrBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensSuit(), 0.00000, '', true, true, false, FashionDimensionModule.CreateModernFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1051,7 +1051,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCardiganDwayneZephyr(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000058Tok(), ItemModule.GetCardiganDwayneLbl(), ItemModule.GetCardiganDwayneLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 99.95000, 66.71096, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPullover(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCardiganDwayneLbl(), ItemModule.GetCardiganDwayneLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 99.95000, 66.71096, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPullover(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateZephyrBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensKnitwear(), 99.95000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1059,7 +1059,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtElvioZephyr(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000059Tok(), ItemModule.GetShirtElvioLbl(), ItemModule.GetShirtElvioLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateGermany(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtElvioLbl(), ItemModule.GetShirtElvioLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateGermany(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateZephyrBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 0.00000, '', true, true, false, FashionDimensionModule.CreateModernFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1067,7 +1067,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtBlackLineBusinessZephyr(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000060Tok(), ItemModule.GetBlackLineBusinessShirtLbl(), ItemModule.GetBlackLineBusinessShirtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateGermany(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlackLineBusinessShirtLbl(), ItemModule.GetBlackLineBusinessShirtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateGermany(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateZephyrBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 69.95000, '', true, true, false, FashionDimensionModule.CreateModernFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1075,7 +1075,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlouseCarmenHarmonic(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000061Tok(), ItemModule.GetBlouseCarmenLbl(), ItemModule.GetBlouseCarmenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.95000, 40.42553, Enum::"Costing Method"::FIFO, 20.00000, 79.60000, 20.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), CountryRegionModule.CreateEgypt(), false, '', LabelMgmt.GetTariffNo61069010000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlouseCarmenLbl(), ItemModule.GetBlouseCarmenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.95000, 40.42553, Enum::"Costing Method"::FIFO, 20.00000, 79.60000, 20.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBlouse(), CountryRegionModule.CreateEgypt(), false, '', LabelMgmt.GetTariffNo61069010000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateHarmonicBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 39.95000, '', true, true, false, FashionDimensionModule.CreateModernFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1083,7 +1083,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemMenRugbySocksVelour(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000062Tok(), ItemModule.GetMenRugbySocksLbl(), ItemModule.GetMenRugbySocksLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 12.99000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetMenRugbySocksLbl(), ItemModule.GetMenRugbySocksLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 12.99000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateVelourBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensSocks(), 12.99000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1091,7 +1091,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPocketSquareEon(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000063Tok(), ItemModule.GetPocketSquareLbl(), ItemModule.GetPocketSquareLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPocketSquare(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPocketSquareLbl(), ItemModule.GetPocketSquareLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPocketSquare(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateEonBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1099,7 +1099,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlackLeatherShoeCrystal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000064Tok(), ItemModule.GetBlackLeatherShoeLbl(), '', UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 119.00000, 45.00000, Enum::"Costing Method"::FIFO, 55.00000, 79.60000, 55.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), CountryRegionModule.CreateItaly(), false, '', LabelMgmt.GetTariffNo64032000000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlackLeatherShoeLbl(), ItemModule.GetBlackLeatherShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 119.00000, 45.00000, Enum::"Costing Method"::FIFO, 55.00000, 79.60000, 55.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), CountryRegionModule.CreateItaly(), false, '', LabelMgmt.GetTariffNo64032000000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateCrystalBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1107,7 +1107,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemNecktieSlimMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000065Tok(), ItemModule.GetNecktieSlimLbl(), ItemModule.GetNecktieSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNecktie(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61172000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetNecktieSlimLbl(), ItemModule.GetNecktieSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNecktie(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61172000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensAccesories(), 0.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1115,7 +1115,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtFinePatternParenMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000066Tok(), ItemModule.GetShirtFinePatternParenLbl(), ItemModule.GetShirtFinePatternParenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 49.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtFinePatternParenLbl(), ItemModule.GetShirtFinePatternParenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 49.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 49.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1123,7 +1123,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtBlueCollarMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000067Tok(), ItemModule.GetShirtBlueCollarLbl(), ItemModule.GetShirtBlueCollarLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtBlueCollarLbl(), ItemModule.GetShirtBlueCollarLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1131,7 +1131,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtSuperSlimMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000068Tok(), ItemModule.GetShirtSuperSlimLbl(), ItemModule.GetShirtSuperSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtSuperSlimLbl(), ItemModule.GetShirtSuperSlimLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 59.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1139,7 +1139,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSoftSocksNova(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000069Tok(), ItemModule.GetSoftSocksLbl(), ItemModule.GetSoftSocksLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 6.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSoftSocksLbl(), ItemModule.GetSoftSocksLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 6.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateNovaBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensSocks(), 6.95000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1147,7 +1147,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSportQuarterNova(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000070Tok(), ItemModule.GetSportQuarterLbl(), ItemModule.GetSportQuarterLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 6.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSportQuarterLbl(), ItemModule.GetSportQuarterLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 6.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateNovaBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensSocks(), 6.95000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1155,7 +1155,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSportSocksNova(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000072Tok(), ItemModule.GetSportSocksLbl(), ItemModule.GetSportSocksLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 6.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSportSocksLbl(), ItemModule.GetSportSocksLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 6.95000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateNovaBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensSocks(), 6.95000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1163,7 +1163,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemDressMerleMystique(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000073Tok(), ItemModule.GetDressMerleLbl(), ItemModule.GetDressMerleLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 70.34280, 0.00000, 70.34288, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDress(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61044200000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetDressMerleLbl(), ItemModule.GetDressMerleLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 70.34280, 0.00000, 70.34288, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDress(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61044200000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateMystiqueBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1172,7 +1172,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemFootballShoeRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000074Tok(), ItemModule.GetFootballShoeLbl(), ItemModule.GetFootballShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 259.95000, 0.00000, Enum::"Costing Method"::FIFO, 103.98000, 103.98000, 103.98000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetFootballShoeLbl(), ItemModule.GetFootballShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 259.95000, 0.00000, Enum::"Costing Method"::FIFO, 103.98000, 103.98000, 103.98000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1180,7 +1180,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTreckingShoeRadiant(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000075Tok(), ItemModule.GetTreckingShoeLbl(), ItemModule.GetTreckingShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 199.00000, 67.11055, Enum::"Costing Method"::FIFO, 55.00000, 79.60000, 55.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), CountryRegionModule.CreateChina(), false, '', LabelMgmt.GetTariffNo64032000000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetTreckingShoeLbl(), ItemModule.GetTreckingShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 199.00000, 67.11055, Enum::"Costing Method"::FIFO, 55.00000, 79.60000, 55.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), CountryRegionModule.CreateChina(), false, '', LabelMgmt.GetTariffNo64032000000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2026(), CreateBrand.CreateRadiantBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1188,7 +1188,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShoeBerndRadiant(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000076Tok(), ItemModule.GetShoeBerndLbl(), ItemModule.GetShoeBerndLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 462.00000, 0.00000, Enum::"Costing Method"::FIFO, 184.80000, 184.80000, 184.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetShoeBerndLbl(), ItemModule.GetShoeBerndLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 462.00000, 0.00000, Enum::"Costing Method"::FIFO, 184.80000, 184.80000, 184.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateRadiantBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1196,7 +1196,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTwitchUnisexChroma(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000077Tok(), ItemModule.GetTwitchUnisexLbl(), ItemModule.GetTwitchUnisexLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 149.00000, 0.00000, Enum::"Costing Method"::FIFO, 59.60000, 59.60000, 59.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetTwitchUnisexLbl(), ItemModule.GetTwitchUnisexLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 149.00000, 0.00000, Enum::"Costing Method"::FIFO, 59.60000, 59.60000, 59.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateChromaBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1204,7 +1204,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCowboybootChroma(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000078Tok(), ItemModule.GetCowboybootLbl(), ItemModule.GetCowboybootLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 149.50000, 0.00000, Enum::"Costing Method"::FIFO, 59.80000, 59.80000, 59.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCowboybootLbl(), ItemModule.GetCowboybootLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 149.50000, 0.00000, Enum::"Costing Method"::FIFO, 59.80000, 59.80000, 59.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateChromaBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1212,7 +1212,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLeisureShoeNectar(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000079Tok(), ItemModule.GetF1LeisureShoeLbl(), ItemModule.GetF1LeisureShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 52.95000, 60.00000, Enum::"Costing Method"::FIFO, 21.18000, 21.18000, 21.18000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetF1LeisureShoeLbl(), ItemModule.GetF1LeisureShoeLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 52.95000, 60.00000, Enum::"Costing Method"::FIFO, 21.18000, 21.18000, 21.18000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG201Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShoes(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateNectarBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1220,7 +1220,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtKouture(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000080Tok(), LabelMgmt.GetKoutureLbl(), ItemModule.GetCreateItemShirtKoutureDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 75.00000, 0.00000, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG202Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetKoutureLbl(), ItemModule.GetCreateItemShirtKoutureDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 75.00000, 0.00000, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG202Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateKoutureBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1228,7 +1228,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantCipher(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000081Tok(), LabelMgmt.GetCipherLbl(), ItemModule.GetCreateItemPantCipherDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 124.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.00000, 27.00000, 27.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG203Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetCipherLbl(), ItemModule.GetCreateItemPantCipherDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 124.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.00000, 27.00000, 27.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG203Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateCipherBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensPant(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1236,7 +1236,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemDungareesEcho(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000082Tok(), ItemModule.GetDungareesLbl(), ItemModule.GetDungareesLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 29.90000, 0.00000, Enum::"Costing Method"::FIFO, 13.00000, 0.00000, 13.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG203Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetDungareesLbl(), ItemModule.GetDungareesLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 29.90000, 0.00000, Enum::"Costing Method"::FIFO, 13.00000, 0.00000, 13.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG203Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateEchoBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensPant(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1244,7 +1244,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCargoBermudaInstyle(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000084Tok(), ItemModule.GetCargoBermudaLbl(), ItemModule.GetCargoBermudaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 0.00000, Enum::"Costing Method"::FIFO, 27.98000, 27.98000, 27.98000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG203Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCargoBermudaLbl(), ItemModule.GetCargoBermudaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 0.00000, Enum::"Costing Method"::FIFO, 27.98000, 27.98000, 27.98000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG203Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateInStyleBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensPant(), 69.95000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1252,7 +1252,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemJeansVivid(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000085Tok(), LabelMgmt.GetVividLbl(), ItemModule.GetCreateItemJeansVividDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 119.00000, 52.40000, Enum::"Costing Method"::FIFO, 47.60000, 47.60000, 47.60125, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetVividLbl(), ItemModule.GetCreateItemJeansVividDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 119.00000, 52.40000, Enum::"Costing Method"::FIFO, 47.60000, 47.60000, 47.60125, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVividBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateLooseFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1260,7 +1260,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLeeNevadalVanguard(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000086Tok(), ItemModule.GetLeeNevadaLbl(), ItemModule.GetLeeNevadaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.60000, 27.60000, 27.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLeeNevadaLbl(), ItemModule.GetLeeNevadaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.60000, 27.60000, 27.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVanguardBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateComfortFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1268,7 +1268,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLeePhoenixVanguard(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000087Tok(), ItemModule.GetLeePhoenixLbl(), ItemModule.GetLeePhoenixLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.00000, 0.00000, Enum::"Costing Method"::FIFO, 31.60000, 31.60000, 31.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLeePhoenixLbl(), ItemModule.GetLeePhoenixLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.00000, 0.00000, Enum::"Costing Method"::FIFO, 31.60000, 31.60000, 31.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVanguardBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1276,7 +1276,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLeeBrooklynVanguard(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000088Tok(), ItemModule.GetLeeBrooklynLbl(), ItemModule.GetLeeBrooklynLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.00000, 0.00000, Enum::"Costing Method"::FIFO, 31.60000, 31.60000, 31.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLeeBrooklynLbl(), ItemModule.GetLeeBrooklynLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.00000, 0.00000, Enum::"Costing Method"::FIFO, 31.60000, 31.60000, 31.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVanguardBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1284,7 +1284,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLeeArizonaVanguard(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000089Tok(), ItemModule.GetLeeArizonaLbl(), ItemModule.GetLeeArizonaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.60000, 27.60000, 27.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLeeArizonaLbl(), ItemModule.GetLeeArizonaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.60000, 27.60000, 27.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVanguardBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1292,7 +1292,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemLeeDallasVanguard(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000090Tok(), ItemModule.GetLeeDenverLbl(), ItemModule.GetLeeDenverLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 52.40000, Enum::"Costing Method"::FIFO, 27.98000, 27.98000, 27.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetLeeDenverLbl(), ItemModule.GetLeeDenverLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.95000, 52.40000, Enum::"Costing Method"::FIFO, 27.98000, 27.98000, 27.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateVanguardBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1300,7 +1300,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemFivePocketBermudaInstyle(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000091Tok(), ItemModule.GetFivePocketBermudaLbl(), ItemModule.GetFivePocketBermudaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 39.95000, 0.00000, Enum::"Costing Method"::FIFO, 15.98000, 15.98000, 15.98000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetFivePocketBermudaLbl(), ItemModule.GetFivePocketBermudaLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 39.95000, 0.00000, Enum::"Costing Method"::FIFO, 15.98000, 15.98000, 15.98000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG204Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJeans(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateInStyleBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJeans(), 39.95000, '', true, true, false, FashionDimensionModule.CreateLooseFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1308,7 +1308,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWorkJacketMosaic(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000092Tok(), ItemModule.GetWorkJacketLbl(), ItemModule.GetWorkJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.00000, 0.00000, Enum::"Costing Method"::FIFO, 23.60000, 23.60000, 23.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG205Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetWorkJacketLbl(), ItemModule.GetWorkJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 59.00000, 0.00000, Enum::"Costing Method"::FIFO, 23.60000, 23.60000, 23.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG205Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateMosaicBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1317,7 +1317,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemVentyJacketTrendy(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000093Tok(), ItemModule.GetVentaJacketLbl(), ItemModule.GetVentaJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 92.35294, 0.00000, Enum::"Costing Method"::FIFO, 34.00000, 0.00000, 34.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG205Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetVentaJacketLbl(), ItemModule.GetVentaJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 92.35294, 0.00000, Enum::"Costing Method"::FIFO, 34.00000, 0.00000, 34.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG205Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateTrendyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1325,7 +1325,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverEthereal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000094Tok(), LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemPulloverEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 129.90000, 0.00000, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG206Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPullover(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemPulloverEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 129.90000, 0.00000, Enum::"Costing Method"::FIFO, 27.96000, 27.96000, 27.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG206Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPullover(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEtherealBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1333,7 +1333,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSweatshirtEthereal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000095Tok(), LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemSweatshirtEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 89.90000, 0.00000, Enum::"Costing Method"::FIFO, 19.00000, 19.00000, 19.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG207Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSweatshirt(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemSweatshirtEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 89.90000, 0.00000, Enum::"Costing Method"::FIFO, 19.00000, 19.00000, 19.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG207Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSweatshirt(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEtherealBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1341,7 +1341,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTShirtRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000096Tok(), LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemTShirtRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.60000, 27.60000, 27.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG208Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensTShirt(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemTShirtRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 69.00000, 0.00000, Enum::"Costing Method"::FIFO, 27.60000, 27.60000, 27.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG208Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensTShirt(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1349,7 +1349,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlousonRadiant(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000097Tok(), ItemModule.GetBlousonLbl(), ItemModule.GetBlousonLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 169.90000, 0.00000, Enum::"Costing Method"::FIFO, 67.96000, 67.96000, 67.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG209Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensBlouse(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlousonLbl(), ItemModule.GetBlousonLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 169.90000, 0.00000, Enum::"Costing Method"::FIFO, 67.96000, 67.96000, 67.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG209Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensBlouse(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateRadiantBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1357,7 +1357,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemVestOutdoor(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000098Tok(), LabelMgmt.GetOutdoorLbl(), ItemModule.GetCreateItemVestOutdoorDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.90000, 60.00000, Enum::"Costing Method"::FIFO, 31.96000, 31.96000, 31.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG210Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensVest(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetOutdoorLbl(), ItemModule.GetCreateItemVestOutdoorDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 79.90000, 60.00000, Enum::"Costing Method"::FIFO, 31.96000, 31.96000, 31.96000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG210Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensVest(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateOutdoorBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1365,7 +1365,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWildbockJankerNexus(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000099Tok(), ItemModule.GetWildbockJankerLbl(), ItemModule.GetWildbockJankerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 999.00000, 0.00000, Enum::"Costing Method"::FIFO, 399.60000, 399.60000, 399.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG211Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacketJacket(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetWildbockJankerLbl(), ItemModule.GetWildbockJankerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 999.00000, 0.00000, Enum::"Costing Method"::FIFO, 399.60000, 399.60000, 399.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG211Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacketJacket(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateNexusBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1373,7 +1373,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSaccoJankerWhimsy(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000100Tok(), ItemModule.GetSaccoJankerLbl(), ItemModule.GetSaccoJankerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 279.00000, 0.00000, Enum::"Costing Method"::FIFO, 111.60000, 111.60000, 111.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG211Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacketJacket(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSaccoJankerLbl(), ItemModule.GetSaccoJankerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 279.00000, 0.00000, Enum::"Costing Method"::FIFO, 111.60000, 111.60000, 111.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG211Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacketJacket(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateWhimsyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1381,7 +1381,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTegernseerHeTrachtenJacketEmber(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000101Tok(), ItemModule.GetTegernseerHeTrachtenJacketLbl(), ItemModule.GetTegernseerHeTrachtenJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 209.00000, 0.00000, Enum::"Costing Method"::FIFO, 83.60000, 83.60000, 83.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG211Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacketJacket(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetTegernseerHeTrachtenJacketLbl(), ItemModule.GetTegernseerHeTrachtenJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 209.00000, 0.00000, Enum::"Costing Method"::FIFO, 83.60000, 83.60000, 83.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG211Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacketJacket(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEmberBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1389,7 +1389,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemElegantStripedSuitRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000102Tok(), ItemModule.GetElegantStripedSuitLbl(), ItemModule.GetElegantStripedSuitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 349.00000, 0.00000, Enum::"Costing Method"::FIFO, 157.00000, 0.00000, 157.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG212Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetElegantStripedSuitLbl(), ItemModule.GetElegantStripedSuitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 349.00000, 0.00000, Enum::"Costing Method"::FIFO, 157.00000, 0.00000, 157.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG212Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Single Ident", SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensSuit(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1397,7 +1397,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemClassicSuitRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000103Tok(), ItemModule.GetClassicSuitLbl(), ItemModule.GetClassicSuitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 349.00000, 0.00000, Enum::"Costing Method"::FIFO, 139.60000, 139.60000, 139.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG212Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetClassicSuitLbl(), ItemModule.GetClassicSuitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 349.00000, 0.00000, Enum::"Costing Method"::FIFO, 139.60000, 139.60000, 139.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG212Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Single Ident", SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensSuit(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1405,7 +1405,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemMensSuitEthereal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000104Tok(), LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemMensSuitEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 1490.00000, 0.00000, Enum::"Costing Method"::FIFO, 596.00000, 596.00000, 596.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG212Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemMensSuitEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 1490.00000, 0.00000, Enum::"Costing Method"::FIFO, 596.00000, 596.00000, 596.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG212Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSuit(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Single Ident", SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEtherealBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensSuit(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1416,7 +1416,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCoatTheoDream(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000105Tok(), ItemModule.GetCoatTheoLbl(), ItemModule.GetCoatTheoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 269.00000, 60.00000, Enum::"Costing Method"::FIFO, 107.60000, 107.60000, 107.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG214Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensCoat(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCoatTheoLbl(), ItemModule.GetCoatTheoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 269.00000, 60.00000, Enum::"Costing Method"::FIFO, 107.60000, 107.60000, 107.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG214Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensCoat(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Group Ident", SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateDreamBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1424,7 +1424,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCoatKurtDream(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000106Tok(), ItemModule.GetCoatKurtLbl(), ItemModule.GetCoatKurtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 269.00000, 60.00000, Enum::"Costing Method"::FIFO, 107.60000, 107.60000, 107.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG214Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensCoat(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCoatKurtLbl(), ItemModule.GetCoatKurtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 269.00000, 60.00000, Enum::"Costing Method"::FIFO, 107.60000, 107.60000, 107.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG214Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensCoat(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Group Ident", SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateThreadsBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1433,7 +1433,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemHandShoeParisSynergy(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000107Tok(), ItemModule.GetHandShoeParisLbl(), ItemModule.GetHandShoeParisLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 179.00000, 0.00000, Enum::"Costing Method"::FIFO, 71.60000, 71.60000, 71.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG222Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryGlove(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetHandShoeParisLbl(), ItemModule.GetHandShoeParisLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 179.00000, 0.00000, Enum::"Costing Method"::FIFO, 71.60000, 71.60000, 71.60000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG222Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryGlove(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2026(), CreateBrand.CreateSynergyBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1441,7 +1441,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTieScarf(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000108Tok(), LabelMgmt.GetTieScarfLbl(), LabelMgmt.GetTieScarfLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 65.00000, 0.00000, Enum::"Costing Method"::FIFO, 13.00000, 13.00000, 13.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG230Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNecktie(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetTieScarfLbl(), LabelMgmt.GetTieScarfLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 65.00000, 0.00000, Enum::"Costing Method"::FIFO, 13.00000, 13.00000, 13.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG230Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNecktie(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), CreateBrand.CreateOutdoorBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1449,7 +1449,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBinocularsBD10x52BRSilhouette(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000109Tok(), LabelMgmt.GetBinocularsBD10x52BRLbl(), LabelMgmt.GetBinocularsBD10x52BRLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 2440.00000, 0.00000, Enum::"Costing Method"::FIFO, 559.20000, 559.20000, 559.20000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG290Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryOptics(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetBinocularsBD10x52BRLbl(), LabelMgmt.GetBinocularsBD10x52BRLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 2440.00000, 0.00000, Enum::"Costing Method"::FIFO, 559.20000, 559.20000, 559.20000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG290Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryOptics(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::Default, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateSilhouetteBrand(), DivisionModule.CreateHardwareDivision(), MainWareGroupModule.CreateMainWaregroupHardware(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1457,7 +1457,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSweatJacketEclat(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000112Tok(), ItemModule.GetSweatJacketLbl(), ItemModule.GetSweatJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 18.90000, 0.00000, Enum::"Costing Method"::FIFO, 3.00000, 3.00000, 4.50000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBabyFashion(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSweatJacketLbl(), ItemModule.GetSweatJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 18.90000, 0.00000, Enum::"Costing Method"::FIFO, 3.00000, 3.00000, 4.50000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryBabyFashion(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateEclatBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupBaby(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1465,7 +1465,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkiJacketNouveau(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000113Tok(), ItemModule.GetSkiJacketLbl(), ItemModule.GetSkiJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61011090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkiJacketLbl(), ItemModule.GetSkiJacketLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61011090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateNouveauBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1473,7 +1473,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkiPantNouveau(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000114Tok(), ItemModule.GetSkiPantLbl(), ItemModule.GetSkiPantLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreatePakistan(), true, '', LabelMgmt.GetTariffNo61034110000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkiPantLbl(), ItemModule.GetSkiPantLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), CountryRegionModule.CreatePakistan(), true, '', LabelMgmt.GetTariffNo61034110000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateNouveauBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1481,7 +1481,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkiKombiNouveau(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000115Tok(), ItemModule.GetSkiKombiLbl(), ItemModule.GetSkiKombiLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61011090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkiKombiLbl(), ItemModule.GetSkiKombiLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo61011090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateNouveauBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1489,7 +1489,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSlimFitJeansOrlandoOdysee(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000110Tok(), ItemModule.GetSlimFitJeansOrlandoLbl(), ItemModule.GetSlimFitJeansOrlandoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 69.95000, 58.03492, Enum::"Costing Method"::FIFO, 24.66771, 24.65000, 40.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), CountryRegionModule.CreateEquatorialGuinea(), true, '', LabelMgmt.GetTariffNo61046210000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSlimFitJeansOrlandoLbl(), ItemModule.GetSlimFitJeansOrlandoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 69.95000, 58.03492, Enum::"Costing Method"::FIFO, 24.66771, 24.65000, 40.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJeans(), CountryRegionModule.CreateEquatorialGuinea(), true, '', LabelMgmt.GetTariffNo61046210000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateOdysseyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensJeans(), 69.95000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1497,7 +1497,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlazerStructuredKnitOdysee(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000111Tok(), ItemModule.GetBlazerStructuredKnitLbl(), ItemModule.GetBlazerStructuredKnitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 99.95000, 66.66333, Enum::"Costing Method"::FIFO, 28.00000, 39.56000, 28.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), CountryRegionModule.CreateTurkey(), false, '', LabelMgmt.GetTariffNo61022010000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetBlazerStructuredKnitLbl(), ItemModule.GetBlazerStructuredKnitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 99.95000, 66.66333, Enum::"Costing Method"::FIFO, 28.00000, 39.56000, 28.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJacketBlazer(), CountryRegionModule.CreateTurkey(), false, '', LabelMgmt.GetTariffNo61022010000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateOdysseyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 99.95000, '', true, true, false, FashionDimensionModule.CreateModernFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1505,7 +1505,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000116Tok(), LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemSkirtRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.90000, 58.19398, Enum::"Costing Method"::FIFO, 12.50000, 12.50000, 12.50000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemSkirtRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.90000, 58.19398, Enum::"Costing Method"::FIFO, 12.50000, 12.50000, 12.50000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 29.90000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1513,7 +1513,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtModernFitKentMytikas(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000117Tok(), ItemModule.GetShirtModernFitKentLbl(), ItemModule.GetShirtModernFitKentLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.95000, 38.64157, Enum::"Costing Method"::FIFO, 15.44273, 15.99000, 15.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateBangladesh(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtModernFitKentLbl(), ItemModule.GetShirtModernFitKentLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 29.95000, 38.64157, Enum::"Costing Method"::FIFO, 15.44273, 15.99000, 15.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensShirt(), CountryRegionModule.CreateBangladesh(), true, '', LabelMgmt.GetTariffNo61051000000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateMytikasBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensShirt(), 39.95000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1521,7 +1521,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtInstyle(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000118Tok(), LabelMgmt.GetInStyleLbl(), ItemModule.GetCreateItemSkirtInstyleDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, -59.90000, Enum::"Costing Method"::FIFO, 15.99000, 15.99000, 15.99000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetInStyleLbl(), ItemModule.GetCreateItemSkirtInstyleDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, -59.90000, Enum::"Costing Method"::FIFO, 15.99000, 15.99000, 15.99000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateInStyleBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 10.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1529,7 +1529,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtEthereal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000119Tok(), LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemSkirtEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, -18.06360, Enum::"Costing Method"::FIFO, 11.80636, 11.80466, 11.81000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetEtherealLbl(), ItemModule.GetCreateItemSkirtEtherealDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, -18.06360, Enum::"Costing Method"::FIFO, 11.80636, 11.80466, 11.81000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2023(), CreateBrand.CreateEtherealBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 10.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1537,7 +1537,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemHatStellar(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000120Tok(), ItemModule.GetHatLbl(), ItemModule.GetHatLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, 52.40000, Enum::"Costing Method"::FIFO, 4.00000, 10.00000, 4.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryHat(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetHatLbl(), ItemModule.GetHatLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, 52.40000, Enum::"Costing Method"::FIFO, 4.00000, 10.00000, 4.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryHat(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateStellarBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensAccesories(), 10.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1545,7 +1545,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSize5(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000121Tok(), ItemModule.GetWomensClothingSize5Lbl(), ItemModule.GetWomensClothingSize5Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize5Lbl(), ItemModule.GetWomensClothingSize5Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1553,7 +1553,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes6(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000122Tok(), ItemModule.GetWomensClothingSize6Lbl(), ItemModule.GetWomensClothingSize6Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize6Lbl(), ItemModule.GetWomensClothingSize6Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1561,7 +1561,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes7(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000123Tok(), ItemModule.GetWomensClothingSize7Lbl(), ItemModule.GetWomensClothingSize7Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize7Lbl(), ItemModule.GetWomensClothingSize7Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1569,7 +1569,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes8(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000124Tok(), ItemModule.GetWomensClothingSize8Lbl(), ItemModule.GetWomensClothingSize8Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize8Lbl(), ItemModule.GetWomensClothingSize8Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1577,7 +1577,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes9(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000125Tok(), ItemModule.GetWomensClothingSize9Lbl(), ItemModule.GetWomensClothingSize9Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize9Lbl(), ItemModule.GetWomensClothingSize9Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1585,7 +1585,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes10(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000126Tok(), ItemModule.GetWomensClothingSize10Lbl(), ItemModule.GetWomensClothingSize10Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize10Lbl(), ItemModule.GetWomensClothingSize10Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1593,7 +1593,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes11(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000127Tok(), ItemModule.GetWomensClothingSize12Lbl(), ItemModule.GetWomensClothingSize12Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize12Lbl(), ItemModule.GetWomensClothingSize12Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1601,7 +1601,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemWomensClothingSizes12(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000128Tok(), ItemModule.GetWomensClothingSize13Lbl(), ItemModule.GetWomensClothingSize13Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetWomensClothingSize13Lbl(), ItemModule.GetWomensClothingSize13Lbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2027(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1609,7 +1609,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantDream(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000129Tok(), LabelMgmt.GetDreamLbl(), ItemModule.GetCreateItemPantDreamDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 45.00000, 60.86222, Enum::"Costing Method"::Average, 14.80000, 14.80000, 14.80000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetDreamLbl(), ItemModule.GetCreateItemPantDreamDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 45.00000, 60.86222, Enum::"Costing Method"::Average, 14.80000, 14.80000, 14.80000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensPant(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDreamBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensPant(), 45.00000, LabelTypeModule.CreateLabelTypeStickOnSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1617,7 +1617,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000130Tok(), LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateItemSkirtDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, 66.70000, Enum::"Costing Method"::FIFO, 3.33000, 10.00000, 3.33333, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateItemSkirtDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, 66.70000, Enum::"Costing Method"::FIFO, 3.33000, 10.00000, 3.33333, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 10.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1625,7 +1625,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtCraze(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000131Tok(), LabelMgmt.GetCrazeLbl(), ItemModule.GetCreateItemSkirtCrazeDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.95000, 62.45307, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetCrazeLbl(), ItemModule.GetCreateItemSkirtCrazeDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 39.95000, 62.45307, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateCrazeBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 39.95000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1633,7 +1633,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtShirtRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000132Tok(), LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemTshirtShirtRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 9.95000, 64.42211, Enum::"Costing Method"::FIFO, 3.54000, 3.54000, 3.54000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensTShirt(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemTshirtShirtRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 9.95000, 64.42211, Enum::"Costing Method"::FIFO, 3.54000, 3.54000, 3.54000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensTShirt(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensKnitwear(), 15.95000, LabelTypeModule.CreateLabelTypeStickOnSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1641,7 +1641,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000134Tok(), LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemPantRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, -19.00000, Enum::"Costing Method"::FIFO, 10.00000, 10.00000, 10.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetRhapsodyLbl(), ItemModule.GetCreateItemPantRhapsodyDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, -19.00000, Enum::"Costing Method"::FIFO, 10.00000, 10.00000, 10.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 10.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1649,7 +1649,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTShirtDenserPosh(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000135Tok(), ItemModule.GetTShirtDenserLbl(), ItemModule.GetTShirtDenserLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 10.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySweatshirt(), CountryRegionModule.CreateIndia(), true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetTShirtDenserLbl(), ItemModule.GetTShirtDenserLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 10.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySweatshirt(), CountryRegionModule.CreateIndia(), true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2026(), CreateBrand.CreatePoshBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1657,7 +1657,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemFashionBook(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000136Tok(), ItemModule.GetFashionBookLbl(), ItemModule.GetFashionBookLbl(), '', Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 9.99000, 79.97998, Enum::"Costing Method"::FIFO, 2.00000, 0.00000, 0.00000, true, true, 'EU', LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT7Tok(), Enum::"Reserve Method"::Optional, 0, '', '', ItemCategoryModule.CreateItemCategoryBook(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetFashionBookLbl(), ItemModule.GetFashionBookLbl(), '', Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 9.99000, 79.97998, Enum::"Costing Method"::FIFO, 2.00000, 0.00000, 0.00000, true, true, 'EU', LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT7Tok(), Enum::"Reserve Method"::Optional, 0, '', '', ItemCategoryModule.CreateItemCategoryBook(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, '', '', DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupBook(), 9.99000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1665,7 +1665,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTShirtJiveNebula(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000137Tok(), ItemModule.GetTshirtJiveLbl(), ItemModule.GetTshirtJiveLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 100.00000, 89.30000, Enum::"Costing Method"::FIFO, 10.00000, 0.00000, 10.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT7Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetTshirtJiveLbl(), ItemModule.GetTshirtJiveLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 100.00000, 89.30000, Enum::"Costing Method"::FIFO, 10.00000, 0.00000, 10.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT7Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateNebulaBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 178.50000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1673,7 +1673,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemShirtDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000138Tok(), LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateItemShirtDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 20.00000, 70.25000, Enum::"Costing Method"::FIFO, 5.00000, 5.00000, 5.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateItemShirtDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 20.00000, 70.25000, Enum::"Costing Method"::FIFO, 5.00000, 5.00000, 5.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 39.95000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1681,7 +1681,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemHikingBootsWsCrimson(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000139Tok(), ItemModule.GetHikingBootWsLbl(), ItemModule.GetHikingBootWsLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 44.45000, 0.00000, 44.45000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryATC(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetHikingBootWsLbl(), ItemModule.GetHikingBootWsLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 44.45000, 0.00000, 44.45000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryATC(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateCrimsonBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupWomensShoe(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1689,7 +1689,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemHikingBootCrimson(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000140Tok(), ItemModule.GetHikingBootLbl(), ItemModule.GetHikingBootLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 44.95000, 0.00000, 44.95000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryATC(), CountryRegionModule.CreateGermany(), true, '', LabelMgmt.GetTariffNo64035991000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetHikingBootLbl(), ItemModule.GetHikingBootLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 44.95000, 0.00000, 44.95000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryATC(), CountryRegionModule.CreateGermany(), true, '', LabelMgmt.GetTariffNo64035991000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateCrimsonBrand(), DivisionModule.CreateShoesDivision(), MainWareGroupModule.CreateMainWaregroupMensShoes(), 0.00000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1697,7 +1697,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemAllTerrainMerinoIndex4Crimson(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000141Tok(), ItemModule.GetAllTerrainMerinoIndex4Lbl(), ItemModule.GetAllTerrainMerinoIndex4Lbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 5.93000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySocks(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetAllTerrainMerinoIndex4Lbl(), ItemModule.GetAllTerrainMerinoIndex4Lbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 5.93000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySocks(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateCrimsonBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensUnderwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1705,7 +1705,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCertifiedFleeceStyle(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000142Tok(), ItemModule.GetCertifiedFleeceLbl(), ItemModule.GetCertifiedFleeceLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRoadJackets(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCertifiedFleeceLbl(), ItemModule.GetCertifiedFleeceLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRoadJackets(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2020(), CreateBrand.CreateStyleBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensUnderwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1713,7 +1713,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemNitroTeamEnchant(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000143Tok(), ItemModule.GetNitroTeamLbl(), ItemModule.GetNitroTeamLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySnowboards(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetNitroTeamLbl(), ItemModule.GetNitroTeamLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySnowboards(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2020(), CreateBrand.CreateEnchantBrand(), DivisionModule.CreateHardwareDivision(), MainWareGroupModule.CreateMainWaregroupHardware(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1721,7 +1721,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemJoggingSuitXFitRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000144Tok(), ItemModule.GetJoggingSuitXFitLbl(), ItemModule.GetJoggingSuitXFitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 69.95000, 68.27234, Enum::"Costing Method"::FIFO, 18.65000, 18.65000, 18.65000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJoggingSuit(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo62114100000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetJoggingSuitXFitLbl(), ItemModule.GetJoggingSuitXFitLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 69.95000, 68.27234, Enum::"Costing Method"::FIFO, 18.65000, 18.65000, 18.65000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryJoggingSuit(), CountryRegionModule.CreateChina(), true, '', LabelMgmt.GetTariffNo62114100000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensSportwear(), 69.95000, LabelTypeModule.CreateLabelTypeHangingSmall(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1730,7 +1730,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtCrest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000145Tok(), LabelMgmt.GetCrestLbl(), ItemModule.GetCreateItemSkirtCrestDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 159.50000, 54.17715, Enum::"Costing Method"::FIFO, 61.41802, 63.80000, 63.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', false, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetCrestLbl(), ItemModule.GetCreateItemSkirtCrestDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 159.50000, 54.17715, Enum::"Costing Method"::FIFO, 61.41802, 63.80000, 63.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', false, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 234.56000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1738,7 +1738,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtPulse(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000146Tok(), LabelMgmt.GetPulseLbl(), ItemModule.GetCreateItemSkirtPulseDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.95000, 62.41477, Enum::"Costing Method"::FIFO, 15.77632, 12.12807, 12.12000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetPulseLbl(), ItemModule.GetCreateItemSkirtPulseDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 49.95000, 62.41477, Enum::"Costing Method"::FIFO, 15.77632, 12.12807, 12.12000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreatePulseBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 49.95000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1746,7 +1746,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemDiament1(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000147Tok(), ItemModule.GetDiamentLbl(), ItemModule.GetDiamentLbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetDiamentLbl(), ItemModule.GetDiamentLbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, '', '', '', '', 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1754,7 +1754,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemOuterFabricD51963Crest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000149Tok(), ItemModule.GetOuterFabricLbl(), ItemModule.GetOuterFabricLbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 2.32049, 0.00000, 2.32048, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFinelyWoven(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetOuterFabricLbl(), ItemModule.GetOuterFabricLbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 2.32049, 0.00000, 2.32048, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFinelyWoven(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupOuterFabric(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1762,7 +1762,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPremiumYarn30Crest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000150Tok(), ItemModule.GetPremiumYarn30Lbl(), ItemModule.GetPremiumYarn30Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.16983, 0.00000, 0.36794, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySewingThread(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPremiumYarn30Lbl(), ItemModule.GetPremiumYarn30Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.16983, 0.00000, 0.36794, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySewingThread(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupYarns(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1770,7 +1770,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPremiumYarn50Crest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000151Tok(), ItemModule.GetPremiumYarn50Lbl(), ItemModule.GetPremiumYarn50Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.26484, 0.00000, 0.31000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySewingThread(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPremiumYarn50Lbl(), ItemModule.GetPremiumYarn50Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.26484, 0.00000, 0.31000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySewingThread(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupYarns(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1778,7 +1778,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPremiumYarn75Crest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000152Tok(), ItemModule.GetPremiumYarn75Lbl(), ItemModule.GetPremiumYarn75Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.13745, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDenimYarnExtraThick(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPremiumYarn75Lbl(), ItemModule.GetPremiumYarn75Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.13745, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryDenimYarnExtraThick(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupYarns(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1786,7 +1786,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemZipperBandElastic(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000153Tok(), ItemModule.GetZipperBandElasticLbl(), ItemModule.GetZipperBandElasticLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.68616, 0.00000, 0.33857, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryElasticBandFlat(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetZipperBandElasticLbl(), ItemModule.GetZipperBandElasticLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.68616, 0.00000, 0.33857, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryElasticBandFlat(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupElasticBands(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1794,7 +1794,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSizelabelDetail(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000154Tok(), ItemModule.GetSizelabelDetailsLbl(), ItemModule.GetSizelabelDetailsLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.02434, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySizeLabel(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSizelabelDetailsLbl(), ItemModule.GetSizelabelDetailsLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.02434, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySizeLabel(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupLabels(), 0.00000, '', true, true, true, '');
 
         exit(ItemGlobal."No.");
@@ -1803,7 +1803,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCareLabel(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000155Tok(), ItemModule.GetCareLabelLbl(), ItemModule.GetCareLabelLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.02000, 0.00000, 0.02000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCareLabel(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetCareLabelLbl(), ItemModule.GetCareLabelLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.02000, 0.00000, 0.02000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryCareLabel(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupLabels(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1811,7 +1811,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemHangtag(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000156Tok(), LabelMgmt.GetHangtagLbl(), LabelMgmt.GetHangtagLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00812, 0.00000, 0.00825, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRegularHangtag(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetHangtagLbl(), LabelMgmt.GetHangtagLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00812, 0.00000, 0.00825, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryRegularHangtag(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupHangtags(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1819,7 +1819,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemZipperCrest(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000157Tok(), ItemModule.GetZipperLbl(), ItemModule.GetZipperLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.57194, 0.00000, 0.42000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNylonSpiralZipperNo3(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetZipperLbl(), ItemModule.GetZipperLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.57194, 0.00000, 0.42000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 1, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryNylonSpiralZipperNo3(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupZipper(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1827,7 +1827,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCupBraPetal(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000158Tok(), ItemModule.GetCupBraLbl(), ItemModule.GetCupBraLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetCupBraLbl(), ItemModule.GetCupBraLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreatePetalBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensSportwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1835,7 +1835,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemFrehUpVervo(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000159Tok(), ItemModule.GetFreshUpLbl(), ItemModule.GetFreshUpLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 2.90000, 0.00000, 2.90000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensSocks(), CountryRegionModule.CreateMarocco(), true, LabelMgmt.GetRoutingNoA00020Tok(), LabelMgmt.GetTariffNo62092000020Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetFreshUpLbl(), ItemModule.GetFreshUpLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 2.90000, 0.00000, 2.90000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensSocks(), CountryRegionModule.CreateMarocco(), true, LabelMgmt.GetRoutingNoA00020Tok(), LabelMgmt.GetTariffNo62092000020Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateVervoBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensSocks(), 0.00000, '', true, true, false, FashionDimensionModule.CreateComfortFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1843,7 +1843,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSatinLook20Vervo(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000160Tok(), ItemModule.GetSatinLook20Lbl(), ItemModule.GetSatinLook20Lbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensTights(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61159900000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSatinLook20Lbl(), ItemModule.GetSatinLook20Lbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensTights(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61159900000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateVervoBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensTights(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1851,7 +1851,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemFlyAndCare40Vervo(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000161Tok(), ItemModule.GetFlyandCare40Lbl(), ItemModule.GetFlyandCare40Lbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensKneeSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61159330000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetFlyandCare40Lbl(), ItemModule.GetFlyandCare40Lbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryWomensKneeSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61159330000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2029(), CreateBrand.CreateVervoBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensKneeSocks(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1859,7 +1859,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemCountryClubVervo(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000162Tok(), ItemModule.GetCountryClubLbl(), ItemModule.GetCountryClubLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetCountryClubLbl(), ItemModule.GetCountryClubLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo61151090000Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateVervoBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensSocks(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1867,7 +1867,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemFinestCottonMerinoWoolVervo(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000163Tok(), ItemModule.GetFinestCottonMerinoWoolLbl(), ItemModule.GetFinestCottonMerinoWoolLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensKneeSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo62099000200Tok(), false);
+        InsertStandardData(ItemGlobal, ItemModule.GetFinestCottonMerinoWoolLbl(), ItemModule.GetFinestCottonMerinoWoolLbl(), UnitofMeasureModule.CreatePairUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePairUnitOfMeasure(), UnitofMeasureModule.CreatePairUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensKneeSocks(), CountryRegionModule.CreateMarocco(), true, '', LabelMgmt.GetTariffNo62099000200Tok(), false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateVervoBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupMensKneeSocks(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1877,7 +1877,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTopDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000164Tok(), ItemModule.GetCreateItemTopDrapesDescLbl(), ItemModule.GetCreateItemTopDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 3.00000, 0.00000, 3.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryTopLongTop(), CountryRegionModule.CreateBangladesh(), true, '', LabelMgmt.GetTariffNo61091000900Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetCreateItemTopDrapesDescLbl(), ItemModule.GetCreateItemTopDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 3.00000, 0.00000, 3.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryTopLongTop(), CountryRegionModule.CreateBangladesh(), true, '', LabelMgmt.GetTariffNo61091000900Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, FashionDimensionModule.CreateSlimFitDimension());
         exit(ItemGlobal."No.");
     end;
@@ -1885,7 +1885,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemRunnersJacketMen(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000165Tok(), ItemModule.GetRunnersJacketMenLbl(), ItemModule.GetRunnersJacketMenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), '', true, 'A00030', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetRunnersJacketMenLbl(), ItemModule.GetRunnersJacketMenLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp2Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMensJacket(), '', true, 'A00030', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupMensJacketCoat(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1893,7 +1893,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemOuterFabric67130Cerulean(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000166Tok(), ItemModule.GetOuterFabric67130Lbl(), ItemModule.GetOuterFabric67130Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFinelyWoven(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetOuterFabric67130Lbl(), ItemModule.GetOuterFabric67130Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFinelyWoven(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), CreateBrand.CreateCeruleanBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupOuterFabric(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1901,7 +1901,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemIronOnFleeceG813(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000167Tok(), ItemModule.GetIronOnFleeceG813Lbl(), ItemModule.GetIronOnFleeceG813Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.80851, 0.00000, 0.80850, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFleece(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetIronOnFleeceG813Lbl(), ItemModule.GetIronOnFleeceG813Lbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.80851, 0.00000, 0.80850, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFleece(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupOuterFabric(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1909,7 +1909,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemNetLiningForBags(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000168Tok(), ItemModule.GetNetLiningForBagsLbl(), ItemModule.GetNetLiningForBagsLbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 2.42560, 0.00000, 2.42822, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryLining(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetNetLiningForBagsLbl(), ItemModule.GetNetLiningForBagsLbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 2.42560, 0.00000, 2.42822, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryLining(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupOuterFabric(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1917,7 +1917,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemKragenfleece(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000169Tok(), ItemModule.GetKragenfleeceLbl(), ItemModule.GetKragenfleeceLbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFleece(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetKragenfleeceLbl(), ItemModule.GetKragenfleeceLbl(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreateMeterUnitOfMeasure(), UnitofMeasureModule.CreateMeterUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryFleece(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupOuterFabric(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1925,7 +1925,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemMetalButton(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000170Tok(), ItemModule.GetMetallknopfLbl(), ItemModule.GetMetallknopfLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMetalButtons(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetMetallknopfLbl(), ItemModule.GetMetallknopfLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryMetalButtons(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupButtons(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1933,7 +1933,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemZipperCenterConicGrip(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000171Tok(), ItemModule.GetZipperCenterConicGripLbl(), ItemModule.GetZipperCenterConicGripLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryInfoZipperTag(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetZipperCenterConicGripLbl(), ItemModule.GetZipperCenterConicGripLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryInfoZipperTag(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2029(), '', DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupZipper(), 0.00000, '', true, true, true, '');
         exit(ItemGlobal."No.");
     end;
@@ -1941,7 +1941,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirt(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000172Tok(), ItemModule.GetSkirtLbl(), ItemModule.GetSkirtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkirtLbl(), ItemModule.GetSkirtLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, '', '', DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1949,7 +1949,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemEPTestMirage(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000174Tok(), ItemModule.GetEPTestLbl(), ItemModule.GetEPTestLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.00000, 60.55563, Enum::"Costing Method"::FIFO, 49.38833, 59.60000, 46.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateGermany(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetEPTestLbl(), ItemModule.GetEPTestLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 149.00000, 60.55563, Enum::"Costing Method"::FIFO, 49.38833, 59.60000, 46.98000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateGermany(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2024(), CreateBrand.CreateMirageBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1957,7 +1957,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTestDurchschnittNexus(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000176Tok(), ItemModule.GetTestDurchschnittLbl(), ItemModule.GetTestDurchschnittLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::Average, 27.59000, 0.00000, 30.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetTestDurchschnittLbl(), ItemModule.GetTestDurchschnittLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::Average, 27.59000, 0.00000, 30.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonSpringSummerInYear2024(), CreateBrand.CreateNexusBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1965,7 +1965,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantsPaninoRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000177Tok(), ItemModule.GetPantsPaninoLbl(), ItemModule.GetPantsPaninoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPantsPaninoLbl(), ItemModule.GetPantsPaninoLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2025(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1973,7 +1973,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemAufstickerCouture(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000178Tok(), ItemModule.GetAufstickerLbl(), ItemModule.GetAufstickerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryEmbroidery(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetAufstickerLbl(), ItemModule.GetAufstickerLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp3Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetRohmatTok(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryEmbroidery(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYear2019(), CreateBrand.CreateCoutureBrand(), DivisionModule.CreateIngredientsDivision(), MainWareGroupModule.CreateMainWaregroupOuterFabric(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1981,7 +1981,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTestItemAa(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000179Tok(), ItemModule.GetTestItemAaLbl(), ItemModule.GetTestItemAaLbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetTestItemAaLbl(), ItemModule.GetTestItemAaLbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', NoSeriesLabels.GetFNArticleLbl(), '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, '', '', '', '', 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1989,7 +1989,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreatePantsNew(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000180Tok(), ItemModule.GetPantsNewLbl(), ItemModule.GetPantsNewLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryScarf(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetPantsNewLbl(), ItemModule.GetPantsNewLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryScarf(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, '', '', DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -1997,7 +1997,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtWithPrint(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000182Tok(), ItemModule.GetTShirtWithPrintLbl(), ItemModule.GetTShirtWithPrintLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetTShirtWithPrintLbl(), ItemModule.GetTShirtWithPrintLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetFNArticleLbl(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateHarmonicBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2005,7 +2005,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemSkirtSusiInstyle(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000184Tok(), ItemModule.GetSkirtSusiLbl(), ItemModule.GetSkirtSusiLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 17.87000, 19.00000, 19.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkirtSusiLbl(), ItemModule.GetSkirtSusiLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 17.87000, 19.00000, 19.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateInStyleBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 49.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2013,7 +2013,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemClothTestRift(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000185Tok(), ItemModule.GetClothTestLbl(), ItemModule.GetClothTestLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryScarf(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetClothTestLbl(), ItemModule.GetClothTestLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryScarf(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::"Group Ident", SeasonModule.CreateSeasonFullYearInYear2023(), CreateBrand.CreateRiftBrand(), DivisionModule.CreateAccessoriesDivision(), MainWareGroupModule.CreateMainWaregroupWomensAccesories(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2021,7 +2021,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantNoir(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000186Tok(), LabelMgmt.GetNoirLbl(), ItemModule.GetCreateItemPantNoirDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 68.90000, 57.91001, Enum::"Costing Method"::FIFO, 29.00000, 29.00000, 29.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetNoirLbl(), ItemModule.GetCreateItemPantNoirDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 68.90000, 57.91001, Enum::"Costing Method"::FIFO, 29.00000, 29.00000, 29.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateNoirBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 68.90000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2029,7 +2029,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverWinterDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000187Tok(), ItemModule.GetPulloverWinterLbl(), ItemModule.GetPulloverWinterLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 25.00000, 50.60000, Enum::"Costing Method"::FIFO, 12.35000, 12.35000, 12.35000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPulloverWinterLbl(), ItemModule.GetPulloverWinterLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 25.00000, 50.60000, Enum::"Costing Method"::FIFO, 12.35000, 12.35000, 12.35000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2020(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 25.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2037,7 +2037,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverSnowDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000188Tok(), ItemModule.GetPulloverSnowLbl(), ItemModule.GetPulloverSnowLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 35.00000, 52.00000, Enum::"Costing Method"::FIFO, 16.80000, 16.80000, 16.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPulloverSnowLbl(), ItemModule.GetPulloverSnowLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 35.00000, 52.00000, Enum::"Costing Method"::FIFO, 16.80000, 16.80000, 16.80000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 35.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2045,7 +2045,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPulloverDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000189Tok(), LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateItemPulloverDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, 50.00000, Enum::"Costing Method"::FIFO, 5.00000, 5.00000, 5.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateItemPulloverDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 10.00000, 50.00000, Enum::"Costing Method"::FIFO, 5.00000, 5.00000, 5.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPullover(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 10.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2054,7 +2054,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemPantsWinterDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000190Tok(), ItemModule.GetPantsWinterLbl(), ItemModule.GetPantsWinterLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 30.00000, 3.66667, Enum::"Costing Method"::FIFO, 28.90000, 28.90000, 28.90000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, ItemModule.GetPantsWinterLbl(), ItemModule.GetPantsWinterLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 30.00000, 3.66667, Enum::"Costing Method"::FIFO, 28.90000, 28.90000, 28.90000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryPant(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 30.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2062,7 +2062,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateSweatshirtDrapes(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000191Tok(), LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateSweatshirtDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 25.00000, 28.60000, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySweatshirt(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetDrapesLbl(), ItemModule.GetCreateSweatshirtDrapesDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 25.00000, 28.60000, Enum::"Costing Method"::FIFO, 15.00000, 15.00000, 15.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySweatshirt(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateDrapesBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 25.00000, LabelTypeModule.CreateLabelTypeHangingBig(), true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2070,7 +2070,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemBlouseThreads(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemFN5000192Tok(), LabelMgmt.GetThreadsLbl(), ItemModule.GetCreateItemBlouseThreadsDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
+        InsertStandardData(ItemGlobal, LabelMgmt.GetThreadsLbl(), ItemModule.GetCreateItemBlouseThreadsDescLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), NoSeriesLabels.GetARTICLE1(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), '', true, '', '', true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYearInYear2022(), CreateBrand.CreateThreadsBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2078,7 +2078,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtGreenLawRhapsody(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetShirtGreenLawLbl(), ItemModule.GetShirtGreenLawLbl(), ItemModule.GetShirtGreenLawLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetShirtGreenLawLbl(), ItemModule.GetShirtGreenLawLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), '', LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Optional, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategoryShirt(), '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), CreateBrand.CreateRhapsodyBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensBlousesKnitwear(), 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2086,7 +2086,7 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateItemTshirtClassic(): Code[20]
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetTshirtClassicLbl(), ItemModule.GetTshirtClassicLbl(), '', '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', '', '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
+        InsertStandardData(ItemGlobal, ItemModule.GetTshirtClassicLbl(), ItemModule.GetTshirtClassicLbl(), '', Enum::"Item Type"::Inventory, '', 0.01000, 0.00000, Enum::"Costing Method"::FIFO, 0.00000, 0.00000, 0.00000, true, true, '', '', '', '', Enum::"Reserve Method"::Optional, 0, '', '', '', '', true, '', '', false);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonAutumnWinterInYear2019(), '', '', '', 0.00000, '', true, true, false, '');
         exit(ItemGlobal."No.");
     end;
@@ -2094,14 +2094,13 @@ codeunit 5594416 "Create Fashion Item"
     procedure CreateRockSapporo_With_VAS(): Code[20] //Don't delete this procedure, because it's a duplicate of Skirt Sapporo with VAS
     begin
         Clear(ItemGlobal);
-        InsertStandardData(ItemGlobal, ItemModule.GetItemVAS01Tok(), ItemModule.GetSkirtSapporoVASLbl(), ItemModule.GetSkirtSapporoVASLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 159.50000, 88.80878, Enum::"Costing Method"::FIFO, 15.00000, 63.80000, 50.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateIndia(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
+        InsertStandardData(ItemGlobal, ItemModule.GetSkirtSapporoVASLbl(), ItemModule.GetSkirtSapporoVASLbl(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), Enum::"Item Type"::Inventory, LabelMgmt.GetInventoryPostingGrp1Tok(), 159.50000, 88.80878, Enum::"Costing Method"::FIFO, 15.00000, 63.80000, 50.00000, false, false, LabelMgmt.GetInlandLbl(), LabelMgmt.GetHandelLbl(), TokModule.GetVATProdPostGrpWG101Tok(), LabelMgmt.GetVAT19Tok(), Enum::"Reserve Method"::Never, 0, UnitofMeasureModule.CreatePieceUnitOfMeasure(), UnitofMeasureModule.CreatePieceUnitOfMeasure(), ItemCategoryModule.CreateItemCategorySkirts(), CountryRegionModule.CreateIndia(), false, '', LabelMgmt.GetTariffNo61045200000Tok(), true);
         InsertFashionData(ItemGlobal, Enum::"BET FN Identification Nos Type"::GTIN, SeasonModule.CreateSeasonFullYear2019(), CreateBrand.CreateCrestBrand(), DivisionModule.CreateApparelDivision(), MainWareGroupModule.CreateMainWaregroupWomensOuterWear(), 234.56000, '', true, true, false, FashionDimensionModule.CreateRegularFitDimension());
         exit(ItemGlobal."No.");
     end;
 
     internal procedure InsertStandardData(
         var Item: Record Item;
-        No: Code[20];
         Description: Text[100];
         SearchDescription: Code[100];
         BaseUnitOfMeasure: Code[10];
@@ -2130,11 +2129,15 @@ codeunit 5594416 "Create Fashion Item"
         TariffNo: Code[20];
         PriceIncludesVAT: Boolean)
     begin
-        if Item.Get(No) then
+        // Search Description is the stable demo key; the item number comes from the Inventory Setup number series
+        Item.SetRange("Search Description", SearchDescription);
+        if Item.FindFirst() then begin
+            Item.SetRange("Search Description");
             exit;
+        end;
+        Item.SetRange("Search Description");
 
         Item.Init();
-        Item.Validate("No.", No);
         Item.Validate(Description, Description);
         Item.Validate("Search Description", SearchDescription);
         Item.Insert(true, true);

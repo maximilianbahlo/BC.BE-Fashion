@@ -8,46 +8,26 @@ codeunit 5399170 "Create Process Chain Hdr Tp As"
     Permissions = tabledata "Process Chain Hdr Tp As" = ri;
 
     var
-        ProcessChainHdrTpAs: Record "Process Chain Hdr Tp As";
+        CreateProcessChainHdr: Codeunit "Create Process Chain Hdr";
         ProcessChainLabels: Codeunit "Process Chain Labels";
 
     trigger OnRun()
     begin
-        CreateRecord1();
-        CreateRecord2();
-        CreateRecord3();
+        CreateRecord(CreateProcessChainHdr.CreateRecord1(), ProcessChainLabels.GetTempl001Tok());
+        CreateRecord(CreateProcessChainHdr.CreateRecord2(), ProcessChainLabels.GetTempl002Tok());
+        CreateRecord(CreateProcessChainHdr.CreateRecord3(), ProcessChainLabels.GetTempl003Tok());
     end;
 
-    local procedure CreateRecord1()
+    local procedure CreateRecord(DocumentNo: Code[20]; TemplateCode: Code[10])
+    var
+        ProcessChainHdrTpAs: Record "Process Chain Hdr Tp As";
     begin
-        if not ProcessChainHdrTpAs.Get(ProcessChainLabels.GetPcHdr001Tok(), 1) then begin
-            ProcessChainHdrTpAs.Init();
-            ProcessChainHdrTpAs."Document No." := ProcessChainLabels.GetPcHdr001Tok();
-            ProcessChainHdrTpAs."Line No." := 1;
-            ProcessChainHdrTpAs."Template Code" := ProcessChainLabels.GetTempl001Tok();
-            ProcessChainHdrTpAs.Insert(true);
-        end;
-    end;
-
-    local procedure CreateRecord2()
-    begin
-        if not ProcessChainHdrTpAs.Get(ProcessChainLabels.GetPcHdr002Tok(), 1) then begin
-            ProcessChainHdrTpAs.Init();
-            ProcessChainHdrTpAs."Document No." := ProcessChainLabels.GetPcHdr002Tok();
-            ProcessChainHdrTpAs."Line No." := 1;
-            ProcessChainHdrTpAs."Template Code" := ProcessChainLabels.GetTempl002Tok();
-            ProcessChainHdrTpAs.Insert(true);
-        end;
-    end;
-
-    local procedure CreateRecord3()
-    begin
-        if not ProcessChainHdrTpAs.Get(ProcessChainLabels.GetPcHdr003Tok(), 1) then begin
-            ProcessChainHdrTpAs.Init();
-            ProcessChainHdrTpAs."Document No." := ProcessChainLabels.GetPcHdr003Tok();
-            ProcessChainHdrTpAs."Line No." := 1;
-            ProcessChainHdrTpAs."Template Code" := ProcessChainLabels.GetTempl003Tok();
-            ProcessChainHdrTpAs.Insert(true);
-        end;
+        if ProcessChainHdrTpAs.Get(DocumentNo, 1) then
+            exit;
+        ProcessChainHdrTpAs.Init();
+        ProcessChainHdrTpAs."Document No." := DocumentNo;
+        ProcessChainHdrTpAs."Line No." := 1;
+        ProcessChainHdrTpAs."Template Code" := TemplateCode;
+        ProcessChainHdrTpAs.Insert(true);
     end;
 }

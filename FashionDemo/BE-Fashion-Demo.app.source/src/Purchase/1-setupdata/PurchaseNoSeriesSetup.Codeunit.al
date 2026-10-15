@@ -1,12 +1,16 @@
 namespace BeTerna.Fashion.Demo.Purchase;
 
+using BeTerna.Fashion.Demo.Core;
 using BeTerna.Fashion.Demo.Inventory;
+using Microsoft.Foundation.NoSeries;
+using Microsoft.Purchases.Setup;
 using Microsoft.Purchases.Vendor;
 
 codeunit 5241239 "Purchase No. Series Setup"
 {
     Access = Internal;
     Permissions =
+        tabledata "Purchases & Payables Setup" = rim,
         tabledata "Vendor Posting Group" = ri;
 
     var
@@ -17,6 +21,25 @@ codeunit 5241239 "Purchase No. Series Setup"
     begin
         CreateVendorPostingGroupInland();
         CreateVendorPostingGroupAusland();
+        CreateVendorNoSeries();
+    end;
+
+    local procedure CreateVendorNoSeries()
+    var
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        NoSeries: Record "No. Series";
+        CoreNo: Codeunit "Create Core No Series";
+    begin
+        if not PurchasesPayablesSetup.Get() then begin
+            PurchasesPayablesSetup.Init();
+            PurchasesPayablesSetup.Insert(false);
+        end;
+        if PurchasesPayablesSetup."Vendor Nos." <> '' then
+            exit;
+
+        CoreNo.CreateNoSeriesCode(NoSeries, 'KRED', 'Vendors', true, false, '70000', '89999');
+        PurchasesPayablesSetup.Validate("Vendor Nos.", NoSeries.Code);
+        PurchasesPayablesSetup.Modify(false);
     end;
 
     local procedure CreateVendorPostingGroupInland()

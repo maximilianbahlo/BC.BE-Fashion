@@ -342,7 +342,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         PairLbl: Label 'Pair', MaxLength = 10;
         PostalLbl: Label 'Postal', MaxLength = 100;
         RailLbl: Label 'Rail', MaxLength = 100;
-        ResourceFreightTok: Label 'ResourceFreight', Locked = true, MaxLength = 20;
         SeaAirLbl: Label 'SeaAir', MaxLength = 100;
         SeaLbl: Label 'Sea', MaxLength = 100;
         TransportMethod1Tok: Label '1', Locked = true, MaxLength = 10;
@@ -2548,11 +2547,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetQKTok(): Code[10]
     begin
         exit(QKTok);
-    end;
-
-    procedure GetResourceFreightTok(): Code[20]
-    begin
-        exit(ResourceFreightTok);
     end;
 
     procedure GetRetLabelLbl(): Code[10]
