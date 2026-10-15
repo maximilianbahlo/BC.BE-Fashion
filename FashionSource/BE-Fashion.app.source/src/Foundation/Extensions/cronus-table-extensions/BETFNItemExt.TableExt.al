@@ -414,6 +414,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Nos. of Campaign';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079375; "BET FN Warehouse Value"; Decimal)
         {
@@ -445,6 +448,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079378; "BET FN Gross Sales LCY"; Decimal)
         {
@@ -485,6 +491,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079380; "BET FN Reduction Expected"; Decimal)
         {
@@ -546,6 +555,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             FieldClass = FlowFilter;
             OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer';
             OptionMembers = Einkauf,Verkauf,Zugang,Abgang,Umlagerung;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079394; "BET FN Sorting"; Decimal)
         {
@@ -561,6 +573,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Sorting Way';
             OptionCaption = 'Item,Quote,Sale(LCY),Sale(Quantity),Inventory,LUG';
             OptionMembers = Item,Quote,"Sale(LCY)","Sale(Quantity)",Inventory,LUG;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079396; "BET FN Season Filter"; Code[10])
         {
@@ -619,6 +634,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Keep in Stock Quantity';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079443; "BET FN Vendor Name"; Text[100])
         {
@@ -789,6 +807,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Attachments';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         #endregion [fashion-documents]
         field(5138671; "BET FN Workflow"; Boolean)
@@ -845,6 +866,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Used Sizes';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5138677; "BET FN No Of Washing Labels"; Integer)
         {
@@ -860,6 +884,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Process Chain';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50636 Pending removal - not used anymore (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5138682; "BET FN Price Classification"; Code[10])
         {
