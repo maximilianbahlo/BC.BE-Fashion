@@ -263,7 +263,7 @@ codeunit 5594426 "Create Inventory for Item"
         ItemJournalLine.Validate("Journal Template Name", CreateItemJournalTemplate.ItemJournalTemplate());
         ItemJournalLine.Validate("Journal Batch Name", ContosoUtilities.GetDefaultBatchNameLbl());
         ItemJournalLine.Validate("Posting Date", WorkDate());
-        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::Purchase);
         ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
         ItemJournalLine.Validate("Item No.", ItemNo);
         ItemJournalLine.Validate("Variant Code", VariantCode);
@@ -274,7 +274,8 @@ codeunit 5594426 "Create Inventory for Item"
             ItemJournalLine.Validate("Bin Code", PostingBinCode);
         end;
         ItemJournalLine.Validate(Quantity, GetQuantityFromItemVariant());
-        ItemJournalLine.Validate("Unit Cost", ItemGlobal."Unit Cost");
+        // Validating "Unit Cost" from code does not update "Unit Amount" for purchase entries
+        ItemJournalLine.Validate("Unit Amount", ItemGlobal."Unit Cost");
         Clear(ItemJnlPostLine);
         ItemJnlPostLine.Run(ItemJournalLine);
 
@@ -322,7 +323,7 @@ codeunit 5594426 "Create Inventory for Item"
         ItemLedgerEntry: Record "Item Ledger Entry";
     begin
         ItemLedgerEntry.SetRange("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
-        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::"Positive Adjmt.");
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
         ItemLedgerEntry.SetRange("Item No.", ItemNo);
         ItemLedgerEntry.SetRange("Variant Code", VariantCode);
         ItemLedgerEntry.SetRange("Location Code", LocationCode);
