@@ -433,6 +433,18 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         end;
     end;
 
+    procedure TraceSalesHeaderOnCopyDocument(var SalesHeader_PT: Record "Sales Header")
+    var
+        RecRef_LRR: RecordRef;
+    begin
+        if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Order, SalesHeader_PT."Document Type"::"Return Order"]) then
+            exit;
+
+        RecRef_LRR.GetTable(SalesHeader_PT);
+        DeleteValueAddedService(RecRef_LRR, Database::Customer);
+        TraceRecordInsert(RecRef_LRR, true, SalesHeader_PT.FieldNo("Sell-to Customer No."));
+    end;
+
     procedure TraceWhseShptHeaderOnDelete(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         RecRef_LRR: RecordRef;

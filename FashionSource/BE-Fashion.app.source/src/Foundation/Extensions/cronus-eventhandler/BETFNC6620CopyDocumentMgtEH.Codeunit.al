@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 6620 "BET FN Copy Document Mgt.".
-/// Modules: [cronus-object-functions] [commission] 
+/// Modules: [cronus-object-functions] [commission] [value-added-services]
 /// </summary>
 codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
 {
@@ -190,10 +190,23 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
     local procedure CopyDocumentMgt_OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; RecalculateLines: Boolean)
     var
         BETFNCommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         // Create Sales Commission Lines after Copy Doc with recalculate Lines.
         if RecalculateLines then
             BETFNCommissionMgt_LC.CreateSalesCommissionLines(ToSalesLine);
+
+        // [value-added-services] Line is inserted without trigger, so attach VAS from customer and item.
+        BETFNValueAddedServMgt_LC.TraceSalesLineOnInsert(ToSalesLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocWithHeader, '', false, false)]
+    local procedure CopyDocumentMgt_OnCopySalesDocWithHeader(var ToSalesHeader: Record "Sales Header")
+    var
+        BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+    begin
+        // [value-added-services] Customer is transferred without validation, so attach VAS from customer.
+        BETFNValueAddedServMgt_LC.TraceSalesHeaderOnCopyDocument(ToSalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnBeforeCopySalesDocForInvoiceCancelling, '', false, false)]
