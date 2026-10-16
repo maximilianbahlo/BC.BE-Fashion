@@ -95,6 +95,10 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
     }
     keys
     {
+        key("BET FN Key1"; "Asset No.", "Source No.", "Asset Type", "Source Type", "Variant Code", Status, "Price Type", "Amount Type", "Source Group", "Currency Code", "Starting Date", "Ending Date", "Unit of Measure Code")
+        {
+            IncludedFields = "Parent Source No.", "Product No.", "Unit Price";
+        }
         key(BETFNKey5079200; "BET FN Source Type", "BET FN Source No", "BET FN Source Line No")
         {
 
