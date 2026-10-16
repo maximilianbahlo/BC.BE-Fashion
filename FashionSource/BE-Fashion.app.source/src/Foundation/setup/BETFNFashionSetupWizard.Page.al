@@ -156,12 +156,10 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         {
                             Caption = 'Use Order Type (Variable)';
                             ToolTip = 'Specifies if Order Type (Variable) is used.';
-
-                            trigger OnValidate()
-                            begin
-                                if not this.UseOrderTypePurchase then
-                                    this.CreatePurchaseDefaultSettings := false;
-                            end;
+                            Visible = false;
+                            ObsoleteState = Pending;
+                            ObsoleteReason = '#34316 Pending removal - field has no function anymore';
+                            ObsoleteTag = '29.0';
                         }
                         field("Check PO Exp. Rec. Date"; this.CheckPOExpRecDate)
                         {
@@ -738,7 +736,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
     local procedure ValidatePurchaseDefaultSettings(CreateDefaultPurchaseSettings: Boolean)
     begin
-        this.UseOrderTypePurchase := CreateDefaultPurchaseSettings;
         this.CheckPOExpRecDate := CreateDefaultPurchaseSettings;
         this.CheckPOOrderDate := CreateDefaultPurchaseSettings;
         this.CheckPurchDocRetReason := CreateDefaultPurchaseSettings;
