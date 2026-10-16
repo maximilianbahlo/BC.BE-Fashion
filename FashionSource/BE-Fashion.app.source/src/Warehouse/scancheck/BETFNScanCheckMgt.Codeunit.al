@@ -1701,6 +1701,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         // Post Transfer Header with the specfied Qties
         TransferHeader.Get(TransferLine."Document No.");
+        OnBeforePostTransferHeader(BETFNScanCheckHeader, TransferHeader);
         case BETFNScanCheckHeader."Scan Check Process Type" of
             BETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
                 if (this.CheckFashionStandardPostDirectTransfer() and (TransferLine."In-Transit Code" = '')) then
@@ -3030,6 +3031,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeControlScan(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var ScanCheckSourceTable: Record "BET FN Scan Check Source Table")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostTransferHeader(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var TransferHeader: Record "Transfer Header")
     begin
     end;
 
