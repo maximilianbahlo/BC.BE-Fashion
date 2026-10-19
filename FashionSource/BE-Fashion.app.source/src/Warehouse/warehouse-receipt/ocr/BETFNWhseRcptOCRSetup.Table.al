@@ -5,6 +5,9 @@ table 5581078 "BET FN Whse. Rcpt. OCR Setup"
     Caption = 'Warehouse Receipt OCR Setup';
     DataClassification = CustomerContent;
     Access = Internal;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Warehouse Receipt OCR connection settings are managed in BE-terna AI Foundation.';
+    ObsoleteTag = '29.0';
 
     fields
     {
@@ -18,16 +21,25 @@ table 5581078 "BET FN Whse. Rcpt. OCR Setup"
         {
             Caption = 'Azure OpenAI Endpoint';
             ToolTip = 'Specifies the Azure OpenAI endpoint, for example https://resource.openai.azure.com/openai/v1.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Use the default provider connection in BE-terna AI Foundation.';
+            ObsoleteTag = '29.0';
         }
         field(3; "Model Deployment"; Text[100])
         {
             Caption = 'Model Deployment';
             ToolTip = 'Specifies the deployment name of the model used to extract warehouse receipt documents.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Use the default provider connection in BE-terna AI Foundation.';
+            ObsoleteTag = '29.0';
         }
         field(4; "Azure AI Services Endpoint"; Text[250])
         {
             Caption = 'Azure AI Services Endpoint';
             ToolTip = 'Specifies the Azure AI Services endpoint used for document layout analysis, for example https://resource.cognitiveservices.azure.com.';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Use the Document Intelligence Endpoint on the default provider in BE-terna AI Foundation.';
+            ObsoleteTag = '29.0';
         }
     }
 

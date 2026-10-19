@@ -12,7 +12,8 @@ Rules:
 4. Keep identifiers as strings and preserve leading zeroes.
 5. Normalize a document date to `YYYY-MM-DD` only when the complete date is unambiguous; otherwise return the visible value unchanged.
 6. Extract `expectedReceiptDate` only when an expected delivery or goods receipt date is explicitly stated. Do not copy `documentDate` into it automatically.
-7. Map `Kred.-Liefernummer` to `vendorShipmentNumber`, `Lieferscheinnummer` to `documentNumber`, and `Erwarteter Wareneingang`, `Expected goods receipt`, or `Receipt date` to `expectedReceiptDate`. Never substitute one identifier for another.
+7. Map `Kred.-Liefernummer` to `vendorShipmentNumber`, `Lieferscheinnummer` or `Lieferscheinnr.` to `documentNumber`, and `Erwarteter Wareneingang`, `Expected goods receipt`, or `Receipt date` to `expectedReceiptDate`. Never substitute one identifier for another.
+7a. Take `documentNumber` only from a labelled delivery-note number field such as `Lieferscheinnummer`, `Lieferscheinnr.`, or `Delivery note no.`. Never take it from a document title, running page header, or footer such as `Lieferschein 106047`; return `null` when no such labelled field is printed on the page.
 8. For forms, associate values by their visual row and column, not by PDF text extraction order. A blank line next to a label means that field is `null`.
 9. A value visually aligned with `Kred.-Liefernummer` is `vendorShipmentNumber` even when extracted text places it near `Lieferscheinnummer`. If `Lieferscheinnummer` itself is blank, `documentNumber` is `null`.
 10. Every returned item line must have a numeric quantity. Read it only from the quantity cell visually aligned with that same item row, never from PDF text order, and interpret German decimal commas correctly. When a table shows both ordered and delivered quantities, use the delivered quantity. Use `0` only when the visual quantity cell for that row is clearly present and blank; add a warning when the cell or alignment is unreadable or ambiguous.
@@ -26,9 +27,9 @@ Rules:
 17. If a page contains multiple documents, return one entry per document in source order. Do not combine documents merely because they reference the same vendor or purchase order.
 18. Set `sourcePage` to the page number stated with the layout JSON.
 19. Add a short warning for ambiguous, contradictory, unreadable, or incomplete data. Do not add warnings for legitimately optional empty fields.
-20. Return only JSON conforming to the supplied schema.
+20. Return only a JSON object matching the schema supplied in the system prompt.
 
-The runtime supplies, per page, the page's text lines as `content` and its detected `tables` reduced to `rowIndex`, `columnIndex`, `kind`, and `content` per cell. For item lines, use table row boundaries and read the quantity from the quantity cell in that same row. Never realign table values from the linear `content` text order.
+The runtime supplies the schema in the system prompt and enables the AI Foundation provider's JSON mode. JSON mode ensures a JSON object response but does not strictly enforce the schema, so the consumer must still validate the returned result. The user message supplies, per page, the page's text lines as `content` and its detected `tables` reduced to `rowIndex`, `columnIndex`, `kind`, and `content` per cell. For item lines, use table row boundaries and read the quantity from the quantity cell in that same row. Never realign table values from the linear `content` text order.
 
 ## Deterministic validation after extraction
 

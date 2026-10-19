@@ -60,7 +60,7 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             exit;
 
         GetSourceDocuments(WarehouseReceiptNo, PurchaseOrderNumbers);
-        BuildLineQuantities(WarehouseReceiptNo, Documents, LineQuantities);
+        BuildLineQuantities(WarehouseReceiptNo, Documents, PurchaseOrderNumbers, LineQuantities);
         LimitOverReceiptQuantities(WarehouseReceiptNo, LineQuantities);
         SetQuantitiesToReceive(WarehouseReceiptNo, LineQuantities);
         // Written last because source-document retrieval from advices may overwrite the vendor shipment number.
@@ -147,7 +147,7 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
 
     #region Lines
     // Pages of one document are extracted separately, so line sums and printed totals are grouped by document number.
-    local procedure BuildLineQuantities(WarehouseReceiptNo: Code[20]; Documents: JsonArray; var LineQuantities: Dictionary of [Integer, Decimal])
+    local procedure BuildLineQuantities(WarehouseReceiptNo: Code[20]; Documents: JsonArray; PurchaseOrderNumbers: List of [Code[20]]; var LineQuantities: Dictionary of [Integer, Decimal])
     var
         DocumentToken: JsonToken;
         LinesToken: JsonToken;
@@ -156,16 +156,27 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         LineTotals: Dictionary of [Text, Decimal];
         PrintedTotals: Dictionary of [Text, Decimal];
         DocumentNo: Text;
+        SingleDocumentNo: Text;
+        DefaultPurchaseOrderNo: Code[20];
         LineTotal: Decimal;
+        AllLinesTotal: Decimal;
         PrintedTotal: Decimal;
     begin
+        // Delivery notes for a single order often print the order number only in the header, not per line.
+        if PurchaseOrderNumbers.Count() = 1 then
+            DefaultPurchaseOrderNo := PurchaseOrderNumbers.Get(1);
+        // Continuation pages often lack the labelled delivery-note number.
+        SingleDocumentNo := GetSingleDocumentNo(Documents);
+
         foreach DocumentToken in Documents do begin
             DocumentNo := GetText(DocumentToken.AsObject(), 'documentNumber');
+            if DocumentNo = '' then
+                DocumentNo := SingleDocumentNo;
             if not LineTotals.Get(DocumentNo, LineTotal) then
                 LineTotal := 0;
             DocumentToken.AsObject().Get('lines', LinesToken);
             foreach LineToken in LinesToken.AsArray() do
-                LineTotal += AddLineQuantity(WarehouseReceiptNo, LineToken.AsObject(), LineQuantities);
+                LineTotal += AddLineQuantity(WarehouseReceiptNo, LineToken.AsObject(), DefaultPurchaseOrderNo, LineQuantities);
             LineTotals.Set(DocumentNo, LineTotal);
 
             DocumentToken.AsObject().Get('printedTotalQuantity', PrintedTotalToken);
@@ -177,11 +188,37 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             end;
         end;
 
+        // The model's per-page document numbers are unreliable; a single printed total covers every extracted line.
+        if PrintedTotals.Count() = 1 then begin
+            foreach LineTotal in LineTotals.Values() do
+                AllLinesTotal += LineTotal;
+            DocumentNo := PrintedTotals.Keys().Get(1);
+            CheckPrintedTotalQuantity(DocumentNo, PrintedTotals.Get(DocumentNo), AllLinesTotal);
+            exit;
+        end;
+
         foreach DocumentNo in PrintedTotals.Keys() do
             CheckPrintedTotalQuantity(DocumentNo, PrintedTotals.Get(DocumentNo), LineTotals.Get(DocumentNo));
     end;
 
-    local procedure AddLineQuantity(WarehouseReceiptNo: Code[20]; LineObject: JsonObject; var LineQuantities: Dictionary of [Integer, Decimal]): Decimal
+    local procedure GetSingleDocumentNo(Documents: JsonArray): Text
+    var
+        DocumentToken: JsonToken;
+        DocumentNo: Text;
+        SingleDocumentNo: Text;
+    begin
+        foreach DocumentToken in Documents do begin
+            DocumentNo := GetText(DocumentToken.AsObject(), 'documentNumber');
+            if DocumentNo <> '' then begin
+                if (SingleDocumentNo <> '') and (SingleDocumentNo <> DocumentNo) then
+                    exit('');
+                SingleDocumentNo := DocumentNo;
+            end;
+        end;
+        exit(SingleDocumentNo);
+    end;
+
+    local procedure AddLineQuantity(WarehouseReceiptNo: Code[20]; LineObject: JsonObject; DefaultPurchaseOrderNo: Code[20]; var LineQuantities: Dictionary of [Integer, Decimal]): Decimal
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         QuantityToken: JsonToken;
@@ -200,7 +237,10 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         if SourcePosition = '' then
             SourcePosition := '?';
 
-        PurchaseOrderNo := CopyStr(GetRequiredLineValue(LineObject, 'purchaseOrderNumber', PurchaseOrderFieldLbl, SourcePosition, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
+        if (GetText(LineObject, 'purchaseOrderNumber') = '') and (DefaultPurchaseOrderNo <> '') then
+            PurchaseOrderNo := DefaultPurchaseOrderNo
+        else
+            PurchaseOrderNo := CopyStr(GetRequiredLineValue(LineObject, 'purchaseOrderNumber', PurchaseOrderFieldLbl, SourcePosition, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
         ItemNo := CopyStr(GetRequiredLineValue(LineObject, 'itemNumber', ItemNumberFieldLbl, SourcePosition, MaxStrLen(ItemNo)), 1, MaxStrLen(ItemNo));
         ColourCode := CopyStr(GetRequiredLineValue(LineObject, 'colorCode', ColourCodeFieldLbl, SourcePosition, MaxStrLen(ColourCode)), 1, MaxStrLen(ColourCode));
         Size := CopyStr(GetRequiredLineValue(LineObject, 'size', SizeFieldLbl, SourcePosition, MaxStrLen(Size)), 1, MaxStrLen(Size));

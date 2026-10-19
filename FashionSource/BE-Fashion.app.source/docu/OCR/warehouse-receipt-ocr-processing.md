@@ -9,27 +9,27 @@ Warehouse Receipt OCR extracts data from PDF and image attachments on a warehous
 | Object | Responsibility |
 | --- | --- |
 | `BET FN Warehouse Receipt OCR` (5581075) | Entry point `SendToOCR`: reads attachments, calls the client per attachment, passes all extracted documents to the apply codeunit, downloads the diagnostic JSON. |
-| `BET FN Whse. Rcpt. OCR Client` (5581067) | `ExtractDocument`: validates setup, runs Document Intelligence `prebuilt-layout` once per attachment, then calls the Foundry Responses API once per page and returns one extraction result per page. |
-| `BET FN Whse. Rcpt. OCR Prompt` (5581068) | `BuildRequest`: extraction prompt, page evidence, and strict JSON schema. |
+| `BET FN Whse. Rcpt. OCR Client` (5581067) | `ExtractDocument`: runs `prebuilt-layout` through AI Foundation once per attachment, then calls the AI Foundation Raw Prompt API once per page using the configured default provider. |
+| `BET FN Whse. Rcpt. OCR Prompt` (5581068) | `BuildRequest`: extraction instructions, page evidence, and the JSON output schema included in the system prompt. |
 | `BET FN Whse. Rcpt. OCR Page` (5581070) | Background session per page: sends the prepared request and stores response, error, and duration in the buffer. |
 | `BET FN Whse. Rcpt. OCR Buffer` (table 5581079) | Exchanges page requests and responses between the OCR session and the page sessions; rows are deleted after each attachment. |
 | `BET FN Whse. Rcpt. OCR Apply` (5581069) | `Apply`: header values, purchase-order validation, source documents, line matching, printed-total check, over-receipt limit, quantities to receive. |
-| `BET FN Whse. Rcpt. OCR Setup` (table/page) | Endpoints, model deployment, and isolated API key. |
+| AI Foundation provider | Model endpoint, deployment, Document Intelligence endpoint, and shared secret of the default provider, configured on the AI Foundation Provider Setups page. |
 
 ## Processing flow
 
 1. Find PDF, PNG, JPG, and JPEG attachments for the warehouse receipt.
-2. Analyze every attachment once through Azure Document Intelligence `prebuilt-layout`.
-3. For every page, send only that page's text lines and compact tables (row, column, kind, content) to the Foundry Responses API. A single call for a long document stopped returning lines after the first table (20 of 189 lines on a 10-page delivery advice); per-page calls keep each output small. The page requests run in parallel background sessions (max. 5 at a time, 5-minute limit) and exchange data through `BET FN Whse. Rcpt. OCR Buffer`. The buffer is committed before the sessions start; no other data has been written at that point. Sequential calls took ~9 s per page (~90 s for 10 pages).
-4. Parse the strict extraction JSON of every page and retain the attachment filename with its page results.
+2. Analyze every attachment once through the AI Foundation Document Intelligence API, which calls Azure `prebuilt-layout` with the Document Intelligence endpoint and secret of the default provider.
+3. For every page, send only that page's text lines and compact tables (row, column, kind, content) to the AI Foundation Raw Prompt API using the configured default provider. JSON mode is enabled and the extraction schema is included in the system prompt. A single call for a long document stopped returning lines after the first table (20 of 189 lines on a 10-page delivery advice); per-page calls keep each output small. The page requests run in parallel background sessions (max. 5 at a time, 5-minute session limit) and exchange data through `BET FN Whse. Rcpt. OCR Buffer`. The buffer is committed before the sessions start; no other data has been written at that point. The Foundation HTTP client uses its standard timeout. Sequential calls took ~9 s per page (~90 s for 10 pages).
+4. Parse the extraction JSON of every page and retain the attachment filename with its page results.
 5. Combine scalar header values across all extracted documents and pages. Reject conflicting non-empty values.
 6. Collect unique purchase order numbers without truncating identifiers.
 7. Validate every purchase order against an open warehouse request for the receipt vendor, location, and currency.
 8. Validate the vendor shipment number, vendor invoice number, and ISO expected receipt date when they were extracted.
 9. Ask the user to confirm processing the extraction result.
 10. Retrieve source lines through `BET FN Warehouse Receipt Funcs.GetSourceDocument_FN` for every purchase order.
-11. Match every extracted line to exactly one warehouse receipt line and sum quantities per receipt line.
-12. Group extracted documents by `documentNumber` (pages of the same document repeat it). Compare each document's printed total with the sum of all its line quantities across pages. Require explicit confirmation when they differ; different printed totals for the same document stop processing.
+11. Match every extracted line to exactly one warehouse receipt line and sum quantities per receipt line. A line without a purchase order number uses the purchase order only when exactly one was extracted across all documents; otherwise it stops with an error.
+12. Group extracted documents by `documentNumber` (pages of the same document repeat it). Pages without `documentNumber` belong to the delivery note when exactly one `documentNumber` was extracted across all pages. When exactly one printed total was extracted, it is compared with the sum of all extracted lines regardless of `documentNumber`, because the model does not return the delivery-note number reliably on continuation pages. Compare each document's printed total with the sum of all its line quantities across pages. Require explicit confirmation when they differ; different printed totals for the same document stop processing.
 13. Collect all lines above the configured over-receipt maximum and ask once for all of them.
 14. Set `Qty. to Receive` on every receipt line (0 for lines not on the delivery note).
 15. Write available values to `Vendor Shipment No.`, `BET FN Vendor Invoice No`, and `BET FN Expected Receipt Date`; leave existing fields unchanged when OCR returned `null`. This runs last because advice processing may copy its own vendor shipment number to the receipt.
@@ -44,9 +44,9 @@ If the user rejects the first confirmation, nothing is applied. The diagnostic J
 | OCR | `SendToOCR` | Coordinates extraction, apply, and diagnostic download. |
 | Client | `ExtractDocument`, `BuildPageRequest`, `ExtractPagesInParallel` | One layout analysis per attachment, one model call per page in parallel background sessions. |
 | Client | `SendExtractionRequest` | Sends one prepared page request; called by `BET FN Whse. Rcpt. OCR Page`. |
-| Client | `AnalyzeLayout`, `BuildPageEvidence`, `CompactTable` | Document Intelligence `prebuilt-layout` with bounded polling (max. 30 s); page text lines plus compact tables of that page. |
-| Client | `Send`, `GetOutputText` | Generic HTTP call with API key header; reads the Responses API output text. |
-| Prompt | `BuildRequest`, `GetExtractionPrompt`, `BuildExtractionSchema` | Request body, extraction rules, strict output contract. |
+| AI Foundation `AIF Document Intelligence` | `AnalyzeLayout` | Document Intelligence `prebuilt-layout` with bounded polling (max. 30 s); returns the layout result to the Fashion OCR client. |
+| Client | `BuildPageEvidence`, `CompactTable` | Reduces the layout result to page text lines and compact tables. |
+| Prompt | `BuildRequest`, `GetExtractionPrompt`, `BuildExtractionSchema` | AI Foundation system/user prompt and extraction output contract. |
 | Apply | `ReadHeaderValues` | Merges header values across documents, collects unique purchase orders, checks lengths and date. |
 | Apply | `ValidatePurchaseOrders`, `GetSourceDocuments` | Existing Fashion validation and source-document retrieval. |
 | Apply | `BuildLineQuantities`, `AddLineQuantity`, `FindWarehouseReceiptLine` | Line matching and quantity plan. |

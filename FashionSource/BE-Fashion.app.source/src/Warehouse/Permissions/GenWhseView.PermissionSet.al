@@ -7,6 +7,5 @@ permissionset 5079287 "Gen-Whse - View"
     Caption = 'FN Gen. Warehouse, View', MaxLength = 30;
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = R,
-        tabledata "BET FN Logistician Cue" = R,
-        tabledata "BET FN Whse. Rcpt. OCR Setup" = R;
+        tabledata "BET FN Logistician Cue" = R;
 }

@@ -1,7 +1,7 @@
 namespace BeTerna.Fashion.Warehouse;
 
 /// <summary>
-/// Builds the Foundry Responses API request: extraction prompt, layout evidence, and strict JSON schema.
+/// Builds the AI Foundation raw prompt request: extraction instructions, layout evidence, and output schema.
 /// Keep in sync with docu/OCR/warehouse-receipt-extraction-prompt.md and warehouse-receipt-extraction.schema.json.
 /// </summary>
 codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
@@ -11,43 +11,27 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
     var
         LayoutEvidenceLbl: Label 'This is page %2 of %3 of attachment %1, analyzed by Azure Document Intelligence. The JSON contains the text lines (content) and the detected tables of this page only. The tables are the authoritative source for item rows: return every item row of every table on this page, each with the quantity from the same detected row, and never stop before the last row. Never shift values between rows or replace them with text order. Return the header values printed on this page even when they repeat on other pages. Layout JSON: %4', Comment = '%1 = attachment file name, %2 = page number, %3 = page count, %4 = layout JSON', Locked = true;
 
-    /// <summary>Builds the Responses API request for one page of an attachment.</summary>
-    /// <param name="ModelDeployment">Configured Foundry model deployment.</param>
+    /// <summary>Builds the AI Foundation system and user messages for one page.</summary>
     /// <param name="FileName">Attachment file name.</param>
     /// <param name="PageNumber">One-based page number.</param>
     /// <param name="PageCount">Number of pages of the attachment.</param>
     /// <param name="PageEvidence">Document Intelligence text lines and tables of the page.</param>
-    /// <returns>The complete request body.</returns>
-    procedure BuildRequest(ModelDeployment: Text; FileName: Text; PageNumber: Integer; PageCount: Integer; PageEvidence: Text): JsonObject
+    /// <returns>The prepared system prompt and user message.</returns>
+    procedure BuildRequest(FileName: Text; PageNumber: Integer; PageCount: Integer; PageEvidence: Text): JsonObject
     var
         RequestJson: JsonObject;
-        InputMessage: JsonObject;
-        TextConfiguration: JsonObject;
-        FormatConfiguration: JsonObject;
-        Input: JsonArray;
-        Content: JsonArray;
+        SystemPrompt: Text;
     begin
-        Content.Add(InputText(GetExtractionPrompt()));
-        Content.Add(InputText(StrSubstNo(LayoutEvidenceLbl, FileName, PageNumber, PageCount, PageEvidence)));
-        InputMessage.Add('role', 'user');
-        InputMessage.Add('content', Content);
-        Input.Add(InputMessage);
-
-        FormatConfiguration.Add('type', 'json_schema');
-        FormatConfiguration.Add('name', 'warehouse_receipt_extraction');
-        FormatConfiguration.Add('schema', BuildExtractionSchema());
-        FormatConfiguration.Add('strict', true);
-        TextConfiguration.Add('format', FormatConfiguration);
-
-        RequestJson.Add('model', ModelDeployment);
-        RequestJson.Add('input', Input);
-        RequestJson.Add('text', TextConfiguration);
+        SystemPrompt := GetExtractionPrompt();
+        RequestJson.Add('systemPrompt', SystemPrompt);
+        RequestJson.Add('userMessage', StrSubstNo(LayoutEvidenceLbl, FileName, PageNumber, PageCount, PageEvidence));
         exit(RequestJson);
     end;
 
     local procedure GetExtractionPrompt(): Text
     var
         Prompt: TextBuilder;
+        SchemaText: Text;
     begin
         Prompt.AppendLine('Extract structured data from this warehouse receipt attachment for Business Central.');
         Prompt.AppendLine('Extract only explicitly visible values. Never invent, complete, translate, reconcile, or infer identifiers.');
@@ -64,10 +48,13 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         Prompt.AppendLine('Keep multiple documents on this page separate and in source order. Set sourcePage to the page number stated with the layout JSON.');
         Prompt.AppendLine('Add short warnings for ambiguous, contradictory, unreadable, or incomplete data.');
         Prompt.AppendLine('For forms, associate values by their visual row and column, not by PDF text extraction order. A blank line next to a label means that field is null.');
-        Prompt.AppendLine('Map Kred.-Liefernummer to vendorShipmentNumber, Kred.-Rechnungsnummer or Supplier invoice no. to vendorInvoiceNumber, Lieferscheinnummer to documentNumber, and Erwarteter Wareneingang, Expected goods receipt, or Receipt date to expectedReceiptDate. Never substitute one identifier for another.');
+        Prompt.AppendLine('Map Kred.-Liefernummer to vendorShipmentNumber, Kred.-Rechnungsnummer or Supplier invoice no. to vendorInvoiceNumber, Lieferscheinnummer or Lieferscheinnr. to documentNumber, and Erwarteter Wareneingang, Expected goods receipt, or Receipt date to expectedReceiptDate. Never substitute one identifier for another.');
+        Prompt.AppendLine('Take documentNumber only from a labelled delivery-note number field such as Lieferscheinnummer, Lieferscheinnr., or Delivery note no. Never take it from a document title, running page header, or footer such as "Lieferschein 106047"; return null when no such labelled field is printed on this page.');
         Prompt.AppendLine('A value visually aligned with Kred.-Liefernummer is vendorShipmentNumber even when extracted text places it near Lieferscheinnummer. If Lieferscheinnummer itself is blank, documentNumber is null.');
         Prompt.AppendLine('Extract expectedReceiptDate only when an expected delivery or goods receipt date is explicitly stated; otherwise return null.');
-        Prompt.Append('Return only JSON conforming to the supplied schema.');
+        Prompt.AppendLine('Return only a JSON object conforming to this schema:');
+        BuildExtractionSchema().WriteTo(SchemaText);
+        Prompt.Append(SchemaText);
         exit(Prompt.ToText());
     end;
 
@@ -107,7 +94,7 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         exit(ObjectType(RootProperties, RootRequired));
     end;
 
-    // Strict structured output requires every property to be listed as required.
+    // Listing every property as required makes the output contract explicit to the model.
     local procedure AddField(var Properties: JsonObject; var Required: JsonArray; Name: Text; Schema: JsonObject)
     begin
         Properties.Add(Name, Schema);
@@ -166,12 +153,4 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         exit(Schema);
     end;
 
-    local procedure InputText(Value: Text): JsonObject
-    var
-        Content: JsonObject;
-    begin
-        Content.Add('type', 'input_text');
-        Content.Add('text', Value);
-        exit(Content);
-    end;
 }
