@@ -156,6 +156,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
         if CheckVASExists(SrcRecRef_LRR) then
             AttachValueAddedService(SrcRecRef_LRR, DstRecRef_PRR, Unconditionally_P);
+
+        OnAfterInsertValueAddedService(SrcRecRef_LRR, DstRecRef_PRR, Unconditionally_P, FieldNo_P);
     end;
 
     procedure AttachValueAddedService(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean)
@@ -206,6 +208,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         if not Unconditionally_P then
             if ConfirmManagement.GetResponse(EditServices_Qst, true) then
                 EditValueAddedServices(DstRecRef_PRR, false, false);
+
+        OnAfterAttachValueAddedService(SrcRecRef_PRR, DstRecRef_PRR, Unconditionally_P);
     end;
 
     procedure AttachValueAddedServicesFromGroup(ValueAddedServiceGroup_PT: Record "BET FN Value Added Serv. Group"; RecRef_PRR: RecordRef)
@@ -511,7 +515,17 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertValueAddedService(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean; FieldNo_P: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeAttachValueAddedService(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; var Unconditionally: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAttachValueAddedService(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean)
     begin
     end;
 
