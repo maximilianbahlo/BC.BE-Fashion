@@ -108,6 +108,12 @@ table 5407830 "BET FN Providing Setup"
             Caption = 'Enable Extended Component Providing Logic';
             ToolTip = 'Specifies whether the extended branch logic for component selection, posting entry transparency, and completion consumption is active.';
         }
+        field(58; "Comp. neg.Adj. Nos."; Code[20])
+        {
+            Caption = 'Component neg. Adjustment Nos.';
+            TableRelation = "No. Series";
+            ToolTip = 'Specifies the number series used for the document number of negative adjustment postings of components when a purchase order is finished. If the field is empty, the document number KBS is used.';
+        }
     }
 
     keys

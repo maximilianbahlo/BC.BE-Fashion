@@ -40,6 +40,9 @@ page 5407830 "BET FN Providing Setup"
                 field("Comp. neg.Adj. Reason Code"; Rec."Comp. neg.Adj. Reason Code")
                 {
                 }
+                field("Comp. neg.Adj. Nos."; Rec."Comp. neg.Adj. Nos.")
+                {
+                }
                 field("Unit Cost Type"; Rec."Unit Cost Type")
                 {
                 }

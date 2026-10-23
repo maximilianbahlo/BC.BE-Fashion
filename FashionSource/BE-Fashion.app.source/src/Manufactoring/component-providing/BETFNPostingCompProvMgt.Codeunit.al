@@ -488,6 +488,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         AdditionalQtyToConsume: Decimal;
         ProcessLbl: Label 'Post component adjustment';
+        DocumentNo: Code[20];
         ConsQty: Decimal;
         InventoryQty: Decimal;
         ModifyRecord: Boolean;
@@ -520,9 +521,9 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                         ConsQty := InventoryQty;
                     if ConsQty > 0 then
                         if BETFNPurchaseComponentLine.HasItemTrackingAssignment() then
-                            ConsQty := PostComponentAdjustmentSingleLineByTracking(BETFNPurchaseComponentLine, PurchaseHeader, ConsQty)
+                            ConsQty := PostComponentAdjustmentSingleLineByTracking(BETFNPurchaseComponentLine, PurchaseHeader, ConsQty, DocumentNo)
                         else
-                            PostComponentAdjustmentSingleLine(BETFNPurchaseComponentLine, PurchaseHeader, ConsQty, BETFNPurchaseComponentLine."Lot No.");
+                            PostComponentAdjustmentSingleLine(BETFNPurchaseComponentLine, PurchaseHeader, ConsQty, BETFNPurchaseComponentLine."Lot No.", DocumentNo);
 
                     // Komponentenbestellzeile auf 0 setzen: 
                     if BETFNPurchaseComponentLine."Additional Prov. Qty." > 0 then begin
@@ -601,7 +602,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         exit(InventoryQty);
     end;
 
-    local procedure PostComponentAdjustmentSingleLine(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseHeader: Record "Purchase Header"; ConsQty: Decimal; LotNo: Code[50])
+    local procedure PostComponentAdjustmentSingleLine(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseHeader: Record "Purchase Header"; ConsQty: Decimal; LotNo: Code[50]; var DocumentNo: Code[20])
     var
         BETFNProvidingSetup: Record "BET FN Providing Setup";
         ItemJournalLine: Record "Item Journal Line";
@@ -629,7 +630,10 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         ItemJournalLine."Source Type" := ItemJournalLine."Source Type"::Vendor;
         ItemJournalLine."Source No." := PurchaseHeader."Buy-from Vendor No.";
 
-        ItemJournalLine."Document No." := 'KBS';
+        // one document no. for all adjustments of a purchase order completion:
+        if DocumentNo = '' then
+            DocumentNo := GetComponentAdjustmentDocumentNo(BETFNProvidingSetup);
+        ItemJournalLine."Document No." := DocumentNo;
 
         ItemJournalLine."Order No." := BETFNPurchaseComponentLine."Document No.";
         ItemJournalLine."Order Line No." := BETFNPurchaseComponentLine."Document Line No.";
@@ -691,7 +695,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         exit(PostedQty);
     end;
 
-    local procedure PostComponentAdjustmentSingleLineByTracking(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseHeader: Record "Purchase Header"; ConsQty: Decimal): Decimal
+    local procedure PostComponentAdjustmentSingleLineByTracking(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseHeader: Record "Purchase Header"; ConsQty: Decimal; var DocumentNo: Code[20]): Decimal
     var
         ReservationEntry: Record "Reservation Entry";
         InventoryQty: Decimal;
@@ -714,13 +718,24 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                 if QtyToPost <= 0 then
                     continue;
 
-                PostComponentAdjustmentSingleLine(BETFNPurchaseComponentLine, PurchaseHeader, QtyToPost, ReservationEntry."Lot No.");
+                PostComponentAdjustmentSingleLine(BETFNPurchaseComponentLine, PurchaseHeader, QtyToPost, ReservationEntry."Lot No.", DocumentNo);
                 ReducePurchaseComponentTracking(BETFNPurchaseComponentLine, ReservationEntry, QtyToPost);
                 PostedQty += QtyToPost;
                 RemainingQty -= QtyToPost;
             until ReservationEntry.Next() = 0;
 
         exit(PostedQty);
+    end;
+
+    local procedure GetComponentAdjustmentDocumentNo(BETFNProvidingSetup: Record "BET FN Providing Setup"): Code[20]
+    var
+        NoSeries: Codeunit "No. Series";
+        ComponentAdjustmentDocNoTok: Label 'KBS', Locked = true;
+    begin
+        if BETFNProvidingSetup."Comp. neg.Adj. Nos." = '' then
+            exit(ComponentAdjustmentDocNoTok);
+
+        exit(NoSeries.GetNextNo(BETFNProvidingSetup."Comp. neg.Adj. Nos.", WorkDate()));
     end;
 
     local procedure SetItemJournalLineItemTracking(var ItemJournalLine: Record "Item Journal Line"; LotNo: Code[50])
