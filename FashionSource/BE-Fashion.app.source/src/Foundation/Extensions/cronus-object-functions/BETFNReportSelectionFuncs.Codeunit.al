@@ -22,6 +22,8 @@ codeunit 5079317 "BET FN Report Selection Funcs"
                 ReportSelections.SetRange(Usage, "Report Selection Usage"::"BET FN Req.Start");
             "Report Selection Usage Sales"::"BET FN Req.Fail".AsInteger():
                 ReportSelections.SetRange(Usage, "Report Selection Usage"::"BET FN Req.Fail");
+            "Report Selection Usage Sales"::"BET FN Commission".AsInteger():
+                ReportSelections.SetRange(Usage, "Report Selection Usage"::"BET FN Commission");
         end;
     end;
 
@@ -41,6 +43,8 @@ codeunit 5079317 "BET FN Report Selection Funcs"
                 ReportUsage2 := "Report Selection Usage Sales"::"BET FN Req.Start";
             "Report Selection Usage"::"BET FN Req.Fail":
                 ReportUsage2 := "Report Selection Usage Sales"::"BET FN Req.Fail";
+            "Report Selection Usage"::"BET FN Commission":
+                ReportUsage2 := "Report Selection Usage Sales"::"BET FN Commission";
         end;
     end;
 }

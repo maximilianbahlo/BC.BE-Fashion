@@ -20,4 +20,8 @@ enumextension 5079211 "BET FN Rep Sel Usage Sales Ext" extends "Report Selection
     {
         Caption = 'Item Request Fail';
     }
+    value(5079204; "BET FN Commission")
+    {
+        Caption = 'Commission Settlement';
+    }
 }

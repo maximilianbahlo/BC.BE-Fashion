@@ -7,13 +7,16 @@ codeunit 5079207 "BET FN Email Document Mgt"
 {
     Access = Public;
     Permissions = tabledata "BET FN Email Document Entry" = rmi,
+        tabledata "BET FN Agent" = r,
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Package Header Archive" = r,
+        tabledata "BET FN Commission Calcu Hdr" = r,
         tabledata "Customer" = r,
         tabledata "Posted Whse. Shipment Header" = r,
         tabledata "Sales Cr.Memo Header" = r,
         tabledata "Sales Header" = r,
-        tabledata "Sales Invoice Header" = r;
+        tabledata "Sales Invoice Header" = r,
+        tabledata "Vendor" = r;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -21,6 +24,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         GotFashionSetup: Boolean;
         CancelledByUserErr: Label 'Cancelled by user.';
         FileTypeHtmlTxt: Label 'html', Locked = true;
+        NoPdfReportConfigurationFoundErr: Label 'No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and recipient %2.', Comment = '%1 = report selection usage, %2 = recipient no.';
         TypeIsNotDefinedErr: Label 'Type %1 is not defined.', Comment = '%1: type';
 
     trigger OnRun()
@@ -157,11 +161,17 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="BETFNEmailDocumentEntry"></param>
     procedure OpenSourceDocuments(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
     var
+        CommissionHeader: Record "BET FN Commission Calcu Hdr";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PageManagement: Codeunit "Page Management";
     begin
         case BETFNEmailDocumentEntry."Source Type" of
+            Database::"BET FN Commission Calcu Hdr":
+                begin
+                    CommissionHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    PageManagement.PageRun(CommissionHeader);
+                end;
             Database::"Sales Invoice Header":
                 begin
                     SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
@@ -333,8 +343,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if not ReportSelections.FindEmailBodyUsageForCust(ReportUsage, CustNo, TempBodyReportSelections) then
             exit(false);
 
-        case ReportSelections."Email Body Layout Type" of
-            ReportSelections."Email Body Layout Type"::"Custom Report Layout":
+        case TempBodyReportSelections."Email Body Layout Type" of
+            TempBodyReportSelections."Email Body Layout Type"::"Custom Report Layout":
                 SaveReportAsHTML(TempBodyReportSelections."Report ID", SourceRecord, TempBodyReportSelections."Email Body Layout Code", OStream);
         // ReportSelections."Email Body Layout Type"::"HTML Layout":
         //     ServerEmailBodyFilePath :=
@@ -389,10 +399,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BodyBlob: Codeunit "Temp Blob";
         SourceRecord: RecordRef;
         CustomerNo: Code[20];
+        VendorNo: Code[20];
         DocumentNo: Code[20];
         DocumentName: Text;
         SendToAddress: Text;
         SendToName: Text;
+        EmailAddressForBody: Text[250];
         EmailAddress: Text[250];
         EmailSubject: Text[250];
         FileName: Text[250];
@@ -400,9 +412,10 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         AttachmentStream: InStream;
         IsHandled: Boolean;
+        IsVendor: Boolean;
+        SourceRecordVariant: Variant;
         EmailScenario: Enum "Email Scenario";
         ReportSelectionUsage: Enum "Report Selection Usage";
-        NoPdfReportConfigurationFoundErr: Label 'No PDF report configuration found for email attachment. Please check the report selection setup for usage %1 and customer %2.', Comment = '%1 = report selection usage, %2 = customer no.';
     begin
         OnBeforeSendEmailDocumentEntry(BETFNEmailDocumentEntry, IsHandled);
 
@@ -419,24 +432,21 @@ codeunit 5079207 "BET FN Email Document Mgt"
         if NotHasStandardMethodForSendingEmailData(BETFNEmailDocumentEntry) then begin
 
             // Get Mail Data
-            GetMailData(BETFNEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
+            GetMailData(
+                BETFNEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord,
+                CustomerNo, VendorNo, IsVendor, EmailAddressForBody, DocumentNo, EmailScenario,
+                ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName,
+                SourceRecordVariant);
 
             OnAfterSetMailValues(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
 
             SetAndCheckTestMailAddress(BETFNEmailDocumentEntry, SourceRecord, CustomerNo, DocumentNo, EmailScenario, ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName);
 
-            // Create PDF as attachment
-            if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
-                TempReportSelections.GetPdfReportForCust(
-                    AttachmentBlob, ReportSelectionUsage,
-                    SourceRecord, CustomerNo);
+            PrepareSourceEmailContent(
+                SourceRecordVariant, SourceRecord, ReportSelectionUsage, CustomerNo, VendorNo, IsVendor,
+                EmailAddressForBody, TempReportSelections, AttachmentBlob, BodyBlob, BodyText);
 
-                AttachmentBlob.CreateInStream(AttachmentStream);
-            end else
-                Error(NoPdfReportConfigurationFoundErr, ReportSelectionUsage, CustomerNo);
-
-            // Create HTML body and set it
-            CreateAndSetHTMLBodyForMail(ReportSelectionUsage, BodyBlob, CustomerNo, BodyText, SourceRecord);
+            AttachmentBlob.CreateInStream(AttachmentStream);
 
             // Create Standard Email Message
             SendEmailDocument(SendToAddress, EmailSubject, FileName, BodyText, AttachmentStream);
@@ -535,6 +545,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="DocumentMailing"></param>
     /// <param name="SourceRecord"></param>
     /// <param name="CustomerNo"></param>
+    /// <param name="VendorNo"></param>
+    /// <param name="IsVendor"></param>
+    /// <param name="EmailAddressForBody"></param>
     /// <param name="DocumentNo"></param>
     /// <param name="EmailScenario"></param>
     /// <param name="ReportSelectionUsage"></param>
@@ -544,17 +557,41 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="EmailAddress"></param>
     /// <param name="EmailSubject"></param>
     /// <param name="FileName"></param>
-    local procedure GetMailData(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var ReportSelections: Record "Report Selections"; var DocumentMailing: Codeunit "Document-Mailing"; var SourceRecord: RecordRef; var CustomerNo: Code[20]; var DocumentNo: Code[20]; var EmailScenario: Enum "Email Scenario"; var ReportSelectionUsage: Enum "Report Selection Usage"; var DocumentName: Text; var SendToAddress: Text; var SendToName: Text; var EmailAddress: Text[250]; var EmailSubject: Text[250]; var FileName: Text[250])
+    /// <param name="SourceRecordVariant"></param>
+    local procedure GetMailData(
+        var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        var ReportSelections: Record "Report Selections";
+        var DocumentMailing: Codeunit "Document-Mailing";
+        var SourceRecord: RecordRef;
+        var CustomerNo: Code[20];
+        var VendorNo: Code[20];
+        var IsVendor: Boolean;
+        var EmailAddressForBody: Text[250];
+        var DocumentNo: Code[20];
+        var EmailScenario: Enum "Email Scenario";
+        var ReportSelectionUsage: Enum "Report Selection Usage";
+        var DocumentName: Text;
+        var SendToAddress: Text;
+        var SendToName: Text;
+        var EmailAddress: Text[250];
+        var EmailSubject: Text[250];
+        var FileName: Text[250];
+        var SourceRecordVariant: Variant)
     var
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        CommissionHeader: Record "BET FN Commission Calcu Hdr";
+        Agent: Record "BET FN Agent";
+        Customer: Record Customer;
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        Vendor: Record Vendor;
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         MailManagement: Codeunit "Mail Management";
         ReportDistributionMgt: Codeunit "Report Distribution Management";
+        CommissionAccountingTypeErr: Label 'The accounting type must be set to Sales Credit Memo or Purchase Invoice for agent %1.', Comment = '%1 = agent no.';
         InhouseCollectionDocNameLbl: Label 'Order';
         ItemReqDocNameLbl: Label 'Order';
         RecPackageDocNameLbl: Label 'Received Package';
@@ -586,6 +623,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     SalesHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(SalesHeader);
                     SourceRecord.SetRecFilter();
+                    SourceRecordVariant := SalesHeader;
 
                     BETFNMultiChannelMgt.GetSendToAddressForSalesOrder(SalesHeader, CustomerNo, SendToAddress);
 
@@ -602,6 +640,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     SalesInvoiceHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(SalesInvoiceHeader);
                     SourceRecord.SetRecFilter();
+                    SourceRecordVariant := SalesInvoiceHeader;
                     DocumentName := SalesInvoiceHeader.GetDefaultEmailDocumentName();
                     DocumentNo := SalesInvoiceHeader."No.";
                     CustomerNo := SalesInvoiceHeader."Bill-to Customer No.";
@@ -618,6 +657,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     SalesCrMemoHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(SalesCrMemoHeader);
                     SourceRecord.SetRecFilter();
+                    SourceRecordVariant := SalesCrMemoHeader;
                     DocumentName := ReportDistributionMgt.GetFullDocumentTypeText(SalesCrMemoHeader);
                     DocumentNo := SalesCrMemoHeader."No.";
                     CustomerNo := SalesCrMemoHeader."Bill-to Customer No.";
@@ -634,6 +674,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     BETFNPackageHeaderArchive.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(BETFNPackageHeaderArchive);
                     SourceRecord.SetRecFilter();
+                    SourceRecordVariant := BETFNPackageHeaderArchive;
 
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Rec.Package":
@@ -658,6 +699,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     PostedWhseShipmentHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     SourceRecord.GetTable(PostedWhseShipmentHeader);
                     SourceRecord.SetRecFilter();
+                    SourceRecordVariant := PostedWhseShipmentHeader;
 
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Inh.Coll.":
@@ -680,9 +722,156 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
+            Database::"BET FN Commission Calcu Hdr":
+                begin
+                    ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Commission";
+                    CommissionHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
+                    CommissionHeader.TestField("Agent No.");
+                    Agent.Get(CommissionHeader."Agent No.");
+                    Agent.TestField("Assigned No.");
+                    SourceRecord.GetTable(CommissionHeader);
+                    SourceRecord.SetRecFilter();
+                    SourceRecordVariant := CommissionHeader;
+
+                    DocumentName := CommissionHeader.TableCaption();
+                    DocumentNo := CommissionHeader."No.";
+                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
+                    EmailScenario := EmailScenario::Default;
+                    EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
+                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
+
+                    case Agent."Accounting Type" of
+                        Agent."Accounting Type"::"Sales Credit Memo":
+                            begin
+                                Customer.Get(Agent."Assigned No.");
+                                Customer.TestField("E-Mail");
+                                CustomerNo := Agent."Assigned No.";
+                                EmailAddressForBody := Customer."E-Mail";
+                                SendToAddress := Customer."E-Mail";
+                                SendToName := Customer.Name;
+                            end;
+                        Agent."Accounting Type"::"Purchase Invoice":
+                            begin
+                                Vendor.Get(Agent."Assigned No.");
+                                Vendor.TestField("E-Mail");
+                                VendorNo := Agent."Assigned No.";
+                                IsVendor := true;
+                                EmailAddressForBody := Vendor."E-Mail";
+                                SendToAddress := Vendor."E-Mail";
+                                SendToName := Vendor.Name;
+                            end;
+                        else
+                            Error(CommissionAccountingTypeErr, Agent.Code);
+                    end;
+                end;
             else
                 OnElseSendEmailDocumentEntry(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
         end;
+    end;
+
+    /// <summary>
+    /// Gets the mail data for a source record.
+    /// </summary>
+    /// <param name="SourceRecordVariant">The source record.</param>
+    /// <param name="SourceRecord">The source record as a record reference.</param>
+    /// <param name="CustomerNo">The customer recipient, if applicable.</param>
+    /// <param name="VendorNo">The vendor recipient, if applicable.</param>
+    /// <param name="IsVendor">Whether the recipient is a vendor.</param>
+    /// <param name="EmailAddressForBody">The recipient email address for body selection.</param>
+    /// <param name="ReportSelectionUsage">The report selection usage for the email.</param>
+    /// <param name="SendToAddress">The recipient email address.</param>
+    /// <param name="EmailSubject">The email subject.</param>
+    /// <param name="FileName">The attachment file name.</param>
+    internal procedure GetSourceMailData(
+        SourceRecordVariant: Variant;
+        var SourceRecord: RecordRef;
+        var CustomerNo: Code[20];
+        var VendorNo: Code[20];
+        var IsVendor: Boolean;
+        var EmailAddressForBody: Text[250];
+        var ReportSelectionUsage: Enum "Report Selection Usage";
+        var SendToAddress: Text;
+        var EmailSubject: Text[250];
+        var FileName: Text[250])
+    var
+        BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        ReportSelections: Record "Report Selections";
+        DocumentMailing: Codeunit "Document-Mailing";
+        RecRef: RecordRef;
+        MailDataSourceRecordVariant: Variant;
+        SourceSystemId: Guid;
+        DocumentNo: Code[20];
+        DocumentName: Text;
+        SendToName: Text;
+        EmailAddress: Text[250];
+        EmailScenario: Enum "Email Scenario";
+    begin
+        if not SourceRecordVariant.IsRecord() then
+            exit;
+
+        RecRef.GetTable(SourceRecordVariant);
+
+        BETFNEmailDocumentEntry.Init();
+        case RecRef.Number() of
+            Database::"BET FN Commission Calcu Hdr":
+                begin
+                    BETFNEmailDocumentEntry."Source Type" := Database::"BET FN Commission Calcu Hdr";
+                    SourceSystemId := RecRef.Field(RecRef.SystemIdNo()).Value();
+                    BETFNEmailDocumentEntry."Source SystemId" := SourceSystemId;
+                end;
+            else
+                exit;
+        end;
+
+        GetMailData(
+            BETFNEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord,
+            CustomerNo, VendorNo, IsVendor, EmailAddressForBody, DocumentNo, EmailScenario,
+            ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName,
+            MailDataSourceRecordVariant);
+    end;
+
+    /// <summary>
+    /// Prepares the report attachment and body for a source email.
+    /// </summary>
+    /// <param name="SourceRecordVariant">The source record.</param>
+    /// <param name="SourceRecord">The source record as a record reference.</param>
+    /// <param name="ReportSelectionUsage">The report selection usage for the email.</param>
+    /// <param name="CustomerNo">The customer recipient, if applicable.</param>
+    /// <param name="VendorNo">The vendor recipient, if applicable.</param>
+    /// <param name="IsVendor">Whether the recipient is a vendor.</param>
+    /// <param name="EmailAddressForBody">The recipient email address for body selection.</param>
+    /// <param name="TempReportSelections">The selected report attachment setup.</param>
+    /// <param name="AttachmentBlob">The generated PDF attachment.</param>
+    /// <param name="BodyBlob">The generated email body.</param>
+    /// <param name="BodyText">The generated email body text.</param>
+    internal procedure PrepareSourceEmailContent(
+        SourceRecordVariant: Variant;
+        SourceRecord: RecordRef;
+        ReportSelectionUsage: Enum "Report Selection Usage";
+        CustomerNo: Code[20];
+        VendorNo: Code[20];
+        IsVendor: Boolean;
+        EmailAddressForBody: Text[250];
+        var TempReportSelections: Record "Report Selections" temporary;
+        var AttachmentBlob: Codeunit "Temp Blob";
+        var BodyBlob: Codeunit "Temp Blob";
+        var BodyText: Text)
+    var
+        ReportSelections: Record "Report Selections";
+    begin
+        if IsVendor then begin
+            if not ReportSelections.FindEmailAttachmentUsageForVend(ReportSelectionUsage, VendorNo, TempReportSelections) then
+                Error(NoPdfReportConfigurationFoundErr, ReportSelectionUsage, VendorNo);
+            TempReportSelections.GetPdfReportForVend(AttachmentBlob, ReportSelectionUsage, SourceRecord, VendorNo);
+        end else begin
+            if not ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then
+                Error(NoPdfReportConfigurationFoundErr, ReportSelectionUsage, CustomerNo);
+            TempReportSelections.GetPdfReportForCust(AttachmentBlob, ReportSelectionUsage, SourceRecord, CustomerNo);
+        end;
+
+        CreateAndSetHTMLBodyForMail(
+            ReportSelectionUsage, BodyBlob, CustomerNo, VendorNo, IsVendor, EmailAddressForBody,
+            SourceRecordVariant, BodyText, SourceRecord);
     end;
 
     /// <summary>
@@ -691,14 +880,37 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="ReportSelectionUsage"></param>
     /// <param name="BodyBlob"></param>
     /// <param name="CustomerNo"></param>
+    /// <param name="VendorNo"></param>
+    /// <param name="IsVendor"></param>
+    /// <param name="EmailAddressForBody"></param>
+    /// <param name="SourceRecordVariant"></param>
     /// <param name="BodyText"></param>
     /// <param name="SourceRecord"></param>
-    local procedure CreateAndSetHTMLBodyForMail(var ReportSelectionUsage: Enum "Report Selection Usage"; var BodyBlob: Codeunit "Temp Blob"; CustomerNo: Code[20]; var BodyText: Text; var SourceRecord: RecordRef)
+    local procedure CreateAndSetHTMLBodyForMail(var ReportSelectionUsage: Enum "Report Selection Usage"; var BodyBlob: Codeunit "Temp Blob"; CustomerNo: Code[20]; VendorNo: Code[20]; IsVendor: Boolean; EmailAddressForBody: Text[250]; SourceRecordVariant: Variant; var BodyText: Text; var SourceRecord: RecordRef)
     var
+        ReportSelections: Record "Report Selections";
         BodyInStream: InStream;
         BodyOutStream: OutStream;
         Success: Boolean;
     begin
+        if IsVendor then begin
+            ReportSelections.GetEmailBodyForVend(BodyBlob, ReportSelectionUsage, SourceRecordVariant, VendorNo, EmailAddressForBody);
+            if BodyBlob.HasValue() then begin
+                BodyBlob.CreateInStream(BodyInStream);
+                BodyInStream.ReadText(BodyText);
+            end;
+            exit;
+        end;
+
+        if SourceRecordVariant.IsRecord() then begin
+            ReportSelections.GetEmailBodyForCust(BodyBlob, ReportSelectionUsage, SourceRecordVariant, CustomerNo, EmailAddressForBody);
+            if BodyBlob.HasValue() then begin
+                BodyBlob.CreateInStream(BodyInStream);
+                BodyInStream.ReadText(BodyText);
+            end;
+            exit;
+        end;
+
         BodyBlob.CreateOutStream(BodyOutStream);
         Success := GetEmailBodyTextForCust(BodyOutStream, ReportSelectionUsage, SourceRecord, CustomerNo);
         if not Success then begin

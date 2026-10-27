@@ -63,4 +63,12 @@ enum 5079235 "BET FN Email Doc. Entry Type"
     {
         Caption = 'Item Request Fail';
     }
+
+    /// <summary>
+    /// The document entry type for commission calculation emails.
+    /// </summary>
+    value(7; "Commission Calculation")
+    {
+        Caption = 'Commission Calculation';
+    }
 }

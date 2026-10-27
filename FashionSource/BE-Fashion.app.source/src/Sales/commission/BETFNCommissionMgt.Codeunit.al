@@ -18,14 +18,20 @@ codeunit 5079326 "BET FN Commission Mgt"
         tabledata "BET FN Document Commission Ln" = rmid,
         tabledata "BET FN Posted Document Comm Ln" = ri,
         tabledata "Currency" = r,
+        tabledata "Customer" = r,
         tabledata "Cust. Ledger Entry" = r,
         tabledata "Purchase Header" = im,
         tabledata "Purchase Line" = rmi,
         tabledata "Sales Cr.Memo Header" = r,
         tabledata "Sales Header" = im,
         tabledata "Sales Invoice Header" = rm,
+        tabledata "Report Selections" = r,
+        tabledata "Vendor" = r,
         tabledata "Sales Line" = rmi;
 
+    var
+        CommissionEmailNoticeIdLbl: Label 'BE-TERNA-COMMISSION-EMAIL', Locked = true;
+        PrivacyConsentRequiredErr: Label 'Privacy notice consent is required before sending the commission settlement document.';
 
     local procedure CalcCommissionFromDocComLine(var DocCommissionLine_PT: Record "BET FN Document Commission Ln"; DocAmt_P: Decimal; DocAmtVAT_P: Decimal; DocDiscPercent_P: Decimal): Decimal
     var
@@ -2145,6 +2151,68 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     end;
 
+    /// <summary>
+    /// Sends the commission calculation report to the representative's assigned account.
+    /// </summary>
+    /// <param name="CommissionHeader">The commission calculation to send.</param>
+    internal procedure SendCommissionCalculationByEmail(CommissionHeader: Record "BET FN Commission Calcu Hdr")
+    begin
+        ConfirmCommissionEmailPrivacyNotice();
+        OpenCommissionCalculationEmailDialog(CommissionHeader);
+    end;
+
+    internal procedure ConfirmCommissionEmailPrivacyNotice()
+    var
+        PrivacyNotice: Codeunit "Privacy Notice";
+    begin
+        if not PrivacyNotice.ConfirmPrivacyNoticeApproval(CommissionEmailNoticeIdLbl) then
+            Error(PrivacyConsentRequiredErr);
+    end;
+
+    local procedure OpenCommissionCalculationEmailDialog(CommissionHeader: Record "BET FN Commission Calcu Hdr")
+    var
+        TempReportSelections: Record "Report Selections" temporary;
+        BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+        BodyBlob: Codeunit "Temp Blob";
+        AttachmentBlob: Codeunit "Temp Blob";
+        Email: Codeunit "Email";
+        EmailMessage: Codeunit "Email Message";
+        SourceRecord: RecordRef;
+        CustomerNo: Code[20];
+        VendorNo: Code[20];
+        IsVendor: Boolean;
+        EmailAddressForBody: Text[250];
+        ReportSelectionUsage: Enum "Report Selection Usage";
+        SendToAddress: Text;
+        EmailSubject: Text[250];
+        FileName: Text[250];
+        BodyText: Text;
+        AttachmentStream: InStream;
+    begin
+        CommissionHeader.SetRecFilter();
+        BETFNEmailDocumentMgt.GetSourceMailData(
+            CommissionHeader, SourceRecord, CustomerNo, VendorNo, IsVendor, EmailAddressForBody,
+            ReportSelectionUsage, SendToAddress, EmailSubject, FileName);
+        BETFNEmailDocumentMgt.PrepareSourceEmailContent(
+            CommissionHeader, SourceRecord, ReportSelectionUsage, CustomerNo, VendorNo, IsVendor,
+            EmailAddressForBody, TempReportSelections, AttachmentBlob, BodyBlob, BodyText);
+
+        AttachmentBlob.CreateInStream(AttachmentStream);
+        EmailMessage.Create(SendToAddress, EmailSubject, BodyText, true);
+        EmailMessage.AddAttachment(FileName, 'application/pdf', false, '', AttachmentStream);
+        Email.OpenInEditorModally(EmailMessage, Enum::"Email Scenario"::Default);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Privacy Notice", OnRegisterPrivacyNotices, '', false, false)]
+    local procedure PrivacyNotice_OnRegisterPrivacyNotices(var TempPrivacyNotice: Record "Privacy Notice" temporary)
+    begin
+        TempPrivacyNotice.Init();
+        TempPrivacyNotice.ID := CommissionEmailNoticeIdLbl;
+        TempPrivacyNotice."Integration Service Name" := 'BE-terna Commission Email';
+        TempPrivacyNotice.Link := 'https://www.be-terna.com/legal';
+        if not TempPrivacyNotice.Insert() then;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
     begin
@@ -2240,5 +2308,5 @@ codeunit 5079326 "BET FN Commission Mgt"
     local procedure OnBufferDocumentCommissionLineIsAlreadyThere(DocumentCommissionLine: Record "BET FN Document Commission Ln"; var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line")
     begin
     end;
-}
 
+}

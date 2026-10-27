@@ -246,6 +246,20 @@ page 5079328 "BET FN Commission Calculation"
                         Report.RunModal(Report::"BET FN Commission Calcu Agt", true, false, BETFNCommissionCalcuHdr);
                     end;
                 }
+                action("Send as E-Mail")
+                {
+                    Caption = 'Send as E-Mail';
+                    ToolTip = 'Prints the commission calculation and sends it by E-Mail to the representative.';
+                    Image = Email;
+
+                    trigger OnAction()
+                    var
+                        CommissionMgt: Codeunit "BET FN Commission Mgt";
+                    begin
+                        CurrPage.SaveRecord();
+                        CommissionMgt.SendCommissionCalculationByEmail(Rec);
+                    end;
+                }
             }
         }
         area(Promoted)
@@ -270,6 +284,13 @@ page 5079328 "BET FN Commission Calculation"
             group(Category_Report)
             {
                 Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
+
+                actionref("Commission List_Promoted"; "Commission List")
+                {
+                }
+                actionref("Send as E-Mail_Promoted"; "Send as E-Mail")
+                {
+                }
             }
             group(Category_Category4)
             {
