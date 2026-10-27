@@ -189,6 +189,24 @@ table 5232714 "BET FN Picking Proposal Header"
                 end;
             end;
         }
+        field(55; "Split by Shipment Date"; Boolean)
+        {
+            Caption = 'Split by Shipment Date';
+            ToolTip = 'Specifies whether sales order lines with different shipment dates are shown as separate picking proposal lines.';
+            trigger OnValidate()
+            var
+                PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+                PreselectionExistsErr: Label 'The setting cannot be changed after preselection has been created.';
+                WrongStatusErr: Label 'The setting can only be changed while the picking proposal is open.';
+            begin
+                if Status <> Status::Open then
+                    Error(WrongStatusErr);
+
+                PickingProposalPreselection_LT.SetRange("Document No.", "No.");
+                if not PickingProposalPreselection_LT.IsEmpty() then
+                    Error(PreselectionExistsErr);
+            end;
+        }
         field(60; "No. fixed shipment date"; Integer)
         {
 

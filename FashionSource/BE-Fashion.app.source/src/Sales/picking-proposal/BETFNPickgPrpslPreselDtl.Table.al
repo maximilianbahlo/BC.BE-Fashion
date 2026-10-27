@@ -157,6 +157,11 @@ table 5232719 "BET FN Pickg Prpsl Presel Dtl"
             Caption = 'Sell-to Name';
             Editable = false;
         }
+        field(32; "Shipment Date"; Date)
+        {
+            Caption = 'Shipment Date';
+            ToolTip = 'Specifies the shipment date of the sales line.';
+        }
     }
 
     keys

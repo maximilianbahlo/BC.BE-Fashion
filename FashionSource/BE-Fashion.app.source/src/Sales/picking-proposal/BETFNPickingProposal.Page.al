@@ -49,6 +49,10 @@ page 5232717 "BET FN Picking Proposal"
                         SetVisibleSubform();
                     end;
                 }
+                field("Split by Shipment Date"; Rec."Split by Shipment Date")
+                {
+                    Editable = StatusOpenEditable_G;
+                }
                 field("Whs. Shipments for User"; Rec."Whs. Shipments for User")
                 {
                     LookupPageId = "User Lookup";

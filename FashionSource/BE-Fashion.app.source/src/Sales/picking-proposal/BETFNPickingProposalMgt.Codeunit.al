@@ -300,6 +300,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
                     PickingProposalLine_LT."Ship-to Country/Region Code" := SalesHeader_LT."Ship-to Country/Region Code";
                     PickingProposalLine_LT."Order Date" := SalesHeader_LT."Order Date";
+                    PickingProposalLine_LT."Shipment Date" := SalesLine_PT."Shipment Date";
                     PickingProposalLine_LT."Order Type (variable)" := SalesHeader_LT."BET FN Order Type Variable";
                     PickingProposalLine_LT."Sell-to Customer Name" := CopyStr(SalesHeader_LT."Sell-to Customer Name", 1, 50);
 
@@ -325,6 +326,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
         Window_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
@@ -337,6 +339,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         PickingProposalAggregation_LT.Reset();
         PickingProposalAggregation_LT.SetRange("Document No.", DocumentNo_P);
+        PickingProposalHeader_LT.Get(DocumentNo_P);
 
         if ItemNo_P <> '' then
             PickingProposalAggregation_LT.SetRange("Item No.", ItemNo_P);
@@ -376,6 +379,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalAggregation_LT.SetRange("Document No.", PickingProposalLine_LT."Document No.");
                     PickingProposalAggregation_LT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
                     PickingProposalAggregation_LT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
+                    if PickingProposalHeader_LT."Split by Shipment Date" then
+                        PickingProposalAggregation_LT.SetRange("Shipment Date", PickingProposalLine_LT."Shipment Date");
 
                     if LevelIndex_L = 2 then begin
                         PickingProposalAggregation_LT.SetRange("Source Type", PickingProposalLine_LT."Source Type");
@@ -425,6 +430,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         PickingProposalAggregation_LT."Ship-to Country/Region Code" := PickingProposalLine_LT."Ship-to Country/Region Code";
 
                         PickingProposalAggregation_LT."Order Date" := PickingProposalLine_LT."Order Date";
+                        PickingProposalAggregation_LT."Shipment Date" := PickingProposalLine_LT."Shipment Date";
                         PickingProposalAggregation_LT."Order Type (variable)" := PickingProposalLine_LT."Order Type (variable)";
 
                         PickingProposalAggregation_LT."Sell-to Customer Name" := PickingProposalLine_LT."Sell-to Customer Name";
@@ -499,6 +505,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalLine_LT.SetFilter("Item No.", PickingProposalAggregation_PT."Item No.");
             PickingProposalLine_LT.SetFilter("Location Code", PickingProposalAggregation_PT."Location Code");
             PickingProposalLine_LT.SetRange("Source No.", PickingProposalAggregation_PT."Source No.");
+            if PickingProposalHeader_PT."Split by Shipment Date" then
+                PickingProposalLine_LT.SetRange("Shipment Date", PickingProposalAggregation_PT."Shipment Date");
             WindowText_L := StrSubstNo(OrderItemLocationLbl, PickingProposalAggregation_PT."Source No.", PickingProposalAggregation_PT."Item No.",
               PickingProposalAggregation_PT."Location Code");
             UpdateIterations_L := 10;
@@ -671,6 +679,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure MarkLinesForDeleteFromAggr(PickingProposalAggregation_PT: Record "BET FN Picking Proposal Agg")
     var
+        PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
     begin
         PickingProposalLine_LT.Reset();
@@ -689,6 +698,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalLine_LT.SetRange("Source Document", PickingProposalAggregation_PT."Source Document");
                 end;
         end;
+
+        PickingProposalHeader_LT.Get(PickingProposalAggregation_PT."Document No.");
+        if PickingProposalHeader_LT."Split by Shipment Date" then
+            PickingProposalLine_LT.SetRange("Shipment Date", PickingProposalAggregation_PT."Shipment Date");
 
         PickingProposalLine_LT.ModifyAll("To Delete", true);
     end;
@@ -1167,6 +1180,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LT."Size Run" := SalesLine_PT."BET FN Size Run";
         PickingProposalPreselDet_LT.Size := SalesLine_PT."BET FN Size";
         PickingProposalPreselDet_LT."Sell-to Customer No." := SalesLine_PT."Sell-to Customer No.";
+        PickingProposalPreselDet_LT."Shipment Date" := SalesLine_PT."Shipment Date";
 
         PickingProposalPreselDet_LT."Outstanding Quantity" := SalesLine_PT."Outstanding Qty. (Base)" -
                                                               SalesLine_PT."Whse. Outstanding Qty. (Base)";
@@ -1248,6 +1262,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
                 PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselDet_LT."Source No.");
                 PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselDet_LT."Ship-to Code");
+                if PickingProposalHeader_PT."Split by Shipment Date" then
+                    PickingProposalPreselection_LT.SetRange("Shipment Date", PickingProposalPreselDet_LT."Shipment Date");
                 if not PickingProposalPreselection_LT.FindFirst() then begin
                     NextLineNo_L := NextLineNo_L + 10000;
                     SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PickingProposalPreselDet_LT."Source No.");
@@ -1260,7 +1276,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPreselection_LT.Description := '  ' + SalesOrderLbl + PickingProposalPreselDet_LT."Source No.";
                     PickingProposalPreselection_LT.Priority := SalesHeader_LT."BET FN Priority";
                     PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
-                    PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
+                    if PickingProposalHeader_PT."Split by Shipment Date" then
+                        PickingProposalPreselection_LT."Shipment Date" := PickingProposalPreselDet_LT."Shipment Date"
+                    else
+                        PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
                     PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
                     PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";
                     case SalesHeader_LT."Shipping Advice" of
@@ -1460,35 +1479,54 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselDet_LT.SetRange("Source No.", PickingProposalOrderAggr_LQ.Source_No);
             PickingProposalPreselDet_LT.SetRange("Source Document", PickingProposalPreselDet_LT."Source Document"::"Sales Order");
             PickingProposalPreselDet_LT.SetRange("Ship-to Code", PickingProposalOrderAggr_LQ.Ship_to_Code);
+            if PickingProposalHeader_PT."Split by Shipment Date" then
+                PickingProposalPreselDet_LT.SetRange("Shipment Date", PickingProposalOrderAggr_LQ.Shipment_Date);
             PickingProposalPreselDet_LT.FindFirst();
 
-            NextLineNo_L := NextLineNo_L + 10000;
-            SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PickingProposalPreselDet_LT."Source No.");
-            PickingProposalPreselection_LT.Init();
-            PickingProposalPreselection_LT."Document No." := PickingProposalHeader_PT."No.";
-            PickingProposalPreselection_LT."Line No." := NextLineNo_L;
-            PickingProposalPreselection_LT."Line Type" := PickingProposalPreselection_LT."Line Type"::"Sales Order";
-            PickingProposalPreselection_LT."No." := PickingProposalPreselDet_LT."Source No.";
-            PickingProposalPreselection_LT."Ship-to Code" := PickingProposalPreselDet_LT."Ship-to Code";
-            PickingProposalPreselection_LT.Description := '  ' + SalesOrderLbl + PickingProposalPreselDet_LT."Source No.";
-            PickingProposalPreselection_LT.Priority := SalesHeader_LT."BET FN Priority";
-            PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
-            PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
-            PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
-            PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";
-            PickingProposalPreselection_LT."Sell-to Name" := PickingProposalPreselDet_LT."Sell-to Name";
+            PickingProposalPreselection_LT.Reset();
+            PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+            PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselDet_LT."Source No.");
+            PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselDet_LT."Ship-to Code");
+            if PickingProposalHeader_PT."Split by Shipment Date" then
+                PickingProposalPreselection_LT.SetRange("Shipment Date", PickingProposalOrderAggr_LQ.Shipment_Date);
 
-            PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
-            if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
-                PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
+            if PickingProposalPreselection_LT.FindFirst() then begin
+                PickingProposalPreselection_LT."Outstanding Amount (LCY)" += PickingProposalOrderAggr_LQ.Sum_Outstanding_Amount_LCY;
+                PickingProposalPreselection_LT."Outstanding Quantity" += PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
+                PickingProposalPreselection_LT.Modify();
+            end else begin
+                NextLineNo_L := NextLineNo_L + 10000;
+                SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PickingProposalPreselDet_LT."Source No.");
+                PickingProposalPreselection_LT.Init();
+                PickingProposalPreselection_LT."Document No." := PickingProposalHeader_PT."No.";
+                PickingProposalPreselection_LT."Line No." := NextLineNo_L;
+                PickingProposalPreselection_LT."Line Type" := PickingProposalPreselection_LT."Line Type"::"Sales Order";
+                PickingProposalPreselection_LT."No." := PickingProposalPreselDet_LT."Source No.";
+                PickingProposalPreselection_LT."Ship-to Code" := PickingProposalPreselDet_LT."Ship-to Code";
+                PickingProposalPreselection_LT.Description := '  ' + SalesOrderLbl + PickingProposalPreselDet_LT."Source No.";
+                PickingProposalPreselection_LT.Priority := SalesHeader_LT."BET FN Priority";
+                PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
+                if PickingProposalHeader_PT."Split by Shipment Date" then
+                    PickingProposalPreselection_LT."Shipment Date" := PickingProposalOrderAggr_LQ.Shipment_Date
+                else
+                    PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
+                PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
+                PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";
+                PickingProposalPreselection_LT."Sell-to Name" := PickingProposalPreselDet_LT."Sell-to Name";
 
-            PickingProposalPreselection_LT."Outstanding Amount (LCY)" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Amount_LCY;
-            PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
-            PickingProposalPreselection_LT.Validate("Is Block Order", SalesHeader_LT."BET FN Block Order");
-            PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code");
+                PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
+                if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
+                    PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
 
-            OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(PickingProposalPreselection_LT, SalesHeader_LT);
-            PickingProposalPreselection_LT.Insert(true);
+                PickingProposalPreselection_LT."Outstanding Amount (LCY)" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Amount_LCY;
+                PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
+                PickingProposalPreselection_LT.Validate("Is Block Order", SalesHeader_LT."BET FN Block Order");
+                PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code");
+
+                OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(PickingProposalPreselection_LT, SalesHeader_LT);
+                PickingProposalPreselection_LT.Insert(true);
+            end;
         end;
 
         //Sortiert in Temp. Tab. schreiben u. dann zurück schreiben
@@ -1576,6 +1614,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
+            if (PickingProposalPreselection_PT."Line Type" = PickingProposalPreselection_PT."Line Type"::"Sales Order") and
+               PickingProposalHeader_PT."Split by Shipment Date"
+            then
+                PickingProposalPreselection_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
             OnBeforeFindPickPropPreselection_StartAllocationWithPreselect(PickingProposalHeader_PT, PickingProposalPreselection_LT);
             if PickingProposalPreselection_LT.Find('-') then
                 repeat
@@ -1585,6 +1627,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPreselDet_LT.SetRange("Source Document", PickingProposalPreselDet_LT."Source Document"::"Sales Order");
                     PickingProposalPreselDet_LT.SetRange("Source No.", PickingProposalPreselection_LT."No.");
                     PickingProposalPreselDet_LT.SetRange("Ship-to Code", PickingProposalPreselection_LT."Ship-to Code");
+                    if PickingProposalHeader_PT."Split by Shipment Date" then
+                        PickingProposalPreselDet_LT.SetRange("Shipment Date", PickingProposalPreselection_LT."Shipment Date");
                     PickingProposalPreselDet_LT.Find('-');
                     repeat
                         SalesLine_LT.Reset();
@@ -1687,6 +1731,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
+            if (PickingProposalPreselection_PT."Line Type" = PickingProposalPreselection_PT."Line Type"::"Sales Order") and
+               PickingProposalHeader_PT."Split by Shipment Date"
+            then
+                PickingProposalPreselection_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
             if PickingProposalPreselection_LT.FindSet(true) then
                 repeat
 
@@ -1694,6 +1742,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
                     PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
                     PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_LT."No.");
+                    if PickingProposalHeader_PT."Split by Shipment Date" then
+                        PickingProposalLine_LT.SetRange("Shipment Date", PickingProposalPreselection_LT."Shipment Date");
                     PickingProposalLine_LT.DeleteAll(true);
 
                     PickingProposalPreselection_LT.Allocated := false;
@@ -1806,6 +1856,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
+            if (PickingProposalPreselection_PT."Line Type" = PickingProposalPreselection_PT."Line Type"::"Sales Order") and
+               PickingProposalHeader_PT."Split by Shipment Date"
+            then
+                PickingProposalPreselection_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
             OnBeforePickingProposalPreselection(PickingProposalPreselection_LT, PickingProposalPreselection_PT, PickingProposalHeader_PT);
             if PickingProposalPreselection_LT.Find('-') then
                 repeat
@@ -1827,6 +1881,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     if StartAllocation_L then begin
                         Clear(PickingProposalAggregation_LT);
                         PickingProposalAggregation_LT."Source No." := PickingProposalPreselection_LT."No.";
+                        if PickingProposalHeader_PT."Split by Shipment Date" then
+                            PickingProposalAggregation_LT."Shipment Date" := PickingProposalPreselection_LT."Shipment Date";
 
                         CreateWhseShipments(PickingProposalHeader_PT,
                                             PickingProposalAggregation_LT,
@@ -1891,6 +1947,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposalPreselection_PT."Line Type"::"Sales Order":
                     PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
             end;
+            if (PickingProposalPreselection_PT."Line Type" = PickingProposalPreselection_PT."Line Type"::"Sales Order") and
+               PickingProposalHeader_PT."Split by Shipment Date"
+            then
+                PickingProposalPreselection_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
             OnBeforePickingProposalPreselection(PickingProposalPreselection_LT, PickingProposalPreselection_PT, PickingProposalHeader_PT);
             if PickingProposalPreselection_LT.Find('-') then
                 repeat
@@ -1912,6 +1972,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     if StartAllocation_L then begin
                         Clear(PickingProposalAggregation_LT);
                         PickingProposalAggregation_LT."Source No." := PickingProposalPreselection_LT."No.";
+                        if PickingProposalHeader_PT."Split by Shipment Date" then
+                            PickingProposalAggregation_LT."Shipment Date" := PickingProposalPreselection_LT."Shipment Date";
 
                         CreateWhseShipments(PickingProposalHeader_PT,
                                             PickingProposalAggregation_LT,
@@ -1987,6 +2049,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_PT."Line Type"::"Empty Line":
                 Error(WrongLineTypeErr);
         end;
+        if IsSplitByShipmentDate(PickingProposalPreselection_PT) then
+            SalesLine_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
         OnAfterFilterSalesLineFromPresel(SalesLine_LT, PickingProposalPreselection_PT);
         Clear(SalesLines_LF);
         SalesLines_LF.SetTableView(SalesLine_LT);
@@ -2020,6 +2084,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_PT."Line Type"::"Empty Line":
                 Error(WrongLineTypeErr);
         end;
+        if IsSplitByShipmentDate(PickingProposalPreselection_PT) then
+            PickingProposalLine_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
 
         case ViewOption_P of
             ViewOption_P::OnlyAllocated:
@@ -2052,6 +2118,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_PT."Line Type"::"Empty Line":
                 Error(WrongLineTypeErr);
         end;
+        if IsSplitByShipmentDate(PickingProposalPreselection_PT) then
+            PickingProposalPreselDet_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
 
         PickingProposalPreselDet_LT.SetFilter("Shipment Quantity", '<>%1', 0);
 
@@ -2448,7 +2516,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     local procedure CalculateAllocationSumFields(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel")
     var
         BETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
-
+        PickingProposalHeader: Record "BET FN Picking Proposal Header";
 
     begin
         BETFNPickingProposalLine.Reset();
@@ -2456,6 +2524,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         BETFNPickingProposalLine.SetRange("Source Document", BETFNPickingProposalLine."Source Document"::"Sales Order");
         BETFNPickingProposalLine.SetRange("Document No.", BETFNPickingProposalPresel."Document No.");
         BETFNPickingProposalLine.SetRange("Source No.", BETFNPickingProposalPresel."No.");
+        if PickingProposalHeader.Get(BETFNPickingProposalPresel."Document No.") and PickingProposalHeader."Split by Shipment Date" then
+            BETFNPickingProposalLine.SetRange("Shipment Date", BETFNPickingProposalPresel."Shipment Date");
         BETFNPickingProposalLine.CalcSums(Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated");
 
         BETFNPickingProposalPresel."Allocable Amount (LCY)" := BETFNPickingProposalLine."Amount (LCY)";
@@ -2492,6 +2562,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel";
         xRecBETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
+        PickingProposalHeader: Record "BET FN Picking Proposal Header";
     begin
         xRecBETFNPickingProposalLine.Get(BETFNPickingProposalLine."Document No.", BETFNPickingProposalLine."Line No.");
 
@@ -2499,6 +2570,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         BETFNPickingProposalPresel.SetRange("Document No.", BETFNPickingProposalLine."Document No.");
         BETFNPickingProposalPresel.SetRange("Line Type", BETFNPickingProposalPresel."Line Type"::"Sales Order");
         BETFNPickingProposalPresel.SetRange("No.", BETFNPickingProposalLine."Source No.");
+        if PickingProposalHeader.Get(BETFNPickingProposalLine."Document No.") and PickingProposalHeader."Split by Shipment Date" then
+            BETFNPickingProposalPresel.SetRange("Shipment Date", BETFNPickingProposalLine."Shipment Date");
         if BETFNPickingProposalPresel.FindSet(true) then
             repeat
                 CalculateAllocationSumFields(BETFNPickingProposalPresel);
@@ -2533,6 +2606,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     begin
         //Prozentwert von aussen mitgeben, wieviel Prozent mind. zugeteilt werden müssen, damit Warenausgang erstellt wird.
         PercentValueToCreateWhseShipment_G := PercentValueToCreateWhseShipment_P;
+    end;
+
+    local procedure IsSplitByShipmentDate(PickingProposalPreselection: Record "BET FN Picking Proposal Presel"): Boolean
+    var
+        PickingProposalHeader: Record "BET FN Picking Proposal Header";
+    begin
+        if PickingProposalPreselection."Line Type" <> PickingProposalPreselection."Line Type"::"Sales Order" then
+            exit(false);
+
+        exit(PickingProposalHeader.Get(PickingProposalPreselection."Document No.") and PickingProposalHeader."Split by Shipment Date");
     end;
 
     procedure SetPreselectionFilterFromTemplate(var PickingProposalPresFilter_PT: Record "BET FN Picking Prpsl Pres Fltr"; PickPropBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup")
@@ -2712,6 +2795,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     local procedure CalculateDeliveryAccuracyItemColour(PickingProposalLine_PT: Record "BET FN Picking Proposal Line")
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
         DeliveryAccuracyItemColour_L: Decimal;
     begin
         PickingProposalLine_LT.Reset();
@@ -2724,6 +2808,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.SetRange("Item No.", PickingProposalLine_PT."Item No.");
         PickingProposalLine_LT.SetRange("Colour Code", PickingProposalLine_PT."Colour Code");
         PickingProposalLine_LT.SetRange("Size Run Code", PickingProposalLine_PT."Size Run Code");
+        if PickingProposalHeader_LT.Get(PickingProposalLine_PT."Document No.") and PickingProposalHeader_LT."Split by Shipment Date" then
+            PickingProposalLine_LT.SetRange("Shipment Date", PickingProposalLine_PT."Shipment Date");
         if PickingProposalLine_LT.IsEmpty() then
             exit;
 
@@ -2749,6 +2835,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
         PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_PT."No.");
         PickingProposalLine_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+        if BETFNPickingProposalHeader."Split by Shipment Date" then
+            PickingProposalLine_LT.SetRange("Shipment Date", PickingProposalPreselection_PT."Shipment Date");
         if PickingProposalLine_LT.IsEmpty() then
             exit;
 

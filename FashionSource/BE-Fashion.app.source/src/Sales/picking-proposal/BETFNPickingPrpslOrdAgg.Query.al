@@ -21,6 +21,9 @@ query 5232713 "BET FN Picking Prpsl Ord Agg"
             column(Ship_to_Code; "Ship-to Code")
             {
             }
+            column(Shipment_Date; "Shipment Date")
+            {
+            }
             column(Sum_Outstanding_Quantity; "Outstanding Quantity")
             {
                 Method = Sum;

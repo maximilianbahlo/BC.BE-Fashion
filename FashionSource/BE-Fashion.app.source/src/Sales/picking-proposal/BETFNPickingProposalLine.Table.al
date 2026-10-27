@@ -229,6 +229,11 @@ table 5232715 "BET FN Picking Proposal Line"
             Editable = false;
             ToolTip = 'Specifies the Colour Description.';
         }
+        field(34; "Shipment Date"; Date)
+        {
+            Caption = 'Shipment Date';
+            ToolTip = 'Specifies the shipment date of the sales line.';
+        }
         field(32; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';

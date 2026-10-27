@@ -151,6 +151,11 @@ table 5232716 "BET FN Picking Proposal Agg"
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
+        field(35; "Shipment Date"; Date)
+        {
+            Caption = 'Shipment Date';
+            ToolTip = 'Specifies the shipment date of the sales line.';
+        }
         field(1001; "To Show"; Boolean)
         {
             Caption = 'To Show';
