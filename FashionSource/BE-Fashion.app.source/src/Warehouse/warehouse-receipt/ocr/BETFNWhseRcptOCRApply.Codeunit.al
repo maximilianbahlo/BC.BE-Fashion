@@ -296,6 +296,12 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             ColourCode := CopyStr(CopyStr(ColourCode, 1, StrPos(ColourCode, ' ') - 1), 1, MaxStrLen(ColourCode));
             MatchCount := FindWarehouseReceiptLine(WarehouseReceiptLine, WarehouseReceiptNo, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
         end;
+        // Merged size-run and size columns yield a size such as "DG 40" without a size run.
+        if (MatchCount = 0) and (SizeRun = '') and (StrPos(Size, ' ') > 1) then begin
+            SizeRun := CopyStr(CopyStr(Size, 1, StrPos(Size, ' ') - 1), 1, MaxStrLen(SizeRun));
+            Size := CopyStr(DelChr(CopyStr(Size, StrPos(Size, ' ') + 1), '<>', ' '), 1, MaxStrLen(Size));
+            MatchCount := FindWarehouseReceiptLine(WarehouseReceiptLine, WarehouseReceiptNo, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
+        end;
         if MatchCount = 0 then
             Error(NoMatchingReceiptLineErr, SourcePosition, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
         if MatchCount > 1 then

@@ -48,7 +48,7 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         PageLinePositionLbl: Label '%1, page %2, line %3', Comment = '%1 = attachment file name, %2 = page number, %3 = line number';
         IncompleteRowsLineLbl: Label '%1: %2', Locked = true;
         SelectedMarkTok: Label ':selected:', Locked = true;
-        BuildTok: Label '2026-10-29.1 reset-test-data', Locked = true;
+        BuildTok: Label '2026-10-29.2 split-size-run', Locked = true;
         UnselectedMarkTok: Label ':unselected:', Locked = true;
 
     // Runs WaitForLines on this instance, so the OCR session can catch an error and still download the diagnostics.
