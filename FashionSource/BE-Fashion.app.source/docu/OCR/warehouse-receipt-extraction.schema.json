@@ -1,12 +1,13 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Warehouse Receipt Document Extraction",
+    "title": "Warehouse Receipt Header Extraction",
+    "description": "Output contract of the header request (one per attachment). Item lines are extracted separately; see warehouse-receipt-line-batch.schema.json.",
     "type": "object",
     "properties": {
         "schemaVersion": {
             "type": "string",
             "enum": [
-                "1.4"
+                "2.0"
             ]
         },
         "documents": {
@@ -67,77 +68,6 @@
                             "type": "string"
                         }
                     },
-                    "lines": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "sourcePosition": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "purchaseOrderNumber": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "itemNumber": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "sizeRun": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "size": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "colorCode": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "gtin": {
-                                    "type": [
-                                        "string",
-                                        "null"
-                                    ]
-                                },
-                                "quantity": {
-                                    "type": "number"
-                                },
-                                "sourcePage": {
-                                    "type": [
-                                        "integer",
-                                        "null"
-                                    ]
-                                }
-                            },
-                            "required": [
-                                "sourcePosition",
-                                "purchaseOrderNumber",
-                                "itemNumber",
-                                "sizeRun",
-                                "size",
-                                "colorCode",
-                                "gtin",
-                                "quantity",
-                                "sourcePage"
-                            ],
-                            "additionalProperties": false
-                        }
-                    },
                     "warnings": {
                         "type": "array",
                         "items": {
@@ -154,7 +84,6 @@
                     "vendorInvoiceNumber",
                     "printedTotalQuantity",
                     "purchaseOrderNumbers",
-                    "lines",
                     "warnings"
                 ],
                 "additionalProperties": false

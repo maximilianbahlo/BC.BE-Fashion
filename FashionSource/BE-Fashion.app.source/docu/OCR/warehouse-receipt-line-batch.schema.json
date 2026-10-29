@@ -1,0 +1,42 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Warehouse Receipt Line Batch Extraction",
+    "description": "Output contract of a line batch request. Each line is a positional array: rowId, purchaseOrderNumber, itemNumber, sizeRun, size, colorCode, gtin, quantity. rowId is null for page requests.",
+    "type": "object",
+    "properties": {
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "array",
+                "items": {
+                    "type": [
+                        "string",
+                        "number",
+                        "null"
+                    ]
+                },
+                "minItems": 8,
+                "maxItems": 8,
+                "description": "rowId,purchaseOrderNumber,itemNumber,sizeRun,size,colorCode,gtin,quantity"
+            }
+        },
+        "skippedRowIds": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            }
+        },
+        "warnings": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "lines",
+        "skippedRowIds",
+        "warnings"
+    ],
+    "additionalProperties": false
+}

@@ -317,6 +317,24 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     CurrPage.Update(false);
                 end;
             }
+            action("BET FN Reset OCR Test Data")
+            {
+                ApplicationArea = All;
+                Caption = 'Reset OCR Test Data';
+                ToolTip = 'Deletes all lines and clears Expected Receipt Date, Vendor Shipment No. and Vendor Invoice No. to repeat an OCR test. Only available in sandbox environments.';
+                Image = Undo;
+                Visible = ResetOCRTestDataVisible_G;
+
+                trigger OnAction()
+                var
+                    OCRMgt: Codeunit "BET FN Warehouse Receipt OCR";
+                begin
+                    CurrPage.SaveRecord();
+                    OCRMgt.ResetTestData(Rec."No.");
+                    Rec.Get(Rec."No.");
+                    CurrPage.Update(false);
+                end;
+            }
         }
 
         addafter("Posted &Whse. Receipts")
@@ -503,6 +521,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             actionref("BET FN Send To OCR_Promoted"; "BET FN Send To OCR")
             {
             }
+            actionref("BET FN Reset OCR Test Data_Promoted"; "BET FN Reset OCR Test Data")
+            {
+            }
         }
         addlast(Category_Category6)
         {
@@ -565,7 +586,9 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        OCRMgt: Codeunit "BET FN Warehouse Receipt OCR";
     begin
+        ResetOCRTestDataVisible_G := OCRMgt.IsResetTestDataAllowed();
         BETFNWarehouseReceiptFuncs.IsBinMandatory(Rec."Location Code", IsBinMandantory_G);
         IsSourceAdvice();
         BETFNWarehouseReceiptFuncs.SetCreateAdviceAllowed(Rec."Location Code", IsSourceAdvice_G, CreateAdviceAllowed_G);
@@ -622,6 +645,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
         ExtDocsVisible_G: Boolean;
         IsBinMandantory_G: Boolean;
         IsSourceAdvice_G: Boolean;
+        ResetOCRTestDataVisible_G: Boolean;
         UseAssignedColours: Boolean;
         PurchOrder_G: Code[20];
 }

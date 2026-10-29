@@ -1,7 +1,8 @@
 namespace BeTerna.Fashion.Warehouse;
 
 /// <summary>
-/// Exchanges per-page model requests and responses between the OCR session and its background page sessions.
+/// Exchanges model requests and responses between the OCR session and its background request sessions:
+/// one header request per attachment and one request per line batch.
 /// </summary>
 table 5581079 "BET FN Whse. Rcpt. OCR Buffer"
 {
@@ -19,7 +20,7 @@ table 5581079 "BET FN Whse. Rcpt. OCR Buffer"
         }
         field(2; "Page No."; Integer)
         {
-            Caption = 'Page No.';
+            Caption = 'Request No.';
         }
         field(3; "File Name"; Text[250])
         {
@@ -44,6 +45,43 @@ table 5581079 "BET FN Whse. Rcpt. OCR Buffer"
         field(8; Duration; Duration)
         {
             Caption = 'Duration';
+        }
+        field(9; "Request Type"; Option)
+        {
+            Caption = 'Request Type';
+            OptionMembers = Header,"Line Batch";
+            OptionCaption = 'Header,Line Batch';
+        }
+        field(10; "Attachment No."; Integer)
+        {
+            Caption = 'Attachment No.';
+        }
+        field(11; "Source Page"; Integer)
+        {
+            Caption = 'Source Page';
+        }
+        // Line batches over table rows cover the consecutive row IDs First..Last; 0 for header and page requests.
+        field(12; "First Row ID"; Integer)
+        {
+            Caption = 'First Row ID';
+        }
+        field(13; "Last Row ID"; Integer)
+        {
+            Caption = 'Last Row ID';
+        }
+        field(14; Attempts; Integer)
+        {
+            Caption = 'Attempts';
+        }
+        // Rows still missing after the last attempt; the response is kept and the OCR session asks the user.
+        field(15; Warning; Text[2048])
+        {
+            Caption = 'Warning';
+        }
+        // Reason and duration of every attempt that was retried, for diagnostics.
+        field(16; "Attempt Log"; Text[2048])
+        {
+            Caption = 'Attempt Log';
         }
     }
 

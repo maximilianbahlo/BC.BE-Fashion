@@ -7,7 +7,8 @@ using Microsoft.Warehouse.Request;
 using System.Utilities;
 
 /// <summary>
-/// Applies extracted delivery-note documents to a warehouse receipt: header values, source documents, and quantities to receive.
+/// Applies extracted delivery-note data to a warehouse receipt in two phases: header values and source documents while the
+/// line batches are still extracted, then the extracted lines as quantities to receive.
 /// </summary>
 codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
 {
@@ -15,6 +16,15 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
 
     var
         ConfirmManagement: Codeunit "Confirm Management";
+        PurchaseOrderNumbers: List of [Code[20]];
+        VendorShipmentNo: Text;
+        VendorInvoiceNo: Text;
+        PrintedTotalDocumentNos: Text;
+        ExpectedReceiptDate: Date;
+        PrintedTotal: Decimal;
+        PrintedTotalAvailable: Boolean;
+        LinesWarehouseReceiptNo: Code[20];
+        LinesToApply: JsonArray;
         ApplyExtractionQst: Label 'Process the OCR result for warehouse receipt %1? Available header values will be applied and the source documents will be retrieved.', Comment = '%1 = warehouse receipt number';
         ConflictingValuesErr: Label 'Conflicting values were extracted for %1: %2 and %3.', Comment = '%1 = field, %2/%3 = values';
         ValueTooLongErr: Label 'The extracted %1 %2 exceeds the maximum length of %3 characters.', Comment = '%1 = field name, %2 = value, %3 = maximum length';
@@ -25,14 +35,13 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         NoMatchingReceiptLineErr: Label 'No warehouse receipt line matches delivery-note line %1 (purchase order %2, item %3, colour %4, size run %5, size %6, GTIN %7).', Comment = '%1 = source position, %2 = purchase order, %3 = item, %4 = colour, %5 = size run, %6 = size, %7 = GTIN';
         AmbiguousReceiptLineErr: Label 'More than one warehouse receipt line matches delivery-note line %1 (purchase order %2, item %3, colour %4, size run %5, size %6, GTIN %7).', Comment = '%1 = source position, %2 = purchase order, %3 = item, %4 = colour, %5 = size run, %6 = size, %7 = GTIN';
         PrintedTotalQuantityMismatchQst: Label 'Document %1 prints a total quantity of %2, but its extracted delivery-note lines total %3. Continue with the extracted line quantities?', Comment = '%1 = document number, %2 = printed total quantity, %3 = extracted line total';
-        PrintedTotalQuantityMismatchErr: Label 'Document %1 prints a total quantity of %2, but its extracted lines total %3. No receipt quantities were changed.', Comment = '%1 = document number, %2 = printed total quantity, %3 = extracted line total';
+        PrintedTotalQuantityMismatchErr: Label 'Document %1 prints a total quantity of %2, but its extracted lines total %3. The quantities to receive remain 0.', Comment = '%1 = document number, %2 = printed total quantity, %3 = extracted line total';
         LimitOverReceiptQst: Label 'The following delivery quantities exceed the maximum allowed over-receipt quantity:\%1\Set these lines to the maximum allowed quantity and continue?', Comment = '%1 = one line per affected receipt line';
         OverReceiptLineLbl: Label 'Item %1, colour %2, size run %3, size %4: delivered %5, maximum %6', Comment = '%1 = item, %2 = colour, %3 = size run, %4 = size, %5 = delivered quantity, %6 = maximum quantity';
         OverReceiptNotAcceptedErr: Label 'OCR processing was canceled because delivery quantities exceed the maximum allowed over-receipt quantity.';
         VendorShipmentNumberFieldLbl: Label 'vendor shipment number';
         VendorInvoiceNumberFieldLbl: Label 'vendor invoice number';
         ExpectedReceiptDateFieldLbl: Label 'expected receipt date';
-        PrintedTotalFieldLbl: Label 'printed total quantity';
         PurchaseOrderFieldLbl: Label 'purchase order number';
         ItemNumberFieldLbl: Label 'item number';
         ColourCodeFieldLbl: Label 'colour code';
@@ -40,65 +49,127 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         SizeFieldLbl: Label 'size';
         GTINFieldLbl: Label 'GTIN';
 
+    // Runs ApplyLines on this instance, so the OCR session can catch an error and still download the diagnostics.
+    trigger OnRun()
+    begin
+        ApplyLines(LinesWarehouseReceiptNo, LinesToApply);
+    end;
+
+    /// <summary>Sets the parameters of ApplyLines for the next OnRun of this instance.</summary>
+    /// <param name="WarehouseReceiptNo">Target warehouse receipt.</param>
+    /// <param name="Lines">Extracted line objects of all line batches.</param>
+    procedure SetLinesToApply(WarehouseReceiptNo: Code[20]; Lines: JsonArray)
+    begin
+        LinesWarehouseReceiptNo := WarehouseReceiptNo;
+        LinesToApply := Lines;
+    end;
+
     /// <summary>
-    /// Validates the extracted documents, asks for confirmation, retrieves the source documents,
-    /// and sets quantities to receive and header values. Nothing is written before every line is matched.
+    /// Reads and validates the extracted header values and purchase orders without writing anything.
+    /// Missing purchase orders are allowed here because the extracted lines can still provide them.
     /// </summary>
     /// <param name="WarehouseReceiptNo">Target warehouse receipt.</param>
-    /// <param name="Documents">Extracted documents of all attachments.</param>
-    procedure Apply(WarehouseReceiptNo: Code[20]; Documents: JsonArray)
-    var
-        PurchaseOrderNumbers: List of [Code[20]];
-        LineQuantities: Dictionary of [Integer, Decimal];
-        VendorShipmentNo: Text;
-        VendorInvoiceNo: Text;
-        ExpectedReceiptDate: Date;
+    /// <param name="HeaderDocuments">Extracted header documents of all attachments.</param>
+    /// <returns>True when the header values and purchase orders are valid; otherwise GetLastErrorText contains the reason.</returns>
+    [TryFunction]
+    procedure TryReadHeader(WarehouseReceiptNo: Code[20]; HeaderDocuments: JsonArray)
     begin
-        ReadHeaderValues(Documents, VendorShipmentNo, VendorInvoiceNo, ExpectedReceiptDate, PurchaseOrderNumbers);
+        ReadHeaderValues(HeaderDocuments);
         ValidatePurchaseOrders(WarehouseReceiptNo, PurchaseOrderNumbers);
+    end;
+
+    /// <summary>
+    /// Asks for confirmation, retrieves the source documents of the header purchase orders, resets the quantities to receive,
+    /// and sets the header values. Runs while the line batches are still extracted.
+    /// </summary>
+    /// <param name="WarehouseReceiptNo">Target warehouse receipt.</param>
+    /// <returns>False when the user rejects processing; nothing is written then.</returns>
+    procedure ApplyHeader(WarehouseReceiptNo: Code[20]): Boolean
+    var
+        NoLineQuantities: Dictionary of [Integer, Decimal];
+    begin
         if not ConfirmManagement.GetResponse(StrSubstNo(ApplyExtractionQst, WarehouseReceiptNo), false) then
-            exit;
+            exit(false);
 
         GetSourceDocuments(WarehouseReceiptNo, PurchaseOrderNumbers);
-        BuildLineQuantities(WarehouseReceiptNo, Documents, PurchaseOrderNumbers, LineQuantities);
+        // The header phase is committed before the lines are known; nothing may be received until they are applied.
+        SetQuantitiesToReceive(WarehouseReceiptNo, NoLineQuantities);
+        // Written after source-document retrieval because retrieval from advices may overwrite the vendor shipment number.
+        SetHeaderValues(WarehouseReceiptNo);
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Retrieves source documents of purchase orders found only in the lines, matches every extracted line, checks the printed
+    /// total and the over-receipt maximum, and sets the quantities to receive. Nothing is written before every line is matched.
+    /// </summary>
+    /// <param name="WarehouseReceiptNo">Target warehouse receipt.</param>
+    /// <param name="Lines">Extracted line objects of all line batches.</param>
+    procedure ApplyLines(WarehouseReceiptNo: Code[20]; Lines: JsonArray)
+    var
+        LineQuantities: Dictionary of [Integer, Decimal];
+    begin
+        if AddLinePurchaseOrders(WarehouseReceiptNo, Lines) then
+            SetHeaderValues(WarehouseReceiptNo);
+        if PurchaseOrderNumbers.Count() = 0 then
+            Error(PurchaseOrderNoMissingErr);
+
+        BuildLineQuantities(WarehouseReceiptNo, Lines, LineQuantities);
         LimitOverReceiptQuantities(WarehouseReceiptNo, LineQuantities);
         SetQuantitiesToReceive(WarehouseReceiptNo, LineQuantities);
-        // Written last because source-document retrieval from advices may overwrite the vendor shipment number.
-        SetHeaderValues(WarehouseReceiptNo, VendorShipmentNo, VendorInvoiceNo, ExpectedReceiptDate);
     end;
 
     #region Header
-    local procedure ReadHeaderValues(Documents: JsonArray; var VendorShipmentNo: Text; var VendorInvoiceNo: Text; var ExpectedReceiptDate: Date; var PurchaseOrderNumbers: List of [Code[20]])
+    local procedure ReadHeaderValues(Documents: JsonArray)
     var
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         DocumentToken: JsonToken;
         PurchaseOrderNumbersToken: JsonToken;
         PurchaseOrderNumberToken: JsonToken;
+        PrintedTotalToken: JsonToken;
         PurchaseOrderNo: Code[20];
         ExpectedReceiptDateText: Text;
+        DocumentNo: Text;
+        DocumentCount: Integer;
+        PrintedTotalCount: Integer;
     begin
         foreach DocumentToken in Documents do begin
             MergeValue(VendorShipmentNo, GetText(DocumentToken.AsObject(), 'vendorShipmentNumber'), VendorShipmentNumberFieldLbl);
             MergeValue(VendorInvoiceNo, GetText(DocumentToken.AsObject(), 'vendorInvoiceNumber'), VendorInvoiceNumberFieldLbl);
             MergeValue(ExpectedReceiptDateText, GetText(DocumentToken.AsObject(), 'expectedReceiptDate'), ExpectedReceiptDateFieldLbl);
 
-            DocumentToken.AsObject().Get('purchaseOrderNumbers', PurchaseOrderNumbersToken);
-            foreach PurchaseOrderNumberToken in PurchaseOrderNumbersToken.AsArray() do begin
-                PurchaseOrderNo := CopyStr(CheckLength(PurchaseOrderNumberToken.AsValue().AsText(), PurchaseOrderFieldLbl, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
-                if (PurchaseOrderNo <> '') and not PurchaseOrderNumbers.Contains(PurchaseOrderNo) then
-                    PurchaseOrderNumbers.Add(PurchaseOrderNo);
-            end;
-        end;
+            if DocumentToken.AsObject().Get('purchaseOrderNumbers', PurchaseOrderNumbersToken) then
+                foreach PurchaseOrderNumberToken in PurchaseOrderNumbersToken.AsArray() do
+                    if not PurchaseOrderNumberToken.AsValue().IsNull() then begin
+                        PurchaseOrderNo := CopyStr(CheckLength(PurchaseOrderNumberToken.AsValue().AsText(), PurchaseOrderFieldLbl, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
+                        if (PurchaseOrderNo <> '') and not PurchaseOrderNumbers.Contains(PurchaseOrderNo) then
+                            PurchaseOrderNumbers.Add(PurchaseOrderNo);
+                    end;
 
-        if PurchaseOrderNumbers.Count() = 0 then
-            Error(PurchaseOrderNoMissingErr);
+            // Each header request returns every document of its attachment once.
+            DocumentCount += 1;
+            if DocumentToken.AsObject().Get('printedTotalQuantity', PrintedTotalToken) then
+                if not PrintedTotalToken.AsValue().IsNull() then begin
+                    PrintedTotalCount += 1;
+                    PrintedTotal += PrintedTotalToken.AsValue().AsDecimal();
+                    DocumentNo := GetText(DocumentToken.AsObject(), 'documentNumber');
+                    if DocumentNo <> '' then
+                        if PrintedTotalDocumentNos = '' then
+                            PrintedTotalDocumentNos := DocumentNo
+                        else
+                            PrintedTotalDocumentNos += ', ' + DocumentNo;
+                end;
+        end;
+        // Lines are not assigned to documents, so the check needs a printed total for every document.
+        PrintedTotalAvailable := (DocumentCount > 0) and (PrintedTotalCount = DocumentCount);
+
         CheckLength(VendorShipmentNo, VendorShipmentNumberFieldLbl, MaxStrLen(WarehouseReceiptHeader."Vendor Shipment No."));
         CheckLength(VendorInvoiceNo, VendorInvoiceNumberFieldLbl, MaxStrLen(WarehouseReceiptHeader."BET FN Vendor Invoice No"));
         if (ExpectedReceiptDateText <> '') and not Evaluate(ExpectedReceiptDate, ExpectedReceiptDateText, 9) then
             Error(InvalidExpectedReceiptDateErr, ExpectedReceiptDateText);
     end;
 
-    local procedure ValidatePurchaseOrders(WarehouseReceiptNo: Code[20]; PurchaseOrderNumbers: List of [Code[20]])
+    local procedure ValidatePurchaseOrders(WarehouseReceiptNo: Code[20]; OrderNumbers: List of [Code[20]])
     var
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseRequest: Record "Warehouse Request";
@@ -107,13 +178,13 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         PurchaseOrderNoToValidate: Code[20];
     begin
         WarehouseReceiptHeader.Get(WarehouseReceiptNo);
-        foreach PurchaseOrderNo in PurchaseOrderNumbers do begin
+        foreach PurchaseOrderNo in OrderNumbers do begin
             PurchaseOrderNoToValidate := PurchaseOrderNo;
             WarehouseReceiptFunctions.ValidatePurchOrderNo(WarehouseReceiptHeader, WarehouseRequest, PurchaseOrderNoToValidate);
         end;
     end;
 
-    local procedure GetSourceDocuments(WarehouseReceiptNo: Code[20]; PurchaseOrderNumbers: List of [Code[20]])
+    local procedure GetSourceDocuments(WarehouseReceiptNo: Code[20]; OrderNumbers: List of [Code[20]])
     var
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptFunctions: Codeunit "BET FN Warehouse Receipt Funcs";
@@ -121,13 +192,13 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         PurchaseOrderNoToGet: Code[20];
     begin
         WarehouseReceiptHeader.Get(WarehouseReceiptNo);
-        foreach PurchaseOrderNo in PurchaseOrderNumbers do begin
+        foreach PurchaseOrderNo in OrderNumbers do begin
             PurchaseOrderNoToGet := PurchaseOrderNo;
             WarehouseReceiptFunctions.GetSourceDocument_FN(WarehouseReceiptHeader, PurchaseOrderNoToGet);
         end;
     end;
 
-    local procedure SetHeaderValues(WarehouseReceiptNo: Code[20]; VendorShipmentNo: Text; VendorInvoiceNo: Text; ExpectedReceiptDate: Date)
+    local procedure SetHeaderValues(WarehouseReceiptNo: Code[20])
     var
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
     begin
@@ -146,76 +217,43 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
     #endregion Header
 
     #region Lines
-    // Pages of one document are extracted separately, so line sums and printed totals are grouped by document number.
-    local procedure BuildLineQuantities(WarehouseReceiptNo: Code[20]; Documents: JsonArray; PurchaseOrderNumbers: List of [Code[20]]; var LineQuantities: Dictionary of [Integer, Decimal])
+    // Purchase orders printed only in the lines are retrieved now; the header request is not required to find all of them.
+    local procedure AddLinePurchaseOrders(WarehouseReceiptNo: Code[20]; Lines: JsonArray): Boolean
     var
-        DocumentToken: JsonToken;
-        LinesToken: JsonToken;
         LineToken: JsonToken;
-        PrintedTotalToken: JsonToken;
-        LineTotals: Dictionary of [Text, Decimal];
-        PrintedTotals: Dictionary of [Text, Decimal];
-        DocumentNo: Text;
-        SingleDocumentNo: Text;
+        NewPurchaseOrderNumbers: List of [Code[20]];
+        PurchaseOrderNo: Code[20];
+    begin
+        foreach LineToken in Lines do begin
+            PurchaseOrderNo := CopyStr(CheckLength(GetText(LineToken.AsObject(), 'purchaseOrderNumber'), PurchaseOrderFieldLbl, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
+            if (PurchaseOrderNo <> '') and not PurchaseOrderNumbers.Contains(PurchaseOrderNo) and not NewPurchaseOrderNumbers.Contains(PurchaseOrderNo) then
+                NewPurchaseOrderNumbers.Add(PurchaseOrderNo);
+        end;
+        if NewPurchaseOrderNumbers.Count() = 0 then
+            exit(false);
+
+        ValidatePurchaseOrders(WarehouseReceiptNo, NewPurchaseOrderNumbers);
+        GetSourceDocuments(WarehouseReceiptNo, NewPurchaseOrderNumbers);
+        PurchaseOrderNumbers.AddRange(NewPurchaseOrderNumbers);
+        exit(true);
+    end;
+
+    // Lines are not assigned to documents; the printed totals of all documents are compared with the sum of all lines.
+    local procedure BuildLineQuantities(WarehouseReceiptNo: Code[20]; Lines: JsonArray; var LineQuantities: Dictionary of [Integer, Decimal])
+    var
+        LineToken: JsonToken;
         DefaultPurchaseOrderNo: Code[20];
         LineTotal: Decimal;
-        AllLinesTotal: Decimal;
-        PrintedTotal: Decimal;
     begin
         // Delivery notes for a single order often print the order number only in the header, not per line.
         if PurchaseOrderNumbers.Count() = 1 then
             DefaultPurchaseOrderNo := PurchaseOrderNumbers.Get(1);
-        // Continuation pages often lack the labelled delivery-note number.
-        SingleDocumentNo := GetSingleDocumentNo(Documents);
 
-        foreach DocumentToken in Documents do begin
-            DocumentNo := GetText(DocumentToken.AsObject(), 'documentNumber');
-            if DocumentNo = '' then
-                DocumentNo := SingleDocumentNo;
-            if not LineTotals.Get(DocumentNo, LineTotal) then
-                LineTotal := 0;
-            DocumentToken.AsObject().Get('lines', LinesToken);
-            foreach LineToken in LinesToken.AsArray() do
-                LineTotal += AddLineQuantity(WarehouseReceiptNo, LineToken.AsObject(), DefaultPurchaseOrderNo, LineQuantities);
-            LineTotals.Set(DocumentNo, LineTotal);
+        foreach LineToken in Lines do
+            LineTotal += AddLineQuantity(WarehouseReceiptNo, LineToken.AsObject(), DefaultPurchaseOrderNo, LineQuantities);
 
-            DocumentToken.AsObject().Get('printedTotalQuantity', PrintedTotalToken);
-            if not PrintedTotalToken.AsValue().IsNull() then begin
-                if PrintedTotals.Get(DocumentNo, PrintedTotal) then
-                    if PrintedTotal <> PrintedTotalToken.AsValue().AsDecimal() then
-                        Error(ConflictingValuesErr, PrintedTotalFieldLbl, PrintedTotal, PrintedTotalToken.AsValue().AsDecimal());
-                PrintedTotals.Set(DocumentNo, PrintedTotalToken.AsValue().AsDecimal());
-            end;
-        end;
-
-        // The model's per-page document numbers are unreliable; a single printed total covers every extracted line.
-        if PrintedTotals.Count() = 1 then begin
-            foreach LineTotal in LineTotals.Values() do
-                AllLinesTotal += LineTotal;
-            DocumentNo := PrintedTotals.Keys().Get(1);
-            CheckPrintedTotalQuantity(DocumentNo, PrintedTotals.Get(DocumentNo), AllLinesTotal);
-            exit;
-        end;
-
-        foreach DocumentNo in PrintedTotals.Keys() do
-            CheckPrintedTotalQuantity(DocumentNo, PrintedTotals.Get(DocumentNo), LineTotals.Get(DocumentNo));
-    end;
-
-    local procedure GetSingleDocumentNo(Documents: JsonArray): Text
-    var
-        DocumentToken: JsonToken;
-        DocumentNo: Text;
-        SingleDocumentNo: Text;
-    begin
-        foreach DocumentToken in Documents do begin
-            DocumentNo := GetText(DocumentToken.AsObject(), 'documentNumber');
-            if DocumentNo <> '' then begin
-                if (SingleDocumentNo <> '') and (SingleDocumentNo <> DocumentNo) then
-                    exit('');
-                SingleDocumentNo := DocumentNo;
-            end;
-        end;
-        exit(SingleDocumentNo);
+        if PrintedTotalAvailable then
+            CheckPrintedTotalQuantity(PrintedTotalDocumentNos, PrintedTotal, LineTotal);
     end;
 
     local procedure AddLineQuantity(WarehouseReceiptNo: Code[20]; LineObject: JsonObject; DefaultPurchaseOrderNo: Code[20]; var LineQuantities: Dictionary of [Integer, Decimal]): Decimal
@@ -237,10 +275,10 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         if SourcePosition = '' then
             SourcePosition := '?';
 
-        if (GetText(LineObject, 'purchaseOrderNumber') = '') and (DefaultPurchaseOrderNo <> '') then
-            PurchaseOrderNo := DefaultPurchaseOrderNo
-        else
-            PurchaseOrderNo := CopyStr(GetRequiredLineValue(LineObject, 'purchaseOrderNumber', PurchaseOrderFieldLbl, SourcePosition, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
+        // Without a printed order number, a line is matched across all purchase orders of the receipt.
+        PurchaseOrderNo := CopyStr(CheckLength(GetText(LineObject, 'purchaseOrderNumber'), PurchaseOrderFieldLbl, MaxStrLen(PurchaseOrderNo)), 1, MaxStrLen(PurchaseOrderNo));
+        if PurchaseOrderNo = '' then
+            PurchaseOrderNo := DefaultPurchaseOrderNo;
         ItemNo := CopyStr(GetRequiredLineValue(LineObject, 'itemNumber', ItemNumberFieldLbl, SourcePosition, MaxStrLen(ItemNo)), 1, MaxStrLen(ItemNo));
         ColourCode := CopyStr(GetRequiredLineValue(LineObject, 'colorCode', ColourCodeFieldLbl, SourcePosition, MaxStrLen(ColourCode)), 1, MaxStrLen(ColourCode));
         Size := CopyStr(GetRequiredLineValue(LineObject, 'size', SizeFieldLbl, SourcePosition, MaxStrLen(Size)), 1, MaxStrLen(Size));
@@ -253,6 +291,11 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             Error(NegativeLineQuantityErr, SourcePosition);
 
         MatchCount := FindWarehouseReceiptLine(WarehouseReceiptLine, WarehouseReceiptNo, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
+        // The model sometimes returns code and name of a colour cell such as "009 Rot"; the code is the first segment.
+        if (MatchCount = 0) and (StrPos(ColourCode, ' ') > 1) then begin
+            ColourCode := CopyStr(CopyStr(ColourCode, 1, StrPos(ColourCode, ' ') - 1), 1, MaxStrLen(ColourCode));
+            MatchCount := FindWarehouseReceiptLine(WarehouseReceiptLine, WarehouseReceiptNo, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
+        end;
         if MatchCount = 0 then
             Error(NoMatchingReceiptLineErr, SourcePosition, PurchaseOrderNo, ItemNo, ColourCode, SizeRun, Size, GTIN);
         if MatchCount > 1 then
@@ -270,7 +313,8 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         MatchCount: Integer;
     begin
         WarehouseReceiptLine.SetRange("No.", WarehouseReceiptNo);
-        WarehouseReceiptLine.SetRange("Source No.", PurchaseOrderNo);
+        if PurchaseOrderNo <> '' then
+            WarehouseReceiptLine.SetRange("Source No.", PurchaseOrderNo);
         if GTIN <> '' then begin
             WarehouseReceiptLine.SetRange("BET FN GTIN Code", GTIN);
             if WarehouseReceiptLine.Count() = 1 then begin
@@ -292,13 +336,15 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         exit(MatchCount);
     end;
 
-    local procedure CheckPrintedTotalQuantity(DocumentNo: Text; PrintedTotal: Decimal; LineTotal: Decimal)
+    local procedure CheckPrintedTotalQuantity(DocumentNos: Text; TotalQuantity: Decimal; LineTotal: Decimal)
     begin
-        if PrintedTotal = LineTotal then
+        if TotalQuantity = LineTotal then
             exit;
+        if DocumentNos = '' then
+            DocumentNos := '?';
 
-        if not ConfirmManagement.GetResponse(StrSubstNo(PrintedTotalQuantityMismatchQst, DocumentNo, PrintedTotal, LineTotal), false) then
-            Error(PrintedTotalQuantityMismatchErr, DocumentNo, PrintedTotal, LineTotal);
+        if not ConfirmManagement.GetResponse(StrSubstNo(PrintedTotalQuantityMismatchQst, DocumentNos, TotalQuantity, LineTotal), false) then
+            Error(PrintedTotalQuantityMismatchErr, DocumentNos, TotalQuantity, LineTotal);
     end;
 
     local procedure LimitOverReceiptQuantities(WarehouseReceiptNo: Code[20]; var LineQuantities: Dictionary of [Integer, Decimal])
@@ -314,7 +360,10 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             Quantity := LineQuantities.Get(LineNo);
             WarehouseReceiptLine.Get(WarehouseReceiptNo, LineNo);
             if Quantity > WarehouseReceiptLine."Qty. Outstanding" then
-                if GetMaxOverReceiptQuantity(WarehouseReceiptLine, MaxQuantity) then
+                if GetMaxOverReceiptQuantity(WarehouseReceiptLine, MaxQuantity) then begin
+                    // Whole delivered quantities (pieces, pairs) are limited to whole quantities, e.g. 5 instead of 5.5.
+                    if Quantity = Round(Quantity, 1) then
+                        MaxQuantity := Round(MaxQuantity, 1, '<');
                     if Quantity > MaxQuantity then begin
                         OverReceiptLines.AppendLine(
                             StrSubstNo(
@@ -327,6 +376,7 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
                                 MaxQuantity));
                         LimitedQuantities.Add(LineNo, MaxQuantity);
                     end;
+                end;
         end;
 
         if LimitedQuantities.Count() = 0 then
