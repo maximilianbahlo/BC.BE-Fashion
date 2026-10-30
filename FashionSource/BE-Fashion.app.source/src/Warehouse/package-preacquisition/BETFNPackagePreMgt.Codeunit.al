@@ -695,6 +695,33 @@
         BETFNWhseRcptPLabel.Run();
     end;
 
+    #region Table Helper
+
+    procedure HandleLookupPurchaseOrderNo(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        IsHandled: Boolean;
+    begin
+        OnBeforeHandleLookupPurchaseOrderNo(BETFNPackagePreacquHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        PurchaseHeader.Reset();
+        PurchaseHeader.FilterGroup(2);
+        PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Order);
+        if BETFNPackagePreacquHeader."Vendor No." <> '' then
+            PurchaseHeader.SetRange("Buy-from Vendor No.", BETFNPackagePreacquHeader."Vendor No.");
+
+        PurchaseHeader.FilterGroup(0);
+
+        if Page.RunModal(Page::"Purchase Order List", PurchaseHeader) = Action::LookupOK then
+            BETFNPackagePreacquHeader.Validate("Purchase Order No.", PurchaseHeader."No.");
+
+
+    end;
+
+    #endregion Table Helper
+
     [IntegrationEvent(false, false)]
     local procedure OnAssignPurchaseOrdersChecks(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     begin
@@ -807,6 +834,11 @@
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintWhseRcptPackageLabel(var BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleLookupPurchaseOrderNo(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"; var IsHandled: Boolean)
     begin
     end;
 }

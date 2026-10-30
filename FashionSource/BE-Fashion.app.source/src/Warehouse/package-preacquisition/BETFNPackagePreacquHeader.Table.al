@@ -206,6 +206,11 @@
             begin
                 BETFNPackagePreMgt.ValidatePurchaseOrderNo(Rec, xRec);
             end;
+
+            trigger OnLookup()
+            begin
+                BETFNPackagePreMgt.HandleLookupPurchaseOrderNo(Rec);
+            end;
         }
 
         field(20; "Unit of Measure Code"; Code[10])
