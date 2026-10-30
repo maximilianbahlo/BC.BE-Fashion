@@ -30,7 +30,7 @@ Extracts the header data of one attachment and never returns item lines.
 
 ## Line batch prompt
 
-Extracts the items of a slice of the attachment. A table segment contains `pageNumber`, `columns` (column header texts), and `rows` with a numeric `id` and the cell texts (`cells`) in column order. A page segment contains `pageNumber`, the page text lines (`content`), and the page tables.
+Extracts the items of a slice of the attachment. A table segment contains `pageNumber`, `columns` (column header texts), and `rows` with a numeric `id` and the cell texts (`cells`) in column order. A page segment contains `pageNumber`, the page text lines (`content`), and the page tables. A table segment with empty column headers continues the item table with a different column split (for example after a section heading); the model infers the cell meaning from the values. The optional `precedingHeadings` lists the last section headings printed before the first row of the slice, oldest first; they apply to the rows of the slice until a new heading appears in the slice.
 
 1. Return every item as a positional array `[rowId, purchaseOrderNumber, itemNumber, sizeRun, size, colorCode, gtin, quantity]`. `rowId` is the id of the source table row and `null` for page segments; `quantity` is a number; all other values are strings or `null`. Positional arrays keep the output short, which dominates the response time.
 2. Every row id of every table segment must appear either as `rowId` of at least one item or in `skippedRowIds` (repeated column headers, subtotals, carry-forward rows, totals, blank rows, section headings, identifier continuation rows). Business Central retries a batch up to three times when rows are missing.
@@ -40,7 +40,7 @@ Extracts the items of a slice of the attachment. A table segment contains `pageN
 6. An identifier can wrap onto the next row (e.g. item number `FN500000` followed by a row that only contains `2`). Join the fragments without spaces (`FN5000002`) and put the continuation row into `skippedRowIds`.
 7. A column headed `GG`, `Größengang`, `Größenleiste`, or `Size run` is the size run; return its row value as `sizeRun` whenever the cell is filled. When table recognition merges the size-run and size columns into one cell such as `DG 40` (header `GG Size`), split it into `sizeRun` `DG` and `size` `40`.
 8. When the colour cell contains a code followed by a name, such as `009 Rot` or `106 Black Stoned`, return only the code (`009`, `106`). When no separate colour column exists but the description contains a clearly delimited colour segment such as `Sapporo skirt / 001 White`, return `colorCode` `001`. Never derive a colour code from a colour name alone.
-9. Set `purchaseOrderNumber` only when it is printed in the same row or in a section heading of the slice that applies to the row; otherwise return `null`. Business Central then uses the only known purchase order or matches the line across all purchase orders of the receipt.
+9. Set `purchaseOrderNumber` only when it is printed in the same row, in a section heading of the slice that applies to the row, or in the latest purchase order heading of `precedingHeadings` (section headings printed before the first row of the slice, supplied by Business Central) that is not replaced by a heading in the slice; otherwise return `null`. Business Central then uses the only known purchase order or matches the line across all purchase orders of the receipt.
 
 ## Deterministic validation after extraction
 

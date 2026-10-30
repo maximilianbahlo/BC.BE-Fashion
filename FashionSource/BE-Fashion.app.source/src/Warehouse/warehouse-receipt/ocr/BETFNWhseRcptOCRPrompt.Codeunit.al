@@ -83,6 +83,8 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
     begin
         Prompt.AppendLine('Extract the item lines of a slice of a warehouse receipt attachment for Business Central. Header values are extracted in a separate request.');
         Prompt.AppendLine('The layout JSON contains segments. A table segment has the pageNumber, the column headers (columns), and rows, each with a numeric id and its cell texts (cells) in column order. A page segment has the pageNumber, the text lines of a page without a large item table (content), and the tables of that page.');
+        Prompt.AppendLine('A table segment with empty column headers continues the item table with a different column split, for example after a section heading; infer the meaning of each cell from its values and the other segments.');
+        Prompt.AppendLine('precedingHeadings, when present, lists the last section headings printed before the first row of this slice, oldest first. They apply to the rows of this slice until a new heading appears in the slice.');
         Prompt.AppendLine('Return every item as one JSON array with exactly these 8 values in this order: [rowId, purchaseOrderNumber, itemNumber, sizeRun, size, colorCode, gtin, quantity]. rowId is the id of the source row of a table segment and null for page segments. quantity is a number; all other values are strings or null.');
         Prompt.AppendLine('Every row id of every table segment must appear either as rowId of at least one returned item or in skippedRowIds. Put rows without an item into skippedRowIds, for example repeated column headers, subtotals, carry-forward rows (Übertrag), totals, blank rows, section headings, and rows that only continue an identifier of the previous row.');
         Prompt.AppendLine('A row can contain several items, for example a size matrix with one quantity column per size. Return one item per size with a filled quantity cell, all with the same rowId, and take the size from the column header.');
@@ -96,7 +98,7 @@ codeunit 5581068 "BET FN Whse. Rcpt. OCR Prompt"
         Prompt.AppendLine('Table recognition can merge the size-run and size columns into one cell, for example a header "GG Size" with the value "DG 40". Split such a value: sizeRun "DG", size "40".');
         Prompt.AppendLine('When the colour cell contains a code followed by a name, such as "009 Rot" or "106 Black Stoned", return only the code ("009", "106") as colorCode.');
         Prompt.AppendLine('When no separate colour column exists but the description contains a clearly delimited colour segment such as "Sapporo skirt / 001 White", the printed code is explicitly visible: return colorCode "001". Do not derive a colour code from a colour name alone.');
-        Prompt.AppendLine('Set purchaseOrderNumber only when it is printed in the same row or in a section heading of this slice that applies to the row; otherwise return null.');
+        Prompt.AppendLine('Set purchaseOrderNumber only when it is printed in the same row, in a section heading of this slice that applies to the row, or in the latest purchase order heading of precedingHeadings that is not replaced by a heading in this slice; otherwise return null.');
         Prompt.AppendLine('Add short warnings for ambiguous, contradictory, unreadable, or incomplete data.');
         Prompt.AppendLine('Return only a JSON object conforming to this schema:');
         BuildLineBatchSchema().WriteTo(SchemaText);

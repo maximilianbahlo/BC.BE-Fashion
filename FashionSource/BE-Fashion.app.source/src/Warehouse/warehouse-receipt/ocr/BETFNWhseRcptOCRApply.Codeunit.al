@@ -130,6 +130,7 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         PurchaseOrderNo: Code[20];
         ExpectedReceiptDateText: Text;
         DocumentNo: Text;
+        DocumentNumbers: List of [Text];
         DocumentCount: Integer;
         PrintedTotalCount: Integer;
     begin
@@ -137,6 +138,9 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
             MergeValue(VendorShipmentNo, GetText(DocumentToken.AsObject(), 'vendorShipmentNumber'), VendorShipmentNumberFieldLbl);
             MergeValue(VendorInvoiceNo, GetText(DocumentToken.AsObject(), 'vendorInvoiceNumber'), VendorInvoiceNumberFieldLbl);
             MergeValue(ExpectedReceiptDateText, GetText(DocumentToken.AsObject(), 'expectedReceiptDate'), ExpectedReceiptDateFieldLbl);
+            DocumentNo := GetText(DocumentToken.AsObject(), 'documentNumber');
+            if (DocumentNo <> '') and not DocumentNumbers.Contains(DocumentNo) then
+                DocumentNumbers.Add(DocumentNo);
 
             if DocumentToken.AsObject().Get('purchaseOrderNumbers', PurchaseOrderNumbersToken) then
                 foreach PurchaseOrderNumberToken in PurchaseOrderNumbersToken.AsArray() do
@@ -162,6 +166,10 @@ codeunit 5581069 "BET FN Whse. Rcpt. OCR Apply"
         end;
         // Lines are not assigned to documents, so the check needs a printed total for every document.
         PrintedTotalAvailable := (DocumentCount > 0) and (PrintedTotalCount = DocumentCount);
+        // The vendor's delivery-note number is the vendor shipment number when no separate one is printed; with several
+        // delivery notes there is no single number for the receipt header.
+        if (VendorShipmentNo = '') and (DocumentNumbers.Count() = 1) then
+            VendorShipmentNo := DocumentNumbers.Get(1);
 
         CheckLength(VendorShipmentNo, VendorShipmentNumberFieldLbl, MaxStrLen(WarehouseReceiptHeader."Vendor Shipment No."));
         CheckLength(VendorInvoiceNo, VendorInvoiceNumberFieldLbl, MaxStrLen(WarehouseReceiptHeader."BET FN Vendor Invoice No"));

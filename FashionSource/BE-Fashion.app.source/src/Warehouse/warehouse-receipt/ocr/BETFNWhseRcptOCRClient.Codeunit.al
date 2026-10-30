@@ -48,7 +48,7 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         PageLinePositionLbl: Label '%1, page %2, line %3', Comment = '%1 = attachment file name, %2 = page number, %3 = line number';
         IncompleteRowsLineLbl: Label '%1: %2', Locked = true;
         SelectedMarkTok: Label ':selected:', Locked = true;
-        BuildTok: Label '2026-10-29.2 split-size-run', Locked = true;
+        BuildTok: Label '2026-10-30.2 shipment-from-document-no', Locked = true;
         UnselectedMarkTok: Label ':unselected:', Locked = true;
 
     // Runs WaitForLines on this instance, so the OCR session can catch an error and still download the diagnostics.
@@ -557,13 +557,15 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         ColumnsText: Text;
         UseColumnHeaders: Boolean;
         ItemTable: Boolean;
+        PreviousIsItemTable: Boolean;
     begin
         foreach TableToken in Tables do
             TableInfos.Add(PrepareTable(TableToken.AsObject(), PreviousColumns));
 
         // Item tables have detected column headers (Nr., Beschreibung, Menge, ...); label/value forms such as the repeated
         // "Bestellnr./Kred.-Nr." block do not, and their label column ("Bestellnr.:") excludes them in any case. A table without
-        // headers continues the previous item table when it inherited its columns, even with only one row on the last page.
+        // headers continues the previous item table when it inherited its columns, even with only one row on the last page, or
+        // when it directly follows an item table: a section heading inside the table often splits it with another column count.
         // Only without any detected headers the row count decides.
         foreach TableToken in TableInfos do
             if HasColumnHeaders(TableToken.AsObject()) and not GetBoolean(TableToken.AsObject(), 'isForm') then
@@ -574,11 +576,15 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
                 ItemTable := false
             else
                 if UseColumnHeaders then
-                    ItemTable := HasColumnHeaders(TableToken.AsObject()) or ((ItemTableColumnsText <> '') and (ColumnsText = ItemTableColumnsText))
+                    ItemTable :=
+                        HasColumnHeaders(TableToken.AsObject()) or
+                        PreviousIsItemTable or
+                        ((ItemTableColumnsText <> '') and (ColumnsText = ItemTableColumnsText))
                 else
                     ItemTable := GetArray(TableToken.AsObject(), 'rows').Count() >= MinItemTableRows();
             if ItemTable then
                 ItemTableColumnsText := ColumnsText;
+            PreviousIsItemTable := ItemTable;
             TableToken.AsObject().Add('isItemTable', ItemTable);
         end;
         exit(TableInfos);
@@ -871,45 +877,61 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         exit(false);
     end;
 
-    // TailRowCount 0 returns all rows; otherwise only the last rows together with the total row count.
+    // TailRowCount 0 returns all rows; otherwise only the last rows together with the total row count and all section
+    // heading rows, so the header request still sees purchase order headings inside large item tables.
     local procedure CompactTable(TableInfo: JsonObject; TailRowCount: Integer): JsonObject
     var
         CompactTableObject: JsonObject;
         Rows: JsonArray;
         CompactRows: JsonArray;
+        HeadingRows: JsonArray;
         RowToken: JsonToken;
         CellsToken: JsonToken;
+        HeadingText: Text;
         FirstRowNo: Integer;
         RowNo: Integer;
     begin
         Rows := GetArray(TableInfo, 'rows');
         if (TailRowCount > 0) and (Rows.Count() > TailRowCount) then
             FirstRowNo := Rows.Count() - TailRowCount;
-        for RowNo := FirstRowNo to Rows.Count() - 1 do begin
+        for RowNo := 0 to Rows.Count() - 1 do begin
             Rows.Get(RowNo, RowToken);
             RowToken.AsObject().Get('cells', CellsToken);
-            CompactRows.Add(CellsToken);
+            if RowNo >= FirstRowNo then
+                CompactRows.Add(CellsToken)
+            else begin
+                HeadingText := GetHeadingText(CellsToken.AsArray());
+                if HeadingText <> '' then
+                    HeadingRows.Add(HeadingText);
+            end;
         end;
 
         CompactTableObject.Add('pageNumber', GetInteger(TableInfo, 'pageNumber'));
         CompactTableObject.Add('columns', GetArray(TableInfo, 'columns'));
-        if TailRowCount > 0 then
+        if TailRowCount > 0 then begin
             CompactTableObject.Add('rowCount', Rows.Count());
+            if HeadingRows.Count() > 0 then
+                CompactTableObject.Add('headingRows', HeadingRows);
+        end;
         CompactTableObject.Add('rows', CompactRows);
         exit(CompactTableObject);
     end;
 
     // The rows of all item tables are numbered consecutively and split into batches of BatchSize rows; a batch can span
     // several tables and pages. Other tables (header forms) stay in the header evidence. The model must return every
-    // row as item or skipped row.
+    // row as item or skipped row. Each batch receives the last section headings printed before its first row, because a
+    // heading such as "Bestellung 106047" applies to all following rows, also those of later batches.
     local procedure AddTableRowBatches(AttachmentNo: Integer; FileName: Text; TableInfos: JsonArray; BatchSize: Integer)
     var
         Segments: JsonArray;
         SegmentRows: JsonArray;
         Columns: JsonArray;
+        PrecedingHeadings: JsonArray;
+        BatchHeadings: JsonArray;
         TableToken: JsonToken;
         RowToken: JsonToken;
         CellsToken: JsonToken;
+        HeadingText: Text;
         PageNumber: Integer;
         SegmentPageNumber: Integer;
         FirstRowId: Integer;
@@ -925,7 +947,7 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
                     PageNumber := GetInteger(RowToken.AsObject(), 'pageNumber');
                     if RowsInBatch = BatchSize then begin
                         AddSegment(Segments, SegmentPageNumber, Columns, SegmentRows);
-                        AddRowBatch(AttachmentNo, FileName, Segments, FirstRowId);
+                        AddRowBatch(AttachmentNo, FileName, Segments, BatchHeadings, FirstRowId);
                         RowsInBatch := 0;
                     end;
                     // Each segment covers one page, so a table continuing on the next page starts a new segment.
@@ -934,16 +956,47 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
                         SegmentPageNumber := PageNumber;
                     end;
                     LastRowId += 1;
-                    if RowsInBatch = 0 then
+                    if RowsInBatch = 0 then begin
                         FirstRowId := LastRowId;
+                        BatchHeadings := PrecedingHeadings.Clone().AsArray();
+                    end;
                     RowsInBatch += 1;
                     RowPositions.Add(LastRowId, StrSubstNo(RowPositionLbl, FileName, PageNumber, GetInteger(RowToken.AsObject(), 'rowIndex') + 1));
                     RowToken.AsObject().Get('cells', CellsToken);
                     SegmentRows.Add(BuildDataRow('id', LastRowId, 0, CellsToken));
+                    HeadingText := GetHeadingText(CellsToken.AsArray());
+                    if HeadingText <> '' then begin
+                        PrecedingHeadings.Add(HeadingText);
+                        if PrecedingHeadings.Count() > MaxPrecedingHeadings() then
+                            PrecedingHeadings.RemoveAt(0);
+                    end;
                 end;
                 AddSegment(Segments, SegmentPageNumber, Columns, SegmentRows);
             end;
-        AddRowBatch(AttachmentNo, FileName, Segments, FirstRowId);
+        AddRowBatch(AttachmentNo, FileName, Segments, BatchHeadings, FirstRowId);
+    end;
+
+    // A section heading row has exactly one filled cell with text, for example "Purchase Order No.: 106048"; fragments of
+    // wrapped identifiers ("2") are too short.
+    local procedure GetHeadingText(Cells: JsonArray): Text
+    var
+        CellToken: JsonToken;
+        CellText: Text;
+        HeadingText: Text;
+        FilledCells: Integer;
+    begin
+        foreach CellToken in Cells do begin
+            CellText := CellToken.AsValue().AsText().Trim();
+            if CellText <> '' then begin
+                FilledCells += 1;
+                HeadingText := CellText;
+            end;
+        end;
+        if (FilledCells <> 1) or (StrLen(HeadingText) < MinHeadingLength()) then
+            exit('');
+        if DelChr(HeadingText, '=', '0123456789.,:;-/ ') = '' then
+            exit('');
+        exit(HeadingText);
     end;
 
     local procedure AddSegment(var Segments: JsonArray; PageNumber: Integer; Columns: JsonArray; var SegmentRows: JsonArray)
@@ -959,13 +1012,15 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
         Clear(SegmentRows);
     end;
 
-    local procedure AddRowBatch(AttachmentNo: Integer; FileName: Text; var Segments: JsonArray; FirstRowId: Integer)
+    local procedure AddRowBatch(AttachmentNo: Integer; FileName: Text; var Segments: JsonArray; PrecedingHeadings: JsonArray; FirstRowId: Integer)
     var
         Evidence: JsonObject;
         EvidenceText: Text;
     begin
         if Segments.Count() = 0 then
             exit;
+        if PrecedingHeadings.Count() > 0 then
+            Evidence.Add('precedingHeadings', PrecedingHeadings.Clone());
         Evidence.Add('segments', Segments.Clone());
         Evidence.WriteTo(EvidenceText);
         InsertRequest(AttachmentNo, FileName, false, 0, FirstRowId, LastRowId, OCRPrompt.BuildLineBatchRequest(FileName, EvidenceText));
@@ -1128,6 +1183,16 @@ codeunit 5581067 "BET FN Whse. Rcpt. OCR Client"
     local procedure ItemTableTailRows(): Integer
     begin
         exit(3);
+    end;
+
+    local procedure MaxPrecedingHeadings(): Integer
+    begin
+        exit(2);
+    end;
+
+    local procedure MinHeadingLength(): Integer
+    begin
+        exit(4);
     end;
 
     local procedure MaxQueuedSessions(): Integer
