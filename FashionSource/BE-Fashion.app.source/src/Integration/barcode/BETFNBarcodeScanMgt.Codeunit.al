@@ -20,6 +20,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     var
         OpenMatrix_G: Boolean;
+        MissingBarcodeScanSourceErr: Label 'The scan for barcode %1 was handled by an OnBeforeCheckBarcodeEx subscriber without returning a scan source. Update the subscriber to return BarcodeScanSource when setting IsHandled to true.', Comment = '%1 = Scanned barcode';
 
     procedure InsertEANFromBarcodeToSalesLine(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     var
@@ -38,7 +39,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         SalesHeader_PT.TestStatusOpen();
 
         IsHandled := false;
-        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        OnBeforeCheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L, IsHandled, BETFNBarcodeScanSource);
+        if IsHandled then
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+                Error(MissingBarcodeScanSourceErr, Barcode_P);
+        if not IsHandled then
+            OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
             BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
             if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
@@ -176,7 +182,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
 
         IsHandled := false;
-        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        OnBeforeCheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L, IsHandled, BETFNBarcodeScanSource);
+        if IsHandled then
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+                Error(MissingBarcodeScanSourceErr, Barcode_P);
+        if not IsHandled then
+            OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
             BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
 
@@ -290,7 +301,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         PurchHeader_PT.TestStatusOpen();
 
         IsHandled := false;
-        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        OnBeforeCheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L, IsHandled, BETFNBarcodeScanSource);
+        if IsHandled then
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+                Error(MissingBarcodeScanSourceErr, Barcode_P);
+        if not IsHandled then
+            OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
             BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
 
@@ -485,7 +501,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        OnBeforeCheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L, IsHandled, BETFNBarcodeScanSource);
+        if IsHandled then
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+                Error(MissingBarcodeScanSourceErr, Barcode_P);
+        if not IsHandled then
+            OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
             BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
 
@@ -596,7 +617,12 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         PhysInvtRecordingHeader_PT.TestField(Status, PhysInvtRecordingHeader_PT.Status::Open);
 
         IsHandled := false;
-        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        OnBeforeCheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L, IsHandled, BETFNBarcodeScanSource);
+        if IsHandled then
+            if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
+                Error(MissingBarcodeScanSourceErr, Barcode_P);
+        if not IsHandled then
+            OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
             BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_P, ItemNo_L, VariantCode_L);
             if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
@@ -828,6 +854,11 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckBarcode(var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckBarcodeEx(var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var IsHandled: Boolean; var BarcodeScanSource: Enum "BET FN Barcode Scan Source")
     begin
     end;
 
