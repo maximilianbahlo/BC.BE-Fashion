@@ -8,7 +8,7 @@ codeunit 5241257 "Fashion Warehouse Demo Setup"
 {
     SingleInstance = true;
     Access = Internal;
-    Permissions = tabledata "BET FN BE Warehouse Setup" = rimd,
+    Permissions = tabledata "BET FN BE Warehouse Setup" = rim,
         tabledata "BET FN Scan Check Source Table" = rim,
         tabledata "BET FN Shipping Unit" = r;
 
@@ -27,11 +27,11 @@ codeunit 5241257 "Fashion Warehouse Demo Setup"
         BETFNShippingUnit: Record "BET FN Shipping Unit";
         ShippingUnit: Codeunit "Create Shipping Unit";
     begin
-        if BETFNBEWarehouseSetup.Get() then
-            BETFNBEWarehouseSetup.Delete(false);
-
-        BETFNBEWarehouseSetup.Init();
-        BETFNBEWarehouseSetup.Insert(false);
+        // Don't recreate the record: journal fields set by other modules (e.g. "Whse. Cor. J. Template") must survive
+        if not BETFNBEWarehouseSetup.Get() then begin
+            BETFNBEWarehouseSetup.Init();
+            BETFNBEWarehouseSetup.Insert(false);
+        end;
 
         // Weight / Shipment
         BETFNBEWarehouseSetup.Validate("Play Conf. Sound", true);

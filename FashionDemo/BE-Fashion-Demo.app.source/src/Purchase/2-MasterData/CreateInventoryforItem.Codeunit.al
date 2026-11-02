@@ -261,6 +261,8 @@ codeunit 5594426 "Create Inventory for Item"
         ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::Purchase);
         ItemJournalLine.Validate("Document No.", LabelMgmt.GetFNDemoDataDocNoTok());
         ItemJournalLine.Validate("Item No.", ItemNo);
+        // Item journal lines don't inherit a Gen. Bus. Posting Group; Fashion checks require it
+        ItemJournalLine.Validate("Gen. Bus. Posting Group", GetGenBusPostingGroup(ItemNo));
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Location Code", Location.Code);
         if Location."Bin Mandatory" and Location."Directed Put-away and Pick" then begin
@@ -280,6 +282,21 @@ codeunit 5594426 "Create Inventory for Item"
             if WMSManagement.CreateWhseJnlLine(ItemJournalLine, ItemJournalTemplateType.AsInteger(), WarehouseJournalLine, false) then
                 BETFNWhseGoodDataMgt.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, WarehouseJournalLine, IsHandled);
         end;
+    end;
+
+    local procedure GetGenBusPostingGroup(ItemNo: Code[20]): Code[20]
+    var
+        Item: Record Item;
+        Vendor: Record Vendor;
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        Item.SetLoadFields("Vendor No.");
+        if Item.Get(ItemNo) and (Item."Vendor No." <> '') then begin
+            Vendor.SetLoadFields("Gen. Bus. Posting Group");
+            if Vendor.Get(Item."Vendor No.") and (Vendor."Gen. Bus. Posting Group" <> '') then
+                exit(Vendor."Gen. Bus. Posting Group");
+        end;
+        exit(SharedLabelProvider.GetInlandLbl());
     end;
 
     local procedure FindPickableBin(var Bin: Record Bin; Location: Record Location): Boolean
