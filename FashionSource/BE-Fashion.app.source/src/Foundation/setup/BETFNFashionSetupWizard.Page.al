@@ -11,6 +11,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
     ApplicationArea = All;
     Extensible = true;
     Permissions = tabledata "BET FN Fashion Setup" = rmi,
+        tabledata "Inventory Setup" = r,
         tabledata "Media Repository" = r,
         tabledata "Media Resources" = r;
 
@@ -436,6 +437,25 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     }
                 }
             }
+            group(Step7InventorySetup)
+            {
+                Visible = Step7InventorySetupVisible;
+                group("Inventory Setup")
+                {
+                    Caption = 'Step 7: Inventory Setup';
+                    group(InventoryAdjustment)
+                    {
+                        Caption = 'Would you like to allow manual inventory adjustments on the item card?';
+                        InstructionalText = 'Enable this setting if users should be able to adjust the inventory directly from the item card. The setting is stored in the Inventory Setup.';
+
+                        field("Allow Inventory Adjustment"; this.AllowInventoryAdjustment)
+                        {
+                            Caption = 'Allow Inventory Adjustment';
+                            ToolTip = 'Specifies if manual adjustment of the inventory is allowed on the item card.';
+                        }
+                    }
+                }
+            }
             group(Finish)
             {
                 Visible = StepFinalVisible;
@@ -484,6 +504,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     GuidedExperience: Codeunit "Guided Experience";
                 begin
                     this.StoreBETFNFashionSetup();
+                    this.BETFNFashionSetupWizardCodeunit.SetAllowInventoryAdjustment(this.AllowInventoryAdjustment);
                     GuidedExperience.CompleteAssistedSetup(ObjectType::Page, Page::"BET FN Fashion Setup Wizard");
                     CurrPage.Close();
                 end;
@@ -512,6 +533,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         MediaResourcesDone: Record "Media Resources";
         MediaResourcesStandard: Record "Media Resources";
         BETFNFashionSetupWizardCodeunit: Codeunit "BET FN Fashion Setup Wizard";
+        AllowInventoryAdjustment: Boolean;
         BackActionEnabled: Boolean;
         CheckPOExpRecDate: Boolean;
         CheckPOOrderDate: Boolean;
@@ -541,6 +563,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step4Visible: Boolean;
         Step5NoSeriesVisible: Boolean;
         Step6RetentionPolicyVisible: Boolean;
+        Step7InventorySetupVisible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
         UseBrands: Boolean;
@@ -550,7 +573,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         UseOrderTypePurchase: Boolean;
         UseOrderTypeSales: Boolean;
         QuitQst: Label 'Do you want to exit and lose all progress?';
-        Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Step6RetentionPolicy,Final;
+        Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Step6RetentionPolicy,Step7InventorySetup,Final;
 
     trigger OnInit()
     begin
@@ -560,12 +583,16 @@ page 5079276 "BET FN Fashion Setup Wizard"
     trigger OnOpenPage()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        InventorySetup: Record "Inventory Setup";
     begin
         Rec.Init();
         if BETFNFashionSetup.Get() then
             Rec.TransferFields(BETFNFashionSetup);
 
         Rec.Insert();
+
+        if InventorySetup.Get() then
+            this.AllowInventoryAdjustment := InventorySetup."Allow Inventory Adjustment";
 
         this.Step := this.Step::Start;
         this.EnableControls();
@@ -603,6 +630,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 this.ShowStep5NoSeries();
             this.Step::Step6RetentionPolicy:
                 this.ShowStep6RetentionPolicy();
+            this.Step::Step7InventorySetup:
+                this.ShowStep7InventorySetup();
             this.Step::Final:
                 this.ShowStepFinal();
         end;
@@ -669,6 +698,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.Step6RetentionPolicyVisible := true;
     end;
 
+    local procedure ShowStep7InventorySetup()
+    begin
+        this.Step7InventorySetupVisible := true;
+    end;
+
     local procedure ShowStepFinal()
     begin
         this.StepFinalVisible := true;
@@ -690,6 +724,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         this.Step4Visible := false;
         this.Step5NoSeriesVisible := false;
         this.Step6RetentionPolicyVisible := false;
+        this.Step7InventorySetupVisible := false;
         this.StepFinalVisible := false;
     end;
 

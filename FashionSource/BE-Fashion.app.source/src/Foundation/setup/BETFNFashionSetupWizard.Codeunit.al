@@ -7,6 +7,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     Access = Public;
     Permissions = tabledata "BET FN Commission Setup" = rmi,
         tabledata "BET FN Fashion Setup" = m,
+        tabledata "Inventory Setup" = rmi,
         tabledata "BET FN Order Type" = ri,
         tabledata "BET FN PDM Setup" = rmi,
         tabledata "No. Series" = ri,
@@ -586,6 +587,26 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
             WarehouseSetup.Modify();
         end;
+    end;
+
+    /// <summary>
+    /// SetAllowInventoryAdjustment.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    procedure SetAllowInventoryAdjustment(Checkstatus: Boolean)
+    var
+        InventorySetup: Record "Inventory Setup";
+    begin
+        if not InventorySetup.Get() then begin
+            InventorySetup.Init();
+            InventorySetup.Insert();
+        end;
+
+        if InventorySetup."Allow Inventory Adjustment" = Checkstatus then
+            exit;
+
+        InventorySetup.Validate("Allow Inventory Adjustment", Checkstatus);
+        InventorySetup.Modify(true);
     end;
 
     /// <summary>
