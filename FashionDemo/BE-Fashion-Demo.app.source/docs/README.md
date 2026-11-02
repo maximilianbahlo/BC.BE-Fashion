@@ -78,6 +78,15 @@ The app provides flexible data creation:
 - **Selective Creation**: Choose specific modules to generate data for
 - **Full Suite**: Generate complete demo dataset across all modules
 
+### Data Creation Type (Minimal / Full)
+
+The **Data Creation Type** in the Fashion Demo Data Setup controls how much master data is created:
+
+- **Minimal**: Only the data used by the demo processes (sales, purchase, warehouse, manufacturing, consignment scenarios), e.g. 55 items with their variants, GTINs and assignments.
+- **Full**: Everything from Minimal plus a store-like assortment, e.g. 73 more items across all product groups (blazers, suits, shoes, T-shirts, accessories, ...), additional customers, vendors, locations and entry/exit points.
+
+Full contains no test items or near-identical duplicates: it extends the demo with a realistic assortment but does not generate bulk data.
+
 ## Scenario-Driven Walkthrough
 
 Use the following guided scenarios after generation to quickly validate that the demo dataset is usable for presentations and onboarding.

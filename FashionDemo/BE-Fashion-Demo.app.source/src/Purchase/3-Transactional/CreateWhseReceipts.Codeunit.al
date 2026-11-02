@@ -379,10 +379,10 @@ codeunit 5399167 "Create Whse Receipts"
         if WhseReceiptNo = '' then
             exit;
 
-        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemCarolinePulse(),
-            CopyStr(VariantModule.CreateItemCarolinePulseVariant1().Code, 1, 10), 25);
-        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemCarolinePulse(),
-            CopyStr(VariantModule.CreateItemCarolinePulseVariant2().Code, 1, 10), 20);
+        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemPantCarolinePulse(),
+            CopyStr(VariantModule.CreateItemPantCarolinePulseVariant1().Code, 1, 10), 25);
+        InsertWhseReceiptLine(WhseReceiptNo, LineNo, LocationCode, FashionItem.CreateItemPantCarolinePulse(),
+            CopyStr(VariantModule.CreateItemPantCarolinePulseVariant2().Code, 1, 10), 20);
     end;
 
     local procedure CreateWhseReceipt_13_Vienna_Open()

@@ -21,15 +21,15 @@ codeunit 5241193 "Create Vendor Colour Assign"
     begin
         CreateVendorColoursAssignedToStilvollModeGmbH();
         CreateVendorColoursAssignedToVendorGlanzUndGlamourAG();
-        CreateVendorColoursAssignedToVendorFashionEmpireGmbH();
-        CreateVendorColoursAssignedToVendorTrendSportschuheGmbH();
         CreateVendorColourAssignedToVendorHempelSportschuheGmbH();
-        CreateVendorColourAssignedToVendorStyleSocksDOO();
-        CreateVendorColourAssignedToVendorAlpinesSPA();
-        CreateVendorColourAssignedToVendorFashionTextileAG();
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
+
+        CreateVendorColoursAssignedToVendorFashionEmpireGmbH();
+        CreateVendorColoursAssignedToVendorTrendSportschuheGmbH();
+        CreateVendorColourAssignedToVendorStyleSocksDOO();
+        CreateVendorColourAssignedToVendorAlpinesSPA();
     end;
 
     procedure CreateVendorColoursAssignedToStilvollModeGmbH()
@@ -50,18 +50,6 @@ codeunit 5241193 "Create Vendor Colour Assign"
 
         Clear(BETFNVendorColoursAssignedGlobal);
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemBlousePeggyNebula(), ColourModule.CreateColourYellow(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(4));
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-
-        Clear(BETFNVendorColoursAssignedGlobal);
 
         Clear(BETFNVendorColoursAssignedGlobal);
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemTShirtJiveNebula(), ColourModule.CreateColourPeaGreen(), VendorModule.CreateVendorStilvollModeGmbH(), VendorColourList.Get(11));
@@ -101,9 +89,6 @@ codeunit 5241193 "Create Vendor Colour Assign"
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemSkirtPeggNebula(), ColourModule.CreateColourSilver(), VendorModule.CreateVendorGlanzUndGlamourAG(), VendorColourList.Get(9));
 
         Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemPantRhapsody(), ColourModule.CreateColourWhite(), VendorModule.CreateVendorGlanzUndGlamourAG(), VendorColourList.Get(10));
-
-        Clear(BETFNVendorColoursAssignedGlobal);
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemTShirtJiveNebula(), ColourModule.CreateColourPeaGreen(), VendorModule.CreateVendorGlanzUndGlamourAG(), VendorColourList.Get(11));
     end;
 
@@ -124,9 +109,6 @@ codeunit 5241193 "Create Vendor Colour Assign"
 
         Clear(BETFNVendorColoursAssignedGlobal);
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemJeansVivid(), ColourModule.CreateColourDarkStoned(), VendorModule.CreateVendorFashionEmpireGmbH(), VendorColourList.Get(4));
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemShirtDrapes(), ColourModule.CreateColourGray(), VendorModule.CreateVendorFashionEmpireGmbH(), VendorColourList.Get(5));
     end;
 
     procedure CreateVendorColoursAssignedToVendorTrendSportschuheGmbH()
@@ -179,19 +161,6 @@ codeunit 5241193 "Create Vendor Colour Assign"
 
         Clear(BETFNVendorColoursAssignedGlobal);
         CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemCertifiedFleeceStyle(), ColourModule.CreateColourBlack(), VendorModule.CreateVendorAlpinesSPA(), VendorColourList.Get(2));
-    end;
-
-    procedure CreateVendorColourAssignedToVendorFashionTextileAG()
-    var
-        VendorColourList: List of [Code[35]];
-    begin
-        VendorColourModule.CreateVendorColoursForFashionTextileAG().Get(VendorModule.CreateVendorFashionTextileAG(), VendorColourList);
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemNitroTeamEnchant(), ColourModule.CreateColourWhite(), VendorModule.CreateVendorFashionTextileAG(), VendorColourList.Get(1));
-
-        Clear(BETFNVendorColoursAssignedGlobal);
-        CreateVendorColourAssigned(BETFNVendorColoursAssignedGlobal, ItemModule.CreateItemNitroTeamEnchant(), ColourModule.CreateColourYellow(), VendorModule.CreateVendorFashionTextileAG(), VendorColourList.Get(2));
     end;
 
     local procedure CreateVendorColourAssigned(var BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned"; ItemNo: Code[20]; ColourCode: Code[35]; VendorNo: Code[20]; VendorColourCode: Code[35])

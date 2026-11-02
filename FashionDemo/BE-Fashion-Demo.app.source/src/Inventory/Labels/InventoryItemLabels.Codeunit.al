@@ -19,7 +19,6 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         BlazerVortexLbl: Label 'Blazer Vortex', MaxLength = 100;
         BlazerPeggyLbl: Label 'Blazer Peggy', MaxLength = 50;
-        BlazerSignoraLbl: Label 'Blazer Signora', MaxLength = 50;
         BlazerStructuredKnitLbl: Label 'Blazer Structured Knit', MaxLength = 50;
         BlousonLbl: Label 'Blouson', MaxLength = 100;
         IndoorBlazerLbl: Label 'Indoor Blazer', MaxLength = 50;
@@ -28,12 +27,11 @@ codeunit 5399152 "Inventory Item Labels"
         JacketJacketLbl: Label 'Jacket Jacket', MaxLength = 50;
         JacketLbl: Label 'Jacket', MaxLength = 50;
         LeatherJacketLbl: Label 'Leather Jacket', MaxLength = 100;
-        NitroTeamLbl: Label 'Nitro Team Jacket', MaxLength = 100;
         RoadJacketsLbl: Label 'Road Jackets', MaxLength = 100;
         RunnersJacketMenLbl: Label 'Runners Jacket Men', MaxLength = 100;
         SkiJacketLbl: Label 'Ski Jacket', MaxLength = 100;
-        SweatJacketLbl: Label 'Sweat Jacket', MaxLength = 100;
-        TegernseerHeTrachtenJacketLbl: Label 'Tegernseer He Trachten Jacket', MaxLength = 50;
+        SweatJacketLbl: Label 'Baby Sweat Jacket', MaxLength = 100;
+        TegernseerHeTrachtenJacketLbl: Label 'Tegernseer Trachten Jacket', MaxLength = 50;
         VentaJacketLbl: Label 'Venta Jacket', MaxLength = 100;
         WorkJacketLbl: Label 'Work Jacket', MaxLength = 100;
 
@@ -47,12 +45,10 @@ codeunit 5399152 "Inventory Item Labels"
         BlousePeruLbl: Label 'Blouse Peru', MaxLength = 50;
         LongtopLbl: Label 'Longtop', MaxLength = 100;
         TopLongTopLbl: Label 'Top Long Top', MaxLength = 100;
-        TshirtBasicLbl: Label 'Tshirt Basic', MaxLength = 50;
-        TshirtClassicLbl: Label 'Tshirt Classic', MaxLength = 20;
-        TshirtJiveLbl: Label 'Tshirt Jive', MaxLength = 100;
-        TshirtLotLbl: Label 'Tshirt Lot', MaxLength = 50;
-        TShirtDenserLbl: Label 'T Shirt Denser', MaxLength = 50;
-        TShirtWithPrintLbl: Label 'T Shirt With Print', MaxLength = 50;
+        TshirtBasicLbl: Label 'T-Shirt Basic', MaxLength = 50;
+        TshirtJiveLbl: Label 'T-Shirt Jive', MaxLength = 100;
+        TshirtLotLbl: Label 'T-Shirt Lot', MaxLength = 50;
+        TShirtWithPrintLbl: Label 'T-Shirt With Print', MaxLength = 50;
 
         // ========================================
         // WOMEN'S FASHION - SKIRTS
@@ -62,31 +58,23 @@ codeunit 5399152 "Inventory Item Labels"
         SkirtPeggLbl: Label 'Skirt Pegg', MaxLength = 100;
         SkirtSapporoLbl: Label 'Skirt Sapporo', MaxLength = 100;
         SkirtSapporoVASLbl: Label 'Skirt Sapporo (VAS)', MaxLength = 100;
-        SkirtSusiLbl: Label 'Skirt Susi', MaxLength = 100;
 
         // ========================================
         // WOMEN'S FASHION - PANTS & JEANS
         // ========================================
         CargoBermudaLbl: Label 'Cargo Bermuda', MaxLength = 100;
-        CarolineLbl: Label 'Caroline', MaxLength = 50;
+        PantCarolineLbl: Label 'Pant Caroline', MaxLength = 50;
         CarolineStretchJeansLbl: Label 'Caroline Stretch Jeans', MaxLength = 50;
         DungareesLbl: Label 'Dungarees', MaxLength = 100;
         FivePocketBermudaLbl: Label 'Five Pocket Bermuda', MaxLength = 100;
         JeansLbl: Label 'Jeans', MaxLength = 50;
         JeggingsSlimFitLbl: Label 'Jeggings Slim Fit', MaxLength = 50;
-        LeeArizonaLbl: Label 'Lee Arizona', MaxLength = 100;
-        LeeBrooklynLbl: Label 'Lee Brooklyn', MaxLength = 100;
-        LeeDenverLbl: Label 'Lee Denver', MaxLength = 100;
-        LeeNevadaLbl: Label 'Lee Nevada', MaxLength = 100;
-        LeePhoenixLbl: Label 'Lee Phoenix', MaxLength = 100;
+        LeeDenverLbl: Label 'Jeans Denver', MaxLength = 100;
         PantBrendaLbl: Label 'Pant Brenda', MaxLength = 50;
         PantLbl: Label 'PANT', MaxLength = 100;
-        PantPerfectSlimLbl: Label 'Pant PERFECT SLIM', MaxLength = 100;
+        PantPerfectSlimLbl: Label 'Pant Perfect Slim', MaxLength = 100;
         PantSlimLbl: Label 'Pant Slim', MaxLength = 100;
-        PantsNewLbl: Label 'Pants neu', MaxLength = 100;
-        PantsPaninoLbl: Label 'Pants Panino', MaxLength = 100;
         PantsSuitLbl: Label 'Pants suit', MaxLength = 100;
-        PantsWinterLbl: Label 'Pants Winter', MaxLength = 100;
         ShortsBermudaCapriLbl: Label 'Shorts Bermuda Capri', MaxLength = 100;
         SkiPantLbl: Label 'Ski Pant', MaxLength = 100;
         SlimFitJeansOrlandoLbl: Label 'Slim Fit Jeans Orlando', MaxLength = 50;
@@ -95,19 +83,16 @@ codeunit 5399152 "Inventory Item Labels"
         // WOMEN'S FASHION - KNITWEAR & PULLOVERS
         // ========================================
         CardiganDwayneLbl: Label 'Cardigan Dwayne', MaxLength = 100;
-        DiamentLbl: Label 'Diament', MaxLength = 100;
         PulloverDidrickLbl: Label 'Pullover Didrick', MaxLength = 100;
         PulloverLbl: Label 'Pullover', MaxLength = 100;
-        PulloverSnowLbl: Label 'Pullover Snow', MaxLength = 100;
         PulloverTurinLbl: Label 'Pullover Turin', MaxLength = 50;
-        PulloverWinterLbl: Label 'Pullover Winter', MaxLength = 100;
         PulloverZenaLbl: Label 'Pullover Zena', MaxLength = 50;
         SweatshirtLbl: Label 'Sweatshirt', MaxLength = 100;
 
         // ========================================
         // WOMEN'S FASHION - DRESSES & SETS
         // ========================================
-        BodyLbl: Label 'Body', MaxLength = 50;
+        LingerieBodyLbl: Label 'Lingerie Body', MaxLength = 50;
         CostumeLbl: Label 'Costume', MaxLength = 100;
         CostumeEleganceLbl: Label 'Costume Elegance', MaxLength = 50;
         DressLbl: Label 'Dress', MaxLength = 100;
@@ -120,12 +105,10 @@ codeunit 5399152 "Inventory Item Labels"
         SkiKombiLbl: Label 'Ski Kombi', MaxLength = 100;
         SuitLbl: Label 'Suit', MaxLength = 100;
         SwimwearLbl: Label 'Swimwear', MaxLength = 100;
-        WalkieLbl: Label 'Walkie', MaxLength = 50;
 
         // ========================================
         // WOMEN'S FASHION - COATS & VESTS
         // ========================================
-        CoatKurtLbl: Label 'Coat Kurt', MaxLength = 100;
         CoatLbl: Label 'Coat', MaxLength = 100;
         CoatTheoLbl: Label 'Coat Theo', MaxLength = 100;
         VestKopenhagenLbl: Label 'Vest Kopenhagen', MaxLength = 50;
@@ -135,7 +118,7 @@ codeunit 5399152 "Inventory Item Labels"
         // WOMEN'S FASHION - UNDERWEAR
         // ========================================
         CupBraLbl: Label 'Cup Bra', MaxLength = 100;
-        FlyandCare40Lbl: Label 'Flyand Care 40', MaxLength = 100;
+        FlyandCare40Lbl: Label 'Fly and Care 40', MaxLength = 100;
         FreshUpLbl: Label 'Fresh Up', MaxLength = 100;
         LingeriBodiceLbl: Label 'Lingeri Bodice', MaxLength = 100;
         SatinLook20Lbl: Label 'Satin Look 20', MaxLength = 100;
@@ -143,7 +126,7 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         // WOMEN'S FASHION - SHOES & SOCKS
         // ========================================
-        PumpsLbl: Label 'Pumps', MaxLength = 100;
+        PumpsLbl: Label 'Pumps Stellar', MaxLength = 100;
         WomensKneeSocksLbl: Label 'Womens Knee Socks', MaxLength = 30;
         WomensShoeLbl: Label 'Womens Shoe', MaxLength = 30;
         WomensShoesEleganceLbl: Label 'Womens Shoes Elegance', MaxLength = 30;
@@ -164,18 +147,11 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         // MEN'S FASHION - SHIRTS
         // ========================================
-        BlackLineBusinessShirtLbl: Label 'Black Line Business shirt', MaxLength = 100;
-        ShirtBlueCollarLbl: Label 'Shirt Blue Collar', MaxLength = 100;
+        BlackLineBusinessShirtLbl: Label 'Black Line Business Shirt', MaxLength = 100;
         ShirtElvioLbl: Label 'Shirt Elvio', MaxLength = 100;
-        ShirtFinePatternLbl: Label 'Shirt Fine Pattern', MaxLength = 100;
-        ShirtFinePatternParenLbl: Label 'Shirt Fine Pattern Paren', MaxLength = 100;
-        ShirtGreenLawLbl: Label 'Shirt Green Law', MaxLength = 20;
         ShirtLbl: Label 'Shirt', MaxLength = 100;
         ShirtModernFitKentLbl: Label 'Shirt Modern Fit Kent', MaxLength = 100;
         ShirtPatternedLbl: Label 'Shirt Patterned', MaxLength = 100;
-        ShirtPatternedRetroLbl: Label 'Shirt Patterned Retro', MaxLength = 100;
-        ShirtStretchLbl: Label 'Shirt Stretch', MaxLength = 100;
-        ShirtSuperSlimLbl: Label 'Shirt Super Slim', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - SUITS & TRADITIONAL
@@ -183,24 +159,20 @@ codeunit 5399152 "Inventory Item Labels"
         ClassicSuitLbl: Label 'Classic Suit', MaxLength = 100;
         ElegantStripedSuitLbl: Label 'Elegant Striped Suit', MaxLength = 100;
         MensSuitFlintLbl: Label 'Mens Suit Flint', MaxLength = 30;
-        MensSuitSimonLbl: Label 'Mens Suit Simon', MaxLength = 30;
-        SaccoJankerLbl: Label 'Sacco Janker', MaxLength = 100;
         WildbockJankerLbl: Label 'Wildbock Janker', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - SHOES
         // ========================================
-        BlackLeatherShoeLbl: Label 'Black leather shoe', MaxLength = 100;
-        CowboybootLbl: Label 'Cowboyboot Lbl', MaxLength = 100;
-        F1LeisureShoeLbl: Label 'F 1 Leisure Shoe', MaxLength = 100;
+        BlackLeatherShoeLbl: Label 'Black Leather Shoe', MaxLength = 100;
+        CowboybootLbl: Label 'Cowboy Boot', MaxLength = 100;
+        F1LeisureShoeLbl: Label 'Leisure Shoe Nectar', MaxLength = 100;
         FootballShoeLbl: Label 'Football Shoe', MaxLength = 100;
         HikingBootLbl: Label 'Hiking Boot', MaxLength = 50;
         HikingBootWsLbl: Label 'Hiking Boot Ws', MaxLength = 50;
         MensKneeSocksLbl: Label 'Mens Knee Socks', MaxLength = 30;
         MensShoesLbl: Label 'Mens Shoes', MaxLength = 30;
-        ShoeBerndLbl: Label 'Shoe Bernd', MaxLength = 100;
         TreckingShoeLbl: Label 'Trecking Shoe', MaxLength = 100;
-        TwitchUnisexLbl: Label 'Twitch Unisex', MaxLength = 100;
 
         // ========================================
         // MEN'S FASHION - SOCKS
@@ -210,8 +182,6 @@ codeunit 5399152 "Inventory Item Labels"
         MenRugbySocksLbl: Label 'Men Rugby Socks', MaxLength = 100;
         MensSocksLbl: Label 'Mens Socks', MaxLength = 30;
         SocksLbl: Label 'Socks', MaxLength = 100;
-        SoftSocksLbl: Label 'Soft Socks', MaxLength = 100;
-        SportQuarterLbl: Label 'Sport Quarter', MaxLength = 100;
         SportSocksLbl: Label 'Sport Socks', MaxLength = 100;
 
         // ========================================
@@ -232,27 +202,28 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         BagLbl: Label 'Bag', MaxLength = 100;
         GloveLbl: Label 'Glove', MaxLength = 50;
-        HandShoeParisLbl: Label 'Hand Shoe Paris', MaxLength = 100;
+        HandShoeParisLbl: Label 'Gloves Paris', MaxLength = 100;
         HatLbl: Label 'Hat', MaxLength = 100;
         NecktieLbl: Label 'Necktie', MaxLength = 100;
         NecktieSlimLbl: Label 'Necktie Slim', MaxLength = 100;
-        OpticsLbl: Label 'Optics', MaxLength = 100;
         PocketSquareLbl: Label 'Pocket Squares', MaxLength = 100;
         RingLbl: Label 'Ring', MaxLength = 100;
         ScarfLbl: Label 'Scarf', MaxLength = 100;
-        SnowboardsLbl: Label 'Snowboards', MaxLength = 100;
         StableSilverRingLbl: Label 'Stable Silver Ring', MaxLength = 50;
+        RingDreamLbl: Label 'Ring Dream', MaxLength = 100;
+        BagRhapsodyLbl: Label 'Bag Rhapsody', MaxLength = 100;
+        HatStellarLbl: Label 'Hat Stellar', MaxLength = 100;
 
         // ========================================
         // FABRICS & MATERIALS
         // ========================================
         AllTerrainMerinoIndex4Lbl: Label 'All Terrain Merino Index 4', MaxLength = 100;
         CertifiedFleeceLbl: Label 'Certified Fleece', MaxLength = 100;
-        ClothSarahLbl: Label 'Cloth Sarah', MaxLength = 50;
+        ClothSarahLbl: Label 'Scarf Sarah', MaxLength = 50;
         FinelyWovenLbl: Label 'Finely Woven', MaxLength = 100;
         FleeceLbl: Label 'Fleece Fabric', MaxLength = 100;
         IronOnFleeceG813Lbl: Label 'Iron On Fleece G 813', MaxLength = 50;
-        KragenfleeceLbl: Label 'Kragenfleece', MaxLength = 100;
+        KragenfleeceLbl: Label 'Collar Fleece', MaxLength = 100;
         LiningLbl: Label 'Lining Fabric', MaxLength = 100;
         NetLiningForBagsLbl: Label 'Net Lining For Bags', MaxLength = 100;
         OuterFabric67130Lbl: Label 'Outer Fabric 67130', MaxLength = 100;
@@ -273,8 +244,7 @@ codeunit 5399152 "Inventory Item Labels"
         // BUTTONS & HARDWARE
         // ========================================
         MetalButtonsLbl: Label 'Metal Buttons', MaxLength = 100;
-        MetallknopfLbl: Label 'Metallknopf', MaxLength = 100;
-        PlasticButtonsLbl: Label 'Plastic Buttons', MaxLength = 100;
+        MetallknopfLbl: Label 'Metal Button', MaxLength = 100;
 
         // ========================================
         // ZIPPERS & CLOSURES
@@ -286,9 +256,8 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         // LABELS & TAGS
         // ========================================
-        AufstickerLbl: Label 'Aufsticker', MaxLength = 100;
+        PatchLbl: Label 'Patch', MaxLength = 100;
         CareLabelLbl: Label 'Care Label', MaxLength = 100;
-        InfotagLbl: Label 'Infotag', MaxLength = 100;
         RegularHangtagLbl: Label 'Regular Hangtag', MaxLength = 100;
         SizeLabelLbl: Label 'Size Label', MaxLength = 100;
         SizelabelDetailsLbl: Label 'Sizelabel Details', MaxLength = 50;
@@ -301,14 +270,6 @@ codeunit 5399152 "Inventory Item Labels"
         // ========================================
         // SIZING
         // ========================================
-        WomensClothingSize5Lbl: Label 'Womens Clothing Size 5', MaxLength = 30;
-        WomensClothingSize6Lbl: Label 'Womens Clothing Size 6', MaxLength = 30;
-        WomensClothingSize7Lbl: Label 'Womens Clothing Size 7', MaxLength = 30;
-        WomensClothingSize8Lbl: Label 'Womens Clothing Size 8', MaxLength = 30;
-        WomensClothingSize9Lbl: Label 'Womens Clothing Size 9', MaxLength = 30;
-        WomensClothingSize10Lbl: Label 'Womens Clothing Size 10', MaxLength = 30;
-        WomensClothingSize12Lbl: Label 'Womens Clothing Size 12', MaxLength = 30;
-        WomensClothingSize13Lbl: Label 'Womens Clothing Size 13', MaxLength = 30;
 
         // ========================================
         // CATEGORY GROUPS
@@ -317,12 +278,10 @@ codeunit 5399152 "Inventory Item Labels"
         BabyFashionLbl: Label 'Baby Fashion', MaxLength = 100;
         BabyLbl: Label 'Baby', MaxLength = 30;
         ButtonsLbl: Label 'Buttons', MaxLength = 30;
-        CareProductsLbl: Label 'Care Products', MaxLength = 100;
         ElasticBandsLbl: Label 'Elastic Bands', MaxLength = 30;
         HangtagsLbl: Label 'Hangtags', MaxLength = 30;
         HardwareLbl: Label 'Hardware', MaxLength = 30;
         LabelsLbl: Label 'Labels', MaxLength = 30;
-        SalesRangesLbl: Label 'Sales Ranges', MaxLength = 100;
         YarnsLbl: Label 'Yarns', MaxLength = 30;
         ZipperLbl: Label 'Zipper', MaxLength = 30;
 
@@ -330,15 +289,11 @@ codeunit 5399152 "Inventory Item Labels"
         // BOOKS & MEDIA
         // ========================================
         BookLbl: Label 'Book', MaxLength = 30;
-        FashionBookLbl: Label 'Fashion Book', MaxLength = 30;
 
         // ========================================
         // TEST ITEMS
         // ========================================
-        ClothTestLbl: Label 'Cloth Test', MaxLength = 100;
-        EPTestLbl: Label 'EP Test', MaxLength = 100;
-        TestDurchschnittLbl: Label 'Test Durchschnitt', MaxLength = 50;
-        TestItemAaLbl: Label 'Test Item Aa', MaxLength = 100;
+        SkirtMirageLbl: Label 'Skirt Mirage', MaxLength = 100;
 
         // ========================================
         // ITEM CATEGORIES
@@ -387,21 +342,14 @@ codeunit 5399152 "Inventory Item Labels"
         ItemCategory223Tok: Label '223', Locked = true, MaxLength = 20;
         ItemCategory224Tok: Label '224', Locked = true, MaxLength = 20;
         ItemCategory225Tok: Label '225', Locked = true, MaxLength = 20;
-        ItemCategory226Tok: Label '226', Locked = true, MaxLength = 20;
         ItemCategory230Tok: Label '230', Locked = true, MaxLength = 20;
         ItemCategory235Tok: Label '235', Locked = true, MaxLength = 20;
         ItemCategory240Tok: Label '240', Locked = true, MaxLength = 20;
-        ItemCategory290Tok: Label '290', Locked = true, MaxLength = 20;
         ItemCategory300Tok: Label '300', Locked = true, MaxLength = 20;
-        ItemCategory500Tok: Label '500', Locked = true, MaxLength = 20;
-        ItemCategory600Tok: Label '600', Locked = true, MaxLength = 20;
-        ItemCategory700Tok: Label '700', Locked = true, MaxLength = 20;
         ItemCategory910Tok: Label '910', Locked = true, MaxLength = 20;
-        ItemCategory911Tok: Label '911', Locked = true, MaxLength = 20;
         ItemCategory915Tok: Label '915', Locked = true, MaxLength = 20;
         ItemCategory916Tok: Label '916', Locked = true, MaxLength = 20;
         ItemCategory918Tok: Label '918', Locked = true, MaxLength = 20;
-        ItemCategory919Tok: Label '919', Locked = true, MaxLength = 20;
         ItemCategory922Tok: Label '922', Locked = true, MaxLength = 20;
         ItemCategory923Tok: Label '923', Locked = true, MaxLength = 20;
         ItemCategory924Tok: Label '924', Locked = true, MaxLength = 20;
@@ -411,38 +359,24 @@ codeunit 5399152 "Inventory Item Labels"
         ItemCategory935Tok: Label '935', Locked = true, MaxLength = 20;
         ItemCategory936Tok: Label '936', Locked = true, MaxLength = 20;
         ItemCategory938Tok: Label '938', Locked = true, MaxLength = 20;
-        CreateItemBlouseThreadsDescLbl: Label 'Blouse Threads', MaxLength = 100;
-        CreateItemCostumeEpicDescLbl: Label 'Costume Epic', MaxLength = 100;
         CreateItemCostumeRiftDescLbl: Label 'Costume Rift', MaxLength = 100;
         CreateItemJeansPantheonDescLbl: Label 'Jeans Pantheon', MaxLength = 100;
         CreateItemJeansVividDescLbl: Label 'Jeans Vivid', MaxLength = 100;
         CreateItemMensSuitEtherealDescLbl: Label 'Mens Suit Ethereal', MaxLength = 100;
         CreateItemPantCipherDescLbl: Label 'Pant Cipher', MaxLength = 100;
         CreateItemPantDreamDescLbl: Label 'Pant Dream', MaxLength = 100;
-        CreateItemPantNoirDescLbl: Label 'Pant Noir', MaxLength = 100;
-        CreateItemPantPoshDescLbl: Label 'Pant Posh', MaxLength = 100;
         CreateItemPantQuasarDescLbl: Label 'Pant Quasar', MaxLength = 100;
-        CreateItemPantRhapsodyDescLbl: Label 'Pant Rhapsody', MaxLength = 100;
         CreateItemPulloverDrapesDescLbl: Label 'Pullover Drapes', MaxLength = 100;
         CreateItemPulloverEtherealDescLbl: Label 'Pullover Ethereal', MaxLength = 100;
-        CreateItemShirtDrapesDescLbl: Label 'Shirt Drapes', MaxLength = 100;
         CreateItemShirtKoutureDescLbl: Label 'Shirt Kouture', MaxLength = 100;
         CreateItemShirtMytikasDescLbl: Label 'Shirt Mytikas', MaxLength = 100;
         CreateItemSkirtAlinaMirageDescLbl: Label 'Skirt Alina Mirage', MaxLength = 100;
-        CreateItemSkirtCrazeDescLbl: Label 'Skirt Craze', MaxLength = 100;
-        CreateItemSkirtCrestDescLbl: Label 'Skirt Crest', MaxLength = 100;
-        CreateItemSkirtDrapesDescLbl: Label 'Skirt Drapes', MaxLength = 100;
-        CreateItemSkirtEtherealDescLbl: Label 'Skirt Ethereal', MaxLength = 100;
-        CreateItemSkirtInstyleDescLbl: Label 'Skirt Instyle', MaxLength = 100;
-        CreateItemSkirtPulseDescLbl: Label 'Skirt Pulse', MaxLength = 100;
         CreateItemSkirtRhapsodyDescLbl: Label 'Skirt Rhapsody', MaxLength = 100;
         CreateItemSweatshirtEtherealDescLbl: Label 'Sweatshirt Ethereal', MaxLength = 100;
-        CreateItemSwimsuitOutdoorDescLbl: Label 'Swimsuit Outdoor', MaxLength = 100;
         CreateItemSwimsuitRiftDescLbl: Label 'Swimsuit Rift', MaxLength = 100;
         CreateItemTopDrapesDescLbl: Label 'Top Drapes', MaxLength = 100;
-        CreateItemTShirtRhapsodyDescLbl: Label 'T Shirt Rhapsody', MaxLength = 100;
-        CreateItemTshirtShirtRhapsodyDescLbl: Label 'Tshirt Shirt Rhapsody', MaxLength = 100;
-        CreateItemTshirtShirtRiftDescLbl: Label 'Tshirt Shirt Rift', MaxLength = 100;
+        CreateItemTShirtRhapsodyDescLbl: Label 'T-Shirt Rhapsody', MaxLength = 100;
+        CreateItemTshirtShirtRiftDescLbl: Label 'T-Shirt Rift', MaxLength = 100;
         CreateItemVestOutdoorDescLbl: Label 'Vest Outdoor', MaxLength = 100;
         CreateItemVestRadiantDescLbl: Label 'Vest Radiant', MaxLength = 100;
         CreateItemWomensCoatEmberDescLbl: Label 'Womens Coat Ember', MaxLength = 100;
@@ -451,16 +385,6 @@ codeunit 5399152 "Inventory Item Labels"
     //Getters
 
     //region Migrated description getters
-
-    procedure GetCreateItemBlouseThreadsDescLbl(): Text[100]
-    begin
-        exit(CreateItemBlouseThreadsDescLbl);
-    end;
-
-    procedure GetCreateItemCostumeEpicDescLbl(): Text[100]
-    begin
-        exit(CreateItemCostumeEpicDescLbl);
-    end;
 
     procedure GetCreateItemCostumeRiftDescLbl(): Text[100]
     begin
@@ -477,12 +401,10 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemJeansVividDescLbl);
     end;
 
-
     procedure GetCreateItemMensSuitEtherealDescLbl(): Text[100]
     begin
         exit(CreateItemMensSuitEtherealDescLbl);
     end;
-
 
     procedure GetCreateItemPantCipherDescLbl(): Text[100]
     begin
@@ -494,24 +416,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemPantDreamDescLbl);
     end;
 
-    procedure GetCreateItemPantNoirDescLbl(): Text[100]
-    begin
-        exit(CreateItemPantNoirDescLbl);
-    end;
-
-    procedure GetCreateItemPantPoshDescLbl(): Text[100]
-    begin
-        exit(CreateItemPantPoshDescLbl);
-    end;
-
     procedure GetCreateItemPantQuasarDescLbl(): Text[100]
     begin
         exit(CreateItemPantQuasarDescLbl);
-    end;
-
-    procedure GetCreateItemPantRhapsodyDescLbl(): Text[100]
-    begin
-        exit(CreateItemPantRhapsodyDescLbl);
     end;
 
     procedure GetCreateItemPulloverDrapesDescLbl(): Text[100]
@@ -524,58 +431,19 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemPulloverEtherealDescLbl);
     end;
 
-
-    procedure GetCreateItemShirtDrapesDescLbl(): Text[100]
-    begin
-        exit(CreateItemShirtDrapesDescLbl);
-    end;
-
     procedure GetCreateItemShirtKoutureDescLbl(): Text[100]
     begin
         exit(CreateItemShirtKoutureDescLbl);
     end;
-
-
 
     procedure GetCreateItemShirtMytikasDescLbl(): Text[100]
     begin
         exit(CreateItemShirtMytikasDescLbl);
     end;
 
-
     procedure GetCreateItemSkirtAlinaMirageDescLbl(): Text[100]
     begin
         exit(CreateItemSkirtAlinaMirageDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtCrazeDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtCrazeDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtCrestDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtCrestDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtDrapesDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtDrapesDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtEtherealDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtEtherealDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtInstyleDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtInstyleDescLbl);
-    end;
-
-    procedure GetCreateItemSkirtPulseDescLbl(): Text[100]
-    begin
-        exit(CreateItemSkirtPulseDescLbl);
     end;
 
     procedure GetCreateItemSkirtRhapsodyDescLbl(): Text[100]
@@ -586,11 +454,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetCreateItemSweatshirtEtherealDescLbl(): Text[100]
     begin
         exit(CreateItemSweatshirtEtherealDescLbl);
-    end;
-
-    procedure GetCreateItemSwimsuitOutdoorDescLbl(): Text[100]
-    begin
-        exit(CreateItemSwimsuitOutdoorDescLbl);
     end;
 
     procedure GetCreateItemSwimsuitRiftDescLbl(): Text[100]
@@ -608,11 +471,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemTShirtRhapsodyDescLbl);
     end;
 
-    procedure GetCreateItemTshirtShirtRhapsodyDescLbl(): Text[100]
-    begin
-        exit(CreateItemTshirtShirtRhapsodyDescLbl);
-    end;
-
     procedure GetCreateItemTshirtShirtRiftDescLbl(): Text[100]
     begin
         exit(CreateItemTshirtShirtRiftDescLbl);
@@ -628,7 +486,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CreateItemVestRadiantDescLbl);
     end;
 
-
     procedure GetCreateItemWomensCoatEmberDescLbl(): Text[100]
     begin
         exit(CreateItemWomensCoatEmberDescLbl);
@@ -643,7 +500,6 @@ codeunit 5399152 "Inventory Item Labels"
     begin
         exit(CreateSweatshirtVortexDescLbl);
     end;
-
 
     //endregion
     procedure GetItemCategory105Tok(): Code[20]
@@ -846,11 +702,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemCategory225Tok);
     end;
 
-    procedure GetItemCategory226Tok(): Code[20]
-    begin
-        exit(ItemCategory226Tok);
-    end;
-
     procedure GetItemCategory230Tok(): Code[20]
     begin
         exit(ItemCategory230Tok);
@@ -866,39 +717,14 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemCategory240Tok);
     end;
 
-    procedure GetItemCategory290Tok(): Code[20]
-    begin
-        exit(ItemCategory290Tok);
-    end;
-
     procedure GetItemCategory300Tok(): Code[20]
     begin
         exit(ItemCategory300Tok);
     end;
 
-    procedure GetItemCategory500Tok(): Code[20]
-    begin
-        exit(ItemCategory500Tok);
-    end;
-
-    procedure GetItemCategory600Tok(): Code[20]
-    begin
-        exit(ItemCategory600Tok);
-    end;
-
-    procedure GetItemCategory700Tok(): Code[20]
-    begin
-        exit(ItemCategory700Tok);
-    end;
-
     procedure GetItemCategory910Tok(): Code[20]
     begin
         exit(ItemCategory910Tok);
-    end;
-
-    procedure GetItemCategory911Tok(): Code[20]
-    begin
-        exit(ItemCategory911Tok);
     end;
 
     procedure GetItemCategory915Tok(): Code[20]
@@ -914,11 +740,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetItemCategory918Tok(): Code[20]
     begin
         exit(ItemCategory918Tok);
-    end;
-
-    procedure GetItemCategory919Tok(): Code[20]
-    begin
-        exit(ItemCategory919Tok);
     end;
 
     procedure GetItemCategory922Tok(): Code[20]
@@ -988,7 +809,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ItemCategory104Tok);
     end;
 
-
     //endregion
 
     // --- Getter Methods for Label Variables ---
@@ -1007,9 +827,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ATCTok);
     end;
 
-    procedure GetAufstickerLbl(): Text[100]
+    procedure GetPatchLbl(): Text[100]
     begin
-        exit(AufstickerLbl);
+        exit(PatchLbl);
     end;
 
     procedure GetBabyFashionLbl(): Text[100]
@@ -1040,11 +860,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetBlazerPeggyLbl(): Text[50]
     begin
         exit(BlazerPeggyLbl);
-    end;
-
-    procedure GetBlazerSignoraLbl(): Text[50]
-    begin
-        exit(BlazerSignoraLbl);
     end;
 
     procedure GetBlazerStructuredKnitLbl(): Text[50]
@@ -1087,9 +902,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(BlousonLbl);
     end;
 
-    procedure GetBodyLbl(): Text[50]
+    procedure GetLingerieBodyLbl(): Text[50]
     begin
-        exit(BodyLbl);
+        exit(LingerieBodyLbl);
     end;
 
     procedure GetBookLbl(): Text[30]
@@ -1112,19 +927,14 @@ codeunit 5399152 "Inventory Item Labels"
         exit(CareLabelLbl);
     end;
 
-    procedure GetCareProductsLbl(): Text[100]
-    begin
-        exit(CareProductsLbl);
-    end;
-
     procedure GetCargoBermudaLbl(): Text[100]
     begin
         exit(CargoBermudaLbl);
     end;
 
-    procedure GetCarolineLbl(): Text[50]
+    procedure GetPantCarolineLbl(): Text[50]
     begin
-        exit(CarolineLbl);
+        exit(PantCarolineLbl);
     end;
 
     procedure GetCarolineStretchJeansLbl(): Text[50]
@@ -1145,16 +955,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetClothSarahLbl(): Text[50]
     begin
         exit(ClothSarahLbl);
-    end;
-
-    procedure GetClothTestLbl(): Text[100]
-    begin
-        exit(ClothTestLbl);
-    end;
-
-    procedure GetCoatKurtLbl(): Text[100]
-    begin
-        exit(CoatKurtLbl);
     end;
 
     procedure GetCoatLbl(): Text[100]
@@ -1195,11 +995,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetDenimYarnExtraThickLbl(): Text[100]
     begin
         exit(DenimYarnExtraThickLbl);
-    end;
-
-    procedure GetDiamentLbl(): Text[100]
-    begin
-        exit(DiamentLbl);
     end;
 
     procedure GetDressLbl(): Text[100]
@@ -1247,19 +1042,14 @@ codeunit 5399152 "Inventory Item Labels"
         exit(EmbroideryLbl);
     end;
 
-    procedure GetEPTestLbl(): Text[100]
+    procedure GetSkirtMirageLbl(): Text[100]
     begin
-        exit(EPTestLbl);
+        exit(SkirtMirageLbl);
     end;
 
     procedure GetF1LeisureShoeLbl(): Text[100]
     begin
         exit(F1LeisureShoeLbl);
-    end;
-
-    procedure GetFashionBookLbl(): Text[100]
-    begin
-        exit(FashionBookLbl);
     end;
 
     procedure GetFinelyWovenLbl(): Text[100]
@@ -1337,11 +1127,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(IndoorBlazerLbl);
     end;
 
-    procedure GetInfotagLbl(): Text[100]
-    begin
-        exit(InfotagLbl);
-    end;
-
     procedure GetInfoZipperTagLbl(): Text[100]
     begin
         exit(InfoZipperTagLbl);
@@ -1417,29 +1202,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(LeatherJacketLbl);
     end;
 
-    procedure GetLeeArizonaLbl(): Text[100]
-    begin
-        exit(LeeArizonaLbl);
-    end;
-
-    procedure GetLeeBrooklynLbl(): Text[100]
-    begin
-        exit(LeeBrooklynLbl);
-    end;
-
     procedure GetLeeDenverLbl(): Text[100]
     begin
         exit(LeeDenverLbl);
-    end;
-
-    procedure GetLeeNevadaLbl(): Text[100]
-    begin
-        exit(LeeNevadaLbl);
-    end;
-
-    procedure GetLeePhoenixLbl(): Text[100]
-    begin
-        exit(LeePhoenixLbl);
     end;
 
     procedure GetLingeriBodiceLbl(): Text[100]
@@ -1522,11 +1287,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(MensSuitLbl);
     end;
 
-    procedure GetMensSuitSimonLbl(): Text[30]
-    begin
-        exit(MensSuitSimonLbl);
-    end;
-
     procedure GetMensUnderwearLbl(): Text[30]
     begin
         exit(MensUnderwearLbl);
@@ -1557,19 +1317,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(NetLiningForBagsLbl);
     end;
 
-    procedure GetNitroTeamLbl(): Text[100]
-    begin
-        exit(NitroTeamLbl);
-    end;
-
     procedure GetNylonSpiralZipperNo3Lbl(): Text[100]
     begin
         exit(NylonSpiralZipperNo3Lbl);
-    end;
-
-    procedure GetOpticsLbl(): Text[100]
-    begin
-        exit(OpticsLbl);
     end;
 
     procedure GetOuterFabric67130Lbl(): Text[100]
@@ -1602,34 +1352,14 @@ codeunit 5399152 "Inventory Item Labels"
         exit(PantSlimLbl);
     end;
 
-    procedure GetPantsNewLbl(): Text[100]
-    begin
-        exit(PantsNewLbl);
-    end;
-
-    procedure GetPantsPaninoLbl(): Text[100]
-    begin
-        exit(PantsPaninoLbl);
-    end;
-
     procedure GetPantsSuitLbl(): Text[100]
     begin
         exit(PantsSuitLbl);
     end;
 
-    procedure GetPantsWinterLbl(): Text[100]
-    begin
-        exit(PantsWinterLbl);
-    end;
-
     procedure GetPhoneTok(): Text[30]
     begin
         exit(PhoneTok);
-    end;
-
-    procedure GetPlasticButtonsLbl(): Text[100]
-    begin
-        exit(PlasticButtonsLbl);
     end;
 
     procedure GetPocketSquareLbl(): Text[100]
@@ -1662,19 +1392,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(PulloverLbl);
     end;
 
-    procedure GetPulloverSnowLbl(): Text[100]
-    begin
-        exit(PulloverSnowLbl);
-    end;
-
     procedure GetPulloverTurinLbl(): Text[50]
     begin
         exit(PulloverTurinLbl);
-    end;
-
-    procedure GetPulloverWinterLbl(): Text[100]
-    begin
-        exit(PulloverWinterLbl);
     end;
 
     procedure GetPulloverZenaLbl(): Text[50]
@@ -1707,16 +1427,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(RunnersJacketMenLbl);
     end;
 
-    procedure GetSaccoJankerLbl(): Text[100]
-    begin
-        exit(SaccoJankerLbl);
-    end;
-
-    procedure GetSalesRangesLbl(): Text[100]
-    begin
-        exit(SalesRangesLbl);
-    end;
-
     procedure GetSatinLook20Lbl(): Text[100]
     begin
         exit(SatinLook20Lbl);
@@ -1737,29 +1447,9 @@ codeunit 5399152 "Inventory Item Labels"
         exit(SewingThreadLbl);
     end;
 
-    procedure GetShirtBlueCollarLbl(): Text[100]
-    begin
-        exit(ShirtBlueCollarLbl);
-    end;
-
     procedure GetShirtElvioLbl(): Text[100]
     begin
         exit(ShirtElvioLbl);
-    end;
-
-    procedure GetShirtFinePatternLbl(): Text[100]
-    begin
-        exit(ShirtFinePatternLbl);
-    end;
-
-    procedure GetShirtFinePatternParenLbl(): Text[100]
-    begin
-        exit(ShirtFinePatternParenLbl);
-    end;
-
-    procedure GetShirtGreenLawLbl(): Code[20]
-    begin
-        exit(ShirtGreenLawLbl);
     end;
 
     procedure GetShirtLbl(): Text[100]
@@ -1775,26 +1465,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetShirtPatternedLbl(): Text[100]
     begin
         exit(ShirtPatternedLbl);
-    end;
-
-    procedure GetShirtPatternedRetroLbl(): Text[100]
-    begin
-        exit(ShirtPatternedRetroLbl);
-    end;
-
-    procedure GetShirtStretchLbl(): Text[100]
-    begin
-        exit(ShirtStretchLbl);
-    end;
-
-    procedure GetShirtSuperSlimLbl(): Text[100]
-    begin
-        exit(ShirtSuperSlimLbl);
-    end;
-
-    procedure GetShoeBerndLbl(): Text[100]
-    begin
-        exit(ShoeBerndLbl);
     end;
 
     procedure GetShortsBermudaCapriLbl(): Text[100]
@@ -1852,34 +1522,14 @@ codeunit 5399152 "Inventory Item Labels"
         exit(SkirtSapporoVASLbl);
     end;
 
-    procedure GetSkirtSusiLbl(): Text[100]
-    begin
-        exit(SkirtSusiLbl);
-    end;
-
     procedure GetSlimFitJeansOrlandoLbl(): Text[50]
     begin
         exit(SlimFitJeansOrlandoLbl);
     end;
 
-    procedure GetSnowboardsLbl(): Text[100]
-    begin
-        exit(SnowboardsLbl);
-    end;
-
     procedure GetSocksLbl(): Text[100]
     begin
         exit(SocksLbl);
-    end;
-
-    procedure GetSoftSocksLbl(): Text[100]
-    begin
-        exit(SoftSocksLbl);
-    end;
-
-    procedure GetSportQuarterLbl(): Text[100]
-    begin
-        exit(SportQuarterLbl);
     end;
 
     procedure GetSportSocksLbl(): Text[100]
@@ -1917,16 +1567,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(TegernseerHeTrachtenJacketLbl);
     end;
 
-    procedure GetTestDurchschnittLbl(): Text[50]
-    begin
-        exit(TestDurchschnittLbl);
-    end;
-
-    procedure GetTestItemAaLbl(): Text[100]
-    begin
-        exit(TestItemAaLbl);
-    end;
-
     procedure GetTopLongTopLbl(): Text[100]
     begin
         exit(TopLongTopLbl);
@@ -1940,16 +1580,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetTshirtBasicLbl(): Text[50]
     begin
         exit(TshirtBasicLbl);
-    end;
-
-    procedure GetTshirtClassicLbl(): Code[20]
-    begin
-        exit(TshirtClassicLbl);
-    end;
-
-    procedure GetTShirtDenserLbl(): Text[50]
-    begin
-        exit(TShirtDenserLbl);
     end;
 
     procedure GetTshirtJiveLbl(): Text[100]
@@ -1967,11 +1597,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(TShirtWithPrintLbl);
     end;
 
-    procedure GetTwitchUnisexLbl(): Text[100]
-    begin
-        exit(TwitchUnisexLbl);
-    end;
-
     procedure GetVentaJacketLbl(): Text[100]
     begin
         exit(VentaJacketLbl);
@@ -1987,11 +1612,6 @@ codeunit 5399152 "Inventory Item Labels"
         exit(VestLbl);
     end;
 
-    procedure GetWalkieLbl(): Text[50]
-    begin
-        exit(WalkieLbl);
-    end;
-
     procedure GetWildbockJankerLbl(): Text[100]
     begin
         exit(WildbockJankerLbl);
@@ -2005,46 +1625,6 @@ codeunit 5399152 "Inventory Item Labels"
     procedure GetWomensBlousesKnitwearLbl(): Text[30]
     begin
         exit(WomensBlousesKnitwearLbl);
-    end;
-
-    procedure GetWomensClothingSize10Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize10Lbl);
-    end;
-
-    procedure GetWomensClothingSize12Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize12Lbl);
-    end;
-
-    procedure GetWomensClothingSize13Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize13Lbl);
-    end;
-
-    procedure GetWomensClothingSize5Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize5Lbl);
-    end;
-
-    procedure GetWomensClothingSize6Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize6Lbl);
-    end;
-
-    procedure GetWomensClothingSize7Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize7Lbl);
-    end;
-
-    procedure GetWomensClothingSize8Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize8Lbl);
-    end;
-
-    procedure GetWomensClothingSize9Lbl(): Text[30]
-    begin
-        exit(WomensClothingSize9Lbl);
     end;
 
     procedure GetWomensJeansLbl(): Text[30]
@@ -2122,7 +1702,19 @@ codeunit 5399152 "Inventory Item Labels"
         exit(ZipperLbl);
     end;
 
+    procedure GetRingDreamLbl(): Text[100]
+    begin
+        exit(RingDreamLbl);
+    end;
+
+    procedure GetBagRhapsodyLbl(): Text[100]
+    begin
+        exit(BagRhapsodyLbl);
+    end;
+
+    procedure GetHatStellarLbl(): Text[100]
+    begin
+        exit(HatStellarLbl);
+    end;
+
 }
-
-
-

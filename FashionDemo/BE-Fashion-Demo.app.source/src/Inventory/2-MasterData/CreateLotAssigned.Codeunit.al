@@ -1,4 +1,5 @@
 namespace BeTerna.Fashion.Demo.Inventory;
+using BeTerna.Fashion.Demo.Tool;
 
 using BeTerna.Fashion.Inventory.Lot;
 using BeTerna.Fashion.Inventory.Lot.Document;
@@ -22,6 +23,8 @@ codeunit 5399151 "Create Lot Assigned"
         BETFNLotMgt: Codeunit "BET FN Lot Mgt";
 
     trigger OnRun()
+    var
+        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         EnsureInvalidVariantsSymbol();
         AssignLotsPantSlimRift();
@@ -31,12 +34,16 @@ codeunit 5399151 "Create Lot Assigned"
         AssignLotsSkirtAlinaMirage();
         AssignLotsSkirtPeggNebula();
         AssignLotsBlousePeruVerve();
-        AssignLotsBlouseBoliviaVerve();
         AssignLotsBlousePeggyNebula();
         AssignLotsPantQuasar();
-        AssignLotsCarolinePulse();
+        AssignLotsPantCarolinePulse();
         AssignLotsJeansPantheon();
         AssignLotsPantBrendaPulse();
+
+        if DemoToolHelper.IsDataCreationTypeMinimal() then
+            exit;
+
+        AssignLotsBlouseBoliviaVerve();
         AssignLotsBlackLeatherShoeCrystal();
         AssignLotsShortsBermudaCapriDream();
     end;
@@ -49,7 +56,6 @@ codeunit 5399151 "Create Lot Assigned"
         AssignLotToItem(ItemNo, CreateLot.CreateLot001());
         AssignLotToItem(ItemNo, CreateLot.CreateLot005());
     end;
-
 
     internal procedure AssignLotsPantPerfectSlimQuasar()
     var
@@ -130,11 +136,11 @@ codeunit 5399151 "Create Lot Assigned"
         AssignLotToItem(ItemNo, CreateLot.CreateLot005());
     end;
 
-    internal procedure AssignLotsCarolinePulse()
+    internal procedure AssignLotsPantCarolinePulse()
     var
         ItemNo: Code[20];
     begin
-        ItemNo := ItemModule.CreateItemCarolinePulse();
+        ItemNo := ItemModule.CreateItemPantCarolinePulse();
         AssignLotToItem(ItemNo, CreateLot.CreateLot001());
     end;
 
@@ -435,4 +441,3 @@ codeunit 5399151 "Create Lot Assigned"
     end;
 
 }
-

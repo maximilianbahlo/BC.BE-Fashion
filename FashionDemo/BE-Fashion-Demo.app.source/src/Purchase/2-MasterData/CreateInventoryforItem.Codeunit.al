@@ -35,8 +35,6 @@ codeunit 5594426 "Create Inventory for Item"
         IsFirstInventoryPosting: Boolean;
 
     trigger OnRun()
-    var
-        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         IsFirstInventoryPosting := true;
 
@@ -49,7 +47,7 @@ codeunit 5594426 "Create Inventory for Item"
         CreateInventoryForItemBlousePeruVerve();
         CreateInventoryForItemBlousePeggyNebula();
         CreateInventoryForItemPantQuasar();
-        CreateInventoryForItemCarolinePulse();
+        CreateInventoryForItemPantCarolinePulse();
         CreateInventoryForItemJeansPantheon();
         CreateInventoryForItemPantBrendaPulse();
         CreateInventoryForItemSweatshirtVortex();
@@ -59,9 +57,6 @@ codeunit 5594426 "Create Inventory for Item"
         CreateInventoryForItemVestKopenhagenCrest();
         CreateInventoryForItemJacketNoir();
         CreateInventoryForItemBlazerVortex();
-
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
     end;
 
     //CreateInventory
@@ -110,9 +105,9 @@ codeunit 5594426 "Create Inventory for Item"
         CreateInventoryForItem(ItemModule.CreateItemPantQuasar());
     end;
 
-    procedure CreateInventoryForItemCarolinePulse()
+    procedure CreateInventoryForItemPantCarolinePulse()
     begin
-        CreateInventoryForItem(ItemModule.CreateItemCarolinePulse());
+        CreateInventoryForItem(ItemModule.CreateItemPantCarolinePulse());
     end;
 
     procedure CreateInventoryForItemJeansPantheon()

@@ -142,7 +142,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         // === Brands & Fashion Lines ===
         ArcaneApparelLbl: Label 'ArcaneApparel', MaxLength = 13;
         AuroraStyleLbl: Label 'AuroraStyle', MaxLength = 20;
-        CelestiaCrazeLbl: Label 'CelestiaCraze', MaxLength = 30;
         CelestialCipherLbl: Label 'CelestialCipher', MaxLength = 30;
         CelestialCoutureLbl: Label 'CelestialCouture', MaxLength = 20;
         CeruleanCrazeLbl: Label 'CeruleanCraze', MaxLength = 30;
@@ -151,7 +150,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         ChromaLbl: Label 'Chroma', MaxLength = 10;
         CipherLbl: Label 'Cipher', MaxLength = 10;
         CoutureLbl: Label 'Couture', MaxLength = 10;
-        CrazeLbl: Label 'Craze', MaxLength = 10;
         CrestCoutureLbl: Label 'CrestCouture', MaxLength = 30;
         CrestLbl: Label 'Crest', MaxLength = 10;
         CrimsonCraftLbl: Label 'CrimsonCraft', MaxLength = 30;
@@ -165,29 +163,19 @@ codeunit 5399153 "Inventory General Label Mgmt"
         EchoEnsembleLbl: Label 'EchoEnsemble', MaxLength = 30;
         EchoLbl: Label 'Echo', MaxLength = 10;
         EclatLbl: Label 'Eclat', MaxLength = 10;
-        EleganceLbl: Label 'Elegance', MaxLength = 10;
         ElysiumLbl: Label 'Elysium', MaxLength = 10;
         EmberEclatLbl: Label 'EmberEclat', MaxLength = 30;
         EmberEmporiumLbl: Label 'EmberEmporium', MaxLength = 30;
         EmberLbl: Label 'Ember', MaxLength = 10;
-        EnchantEssenceLbl: Label 'EnchantEssence', MaxLength = 30;
-        EnchantLbl: Label 'Enchant', MaxLength = 10;
-        EnigmaEleganceLbl: Label 'EnigmaElegance', MaxLength = 20;
         EnigmaEnsembleLbl: Label 'EnigmaEnsemble', MaxLength = 30;
         EnigmaEonLbl: Label 'EnigmaEon', MaxLength = 10;
         EnigmaLbl: Label 'Enigma', MaxLength = 10;
         EonLbl: Label 'Eon', MaxLength = 10;
         EtherealEmbraceLbl: Label 'EtherealEmbrace', MaxLength = 30;
         EtherealLbl: Label 'Ethereal', MaxLength = 10;
-        FlareFusionLbl: Label 'FlareFusion', MaxLength = 20;
-        FlareLbl: Label 'Flare', MaxLength = 10;
         HarmonicHauteLbl: Label 'HarmonicHaute', MaxLength = 30;
         HarmonicLbl: Label 'Harmonic', MaxLength = 10;
         KaleidoKoutureLbl: Label 'KaleidoKouture', MaxLength = 30;
-        LuminaLuxeLbl: Label 'LuminaLuxe', MaxLength = 30;
-        LushLbl: Label 'Lush', MaxLength = 10;
-        LushLoomLbl: Label 'LushLoom', MaxLength = 10;
-        LuxeLbl: Label 'Luxe', MaxLength = 10;
         MirageLbl: Label 'Mirage', MaxLength = 10;
         MirageModeLbl: Label 'MirageMode', MaxLength = 30;
         MosaicLbl: Label 'Mosaic', MaxLength = 10;
@@ -205,28 +193,22 @@ codeunit 5399153 "Inventory General Label Mgmt"
         NouveauLbl: Label 'Nouveau', MaxLength = 10;
         NovaLbl: Label 'Nova', MaxLength = 10;
         NovaNestLbl: Label 'NovaNest', MaxLength = 10;
-        OasisLbl: Label 'Oasis', MaxLength = 10;
         ObsidianLbl: Label 'Obsidian', MaxLength = 10;
         ObsidianOrbitLbl: Label 'ObsidianOrbit', MaxLength = 30;
         OdysseyLbl: Label 'Odyssey', MaxLength = 10;
         OdysseyOutfitLbl: Label 'OdysseyOutfit', MaxLength = 30;
         OpalLbl: Label 'Opal', MaxLength = 10;
         OpalOvationLbl: Label 'OpalOvation', MaxLength = 30;
-        OpulentOasisLbl: Label 'OpulentOasis', MaxLength = 30;
         PanacheLbl: Label 'Panache', MaxLength = 10;
         PantheonLbl: Label 'Pantheon', MaxLength = 10;
         PantheonPulseLbl: Label 'PantheonPulse', MaxLength = 13;
         PetalLbl: Label 'Petal', MaxLength = 10;
         PinnaclePanacheLbl: Label 'PinnaclePanache', MaxLength = 30;
-        PoshAlchemyLbl: Label 'PoshAlchemy', MaxLength = 20;
-        PoshLbl: Label 'Posh', MaxLength = 10;
         PoshPetalLbl: Label 'PoshPetal', MaxLength = 10;
         PulseLbl: Label 'Pulse', MaxLength = 10;
         PulseParagonLbl: Label 'PulseParagon', MaxLength = 20;
         QuasarLbl: Label 'Quasar', MaxLength = 10;
         QuasarQuintetLbl: Label 'QuasarQuintet', MaxLength = 30;
-        QuirkChicLbl: Label 'QuirkChic', MaxLength = 30;
-        QuirkLbl: Label 'Quirk', MaxLength = 10;
         RadiantLbl: Label 'Radiant', MaxLength = 10;
         RadiantRaimentLbl: Label 'RadiantRaiment', MaxLength = 20;
         RadiantReverieLbl: Label 'RadiantReverie', MaxLength = 20;
@@ -235,29 +217,19 @@ codeunit 5399153 "Inventory General Label Mgmt"
         RhapsodyLbl: Label 'Rhapsody', MaxLength = 10;
         RhapsodyRaimentLbl: Label 'RhapsodyRaiment', MaxLength = 20;
         RiftLbl: Label 'Rift', MaxLength = 10;
-        SableSilhouetteLbl: Label 'SableSilhouette', MaxLength = 30;
-        SolsticeStitchLbl: Label 'SolsticeStitch', MaxLength = 20;
         StellarLbl: Label 'Stellar', MaxLength = 10;
         StellarSartorialLbl: Label 'StellarSartorial', MaxLength = 20;
-        StellarStrideLbl: Label 'StellarStride', MaxLength = 13;
-        StrideLbl: Label 'Stride', MaxLength = 10;
         SvelteSynergyLbl: Label 'SvelteSynergy', MaxLength = 30;
         SynergyLbl: Label 'Synergy', MaxLength = 10;
         TrendyLbl: Label 'Trendy', MaxLength = 10;
-        UrbanLbl: Label 'URBAN', MaxLength = 10;
-        UrbanLoomLbl: Label 'URBAN LOOM', MaxLength = 30;
         VanguardLbl: Label 'Vanguard', MaxLength = 10;
         VelourLbl: Label 'Velour', MaxLength = 10;
         VelourVirtuosoLbl: Label 'VelourVirtuoso', MaxLength = 30;
-        VelvetLbl: Label 'VELVET', MaxLength = 10;
         VelvetVanguardLbl: Label 'VelvetVanguard', MaxLength = 30;
         VelvetVerveLbl: Label 'VelvetVerve', MaxLength = 11;
-        VelvetVistaLbl: Label 'VELVET VISTA', MaxLength = 30;
         VerveLbl: Label 'Verve', MaxLength = 10;
-        VerveVistaLbl: Label 'VerveVista', MaxLength = 10;
         VerveVortexLbl: Label 'VerveVortex', MaxLength = 11;
         VervoLbl: Label 'Vervo', MaxLength = 10;
-        VistaLbl: Label 'Vista', MaxLength = 10;
         VividLbl: Label 'Vivid', MaxLength = 10;
         VividWhimLbl: Label 'VividWhim', MaxLength = 30;
         VogueVortexLbl: Label 'VogueVortex', MaxLength = 11;
@@ -399,17 +371,13 @@ codeunit 5399153 "Inventory General Label Mgmt"
         AvailableSalesLbl: Label 'AvailableSales', MaxLength = 50;
         BackLbl: Label 'Back', MaxLength = 10;
         BcbefashiondevLbl: Label 'bcbefashiondev', MaxLength = 50;
-        BETernaFashionLbl: Label 'BeTerna Fashion', MaxLength = 30;
-        BinocularsBD10x52BRLbl: Label 'Binoculars BD 10 x 52 BR', MaxLength = 50;
         DatabaseLbl: Label 'Database', MaxLength = 10;
         DetailLbl: Label 'Detail', MaxLength = 10;
         EingTok: Label 'Eing', Locked = true, MaxLength = 10;
         EinlagkommLbl: Label 'Einlagkomm', MaxLength = 10;
-        ElysianThreadsLbl: Label 'ElysianThreads', MaxLength = 20;
         EmailTok: Label 'EmailBevadDavon', Locked = true, MaxLength = 20;
         EpicLbl: Label 'Epic', MaxLength = 10;
         FashionCloudLbl: Label 'FashionCloud', MaxLength = 50;
-        FashionLbl: Label 'FASHION', MaxLength = 10;
         FcCodeTok: Label 'FcCode', Locked = true, MaxLength = 10;
         FrontLbl: Label 'Front', MaxLength = 10;
         GroupIdNumbersLbl: Label 'GroupIdNumbers', MaxLength = 100;
@@ -449,14 +417,10 @@ codeunit 5399153 "Inventory General Label Mgmt"
         RetLabelLbl: Label 'Ret-Label', MaxLength = 10;
         ShoesLbl: Label 'Shoes', MaxLength = 30;
         SideLbl: Label 'Side', MaxLength = 10;
-        SilhouetteLbl: Label 'Silhouette', MaxLength = 10;
         SketchLbl: Label 'Sketch', MaxLength = 10;
-        SonstTok: Label 'Sonst', Locked = true, MaxLength = 20;
         StickOnSmallLbl: Label 'StickOnSmall', MaxLength = 20;
-        StitchLbl: Label 'Stitch', MaxLength = 10;
         StyleLbl: Label 'Style', MaxLength = 10;
-        ThreadsLbl: Label 'Threads', MaxLength = 10;
-        TieScarfLbl: Label 'TieScarf', MaxLength = 20;
+        TieScarfLbl: Label 'Tie Scarf', MaxLength = 20;
         TransitPrefixLbl: Label 'GetTransitPrefix', MaxLength = 20;
         VendorInvoiceNo5678Tok: Label '5678', Locked = true, MaxLength = 20;
         VendorShipmentNo1234Tok: Label '1234', Locked = true, MaxLength = 20;
@@ -1105,11 +1069,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(AuroraStyleLbl);
     end;
 
-    procedure GetCelestiaCrazeLbl(): Text[30]
-    begin
-        exit(CelestiaCrazeLbl);
-    end;
-
     procedure GetCelestialCipherLbl(): Text[30]
     begin
         exit(CelestialCipherLbl);
@@ -1148,11 +1107,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetCoutureLbl(): Code[10]
     begin
         exit(CoutureLbl);
-    end;
-
-    procedure GetCrazeLbl(): Code[10]
-    begin
-        exit(CrazeLbl);
     end;
 
     procedure GetCrestCoutureLbl(): Text[30]
@@ -1220,11 +1174,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(EclatLbl);
     end;
 
-    procedure GetEleganceLbl(): Code[10]
-    begin
-        exit(EleganceLbl);
-    end;
-
     procedure GetElysiumLbl(): Code[10]
     begin
         exit(ElysiumLbl);
@@ -1243,21 +1192,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetEmberLbl(): Code[10]
     begin
         exit(EmberLbl);
-    end;
-
-    procedure GetEnchantEssenceLbl(): Text[30]
-    begin
-        exit(EnchantEssenceLbl);
-    end;
-
-    procedure GetEnchantLbl(): Code[10]
-    begin
-        exit(EnchantLbl);
-    end;
-
-    procedure GetEnigmaEleganceLbl(): Code[20]
-    begin
-        exit(EnigmaEleganceLbl);
     end;
 
     procedure GetEnigmaEnsembleLbl(): Text[30]
@@ -1290,16 +1224,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(EtherealLbl);
     end;
 
-    procedure GetFlareFusionLbl(): Code[20]
-    begin
-        exit(FlareFusionLbl);
-    end;
-
-    procedure GetFlareLbl(): Code[10]
-    begin
-        exit(FlareLbl);
-    end;
-
     procedure GetHarmonicHauteLbl(): Text[30]
     begin
         exit(HarmonicHauteLbl);
@@ -1313,26 +1237,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetKaleidoKoutureLbl(): Text[30]
     begin
         exit(KaleidoKoutureLbl);
-    end;
-
-    procedure GetLuminaLuxeLbl(): Text[30]
-    begin
-        exit(LuminaLuxeLbl);
-    end;
-
-    procedure GetLushLbl(): Code[10]
-    begin
-        exit(LushLbl);
-    end;
-
-    procedure GetLushLoomLbl(): Code[10]
-    begin
-        exit(LushLoomLbl);
-    end;
-
-    procedure GetLuxeLbl(): Code[10]
-    begin
-        exit(LuxeLbl);
     end;
 
     procedure GetMirageLbl(): Code[10]
@@ -1420,11 +1324,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(NovaNestLbl);
     end;
 
-    procedure GetOasisLbl(): Code[10]
-    begin
-        exit(OasisLbl);
-    end;
-
     procedure GetObsidianLbl(): Code[10]
     begin
         exit(ObsidianLbl);
@@ -1455,11 +1354,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(OpalOvationLbl);
     end;
 
-    procedure GetOpulentOasisLbl(): Text[30]
-    begin
-        exit(OpulentOasisLbl);
-    end;
-
     procedure GetPanacheLbl(): Code[10]
     begin
         exit(PanacheLbl);
@@ -1485,16 +1379,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(PinnaclePanacheLbl);
     end;
 
-    procedure GetPoshAlchemyLbl(): Code[20]
-    begin
-        exit(PoshAlchemyLbl);
-    end;
-
-    procedure GetPoshLbl(): Code[10]
-    begin
-        exit(PoshLbl);
-    end;
-
     procedure GetPoshPetalLbl(): Text[30]
     begin
         exit(PoshPetalLbl);
@@ -1518,16 +1402,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetQuasarQuintetLbl(): Text[30]
     begin
         exit(QuasarQuintetLbl);
-    end;
-
-    procedure GetQuirkChicLbl(): Text[30]
-    begin
-        exit(QuirkChicLbl);
-    end;
-
-    procedure GetQuirkLbl(): Code[10]
-    begin
-        exit(QuirkLbl);
     end;
 
     procedure GetRadiantLbl(): Code[10]
@@ -1570,16 +1444,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(RiftLbl);
     end;
 
-    procedure GetSableSilhouetteLbl(): Text[30]
-    begin
-        exit(SableSilhouetteLbl);
-    end;
-
-    procedure GetSolsticeStitchLbl(): Code[20]
-    begin
-        exit(SolsticeStitchLbl);
-    end;
-
     procedure GetStellarLbl(): Code[10]
     begin
         exit(StellarLbl);
@@ -1588,16 +1452,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetStellarSartorialLbl(): Code[20]
     begin
         exit(StellarSartorialLbl);
-    end;
-
-    procedure GetStellarStrideLbl(): Code[20]
-    begin
-        exit(StellarStrideLbl);
-    end;
-
-    procedure GetStrideLbl(): Code[10]
-    begin
-        exit(StrideLbl);
     end;
 
     procedure GetSvelteSynergyLbl(): Text[30]
@@ -1615,16 +1469,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(TrendyLbl);
     end;
 
-    procedure GetUrbanLbl(): Code[10]
-    begin
-        exit(UrbanLbl);
-    end;
-
-    procedure GetUrbanLoomLbl(): Text[30]
-    begin
-        exit(UrbanLoomLbl);
-    end;
-
     procedure GetVanguardLbl(): Code[10]
     begin
         exit(VanguardLbl);
@@ -1640,11 +1484,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(VelourVirtuosoLbl);
     end;
 
-    procedure GetVelvetLbl(): Code[10]
-    begin
-        exit(VelvetLbl);
-    end;
-
     procedure GetVelvetVanguardLbl(): Text[30]
     begin
         exit(VelvetVanguardLbl);
@@ -1655,21 +1494,11 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(VelvetVerveLbl);
     end;
 
-    procedure GetVelvetVistaLbl(): Text[30]
-    begin
-        exit(VelvetVistaLbl);
-    end;
-
     // --- Auto-generated Getter Methods for Unused Variables (2) ---
 
     procedure GetVerveLbl(): Code[10]
     begin
         exit(VerveLbl);
-    end;
-
-    procedure GetVerveVistaLbl(): Code[10]
-    begin
-        exit(VerveVistaLbl);
     end;
 
     procedure GetVerveVortexLbl(): Text[30]
@@ -1680,11 +1509,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetVervoLbl(): Code[10]
     begin
         exit(VervoLbl);
-    end;
-
-    procedure GetVistaLbl(): Code[10]
-    begin
-        exit(VistaLbl);
     end;
 
     procedure GetVividLbl(): Code[10]
@@ -2309,16 +2133,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(BcbefashiondevLbl);
     end;
 
-    procedure GetBETernaFashionLbl(): Text[30]
-    begin
-        exit(BETernaFashionLbl);
-    end;
-
-    procedure GetBinocularsBD10x52BRLbl(): Text[50]
-    begin
-        exit(BinocularsBD10x52BRLbl);
-    end;
-
     procedure GetDatabaseLbl(): Code[10]
     begin
         exit(DatabaseLbl);
@@ -2339,11 +2153,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(EinlagkommLbl);
     end;
 
-    procedure GetElysianThreadsLbl(): Code[20]
-    begin
-        exit(ElysianThreadsLbl);
-    end;
-
     procedure GetEmailLbl(): Code[20]
     begin
         exit(EmailTok);
@@ -2357,11 +2166,6 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetFashionCloudLbl(): Text[50]
     begin
         exit(FashionCloudLbl);
-    end;
-
-    procedure GetFashionLbl(): Code[10]
-    begin
-        exit(FashionLbl);
     end;
 
     procedure GetFcCodeTok(): Code[10]
@@ -2564,19 +2368,9 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(SideLbl);
     end;
 
-    procedure GetSilhouetteLbl(): Code[10]
-    begin
-        exit(SilhouetteLbl);
-    end;
-
     procedure GetSketchLbl(): Code[10]
     begin
         exit(SketchLbl);
-    end;
-
-    procedure GetSonstTok(): Code[20]
-    begin
-        exit(SonstTok);
     end;
 
     procedure GetStickOnSmallLbl(): Code[20]
@@ -2584,19 +2378,9 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(StickOnSmallLbl);
     end;
 
-    procedure GetStitchLbl(): Code[10]
-    begin
-        exit(StitchLbl);
-    end;
-
     procedure GetStyleLbl(): Code[10]
     begin
         exit(StyleLbl);
-    end;
-
-    procedure GetThreadsLbl(): Code[10]
-    begin
-        exit(ThreadsLbl);
     end;
 
     procedure GetTieScarfLbl(): Code[20]
@@ -2672,4 +2456,3 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(SharedLabelProvider.GetRohmatTok());
     end;
 }
-

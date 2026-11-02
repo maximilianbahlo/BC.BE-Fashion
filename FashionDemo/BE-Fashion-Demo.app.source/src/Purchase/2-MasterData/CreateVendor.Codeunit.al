@@ -28,19 +28,15 @@ codeunit 5594486 "Create Vendor"
         Counter: Integer;
         PreviousCurrencyCode: Code[10];
 
-
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        // CreateVendors
         // Germany - Leipzig
         CreateVendorStilvollModeGmbH();
         CreateVendorGlanzUndGlamourAG();
-        CreateVendorModehausMllerKG();
         CreateVendorSchickSchnGmbH();
         CreateVendorFashionistaAG();
-        CreateVendorHereihaTextilGmbH();
         CreateVendorFashionistasHavenKG();
         CreateVendorModehausZuberGmbH();
         CreateVendorFashionistasParadiseAG();
@@ -50,7 +46,6 @@ codeunit 5594486 "Create Vendor"
         CreateVendorTrendsetterKG();
         CreateVendorModekenigAG();
         CreateVendorFashionQueenGmbH();
-        CreateVendorStilvollCoutureAG();
         CreateVendorModehausZwlferGmbH();
         CreateVendorFashionistasStyleAG();
 
@@ -76,7 +71,6 @@ codeunit 5594486 "Create Vendor"
         // Germany - Hamburg
         CreateVendorFashionistaZoneKG();
         CreateVendorModehausZimmermannGmbH();
-        CreateVendorModehausZieglerKG();
 
         // Germany - Cologne
         CreateVendorModehausZinkGmbH();
@@ -98,8 +92,6 @@ codeunit 5594486 "Create Vendor"
         CreateVendorFashionEuropeInternational();
         CreateVendorStyleSocksDOO();
         CreateVendorAlpinesSPA();
-        CreateVendorIceBearGmbH();
-        CreateVendorFashionTextileAG();
         CreateVendorChicCoutureSpA();
 
         // International
@@ -108,7 +100,6 @@ codeunit 5594486 "Create Vendor"
         CreateVendorGlobalInternationalLtd();
         CreateVendorChicTextilesLtd();
         CreateVendorFashionFocusGroup();
-        CreateVendorChicCreationsLtd();
         CreateVendorStyleEssenceCoLtd();
         CreateVendorEliteApparelExchangeLtd();
         CreateVendorPhoenixCouture();
@@ -128,58 +119,38 @@ codeunit 5594486 "Create Vendor"
             exit;
 
         // Germany - Leipzig Extended
-        CreateVendorModehausZwickKG();
+        CreateVendorHereihaTextilGmbH();
 
         // Germany - Chemnitz Extended
         CreateVendorFashionistasPlaceGmbH();
-        CreateVendorModehausZwirnerAG();
-        CreateVendorFashionistasSelectionKG();
 
         // Germany - Erfurt Extended
         CreateVendorModehausSchmidtKG();
-        CreateVendorModehausWagnerGmbH();
 
         // Germany - Munich Extended
         CreateVendorFashionistaWorldGmbH();
 
         // Germany - Hamburg Extended
         CreateVendorFashionistasClosetAG();
-        CreateVendorFashionistasCollectionGmbH();
 
         // Germany - Cologne Extended
         CreateVendorModehausZollerKG();
-        CreateVendorFashionistasGalleryGmbH();
 
         // Germany - Berlin Extended
-        CreateVendorEleganzBoutiqueAG();
-        CreateVendorFashionQueenKG();
         CreateVendorHerrenausstattungKG();
         CreateVendorAccessoireKG();
         CreateVendorTRENDY();
-        CreateVendorModeAgenturKnig();
 
         // Intercompany Extended
         CreateVendorFashionAG();
-        CreateVendorFashionGmbH();
 
         // EU Extended
-        CreateVendorFashionTrendsGmbH();
-        CreateVendorChicGMBH();
-        CreateVendorEleganceDOO();
-        CreateVendorEleganceGMBH();
         CreateVendorEleganceAGSpA();
-        CreateVendorVogueAG();
+        CreateVendorIceBearGmbH();
+        CreateVendorFashionTextileAG();
 
         // International Extended
-        CreateVendorEliteElegance();
-        CreateVendorZaneZephyr();
-        CreateVendorOpulent();
-        CreateVendorElegantThreadsCo();
-        CreateVendorDazzlingDermaDesigns();
-        CreateVendorVogueVisions();
-        CreateVendorTrendyThreads();
-        CreateVendorStyleSculptExports();
-        CreateVendorBelleLady();
+        CreateVendorChicCreationsLtd();
     end;
 
     //Germany-Leipzig Vendors
@@ -194,13 +165,6 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetGlanzUndGlamourAGLbl(), AddressLabels.GetAddressKarlLiebknechtStrasse141Tok(), AddressLabels.GetPostCode04275Tok(), AddressLabels.GetCityLeipzigLbl(), '', ContactLabels.GetLauraSchneiderLbl(), '', CountryRegionModule.CreateGermany(), VendorCommonLabels.GetVATRegNoDE999999999Tok(), '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms21DaysTok(), ShipmentModule.CreateShipmentMethodDeliveredDutyPaid(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorModehausMllerKG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetModehausMllerKGLbl(), AddressLabels.GetAddressGeorgSchwarzStrasse140Tok(), AddressLabels.GetPostCode04179Tok(), AddressLabels.GetCityLeipzigLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -250,13 +214,6 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorModehausZwickKG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetModehausZwickKGLbl(), AddressLabels.GetAddressBeethovenstrasse22Tok(), AddressLabels.GetPostCode04347SpaceTok(), AddressLabels.GetCityLeipzigLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', CountryRegionModule.CreateNorway(), '', '', '', '', '', '', '', '', VendorCommonLabels.GetEDIPartnerCodeDEUTok());
-        exit(VendorGlobal."No.");
-    end;
-
     // Germany - Chemnitz Vendors
     procedure CreateVendorEleganzBoutiqueGmbH(): Code[20]
     begin
@@ -286,31 +243,10 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorStilvollCoutureAG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetStilvollCoutureAGLbl(), AddressLabels.GetAddressWettinerstrasse18Tok(), AddressLabels.GetPostCode09116SpaceTok(), AddressLabels.GetCityChemnitzLbl(), '', ContactLabels.GetMarieWachmannLbl(), '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorFashionistasPlaceGmbH(): Code[20]
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetFashionistasPlaceGmbHLbl(), AddressLabels.GetAddressGoetheplatz15Tok(), AddressLabels.GetPostCode09114SpaceTok(), AddressLabels.GetCityChemnitzLbl(), '', ContactLabels.GetHerrMustermannLbl(), '', CountryRegionModule.CreateGermany(), VendorCommonLabels.GetVATRegNoDE355234345Tok(), '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorModehausZwirnerAG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetModehausZwirnerAGLbl(), AddressLabels.GetAddressStrDerNationen62Tok(), AddressLabels.GetPostCode09111Tok(), AddressLabels.GetCityChemnitzLbl(), '', '', '', '', '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorFashionistasSelectionKG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetFashionistasSelectionKGLbl(), AddressLabels.GetAddressSchlossplatz9Tok(), AddressLabels.GetPostCode09113SpaceTok(), AddressLabels.GetCityChemnitzLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -354,13 +290,6 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetFashionistaBoutiqueKGLbl(), AddressLabels.GetAddressJuriGagarinRing1Tok(), AddressLabels.GetPostCode99084SpaceTok(), AddressLabels.GetCityErfurtLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms1Month8DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorModehausWagnerGmbH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetModehausWagnerGmbHLbl(), AddressLabels.GetAddressHumboldtstrasse32Tok(), AddressLabels.GetPostCode99085SpaceTok(), AddressLabels.GetCityErfurtLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms21DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -459,20 +388,6 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorModehausZieglerKG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetModehausZieglerKGLbl(), AddressLabels.GetAddressGutenbergweg9Tok(), AddressLabels.GetPostCode20354Tok(), AddressLabels.GetCityHamburgLbl(), '', ContactLabels.GetWinfriedWeberLbl(), '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorFashionistasCollectionGmbH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetFashionistasCollectionGmbHLbl(), AddressLabels.GetAddressSchillerweg14Tok(), AddressLabels.GetPostCode20457Tok(), AddressLabels.GetCityHamburgLbl(), '', ContactLabels.GetClaudiaPetersLbl(), '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     // Germany - Cologne Vendors
     procedure CreateVendorModehausZinkGmbH(): Code[20]
     begin
@@ -495,13 +410,6 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorFashionistasGalleryGmbH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetFashionistasGalleryGmbHLbl(), AddressLabels.GetAddressWettinerstrasse35Tok(), AddressLabels.GetPostCode50931Tok(), AddressLabels.GetCityKlnLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', VendorCommonLabels.GetVendorPaymentTerms21DaysTok(), CreateShipmentMethod.CreateDeliveryShipmentMethod(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorModehausZornAG(): Code[20]
     begin
         Clear(VendorGlobal);
@@ -510,20 +418,6 @@ codeunit 5594486 "Create Vendor"
     end;
 
     // Germany - Berlin Vendors
-    procedure CreateVendorEleganzBoutiqueAG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetEleganzBoutiqueAGLbl(), AddressLabels.GetAddressAlexanderplatz15Tok(), AddressLabels.GetPostCode10178Tok(), AddressLabels.GetCityBerlinLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorFashionQueenKG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetFashionQueenKGLbl(), AddressLabels.GetAddressFriedrichstrasse28Tok(), AddressLabels.GetPostCode10969Tok(), AddressLabels.GetCityBerlinLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorEPIC(): Code[20]
     begin
         Clear(VendorGlobal);
@@ -566,13 +460,6 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorModeAgenturKnig(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetModeAgenturKnigLbl(), AddressLabels.GetAddressSpandauerStrasse7Tok(), AddressLabels.GetPostCode10178Tok(), AddressLabels.GetCityBerlinLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorHempelSportschuheGmbH(): Code[20]
     begin
         Clear(VendorGlobal);
@@ -603,47 +490,12 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorFashionGmbH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetFashionGmbHLbl(), '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     // EU Vendors
-    procedure CreateVendorFashionTrendsGmbH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetFashionTrendsGmbHLbl(), AddressLabels.GetAddressLadestr210Tok(), AddressLabels.GetPostCodeAT6330Tok(), AddressLabels.GetCityKufsteinLbl(), '', '', '', CountryRegionModule.CreateAustria(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetEULbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorStyleImportExport(): Code[20]
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetStyleImportExportLbl(), AddressLabels.GetAddressPostfach49Tok(), '', AddressLabels.GetCityLichtenvoordeLbl(), '', '', '', CountryRegionModule.CreateNetherlands(), '', '', '', AddressLabels.GetAddress2GalileiStraat10Lbl(), '', '', '', '', InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetEULbl(), '');
         AddProdComponentLocationCodes(VendorGlobal, VendorGlobal."No.");
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorChicGMBH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetChicGMBHLbl(), AddressLabels.GetAddressPostfach106Tok(), AddressLabels.GetPostCode7600Tok(), AddressLabels.GetCityAlmeloLbl(), '', '', '', CountryRegionModule.CreateNetherlands(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetEULbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorEleganceDOO(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetEleganceDOOLbl(), AddressLabels.GetAddressBuchungsweg2Tok(), AddressLabels.GetPostCode04229Tok(), AddressLabels.GetCityLeipzigLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateGermany(), '', '', '', '', '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), '', InventoryLabelMgmt.GetEULbl(), InventoryLabelMgmt.GetEULbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorEleganceGMBH(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetEleganceGMBHLbl(), AddressLabels.GetAddressElisabethinergasse22Tok(), AddressLabels.GetPostCodeA8020Tok(), AddressLabels.GetCityGrazLbl(), '', '', '', CountryRegionModule.CreateAustria(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms7DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetEULbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -658,13 +510,6 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetFashionEuropeInternationalLbl(), AddressLabels.GetAddressFountainBusinessParkBuilding3Tok(), AddressLabels.GetPostCodeBE2880Tok(), AddressLabels.GetCityBornemLbl(), '', '', '', CountryRegionModule.CreateBelgium(), '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), AddressLabels.GetAddress2CVanKerckhovenLbl(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetEULbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorVogueAG(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetVogueAGLbl(), AddressLabels.GetAddressSirupminenstrasse3Tok(), AddressLabels.GetPostCode03131Tok(), AddressLabels.GetCityAnkhMorporkLbl(), '', '', '', CountryRegionModule.CreateBangladesh(), '', '', '', '', '', '', '', '', '', '', '');
         exit(VendorGlobal."No.");
     end;
 
@@ -705,20 +550,6 @@ codeunit 5594486 "Create Vendor"
     end;
 
     // International Vendors
-    procedure CreateVendorEliteElegance(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetEliteEleganceLbl(), '', '', '', '', '', '', '', '', '', '', LocationModule.CreateLocationCentralWarehouseWholesale(), '', SalesPnPurchaserModule.CreateSalespersonPurchaserMaximilianBahlo(), VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodCostInsuranceFreight(), InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), VendorCommonLabels.GetEDIPartnerCodeDEUTok());
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorZaneZephyr(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetZaneZephyrLbl(), '', '', AddressLabels.GetCityKarachiLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreatePakistan(), '', '', '', AddressLabels.GetAddress2PlotNo46Sector78Lbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorHarmonySA(): Code[20]
     begin
         Clear(VendorGlobal);
@@ -754,20 +585,6 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorOpulent(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetOpulentLbl(), AddressLabels.GetAddressGuenesliBaglarMahTok(), AddressLabels.GetPostCode34540Tok(), AddressLabels.GetCityIstanbulLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateTurkey(), '', '', '', AddressLabels.GetAddress2YalcinKoresCadLbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorElegantThreadsCo(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetElegantThreadsCoLbl(), AddressLabels.GetAddressPlot47Sector7ATok(), '', AddressLabels.GetCityKarachiLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreatePakistan(), '', '', '', AddressLabels.GetAddress2TanneryZoneKorangiLbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorFashionFocusGroup(): Code[20]
     begin
         Clear(VendorGlobal);
@@ -782,24 +599,10 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorDazzlingDermaDesigns(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetDazzlingDermaDesignsLbl(), '', '', AddressLabels.GetCityBornovaIzmirLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateTurkey(), '', '', '', AddressLabels.GetAddress2UniversiteCad3741Lbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorStyleEssenceCoLtd(): Code[20]
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetStyleEssenceCoLtdLbl(), AddressLabels.GetAddress14339ShinIIBuildTok(), '', AddressLabels.GetCitySeoulLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateKorea(), '', '', '', AddressLabels.GetAddress2SamsungDongKangLbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorVogueVisions(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetVogueVisionsLbl(), AddressLabels.GetAddressA292OkhlaIndlTok(), AddressLabels.GetPostCode110020Tok(), AddressLabels.GetCityNeuDelhiLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateIndia(), '', '', '', AddressLabels.GetAddress2AreaPhase1Lbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -822,13 +625,6 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetFashionLeatherProductsLbl(), AddressLabels.GetAddressXiguoTangnanTok(), '', AddressLabels.GetCityZhejiangLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateChina(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorTrendyThreads(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetTrendyThreadsLbl(), AddressLabels.GetAddressBaishiqiaoRoadTok(), '', AddressLabels.GetCityBeijingLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateChina(), '', '', '', AddressLabels.GetAddress2HaidanDistrictLbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -861,13 +657,6 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
-    procedure CreateVendorStyleSculptExports(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetStyleSculptExportsLbl(), AddressLabels.GetAddress1467ARoadNo13Tok(), AddressLabels.GetPostCode110019Tok(), AddressLabels.GetCityNeuDelhiLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateIndia(), '', '', '', AddressLabels.GetAddress2GovindpuriLbl(), '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
     procedure CreateVendorChicGlam(): Code[20]
     begin
         Clear(VendorGlobal);
@@ -887,13 +676,6 @@ codeunit 5594486 "Create Vendor"
     begin
         Clear(VendorGlobal);
         InsertData(VendorGlobal, VendorNameLabels.GetFashionJetDistributionConceptLbl(), AddressLabels.GetAddressHauptstrasseTok(), AddressLabels.GetPostCodeCH75Tok(), AddressLabels.GetCityStMoritzLbl(), '', '', '', CountryRegionModule.CreateSwitzerland(), '', '', '', LocationModule.CreateLocationFloatingGoodsCentralWarehouse(), '', '', VendorCommonLabels.GetVendorPaymentTerms14DaysTok(), ShipmentModule.CreateShipmentMethodFreeOnBoard(), InventoryLabelMgmt.GetPostingGroupAUSLANDLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
-        exit(VendorGlobal."No.");
-    end;
-
-    procedure CreateVendorBelleLady(): Code[20]
-    begin
-        Clear(VendorGlobal);
-        InsertData(VendorGlobal, VendorNameLabels.GetBelleLadyLbl(), AddressLabels.GetAddressA165PreetViharTok(), AddressLabels.GetPostCode110092Tok(), AddressLabels.GetCityNeuDelhiLbl(), '', '', CurrencyModule.CreateCurrencyExchangeRatesfromUSD(), CountryRegionModule.CreateIndia(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetPostingGroupEXPORTLbl(), '');
         exit(VendorGlobal."No.");
     end;
 
@@ -1009,7 +791,3 @@ codeunit 5594486 "Create Vendor"
         Vendor.Modify(true);
     end;
 }
-
-
-
-

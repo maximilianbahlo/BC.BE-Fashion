@@ -9,7 +9,6 @@ codeunit 5241253 "Customer Name Labels"
         // ========================================
         // CONTACT NAMES
         // ========================================
-        ContactJoachimStengerLbl: Label 'Joachim Stenger', MaxLength = 100;
         ContactKarstenSchneiderLbl: Label 'Karsten Schneider', MaxLength = 100;
         ContactMarionSchferLbl: Label 'Marion Schäfer', MaxLength = 100;
         ContactMartinPeterLbl: Label 'Martin Peter', MaxLength = 100;
@@ -19,10 +18,8 @@ codeunit 5241253 "Customer Name Labels"
         // ========================================
         CustomerNameActiveChicKGLbl: Label 'ActiveChic KG', MaxLength = 100;
         CustomerNameActiveWearGmbHLbl: Label 'ActiveWear GmbH', MaxLength = 100;
-        CustomerNameAlpineCoutureGmbHLbl: Label 'Alpine Couture GmbH', MaxLength = 100;
         CustomerNameAmericanBaseLbl: Label 'American Base', MaxLength = 100;
         CustomerNameAugsburgAllureLbl: Label 'Augsburg Allure', MaxLength = 100;
-        CustomerNameBEDAVLbl: Label 'BEDAV', MaxLength = 100;
         CustomerNameBerlinBoutiqueLbl: Label 'Berlin Boutique', MaxLength = 100;
         CustomerNameBerlinChicLbl: Label 'Berlin Chic', MaxLength = 100;
         CustomerNameBielefeldBoutiqueLbl: Label 'Bielefeld Boutique', MaxLength = 100;
@@ -32,7 +29,6 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameChicJeansModeLbl: Label 'Chic Jeans & Mode', MaxLength = 100;
         CustomerNameChicTrendsLtdLbl: Label 'Chic Trends Ltd.', MaxLength = 100;
         CustomerNameCityChicModenLbl: Label 'CityChic Moden', MaxLength = 100;
-        CustomerNameDanielLbl: Label 'Daniel', MaxLength = 100;
         CustomerNameDenimDestinyWiewelLbl: Label 'DenimDestiny Wiewel', MaxLength = 100;
         CustomerNameDenimHubTradingHouseLbl: Label 'DenimHub Trading House', MaxLength = 100;
         CustomerNameDortmundDivaLbl: Label 'Dortmund Diva', MaxLength = 100;
@@ -40,21 +36,13 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameEleganceEmporiumWiesbadenLbl: Label 'Elegance Emporium Wiesbaden', MaxLength = 100;
         CustomerNameEliteCoutureKlnLbl: Label 'Elite Couture Köln', MaxLength = 100;
         CustomerNameEsbjergSkindPelzNVLbl: Label 'Esbjerg Skind & Pelz  N/V', MaxLength = 100;
-        CustomerNameEssenEleganceLbl: Label 'Essen Elegance', MaxLength = 100;
-        CustomerNameEssenElegance1Lbl: Label 'Essen Elegance 1', MaxLength = 100;
-        CustomerNameEssenElegance2Lbl: Label 'Essen Elegance 2', MaxLength = 100;
-        CustomerNameEssenElegance3Lbl: Label 'Essen Elegance 3', MaxLength = 100;
         CustomerNameEtherealEleganceKGLbl: Label 'Ethereal Elegance KG', MaxLength = 100;
-        CustomerNameEtherealEleganceKGNordLbl: Label 'Ethereal Elegance KG (Nord)', MaxLength = 100;
         CustomerNameEuroStylePointLbl: Label 'EuroStyle Point', MaxLength = 100;
-        CustomerNameFashionFootwearZaisenbergerLbl: Label 'Fashion Footwear Zaisenberger', MaxLength = 100;
         CustomerNameFashionFusionLbl: Label 'FashionFusion', MaxLength = 100;
         CustomerNameFashionHubLbl: Label 'FashionHub', MaxLength = 100;
         CustomerNameFashionistaCoLbl: Label 'Fashionista Co.', MaxLength = 100;
-        CustomerNameFashionistaPeterLustigLbl: Label 'Fashionista Peter Lustig', MaxLength = 100;
         CustomerNameFashionLandVasiliosLbl: Label 'FashionLand Vasilios', MaxLength = 100;
         CustomerNameFashionXpressLbl: Label 'FashionXpress', MaxLength = 100;
-        CustomerNameFischersFashionHouseLbl: Label 'Fischer''s Fashion House', MaxLength = 100;
         CustomerNameFurStylePelzhausLbl: Label 'FurStyle Pelzhaus', MaxLength = 100;
         CustomerNameGachTrachtenmodenLbl: Label 'Gach Trachtenmoden', MaxLength = 100;
         CustomerNameGieenGlamLbl: Label 'Gießen Glam', MaxLength = 100;
@@ -62,7 +50,6 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameHalleHauteLbl: Label 'Halle Haute', MaxLength = 100;
         CustomerNameHamburgHauteLbl: Label 'Hamburg Haute', MaxLength = 100;
         CustomerNameHamburgHavenLbl: Label 'Hamburg Haven', MaxLength = 100;
-        CustomerNameHelmutMllerLbl: Label 'Helmut Müller', MaxLength = 100;
         CustomerNameHuelshoffLeatherFurFashionLbl: Label 'Huelshoff Leather-Fur-Fashion', MaxLength = 100;
         CustomerNameJeanDesignsLbl: Label 'Jean Designs', MaxLength = 100;
         CustomerNameJungeModeAuerLbl: Label 'Junge Mode  Auer', MaxLength = 100;
@@ -74,16 +61,11 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameLeipzigLuxeLbl: Label 'Leipzig Luxe', MaxLength = 100;
         CustomerNameLuxeThreadsEmporiumSalesLbl: Label 'Luxe Threads Emporium Sales', MaxLength = 100;
         CustomerNameMagdeburgModeLbl: Label 'Magdeburg Mode', MaxLength = 100;
-        CustomerNameMaggiesLbl: Label 'Maggie`s', MaxLength = 100;
-        CustomerNameMaxMustermannLbl: Label 'Max Mustermann', MaxLength = 100;
-        CustomerNameMeyerRolandLbl: Label 'Meyer Roland', MaxLength = 100;
         CustomerNameMontanaStyleMeidGmbHLbl: Label 'MontanaStyle Meid GmbH', MaxLength = 100;
         CustomerNameMuellerTextilhausLbl: Label 'Mueller Textilhaus', MaxLength = 100;
-        CustomerNameMllerStyleHubGmbHLbl: Label 'Müller''s Style Hub GmbH', MaxLength = 100;
         CustomerNameMnsterModeLbl: Label 'Münster Mode', MaxLength = 100;
         CustomerNameNrnbergNouveauLbl: Label 'Nürnberg Nouveau', MaxLength = 100;
         CustomerNamePassageStylesLbl: Label 'Passage Styles', MaxLength = 100;
-        CustomerNamePaulChicenkoferLbl: Label 'Paul Chicenkofer', MaxLength = 100;
         CustomerNamePoeschelModenLbl: Label 'Poeschel Moden', MaxLength = 100;
         CustomerNamePolsadoroStylesLbl: Label 'Polsadoro Styles', MaxLength = 100;
         CustomerNamePowerModeGmbHLbl: Label 'PowerMode GmbH', MaxLength = 100;
@@ -95,7 +77,6 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameRosenheimRunwayLbl: Label 'Rosenheim Runway', MaxLength = 100;
         CustomerNameRunwayRendezvousLbeckLbl: Label 'Runway Rendezvous Lübeck', MaxLength = 100;
         CustomerNameSaarbrckenStyleLbl: Label 'Saarbrücken Style', MaxLength = 100;
-        CustomerNameSapphireSilhouettesCoutureLbl: Label 'Sapphire Silhouettes Couture', MaxLength = 100;
         CustomerNameSiegerWernbacherKEGNLbl: Label 'Sieger Wernbacher KEG       N', MaxLength = 100;
         CustomerNameSilkSymphonyDesignsLbl: Label 'SilkSymphony Designs', MaxLength = 100;
         CustomerNameSportSphereGmbHLbl: Label 'SportSphere GmbH', MaxLength = 100;
@@ -104,15 +85,12 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameStyleHubDortmundLbl: Label 'StyleHub Dortmund', MaxLength = 100;
         CustomerNameStyleSynergyGmbHCoLbl: Label 'StyleSynergy GmbH & Co.', MaxLength = 100;
         CustomerNameSwissStylesLbl: Label 'SwissStyles', MaxLength = 100;
-        CustomerNameTrendyModehausMllerLbl: Label 'Trendy Modehaus Müller', MaxLength = 100;
         CustomerNameTrendyModenLbl: Label 'Trendy Moden', MaxLength = 100;
         CustomerNameTrendyWaysGmbHLbl: Label 'TrendyWays GmbH', MaxLength = 100;
         CustomerNameTrierTrendLbl: Label 'Trier Trend', MaxLength = 100;
         CustomerNameUrbanEleganceGmbHLbl: Label 'UrbanElegance GmbH', MaxLength = 100;
         CustomerNameUrbanLifestyleLbl: Label 'UrbanLifestyle', MaxLength = 100;
         CustomerNameUSStockJeansCampingLbl: Label 'US-Stock Jeans & Camping', MaxLength = 100;
-        CustomerNameVelvetVogueCreationsGmbHLbl: Label 'Velvet Vogue Creations GmbH', MaxLength = 100;
-        CustomerNameVividSportswearLbl: Label 'Vivid Sportswear', MaxLength = 100;
         CustomerNameVMCJeansSportswearLbl: Label 'VMC Jeans & Sportswear', MaxLength = 100;
         CustomerNameVogueDesignsLtdLbl: Label 'Vogue Designs Ltd', MaxLength = 100;
         CustomerNameWildWestShopLbl: Label 'WildWest Shop', MaxLength = 100;
@@ -123,11 +101,6 @@ codeunit 5241253 "Customer Name Labels"
     // ========================================
     // CONTACT NAMES
     // ========================================
-    procedure GetContactJoachimStengerLbl(): Text[100]
-    begin
-        exit(ContactJoachimStengerLbl);
-    end;
-
     procedure GetContactKarstenSchneiderLbl(): Text[100]
     begin
         exit(ContactKarstenSchneiderLbl);
@@ -156,11 +129,6 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameActiveWearGmbHLbl);
     end;
 
-    procedure GetCustomerNameAlpineCoutureGmbHLbl(): Text[100]
-    begin
-        exit(CustomerNameAlpineCoutureGmbHLbl);
-    end;
-
     procedure GetCustomerNameAmericanBaseLbl(): Text[100]
     begin
         exit(CustomerNameAmericanBaseLbl);
@@ -169,11 +137,6 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNameAugsburgAllureLbl(): Text[100]
     begin
         exit(CustomerNameAugsburgAllureLbl);
-    end;
-
-    procedure GetCustomerNameBEDAVLbl(): Text[100]
-    begin
-        exit(CustomerNameBEDAVLbl);
     end;
 
     procedure GetCustomerNameBerlinBoutiqueLbl(): Text[100]
@@ -221,11 +184,6 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameCityChicModenLbl);
     end;
 
-    procedure GetCustomerNameDanielLbl(): Text[100]
-    begin
-        exit(CustomerNameDanielLbl);
-    end;
-
     procedure GetCustomerNameDenimDestinyWiewelLbl(): Text[100]
     begin
         exit(CustomerNameDenimDestinyWiewelLbl);
@@ -261,44 +219,14 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameEsbjergSkindPelzNVLbl);
     end;
 
-    procedure GetCustomerNameEssenEleganceLbl(): Text[100]
-    begin
-        exit(CustomerNameEssenEleganceLbl);
-    end;
-
-    procedure GetCustomerNameEssenElegance1Lbl(): Text[100]
-    begin
-        exit(CustomerNameEssenElegance1Lbl);
-    end;
-
-    procedure GetCustomerNameEssenElegance2Lbl(): Text[100]
-    begin
-        exit(CustomerNameEssenElegance2Lbl);
-    end;
-
-    procedure GetCustomerNameEssenElegance3Lbl(): Text[100]
-    begin
-        exit(CustomerNameEssenElegance3Lbl);
-    end;
-
     procedure GetCustomerNameEtherealEleganceKGLbl(): Text[100]
     begin
         exit(CustomerNameEtherealEleganceKGLbl);
     end;
 
-    procedure GetCustomerNameEtherealEleganceKGNordLbl(): Text[100]
-    begin
-        exit(CustomerNameEtherealEleganceKGNordLbl);
-    end;
-
     procedure GetCustomerNameEuroStylePointLbl(): Text[100]
     begin
         exit(CustomerNameEuroStylePointLbl);
-    end;
-
-    procedure GetCustomerNameFashionFootwearZaisenbergerLbl(): Text[100]
-    begin
-        exit(CustomerNameFashionFootwearZaisenbergerLbl);
     end;
 
     procedure GetCustomerNameFashionFusionLbl(): Text[100]
@@ -316,11 +244,6 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameFashionistaCoLbl);
     end;
 
-    procedure GetCustomerNameFashionistaPeterLustigLbl(): Text[100]
-    begin
-        exit(CustomerNameFashionistaPeterLustigLbl);
-    end;
-
     procedure GetCustomerNameFashionLandVasiliosLbl(): Text[100]
     begin
         exit(CustomerNameFashionLandVasiliosLbl);
@@ -329,11 +252,6 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNameFashionXpressLbl(): Text[100]
     begin
         exit(CustomerNameFashionXpressLbl);
-    end;
-
-    procedure GetCustomerNameFischersFashionHouseLbl(): Text[100]
-    begin
-        exit(CustomerNameFischersFashionHouseLbl);
     end;
 
     procedure GetCustomerNameFurStylePelzhausLbl(): Text[100]
@@ -369,11 +287,6 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNameHamburgHavenLbl(): Text[100]
     begin
         exit(CustomerNameHamburgHavenLbl);
-    end;
-
-    procedure GetCustomerNameHelmutMllerLbl(): Text[100]
-    begin
-        exit(CustomerNameHelmutMllerLbl);
     end;
 
     procedure GetCustomerNameHuelshoffLeatherFurFashionLbl(): Text[100]
@@ -431,21 +344,6 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameMagdeburgModeLbl);
     end;
 
-    procedure GetCustomerNameMaggiesLbl(): Text[100]
-    begin
-        exit(CustomerNameMaggiesLbl);
-    end;
-
-    procedure GetCustomerNameMaxMustermannLbl(): Text[100]
-    begin
-        exit(CustomerNameMaxMustermannLbl);
-    end;
-
-    procedure GetCustomerNameMeyerRolandLbl(): Text[100]
-    begin
-        exit(CustomerNameMeyerRolandLbl);
-    end;
-
     procedure GetCustomerNameMontanaStyleMeidGmbHLbl(): Text[100]
     begin
         exit(CustomerNameMontanaStyleMeidGmbHLbl);
@@ -454,11 +352,6 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNameMuellerTextilhausLbl(): Text[100]
     begin
         exit(CustomerNameMuellerTextilhausLbl);
-    end;
-
-    procedure GetCustomerNameMllerStyleHubGmbHLbl(): Text[100]
-    begin
-        exit(CustomerNameMllerStyleHubGmbHLbl);
     end;
 
     procedure GetCustomerNameMnsterModeLbl(): Text[100]
@@ -474,11 +367,6 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNamePassageStylesLbl(): Text[100]
     begin
         exit(CustomerNamePassageStylesLbl);
-    end;
-
-    procedure GetCustomerNamePaulChicenkoferLbl(): Text[100]
-    begin
-        exit(CustomerNamePaulChicenkoferLbl);
     end;
 
     procedure GetCustomerNamePoeschelModenLbl(): Text[100]
@@ -536,11 +424,6 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameSaarbrckenStyleLbl);
     end;
 
-    procedure GetCustomerNameSapphireSilhouettesCoutureLbl(): Text[100]
-    begin
-        exit(CustomerNameSapphireSilhouettesCoutureLbl);
-    end;
-
     procedure GetCustomerNameSiegerWernbacherKEGNLbl(): Text[100]
     begin
         exit(CustomerNameSiegerWernbacherKEGNLbl);
@@ -581,11 +464,6 @@ codeunit 5241253 "Customer Name Labels"
         exit(CustomerNameSwissStylesLbl);
     end;
 
-    procedure GetCustomerNameTrendyModehausMllerLbl(): Text[100]
-    begin
-        exit(CustomerNameTrendyModehausMllerLbl);
-    end;
-
     procedure GetCustomerNameTrendyModenLbl(): Text[100]
     begin
         exit(CustomerNameTrendyModenLbl);
@@ -614,16 +492,6 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNameUSStockJeansCampingLbl(): Text[100]
     begin
         exit(CustomerNameUSStockJeansCampingLbl);
-    end;
-
-    procedure GetCustomerNameVelvetVogueCreationsGmbHLbl(): Text[100]
-    begin
-        exit(CustomerNameVelvetVogueCreationsGmbHLbl);
-    end;
-
-    procedure GetCustomerNameVividSportswearLbl(): Text[100]
-    begin
-        exit(CustomerNameVividSportswearLbl);
     end;
 
     procedure GetCustomerNameVMCJeansSportswearLbl(): Text[100]

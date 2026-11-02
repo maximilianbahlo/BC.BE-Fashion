@@ -225,7 +225,6 @@ codeunit 5399154 "Inventory Size Labels"
         // ========================================
         // SIZE CATEGORY LABELS - CHILDREN'S
         // ========================================
-        ChildrensDsLbl: Label 'Childrens DS', MaxLength = 30;
         ChildrensShoes23to35Lbl: Label 'Childrens Shoes 23 to 35', MaxLength = 30;
         ChildrensSize86to176Lbl: Label 'Childrens Size 86 to 176', MaxLength = 30;
 
@@ -253,12 +252,10 @@ codeunit 5399154 "Inventory Size Labels"
         // ========================================
         // SIZE CATEGORY LABELS - ACCESSORIES
         // ========================================
-        CareProducts100to300mlLbl: Label 'Care Products 100 to 300ml', MaxLength = 30;
         Gloves6to13Lbl: Label 'Gloves 6 to 13', MaxLength = 30;
         KneeSocksLbl: Label 'Knee Socks', MaxLength = 30;
         MiddleZipperLbl: Label 'Middle Zipper', MaxLength = 30;
         Rings15to23Lbl: Label 'Rings 15 to 23', MaxLength = 30;
-        SkisSnowboardsLbl: Label 'Skis & Snowboards', MaxLength = 30;
         SocksEu36to46Lbl: Label 'Socks EU36 to 46', MaxLength = 30;
         SocksNormalSizesLbl: Label 'SocksNormalSizes', MaxLength = 30;
         SocksUk9to13Lbl: Label 'Socks UK9 to 13', MaxLength = 30;
@@ -266,7 +263,6 @@ codeunit 5399154 "Inventory Size Labels"
         // ========================================
         // SIZE LABELS & DESCRIPTORS
         // ========================================
-        Inch26to44Lbl: Label 'Inch26to44', MaxLength = 30;
         InchSizesLbl: Label 'INCH sizes', MaxLength = 20;
         InchTok: Label 'INCH', Locked = true, MaxLength = 10;
         LengthIngredientsLbl: Label 'LengthIngredients', MaxLength = 30;
@@ -1169,11 +1165,6 @@ codeunit 5399154 "Inventory Size Labels"
     // ========================================
     // GETTERS: SIZE CATEGORY LABELS - CHILDREN'S
     // ========================================
-    procedure GetChildrensDsLbl(): Text[30]
-    begin
-        exit(ChildrensDsLbl);
-    end;
-
     procedure GetChildrensShoes23to35Lbl(): Text[30]
     begin
         exit(ChildrensShoes23to35Lbl);
@@ -1258,11 +1249,6 @@ codeunit 5399154 "Inventory Size Labels"
     // ========================================
     // GETTERS: SIZE CATEGORY LABELS - ACCESSORIES
     // ========================================
-    procedure GetCareProducts100to300mlLbl(): Text[30]
-    begin
-        exit(CareProducts100to300mlLbl);
-    end;
-
     procedure GetGloves6to13Lbl(): Text[30]
     begin
         exit(Gloves6to13Lbl);
@@ -1283,11 +1269,6 @@ codeunit 5399154 "Inventory Size Labels"
         exit(Rings15to23Lbl);
     end;
 
-    procedure GetSkisSnowboardsLbl(): Text[30]
-    begin
-        exit(SkisSnowboardsLbl);
-    end;
-
     procedure GetSocksEu36to46Lbl(): Text[30]
     begin
         exit(SocksEu36to46Lbl);
@@ -1306,11 +1287,6 @@ codeunit 5399154 "Inventory Size Labels"
     // ========================================
     // GETTERS: SIZE LABELS & DESCRIPTORS
     // ========================================
-
-    procedure GetInch26to44Lbl(): Text[30]
-    begin
-        exit(Inch26to44Lbl);
-    end;
 
     procedure GetInchSizesLbl(): Code[20]
     begin

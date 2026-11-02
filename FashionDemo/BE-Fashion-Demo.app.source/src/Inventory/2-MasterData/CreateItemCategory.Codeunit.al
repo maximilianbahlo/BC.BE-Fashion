@@ -14,12 +14,7 @@ codeunit 5594419 "Create Item Category"
         DivisionModule: Codeunit "Create Division";
         MainWaregroupModule: Codeunit "Create Main Waregroup";
 
-
-
-
     trigger OnRun()
-    var
-        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         CreateItemCategorySkirts();
         CreateItemCategoryBlouse();
@@ -65,13 +60,10 @@ codeunit 5594419 "Create Item Category"
         CreateItemCategoryATC();
         CreateItemCategorySocks();
         CreateItemCategoryRoadJackets();
-        CreateItemCategorySnowboards();
         CreateItemCategoryNecktie();
         CreateItemCategoryPocketSquare();
         CreateItemCategoryHat();
-        CreateItemCategoryOptics();
         CreateItemCategoryBabyFashion();
-        CreateItemCategoryBook();
         CreateItemCategoryMetalButtons();
         CreateItemCategorySizeLabel();
         CreateItemCategoryCareLabel();
@@ -85,14 +77,6 @@ codeunit 5594419 "Create Item Category"
         CreateItemCategoryFleece();
         CreateItemCategoryLining();
         CreateItemCategoryEmbroidery();
-
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
-
-        CreateItemCategoryCareProducts();
-        CreateItemCategorySalesRanges();
-        CreateItemCategoryPlasticButtons();
-        CreateItemCategoryInfotag();
     end;
 
     procedure CreateItemCategorySkirts(): Code[20]
@@ -403,13 +387,6 @@ codeunit 5594419 "Create Item Category"
         exit(ItemCategoryGlobal.Code);
     end;
 
-    procedure CreateItemCategorySnowboards(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateHardwareDivision(), MainWaregroupModule.CreateMainWaregroupHardware(), ItemLabels.GetItemCategory226Tok(), ItemLabels.GetSnowboardsLbl(), LabelMgmt.GetHandelLbl(), LabelMgmt.GetInventoryPostingGrp1Tok(), LabelMgmt.GetInlandLbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
     procedure CreateItemCategoryNecktie(): Code[20]
     begin
         Clear(ItemCategoryGlobal);
@@ -431,13 +408,6 @@ codeunit 5594419 "Create Item Category"
         exit(ItemCategoryGlobal.Code);
     end;
 
-    procedure CreateItemCategoryOptics(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateHardwareDivision(), MainWaregroupModule.CreateMainWaregroupHardware(), ItemLabels.GetItemCategory290Tok(), ItemLabels.GetOpticsLbl(), LabelMgmt.GetHandelLbl(), LabelMgmt.GetInventoryPostingGrp1Tok(), LabelMgmt.GetInlandLbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
     procedure CreateItemCategoryBabyFashion(): Code[20]
     begin
         Clear(ItemCategoryGlobal);
@@ -445,38 +415,10 @@ codeunit 5594419 "Create Item Category"
         exit(ItemCategoryGlobal.Code);
     end;
 
-    procedure CreateItemCategoryCareProducts(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateHardwareDivision(), MainWaregroupModule.CreateMainWaregroupHardware(), ItemLabels.GetItemCategory500Tok(), ItemLabels.GetCareProductsLbl(), LabelMgmt.GetHandelLbl(), LabelMgmt.GetInventoryPostingGrp1Tok(), LabelMgmt.GetInlandLbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
-    procedure CreateItemCategorySalesRanges(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateAssortmentsDivision(), MainWaregroupModule.CreateMainWaregroupAssortments(), ItemLabels.GetItemCategory600Tok(), ItemLabels.GetSalesRangesLbl(), LabelMgmt.GetSonstTok(), LabelMgmt.GetInventoryPostingGrp1Tok(), LabelMgmt.GetInlandLbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
-    procedure CreateItemCategoryBook(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateAccessoriesDivision(), MainWaregroupModule.CreateMainWaregroupBook(), ItemLabels.GetItemCategory700Tok(), ItemLabels.GetBookLbl(), LabelMgmt.GetHandelLbl(), LabelMgmt.GetInventoryPostingGrp1Tok(), LabelMgmt.GetEULbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
     procedure CreateItemCategoryMetalButtons(): Code[20]
     begin
         Clear(ItemCategoryGlobal);
         CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateIngredientsDivision(), MainWaregroupModule.CreateMainWaregroupButtons(), ItemLabels.GetItemCategory910Tok(), ItemLabels.GetMetalButtonsLbl(), LabelMgmt.GetRohmatTok(), LabelMgmt.GetInventoryPostingGrp3Tok(), LabelMgmt.GetInlandLbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
-    procedure CreateItemCategoryPlasticButtons(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateIngredientsDivision(), MainWaregroupModule.CreateMainWaregroupButtons(), ItemLabels.GetItemCategory911Tok(), ItemLabels.GetPlasticButtonsLbl(), LabelMgmt.GetRohmatTok(), LabelMgmt.GetInventoryPostingGrp3Tok(), LabelMgmt.GetInlandLbl());
         exit(ItemCategoryGlobal.Code);
     end;
 
@@ -498,13 +440,6 @@ codeunit 5594419 "Create Item Category"
     begin
         Clear(ItemCategoryGlobal);
         CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateIngredientsDivision(), MainWaregroupModule.CreateMainWaregroupHangtags(), ItemLabels.GetItemCategory918Tok(), ItemLabels.GetRegularHangtagLbl(), LabelMgmt.GetRohmatTok(), LabelMgmt.GetInventoryPostingGrp3Tok(), LabelMgmt.GetInlandLbl());
-        exit(ItemCategoryGlobal.Code);
-    end;
-
-    procedure CreateItemCategoryInfotag(): Code[20]
-    begin
-        Clear(ItemCategoryGlobal);
-        CreateItemCategory(ItemCategoryGlobal, DivisionModule.CreateIngredientsDivision(), MainWaregroupModule.CreateMainWaregroupHangtags(), ItemLabels.GetItemCategory919Tok(), ItemLabels.GetInfotagLbl(), LabelMgmt.GetRohmatTok(), LabelMgmt.GetInventoryPostingGrp3Tok(), LabelMgmt.GetInlandLbl());
         exit(ItemCategoryGlobal.Code);
     end;
 

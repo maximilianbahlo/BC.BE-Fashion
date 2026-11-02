@@ -12,7 +12,6 @@ codeunit 5399173 "Create Item Category Vendor"
         ItemCategoryModule: Codeunit "Create Item Category";
         VendorModule: Codeunit "Create Vendor";
 
-
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
@@ -35,16 +34,13 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBlouse(), VendorModule.CreateVendorGlanzUndGlamourAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBlouse(), VendorModule.CreateVendorFashionistasHavenKG());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPant(), VendorModule.CreateVendorModehausMllerKG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPant(), VendorModule.CreateVendorFashionistaCollectionGmbH());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryJeans(), VendorModule.CreateVendorStilvollCoutureAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryJeans(), VendorModule.CreateVendorFashionistasParadiseAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), VendorModule.CreateVendorFashionistaAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), VendorModule.CreateVendorModehausBraunAG());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPullover(), VendorModule.CreateVendorHereihaTextilGmbH());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPullover(), VendorModule.CreateVendorFashionistaTrendsAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySweatshirt(), VendorModule.CreateVendorFashionistaAG());
@@ -100,13 +96,10 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensShoes(), VendorModule.CreateVendorFashionLeatherProducts());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensSocks(), VendorModule.CreateVendorStyleSocksDOO());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensSocks(), VendorModule.CreateVendorChicCreationsLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensTights(), VendorModule.CreateVendorStyleSocksDOO());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensTights(), VendorModule.CreateVendorChicCreationsLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensKneeSocks(), VendorModule.CreateVendorStyleSocksDOO());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensKneeSocks(), VendorModule.CreateVendorChicCreationsLtd());
 
         // Men
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensShoes(), VendorModule.CreateVendorHempelSportschuheGmbH());
@@ -127,7 +120,6 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensJacket(), VendorModule.CreateVendorModehausZinkGmbH());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensPullover(), VendorModule.CreateVendorFashionistaTrendsAG());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensPullover(), VendorModule.CreateVendorHereihaTextilGmbH());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensSweatshirt(), VendorModule.CreateVendorModehausFischerKG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensSweatshirt(), VendorModule.CreateVendorFashionistaAG());
@@ -152,10 +144,8 @@ codeunit 5399173 "Create Item Category Vendor"
 
         // Men - Accessories & Sport
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensSocks(), VendorModule.CreateVendorStyleSocksDOO());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensSocks(), VendorModule.CreateVendorChicCreationsLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensKneeSocks(), VendorModule.CreateVendorStyleSocksDOO());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensKneeSocks(), VendorModule.CreateVendorChicCreationsLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryGlove(), VendorModule.CreateVendorChicGlam());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryGlove(), VendorModule.CreateVendorFashionistaZoneKG());
@@ -167,12 +157,7 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySocks(), VendorModule.CreateVendorFashionistaAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRoadJackets(), VendorModule.CreateVendorOUTDOOR());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRoadJackets(), VendorModule.CreateVendorIceBearGmbH());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRoadJackets(), VendorModule.CreateVendorAlpinesSPA());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySnowboards(), VendorModule.CreateVendorAlpinesSPA());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySnowboards(), VendorModule.CreateVendorIceBearGmbH());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySnowboards(), VendorModule.CreateVendorOUTDOOR());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryNecktie(), VendorModule.CreateVendorChicGlam());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryNecktie(), VendorModule.CreateVendorMaxTrendCo());
@@ -184,95 +169,60 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryHat(), VendorModule.CreateVendorMaxTrendCo());
 
         // Other
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryOptics(), VendorModule.CreateVendorFashionJetDistributionConcept());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBabyFashion(), VendorModule.CreateVendorChicCoutureSpA());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBabyFashion(), VendorModule.CreateVendorEleganceGMBHPakistan());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBabyFashion(), VendorModule.CreateVendorFashionCraftCoLtd());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBook(), VendorModule.CreateVendorStyleEssenceCoLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBook(), VendorModule.CreateVendorChicCreationsLtd());
-
         // Raw materials
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMetalButtons(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMetalButtons(), VendorModule.CreateVendorFashionTextileAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMetalButtons(), VendorModule.CreateVendorFashionCraftCoLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySizeLabel(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySizeLabel(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCareLabel(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCareLabel(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRegularHangtag(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRegularHangtag(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySewingThread(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySewingThread(), VendorModule.CreateVendorFashionTextileAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySewingThread(), VendorModule.CreateVendorDashingTextileCoLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryDenimYarnExtraThick(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryDenimYarnExtraThick(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryElasticBandFlat(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryElasticBandFlat(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryNylonSpiralZipperNo3(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryNylonSpiralZipperNo3(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFinelyWoven(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFinelyWoven(), VendorModule.CreateVendorFashionTextileAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFinelyWoven(), VendorModule.CreateVendorDashingTextileCoLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryInfoZipperTag(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryInfoZipperTag(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFleece(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFleece(), VendorModule.CreateVendorFashionTextileAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryLining(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryLining(), VendorModule.CreateVendorFashionTextileAG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryLining(), VendorModule.CreateVendorDashingTextileCoLtd());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryEmbroidery(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryEmbroidery(), VendorModule.CreateVendorFashionTextileAG());
     end;
 
     local procedure CreateExtendedMappings()
     begin
         // Women - Apparel
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySkirts(), VendorModule.CreateVendorEleganzBoutiqueAG());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySkirts(), VendorModule.CreateVendorFashionQueenKG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBlouse(), VendorModule.CreateVendorFashionistasPlaceGmbH());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryBlouse(), VendorModule.CreateVendorModehausZwirnerAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPant(), VendorModule.CreateVendorFashionistaWorldGmbH());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryJeans(), VendorModule.CreateVendorFashionistasSelectionKG());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryJeans(), VendorModule.CreateVendorModeAgenturKnig());
-
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryShortsBermudaCapri(), VendorModule.CreateVendorTRENDY());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPullover(), VendorModule.CreateVendorEleganzBoutiqueAG());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySweatshirt(), VendorModule.CreateVendorTRENDY());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryShirt(), VendorModule.CreateVendorFashionistasCollectionGmbH());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryTopLongTop(), VendorModule.CreateVendorEleganzBoutiqueAG());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryVest(), VendorModule.CreateVendorFashionistasGalleryGmbH());
-
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryJacketBlazer(), VendorModule.CreateVendorFashionistasClosetAG());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryDress(), VendorModule.CreateVendorFashionistasCollectionGmbH());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCostume(), VendorModule.CreateVendorFashionistaWorldGmbH());
 
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCoat(), VendorModule.CreateVendorEleganceAGSpA());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPantsSuit(), VendorModule.CreateVendorEleganzBoutiqueAG());
 
         // Women - Accessories
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryScarf(), VendorModule.CreateVendorAccessoireKG());
@@ -282,7 +232,6 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensShirt(), VendorModule.CreateVendorHerrenausstattungKG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensPant(), VendorModule.CreateVendorHerrenausstattungKG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensJeans(), VendorModule.CreateVendorHerrenausstattungKG());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensJeans(), VendorModule.CreateVendorModeAgenturKnig());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensJacket(), VendorModule.CreateVendorHerrenausstattungKG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensPullover(), VendorModule.CreateVendorHerrenausstattungKG());
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensBlouse(), VendorModule.CreateVendorHerrenausstattungKG());
@@ -298,23 +247,30 @@ codeunit 5399173 "Create Item Category Vendor"
         AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryHat(), VendorModule.CreateVendorAccessoireKG());
 
         // Other
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryOptics(), VendorModule.CreateVendorOpulent());
 
         // Ext-only categories
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCareProducts(), VendorModule.CreateVendorDazzlingDermaDesigns());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCareProducts(), VendorModule.CreateVendorFashionCraftCoLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCareProducts(), VendorModule.CreateVendorChicGlam());
 
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySalesRanges(), VendorModule.CreateVendorFashionEuropeInternational());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySalesRanges(), VendorModule.CreateVendorStyleImportExport());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySalesRanges(), VendorModule.CreateVendorFashionJetDistributionConcept());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPlasticButtons(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPlasticButtons(), VendorModule.CreateVendorFashionTextileAG());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPlasticButtons(), VendorModule.CreateVendorDashingTextileCoLtd());
-
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryInfotag(), VendorModule.CreateVendorChicTextilesLtd());
-        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryInfotag(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryPullover(), VendorModule.CreateVendorHereihaTextilGmbH());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensSocks(), VendorModule.CreateVendorChicCreationsLtd());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensTights(), VendorModule.CreateVendorChicCreationsLtd());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryWomensKneeSocks(), VendorModule.CreateVendorChicCreationsLtd());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensPullover(), VendorModule.CreateVendorHereihaTextilGmbH());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensSocks(), VendorModule.CreateVendorChicCreationsLtd());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMensKneeSocks(), VendorModule.CreateVendorChicCreationsLtd());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRoadJackets(), VendorModule.CreateVendorIceBearGmbH());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryMetalButtons(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySizeLabel(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryCareLabel(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryRegularHangtag(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategorySewingThread(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryDenimYarnExtraThick(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryElasticBandFlat(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryNylonSpiralZipperNo3(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFinelyWoven(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryInfoZipperTag(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryFleece(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryLining(), VendorModule.CreateVendorFashionTextileAG());
+        AssignVendorToCategory(ItemCategoryModule.CreateItemCategoryEmbroidery(), VendorModule.CreateVendorFashionTextileAG());
     end;
 
     local procedure AssignVendorToCategory(ItemCategoryCode: Code[20]; VendorNo: Code[20])

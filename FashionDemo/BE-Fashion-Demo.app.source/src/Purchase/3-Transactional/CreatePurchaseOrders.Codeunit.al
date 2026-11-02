@@ -48,7 +48,6 @@ codeunit 5399166 "Create Purchase Orders"
         CreatePO_Vienna_FashionEmpire();
         CreatePO_Munich_FashionistaCouture();
         CreatePO_Munich_GlamourTextile();
-
     end;
 
     procedure CreateConsignmentPurchaseOrders()
@@ -301,7 +300,7 @@ codeunit 5399166 "Create Purchase Orders"
         VendorNo: Code[20];
     begin
         VendorNo := VendorModule.CreateVendorStilvollModeGmbH();
-        if ExistsPurchOrderForScenario(VendorNo, FashionItem.CreateItemCarolinePulse()) then
+        if ExistsPurchOrderForScenario(VendorNo, FashionItem.CreateItemPantCarolinePulse()) then
             exit;
 
         PurchaseHeader := CreatePurchaseOrderHeader(VendorNo, OrderTypeModule.CreatePreOrder(), SeasonModule.CreateSeasonAutumnWinterInYear2026(),
@@ -310,10 +309,10 @@ codeunit 5399166 "Create Purchase Orders"
             PurchaseHeader."BET FN Purchase Type"::Default, '<+21D>',
             LocationModule.CreateLocationLeipzig());
 
-        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemCarolinePulse(),
-            CopyStr(VariantModule.CreateItemCarolinePulseVariant1().Code, 1, 10), 25);
-        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemCarolinePulse(),
-            CopyStr(VariantModule.CreateItemCarolinePulseVariant2().Code, 1, 10), 20);
+        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemPantCarolinePulse(),
+            CopyStr(VariantModule.CreateItemPantCarolinePulseVariant1().Code, 1, 10), 25);
+        CreatePurchaseLine(PurchaseHeader, FashionItem.CreateItemPantCarolinePulse(),
+            CopyStr(VariantModule.CreateItemPantCarolinePulseVariant2().Code, 1, 10), 20);
     end;
 
     local procedure CreatePO_Vienna_EleganzBoutique()

@@ -8,7 +8,6 @@ codeunit 5241227 "Inventory Label Size Runs"
         // ========================================
         // GENERAL SIZE RUNS
         // ========================================
-        ChainTok: Label 'Chain', Locked = true, MaxLength = 10;
         NoSizeLbl: Label 'No Size', MaxLength = 30;
         OV20SIZESTok: Label 'OV20SIZES', Locked = true, MaxLength = 10;
         UniTok: Label 'Uni', Locked = true, MaxLength = 10;
@@ -30,16 +29,12 @@ codeunit 5241227 "Inventory Label Size Runs"
         HSDTok: Label 'HSD', Locked = true, MaxLength = 10;
         HSETok: Label 'HSE', Locked = true, MaxLength = 10;
         HsTok: Label 'Hs', Locked = true, MaxLength = 10;
-        HÜTok: Label 'HÜ', Locked = true, MaxLength = 10;
         HZTok: Label 'HZ', Locked = true, MaxLength = 10;
 
         // ========================================
         // KIDS SIZE RUNS (K-Series)
         // ========================================
         KG1Tok: Label 'KG1', Locked = true, MaxLength = 10;
-        KG2Tok: Label 'KG2', Locked = true, MaxLength = 10;
-        KG3Tok: Label 'KG3', Locked = true, MaxLength = 10;
-        KG4Tok: Label 'KG4', Locked = true, MaxLength = 10;
         KSTok: Label 'KS', Locked = true, MaxLength = 10;
         KSTTok: Label 'KST', Locked = true, MaxLength = 10;
         KWTok: Label 'KWT', Locked = true, MaxLength = 10;
@@ -48,8 +43,6 @@ codeunit 5241227 "Inventory Label Size Runs"
         // OTHER SIZE RUNS
         // ========================================
         EgTok: Label 'Eg', Locked = true, MaxLength = 10;
-        GÜTok: Label 'GÜ', Locked = true, MaxLength = 10;
-        IGTok: Label 'IG', Locked = true, MaxLength = 10;
         NSTok: Label 'NS', Locked = true, MaxLength = 10;
         RgTok: Label 'Rg', Locked = true, MaxLength = 10;
         RvMidTok: Label 'RvMid', Locked = true, MaxLength = 10;
@@ -59,14 +52,11 @@ codeunit 5241227 "Inventory Label Size Runs"
         // ========================================
         SodTok: Label 'Sod', Locked = true, MaxLength = 10;
         SoeTok: Label 'Soe', Locked = true, MaxLength = 10;
-        SokTok: Label 'Sok', Locked = true, MaxLength = 10;
         SONTok: Label 'SON', Locked = true, MaxLength = 10;
 
         // ========================================
         // SPORT & SPECIAL
         // ========================================
-        SportLbl: Label 'Sport', MaxLength = 10;
-        TubeTok: Label 'Tube', Locked = true, MaxLength = 10;
         UNISTok: Label 'US', Locked = true, MaxLength = 10;
         ZipperLbl: Label 'Zipper', MaxLength = 10;
 
@@ -110,54 +100,14 @@ codeunit 5241227 "Inventory Label Size Runs"
         exit(OV20SIZESTok);
     end;
 
-    procedure GetGÜTok(): Text[10]
-    begin
-        exit(GÜTok);
-    end;
-
-    procedure GetHÜTok(): Text[10]
-    begin
-        exit(HÜTok);
-    end;
-
     procedure GetHZTok(): Text[10]
     begin
         exit(HZTok);
     end;
 
-    procedure GetIGTok(): Text[10]
-    begin
-        exit(IGTok);
-    end;
-
-    procedure GetSokTok(): Text[10]
-    begin
-        exit(SokTok);
-    end;
-
-    procedure GetChainTok(): Text[10]
-    begin
-        exit(ChainTok);
-    end;
-
     procedure GetKG1Tok(): Text[10]
     begin
         exit(KG1Tok);
-    end;
-
-    procedure GetKG2Tok(): Text[10]
-    begin
-        exit(KG2Tok);
-    end;
-
-    procedure GetKG3Tok(): Text[10]
-    begin
-        exit(KG3Tok);
-    end;
-
-    procedure GetKG4Tok(): Text[10]
-    begin
-        exit(KG4Tok);
     end;
 
     procedure GetKSTok(): Text[10]
@@ -251,11 +201,6 @@ codeunit 5241227 "Inventory Label Size Runs"
         exit(SoeTok);
     end;
 
-    procedure GetTubeTok(): Code[10]
-    begin
-        exit(TubeTok);
-    end;
-
     procedure GetRvMidTok(): Code[10]
     begin
         exit(RvMidTok);
@@ -264,11 +209,6 @@ codeunit 5241227 "Inventory Label Size Runs"
     procedure GetNSTok(): Code[10]
     begin
         exit(NSTok);
-    end;
-
-    procedure GetSportLbl(): Code[10]
-    begin
-        exit(SportLbl);
     end;
 
     procedure GetSONTok(): Code[10]

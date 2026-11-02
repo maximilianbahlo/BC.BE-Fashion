@@ -13,10 +13,8 @@ codeunit 5241268 "All Address Labels"
         CityBerlinLbl: Label 'Berlin', MaxLength = 30;
         CityChennaiLbl: Label 'Chennai', MaxLength = 30;
         CityDresdenLbl: Label 'Dresden', MaxLength = 30;
-        CityFrankfurtLbl: Label 'Frankfurt', MaxLength = 30;
         CityHalleLbl: Label 'Halle', MaxLength = 30;
         CityHamburgLbl: Label 'Hamburg', MaxLength = 30;
-        CityIstanbulLbl: Label 'Istanbul', MaxLength = 30;
         CityLeipzigLbl: Label 'Leipzig', MaxLength = 30;
         CityShanghaiLbl: Label 'Shanghai', MaxLength = 30;
         CityStuttgartLbl: Label 'Stuttgart', MaxLength = 30;
@@ -40,131 +38,71 @@ codeunit 5241268 "All Address Labels"
 
         // === Entry/Exit Point Cities ===
         AbuDhabiLbl: Label 'Abu Dhabi', MaxLength = 100;
-        AlexandriaLbl: Label 'Alexandria', MaxLength = 100;
-        AlgecirasLbl: Label 'Algeciras', MaxLength = 100;
         AntwerpLbl: Label 'Antwerp', MaxLength = 100;
         AqabaLbl: Label 'Aqaba', MaxLength = 100;
-        AucklandLbl: Label 'Auckland', MaxLength = 100;
         BahrainLbl: Label 'Bahrain', MaxLength = 100;
-        BalboaLbl: Label 'Balboa', MaxLength = 100;
         BangkokLbl: Label 'Bangkok', MaxLength = 100;
-        BarcelonaLbl: Label 'Barcelona', MaxLength = 100;
         BeirutLbl: Label 'Beirut', MaxLength = 100;
         BremerhavenLbl: Label 'Bremerhaven', MaxLength = 100;
-        BrisbaneLbl: Label 'Brisbane', MaxLength = 100;
-        BuenosAiresLbl: Label 'Buenos Aires', MaxLength = 100;
         BusanLbl: Label 'Busan', MaxLength = 100;
-        CallaoLbl: Label 'Callao', MaxLength = 100;
-        CapeTownLbl: Label 'Cape Town', MaxLength = 100;
-        CartagenaLbl: Label 'Cartagena', MaxLength = 100;
-        CasablancaLbl: Label 'Casablanca', MaxLength = 100;
-        CharlestonLbl: Label 'Charleston', MaxLength = 100;
         ColomboLbl: Label 'Colombo', MaxLength = 100;
         CopenhagenLbl: Label 'Copenhagen', MaxLength = 100;
-        DarEsSalaamLbl: Label 'Dar es Salaam', MaxLength = 100;
         DhakaLbl: Label 'Dhaka', MaxLength = 100;
-        DjiboutiLbl: Label 'Djibouti', MaxLength = 100;
         DohaLbl: Label 'Doha', MaxLength = 100;
-        DurbanLbl: Label 'Durban', MaxLength = 100;
         FelixstoweLbl: Label 'Felixstowe', MaxLength = 100;
-        FremantleLbl: Label 'Fremantle', MaxLength = 100;
         GdanskLbl: Label 'Gdansk', MaxLength = 100;
-        GenoaLbl: Label 'Genoa', MaxLength = 100;
-        GioiaTauroLbl: Label 'Gioia Tauro', MaxLength = 100;
         GothenburgLbl: Label 'Gothenburg', MaxLength = 100;
         GuangzhouLbl: Label 'Guangzhou', MaxLength = 100;
-        GuayaquilLbl: Label 'Guayaquil', MaxLength = 100;
         HaifaLbl: Label 'Haifa', MaxLength = 100;
-        HaiPhongLbl: Label 'Hai Phong', MaxLength = 100;
         HelsinkiLbl: Label 'Helsinki', MaxLength = 100;
         HoChiMinhCityLbl: Label 'Ho Chi Minh City', MaxLength = 100;
-        HoustonLbl: Label 'Houston', MaxLength = 100;
         JakartaLbl: Label 'Jakarta', MaxLength = 100;
         JeddahLbl: Label 'Jeddah', MaxLength = 100;
         KaohsiungLbl: Label 'Kaohsiung', MaxLength = 100;
         KarachiLbl: Label 'Karachi', MaxLength = 100;
         KeelungLbl: Label 'Keelung', MaxLength = 100;
-        KingstonLbl: Label 'Kingston', MaxLength = 100;
         KolkataLbl: Label 'Kolkata', MaxLength = 100;
         KuwaitCityLbl: Label 'Kuwait City', MaxLength = 100;
-        LaemChabangLbl: Label 'Laem Chabang', MaxLength = 100;
-        LagosLbl: Label 'Lagos', MaxLength = 100;
-        LeHavreLbl: Label 'Le Havre', MaxLength = 100;
-        LisbonLbl: Label 'Lisbon', MaxLength = 100;
-        LongBeachLbl: Label 'Long Beach', MaxLength = 100;
-        LosAngelesLbl: Label 'Los Angeles', MaxLength = 100;
         ManilaLbl: Label 'Manila', MaxLength = 100;
-        ManzanilloMXLbl: Label 'Manzanillo MX', MaxLength = 100;
-        MarseilleLbl: Label 'Marseille', MaxLength = 100;
-        MelbourneLbl: Label 'Melbourne', MaxLength = 100;
         MersinLbl: Label 'Mersin', MaxLength = 100;
-        MiamiLbl: Label 'Miami', MaxLength = 100;
-        MombasaLbl: Label 'Mombasa', MaxLength = 100;
-        MontrealLbl: Label 'Montreal', MaxLength = 100;
         MumbaiLbl: Label 'Mumbai', MaxLength = 100;
         MuscatLbl: Label 'Muscat', MaxLength = 100;
-        NaplesLbl: Label 'Naples', MaxLength = 100;
-        NewYorkLbl: Label 'New York', MaxLength = 100;
         OsloLbl: Label 'Oslo', MaxLength = 100;
-        PiraeusLbl: Label 'Piraeus', MaxLength = 100;
-        PortKlangLbl: Label 'Port Klang', MaxLength = 100;
-        PortSaidLbl: Label 'Port Said', MaxLength = 100;
         QingdaoLbl: Label 'Qingdao', MaxLength = 100;
         RigaLbl: Label 'Riga', MaxLength = 100;
-        SanJuanLbl: Label 'San Juan', MaxLength = 100;
-        SantosLbl: Label 'Santos', MaxLength = 100;
-        SavannahLbl: Label 'Savannah', MaxLength = 100;
-        SeattleLbl: Label 'Seattle', MaxLength = 100;
         ShenzhenLbl: Label 'Shenzhen', MaxLength = 100;
         SingaporeLbl: Label 'Singapore', MaxLength = 100;
         StPetersburgLbl: Label 'St. Petersburg', MaxLength = 100;
-        SydneyLbl: Label 'Sydney', MaxLength = 100;
-        TangerMedLbl: Label 'Tanger Med', MaxLength = 100;
-        TanjungPelepasLbl: Label 'Tanjung Pelepas', MaxLength = 100;
-        TaurangaLbl: Label 'Tauranga', MaxLength = 100;
         TianjinLbl: Label 'Tianjin', MaxLength = 100;
         TokyoLbl: Label 'Tokyo', MaxLength = 100;
-        ValenciaLbl: Label 'Valencia', MaxLength = 100;
-        ValparaisoLbl: Label 'Valparaiso', MaxLength = 100;
-        VancouverLbl: Label 'Vancouver', MaxLength = 100;
         XiamenLbl: Label 'Xiamen', MaxLength = 100;
         YokohamaLbl: Label 'Yokohama', MaxLength = 100;
 
         // === Post Codes ===
         PostCode00000Tok: Label '00000', Locked = true, MaxLength = 20;
         PostCode01067Tok: Label '01067', Locked = true, MaxLength = 20;
-        PostCode03131Tok: Label '03131', Locked = true, MaxLength = 20;
         PostCode04109Tok: Label '04109', Locked = true, MaxLength = 20;
         PostCode04158SpaceTok: Label '04158 ', Locked = true, MaxLength = 20;
         PostCode04159Tok: Label '04159', Locked = true, MaxLength = 20;
-        PostCode04179Tok: Label '04179', Locked = true, MaxLength = 20;
         PostCode04228Tok: Label '04228', Locked = true, MaxLength = 20;
-        PostCode04229Tok: Label '04229', Locked = true, MaxLength = 20;
         PostCode04275SpaceTok: Label '04275 ', Locked = true, MaxLength = 20;
         PostCode04275Tok: Label '04275', Locked = true, MaxLength = 20;
         PostCode04277SpaceTok: Label '04277 ', Locked = true, MaxLength = 20;
         PostCode04288Tok: Label '04288', Locked = true, MaxLength = 20;
         PostCode04318SpaceTok: Label '04318 ', Locked = true, MaxLength = 20;
-        PostCode04347SpaceTok: Label '04347 ', Locked = true, MaxLength = 20;
         PostCode06108Tok: Label '06108', Locked = true, MaxLength = 20;
         PostCode09111Tok: Label '09111', Locked = true, MaxLength = 20;
-        PostCode09113SpaceTok: Label '09113 ', Locked = true, MaxLength = 20;
         PostCode09114SpaceTok: Label '09114 ', Locked = true, MaxLength = 20;
         PostCode09116SpaceTok: Label '09116 ', Locked = true, MaxLength = 20;
         PostCode09123SpaceTok: Label '09123 ', Locked = true, MaxLength = 20;
         PostCode09235SpaceTok: Label '09235 ', Locked = true, MaxLength = 20;
         PostCode09247SpaceTok: Label '09247 ', Locked = true, MaxLength = 20;
-        PostCode10178Tok: Label '10178', Locked = true, MaxLength = 20;
         PostCode10243Tok: Label '10243', Locked = true, MaxLength = 20;
         PostCode10405Tok: Label '10405', Locked = true, MaxLength = 20;
         PostCode10435Tok: Label '10435', Locked = true, MaxLength = 20;
         PostCode10629Tok: Label '10629', Locked = true, MaxLength = 20;
         PostCode10719Tok: Label '10719', Locked = true, MaxLength = 20;
         PostCode10785Tok: Label '10785', Locked = true, MaxLength = 20;
-        PostCode10969Tok: Label '10969', Locked = true, MaxLength = 20;
-        PostCode110019Tok: Label '110019', Locked = true, MaxLength = 20;
-        PostCode110020Tok: Label '110020', Locked = true, MaxLength = 20;
-        PostCode110092Tok: Label '110092', Locked = true, MaxLength = 20;
         PostCode1100Tok: Label '1100', Locked = true, MaxLength = 20;
         PostCode12043Tok: Label '12043', Locked = true, MaxLength = 20;
         PostCode1230Tok: Label '1230', Locked = true, MaxLength = 20;
@@ -172,11 +110,8 @@ codeunit 5241268 "All Address Labels"
         PostCode20095Tok: Label '20095', Locked = true, MaxLength = 20;
         PostCode20144Tok: Label '20144', Locked = true, MaxLength = 20;
         PostCode20251Tok: Label '20251', Locked = true, MaxLength = 20;
-        PostCode20354Tok: Label '20354', Locked = true, MaxLength = 20;
-        PostCode20457Tok: Label '20457', Locked = true, MaxLength = 20;
         PostCode31011Tok: Label '31011', Locked = true, MaxLength = 20;
         PostCode314400Tok: Label '314400', Locked = true, MaxLength = 20;
-        PostCode34540Tok: Label '34540', Locked = true, MaxLength = 20;
         PostCode39100Tok: Label '39100', Locked = true, MaxLength = 20;
         PostCode45128Tok: Label '45128', Locked = true, MaxLength = 20;
         PostCode45130Tok: Label '45130', Locked = true, MaxLength = 20;
@@ -187,7 +122,6 @@ codeunit 5241268 "All Address Labels"
         PostCode50667Tok: Label '50667', Locked = true, MaxLength = 20;
         PostCode50672Tok: Label '50672', Locked = true, MaxLength = 20;
         PostCode50823Tok: Label '50823', Locked = true, MaxLength = 20;
-        PostCode50931Tok: Label '50931', Locked = true, MaxLength = 20;
         PostCode51105Tok: Label '51105', Locked = true, MaxLength = 20;
         PostCode51310Tok: Label '51310', Locked = true, MaxLength = 20;
         PostCode59013Tok: Label '59013', Locked = true, MaxLength = 20;
@@ -195,7 +129,6 @@ codeunit 5241268 "All Address Labels"
         PostCode6331Tok: Label '6331', Locked = true, MaxLength = 20;
         PostCode71063Tok: Label '71063', Locked = true, MaxLength = 20;
         PostCode71065Tok: Label '71065', Locked = true, MaxLength = 20;
-        PostCode7600Tok: Label '7600', Locked = true, MaxLength = 20;
         PostCode785641Tok: Label '785641', Locked = true, MaxLength = 20;
         PostCode80336Tok: Label '80336', Locked = true, MaxLength = 20;
         PostCode80539Tok: Label '80539', Locked = true, MaxLength = 20;
@@ -205,30 +138,22 @@ codeunit 5241268 "All Address Labels"
         PostCode81243Tok: Label '81243', Locked = true, MaxLength = 20;
         PostCode81667Tok: Label '81667', Locked = true, MaxLength = 20;
         PostCode99084SpaceTok: Label '99084 ', Locked = true, MaxLength = 20;
-        PostCode99085SpaceTok: Label '99085 ', Locked = true, MaxLength = 20;
         PostCode99089SpaceTok: Label '99089 ', Locked = true, MaxLength = 20;
         PostCode99094SpaceTok: Label '99094 ', Locked = true, MaxLength = 20;
         PostCode99096SpaceTok: Label '99096 ', Locked = true, MaxLength = 20;
         PostCodeA4101Tok: Label 'A-4101', Locked = true, MaxLength = 20;
-        PostCodeA8020Tok: Label 'A-8020', Locked = true, MaxLength = 20;
-        PostCodeAT6330Tok: Label 'AT-6330', Locked = true, MaxLength = 20;
         PostCodeBE2880Tok: Label 'BE-2880', Locked = true, MaxLength = 20;
         PostCodeCH6877Tok: Label 'CH-6877', Locked = true, MaxLength = 20;
         PostCodeCH75Tok: Label 'CH-75', Locked = true, MaxLength = 20;
-        PostCodeMarktplatz27Tok: Label 'Marktplatz 27', Locked = true, MaxLength = 20;
         PostCodeNum01069Tok: Label '01069', Locked = true, MaxLength = 20;
         PostCodeNum04109Tok: Label '04109', Locked = true, MaxLength = 20;
         PostCodeNum04228Tok: Label '04228', Locked = true, MaxLength = 20;
-        PostCodeNum04315Tok: Label '04315', Locked = true, MaxLength = 20;
         PostCodeNum06108Tok: Label '06108', Locked = true, MaxLength = 20;
-        PostCodeNum10115Tok: Label '10115', Locked = true, MaxLength = 20;
         PostCodeNum10967Tok: Label '10967', Locked = true, MaxLength = 20;
         PostCodeNum12163Tok: Label '12163', Locked = true, MaxLength = 20;
-        PostCodeNum12345Tok: Label '12345', Locked = true, MaxLength = 20;
         PostCodeNum20095Tok: Label '20095', Locked = true, MaxLength = 20;
         PostCodeNum20457Tok: Label '20457', Locked = true, MaxLength = 20;
         PostCodeNum2100Tok: Label '2100', Locked = true, MaxLength = 20;
-        PostCodeNum21073Tok: Label '21073', Locked = true, MaxLength = 20;
         PostCodeNum22041Tok: Label '22041', Locked = true, MaxLength = 20;
         PostCodeNum23552Tok: Label '23552', Locked = true, MaxLength = 20;
         PostCodeNum28195Tok: Label '28195', Locked = true, MaxLength = 20;
@@ -236,51 +161,35 @@ codeunit 5241268 "All Address Labels"
         PostCodeNum35390Tok: Label '35390', Locked = true, MaxLength = 20;
         PostCodeNum37073Tok: Label '37073', Locked = true, MaxLength = 20;
         PostCodeNum39104Tok: Label '39104', Locked = true, MaxLength = 20;
-        PostCodeNum4020Tok: Label '4020', Locked = true, MaxLength = 20;
-        PostCodeNum40211Tok: Label '40211', Locked = true, MaxLength = 20;
         PostCodeNum40212Tok: Label '40212', Locked = true, MaxLength = 20;
         PostCodeNum40764Tok: Label '40764', Locked = true, MaxLength = 20;
         PostCodeNum44137Tok: Label '44137', Locked = true, MaxLength = 20;
-        PostCodeNum45127Tok: Label '45127', Locked = true, MaxLength = 20;
-        PostCodeNum45133Tok: Label '45133', Locked = true, MaxLength = 20;
         PostCodeNum48143Tok: Label '48143', Locked = true, MaxLength = 20;
         PostCodeNum49293Tok: Label '49293', Locked = true, MaxLength = 20;
-        PostCodeNum5020Tok: Label '5020', Locked = true, MaxLength = 20;
         PostCodeNum50667Tok: Label '50667', Locked = true, MaxLength = 20;
         PostCodeNum54290Tok: Label '54290', Locked = true, MaxLength = 20;
-        PostCodeNum6020Tok: Label '6020', Locked = true, MaxLength = 20;
-        PostCodeNum60311Tok: Label '60311', Locked = true, MaxLength = 20;
         PostCodeNum60313Tok: Label '60313', Locked = true, MaxLength = 20;
         PostCodeNum65183Tok: Label '65183', Locked = true, MaxLength = 20;
         PostCodeNum66111Tok: Label '66111', Locked = true, MaxLength = 20;
         PostCodeNum70173Tok: Label '70173', Locked = true, MaxLength = 20;
         PostCodeNum76133Tok: Label '76133', Locked = true, MaxLength = 20;
         PostCodeNum77652Tok: Label '77652', Locked = true, MaxLength = 20;
-        PostCodeNum80331Tok: Label '80331', Locked = true, MaxLength = 20;
         PostCodeNum81243Tok: Label '81243', Locked = true, MaxLength = 20;
         PostCodeNum83022Tok: Label '83022', Locked = true, MaxLength = 20;
         PostCodeNum86150Tok: Label '86150', Locked = true, MaxLength = 20;
         PostCodeNum90402Tok: Label '90402', Locked = true, MaxLength = 20;
         PostCodeNum97070Tok: Label '97070', Locked = true, MaxLength = 20;
-        PostCodeNum98765Tok: Label '98765', Locked = true, MaxLength = 20;
 
         // === Streets ===
-        Address1467ARoadNo13Tok: Label '1467/A, Road No. 13', Locked = true, MaxLength = 100;
         AddressAeussereZwickauerStr41Lbl: Label 'Aeussere-Zwickauer-Str. 41', MaxLength = 100;
-        AddressAlexanderplatz15Tok: Label 'Alexanderplatz 15', Locked = true, MaxLength = 100;
         AddressAugustBebelStrae201Lbl: Label 'August-Bebel-Straße 201', MaxLength = 100;
         AddressAugustBebelStrasseTok: Label 'August-Bebel-Straße', Locked = true, MaxLength = 100;
         AddressBachstrae123Lbl: Label 'Bachstraße 123', MaxLength = 100;
         AddressBachstrasse21Tok: Label 'Bachstraße 21', Locked = true, MaxLength = 100;
-        AddressBadenWrttembergstrasse101Lbl: Label 'Baden-Württembergstrasse 101', MaxLength = 100;
-        AddressBahnhofstrasse971Lbl: Label 'Bahnhofstrasse 971', MaxLength = 100;
-        AddressBaishiqiaoRoadTok: Label 'Baishiqiao Road', Locked = true, MaxLength = 100;
         AddressBeethovenstrae22Lbl: Label 'Beethovenstraße 22', MaxLength = 100;
         AddressBeethovenstrasse11Tok: Label 'Beethovenstrasse 11', Locked = true, MaxLength = 100;
-        AddressBeethovenstrasse22Tok: Label 'Beethovenstraße 22', Locked = true, MaxLength = 100;
         AddressBeethovenweg16Tok: Label 'Beethovenweg 16', Locked = true, MaxLength = 100;
         AddressBeethovenweg28Tok: Label 'Beethovenweg 28', Locked = true, MaxLength = 100;
-        AddressBergstrae42Lbl: Label 'Bergstraße 42', MaxLength = 100;
         AddressBergstrae78Lbl: Label 'Bergstraße 78', MaxLength = 100;
         AddressBismarckplatz3Tok: Label 'Bismarckplatz 3', Locked = true, MaxLength = 100;
         AddressBismarckstrae4cLbl: Label 'Bismarckstraße 4c', MaxLength = 100;
@@ -288,7 +197,6 @@ codeunit 5241268 "All Address Labels"
         AddressBrckenstrae6Lbl: Label 'Brückenstraße 6', MaxLength = 100;
         AddressBrgerplatz122Lbl: Label 'Bürgerplatz 122', MaxLength = 100;
         AddressBrgerstrae85Lbl: Label 'Bürgerstraße 85', MaxLength = 100;
-        AddressBuchungsweg2Tok: Label 'Buchungsweg 2', Locked = true, MaxLength = 100;
         AddressBuergerplatz12Tok: Label 'Bürgerplatz 12', Locked = true, MaxLength = 100;
         AddressBuergerplatz17Tok: Label 'Bürgerplatz 17', Locked = true, MaxLength = 100;
         AddressBuergerstrasse8Tok: Label 'Bürgerstraße 8', Locked = true, MaxLength = 100;
@@ -298,20 +206,15 @@ codeunit 5241268 "All Address Labels"
         AddressDarHouseJinnahStreetTok: Label 'Dar House, Jinnah Street', Locked = true, MaxLength = 100;
         AddressDorfstrae38Lbl: Label 'Dorfstraße 38', MaxLength = 100;
         AddressDortmundplatz15Lbl: Label 'Dortmundplatz 15', MaxLength = 100;
-        AddressEdelsteinweg22Lbl: Label 'Edelsteinweg 22', MaxLength = 100;
         AddressEgerlandstr1Lbl: Label 'Egerlandstr. 1', MaxLength = 100;
         AddressEinsteinstrae30Lbl: Label 'Einsteinstraße 30', MaxLength = 100;
-        AddressEleganzstrae15Lbl: Label 'Eleganzstraße 15', MaxLength = 100;
-        AddressElisabethinergasse22Tok: Label 'Elisabethinergasse 22', Locked = true, MaxLength = 100;
         AddressEmslandallee77Lbl: Label 'Emslandallee 77', MaxLength = 100;
         AddressFeldweg2Lbl: Label 'Feldweg 2', MaxLength = 100;
         AddressFriedenstrae33Lbl: Label 'Friedenstraße 33', MaxLength = 100;
-        AddressFriedrichstrasse28Tok: Label 'Friedrichstraße 28', Locked = true, MaxLength = 100;
         AddressGartenstrae3Lbl: Label 'Gartenstraße 3', MaxLength = 100;
         AddressGeorgSchumannStrae101Lbl: Label 'Georg-Schumann-Straße 101', MaxLength = 100;
         AddressGeorgSchumannStrasse150Tok: Label 'Georg-Schumann-Straße 150', Locked = true, MaxLength = 100;
         AddressGeorgSchwarzStrae789Lbl: Label 'Georg-Schwarz-Straße 789', MaxLength = 100;
-        AddressGeorgSchwarzStrasse140Tok: Label 'Georg-Schwarz-Straße 140', Locked = true, MaxLength = 100;
         AddressGoetheallee33Tok: Label 'Goetheallee 33', Locked = true, MaxLength = 100;
         AddressGoetheplatz157Lbl: Label 'Goetheplatz 157', MaxLength = 100;
         AddressGoetheplatz15Tok: Label 'Goetheplatz 15', Locked = true, MaxLength = 100;
@@ -319,19 +222,15 @@ codeunit 5241268 "All Address Labels"
         AddressGoetheplatz3Tok: Label 'Goetheplatz 3', Locked = true, MaxLength = 100;
         AddressGoethestrasse19Tok: Label 'Goethestraße 19', Locked = true, MaxLength = 100;
         AddressGoethestrasse25Tok: Label 'Goethestraße 25', Locked = true, MaxLength = 100;
-        AddressGrneStraе99Lbl: Label 'Grüne Straße 99', MaxLength = 100;
         AddressGutenbergplatz6Tok: Label 'Gutenbergplatz 6', Locked = true, MaxLength = 100;
         AddressGutenbergstrasse5Tok: Label 'Gutenbergstraße 5', Locked = true, MaxLength = 100;
         AddressGutenbergweg6Tok: Label 'Gutenbergweg 6', Locked = true, MaxLength = 100;
-        AddressGutenbergweg9Tok: Label 'Gutenbergweg 9', Locked = true, MaxLength = 100;
         AddressHauptstr17aLbl: Label 'Hauptstr. 17 a', MaxLength = 100;
         AddressHauptstrae1Lbl: Label 'Hauptstraße 1', MaxLength = 100;
-        AddressHauptstrae5Lbl: Label 'Hauptstraße 5', MaxLength = 100;
         AddressHauptstrasse15Tok: Label 'Hauptstraße 15', Locked = true, MaxLength = 100;
         AddressHauptstrasseTok: Label 'Hauptstraße', Locked = true, MaxLength = 100;
         AddressHavelallee128Lbl: Label 'Havelallee 128', MaxLength = 100;
         AddressHerrmannplatz1Lbl: Label 'Herrmannplatz 1', MaxLength = 100;
-        AddressHerrmanplatz7Lbl: Label 'Herrmanplatz 7', MaxLength = 100;
         AddressHessenweg6Lbl: Label 'Hessenweg 6', MaxLength = 100;
         AddressHintergasse12Lbl: Label 'Hintergasse 12', MaxLength = 100;
         AddressHohenstaufenstrasse27Tok: Label 'Hohenstaufenstraße 27', Locked = true, MaxLength = 100;
@@ -339,48 +238,36 @@ codeunit 5241268 "All Address Labels"
         AddressHouse36Road18Sector7Tok: Label 'House-36, Road-18, Sector-7', Locked = true, MaxLength = 100;
         AddressHumboldtstrasse11Tok: Label 'Humboldtstraße 11', Locked = true, MaxLength = 100;
         AddressHumboldtstrasse14Tok: Label 'Humboldtstraße 14', Locked = true, MaxLength = 100;
-        AddressHumboldtstrasse32Tok: Label 'Humboldtstraße 32', Locked = true, MaxLength = 100;
         AddressJlichplatz43Lbl: Label 'Jülichplatz 43', MaxLength = 100;
         AddressJuedenstr6Lbl: Label 'Juedenstr. 6', MaxLength = 100;
         AddressKarlLiebknechtStrae456Lbl: Label 'Karl-Liebknecht-Straße 456', MaxLength = 100;
         AddressKarlLiebknechtStrasse141Tok: Label 'Karl-Liebknecht-Straße 141', Locked = true, MaxLength = 100;
         AddressKarlMarxStrasse25Tok: Label 'Karl-Marx-Straße 25', Locked = true, MaxLength = 100;
-        AddressKielstrasse3Lbl: Label 'Kielstrasse 3', MaxLength = 100;
         AddressKirchenstr2Lbl: Label 'Kirchenstr. 2', MaxLength = 100;
         AddressKirchstrae80Lbl: Label 'Kirchstraße 80', MaxLength = 100;
         AddressKnigstrae22Lbl: Label 'Königstraße 22', MaxLength = 100;
         AddressKruindersweg94Lbl: Label 'Kruindersweg 94', MaxLength = 100;
         AddressKurtEisnerStrae301Lbl: Label 'Kurt-Eisner-Straße 301', MaxLength = 100;
         AddressKurtEisnerStrasseTok: Label 'Kurt-Eisner-Straße', Locked = true, MaxLength = 100;
-        AddressLadestr210Tok: Label 'Ladestr. 2-10', Locked = true, MaxLength = 100;
-        AddressLahnplatz202Lbl: Label 'Lahnplatz 202', MaxLength = 100;
         AddressLessingstrae14Lbl: Label 'Lessingstraße 14', MaxLength = 100;
         AddressLindenstrae1Lbl: Label 'Lindenstraße 1', MaxLength = 100;
-        AddressLudwigsburgerstrasse2Lbl: Label 'Ludwigsburgerstrasse 2', MaxLength = 100;
         AddressLutherallee12Tok: Label 'Lutherallee 12', Locked = true, MaxLength = 100;
         AddressLutherplatz141Lbl: Label 'Lutherplatz 141', MaxLength = 100;
         AddressLutherplatz14Tok: Label 'Lutherplatz 14', Locked = true, MaxLength = 100;
         AddressLutherplatz9Tok: Label 'Lutherplatz 9', Locked = true, MaxLength = 100;
-        AddressMagdeburgerplatz116Lbl: Label 'Magdeburgerplatz 116', MaxLength = 100;
-        AddressMannheimerweg147Lbl: Label 'Mannheimerweg 147', MaxLength = 100;
         AddressMarienstr14Lbl: Label 'Marienstr. 14', MaxLength = 100;
         AddressMarktplatz14Tok: Label 'Marktplatz 14', Locked = true, MaxLength = 100;
         AddressMarktstrae6aLbl: Label 'Marktstraße 6a', MaxLength = 100;
-        AddressMhlenweg1501Lbl: Label 'Mühlenweg 1501', MaxLength = 100;
-        AddressMnchnerstrasse404Lbl: Label 'Münchnerstrasse 404', MaxLength = 100;
-        AddressModestrae12Lbl: Label 'Modestraße 12', MaxLength = 100;
         AddressMozartstrasse8Tok: Label 'Mozartstraße 8', Locked = true, MaxLength = 100;
         AddressMozartweg14Tok: Label 'Mozartweg 14', Locked = true, MaxLength = 100;
         AddressMozartweg20Tok: Label 'Mozartweg 20', Locked = true, MaxLength = 100;
         AddressMozartweg24Lbl: Label 'Mozartweg 24', MaxLength = 100;
         AddressMozartweg5Lbl: Label 'Mozartweg 5', MaxLength = 100;
-        AddressMusterstrae1Lbl: Label 'Musterstraße 1', MaxLength = 100;
         AddressNeukllnerstrasse64Lbl: Label 'Neuköllnerstrasse 64', MaxLength = 100;
         AddressNeustrelitzplatz47Lbl: Label 'Neustrelitzplatz 47', MaxLength = 100;
         AddressNingboRoad231cTok: Label 'Ningbo Road 231c', Locked = true, MaxLength = 100;
         AddressNum10GGlamourStrNFashionLbl: Label '10,G. Glamour Str., N. Fashion', MaxLength = 100;
         AddressOldenburgerweg23Lbl: Label 'Oldenburgerweg 23', MaxLength = 100;
-        AddressPaderbornerweg303Lbl: Label 'Paderbornerweg 303', MaxLength = 100;
         AddressPlazaAve1101Lbl: Label 'Plaza Ave 1101', MaxLength = 100;
         AddressPoststrae123Lbl: Label 'Poststraße 123', MaxLength = 100;
         AddressPrenzlauerAllee9Tok: Label 'Prenzlauer Allee 9', Locked = true, MaxLength = 100;
@@ -390,39 +277,26 @@ codeunit 5241268 "All Address Labels"
         AddressRosenstr25Lbl: Label 'Rosenstr. 25', MaxLength = 100;
         AddressRosenstrae54Lbl: Label 'Rosenstraße 54', MaxLength = 100;
         AddressSalzburgerPlatz21CLbl: Label 'Salzburger Platz 21C', MaxLength = 100;
-        AddressSamtweg7Lbl: Label 'Samtweg 7', MaxLength = 100;
         AddressSchillerplatz7Tok: Label 'Schillerplatz 7', Locked = true, MaxLength = 100;
         AddressSchillerstrae7Lbl: Label 'Schillerstraße 7', MaxLength = 100;
-        AddressSchillerweg14Tok: Label 'Schillerweg 14', Locked = true, MaxLength = 100;
         AddressSchillerweg81Lbl: Label 'Schillerweg 81', MaxLength = 100;
         AddressSchillerweg8Tok: Label 'Schillerweg 8', Locked = true, MaxLength = 100;
         AddressSchlossplatz14Tok: Label 'Schlossplatz 14', Locked = true, MaxLength = 100;
         AddressSchlossplatz22Tok: Label 'Schlossplatz 22', Locked = true, MaxLength = 100;
-        AddressSchlossplatz9Tok: Label 'Schlossplatz 9,', Locked = true, MaxLength = 100;
         AddressSchlossstr14Lbl: Label 'Schlossstr. 14', MaxLength = 100;
         AddressSchlossstrae37Lbl: Label 'Schlossstraße 37', MaxLength = 100;
         AddressSchlossstrasse30Tok: Label 'Schlossstraße 30', Locked = true, MaxLength = 100;
         AddressSchoenhauserAllee18Tok: Label 'Schönhauser Allee 18', Locked = true, MaxLength = 100;
-        AddressSchuhgasse3Lbl: Label 'Schuhgasse 3', MaxLength = 100;
-        AddressSchumannstrae6Lbl: Label 'Schumannstraße 6', MaxLength = 100;
-        AddressSirupminenstrasse3Tok: Label 'Sirupminenstraße 34', Locked = true, MaxLength = 100;
-        AddressSpandauerStrasse7Tok: Label 'Spandauer Straße 7', Locked = true, MaxLength = 100;
-        AddressSportplatz10Lbl: Label 'Sportplatz 10', MaxLength = 100;
         AddressSteinstr11Lbl: Label 'Steinstr. 11', MaxLength = 100;
-        AddressStrDerNationen62Tok: Label 'Str. der Nationen 62', Locked = true, MaxLength = 100;
         AddressTalstrae3Lbl: Label 'Talstraße 3', MaxLength = 100;
         AddressTalstrae4Lbl: Label 'Talstraße  4', MaxLength = 100;
-        AddressTextilweg8Lbl: Label 'Textilweg 8', MaxLength = 100;
         AddressTiergartenstrasse12Tok: Label 'Tiergartenstraße 12', Locked = true, MaxLength = 100;
         AddressVeitscherstr5Lbl: Label 'Veitscherstr. 5', MaxLength = 100;
         AddressVogatsikouStr8Lbl: Label 'Vogatsikou Str. 8', MaxLength = 100;
         AddressWaldweg35Lbl: Label 'Waldweg 35', MaxLength = 100;
         AddressWarschauerStrasse33Tok: Label 'Warschauer Straße 33', Locked = true, MaxLength = 100;
-        AddressWeselplatz2Lbl: Label 'Weselplatz 2', MaxLength = 100;
         AddressWettinerstrae181Lbl: Label 'Wettinerstraße 181', MaxLength = 100;
-        AddressWettinerstrasse18Tok: Label 'Wettinerstraße 18', Locked = true, MaxLength = 100;
         AddressWettinerstrasse25Tok: Label 'Wettinerstraße 25', Locked = true, MaxLength = 100;
-        AddressWettinerstrasse35Tok: Label 'Wettinerstraße 35', Locked = true, MaxLength = 100;
         AddressWilmersdorferStrasse14Tok: Label 'Wilmersdorfer Straße 14', Locked = true, MaxLength = 100;
         AddressWrzburgerstrasse15Lbl: Label 'Würzburgerstrasse 15', MaxLength = 100;
         AugustBebelStr201Lbl: Label 'August-Bebel-Straße 201', MaxLength = 100;
@@ -435,7 +309,6 @@ codeunit 5241268 "All Address Labels"
         MarktplatzTok: Label 'Marktplatz', Locked = true, MaxLength = 100;
 
         // === Countries ===
-        AddressSauerlandring2Lbl: Label 'Sauerlandring 2', MaxLength = 100;
         CityFriedlandLbl: Label 'Friedland', MaxLength = 30;
 
         // === Miscellaneous ===
@@ -443,15 +316,11 @@ codeunit 5241268 "All Address Labels"
         Address22848JayangDongTok: Label '228-48 Jayang-Dong', Locked = true, MaxLength = 100;
         Address23AJinrunBuildingNo6019Tok: Label '23-A, Jinrun Building, No. 6019', Locked = true, MaxLength = 100;
         Address2Postfach104142Lbl: Label 'Postfach 104142', MaxLength = 50;
-        AddressA165PreetViharTok: Label 'A-165, Preet Vihar', Locked = true, MaxLength = 100;
-        AddressA292OkhlaIndlTok: Label 'A-292, Okhla Indl.', Locked = true, MaxLength = 100;
         AddressBcsiu250Lbl: Label 'B''csi u. 250.', MaxLength = 100;
         AddressCivicCenterTok: Label 'Civic Center', Locked = true, MaxLength = 100;
         AddressDobongGuTok: Label 'Dobong-Gu', Locked = true, MaxLength = 100;
         AddressFountainBusinessParkBuilding3Tok: Label 'Fountain Business Park - Building nr 3', Locked = true, MaxLength = 100;
-        AddressGuenesliBaglarMahTok: Label 'Günesli Baglar Mah.', Locked = true, MaxLength = 100;
         AddressHafenCity88Lbl: Label 'Hafen City 88', MaxLength = 100;
-        AddressHauptbahnhof1Lbl: Label 'Hauptbahnhof 1', MaxLength = 100;
         AddressHolsteinring12Lbl: Label 'Holsteinring 12', MaxLength = 100;
         AddressHottingawei1aLbl: Label 'Hottingawei 1 a', MaxLength = 100;
         AddressImBoesch104Tok: Label 'Im Bösch 104', Locked = true, MaxLength = 100;
@@ -459,10 +328,7 @@ codeunit 5241268 "All Address Labels"
         AddressJuriGagarinRing1Tok: Label 'Juri-Gagarin-Ring 1', Locked = true, MaxLength = 100;
         AddressKurfuerstendamm22Tok: Label 'Kurfürstendamm 22', Locked = true, MaxLength = 100;
         AddressMarkt5Lbl: Label 'Markt 5', MaxLength = 100;
-        AddressMuehlenkamp48Lbl: Label 'Muehlenkamp 48', MaxLength = 100;
         AddressNieuwestad93Lbl: Label 'Nieuwestad 93', MaxLength = 100;
-        AddressPlot47Sector7ATok: Label 'Plot 47, Sector 7-A', Locked = true, MaxLength = 100;
-        AddressPostfach106Tok: Label 'Postfach 106', Locked = true, MaxLength = 100;
         AddressPostfach1169Lbl: Label 'Postfach 1169', MaxLength = 100;
         AddressPostfach49Tok: Label 'Postfach 49', Locked = true, MaxLength = 100;
         AddressPostfachPOBTok: Label 'Postfach P. O. B.', Locked = true, MaxLength = 100;
@@ -479,26 +345,20 @@ codeunit 5241268 "All Address Labels"
         AddressXiguoTangnanTok: Label 'Xiguo, Tangnan', Locked = true, MaxLength = 100;
         AddressXuangLu568Tok: Label 'Xuang Lu 568', Locked = true, MaxLength = 100;
         AddressYatapDongPundangKuTok: Label 'Yatap-Dong, Pundang-Ku', Locked = true, MaxLength = 100;
-        CityAlmeloLbl: Label 'Almelo', MaxLength = 30;
-        CityAnkhMorporkLbl: Label 'Ankh Morpork', MaxLength = 30;
         CityAscherslebenLbl: Label 'Aschersleben', MaxLength = 30;
         CityAsoloTVLbl: Label 'Asolo (TV)', MaxLength = 30;
         CityAthenLbl: Label 'Athen', MaxLength = 30;
         CityAugsburgLbl: Label 'Augsburg', MaxLength = 30;
-        CityBeijingLbl: Label 'Beijing', MaxLength = 30;
         CityBielefeldLbl: Label 'Bielefeld', MaxLength = 30;
         CityBornemLbl: Label 'Bornem', MaxLength = 30;
-        CityBornovaIzmirLbl: Label 'Bornova-Izmir', MaxLength = 30;
         CityBozenBolzanoLbl: Label 'Bozen/Bolzano', MaxLength = 30;
         CityBrannenburgLbl: Label 'Brannenburg', MaxLength = 30;
         CityBremenLbl: Label 'Bremen', MaxLength = 30;
-        CityBrstadtLbl: Label 'Bärstadt', MaxLength = 30;
         CityBuehlLbl: Label 'Buehl', MaxLength = 30;
         CityChemnitzLbl: Label 'Chemnitz', MaxLength = 30;
         CityColdrerioLbl: Label 'Coldrerio', MaxLength = 30;
         CityDarscheidLbl: Label 'Darscheid', MaxLength = 30;
         CityDhakaLbl: Label 'Dhaka', MaxLength = 30;
-        CityDornstadtLbl: Label 'Dornstadt', MaxLength = 30;
         CityDortmundLbl: Label 'Dortmund', MaxLength = 30;
         CityDsseldorfLbl: Label 'Düsseldorf', MaxLength = 30;
         CityDuesseldorfLbl: Label 'Duesseldorf', MaxLength = 30;
@@ -515,26 +375,18 @@ codeunit 5241268 "All Address Labels"
         CityGlauchauLbl: Label 'Glauchau', MaxLength = 30;
         CityGoeppingenLbl: Label 'Goeppingen', MaxLength = 30;
         CityGoettingenLbl: Label 'Goettingen', MaxLength = 30;
-        CityGrazLbl: Label 'Graz', MaxLength = 30;
         CityGttingenLbl: Label 'Göttingen', MaxLength = 30;
         CityHammLbl: Label 'Hamm', MaxLength = 30;
-        CityHomburgLbl: Label 'Homburg', MaxLength = 30;
         CityHunenbergLbl: Label 'Hünenberg', MaxLength = 30;
-        CityInnsbruckLbl: Label 'Innsbruck', MaxLength = 30;
         CityKaprunLbl: Label 'Kaprun', MaxLength = 30;
         CityKarachiLbl: Label 'Karachi', MaxLength = 30;
         CityKarlsruheLbl: Label 'Karlsruhe', MaxLength = 30;
         CityKbenhavnLbl: Label 'København Ø', MaxLength = 30;
-        CityKenzingenLbl: Label 'Kenzingen', MaxLength = 30;
         CityKocevjeLbl: Label 'Kocevje', MaxLength = 30;
-        CityKrumbachLbl: Label 'Krumbach', MaxLength = 30;
-        CityKufsteinLbl: Label 'Kufstein', MaxLength = 30;
         CityKyungkiDoLbl: Label 'Kyungki-Do', MaxLength = 30;
         CityLahoreLbl: Label 'Lahore', MaxLength = 30;
         CityLangenfeldLbl: Label 'Langenfeld', MaxLength = 30;
-        CityLangenLbl: Label 'Langen', MaxLength = 30;
         CityLbeckLbl: Label 'Lübeck', MaxLength = 30;
-        CityLinzLbl: Label 'Linz', MaxLength = 30;
         CityLondonW86NALbl: Label 'London W8 6 NA', MaxLength = 30;
         CityLuedinghausenLbl: Label 'Luedinghausen', MaxLength = 30;
         CityMaasmechelenLbl: Label 'Maasmechelen', MaxLength = 30;
@@ -544,8 +396,6 @@ codeunit 5241268 "All Address Labels"
         CityMontemurloPoLbl: Label 'Montemurlo PO', MaxLength = 30;
         CityMuenchenLbl: Label 'Muenchen', MaxLength = 30;
         CityMuensterLbl: Label 'Muenster', MaxLength = 30;
-        CityMusterstadtLbl: Label 'Musterstadt', MaxLength = 30;
-        CityNeuDelhiLbl: Label 'Neu-Delhi', MaxLength = 30;
         CityNeuWulmstorfLbl: Label 'Neu Wulmstorf', MaxLength = 30;
         CityNrnbergLbl: Label 'Nürnberg', MaxLength = 30;
         CityOeldeLbl: Label 'Oelde', MaxLength = 30;
@@ -556,7 +406,6 @@ codeunit 5241268 "All Address Labels"
         CityRoemhildLbl: Label 'Roemhild', MaxLength = 30;
         CityRosenheimLbl: Label 'Rosenheim', MaxLength = 30;
         CitySaarbrckenLbl: Label 'Saarbrücken', MaxLength = 30;
-        CitySalzburgLbl: Label 'Salzburg', MaxLength = 30;
         CitySchenefeldHolsteinLbl: Label 'Schenefeld/Holstein', MaxLength = 30;
         CitySchweinfurtLbl: Label 'Schweinfurt', MaxLength = 30;
         CitySeoulLbl: Label 'Seoul', MaxLength = 30;
@@ -591,16 +440,9 @@ codeunit 5241268 "All Address Labels"
         Address2SchoenHauserAllee18Lbl: Label 'Schönhauser Allee 18', MaxLength = 50;
         Address2GalileiStraat10Lbl: Label 'Galileistraat 10-7131 PE', MaxLength = 50;
         Address2CVanKerckhovenLbl: Label 'C. VanKerckhovenstraat 110', MaxLength = 50;
-        Address2PlotNo46Sector78Lbl: Label 'Plot.No. 46  Sector 7-8', MaxLength = 50;
         Address2ShennanRoadLbl: Label 'Shennan Road', MaxLength = 50;
-        Address2YalcinKoresCadLbl: Label 'Yalcin Kores Cad.', MaxLength = 50;
-        Address2TanneryZoneKorangiLbl: Label 'Tannery Zone, Korangi Ind.Area', MaxLength = 50;
-        Address2UniversiteCad3741Lbl: Label 'Universite Cad. 374/1', MaxLength = 50;
         Address2SamsungDongKangLbl: Label 'Samsung Dong, Kang Nam-Gu', MaxLength = 50;
-        Address2AreaPhase1Lbl: Label 'Area Phase - I', MaxLength = 50;
-        Address2HaidanDistrictLbl: Label 'Haidan District', MaxLength = 50;
         Address26FloorHainingLbl: Label '6 Floor, Haining', MaxLength = 50;
-        Address2GovindpuriLbl: Label 'Govindpuri', MaxLength = 50;
         Address2YangJae2DongLbl: Label 'Yang-Jae 2Dong', MaxLength = 50;
         Address2Postfach4524Lbl: Label 'Postfach 4524', MaxLength = 50;
         Address2SeongNamCityLbl: Label 'Seong Nam City', MaxLength = 50;
@@ -648,11 +490,6 @@ codeunit 5241268 "All Address Labels"
         exit(CityDresdenLbl);
     end;
 
-    procedure GetCityFrankfurtLbl(): Text[30]
-    begin
-        exit(CityFrankfurtLbl);
-    end;
-
     procedure GetCityFrankfurtMainLbl(): Text[30]
     begin
         exit(CityFrankfurtMainLbl);
@@ -666,11 +503,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetCityHamburgLbl(): Text[30]
     begin
         exit(CityHamburgLbl);
-    end;
-
-    procedure GetCityIstanbulLbl(): Text[30]
-    begin
-        exit(CityIstanbulLbl);
     end;
 
     procedure GetCityLeipzigLbl(): Text[30]
@@ -792,16 +624,6 @@ codeunit 5241268 "All Address Labels"
         exit(AbuDhabiLbl);
     end;
 
-    procedure GetAlexandriaLbl(): Text[100]
-    begin
-        exit(AlexandriaLbl);
-    end;
-
-    procedure GetAlgecirasLbl(): Text[100]
-    begin
-        exit(AlgecirasLbl);
-    end;
-
     procedure GetAntwerpLbl(): Text[100]
     begin
         exit(AntwerpLbl);
@@ -812,29 +634,14 @@ codeunit 5241268 "All Address Labels"
         exit(AqabaLbl);
     end;
 
-    procedure GetAucklandLbl(): Text[100]
-    begin
-        exit(AucklandLbl);
-    end;
-
     procedure GetBahrainLbl(): Text[100]
     begin
         exit(BahrainLbl);
     end;
 
-    procedure GetBalboaLbl(): Text[100]
-    begin
-        exit(BalboaLbl);
-    end;
-
     procedure GetBangkokLbl(): Text[100]
     begin
         exit(BangkokLbl);
-    end;
-
-    procedure GetBarcelonaLbl(): Text[100]
-    begin
-        exit(BarcelonaLbl);
     end;
 
     procedure GetBeirutLbl(): Text[100]
@@ -847,44 +654,9 @@ codeunit 5241268 "All Address Labels"
         exit(BremerhavenLbl);
     end;
 
-    procedure GetBrisbaneLbl(): Text[100]
-    begin
-        exit(BrisbaneLbl);
-    end;
-
-    procedure GetBuenosAiresLbl(): Text[100]
-    begin
-        exit(BuenosAiresLbl);
-    end;
-
     procedure GetBusanLbl(): Text[100]
     begin
         exit(BusanLbl);
-    end;
-
-    procedure GetCallaoLbl(): Text[100]
-    begin
-        exit(CallaoLbl);
-    end;
-
-    procedure GetCapeTownLbl(): Text[100]
-    begin
-        exit(CapeTownLbl);
-    end;
-
-    procedure GetCartagenaLbl(): Text[100]
-    begin
-        exit(CartagenaLbl);
-    end;
-
-    procedure GetCasablancaLbl(): Text[100]
-    begin
-        exit(CasablancaLbl);
-    end;
-
-    procedure GetCharlestonLbl(): Text[100]
-    begin
-        exit(CharlestonLbl);
     end;
 
     procedure GetColomboLbl(): Text[100]
@@ -897,19 +669,9 @@ codeunit 5241268 "All Address Labels"
         exit(CopenhagenLbl);
     end;
 
-    procedure GetDarEsSalaamLbl(): Text[100]
-    begin
-        exit(DarEsSalaamLbl);
-    end;
-
     procedure GetDhakaLbl(): Text[100]
     begin
         exit(DhakaLbl);
-    end;
-
-    procedure GetDjiboutiLbl(): Text[100]
-    begin
-        exit(DjiboutiLbl);
     end;
 
     procedure GetDohaLbl(): Text[100]
@@ -917,34 +679,14 @@ codeunit 5241268 "All Address Labels"
         exit(DohaLbl);
     end;
 
-    procedure GetDurbanLbl(): Text[100]
-    begin
-        exit(DurbanLbl);
-    end;
-
     procedure GetFelixstoweLbl(): Text[100]
     begin
         exit(FelixstoweLbl);
     end;
 
-    procedure GetFremantleLbl(): Text[100]
-    begin
-        exit(FremantleLbl);
-    end;
-
     procedure GetGdanskLbl(): Text[100]
     begin
         exit(GdanskLbl);
-    end;
-
-    procedure GetGenoaLbl(): Text[100]
-    begin
-        exit(GenoaLbl);
-    end;
-
-    procedure GetGioiaTauroLbl(): Text[100]
-    begin
-        exit(GioiaTauroLbl);
     end;
 
     procedure GetGothenburgLbl(): Text[100]
@@ -957,19 +699,9 @@ codeunit 5241268 "All Address Labels"
         exit(GuangzhouLbl);
     end;
 
-    procedure GetGuayaquilLbl(): Text[100]
-    begin
-        exit(GuayaquilLbl);
-    end;
-
     procedure GetHaifaLbl(): Text[100]
     begin
         exit(HaifaLbl);
-    end;
-
-    procedure GetHaiPhongLbl(): Text[100]
-    begin
-        exit(HaiPhongLbl);
     end;
 
     procedure GetHelsinkiLbl(): Text[100]
@@ -980,11 +712,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetHoChiMinhCityLbl(): Text[100]
     begin
         exit(HoChiMinhCityLbl);
-    end;
-
-    procedure GetHoustonLbl(): Text[100]
-    begin
-        exit(HoustonLbl);
     end;
 
     procedure GetJakartaLbl(): Text[100]
@@ -1012,11 +739,6 @@ codeunit 5241268 "All Address Labels"
         exit(KeelungLbl);
     end;
 
-    procedure GetKingstonLbl(): Text[100]
-    begin
-        exit(KingstonLbl);
-    end;
-
     procedure GetKolkataLbl(): Text[100]
     begin
         exit(KolkataLbl);
@@ -1027,74 +749,14 @@ codeunit 5241268 "All Address Labels"
         exit(KuwaitCityLbl);
     end;
 
-    procedure GetLaemChabangLbl(): Text[100]
-    begin
-        exit(LaemChabangLbl);
-    end;
-
-    procedure GetLagosLbl(): Text[100]
-    begin
-        exit(LagosLbl);
-    end;
-
-    procedure GetLeHavreLbl(): Text[100]
-    begin
-        exit(LeHavreLbl);
-    end;
-
-    procedure GetLisbonLbl(): Text[100]
-    begin
-        exit(LisbonLbl);
-    end;
-
-    procedure GetLongBeachLbl(): Text[100]
-    begin
-        exit(LongBeachLbl);
-    end;
-
-    procedure GetLosAngelesLbl(): Text[100]
-    begin
-        exit(LosAngelesLbl);
-    end;
-
     procedure GetManilaLbl(): Text[100]
     begin
         exit(ManilaLbl);
     end;
 
-    procedure GetManzanilloMXLbl(): Text[100]
-    begin
-        exit(ManzanilloMXLbl);
-    end;
-
-    procedure GetMarseilleLbl(): Text[100]
-    begin
-        exit(MarseilleLbl);
-    end;
-
-    procedure GetMelbourneLbl(): Text[100]
-    begin
-        exit(MelbourneLbl);
-    end;
-
     procedure GetMersinLbl(): Text[100]
     begin
         exit(MersinLbl);
-    end;
-
-    procedure GetMiamiLbl(): Text[100]
-    begin
-        exit(MiamiLbl);
-    end;
-
-    procedure GetMombasaLbl(): Text[100]
-    begin
-        exit(MombasaLbl);
-    end;
-
-    procedure GetMontrealLbl(): Text[100]
-    begin
-        exit(MontrealLbl);
     end;
 
     procedure GetMumbaiLbl(): Text[100]
@@ -1107,34 +769,9 @@ codeunit 5241268 "All Address Labels"
         exit(MuscatLbl);
     end;
 
-    procedure GetNaplesLbl(): Text[100]
-    begin
-        exit(NaplesLbl);
-    end;
-
-    procedure GetNewYorkLbl(): Text[100]
-    begin
-        exit(NewYorkLbl);
-    end;
-
     procedure GetOsloLbl(): Text[100]
     begin
         exit(OsloLbl);
-    end;
-
-    procedure GetPiraeusLbl(): Text[100]
-    begin
-        exit(PiraeusLbl);
-    end;
-
-    procedure GetPortKlangLbl(): Text[100]
-    begin
-        exit(PortKlangLbl);
-    end;
-
-    procedure GetPortSaidLbl(): Text[100]
-    begin
-        exit(PortSaidLbl);
     end;
 
     procedure GetQingdaoLbl(): Text[100]
@@ -1145,26 +782,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetRigaLbl(): Text[100]
     begin
         exit(RigaLbl);
-    end;
-
-    procedure GetSanJuanLbl(): Text[100]
-    begin
-        exit(SanJuanLbl);
-    end;
-
-    procedure GetSantosLbl(): Text[100]
-    begin
-        exit(SantosLbl);
-    end;
-
-    procedure GetSavannahLbl(): Text[100]
-    begin
-        exit(SavannahLbl);
-    end;
-
-    procedure GetSeattleLbl(): Text[100]
-    begin
-        exit(SeattleLbl);
     end;
 
     procedure GetShenzhenLbl(): Text[100]
@@ -1182,26 +799,6 @@ codeunit 5241268 "All Address Labels"
         exit(StPetersburgLbl);
     end;
 
-    procedure GetSydneyLbl(): Text[100]
-    begin
-        exit(SydneyLbl);
-    end;
-
-    procedure GetTangerMedLbl(): Text[100]
-    begin
-        exit(TangerMedLbl);
-    end;
-
-    procedure GetTanjungPelepasLbl(): Text[100]
-    begin
-        exit(TanjungPelepasLbl);
-    end;
-
-    procedure GetTaurangaLbl(): Text[100]
-    begin
-        exit(TaurangaLbl);
-    end;
-
     procedure GetTianjinLbl(): Text[100]
     begin
         exit(TianjinLbl);
@@ -1210,21 +807,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetTokyoLbl(): Text[100]
     begin
         exit(TokyoLbl);
-    end;
-
-    procedure GetValenciaLbl(): Text[100]
-    begin
-        exit(ValenciaLbl);
-    end;
-
-    procedure GetValparaisoLbl(): Text[100]
-    begin
-        exit(ValparaisoLbl);
-    end;
-
-    procedure GetVancouverLbl(): Text[100]
-    begin
-        exit(VancouverLbl);
     end;
 
     procedure GetXiamenLbl(): Text[100]
@@ -1254,11 +836,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCode01067Tok);
     end;
 
-    procedure GetPostCode03131Tok(): Code[20]
-    begin
-        exit(PostCode03131Tok);
-    end;
-
     procedure GetPostCode04109Tok(): Code[20]
     begin
         exit(PostCode04109Tok);
@@ -1274,22 +851,12 @@ codeunit 5241268 "All Address Labels"
         exit(PostCode04159Tok);
     end;
 
-    procedure GetPostCode04179Tok(): Code[20]
-    begin
-        exit(PostCode04179Tok);
-    end;
-
     procedure GetPostCode04228Tok(): Code[20]
     begin
         exit(PostCode04228Tok);
     end;
 
     // Address Label Procedures
-
-    procedure GetPostCode04229Tok(): Code[20]
-    begin
-        exit(PostCode04229Tok);
-    end;
 
     procedure GetPostCode04275SpaceTok(): Code[20]
     begin
@@ -1316,11 +883,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCode04318SpaceTok);
     end;
 
-    procedure GetPostCode04347SpaceTok(): Code[20]
-    begin
-        exit(PostCode04347SpaceTok);
-    end;
-
     procedure GetPostCode06108Tok(): Code[20]
     begin
         exit(PostCode06108Tok);
@@ -1329,11 +891,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCode09111Tok(): Code[20]
     begin
         exit(PostCode09111Tok);
-    end;
-
-    procedure GetPostCode09113SpaceTok(): Code[20]
-    begin
-        exit(PostCode09113SpaceTok);
     end;
 
     procedure GetPostCode09114SpaceTok(): Code[20]
@@ -1359,11 +916,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCode09247SpaceTok(): Code[20]
     begin
         exit(PostCode09247SpaceTok);
-    end;
-
-    procedure GetPostCode10178Tok(): Code[20]
-    begin
-        exit(PostCode10178Tok);
     end;
 
     procedure GetPostCode10243Tok(): Code[20]
@@ -1394,26 +946,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCode10785Tok(): Code[20]
     begin
         exit(PostCode10785Tok);
-    end;
-
-    procedure GetPostCode10969Tok(): Code[20]
-    begin
-        exit(PostCode10969Tok);
-    end;
-
-    procedure GetPostCode110019Tok(): Code[20]
-    begin
-        exit(PostCode110019Tok);
-    end;
-
-    procedure GetPostCode110020Tok(): Code[20]
-    begin
-        exit(PostCode110020Tok);
-    end;
-
-    procedure GetPostCode110092Tok(): Code[20]
-    begin
-        exit(PostCode110092Tok);
     end;
 
     procedure GetPostCode1100Tok(): Code[20]
@@ -1451,16 +983,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCode20251Tok);
     end;
 
-    procedure GetPostCode20354Tok(): Code[20]
-    begin
-        exit(PostCode20354Tok);
-    end;
-
-    procedure GetPostCode20457Tok(): Code[20]
-    begin
-        exit(PostCode20457Tok);
-    end;
-
     procedure GetPostCode31011Tok(): Code[20]
     begin
         exit(PostCode31011Tok);
@@ -1469,11 +991,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCode314400Tok(): Code[20]
     begin
         exit(PostCode314400Tok);
-    end;
-
-    procedure GetPostCode34540Tok(): Code[20]
-    begin
-        exit(PostCode34540Tok);
     end;
 
     procedure GetPostCode39100Tok(): Code[20]
@@ -1526,11 +1043,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCode50823Tok);
     end;
 
-    procedure GetPostCode50931Tok(): Code[20]
-    begin
-        exit(PostCode50931Tok);
-    end;
-
     procedure GetPostCode51105Tok(): Code[20]
     begin
         exit(PostCode51105Tok);
@@ -1564,11 +1076,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCode71065Tok(): Code[20]
     begin
         exit(PostCode71065Tok);
-    end;
-
-    procedure GetPostCode7600Tok(): Code[20]
-    begin
-        exit(PostCode7600Tok);
     end;
 
     procedure GetPostCode785641Tok(): Code[20]
@@ -1616,11 +1123,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCode99084SpaceTok);
     end;
 
-    procedure GetPostCode99085SpaceTok(): Code[20]
-    begin
-        exit(PostCode99085SpaceTok);
-    end;
-
     procedure GetPostCode99089SpaceTok(): Code[20]
     begin
         exit(PostCode99089SpaceTok);
@@ -1641,16 +1143,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeA4101Tok);
     end;
 
-    procedure GetPostCodeA8020Tok(): Code[20]
-    begin
-        exit(PostCodeA8020Tok);
-    end;
-
-    procedure GetPostCodeAT6330Tok(): Code[20]
-    begin
-        exit(PostCodeAT6330Tok);
-    end;
-
     procedure GetPostCodeBE2880Tok(): Code[20]
     begin
         exit(PostCodeBE2880Tok);
@@ -1664,11 +1156,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCodeCH75Tok(): Code[20]
     begin
         exit(PostCodeCH75Tok);
-    end;
-
-    procedure GetPostCodeMarktplatz27Tok(): Code[20]
-    begin
-        exit(PostCodeMarktplatz27Tok);
     end;
 
     procedure GetPostCodeNum01069Tok(): Code[20]
@@ -1686,19 +1173,9 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeNum04228Tok);
     end;
 
-    procedure GetPostCodeNum04315Tok(): Code[20]
-    begin
-        exit(PostCodeNum04315Tok);
-    end;
-
     procedure GetPostCodeNum06108Tok(): Code[20]
     begin
         exit(PostCodeNum06108Tok);
-    end;
-
-    procedure GetPostCodeNum10115Tok(): Code[20]
-    begin
-        exit(PostCodeNum10115Tok);
     end;
 
     procedure GetPostCodeNum10967Tok(): Code[20]
@@ -1709,11 +1186,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCodeNum12163Tok(): Code[20]
     begin
         exit(PostCodeNum12163Tok);
-    end;
-
-    procedure GetPostCodeNum12345Tok(): Code[20]
-    begin
-        exit(PostCodeNum12345Tok);
     end;
 
     procedure GetPostCodeNum20095Tok(): Code[20]
@@ -1729,11 +1201,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCodeNum2100Tok(): Code[20]
     begin
         exit(PostCodeNum2100Tok);
-    end;
-
-    procedure GetPostCodeNum21073Tok(): Code[20]
-    begin
-        exit(PostCodeNum21073Tok);
     end;
 
     procedure GetPostCodeNum22041Tok(): Code[20]
@@ -1771,16 +1238,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeNum39104Tok);
     end;
 
-    procedure GetPostCodeNum4020Tok(): Code[20]
-    begin
-        exit(PostCodeNum4020Tok);
-    end;
-
-    procedure GetPostCodeNum40211Tok(): Code[20]
-    begin
-        exit(PostCodeNum40211Tok);
-    end;
-
     procedure GetPostCodeNum40212Tok(): Code[20]
     begin
         exit(PostCodeNum40212Tok);
@@ -1796,16 +1253,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeNum44137Tok);
     end;
 
-    procedure GetPostCodeNum45127Tok(): Code[20]
-    begin
-        exit(PostCodeNum45127Tok);
-    end;
-
-    procedure GetPostCodeNum45133Tok(): Code[20]
-    begin
-        exit(PostCodeNum45133Tok);
-    end;
-
     procedure GetPostCodeNum48143Tok(): Code[20]
     begin
         exit(PostCodeNum48143Tok);
@@ -1816,11 +1263,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeNum49293Tok);
     end;
 
-    procedure GetPostCodeNum5020Tok(): Code[20]
-    begin
-        exit(PostCodeNum5020Tok);
-    end;
-
     procedure GetPostCodeNum50667Tok(): Code[20]
     begin
         exit(PostCodeNum50667Tok);
@@ -1829,16 +1271,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetPostCodeNum54290Tok(): Code[20]
     begin
         exit(PostCodeNum54290Tok);
-    end;
-
-    procedure GetPostCodeNum6020Tok(): Code[20]
-    begin
-        exit(PostCodeNum6020Tok);
-    end;
-
-    procedure GetPostCodeNum60311Tok(): Code[20]
-    begin
-        exit(PostCodeNum60311Tok);
     end;
 
     procedure GetPostCodeNum60313Tok(): Code[20]
@@ -1871,11 +1303,6 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeNum77652Tok);
     end;
 
-    procedure GetPostCodeNum80331Tok(): Code[20]
-    begin
-        exit(PostCodeNum80331Tok);
-    end;
-
     procedure GetPostCodeNum81243Tok(): Code[20]
     begin
         exit(PostCodeNum81243Tok);
@@ -1901,17 +1328,7 @@ codeunit 5241268 "All Address Labels"
         exit(PostCodeNum97070Tok);
     end;
 
-    procedure GetPostCodeNum98765Tok(): Code[20]
-    begin
-        exit(PostCodeNum98765Tok);
-    end;
-
     // === Streets ===
-
-    procedure GetAddress1467ARoadNo13Tok(): Text[100]
-    begin
-        exit(Address1467ARoadNo13Tok);
-    end;
 
     procedure GetAddress2GalileiStraat10Lbl(): Text[50]
     begin
@@ -1921,11 +1338,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddress2GutenbergPlatz6Lbl(): Text[50]
     begin
         exit(Address2GutenbergPlatz6Lbl);
-    end;
-
-    procedure GetAddress2HaidanDistrictLbl(): Text[50]
-    begin
-        exit(Address2HaidanDistrictLbl);
     end;
 
     procedure GetAddress2MuradiaRoadModelTownLbl(): Text[50]
@@ -1950,11 +1362,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressAeussereZwickauerStr41Lbl);
     end;
 
-    procedure GetAddressAlexanderplatz15Tok(): Text[100]
-    begin
-        exit(AddressAlexanderplatz15Tok);
-    end;
-
     procedure GetAddressAugustBebelStrae201Lbl(): Text[100]
     begin
         exit(AddressAugustBebelStrae201Lbl);
@@ -1975,21 +1382,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressBachstrasse21Tok);
     end;
 
-    procedure GetAddressBadenWrttembergstrasse101Lbl(): Text[100]
-    begin
-        exit(AddressBadenWrttembergstrasse101Lbl);
-    end;
-
-    procedure GetAddressBahnhofstrasse971Lbl(): Text[100]
-    begin
-        exit(AddressBahnhofstrasse971Lbl);
-    end;
-
-    procedure GetAddressBaishiqiaoRoadTok(): Text[100]
-    begin
-        exit(AddressBaishiqiaoRoadTok);
-    end;
-
     procedure GetAddressBeethovenstrae22Lbl(): Text[100]
     begin
         exit(AddressBeethovenstrae22Lbl);
@@ -2000,11 +1392,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressBeethovenstrasse11Tok);
     end;
 
-    procedure GetAddressBeethovenstrasse22Tok(): Text[100]
-    begin
-        exit(AddressBeethovenstrasse22Tok);
-    end;
-
     procedure GetAddressBeethovenweg16Tok(): Text[100]
     begin
         exit(AddressBeethovenweg16Tok);
@@ -2013,11 +1400,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressBeethovenweg28Tok(): Text[100]
     begin
         exit(AddressBeethovenweg28Tok);
-    end;
-
-    procedure GetAddressBergstrae42Lbl(): Text[100]
-    begin
-        exit(AddressBergstrae42Lbl);
     end;
 
     procedure GetAddressBergstrae78Lbl(): Text[100]
@@ -2053,11 +1435,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressBrgerstrae85Lbl(): Text[100]
     begin
         exit(AddressBrgerstrae85Lbl);
-    end;
-
-    procedure GetAddressBuchungsweg2Tok(): Text[100]
-    begin
-        exit(AddressBuchungsweg2Tok);
     end;
 
     procedure GetAddressBuergerplatz12Tok(): Text[100]
@@ -2105,11 +1482,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressDortmundplatz15Lbl);
     end;
 
-    procedure GetAddressEdelsteinweg22Lbl(): Text[100]
-    begin
-        exit(AddressEdelsteinweg22Lbl);
-    end;
-
     procedure GetAddressEgerlandstr1Lbl(): Text[100]
     begin
         exit(AddressEgerlandstr1Lbl);
@@ -2118,16 +1490,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressEinsteinstrae30Lbl(): Text[100]
     begin
         exit(AddressEinsteinstrae30Lbl);
-    end;
-
-    procedure GetAddressEleganzstrae15Lbl(): Text[100]
-    begin
-        exit(AddressEleganzstrae15Lbl);
-    end;
-
-    procedure GetAddressElisabethinergasse22Tok(): Text[100]
-    begin
-        exit(AddressElisabethinergasse22Tok);
     end;
 
     procedure GetAddressEmslandallee77Lbl(): Text[100]
@@ -2143,11 +1505,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressFriedenstrae33Lbl(): Text[100]
     begin
         exit(AddressFriedenstrae33Lbl);
-    end;
-
-    procedure GetAddressFriedrichstrasse28Tok(): Text[100]
-    begin
-        exit(AddressFriedrichstrasse28Tok);
     end;
 
     procedure GetAddressGartenstrae3Lbl(): Text[100]
@@ -2168,11 +1525,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressGeorgSchwarzStrae789Lbl(): Text[100]
     begin
         exit(AddressGeorgSchwarzStrae789Lbl);
-    end;
-
-    procedure GetAddressGeorgSchwarzStrasse140Tok(): Text[100]
-    begin
-        exit(AddressGeorgSchwarzStrasse140Tok);
     end;
 
     procedure GetAddressGoetheallee33Tok(): Text[100]
@@ -2210,11 +1562,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressGoethestrasse25Tok);
     end;
 
-    procedure GetAddressGrneStraе99Lbl(): Text[100]
-    begin
-        exit(AddressGrneStraе99Lbl);
-    end;
-
     procedure GetAddressGutenbergplatz6Tok(): Text[100]
     begin
         exit(AddressGutenbergplatz6Tok);
@@ -2230,11 +1577,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressGutenbergweg6Tok);
     end;
 
-    procedure GetAddressGutenbergweg9Tok(): Text[100]
-    begin
-        exit(AddressGutenbergweg9Tok);
-    end;
-
     procedure GetAddressHauptstr17aLbl(): Text[100]
     begin
         exit(AddressHauptstr17aLbl);
@@ -2243,11 +1585,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressHauptstrae1Lbl(): Text[100]
     begin
         exit(AddressHauptstrae1Lbl);
-    end;
-
-    procedure GetAddressHauptstrae5Lbl(): Text[100]
-    begin
-        exit(AddressHauptstrae5Lbl);
     end;
 
     procedure GetAddressHauptstrasse15Tok(): Text[100]
@@ -2268,11 +1605,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressHerrmannplatz1Lbl(): Text[100]
     begin
         exit(AddressHerrmannplatz1Lbl);
-    end;
-
-    procedure GetAddressHerrmanplatz7Lbl(): Text[100]
-    begin
-        exit(AddressHerrmanplatz7Lbl);
     end;
 
     procedure GetAddressHessenweg6Lbl(): Text[100]
@@ -2310,11 +1642,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressHumboldtstrasse14Tok);
     end;
 
-    procedure GetAddressHumboldtstrasse32Tok(): Text[100]
-    begin
-        exit(AddressHumboldtstrasse32Tok);
-    end;
-
     procedure GetAddressJlichplatz43Lbl(): Text[100]
     begin
         exit(AddressJlichplatz43Lbl);
@@ -2338,11 +1665,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressKarlMarxStrasse25Tok(): Text[100]
     begin
         exit(AddressKarlMarxStrasse25Tok);
-    end;
-
-    procedure GetAddressKielstrasse3Lbl(): Text[100]
-    begin
-        exit(AddressKielstrasse3Lbl);
     end;
 
     procedure GetAddressKirchenstr2Lbl(): Text[100]
@@ -2375,16 +1697,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressKurtEisnerStrasseTok);
     end;
 
-    procedure GetAddressLadestr210Tok(): Text[100]
-    begin
-        exit(AddressLadestr210Tok);
-    end;
-
-    procedure GetAddressLahnplatz202Lbl(): Text[100]
-    begin
-        exit(AddressLahnplatz202Lbl);
-    end;
-
     procedure GetAddressLessingstrae14Lbl(): Text[100]
     begin
         exit(AddressLessingstrae14Lbl);
@@ -2393,11 +1705,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressLindenstrae1Lbl(): Text[100]
     begin
         exit(AddressLindenstrae1Lbl);
-    end;
-
-    procedure GetAddressLudwigsburgerstrasse2Lbl(): Text[100]
-    begin
-        exit(AddressLudwigsburgerstrasse2Lbl);
     end;
 
     procedure GetAddressLutherallee12Tok(): Text[100]
@@ -2420,16 +1727,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressLutherplatz9Tok);
     end;
 
-    procedure GetAddressMagdeburgerplatz116Lbl(): Text[100]
-    begin
-        exit(AddressMagdeburgerplatz116Lbl);
-    end;
-
-    procedure GetAddressMannheimerweg147Lbl(): Text[100]
-    begin
-        exit(AddressMannheimerweg147Lbl);
-    end;
-
     procedure GetAddressMarienstr14Lbl(): Text[100]
     begin
         exit(AddressMarienstr14Lbl);
@@ -2443,21 +1740,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressMarktstrae6aLbl(): Text[100]
     begin
         exit(AddressMarktstrae6aLbl);
-    end;
-
-    procedure GetAddressMhlenweg1501Lbl(): Text[100]
-    begin
-        exit(AddressMhlenweg1501Lbl);
-    end;
-
-    procedure GetAddressMnchnerstrasse404Lbl(): Text[100]
-    begin
-        exit(AddressMnchnerstrasse404Lbl);
-    end;
-
-    procedure GetAddressModestrae12Lbl(): Text[100]
-    begin
-        exit(AddressModestrae12Lbl);
     end;
 
     procedure GetAddressMozartstrasse8Tok(): Text[100]
@@ -2485,11 +1767,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressMozartweg5Lbl);
     end;
 
-    procedure GetAddressMusterstrae1Lbl(): Text[100]
-    begin
-        exit(AddressMusterstrae1Lbl);
-    end;
-
     procedure GetAddressNeukllnerstrasse64Lbl(): Text[100]
     begin
         exit(AddressNeukllnerstrasse64Lbl);
@@ -2503,11 +1780,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressNum10GGlamourStrNFashionLbl(): Text[100]
     begin
         exit(AddressNum10GGlamourStrNFashionLbl);
-    end;
-
-    procedure GetAddressPaderbornerweg303Lbl(): Text[100]
-    begin
-        exit(AddressPaderbornerweg303Lbl);
     end;
 
     procedure GetAddressPoststrae123Lbl(): Text[100]
@@ -2550,11 +1822,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressSalzburgerPlatz21CLbl);
     end;
 
-    procedure GetAddressSamtweg7Lbl(): Text[100]
-    begin
-        exit(AddressSamtweg7Lbl);
-    end;
-
     procedure GetAddressSchillerplatz7Tok(): Text[100]
     begin
         exit(AddressSchillerplatz7Tok);
@@ -2563,11 +1830,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressSchillerstrae7Lbl(): Text[100]
     begin
         exit(AddressSchillerstrae7Lbl);
-    end;
-
-    procedure GetAddressSchillerweg14Tok(): Text[100]
-    begin
-        exit(AddressSchillerweg14Tok);
     end;
 
     procedure GetAddressSchillerweg81Lbl(): Text[100]
@@ -2590,11 +1852,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressSchlossplatz22Tok);
     end;
 
-    procedure GetAddressSchlossplatz9Tok(): Text[100]
-    begin
-        exit(AddressSchlossplatz9Tok);
-    end;
-
     procedure GetAddressSchlossstr14Lbl(): Text[100]
     begin
         exit(AddressSchlossstr14Lbl);
@@ -2615,41 +1872,11 @@ codeunit 5241268 "All Address Labels"
         exit(AddressSchoenhauserAllee18Tok);
     end;
 
-    procedure GetAddressSchuhgasse3Lbl(): Text[100]
-    begin
-        exit(AddressSchuhgasse3Lbl);
-    end;
-
-    procedure GetAddressSchumannstrae6Lbl(): Text[100]
-    begin
-        exit(AddressSchumannstrae6Lbl);
-    end;
-
-    procedure GetAddressSirupminenstrasse3Tok(): Text[100]
-    begin
-        exit(AddressSirupminenstrasse3Tok);
-    end;
-
     // International City Labels
-
-    procedure GetAddressSpandauerStrasse7Tok(): Text[100]
-    begin
-        exit(AddressSpandauerStrasse7Tok);
-    end;
-
-    procedure GetAddressSportplatz10Lbl(): Text[100]
-    begin
-        exit(AddressSportplatz10Lbl);
-    end;
 
     procedure GetAddressSteinstr11Lbl(): Text[100]
     begin
         exit(AddressSteinstr11Lbl);
-    end;
-
-    procedure GetAddressStrDerNationen62Tok(): Text[100]
-    begin
-        exit(AddressStrDerNationen62Tok);
     end;
 
     procedure GetAddressTalstrae3Lbl(): Text[100]
@@ -2660,11 +1887,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressTalstrae4Lbl(): Text[100]
     begin
         exit(AddressTalstrae4Lbl);
-    end;
-
-    procedure GetAddressTextilweg8Lbl(): Text[100]
-    begin
-        exit(AddressTextilweg8Lbl);
     end;
 
     procedure GetAddressTiergartenstrasse12Tok(): Text[100]
@@ -2692,29 +1914,14 @@ codeunit 5241268 "All Address Labels"
         exit(AddressWarschauerStrasse33Tok);
     end;
 
-    procedure GetAddressWeselplatz2Lbl(): Text[100]
-    begin
-        exit(AddressWeselplatz2Lbl);
-    end;
-
     procedure GetAddressWettinerstrae181Lbl(): Text[100]
     begin
         exit(AddressWettinerstrae181Lbl);
     end;
 
-    procedure GetAddressWettinerstrasse18Tok(): Text[100]
-    begin
-        exit(AddressWettinerstrasse18Tok);
-    end;
-
     procedure GetAddressWettinerstrasse25Tok(): Text[100]
     begin
         exit(AddressWettinerstrasse25Tok);
-    end;
-
-    procedure GetAddressWettinerstrasse35Tok(): Text[100]
-    begin
-        exit(AddressWettinerstrasse35Tok);
     end;
 
     procedure GetAddressWilmersdorferStrasse14Tok(): Text[100]
@@ -2756,11 +1963,6 @@ codeunit 5241268 "All Address Labels"
 
     // === Countries ===
 
-    procedure GetAddressSauerlandring2Lbl(): Text[100]
-    begin
-        exit(AddressSauerlandring2Lbl);
-    end;
-
     procedure GetCityFriedlandLbl(): Text[30]
     begin
         exit(CityFriedlandLbl);
@@ -2790,24 +1992,9 @@ codeunit 5241268 "All Address Labels"
         exit(Address26FloorHainingLbl);
     end;
 
-    procedure GetAddress2AreaPhase1Lbl(): Text[50]
-    begin
-        exit(Address2AreaPhase1Lbl);
-    end;
-
     procedure GetAddress2CVanKerckhovenLbl(): Text[50]
     begin
         exit(Address2CVanKerckhovenLbl);
-    end;
-
-    procedure GetAddress2GovindpuriLbl(): Text[50]
-    begin
-        exit(Address2GovindpuriLbl);
-    end;
-
-    procedure GetAddress2PlotNo46Sector78Lbl(): Text[50]
-    begin
-        exit(Address2PlotNo46Sector78Lbl);
     end;
 
     procedure GetAddress2Postfach104142Lbl(): Text[50]
@@ -2825,34 +2012,9 @@ codeunit 5241268 "All Address Labels"
         exit(Address2SeongNamCityLbl);
     end;
 
-    procedure GetAddress2TanneryZoneKorangiLbl(): Text[50]
-    begin
-        exit(Address2TanneryZoneKorangiLbl);
-    end;
-
-    procedure GetAddress2UniversiteCad3741Lbl(): Text[50]
-    begin
-        exit(Address2UniversiteCad3741Lbl);
-    end;
-
-    procedure GetAddress2YalcinKoresCadLbl(): Text[50]
-    begin
-        exit(Address2YalcinKoresCadLbl);
-    end;
-
     procedure GetAddress2YangJae2DongLbl(): Text[50]
     begin
         exit(Address2YangJae2DongLbl);
-    end;
-
-    procedure GetAddressA165PreetViharTok(): Text[100]
-    begin
-        exit(AddressA165PreetViharTok);
-    end;
-
-    procedure GetAddressA292OkhlaIndlTok(): Text[100]
-    begin
-        exit(AddressA292OkhlaIndlTok);
     end;
 
     procedure GetAddressBcsiu250Lbl(): Text[100]
@@ -2875,19 +2037,9 @@ codeunit 5241268 "All Address Labels"
         exit(AddressFountainBusinessParkBuilding3Tok);
     end;
 
-    procedure GetAddressGuenesliBaglarMahTok(): Text[100]
-    begin
-        exit(AddressGuenesliBaglarMahTok);
-    end;
-
     procedure GetAddressHafenCity88Lbl(): Text[100]
     begin
         exit(AddressHafenCity88Lbl);
-    end;
-
-    procedure GetAddressHauptbahnhof1Lbl(): Text[100]
-    begin
-        exit(AddressHauptbahnhof1Lbl);
     end;
 
     procedure GetAddressHolsteinring12Lbl(): Text[100]
@@ -2925,11 +2077,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressMarkt5Lbl);
     end;
 
-    procedure GetAddressMuehlenkamp48Lbl(): Text[100]
-    begin
-        exit(AddressMuehlenkamp48Lbl);
-    end;
-
     procedure GetAddressNieuwestad93Lbl(): Text[100]
     begin
         exit(AddressNieuwestad93Lbl);
@@ -2938,16 +2085,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetAddressPlazaAve1101Lbl(): Text[100]
     begin
         exit(AddressPlazaAve1101Lbl);
-    end;
-
-    procedure GetAddressPlot47Sector7ATok(): Text[100]
-    begin
-        exit(AddressPlot47Sector7ATok);
-    end;
-
-    procedure GetAddressPostfach106Tok(): Text[100]
-    begin
-        exit(AddressPostfach106Tok);
     end;
 
     procedure GetAddressPostfach1169Lbl(): Text[100]
@@ -3030,16 +2167,6 @@ codeunit 5241268 "All Address Labels"
         exit(AddressYatapDongPundangKuTok);
     end;
 
-    procedure GetCityAlmeloLbl(): Text[30]
-    begin
-        exit(CityAlmeloLbl);
-    end;
-
-    procedure GetCityAnkhMorporkLbl(): Text[30]
-    begin
-        exit(CityAnkhMorporkLbl);
-    end;
-
     procedure GetCityAscherslebenLbl(): Text[30]
     begin
         exit(CityAscherslebenLbl);
@@ -3060,11 +2187,6 @@ codeunit 5241268 "All Address Labels"
         exit(CityAugsburgLbl);
     end;
 
-    procedure GetCityBeijingLbl(): Text[30]
-    begin
-        exit(CityBeijingLbl);
-    end;
-
     procedure GetCityBielefeldLbl(): Text[30]
     begin
         exit(CityBielefeldLbl);
@@ -3073,11 +2195,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetCityBornemLbl(): Text[30]
     begin
         exit(CityBornemLbl);
-    end;
-
-    procedure GetCityBornovaIzmirLbl(): Text[30]
-    begin
-        exit(CityBornovaIzmirLbl);
     end;
 
     procedure GetCityBozenBolzanoLbl(): Text[30]
@@ -3093,11 +2210,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetCityBremenLbl(): Text[30]
     begin
         exit(CityBremenLbl);
-    end;
-
-    procedure GetCityBrstadtLbl(): Text[30]
-    begin
-        exit(CityBrstadtLbl);
     end;
 
     procedure GetCityBuehlLbl(): Text[30]
@@ -3128,11 +2240,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetCityDhakaLbl(): Text[30]
     begin
         exit(CityDhakaLbl);
-    end;
-
-    procedure GetCityDornstadtLbl(): Text[30]
-    begin
-        exit(CityDornstadtLbl);
     end;
 
     procedure GetCityDortmundLbl(): Text[30]
@@ -3210,11 +2317,6 @@ codeunit 5241268 "All Address Labels"
         exit(CityGoettingenLbl);
     end;
 
-    procedure GetCityGrazLbl(): Text[30]
-    begin
-        exit(CityGrazLbl);
-    end;
-
     procedure GetCityGttingenLbl(): Text[30]
     begin
         exit(CityGttingenLbl);
@@ -3225,19 +2327,9 @@ codeunit 5241268 "All Address Labels"
         exit(CityHammLbl);
     end;
 
-    procedure GetCityHomburgLbl(): Text[30]
-    begin
-        exit(CityHomburgLbl);
-    end;
-
     procedure GetCityHunenbergLbl(): Text[30]
     begin
         exit(CityHunenbergLbl);
-    end;
-
-    procedure GetCityInnsbruckLbl(): Text[30]
-    begin
-        exit(CityInnsbruckLbl);
     end;
 
     procedure GetCityKaprunLbl(): Text[30]
@@ -3260,24 +2352,9 @@ codeunit 5241268 "All Address Labels"
         exit(CityKbenhavnLbl);
     end;
 
-    procedure GetCityKenzingenLbl(): Text[30]
-    begin
-        exit(CityKenzingenLbl);
-    end;
-
     procedure GetCityKlnLbl(): Text[30]
     begin
         exit(CityKocevjeLbl);
-    end;
-
-    procedure GetCityKrumbachLbl(): Text[30]
-    begin
-        exit(CityKrumbachLbl);
-    end;
-
-    procedure GetCityKufsteinLbl(): Text[30]
-    begin
-        exit(CityKufsteinLbl);
     end;
 
     procedure GetCityKyungkiDoLbl(): Text[30]
@@ -3300,11 +2377,6 @@ codeunit 5241268 "All Address Labels"
         exit(CityKocevjeLbl);
     end;
 
-    procedure GetCityLangenLbl(): Text[30]
-    begin
-        exit(CityLangenLbl);
-    end;
-
     procedure GetCityLbeckLbl(): Text[30]
     begin
         exit(CityLbeckLbl);
@@ -3313,11 +2385,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetCityLichtenvoordeLbl(): Text[30]
     begin
         exit(CityLichtenvoordeLbl);
-    end;
-
-    procedure GetCityLinzLbl(): Text[30]
-    begin
-        exit(CityLinzLbl);
     end;
 
     procedure GetCityLondonW86NALbl(): Text[30]
@@ -3365,19 +2432,9 @@ codeunit 5241268 "All Address Labels"
         exit(CityMuensterLbl);
     end;
 
-    procedure GetCityMusterstadtLbl(): Text[30]
-    begin
-        exit(CityMusterstadtLbl);
-    end;
-
     procedure GetCityMontemurloPoLbl(): Text[30]
     begin
         exit(CityMontemurloPoLbl);
-    end;
-
-    procedure GetCityNeuDelhiLbl(): Text[30]
-    begin
-        exit(CityNeuDelhiLbl);
     end;
 
     procedure GetCityNeuWulmstorfLbl(): Text[30]
@@ -3428,11 +2485,6 @@ codeunit 5241268 "All Address Labels"
     procedure GetCitySaarbrckenLbl(): Text[30]
     begin
         exit(CitySaarbrckenLbl);
-    end;
-
-    procedure GetCitySalzburgLbl(): Text[30]
-    begin
-        exit(CitySalzburgLbl);
     end;
 
     procedure GetCitySchenefeldHolsteinLbl(): Text[30]

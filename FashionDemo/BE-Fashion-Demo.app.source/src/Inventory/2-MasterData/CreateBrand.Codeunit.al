@@ -11,15 +11,12 @@ codeunit 5594409 "Create Brand"
         BETFNBrandGlobal: Record "BET FN Brand";
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
 
-
     trigger OnRun()
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         CreateCoutureBrand();
-        CreateThreadsBrand();
         CreateNexusBrand();
-        CreatePoshBrand();
         CreateChromaBrand();
         CreateRadiantBrand();
         CreateNovaBrand();
@@ -34,7 +31,6 @@ codeunit 5594409 "Create Brand"
         CreateEpicBrand();
         CreateNectarBrand();
         CreateDrapesBrand();
-        CreateCrazeBrand();
         CreateVelourBrand();
         CreateRaimentBrand();
         CreateEtherealBrand();
@@ -52,7 +48,6 @@ codeunit 5594409 "Create Brand"
         CreatePulseBrand();
         CreateNoirBrand();
         CreateOpalBrand();
-        CreateEnchantBrand();
         CreateArcaneBrand();
         CreateMytikasBrand();
         CreateVividBrand();
@@ -74,82 +69,13 @@ codeunit 5594409 "Create Brand"
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
 
-        CreateFashionBrand();
-        CreateVelvetBrand();
-        CreateUrbanBrand();
-        CreateQuirkBrand();
-        CreateLuxeBrand();
-        CreateFlareBrand();
-        CreateEleganceBrand();
-        CreateLushBrand();
         CreateStyleBrand();
-        CreateStitchBrand();
-        CreateVistaBrand();
         CreateStellarBrand();
         CreateOutdoorBrand();
-        CreateSilhouetteBrand();
-        CreateOasisBrand();
         CreateKoutureBrand();
         CreatePanacheBrand();
         CreateCeruleanBrand();
         CreateHarmonicBrand();
-        CreateStrideBrand();
-    end;
-
-    procedure CreateFashionBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetFashionLbl(), LabelMgmt.GetBETernaFashionLbl());
-        exit(BETFNBrandGlobal.Code)
-    end;
-
-    procedure CreateVelvetBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetVelvetLbl(), LabelMgmt.GetVelvetVistaLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateUrbanBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetUrbanLbl(), LabelMgmt.GetUrbanLoomLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateQuirkBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetQuirkLbl(), LabelMgmt.GetQuirkChicLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateLuxeBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetLuxeLbl(), LabelMgmt.GetLuminaLuxeLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateFlareBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetFlareLbl(), LabelMgmt.GetFlareFusionLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateEleganceBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetEleganceLbl(), LabelMgmt.GetEnigmaEleganceLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateLushBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetLushLbl(), LabelMgmt.GetLushLoomLbl());
-        exit(BETFNBrandGlobal.Code);
     end;
 
     procedure CreateStyleBrand(): Code[10]
@@ -166,13 +92,6 @@ codeunit 5594409 "Create Brand"
         exit(BETFNBrandGlobal.Code);
     end;
 
-    procedure CreateThreadsBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetThreadsLbl(), LabelMgmt.GetElysianThreadsLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
     procedure CreateNexusBrand(): Code[10]
     begin
         Clear(BETFNBrandGlobal);
@@ -180,31 +99,10 @@ codeunit 5594409 "Create Brand"
         exit(BETFNBrandGlobal.Code);
     end;
 
-    procedure CreatePoshBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetPoshLbl(), LabelMgmt.GetPoshAlchemyLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateStitchBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetStitchLbl(), LabelMgmt.GetSolsticeStitchLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
     procedure CreateChromaBrand(): Code[10]
     begin
         Clear(BETFNBrandGlobal);
         CreateBrand(BETFNBrandGlobal, LabelMgmt.GetChromaLbl(), LabelMgmt.GetChromaCraftLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateVistaBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetVistaLbl(), LabelMgmt.GetVerveVistaLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 
@@ -303,13 +201,6 @@ codeunit 5594409 "Create Brand"
     begin
         Clear(BETFNBrandGlobal);
         CreateBrand(BETFNBrandGlobal, LabelMgmt.GetDrapesLbl(), LabelMgmt.GetDreamDrapesLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateCrazeBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetCrazeLbl(), LabelMgmt.GetCelestiaCrazeLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 
@@ -418,13 +309,6 @@ codeunit 5594409 "Create Brand"
         exit(BETFNBrandGlobal.Code);
     end;
 
-    procedure CreateSilhouetteBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetSilhouetteLbl(), LabelMgmt.GetSableSilhouetteLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
     procedure CreatePulseBrand(): Code[10]
     begin
         Clear(BETFNBrandGlobal);
@@ -443,13 +327,6 @@ codeunit 5594409 "Create Brand"
     begin
         Clear(BETFNBrandGlobal);
         CreateBrand(BETFNBrandGlobal, LabelMgmt.GetOpalLbl(), LabelMgmt.GetOpalOvationLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateEnchantBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetEnchantLbl(), LabelMgmt.GetEnchantEssenceLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 
@@ -513,13 +390,6 @@ codeunit 5594409 "Create Brand"
     begin
         Clear(BETFNBrandGlobal);
         CreateBrand(BETFNBrandGlobal, LabelMgmt.GetNouveauLbl(), LabelMgmt.GetNebulaNouveauLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateOasisBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetOasisLbl(), LabelMgmt.GetOpulentOasisLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 
@@ -604,13 +474,6 @@ codeunit 5594409 "Create Brand"
     begin
         Clear(BETFNBrandGlobal);
         CreateBrand(BETFNBrandGlobal, LabelMgmt.GetOdysseyLbl(), LabelMgmt.GetOdysseyOutfitLbl());
-        exit(BETFNBrandGlobal.Code);
-    end;
-
-    procedure CreateStrideBrand(): Code[10]
-    begin
-        Clear(BETFNBrandGlobal);
-        CreateBrand(BETFNBrandGlobal, LabelMgmt.GetStrideLbl(), LabelMgmt.GetStellarStrideLbl());
         exit(BETFNBrandGlobal.Code);
     end;
 

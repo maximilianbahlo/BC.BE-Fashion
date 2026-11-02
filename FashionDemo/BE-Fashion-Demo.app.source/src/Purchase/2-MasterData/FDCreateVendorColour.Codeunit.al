@@ -20,7 +20,6 @@ codeunit 5241272 "FD Create Vendor Colour"
     begin
         CreateVendorColoursForFashionEmpireGmbH();
         CreateVendorColoursForTrendSportschuheGmbH();
-        CreateVendorColoursForFashionTextileAG();
         CreateVendorColoursForStilvollModeGmbH();
         CreateVendorColoursForHempelSportschuheGMBH();
         CreateVendorColoursForStyleSocksDOO();
@@ -32,8 +31,9 @@ codeunit 5241272 "FD Create Vendor Colour"
 
         CreateVendorColoursForHauteHassan();
         CreateVendorColoursForHerrenhemdGmbHCoKG();
-    end;
 
+        CreateVendorColoursForFashionTextileAG();
+    end;
 
     local procedure CreateVendorColour(var BETFNVendorColour: Record "BET FN Vendor Colour"; VendorNo: Code[20]; VendorColourCode: Code[35]; ColourCode: Code[35])
     begin
@@ -45,7 +45,6 @@ codeunit 5241272 "FD Create Vendor Colour"
         BETFNVendorColour.Validate("Colour Code", ColourCode);
         BETFNVendorColour.Insert(true);
     end;
-
 
     procedure CreateVendorColoursForFashionEmpireGmbH() Result: Dictionary of [Code[20], List of [Code[35]]]
     var

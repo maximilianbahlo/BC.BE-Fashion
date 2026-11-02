@@ -10,14 +10,12 @@ codeunit 5594429 "Create Size Run"
     Permissions = tabledata "BET FN Size Run Group" = ri,
         tabledata "BET FN Size Runs Total" = ri;
 
-
     var
 
         BETFNSizeRunGroupGlobal: Record "BET FN Size Run Group";
         BETFNSizeRunsTotalGlobal: Record "BET FN Size Runs Total";
         SizeModule: Codeunit "Inventory Size Labels";
         SizeRunModule: Codeunit "Inventory Label Size Runs";
-
 
     trigger OnRun()
     var
@@ -35,14 +33,11 @@ codeunit 5594429 "Create Size Run"
         CreateSizeRunWomensSize34to56();
         CreateSizeRunWomensShoesEu36to42();
         CreateSizeRunWomensShoesUk3to8();
-        CreateSizeRunGÜ();
         CreateSizeRunOneSize();
         CreateSizeRunMensSize44to66();
         CreateSizeRunMensShoesEu39to47();
         CreateSizeRunMensShoesUk6to13();
         CreateSizeRunChildrensSize86to176();
-        CreateSizeRunKG2();
-        CreateSizeRunChildrensDs();
         CreateSizeRunChildrensShoes23to35();
         CreateSizeRunCollarWidthMensShirt();
         CreateSizeRunJeansLength28();
@@ -58,22 +53,16 @@ codeunit 5594429 "Create Size Run"
         CreateSizeRunNoSizeSmall();
         CreateSizeRunSocksEu36to46();
         CreateSizeRunSoeSocksUk9to13();
-        CreateSizeRunSokSocksUk9to13();
-        CreateSizeRunCareProducts100to300ml();
         CreateSizeRunUnisexXxsToXxxl();
         CreateSizeRunWomens();
         CreateSizeRunGloves6to13();
         CreateSizeRunMensInter90to114();
-        CreateHÜSizeRun();
-        CreateSizeRunInch26to44();
-        CreateSizeRunChain();
         CreateSizeRunKneeSocks();
         CreateSizeRunLengthIngredients();
         CreateSizeRunOV20SIZES();
         CreateSizeRunRings15to23();
         CreateSizeRunMiddleZipper();
         CreateSizeRunSocksNormalSizes();
-        CreateSizeRunSkisSnowboards();
         CreateSizeRunZipper();
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
@@ -201,13 +190,6 @@ codeunit 5594429 "Create Size Run"
         exit(BETFNSizeRunsTotalGlobal.Code);
     end;
 
-    procedure CreateSizeRunGÜ(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetGÜTok(), '', '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
     procedure CreateSizeRunOneSize(): Code[10]
     begin
         Clear(BETFNSizeRunsTotalGlobal);
@@ -240,27 +222,6 @@ codeunit 5594429 "Create Size Run"
     begin
         Clear(BETFNSizeRunsTotalGlobal);
         CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetKG1Tok(), SizeModule.GetChildrensSize86to176Lbl(), '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateSizeRunKG2(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetKG2Tok(), '', '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateSizeRunKG3(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetKG3Tok(), '', '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateSizeRunChildrensDs(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetKG4Tok(), SizeModule.GetChildrensDsLbl(), '', 0);
         exit(BETFNSizeRunsTotalGlobal.Code);
     end;
 
@@ -369,20 +330,6 @@ codeunit 5594429 "Create Size Run"
         exit(BETFNSizeRunsTotalGlobal.Code);
     end;
 
-    procedure CreateSizeRunSokSocksUk9to13(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetSokTok(), SizeModule.GetSocksUk9to13Lbl(), '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateSizeRunCareProducts100to300ml(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetTubeTok(), SizeModule.GetCareProducts100to300mlLbl(), '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
     procedure CreateSizeRunUnisexXxsToXxxl(): Code[10]
     begin
         Clear(BETFNSizeRunsTotalGlobal);
@@ -408,27 +355,6 @@ codeunit 5594429 "Create Size Run"
     begin
         Clear(BETFNSizeRunsTotalGlobal);
         CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetHZTok(), SizeModule.GetMensInter90to114Lbl(), '', 15);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateHÜSizeRun(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetHÜTok(), '', '', 0);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateSizeRunInch26to44(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetIGTok(), SizeModule.GetInch26to44Lbl(), '', 15);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
-    procedure CreateSizeRunChain(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetChainTok(), '', '', 0);
         exit(BETFNSizeRunsTotalGlobal.Code);
     end;
 
@@ -474,20 +400,12 @@ codeunit 5594429 "Create Size Run"
         exit(BETFNSizeRunsTotalGlobal.Code);
     end;
 
-    procedure CreateSizeRunSkisSnowboards(): Code[10]
-    begin
-        Clear(BETFNSizeRunsTotalGlobal);
-        CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetSportLbl(), SizeModule.GetSkisSnowboardsLbl(), '', 6);
-        exit(BETFNSizeRunsTotalGlobal.Code);
-    end;
-
     procedure CreateSizeRunZipper(): Code[10]
     begin
         Clear(BETFNSizeRunsTotalGlobal);
         CreateSizeRuns(BETFNSizeRunsTotalGlobal, SizeRunModule.GetZipperLbl(), SizeRunModule.GetZipperLbl(), '', 7);
         exit(BETFNSizeRunsTotalGlobal.Code);
     end;
-
 
     local procedure CreateSizeRunGroup(var BETFNSizeRunGroup: Record "BET FN Size Run Group"; SizeRunGroupCode: Code[10]; SizeRunGroupDescription: Text[30])
     begin

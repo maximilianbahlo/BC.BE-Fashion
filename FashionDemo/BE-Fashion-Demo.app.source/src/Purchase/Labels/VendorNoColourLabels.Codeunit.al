@@ -93,62 +93,44 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItem016546512Tok: Label 'VendorItem016546512', Locked = true, MaxLength = 20;
         VendorItem050901Tok: Label 'VendorItem050901', Locked = true, MaxLength = 20;
         VendorItem0509012Tok: Label 'VendorItem0509012', Locked = true, MaxLength = 20;
-        VendorItem060822Tok: Label 'VendorItem060822', Locked = true, MaxLength = 20;
         VendorItem080410Tok: Label 'VendorItem080410', Locked = true, MaxLength = 20;
         VendorItem080729Tok: Label 'VendorItem080729', Locked = true, MaxLength = 20;
         VendorItem0815123Tok: Label 'VendorItem0815123', Locked = true, MaxLength = 20;
         VendorItem0879Tok: Label 'VendorItem0879', Locked = true, MaxLength = 20;
         VendorItem0945988Tok: Label 'VendorItem0945988', Locked = true, MaxLength = 20;
         VendorItem1040224Tok: Label 'VendorItem1040224', Locked = true, MaxLength = 50;
-        VendorItem10467Tok: Label 'VendorItem10467', Locked = true, MaxLength = 20;
         VendorItem10547Tok: Label 'VendorItem10547', Locked = true, MaxLength = 20;
         VendorItem10985Tok: Label 'VendorItem10985', Locked = true, MaxLength = 20;
         VendorItem101000911Tok: Label 'VendorItem101000911', Locked = true, MaxLength = 20;
         VendorItem1100308Tok: Label 'VendorItem1100308', Locked = true, MaxLength = 20;
         VendorItem110155Tok: Label 'VendorItem110155', Locked = true, MaxLength = 20;
         VendorItem110230Tok: Label 'VendorItem110230', Locked = true, MaxLength = 20;
-        VendorItem1111Tok: Label 'VendorItem1111', Locked = true, MaxLength = 20;
-        VendorItem1130002Tok: Label 'VendorItem1130002', Locked = true, MaxLength = 20;
         VendorItem1130007Tok: Label 'VendorItem1130007', Locked = true, MaxLength = 20;
         VendorItem12345Tok: Label 'VendorItem12345', Locked = true, MaxLength = 20;
         VendorItem123456Tok: Label 'VendorItem123456', Locked = true, MaxLength = 20;
 
 #pragma warning disable AA0240
-        VendorItem12345679869887Tok: Label 'VendorItem12345679869887', Locked = true, MaxLength = 50;
 #pragma warning restore AA0240
         VendorItem12347789ITok: Label 'VendorItem12347789I', Locked = true, MaxLength = 20;
         VendorItem12475Tok: Label 'VendorItem12475', Locked = true, MaxLength = 20;
         VendorItem1850Tok: Label 'VendorItem1850', Locked = true, MaxLength = 20;
-        VendorItem20100419Tok: Label 'VendorItem20100419', Locked = true, MaxLength = 20;
-        VendorItem20120111Tok: Label 'VendorItem20120111', Locked = true, MaxLength = 20;
-        VendorItem2012113001Tok: Label 'VendorItem2012113001', Locked = true, MaxLength = 20;
-        VendorItem2012121201Tok: Label 'VendorItem2012121201', Locked = true, MaxLength = 20;
-        VendorItem201211281Tok: Label 'VendorItem201211281', Locked = true, MaxLength = 20;
-        VendorItem201211282Tok: Label 'VendorItem201211282', Locked = true, MaxLength = 20;
         VendorItem201211283Tok: Label 'VendorItem201211283', Locked = true, MaxLength = 20;
-        VendorItem201211291Tok: Label 'VendorItem201211291', Locked = true, MaxLength = 20;
 #pragma warning disable AA0240
         VendorItem20130527001Tok: Label 'VendorItem20130527001', Locked = true, MaxLength = 30;
-        VendorItem201306200001Tok: Label 'VendorItem201306200001', Locked = true, MaxLength = 50;
 #pragma warning restore AA0240
 
         VendorItem2013110901Tok: Label 'VendorItem2013110901', Locked = true, MaxLength = 20;
 #pragma warning disable AA0240
-        VendorItem20150930003Tok: Label 'VendorItem20150930003', Locked = true, MaxLength = 50;
 #pragma warning restore AA0240
         VendorItem20160704Tok: Label 'VendorItem20160704', Locked = true, MaxLength = 20;
-        VendorItem2059Tok: Label 'VendorItem2059', Locked = true, MaxLength = 20;
         VendorItem21841BUFFALOTok: Label 'VendorItem21841BUFFALO', Locked = true, MaxLength = 50;
         VendorItem2220000Tok: Label 'VendorItem2220000', Locked = true, MaxLength = 20;
         VendorItem22231Tok: Label 'VendorItem22231', Locked = true, MaxLength = 20;
         VendorItem228Tok: Label 'VendorItem228', Locked = true, MaxLength = 20;
         VendorItem25074Tok: Label 'VendorItem25074', Locked = true, MaxLength = 20;
         VendorItem2975Tok: Label 'VendorItem2975', Locked = true, MaxLength = 20;
-        VendorItem32023Tok: Label 'VendorItem32023', Locked = true, MaxLength = 20;
         VendorItem3239045Tok: Label 'VendorItem3239045', Locked = true, MaxLength = 20;
-        VendorItem343906Tok: Label 'VendorItem343906', Locked = true, MaxLength = 20;
         VendorItem37183137Tok: Label 'VendorItem37183137', Locked = true, MaxLength = 30;
-        VendorItem38292001Tok: Label 'VendorItem38292001', Locked = true, MaxLength = 20;
         VendorItem3874Tok: Label 'VendorItem3874', Locked = true, MaxLength = 20;
         VendorItem452123Tok: Label 'VendorItem452123', Locked = true, MaxLength = 20;
         VendorItem4584234Tok: Label 'VendorItem4584234', Locked = true, MaxLength = 20;
@@ -168,14 +150,9 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItem64015Tok: Label 'VendorItem64015', Locked = true, MaxLength = 20;
         VendorItem67130Tok: Label 'VendorItem67130', Locked = true, MaxLength = 20;
         VendorItem72504Tok: Label 'VendorItem72504', Locked = true, MaxLength = 20;
-        VendorItem728Tok: Label 'VendorItem728', Locked = true, MaxLength = 20;
-        VendorItem752Tok: Label 'VendorItem752', Locked = true, MaxLength = 20;
-        VendorItem765345Tok: Label 'VendorItem765345', Locked = true, MaxLength = 20;
-        VendorItem812Tok: Label 'VendorItem812', Locked = true, MaxLength = 20;
         VendorItem85114Tok: Label 'VendorItem85114', Locked = true, MaxLength = 20;
         VendorItem863Tok: Label 'VendorItem863', Locked = true, MaxLength = 20;
         VendorItem867313Tok: Label 'VendorItem867313', Locked = true, MaxLength = 20;
-        VendorItem87977657Tok: Label 'VendorItem87977657', Locked = true, MaxLength = 20;
         VendorItem89045Tok: Label 'VendorItem89045', Locked = true, MaxLength = 20;
         VendorItem90501Tok: Label 'VendorItem90501', Locked = true, MaxLength = 20;
         VendorItem9430968Tok: Label 'VendorItem9430968', Locked = true, MaxLength = 20;
@@ -185,27 +162,19 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItemB507Tok: Label 'VendorItemB507', Locked = true, MaxLength = 20;
         VendorItemBrittaTok: Label 'VendorItemBritta', Locked = true, MaxLength = 20;
         VendorItemCB101Tok: Label 'VendorItemCB101', Locked = true, MaxLength = 20;
-        VendorItemCloth123456Tok: Label 'VendorItemCloth123456', Locked = true, MaxLength = 30;
-        VendorItemFSBBGRJTok: Label 'VendorItemFSBBGRJ', Locked = true, MaxLength = 20;
         VendorItemG813Tok: Label 'VendorItemG813', Locked = true, MaxLength = 20;
         VendorItemGeorgWilhelmTok: Label 'VendorItemGeorgWilhelm', Locked = true, MaxLength = 30;
         VendorItemHJ0100200Tok: Label 'VendorItemHJ0100200', Locked = true, MaxLength = 20;
         VendorItemJosefineTok: Label 'VendorItemJosefine', Locked = true, MaxLength = 20;
         VendorItemM1801L502Tok: Label 'VendorItemM1801L502', Locked = true, MaxLength = 20;
         VendorItemMAXIMTok: Label 'VendorItemMAXIM', Locked = true, MaxLength = 20;
-        VendorItemProduct425baTok: Label 'VendorItemProduct425ba', Locked = true, MaxLength = 50;
         VendorItemProduct425DTok: Label 'VendorItemProduct425D', Locked = true, MaxLength = 50;
         VendorItemProduct501LnTok: Label 'VendorItemProduct501Ln', Locked = true, MaxLength = 50;
 #pragma warning disable AA0240
-        VendorItemPU764217842187Tok: Label 'VendorItemPU764217842187', Locked = true, MaxLength = 30;
 #pragma warning restore AA0240
-        VendorItemSH001234Tok: Label 'VendorItemSH001234', Locked = true, MaxLength = 20;
-        VendorItemTESTTHKTok: Label 'VendorItemTESTTHK', Locked = true, MaxLength = 20;
-        VendorItemTFD1507311Tok: Label 'VendorItemTFD1507311', Locked = true, MaxLength = 20;
         VendorItemTFD160129P1Tok: Label 'VendorItemTFD160129P1', Locked = true, MaxLength = 50;
         VendorItemTinaTok: Label 'VendorItemTina', Locked = true, MaxLength = 20;
         VendorItemTrJaTegernseeTok: Label 'VendorItemTrJaTegernsee', Locked = true, MaxLength = 30;
-        VendorItemTWITCHTok: Label 'VendorItemTWITCH', Locked = true, MaxLength = 20;
 
         // ========================================
         // SPECIAL LABELS
@@ -609,11 +578,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     // VENDOR ITEM NUMBERS
     // ========================================
 
-    procedure GetVendorItem32023Tok(): Code[20]
-    begin
-        exit(VendorItem32023Tok);
-    end;
-
     procedure GetVendorItem37183137Tok(): Text[30]
     begin
         exit(VendorItem37183137Tok);
@@ -627,11 +591,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     procedure GetVendorItem5809850Tok(): Code[20]
     begin
         exit(VendorItem5809850Tok);
-    end;
-
-    procedure GetVendorItemProduct425baTok(): Text[50]
-    begin
-        exit(VendorItemProduct425baTok);
     end;
 
     procedure GetVendorItemProduct501LnTok(): Text[50]
@@ -724,11 +683,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItemB507Tok);
     end;
 
-    procedure GetVendorItem060822Tok(): Code[20]
-    begin
-        exit(VendorItem060822Tok);
-    end;
-
     procedure GetVendorItem4605Tok(): Code[20]
     begin
         exit(VendorItem4605Tok);
@@ -744,11 +698,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem0815123Tok);
     end;
 
-    procedure GetVendorItem1130002Tok(): Code[20]
-    begin
-        exit(VendorItem1130002Tok);
-    end;
-
     procedure GetVendorItem1130007Tok(): Code[20]
     begin
         exit(VendorItem1130007Tok);
@@ -759,19 +708,9 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem050901Tok);
     end;
 
-    procedure GetVendorItem38292001Tok(): Code[20]
-    begin
-        exit(VendorItem38292001Tok);
-    end;
-
     procedure GetVendorItem22231Tok(): Code[20]
     begin
         exit(VendorItem22231Tok);
-    end;
-
-    procedure GetVendorItem10467Tok(): Code[20]
-    begin
-        exit(VendorItem10467Tok);
     end;
 
 
@@ -804,16 +743,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     procedure GetVendorItemALFTok(): Code[20]
     begin
         exit(VendorItemALFTok);
-    end;
-
-    procedure GetVendorItem2059Tok(): Code[20]
-    begin
-        exit(VendorItem2059Tok);
-    end;
-
-    procedure GetVendorItemTWITCHTok(): Code[20]
-    begin
-        exit(VendorItemTWITCHTok);
     end;
 
     procedure GetVendorItem21841BUFFALOTok(): Text[50]
@@ -849,21 +778,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     procedure GetVendorItemHJ0100200Tok(): Code[20]
     begin
         exit(VendorItemHJ0100200Tok);
-    end;
-
-    procedure GetVendorItem728Tok(): Code[20]
-    begin
-        exit(VendorItem728Tok);
-    end;
-
-    procedure GetVendorItem752Tok(): Code[20]
-    begin
-        exit(VendorItem752Tok);
-    end;
-
-    procedure GetVendorItem812Tok(): Code[20]
-    begin
-        exit(VendorItem812Tok);
     end;
 
     procedure GetVendorItem228Tok(): Code[20]
@@ -917,11 +831,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem585684Tok);
     end;
 
-    procedure GetVendorItem765345Tok(): Code[20]
-    begin
-        exit(VendorItem765345Tok);
-    end;
-
     procedure GetVendorItemTrJaTegernseeTok(): Text[30]
     begin
         exit(VendorItemTrJaTegernseeTok);
@@ -947,11 +856,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItemCB101Tok);
     end;
 
-    procedure GetVendorItem87977657Tok(): Code[20]
-    begin
-        exit(VendorItem87977657Tok);
-    end;
-
     procedure GetVendorItem2220000Tok(): Code[20]
     begin
         exit(VendorItem2220000Tok);
@@ -960,11 +864,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     procedure GetVendorItem603SEIDETok(): Code[20]
     begin
         exit(VendorItem603SEIDETok);
-    end;
-
-    procedure GetVendorItem343906Tok(): Code[20]
-    begin
-        exit(VendorItem343906Tok);
     end;
 
     procedure GetVendorItem080729Tok(): Code[20]
@@ -982,44 +881,9 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem452123Tok);
     end;
 
-    procedure GetVendorItem12345679869887Tok(): Text[50]
-    begin
-        exit(VendorItem12345679869887Tok);
-    end;
-
-    procedure GetVendorItem201306200001Tok(): Text[50]
-    begin
-        exit(VendorItem201306200001Tok);
-    end;
-
     procedure GetVendorItem2013110901Tok(): Code[20]
     begin
         exit(VendorItem2013110901Tok);
-    end;
-
-    procedure GetVendorItem2012121201Tok(): Code[20]
-    begin
-        exit(VendorItem2012121201Tok);
-    end;
-
-    procedure GetVendorItemFSBBGRJTok(): Code[20]
-    begin
-        exit(VendorItemFSBBGRJTok);
-    end;
-
-    procedure GetVendorItemTFD1507311Tok(): Code[20]
-    begin
-        exit(VendorItemTFD1507311Tok);
-    end;
-
-    procedure GetVendorItem20150930003Tok(): Text[50]
-    begin
-        exit(VendorItem20150930003Tok);
-    end;
-
-    procedure GetVendorItemTESTTHKTok(): Code[20]
-    begin
-        exit(VendorItemTESTTHKTok);
     end;
 
     procedure GetVendorItemTFD160129P1Tok(): Text[50]
@@ -1031,11 +895,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
     procedure GetVendorItem12347789ITok(): Code[20]
     begin
         exit(VendorItem12347789ITok);
-    end;
-
-    procedure GetVendorItemSH001234Tok(): Code[20]
-    begin
-        exit(VendorItemSH001234Tok);
     end;
 
     procedure GetVendorItem20160704Tok(): Code[20]
@@ -1090,39 +949,9 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem0945988Tok);
     end;
 
-    procedure GetVendorItemPU764217842187Tok(): Text[30]
-    begin
-        exit(VendorItemPU764217842187Tok);
-    end;
-
     procedure GetVendorItem016546512Tok(): Code[20]
     begin
         exit(VendorItem016546512Tok);
-    end;
-
-    procedure GetVendorItem20100419Tok(): Code[20]
-    begin
-        exit(VendorItem20100419Tok);
-    end;
-
-    procedure GetVendorItemCloth123456Tok(): Text[30]
-    begin
-        exit(VendorItemCloth123456Tok);
-    end;
-
-    procedure GetVendorItem20120111Tok(): Code[20]
-    begin
-        exit(VendorItem20120111Tok);
-    end;
-
-    procedure GetVendorItem201211281Tok(): Code[20]
-    begin
-        exit(VendorItem201211281Tok);
-    end;
-
-    procedure GetVendorItem201211282Tok(): Code[20]
-    begin
-        exit(VendorItem201211282Tok);
     end;
 
     procedure GetVendorItem201211283Tok(): Code[20]
@@ -1130,21 +959,6 @@ codeunit 5241264 "Vendor No/Colour Labels"
         exit(VendorItem201211283Tok);
     end;
 
-
-    procedure GetVendorItem201211291Tok(): Code[20]
-    begin
-        exit(VendorItem201211291Tok);
-    end;
-
-    procedure GetVendorItem2012113001Tok(): Code[20]
-    begin
-        exit(VendorItem2012113001Tok);
-    end;
-
-    procedure GetVendorItem1111Tok(): Code[20]
-    begin
-        exit(VendorItem1111Tok);
-    end;
 
     // ========================================
     // SPECIAL LABELS

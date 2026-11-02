@@ -30,7 +30,7 @@ codeunit 5399184 "Create Fashion BOM Production"
         CreateProductionList_For_ItemShirtElvioZephyr();
         CreateProductionList_For_ItemFrehUpVervo();
         CreateProductionList_For_ItemRunnersJacketMen();
-        CreateProductionList_For_ItemEPTestMirage();
+        CreateProductionList_For_ItemSkirtMirage();
         CreateProductionList_For_SkirtSapporo_With_VAS();
     end;
 
@@ -151,9 +151,9 @@ codeunit 5399184 "Create Fashion BOM Production"
         CertifyProductionBom(ItemGlobal."Production BOM No.");
     end;
 
-    local procedure CreateProductionList_For_ItemEPTestMirage()
+    local procedure CreateProductionList_For_ItemSkirtMirage()
     begin
-        LoadItem(FashionItem.CreateItemEPTestMirage());
+        LoadItem(FashionItem.CreateItemSkirtMirage());
 
         CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemOuterFabricD51963Crest(), 1.2);
         CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemPremiumYarn50Crest(), 0.1);
@@ -169,7 +169,7 @@ codeunit 5399184 "Create Fashion BOM Production"
         LoadItem(FashionItem.CreateRockSapporo_With_VAS());
 
         CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemSkirtSapporoCrest(), 1.0);
-        CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemAufstickerCouture(), 1.0);
+        CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemPatchCouture(), 1.0);
         CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemCareLabel(), 1.0);
         CreateProductionBomLine(ItemGlobal."Production BOM No.", FashionItem.CreateItemHangtag(), 1.0);
 

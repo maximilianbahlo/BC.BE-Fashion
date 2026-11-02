@@ -21,7 +21,6 @@ codeunit 5594428 "Inventory Label Tok"
         VATProdPostGrpWG112Tok: Label 'WG112', Locked = true, MaxLength = 20;
         VATProdPostGrpWG113Tok: Label 'WG113', Locked = true, MaxLength = 20;
         VATProdPostGrpWG114Tok: Label 'WG114', Locked = true, MaxLength = 20;
-        VATProdPostGrpWG115Tok: Label 'WG115', Locked = true, MaxLength = 20;
         VATProdPostGrpWG118Tok: Label 'WG118', Locked = true, MaxLength = 20;
         VATProdPostGrpWG119Tok: Label 'WG119', Locked = true, MaxLength = 20;
         VATProdPostGrpWG122Tok: Label 'WG122', Locked = true, MaxLength = 20;
@@ -46,7 +45,6 @@ codeunit 5594428 "Inventory Label Tok"
         VATProdPostGrpWG214Tok: Label 'WG214', Locked = true, MaxLength = 20;
         VATProdPostGrpWG222Tok: Label 'WG222', Locked = true, MaxLength = 20;
         VATProdPostGrpWG230Tok: Label 'WG230', Locked = true, MaxLength = 20;
-        VATProdPostGrpWG290Tok: Label 'WG290', Locked = true, MaxLength = 20;
 
 
         // ========================================
@@ -112,56 +110,6 @@ codeunit 5594428 "Inventory Label Tok"
         EntryExitPoint0048Tok: Label '0048', Locked = true, MaxLength = 10;
         EntryExitPoint0049Tok: Label '0049', Locked = true, MaxLength = 10;
         EntryExitPoint0050Tok: Label '0050', Locked = true, MaxLength = 10;
-        EntryExitPoint0051Tok: Label '0051', Locked = true, MaxLength = 10;
-        EntryExitPoint0052Tok: Label '0052', Locked = true, MaxLength = 10;
-        EntryExitPoint0053Tok: Label '0053', Locked = true, MaxLength = 10;
-        EntryExitPoint0054Tok: Label '0054', Locked = true, MaxLength = 10;
-        EntryExitPoint0055Tok: Label '0055', Locked = true, MaxLength = 10;
-        EntryExitPoint0056Tok: Label '0056', Locked = true, MaxLength = 10;
-        EntryExitPoint0057Tok: Label '0057', Locked = true, MaxLength = 10;
-        EntryExitPoint0058Tok: Label '0058', Locked = true, MaxLength = 10;
-        EntryExitPoint0059Tok: Label '0059', Locked = true, MaxLength = 10;
-        EntryExitPoint0060Tok: Label '0060', Locked = true, MaxLength = 10;
-        EntryExitPoint0061Tok: Label '0061', Locked = true, MaxLength = 10;
-        EntryExitPoint0062Tok: Label '0062', Locked = true, MaxLength = 10;
-        EntryExitPoint0063Tok: Label '0063', Locked = true, MaxLength = 10;
-        EntryExitPoint0064Tok: Label '0064', Locked = true, MaxLength = 10;
-        EntryExitPoint0065Tok: Label '0065', Locked = true, MaxLength = 10;
-        EntryExitPoint0066Tok: Label '0066', Locked = true, MaxLength = 10;
-        EntryExitPoint0067Tok: Label '0067', Locked = true, MaxLength = 10;
-        EntryExitPoint0068Tok: Label '0068', Locked = true, MaxLength = 10;
-        EntryExitPoint0069Tok: Label '0069', Locked = true, MaxLength = 10;
-        EntryExitPoint0070Tok: Label '0070', Locked = true, MaxLength = 10;
-        EntryExitPoint0071Tok: Label '0071', Locked = true, MaxLength = 10;
-        EntryExitPoint0072Tok: Label '0072', Locked = true, MaxLength = 10;
-        EntryExitPoint0073Tok: Label '0073', Locked = true, MaxLength = 10;
-        EntryExitPoint0074Tok: Label '0074', Locked = true, MaxLength = 10;
-        EntryExitPoint0075Tok: Label '0075', Locked = true, MaxLength = 10;
-        EntryExitPoint0076Tok: Label '0076', Locked = true, MaxLength = 10;
-        EntryExitPoint0077Tok: Label '0077', Locked = true, MaxLength = 10;
-        EntryExitPoint0078Tok: Label '0078', Locked = true, MaxLength = 10;
-        EntryExitPoint0079Tok: Label '0079', Locked = true, MaxLength = 10;
-        EntryExitPoint0080Tok: Label '0080', Locked = true, MaxLength = 10;
-        EntryExitPoint0081Tok: Label '0081', Locked = true, MaxLength = 10;
-        EntryExitPoint0082Tok: Label '0082', Locked = true, MaxLength = 10;
-        EntryExitPoint0083Tok: Label '0083', Locked = true, MaxLength = 10;
-        EntryExitPoint0084Tok: Label '0084', Locked = true, MaxLength = 10;
-        EntryExitPoint0085Tok: Label '0085', Locked = true, MaxLength = 10;
-        EntryExitPoint0086Tok: Label '0086', Locked = true, MaxLength = 10;
-        EntryExitPoint0087Tok: Label '0087', Locked = true, MaxLength = 10;
-        EntryExitPoint0088Tok: Label '0088', Locked = true, MaxLength = 10;
-        EntryExitPoint0089Tok: Label '0089', Locked = true, MaxLength = 10;
-        EntryExitPoint0090Tok: Label '0090', Locked = true, MaxLength = 10;
-        EntryExitPoint0091Tok: Label '0091', Locked = true, MaxLength = 10;
-        EntryExitPoint0092Tok: Label '0092', Locked = true, MaxLength = 10;
-        EntryExitPoint0093Tok: Label '0093', Locked = true, MaxLength = 10;
-        EntryExitPoint0094Tok: Label '0094', Locked = true, MaxLength = 10;
-        EntryExitPoint0095Tok: Label '0095', Locked = true, MaxLength = 10;
-        EntryExitPoint0096Tok: Label '0096', Locked = true, MaxLength = 10;
-        EntryExitPoint0097Tok: Label '0097', Locked = true, MaxLength = 10;
-        EntryExitPoint0098Tok: Label '0098', Locked = true, MaxLength = 10;
-        EntryExitPoint0099Tok: Label '0099', Locked = true, MaxLength = 10;
-        EntryExitPoint0100Tok: Label '0100', Locked = true, MaxLength = 10;
 
     // ========================================
     // GETTERS: VAT PRODUCT POSTING GROUPS (WG100 SERIES)
@@ -234,11 +182,6 @@ codeunit 5594428 "Inventory Label Tok"
     procedure GetVATProdPostGrpWG114Tok(): Code[20]
     begin
         exit(VATProdPostGrpWG114Tok);
-    end;
-
-    procedure GetVATProdPostGrpWG115Tok(): Code[20]
-    begin
-        exit(VATProdPostGrpWG115Tok);
     end;
 
     procedure GetVATProdPostGrpWG118Tok(): Code[20]
@@ -342,11 +285,6 @@ codeunit 5594428 "Inventory Label Tok"
     procedure GetVATProdPostGrpWG230Tok(): Code[20]
     begin
         exit(VATProdPostGrpWG230Tok);
-    end;
-
-    procedure GetVATProdPostGrpWG290Tok(): Code[20]
-    begin
-        exit(VATProdPostGrpWG290Tok);
     end;
 
     // ========================================
@@ -633,255 +571,5 @@ codeunit 5594428 "Inventory Label Tok"
     procedure GetEntryExitPoint0050Tok(): Code[10]
     begin
         exit(EntryExitPoint0050Tok);
-    end;
-
-    procedure GetEntryExitPoint0051Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0051Tok);
-    end;
-
-    procedure GetEntryExitPoint0052Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0052Tok);
-    end;
-
-    procedure GetEntryExitPoint0053Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0053Tok);
-    end;
-
-    procedure GetEntryExitPoint0054Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0054Tok);
-    end;
-
-    procedure GetEntryExitPoint0055Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0055Tok);
-    end;
-
-    procedure GetEntryExitPoint0056Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0056Tok);
-    end;
-
-    procedure GetEntryExitPoint0057Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0057Tok);
-    end;
-
-    procedure GetEntryExitPoint0058Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0058Tok);
-    end;
-
-    procedure GetEntryExitPoint0059Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0059Tok);
-    end;
-
-    procedure GetEntryExitPoint0060Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0060Tok);
-    end;
-
-    procedure GetEntryExitPoint0061Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0061Tok);
-    end;
-
-    procedure GetEntryExitPoint0062Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0062Tok);
-    end;
-
-    procedure GetEntryExitPoint0063Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0063Tok);
-    end;
-
-    procedure GetEntryExitPoint0064Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0064Tok);
-    end;
-
-    procedure GetEntryExitPoint0065Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0065Tok);
-    end;
-
-    procedure GetEntryExitPoint0066Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0066Tok);
-    end;
-
-    procedure GetEntryExitPoint0067Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0067Tok);
-    end;
-
-    procedure GetEntryExitPoint0068Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0068Tok);
-    end;
-
-    procedure GetEntryExitPoint0069Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0069Tok);
-    end;
-
-    procedure GetEntryExitPoint0070Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0070Tok);
-    end;
-
-    procedure GetEntryExitPoint0071Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0071Tok);
-    end;
-
-    procedure GetEntryExitPoint0072Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0072Tok);
-    end;
-
-    procedure GetEntryExitPoint0073Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0073Tok);
-    end;
-
-    procedure GetEntryExitPoint0074Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0074Tok);
-    end;
-
-    procedure GetEntryExitPoint0075Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0075Tok);
-    end;
-
-    procedure GetEntryExitPoint0076Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0076Tok);
-    end;
-
-    procedure GetEntryExitPoint0077Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0077Tok);
-    end;
-
-    procedure GetEntryExitPoint0078Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0078Tok);
-    end;
-
-    procedure GetEntryExitPoint0079Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0079Tok);
-    end;
-
-    procedure GetEntryExitPoint0080Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0080Tok);
-    end;
-
-    procedure GetEntryExitPoint0081Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0081Tok);
-    end;
-
-    procedure GetEntryExitPoint0082Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0082Tok);
-    end;
-
-    procedure GetEntryExitPoint0083Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0083Tok);
-    end;
-
-    procedure GetEntryExitPoint0084Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0084Tok);
-    end;
-
-    procedure GetEntryExitPoint0085Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0085Tok);
-    end;
-
-    procedure GetEntryExitPoint0086Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0086Tok);
-    end;
-
-    procedure GetEntryExitPoint0087Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0087Tok);
-    end;
-
-    procedure GetEntryExitPoint0088Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0088Tok);
-    end;
-
-    procedure GetEntryExitPoint0089Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0089Tok);
-    end;
-
-    procedure GetEntryExitPoint0090Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0090Tok);
-    end;
-
-    procedure GetEntryExitPoint0091Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0091Tok);
-    end;
-
-    procedure GetEntryExitPoint0092Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0092Tok);
-    end;
-
-    procedure GetEntryExitPoint0093Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0093Tok);
-    end;
-
-    procedure GetEntryExitPoint0094Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0094Tok);
-    end;
-
-    procedure GetEntryExitPoint0095Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0095Tok);
-    end;
-
-    procedure GetEntryExitPoint0096Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0096Tok);
-    end;
-
-    procedure GetEntryExitPoint0097Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0097Tok);
-    end;
-
-    procedure GetEntryExitPoint0098Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0098Tok);
-    end;
-
-    procedure GetEntryExitPoint0099Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0099Tok);
-    end;
-
-    procedure GetEntryExitPoint0100Tok(): Code[10]
-    begin
-        exit(EntryExitPoint0100Tok);
     end;
 }

@@ -12,7 +12,6 @@ codeunit 5241242 "Contact Labels"
         BarbaraSchneiderLbl: Label 'Barbara Schneider', MaxLength = 30;
         BertGrimmigLbl: Label 'Bert Grimmig', MaxLength = 30;
         ChristianeMeuserLbl: Label 'Christiane Meuser', MaxLength = 30;
-        ClaudiaPetersLbl: Label 'Claudia Peters', MaxLength = 30;
         DanielHartmannLbl: Label 'Daniel Hartmann', MaxLength = 30;
         EmmaMayerLbl: Label 'Emma Mayer', MaxLength = 30;
         FranziskaLorenzLbl: Label 'Franziska Lorenz', MaxLength = 30;
@@ -21,7 +20,6 @@ codeunit 5241242 "Contact Labels"
         HerrMustermannLbl: Label 'Herr Mustermann', MaxLength = 30;
         JohannesSchwarzLbl: Label 'Johannes Schwarz', MaxLength = 30;
         LauraSchneiderLbl: Label 'Laura Schneider', MaxLength = 30;
-        MarieWachmannLbl: Label 'Marie Wachmann', MaxLength = 30;
         MarkusKranzLbl: Label 'Markus Kranz', MaxLength = 30;
         MonikaBüscherLbl: Label 'Monika Büscher', MaxLength = 30;
         ReinerGrathwohlLbl: Label 'Reiner Grathwohl', MaxLength = 30;
@@ -30,7 +28,6 @@ codeunit 5241242 "Contact Labels"
         SophieMüllerLbl: Label 'Sophie Müller', MaxLength = 30;
         VanessaKleinLbl: Label 'Vanessa Klein', MaxLength = 30;
         VincentGroßeLbl: Label 'Vincent Große', MaxLength = 30;
-        WinfriedWeberLbl: Label 'Winfried Weber', MaxLength = 30;
         WolfgangKruseLbl: Label 'Wolfgang Kruse', MaxLength = 30;
 
         // ========================================
@@ -63,11 +60,6 @@ codeunit 5241242 "Contact Labels"
     procedure GetChristianeMeuserLbl(): Text[30]
     begin
         exit(ChristianeMeuserLbl);
-    end;
-
-    procedure GetClaudiaPetersLbl(): Text[30]
-    begin
-        exit(ClaudiaPetersLbl);
     end;
 
     procedure GetDanielHartmannLbl(): Text[30]
@@ -110,11 +102,6 @@ codeunit 5241242 "Contact Labels"
         exit(LauraSchneiderLbl);
     end;
 
-    procedure GetMarieWachmannLbl(): Text[30]
-    begin
-        exit(MarieWachmannLbl);
-    end;
-
     procedure GetMarkusKranzLbl(): Text[30]
     begin
         exit(MarkusKranzLbl);
@@ -153,11 +140,6 @@ codeunit 5241242 "Contact Labels"
     procedure GetVincentGroßeLbl(): Text[30]
     begin
         exit(VincentGroßeLbl);
-    end;
-
-    procedure GetWinfriedWeberLbl(): Text[30]
-    begin
-        exit(WinfriedWeberLbl);
     end;
 
     procedure GetWolfgangKruseLbl(): Text[30]

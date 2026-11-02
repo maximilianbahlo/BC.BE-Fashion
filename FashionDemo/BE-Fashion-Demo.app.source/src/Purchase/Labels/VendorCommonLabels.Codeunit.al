@@ -16,7 +16,6 @@ codeunit 5241243 "Vendor Common Labels"
         // ========================================
         EDIPartnerCode001Tok: Label '001', Locked = true, MaxLength = 10;
         EDIPartnerCodeBEDAVTok: Label 'BEDAV', Locked = true, MaxLength = 10;
-        EDIPartnerCodeDEUTok: Label 'DEU', Locked = true, MaxLength = 10;
         EDIPartnerCodeMYTIKASTok: Label 'MYTIKAS', Locked = true, MaxLength = 10;
 
         // ========================================
@@ -51,11 +50,6 @@ codeunit 5241243 "Vendor Common Labels"
     procedure GetEDIPartnerCodeBEDAVTok(): Code[10]
     begin
         exit(EDIPartnerCodeBEDAVTok);
-    end;
-
-    procedure GetEDIPartnerCodeDEUTok(): Code[10]
-    begin
-        exit(EDIPartnerCodeDEUTok);
     end;
 
     procedure GetEDIPartnerCodeMYTIKASTok(): Code[10]

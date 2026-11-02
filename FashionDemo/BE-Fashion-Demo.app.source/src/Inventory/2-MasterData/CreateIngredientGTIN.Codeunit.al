@@ -25,7 +25,7 @@ codeunit 5399186 "Create Ingredient GTIN"
         CreateGTINsForItemKragenfleece();
         CreateGTINsForItemMetalButton();
         CreateGTINsForItemZipperCenterConicGrip();
-        CreateGTINsForItemAufstickerCouture();
+        CreateGTINsForItemPatchCouture();
     end;
 
     procedure CreateGTINsForItemOuterFabricD51963Crest()
@@ -103,8 +103,8 @@ codeunit 5399186 "Create Ingredient GTIN"
         GTINModule.CreateGTINsForItem(FashionItem.CreateItemZipperCenterConicGrip());
     end;
 
-    procedure CreateGTINsForItemAufstickerCouture()
+    procedure CreateGTINsForItemPatchCouture()
     begin
-        GTINModule.CreateGTINsForItem(FashionItem.CreateItemAufstickerCouture());
+        GTINModule.CreateGTINsForItem(FashionItem.CreateItemPatchCouture());
     end;
 }

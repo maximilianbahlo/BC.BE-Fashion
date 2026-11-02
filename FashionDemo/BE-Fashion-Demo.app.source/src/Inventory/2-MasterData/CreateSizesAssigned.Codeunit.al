@@ -12,11 +12,7 @@ codeunit 5241269 "Create Sizes Assigned"
         SizeModule: Codeunit "Create Size";
         SizeRunModule: Codeunit "Create Size Run";
 
-
-
     trigger OnRun()
-    var
-        DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
         // CreateSizesAssigned();
         AssignSizesToCupA();
@@ -32,16 +28,11 @@ codeunit 5241269 "Create Sizes Assigned"
         AssignSizestoDSD();
         AssignSizestoDSE();
         AssignSizestoEG();
-        AssignSizestoGÜ();
         AssignSizestoHgTok();
         AssignSizestoHs();
         AssignSizestoHSD();
         AssignSizestoHSE();
-        AssignSizestoIG();
-        AssignSizestoChain();
         AssignSizestoKG1();
-        AssignSizestoKG2();
-        AssignSizestoKG4();
         AssignSizestoKS();
         AssignSizestoKST();
         AssignSizestoKW();
@@ -61,19 +52,11 @@ codeunit 5241269 "Create Sizes Assigned"
         AssignSizestoRvMid();
         AssignSizestoSod();
         AssignSizestoSOE();
-        AssignSizestoSOK();
         AssignSizestoSon();
-        AssignSizestoSport();
-        AssignSizestoTube();
         AssignSizestoUS();
         AssignSizetoZipper();
         AssignSizestoHZ();
-        AssignSizestoHÜ();
-        AssignSizestoKG3();
         AssignSizestoL29();
-
-        if DemoToolHelper.IsDataCreationTypeMinimal() then
-            exit;
     end;
 
     local procedure AssignSizesToCupA() Result: List of [Code[10]]
@@ -154,8 +137,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     local procedure AssignSizesToCupB() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -233,8 +214,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoCupC() Result: List of [Code[10]]
     begin
@@ -314,8 +293,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoCupD() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -393,8 +370,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizesToCupE() Result: List of [Code[10]]
     begin
@@ -474,8 +449,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoCupF() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -553,8 +526,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoCupG() Result: List of [Code[10]]
     begin
@@ -634,8 +605,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoCupH() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -713,8 +682,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoDG() Result: List of [Code[10]]
     begin
@@ -822,8 +789,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoDSD() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -891,8 +856,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoDSE() Result: List of [Code[10]]
     begin
@@ -962,8 +925,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoEG() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -971,83 +932,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
-
-    procedure AssignSizestoGÜ() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize65(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize70(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize75(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize80(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize85(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize90(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize95(), 7);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize100(), 8);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize105(), 9);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize110(), 10);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize115(), 11);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize120(), 12);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize125(), 13);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunGÜ(), SizeModule.CreateSize130(), 14);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
 
     procedure AssignSizestoHgTok() Result: List of [Code[10]]
     begin
@@ -1111,8 +995,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoHs() Result: List of [Code[10]]
     begin
@@ -1192,8 +1074,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoHSE() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -1272,8 +1152,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoHSD() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -1321,78 +1199,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
-
-    procedure AssignSizestoHÜ() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize50(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize51(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize52(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize53(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize54(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize55(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize56(), 7);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize57(), 8);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize58(), 9);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize59(), 10);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize60(), 11);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize61(), 12);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateHÜSizeRun(), SizeModule.CreateSize62(), 13);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
 
     procedure AssignSizestoHZ() Result: List of [Code[10]]
     begin
@@ -1471,143 +1277,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
-
-    procedure AssignSizestoIG() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize26(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize27(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize28(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize29(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize30(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize31(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize32(), 7);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize33(), 8);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize34(), 9);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize35(), 10);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize36(), 11);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize38(), 12);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize40(), 13);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize42(), 14);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunInch26to44(), SizeModule.CreateSize44(), 15);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
-
-    procedure AssignSizestoChain() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize19(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize21(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize25(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize30(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize35(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize40(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize41(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize42(), 7);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize45(), 8);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChain(), SizeModule.CreateSize50(), 9);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
 
     procedure AssignSizestoKG1() Result: List of [Code[10]]
     begin
@@ -1692,158 +1361,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
-    procedure AssignSizestoKG2() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize1(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize2(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize3(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize4(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize5(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize6(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize7(), 7);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize8(), 8);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize9(), 9);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize10(), 10);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize11(), 11);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize12(), 12);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG2(), SizeModule.CreateSize13(), 13);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
-
-    procedure AssignSizestoKG3() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize50(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize55(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize60(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize65(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize70(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize75(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize80(), 7);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize85(), 8);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunKG3(), SizeModule.CreateSize90(), 9);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
-
-    procedure AssignSizestoKG4() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChildrensDs(), SizeModule.CreateSize98_104(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChildrensDs(), SizeModule.CreateSize110_116(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChildrensDs(), SizeModule.CreateSize122_128(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChildrensDs(), SizeModule.CreateSize134_140(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunChildrensDs(), SizeModule.CreateSize146_152(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
-
     procedure AssignSizestoKS() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -1912,8 +1429,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoKST() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -1931,8 +1446,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoKW() Result: List of [Code[10]]
     begin
@@ -1992,8 +1505,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoL28() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2036,8 +1547,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoL29() Result: List of [Code[10]]
     begin
@@ -2082,8 +1591,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoL30() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2126,8 +1633,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoL31() Result: List of [Code[10]]
     begin
@@ -2172,8 +1677,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoL32() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2216,8 +1719,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoL34() Result: List of [Code[10]]
     begin
@@ -2262,8 +1763,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoL36() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2306,8 +1805,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoL38() Result: List of [Code[10]]
     begin
@@ -2352,8 +1849,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoL40() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2397,8 +1892,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoL42() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2441,8 +1934,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizetoLengths() Result: List of [Code[10]]
     begin
@@ -2492,8 +1983,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoNs(): Record "BET FN Sizes Assigned"
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2501,7 +1990,6 @@ codeunit 5241269 "Create Sizes Assigned"
 
         exit(BETFNSizesAssignedGlobal);
     end;
-
 
     procedure AssignSizestoRg() Result: List of [Code[10]]
     begin
@@ -2561,8 +2049,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoRvMid() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2585,8 +2071,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoSod() Result: List of [Code[10]]
     begin
@@ -2656,8 +2140,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizestoSOE() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2685,33 +2167,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
-
-    procedure AssignSizestoSOK() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSokSocksUk9to13(), SizeModule.CreateSize43_45(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSokSocksUk9to13(), SizeModule.CreateSize45_47(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSokSocksUk9to13(), SizeModule.CreateSize47_49(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSokSocksUk9to13(), SizeModule.CreateSize49_51(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
 
     procedure AssignSizestoSon() Result: List of [Code[10]]
     begin
@@ -2750,68 +2205,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
-
-    procedure AssignSizestoSport() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), SizeModule.CreateSize152(), 1);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), SizeModule.CreateSize155(), 2);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), SizeModule.CreateSize157(), 3);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), SizeModule.CreateSize159(), 4);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), SizeModule.CreateSize162(), 5);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunSkisSnowboards(), SizeModule.CreateSize165(), 6);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
-
-    procedure AssignSizestoTube() Result: List of [Code[10]]
-    begin
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCareProducts100to300ml(), SizeModule.CreateSize100ML(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCareProducts100to300ml(), SizeModule.CreateSize200ML(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCareProducts100to300ml(), SizeModule.CreateSize250ML(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-
-        Clear(BETFNSizesAssignedGlobal);
-        AssignSizeToSizeRun(BETFNSizesAssignedGlobal, SizeRunModule.CreateSizeRunCareProducts100to300ml(), SizeModule.CreateSize300ML(), 0);
-        Result.Add(BETFNSizesAssignedGlobal.Size);
-        Result.Add(BETFNSizesAssignedGlobal."Size Run");
-    end;
-
-
 
     procedure AssignSizestoUS() Result: List of [Code[10]]
     begin
@@ -2856,8 +2249,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
 
-
-
     procedure AssignSizetoZipper() Result: List of [Code[10]]
     begin
         Clear(BETFNSizesAssignedGlobal);
@@ -2895,8 +2286,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     procedure AssignSizestoOv20Sizes() Result: List of [Code[10]]
     begin
@@ -3100,8 +2489,6 @@ codeunit 5241269 "Create Sizes Assigned"
         Result.Add(BETFNSizesAssignedGlobal.Size);
         Result.Add(BETFNSizesAssignedGlobal."Size Run");
     end;
-
-
 
     local procedure AssignSizeToSizeRun(var BETFNSizesAssigned: Record "BET FN Sizes Assigned"; SizeRunCode: Code[10]; SizeCode: Code[10]; Sequence: Integer)
     begin
