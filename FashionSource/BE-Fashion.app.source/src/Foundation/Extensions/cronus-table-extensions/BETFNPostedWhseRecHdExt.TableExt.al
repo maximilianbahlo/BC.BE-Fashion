@@ -87,6 +87,9 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
             DataClassification = CustomerContent;
             Caption = 'Bill of Lading No.';
             ToolTip = 'Specifies the Bill of Lading No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50581 Replaced - field will be replaced with field 5079452 "BET FN Bill of Lading No." (Code[50])';
+            ObsoleteTag = '29.0';
         }
         field(5079304; "BET FN Container No"; Code[20])
         {
@@ -226,6 +229,13 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
             DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
+        }
+        field(5079452; "BET FN Bill of Lading No."; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Bill of Lading No.';
+            ToolTip = 'Specifies the Bill of Lading No.';
+            AllowInCustomizations = AsReadOnly;
         }
         #region [advice]
         field(5079480; "BET FN Advice Created"; Boolean)

@@ -479,6 +479,11 @@
             UpgradeWhseReceiptBookCleanup();
             UpgradeTagMgt.SetUpgradeTag(GetWhseReceiptBookCleanupUpgradeTag());
         end;
+
+        if not UpgradeTagMgt.HasUpgradeTag(GetBillOfLadingNoCode50UpgradeTag()) then begin
+            UpgradeBillOfLadingNoCode50();
+            UpgradeTagMgt.SetUpgradeTag(GetBillOfLadingNoCode50UpgradeTag());
+        end;
     end;
     #region MoveBrandPictures
     /// <summary>
@@ -3546,6 +3551,30 @@
     end;
     #endregion WarehouseReceiptBookCleanup
 
+    #region BillOfLadingNoCode50
+    local procedure GetBillOfLadingNoCode50UpgradeTag(): Code[250]
+    begin
+        // #50581
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-50581-BillOfLadingNoCode50-20261016');
+    end;
+
+    local procedure UpgradeBillOfLadingNoCode50()
+    var
+        AdviceHdr: Record "BET FN Advice Header";
+        PostedAdviceHdr: Record "BET FN Posted Advice Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+    begin
+#pragma warning disable AL0432
+        CopyFields(Database::"BET FN Advice Header", AdviceHdr.FieldNo("Bill of Lading No."), AdviceHdr.FieldNo("Bill of Lading Number"));
+        CopyFields(Database::"BET FN Posted Advice Header", PostedAdviceHdr.FieldNo("Bill of Lading No."), PostedAdviceHdr.FieldNo("Bill of Lading Number"));
+        CopyFields(Database::"Warehouse Receipt Header", WarehouseReceiptHeader.FieldNo("BET FN Bill Of Freight No"), WarehouseReceiptHeader.FieldNo("BET FN Bill of Lading No."));
+        CopyFields(Database::"Posted Whse. Receipt Header", PostedWhseReceiptHeader.FieldNo("BET FN Bill Of Freight No"), PostedWhseReceiptHeader.FieldNo("BET FN Bill of Lading No."));
+#pragma warning restore AL0432
+    end;
+    #endregion BillOfLadingNoCode50
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure UpgradeTag_OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]])
@@ -3611,5 +3640,6 @@
         PerCompanyUpgradeTags.Add(GetUpgradeCreateWhseShipStartAtTag());
         PerCompanyUpgradeTags.Add(GetTransferShopClassAssgdToNewTableTag());
         PerCompanyUpgradeTags.Add(GetWhseReceiptBookCleanupUpgradeTag());
+        PerCompanyUpgradeTags.Add(GetBillOfLadingNoCode50UpgradeTag());
     end;
 }

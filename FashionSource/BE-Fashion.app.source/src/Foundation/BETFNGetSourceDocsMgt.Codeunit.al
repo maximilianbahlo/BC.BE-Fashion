@@ -181,7 +181,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseReceiptHeader."BET FN Port Of Departure" := BETFNAdviceHeader."Port of Departure";
         WarehouseReceiptHeader."BET FN Port Of Arrival" := BETFNAdviceHeader."Port of Arrival";
         WarehouseReceiptHeader."BET FN Estimated Time Of Arriv" := BETFNAdviceHeader."Estimated Time of Arrival ETA";
-        WarehouseReceiptHeader."BET FN Bill Of Freight No" := BETFNAdviceHeader."Bill of Lading No.";
+        WarehouseReceiptHeader."BET FN Bill of Lading No." := BETFNAdviceHeader."Bill of Lading Number";
         WarehouseReceiptHeader."BET FN Container Type 2" := BETFNAdviceHeader."Container Type 2";
         WarehouseReceiptHeader."BET FN Container No" := BETFNAdviceHeader."Container No.";
         WarehouseReceiptHeader."BET FN No Of Boxes" := BETFNAdviceHeader."No. of Boxes";

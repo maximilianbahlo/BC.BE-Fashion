@@ -99,6 +99,9 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             DataClassification = CustomerContent;
             Caption = 'Bill of Lading No.';
             ToolTip = 'Specifies the Bill of Lading No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50581 Replaced - field will be replaced with field 5079452 "BET FN Bill of Lading No." (Code[50])';
+            ObsoleteTag = '29.0';
         }
         field(5079304; "BET FN Container No"; Code[20])
         {
@@ -289,6 +292,13 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             CalcFormula = lookup("Transfer Header"."BET FN Source Type2" where("No." = field("BET FN Source No")));
             Caption = 'Transfer Order Source Type';
             Editable = false;
+        }
+        field(5079452; "BET FN Bill of Lading No."; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Bill of Lading No.';
+            ToolTip = 'Specifies the Bill of Lading No.';
+            AllowInCustomizations = AsReadOnly;
         }
         #region [intercompany]
         field(5232600; "BET FN Crtd Frm ICInbx Transac"; Boolean)

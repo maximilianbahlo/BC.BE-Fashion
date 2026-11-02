@@ -96,7 +96,7 @@ pageextension 5407825 "BET FN Posted Whse Rcpt Lt Ext" extends "Posted Whse. Rec
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("BET FN Bill Of Freight No"; Rec."BET FN Bill Of Freight No")
+            field("BET FN Bill Of Freight No"; Rec."BET FN Bill of Lading No.")
             {
                 ApplicationArea = All;
                 Visible = false;

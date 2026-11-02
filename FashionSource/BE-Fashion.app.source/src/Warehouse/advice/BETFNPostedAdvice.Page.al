@@ -97,7 +97,7 @@ page 5232560 "BET FN Posted Advice"
                 field("Port of Arrival"; Rec."Port of Arrival")
                 {
                 }
-                field("Bill of Lading No."; Rec."Bill of Lading No.")
+                field("Bill of Lading No."; Rec."Bill of Lading Number")
                 {
                 }
                 field("Container No."; Rec."Container No.")

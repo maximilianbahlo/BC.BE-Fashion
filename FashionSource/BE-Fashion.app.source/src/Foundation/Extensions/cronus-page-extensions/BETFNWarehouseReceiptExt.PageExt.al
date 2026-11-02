@@ -160,7 +160,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     ApplicationArea = All;
                     Importance = Additional;
                 }
-                field("BET FN Bill Of Freight No"; Rec."BET FN Bill Of Freight No")
+                field("BET FN Bill Of Freight No"; Rec."BET FN Bill of Lading No.")
                 {
                     ApplicationArea = All;
                     Importance = Additional;

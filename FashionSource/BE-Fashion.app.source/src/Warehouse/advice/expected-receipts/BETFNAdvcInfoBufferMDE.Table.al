@@ -216,6 +216,9 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             Caption = 'Bill of Lading No.';
             ToolTip = 'Specifies the value of the Bill of Lading No. field.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50581 Replaced - field will be replaced with field 222 "Bill of Lading Number" (Code[50])';
+            ObsoleteTag = '29.0';
         }
         field(207; "Container No."; Code[20])
         {
@@ -320,6 +323,11 @@ table 5407681 "BET FN Advc Info Buffer MDE"
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the value of the Division Description field.';
+        }
+        field(222; "Bill of Lading Number"; Code[50])
+        {
+            Caption = 'Bill of Lading No.';
+            ToolTip = 'Specifies the value of the Bill of Lading No. field.';
         }
         field(5407753; "Container Type 2"; Code[20])
         {

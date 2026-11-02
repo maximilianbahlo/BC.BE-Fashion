@@ -82,7 +82,15 @@ query 5407682 "BET FN Advc Line W Outst Qty"
                 column(Estimated_Time_of_Arrival_ETA; "Estimated Time of Arrival ETA")
                 {
                 }
+#pragma warning disable AL0432
                 column(Bill_of_Lading_No; "Bill of Lading No.")
+#pragma warning restore AL0432
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#50581 Replaced - column will be replaced with column Bill_of_Lading_Number (Code[50])';
+                    ObsoleteTag = '29.0';
+                }
+                column(Bill_of_Lading_Number; "Bill of Lading Number")
                 {
                 }
                 column(Container_No; "Container No.")

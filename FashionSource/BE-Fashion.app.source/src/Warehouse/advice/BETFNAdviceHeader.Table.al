@@ -251,6 +251,9 @@ table 5079418 "BET FN Advice Header"
         {
             Caption = 'Bill of Lading No.';
             ToolTip = 'Specifies the Bill of Lading No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50581 Replaced - field will be replaced with field 77 "Bill of Lading Number" (Code[50])';
+            ObsoleteTag = '29.0';
         }
         field(58; "Container No."; Code[20])
         {
@@ -367,6 +370,11 @@ table 5079418 "BET FN Advice Header"
             Caption = 'Container Type';
             TableRelation = "BET FN Container Type";
             ToolTip = 'Specifies the Container Type.';
+        }
+        field(77; "Bill of Lading Number"; Code[50])
+        {
+            Caption = 'Bill of Lading No.';
+            ToolTip = 'Specifies the Bill of Lading No.';
         }
     }
 

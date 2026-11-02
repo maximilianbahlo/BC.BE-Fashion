@@ -524,7 +524,7 @@ codeunit 5399167 "Create Whse Receipts"
         VendorInvoiceNo: Code[35];
         ExpectedReceiptDate: Date;
         TransportMethodCode: Code[10]; PortOfDepartureCode: Code[10]; PortOfArrivalCode: Code[10];
-        BillOfLadingNo: Code[20]; ContainerTypeCode: Code[20];
+        BillOfLadingNo: Code[50]; ContainerTypeCode: Code[20];
         ContainerNo: Code[20]; NoOfBoxes: Decimal; TypeOfShipment: Enum "BET FN Whse Rcpt Type of Shpt.";
         Volume: Decimal; Weight: Decimal; CustomsRegNo: Text[30];
         Released: Boolean): Code[20]
@@ -549,7 +549,7 @@ codeunit 5399167 "Create Whse Receipts"
         WhseReceiptHdr."BET FN Transport Method" := TransportMethodCode;
         WhseReceiptHdr."BET FN Port Of Departure" := PortOfDepartureCode;
         WhseReceiptHdr."BET FN Port Of Arrival" := PortOfArrivalCode;
-        WhseReceiptHdr."BET FN Bill Of Freight No" := BillOfLadingNo;
+        WhseReceiptHdr."BET FN Bill of Lading No." := BillOfLadingNo;
 
         // Container info
         WhseReceiptHdr."BET FN Container Type 2" := ContainerTypeCode;

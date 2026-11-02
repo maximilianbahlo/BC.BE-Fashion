@@ -146,7 +146,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             BETFNAdviceHeader."Port of Departure" := PostedWhseReceiptHeader."BET FN Port Of Departure";
             BETFNAdviceHeader."Port of Arrival" := PostedWhseReceiptHeader."BET FN Port Of Arrival";
             BETFNAdviceHeader."Estimated Time of Arrival ETA" := PostedWhseReceiptHeader."BET FN Estimated Time Of Arriv";
-            BETFNAdviceHeader."Bill of Lading No." := PostedWhseReceiptHeader."BET FN Bill Of Freight No";
+            BETFNAdviceHeader."Bill of Lading Number" := PostedWhseReceiptHeader."BET FN Bill of Lading No.";
             BETFNAdviceHeader."Container No." := PostedWhseReceiptHeader."BET FN Container No";
             BETFNAdviceHeader."No. of Boxes" := PostedWhseReceiptHeader."BET FN No Of Boxes";
             BETFNAdviceHeader."Type of shipment" := PostedWhseReceiptHeader."BET FN Type Of Shipment";

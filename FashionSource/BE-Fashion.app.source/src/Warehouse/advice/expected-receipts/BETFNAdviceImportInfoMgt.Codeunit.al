@@ -206,7 +206,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
                                            AdviceHeaderwithOutstQty_LQ.Port_of_Departure,
                                            AdviceHeaderwithOutstQty_LQ.Port_of_Arrival,
                                            AdviceHeaderwithOutstQty_LQ.Estimated_Time_of_Arrival_ETA,
-                                           AdviceHeaderwithOutstQty_LQ.Bill_of_Lading_No,
+                                           AdviceHeaderwithOutstQty_LQ.Bill_of_Lading_Number,
                                            AdviceHeaderwithOutstQty_LQ.Container_No,
                                            AdviceHeaderwithOutstQty_LQ.No_of_Boxes,
                                            AdviceHeaderwithOutstQty_LQ.Type_of_shipment,
@@ -246,7 +246,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
                                                AdviceLinewithOutstQty_LQ.Port_of_Departure,
                                                AdviceLinewithOutstQty_LQ.Port_of_Arrival,
                                                AdviceLinewithOutstQty_LQ.Estimated_Time_of_Arrival_ETA,
-                                               AdviceLinewithOutstQty_LQ.Bill_of_Lading_No,
+                                               AdviceLinewithOutstQty_LQ.Bill_of_Lading_Number,
                                                AdviceLinewithOutstQty_LQ.Container_No,
                                                AdviceLinewithOutstQty_LQ.No_of_Boxes,
                                                AdviceLinewithOutstQty_LQ.Type_of_shipment,
@@ -304,14 +304,14 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         AdviceInformationBufferMDE_PT.Insert();
     end;
 
-    local procedure FillBufferLineAdviceFields(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; TransportReference_P: Text[30]; EstTimeofDepartureETD_P: Date; PortofDeparture_P: Code[10]; PortofArrival_P: Code[10]; EstimatedTimeofArrivalETA_P: Date; BillofLadingNo_P: Code[20]; ContainerNo_P: Code[20]; NoofBoxes_P: Integer; Typeofshipment_P: Enum "BET FN Whse Rcpt Type of Shpt."; UnitVolume_P: Decimal; Weight_P: Decimal; CustomsRegistrationNo_P: Text[30]; ContainerType_P: Code[20])
+    local procedure FillBufferLineAdviceFields(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; TransportReference_P: Text[30]; EstTimeofDepartureETD_P: Date; PortofDeparture_P: Code[10]; PortofArrival_P: Code[10]; EstimatedTimeofArrivalETA_P: Date; BillofLadingNo_P: Code[50]; ContainerNo_P: Code[20]; NoofBoxes_P: Integer; Typeofshipment_P: Enum "BET FN Whse Rcpt Type of Shpt."; UnitVolume_P: Decimal; Weight_P: Decimal; CustomsRegistrationNo_P: Text[30]; ContainerType_P: Code[20])
     begin
         AdviceInformationBufferMDE_PT."Transport Reference" := TransportReference_P;
         AdviceInformationBufferMDE_PT."Est. Time of Departure ETD" := EstTimeofDepartureETD_P;
         AdviceInformationBufferMDE_PT."Port of Departure" := PortofDeparture_P;
         AdviceInformationBufferMDE_PT."Port of Arrival" := PortofArrival_P;
         AdviceInformationBufferMDE_PT."Estimated Time of Arrival ETA" := EstimatedTimeofArrivalETA_P;
-        AdviceInformationBufferMDE_PT."Bill of Lading No." := BillofLadingNo_P;
+        AdviceInformationBufferMDE_PT."Bill of Lading Number" := BillofLadingNo_P;
         AdviceInformationBufferMDE_PT."Container No." := ContainerNo_P;
         AdviceInformationBufferMDE_PT."No. of Boxes" := NoofBoxes_P;
         AdviceInformationBufferMDE_PT."Type of shipment" := Typeofshipment_P;

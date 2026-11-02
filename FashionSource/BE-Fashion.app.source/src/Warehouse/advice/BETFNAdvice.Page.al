@@ -156,7 +156,7 @@ page 5232557 "BET FN Advice"
                 field("Container Type 2"; Rec."Container Type 2")
                 {
                 }
-                field("Bill of Lading No."; Rec."Bill of Lading No.")
+                field("Bill of Lading No."; Rec."Bill of Lading Number")
                 {
                 }
                 field("Container No."; Rec."Container No.")

@@ -97,7 +97,7 @@ page 5232559 "BET FN Advice List"
                 field("Estimated Time of Arrival ETA"; Rec."Estimated Time of Arrival ETA")
                 {
                 }
-                field("Bill of Lading No."; Rec."Bill of Lading No.")
+                field("Bill of Lading No."; Rec."Bill of Lading Number")
                 {
                 }
                 field("Container No."; Rec."Container No.")

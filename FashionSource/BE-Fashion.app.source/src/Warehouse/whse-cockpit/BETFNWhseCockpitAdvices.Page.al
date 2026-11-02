@@ -60,7 +60,7 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 field(PortOfArrival; Rec."Port of Arrival")
                 {
                 }
-                field(BillOfLadingNo; Rec."Bill of Lading No.")
+                field(BillOfLadingNo; Rec."Bill of Lading Number")
                 {
                 }
                 field(TypeOfShipment; Rec."Type of shipment")

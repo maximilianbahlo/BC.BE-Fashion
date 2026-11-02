@@ -57,7 +57,7 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
                 {
                     ToolTip = 'Specifies the Vendor Shipment No.';
                 }
-                field(BillOfLadingNo; Rec."BET FN Bill Of Freight No")
+                field(BillOfLadingNo; Rec."BET FN Bill of Lading No.")
                 {
                 }
                 field(TotalQuantity; Rec."BET FN Total Quantity")

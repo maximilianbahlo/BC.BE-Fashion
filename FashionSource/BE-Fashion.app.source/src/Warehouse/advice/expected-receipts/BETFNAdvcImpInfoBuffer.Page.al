@@ -164,7 +164,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
                 field("Port of Arrival"; Rec."Port of Arrival")
                 {
                 }
-                field("Bill of Lading No."; Rec."Bill of Lading No.")
+                field("Bill of Lading No."; Rec."Bill of Lading Number")
                 {
                 }
                 field("Container No."; Rec."Container No.")
