@@ -398,8 +398,13 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     procedure SetDeleteWhseShptLine(WhseShptLine_PT: Record "Warehouse Shipment Line"; var DeleteWhseShptLine_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
     begin
         if DeleteWhseShptLine_P then
+            exit;
+
+        OnBeforeCheckFashionSetupAndSetDeleteWhseShiptLine(WhseShptLine_PT, DeleteWhseShptLine_P, IsHandled);
+        if IsHandled then
             exit;
 
         FashionSetup_LT.Get();
@@ -824,6 +829,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         if Page.RunModal(0, Item_LT) = Action::LookupOK then;
     end;
 
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckFashionSetupAndSetDeleteWhseShiptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var DeleteWhseShptLine: Boolean; var IsHandled: Boolean)
+    begin
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
