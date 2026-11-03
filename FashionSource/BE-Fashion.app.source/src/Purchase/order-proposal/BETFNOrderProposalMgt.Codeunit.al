@@ -282,7 +282,11 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                             OrderProposalLine_LT."Create Replenishment" := true;
                     end;
 
+                    OnBeforeInsertOrderProposalLine2(OrderProposalHeader_PT, OrderProposalLine_LT, TempOrderProposalLine_LTT);
+
+#pragma warning disable AL0432
                     OnBeforeInsertOrderProposalLine(OrderProposalHeader_PT, OrderProposalLine_LT, TempOrderProposalLine_LTT);
+#pragma warning restore AL0432
 
                     OrderProposalLine_LT.Insert();
 
@@ -741,8 +745,14 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     begin
     end;
 
+    [Obsolete('#49814. Pending removal - BETFNOrderProposalLine changed to var; Use OnBeforeInsertOrderProposalLine2 instead (will be removed in [31.0])', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertOrderProposalLine(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertOrderProposalLine2(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
     begin
     end;
 
