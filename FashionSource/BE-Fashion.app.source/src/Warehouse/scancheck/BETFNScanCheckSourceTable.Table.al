@@ -70,28 +70,16 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Item';
             ToolTip = 'Specifies the value of the Sum Item field.';
-            trigger OnValidate()
-            begin
-                TestField("Allow to change Variant", false);
-            end;
         }
         field(11; "Scan Check Sum Item Colour"; Boolean)
         {
             Caption = 'Sum Colour';
             ToolTip = 'Specifies the value of the Sum Colour field.';
-            trigger OnValidate()
-            begin
-                TestField("Allow to change Variant", false);
-            end;
         }
         field(12; "Scan Check Sum Item Variant"; Boolean)
         {
             Caption = 'Sum Item Variant';
             ToolTip = 'Specifies the value of the Sum Item Variant field.';
-            trigger OnValidate()
-            begin
-                TestField("Allow to change Variant", false);
-            end;
         }
         field(13; "Default View"; Option)
         {
@@ -121,13 +109,11 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Allow to change Variant';
             ToolTip = 'Specifies the value of the Allow to change Variant field.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#50744 Pending removal - Unused field (will be removed in [31.0])';
+            ObsoleteTag = '29.0';
             trigger OnValidate()
             begin
-                if "Allow to change Variant" then begin
-                    "Scan Check Sum Item" := false;
-                    "Scan Check Sum Item Colour" := false;
-                    "Scan Check Sum Item Variant" := false;
-                end;
             end;
         }
         field(23; "Allow manual quantity input"; Boolean)

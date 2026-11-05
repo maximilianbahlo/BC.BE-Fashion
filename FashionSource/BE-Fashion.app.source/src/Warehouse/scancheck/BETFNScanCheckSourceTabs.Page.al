@@ -66,6 +66,11 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 field("Allow to change Variant"; Rec."Allow to change Variant")
                 {
                     Caption = 'Allow to change Variant';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#50744 Pending removal - Unused field (will be removed in [31.0])';
+                    ObsoleteTag = '29.0';
                 }
                 field("Allow manual quantity input"; Rec."Allow manual quantity input")
                 {

@@ -71,7 +71,6 @@ codeunit 5241257 "Fashion Warehouse Demo Setup"
         ScanCheckSourceTable.Validate("Default View", ScanCheckSourceTable."Default View"::Tree);
         ScanCheckSourceTable.Validate("Allow unknown SKU", ScanCheckSourceTable."Allow unknown SKU"::OptionalNo);
         ScanCheckSourceTable.Validate("Allow complete confirmation", true);
-        ScanCheckSourceTable.Validate("Allow to change Variant", true);
         ScanCheckSourceTable.Validate("Allow manual quantity input", true);
         ScanCheckSourceTable.Validate("Allow Overship", true);
         ScanCheckSourceTable.Modify(true);

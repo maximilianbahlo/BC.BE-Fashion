@@ -29,7 +29,11 @@ page 5407685 "BET FN Scan Check Brick"
                 {
                     ToolTip = 'Specifies the add item field.';
                     Caption = 'Add Item';
-                    Visible = NewItemVisible_G;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#50744 Pending removal - Unused field (will be removed in [31.0])';
+                    ObsoleteTag = '29.0';
 
                     trigger OnValidate()
                     begin
@@ -593,11 +597,9 @@ page 5407685 "BET FN Scan Check Brick"
         InfoField3Vis_G: Boolean;
         InfoField4Vis_G: Boolean;
         NeedFurtherInput: Boolean;
-        NewItemVisible_G: Boolean;
         OnlyRecQty_G: Boolean;
         QtyRecEditable_G: Boolean;
         QtyRecVisible_G: Boolean;
-        SelectVariantAllowed_G: Boolean;
         ShowAllFct_G: Boolean;
         ShowApprove_G: Boolean;
         ShowCompleteConfirmation_G: Boolean;
@@ -825,10 +827,8 @@ page 5407685 "BET FN Scan Check Brick"
 
             // What is allowed?
             ShowCompleteConfirmation_G := ScanCheckSourceTable_LT."Allow complete confirmation";
-            SelectVariantAllowed_G := ScanCheckSourceTable_LT."Allow to change Variant";
             QtyRecEditable_G := ScanCheckSourceTable_LT."Allow manual quantity input";
             AddNewLineVis_G := ScanCheckSourceTable_LT."Allow unknown SKU" in [ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalNo, ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalYes];
-            NewItemVisible_G := ScanCheckSourceTable_LT."Allow to change Variant";
 
             // Set info fields
             if (ScanCheckSourceTable_LT."Info Field No. 1" <> 0) then begin
