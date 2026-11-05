@@ -387,6 +387,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesInvoiceLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
         SalesInvoiceLine_LT.SetRange("BET FN Currency Code", SalesLine_PT."Currency Code");
         SalesInvoiceLine_LT.SetFilter(Quantity, '>%1', 0);
+        if SalesLine_PT."BET FN Source No" <> '' then
+            SalesInvoiceLine_LT.SetRange("Order No.", SalesLine_PT."BET FN Source No");
         OnBeforeFindLastInvoicePrice(SalesLine_PT, SalesInvoiceLine_LT);
         if SalesInvoiceLine_LT.FindLast() then begin
             SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
@@ -1627,4 +1629,3 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         SetDropShipmentForAllLinesErr: Label 'One or more sales lines could not be set to drop shipment. See the error details for more information.';
 }
-
