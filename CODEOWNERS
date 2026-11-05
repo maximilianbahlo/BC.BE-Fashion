@@ -104,6 +104,7 @@
 
 # Purchase
 /FashionSource/BE-Fashion.app.source/src/Purchase/general-purchase/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
+/FashionSource/BE-Fashion.app.source/src/Purchase/nos-dispo-planning/ @BE-terna-OneBC/fashion-review Andre.Sehmisch@be-terna.com Theo.Heussner@be-terna.com
 /FashionSource/BE-Fashion.app.source/src/Purchase/order-proposal/ @BE-terna-OneBC/fashion-review Axel.Sehm@be-terna.com
 /FashionSource/BE-Fashion.app.source/src/Purchase/purch-line-matrix/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
 /FashionSource/BE-Fashion.app.source/src/Purchase/purch-order-split/ @BE-terna-OneBC/fashion-review Steve.Fischer@be-terna.com
