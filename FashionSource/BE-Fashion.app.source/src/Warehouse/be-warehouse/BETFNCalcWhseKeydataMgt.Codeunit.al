@@ -11,7 +11,10 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         tabledata "Bin Content" = r,
         tabledata "Posted Whse. Shipment Header" = ri,
         tabledata "Warehouse Shipment Header" = ri,
-        tabledata "Warehouse Shipment Line" = r;
+        tabledata "Warehouse Shipment Line" = r,
+        tabledata "Warehouse Entry" = r,
+        tabledata "Warehouse Activity Line" = r,
+        tabledata "Transfer Line" = r;
 
     /// <summary>
     /// CalcValues.
@@ -118,6 +121,42 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                                             false);
 
         PhysicalInventory_RP := InventoryQty_L - NegativeWhseActLine_L - NegatveTransferiLine_L;
+    end;
+
+    /// <summary>
+    /// Calculates the exact information-bin balance in base units.
+    /// </summary>
+    /// <param name="BinContent">Actual bin and SKU context.</param>
+    /// <returns>Warehouse quantity less pending outbound movement and transfer quantity.</returns>
+    procedure CalcPhysicalInventoryForInformation(BinContent: Record "Bin Content"): Decimal
+    var
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        TransferLine: Record "Transfer Line";
+        MissingContextErr: Label 'MDE bin information for item %1 in location %2, bin %3 has incomplete context. Open the bin content for a valid item and bin.', Comment = '%1 = item, %2 = location, %3 = bin';
+    begin
+        if (BinContent."Item No." = '') or (BinContent."Location Code" = '') or (BinContent."Bin Code" = '') then
+            Error(MissingContextErr, BinContent."Item No.", BinContent."Location Code", BinContent."Bin Code");
+        WarehouseEntry.SetRange("Item No.", BinContent."Item No.");
+        WarehouseEntry.SetRange("Variant Code", BinContent."Variant Code");
+        WarehouseEntry.SetRange("Location Code", BinContent."Location Code");
+        WarehouseEntry.SetRange("Zone Code", BinContent."Zone Code");
+        WarehouseEntry.SetRange("Bin Code", BinContent."Bin Code");
+        WarehouseEntry.CalcSums("Qty. (Base)");
+        WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type"::Movement);
+        WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
+        WarehouseActivityLine.SetRange("Item No.", BinContent."Item No.");
+        WarehouseActivityLine.SetRange("Variant Code", BinContent."Variant Code");
+        WarehouseActivityLine.SetRange("Location Code", BinContent."Location Code");
+        WarehouseActivityLine.SetRange("Zone Code", BinContent."Zone Code");
+        WarehouseActivityLine.SetRange("Bin Code", BinContent."Bin Code");
+        WarehouseActivityLine.CalcSums("Qty. Outstanding (Base)");
+        TransferLine.SetRange("Item No.", BinContent."Item No.");
+        TransferLine.SetRange("Variant Code", BinContent."Variant Code");
+        TransferLine.SetRange("Transfer-from Code", BinContent."Location Code");
+        TransferLine.SetRange("Transfer-from Bin Code", BinContent."Bin Code");
+        TransferLine.CalcSums("Outstanding Qty. (Base)");
+        exit(WarehouseEntry."Qty. (Base)" - WarehouseActivityLine."Qty. Outstanding (Base)" - TransferLine."Outstanding Qty. (Base)");
     end;
 
     /// <summary>

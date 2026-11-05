@@ -421,8 +421,9 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     local procedure SetQuantity(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
+        MDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
     begin
-        MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, TempMDEProcess_GTT);
+        MDEPhysInventoryMgt_LC.SetInventoryQuantity(MDEProcess_PT, TempMDEProcess_GTT, MDEGeneralMgt.LookupNumpad(MDEProcess_PT.Quantity));
         UpdateTotals(MDEProcess_PT);
     end;
 

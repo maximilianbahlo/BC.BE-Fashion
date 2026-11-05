@@ -40,32 +40,42 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     /// <returns>Return value of type Boolean.</returns>
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
     var
-        ItemReference: Record "Item Reference";
-        EANUnkownTxt: Label 'EAN unknown.';
-        EmptyScanTxt: Label 'Empty scan.';
+        TempScanResult: Record "BET FN MDE Process" temporary;
+        MDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        OtherContext: Boolean;
+        MissingLocationErr: Label 'Inventory order %1, recording %2 requires a location. Select the inventory location before scanning.', Comment = '%1 = order, %2 = recording';
+        BufferContextErr: Label 'Inventory for location %1, bin %2 still contains counts for another location or bin. Register the original bin before changing the inventory context.', Comment = '%1 = location, %2 = bin';
     begin
-        MDEProcess_PT.TestField("Location Code");
-        if Value_P = '' then begin
-            ErrorMessage_P := EmptyScanTxt;
+        if MDEProcess_PT."Location Code" = '' then begin
+            ErrorMessage_P := StrSubstNo(MissingLocationErr, MDEProcess_PT."Phys. Inventory Order No.", MDEProcess_PT."Phys. Inventory Recording No.");
             exit(false);
         end;
-
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", Value_P);
-
-        if ItemReference.FindFirst() then begin
-            if MDEProcess_PT."Phys. Inventory Recording No." = 0 then
-                CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, CopyStr(ItemReference."Reference No.", 1, 20), ItemReference."Item No.", ItemReference."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P)
-            else
-                CreateOrModifyPhysInvtRecLine(MDEProcess_PT, CopyStr(ItemReference."Reference No.", 1, 20), ItemReference."Item No.", ItemReference."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P);
-
+        if MDEProcess_PT."Phys. Inventory Recording No." = 0 then begin
+            MDEProcess2_PT.Reset();
+            MDEProcess2_PT.SetFilter("Location Code", '<>%1', MDEProcess_PT."Location Code");
+            OtherContext := not MDEProcess2_PT.IsEmpty();
+            if not OtherContext then begin
+                MDEProcess2_PT.Reset();
+                MDEProcess2_PT.SetFilter("Bin Code", '<>%1', MDEProcess_PT."Bin Code");
+                OtherContext := not MDEProcess2_PT.IsEmpty();
+            end;
+            MDEProcess2_PT.Reset();
+            if OtherContext then begin
+                ErrorMessage_P := StrSubstNo(BufferContextErr, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
+                exit(false);
+            end;
+        end;
+        if not MDEGeneralMgt.ResolveInventoryItemScan(Value_P, MDEProcess_PT, TempScanResult, ErrorMessage_P) then begin
+            ClearInventoryItem(MDEProcess_PT);
             MDEProcess_PT.Modify();
-            exit(true);
-        end else begin
-            ErrorMessage_P := EANUnkownTxt;
             exit(false);
         end;
+        if MDEProcess_PT."Phys. Inventory Recording No." = 0 then
+            CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, TempScanResult.GTIN, TempScanResult."Item No.", TempScanResult."Variant Code", 1, TempScanResult."Serial No.", TempScanResult."Lot No.", Cancel_P)
+        else
+            CreateOrModifyPhysInvtRecLine(MDEProcess_PT, TempScanResult.GTIN, TempScanResult."Item No.", TempScanResult."Variant Code", 1, TempScanResult."Serial No.", TempScanResult."Lot No.", Cancel_P);
+        MDEProcess_PT.Modify();
+        exit(true);
     end;
 
 
@@ -96,6 +106,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             WarehouseEntry_LT.SetRange("Location Code", Bin_LT."Location Code");
             WarehouseEntry_LT.CalcSums("Qty. (Base)");
 
+            ClearInventoryItem(MDEProcess_PT);
             MDEProcess_PT."Zone Code" := Bin_LT."Zone Code";
             MDEProcess_PT."Bin Code" := Bin_LT.Code;
             MDEProcess_PT."Total Quantity Expected" := WarehouseEntry_LT."Qty. (Base)";
@@ -131,7 +142,12 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
-        MDEProcess_PT."Location Code" := CopyStr(Value_P, 1, MaxStrLen(MDEProcess_PT."Location Code"));
+        if MDEProcess_PT."Location Code" <> Location_LT.Code then begin
+            ResetMDEProcess(MDEProcess_PT);
+            MDEProcess_PT."Phys. Inventory Order No." := '';
+            MDEProcess_PT."Phys. Inventory Recording No." := 0;
+        end;
+        MDEProcess_PT."Location Code" := Location_LT.Code;
         MDEProcess_PT.Modify();
         exit(true);
     end;
@@ -154,7 +170,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
-        MDEProcess_PT."Phys. Inventory Order No." := CopyStr(Value_P, 1, MaxStrLen(MDEProcess_PT."Phys. Inventory Order No."));
+        if MDEProcess_PT."Phys. Inventory Order No." <> PhysInvtOrderHeader_LT."No." then
+            MDEProcess_PT."Phys. Inventory Recording No." := 0;
+        ResetMDEProcess(MDEProcess_PT);
+        MDEProcess_PT."Phys. Inventory Order No." := PhysInvtOrderHeader_LT."No.";
         MDEProcess_PT.Modify();
         exit(true);
     end;
@@ -195,6 +214,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
+        ResetMDEProcess(MDEProcess_PT);
         MDEProcess_PT."Phys. Inventory Recording No." := PhysInvtRecordHeader_LT."Recording No.";
         MDEProcess_PT.Modify();
         exit(true);
@@ -241,6 +261,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         ItemMissed_L: Boolean;
         Quantity_L: Decimal;
         UnscannedItemsQst: Label 'There are expected items on bin %1 that are not scanned. These items will be registered as negative adjustment. Do you want to continue?', Comment = '%1';
+        BufferContextErr: Label 'Inventory for location %1, bin %2 contains counts for location %3, bin %4. Return to that bin and register its counts before continuing.', Comment = '%1 = selected location, %2 = selected bin, %3 = counted location, %4 = counted bin';
     begin
         // The whole bin is always inventoried. Any unrecorded item variants are posted with zero quantity.
         // (Es wird immer der gesamte Lagerplatz inventiert. Nicht erfasste Artikelvarianten werden zu Null ausgebucht.)
@@ -252,6 +273,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT.Reset();
         if MDEProcess2_PT.FindSet() then
             repeat
+                if (MDEProcess2_PT."Location Code" <> MDEProcess_PT."Location Code") or (MDEProcess2_PT."Bin Code" <> MDEProcess_PT."Bin Code") then
+                    Error(BufferContextErr, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", MDEProcess2_PT."Location Code", MDEProcess2_PT."Bin Code");
                 if not TempInventoryBuffer_LTT.Get(MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", 0, CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(TempInventoryBuffer_LTT."Location Code")), MDEProcess_PT."Bin Code", MDEProcess2_PT."Lot No.", MDEProcess2_PT."Serial No.")
                 then begin
                     TempInventoryBuffer_LTT.Init();
@@ -414,13 +437,31 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     /// <param name="MDEProcess2_PT">VAR Record "BET FN MDE Process".</param>
     procedure SetQuantity(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process")
     var
-        PhysInvtRecordLine_LT: Record "Phys. Invt. Record Line";
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         MDEProcess_PT.TestField("Item No.");
-        MDEProcess_PT.Quantity := MDEGeneralMgt_LC.LookupNumpad(MDEProcess_PT.Quantity);
-        MDEProcess_PT.Modify();
+        ApplyQuantity(MDEProcess_PT, MDEProcess2_PT, MDEGeneralMgt_LC.LookupNumpad(MDEProcess_PT.Quantity));
+    end;
 
+    procedure SetInventoryQuantity(var Process: Record "BET FN MDE Process"; var ScanLines: Record "BET FN MDE Process"; NewQuantity: Decimal)
+    var
+        InvalidQuantityErr: Label 'Inventory quantity %1 for item %2, serial %3, order %4, recording %5 in location %6 is invalid. Use quantity 0 or 1 for a serial identity and nonnegative quantities otherwise.', Comment = '%1 = quantity, %2 = item, %3 = serial, %4 = order, %5 = recording, %6 = location';
+        MissingContextErr: Label 'Inventory order %1, recording %2 in location %3 requires a counted item before its quantity can be changed. Scan the item first.', Comment = '%1 = order, %2 = recording, %3 = location';
+    begin
+        if (Process."Process Type" <> Process."Process Type"::"Phys. Inventory") or (Process."Item No." = '') then
+            Error(MissingContextErr, Process."Phys. Inventory Order No.", Process."Phys. Inventory Recording No.", Process."Location Code");
+        if NewQuantity < 0 then
+            Error(InvalidQuantityErr, NewQuantity, Process."Item No.", Process."Serial No.", Process."Phys. Inventory Order No.", Process."Phys. Inventory Recording No.", Process."Location Code");
+        if Process."Serial No." <> '' then
+            if not (NewQuantity in [0, 1]) then
+                Error(InvalidQuantityErr, NewQuantity, Process."Item No.", Process."Serial No.", Process."Phys. Inventory Order No.", Process."Phys. Inventory Recording No.", Process."Location Code");
+        ApplyQuantity(Process, ScanLines, NewQuantity);
+    end;
+
+    local procedure ApplyQuantity(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; NewQuantity: Decimal)
+    var
+        PhysInvtRecordLine_LT: Record "Phys. Invt. Record Line";
+    begin
         if MDEProcess_PT."Phys. Inventory Recording No." = 0 then begin
             MDEProcess2_PT.Reset();
             MDEProcess2_PT.SetRange("Location Code", MDEProcess_PT."Location Code");
@@ -430,10 +471,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             MDEProcess2_PT.SetRange("Serial No.", MDEProcess_PT."Serial No.");
             MDEProcess2_PT.SetRange("Lot No.", MDEProcess_PT."Lot No.");
             MDEProcess2_PT.FindFirst();
-            MDEProcess2_PT.Quantity := MDEProcess_PT.Quantity;
+            MDEProcess2_PT.Quantity := NewQuantity;
             MDEProcess2_PT.Modify();
         end else begin
             PhysInvtRecordLine_LT.Reset();
+            PhysInvtRecordLine_LT.ReadIsolation(IsolationLevel::UpdLock);
             PhysInvtRecordLine_LT.SetRange("Order No.", MDEProcess_PT."Phys. Inventory Order No.");
             PhysInvtRecordLine_LT.SetRange("Recording No.", MDEProcess_PT."Phys. Inventory Recording No.");
             PhysInvtRecordLine_LT.SetRange("Item No.", MDEProcess_PT."Item No.");
@@ -441,9 +483,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             PhysInvtRecordLine_LT.SetRange("Serial No.", MDEProcess_PT."Serial No.");
             PhysInvtRecordLine_LT.SetRange("Lot No.", MDEProcess_PT."Lot No.");
             PhysInvtRecordLine_LT.FindFirst();
-            PhysInvtRecordLine_LT.Validate(Quantity, MDEProcess_PT.Quantity);
+            PhysInvtRecordLine_LT.Validate(Quantity, NewQuantity);
             PhysInvtRecordLine_LT.Modify();
         end;
+        MDEProcess_PT.Quantity := NewQuantity;
+        MDEProcess_PT.Modify();
     end;
 
 
@@ -514,7 +558,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT.Modify();
     end;
 
-    local procedure CreateMDEScanBuffer(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; EAN_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SerialNo_P: Code[50]; LotNo_P: Code[50]; Cancel_P: Boolean)
+    local procedure CreateMDEScanBuffer(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; EAN_P: Code[50]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SerialNo_P: Code[50]; LotNo_P: Code[50]; Cancel_P: Boolean)
     var
         Bin_LT: Record Bin;
         BinContent_LT: Record "Bin Content";
@@ -522,21 +566,21 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         ItemTrackingCode_LT: Record "Item Tracking Code";
         ItemVariant_LT: Record "Item Variant";
         NextLineNo_L: Integer;
-        CantCancelErr: Label 'There is nothing to cancel.';
-        MissingLotNoErr: Label 'Lot No. must be inserted.';
-        MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
-        MissingSerialNoErr: Label 'Serial No. must be inserted.';
+        CantCancelErr: Label 'Inventory item %1 in location %2, bin %3 has no matching count to cancel. Check the scanned identity and selected bin.', Comment = '%1 = item, %2 = location, %3 = bin';
+        MissingLotNoErr: Label 'Inventory item %1 in location %2, bin %3 requires a lot number. Scan its existing lot identity.', Comment = '%1 = item, %2 = location, %3 = bin';
+        MissingQtyErr: Label 'Inventory serial for item %1 in location %2, bin %3 can only have quantity 0 or 1. Cancel the existing count before recounting it.', Comment = '%1 = item, %2 = location, %3 = bin';
+        MissingSerialNoErr: Label 'Inventory item %1 in location %2, bin %3 requires a serial number. Scan its existing serial identity.', Comment = '%1 = item, %2 = location, %3 = bin';
     begin
         Item_LT.Get(ItemNo_P);
         if ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code") then begin
             if ItemTrackingCode_LT."SN Warehouse Tracking" and (SerialNo_P = '') then
-                Error(MissingSerialNoErr);
+                Error(MissingSerialNoErr, ItemNo_P, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
             if ItemTrackingCode_LT."Lot Warehouse Tracking" and (LotNo_P = '') then
-                Error(MissingLotNoErr);
+                Error(MissingLotNoErr, ItemNo_P, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
         end;
 
         if (SerialNo_P <> '') and not (Quantity_P in [0, 1]) then
-            Error(MissingQtyErr);
+            Error(MissingQtyErr, ItemNo_P, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
 
         MDEProcess2_PT.Reset();
         MDEProcess2_PT.SetRange("Location Code", MDEProcess_PT."Location Code");
@@ -546,21 +590,23 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess2_PT.SetRange("Serial No.", SerialNo_P);
         MDEProcess2_PT.SetRange("Lot No.", LotNo_P);
         if MDEProcess2_PT.FindFirst() then begin
-            if (SerialNo_P <> '') and (MDEProcess2_PT.Quantity > 0) then
-                Error(MissingQtyErr);
             if Cancel_P then begin
                 MDEProcess2_PT.Quantity -= Quantity_P;
                 if MDEProcess2_PT.Quantity < 0 then
                     MDEProcess2_PT.Quantity := 0;
-            end else
+            end else begin
+                if SerialNo_P <> '' then
+                    if MDEProcess2_PT.Quantity > 0 then
+                        Error(MissingQtyErr, ItemNo_P, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
                 MDEProcess2_PT.Quantity += Quantity_P;
+            end;
             MDEProcess2_PT.Modify();
             SetItemInfoOnMDEProcess(MDEProcess_PT, MDEProcess2_PT);
             exit;
         end;
 
         if Cancel_P then
-            Error(CantCancelErr);
+            Error(CantCancelErr, ItemNo_P, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
 
         Clear(NextLineNo_L);
         MDEProcess2_PT.Reset();
@@ -568,6 +614,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             NextLineNo_L := MDEProcess2_PT."Entry No.";
 
         MDEProcess2_PT.Init();
+        MDEProcess2_PT.Colour := '';
+        MDEProcess2_PT."Size Run" := '';
+        MDEProcess2_PT.Size := '';
+        MDEProcess2_PT."Total Quantity Expected" := 0;
         NextLineNo_L += 10000;
         MDEProcess2_PT."Entry No." := NextLineNo_L;
         MDEProcess2_PT.GTIN := EAN_P;
@@ -713,25 +763,34 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     begin
         MDEProcess_PT."Zone Code" := '';
         MDEProcess_PT."Bin Code" := '';
+        ClearInventoryItem(MDEProcess_PT);
+        MDEProcess_PT."Total Quantity" := 0;
+    end;
+
+    local procedure ClearInventoryItem(var MDEProcess_PT: Record "BET FN MDE Process")
+    begin
         MDEProcess_PT."Item No." := '';
         MDEProcess_PT."Variant Code" := '';
         MDEProcess_PT.Colour := '';
         MDEProcess_PT."Size Run" := '';
         MDEProcess_PT.Size := '';
+        MDEProcess_PT.GTIN := '';
+        MDEProcess_PT."Serial No." := '';
+        MDEProcess_PT."Lot No." := '';
         MDEProcess_PT.Quantity := 0;
-        MDEProcess_PT."Total Quantity" := 0;
         MDEProcess_PT."Total Quantity Expected" := 0;
     end;
 
-    local procedure CreateOrModifyPhysInvtRecLine(var MDEProcess_PT: Record "BET FN MDE Process"; EAN_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SerialNo_P: Code[50]; LotNo_P: Code[50]; Cancel_P: Boolean)
+    local procedure CreateOrModifyPhysInvtRecLine(var MDEProcess_PT: Record "BET FN MDE Process"; EAN_P: Code[50]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SerialNo_P: Code[50]; LotNo_P: Code[50]; Cancel_P: Boolean)
     var
         PhysInvtRecordLine_LT: Record "Phys. Invt. Record Line";
         Quantity_L: Decimal;
         NextLineNo_L: Integer;
-        CantCancelErr: Label 'There is nothing to cancel.';
-        MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
+        CantCancelErr: Label 'Inventory item %1 in order %2, recording %3 has no matching count to cancel. Check the scanned identity and selected recording.', Comment = '%1 = item, %2 = order, %3 = recording';
+        MissingQtyErr: Label 'Inventory serial for item %1 in order %2, recording %3 can only have quantity 0 or 1. Cancel the existing count before recounting it.', Comment = '%1 = item, %2 = order, %3 = recording';
     begin
         PhysInvtRecordLine_LT.Reset();
+        PhysInvtRecordLine_LT.ReadIsolation(IsolationLevel::UpdLock);
         PhysInvtRecordLine_LT.SetRange("Order No.", MDEProcess_PT."Phys. Inventory Order No.");
         PhysInvtRecordLine_LT.SetRange("Recording No.", MDEProcess_PT."Phys. Inventory Recording No.");
         if PhysInvtRecordLine_LT.FindLast() then
@@ -742,15 +801,16 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordLine_LT.SetRange("Serial No.", SerialNo_P);
         PhysInvtRecordLine_LT.SetRange("Lot No.", LotNo_P);
         if PhysInvtRecordLine_LT.FindFirst() then begin
-            if (SerialNo_P <> '') and (PhysInvtRecordLine_LT.Quantity > 0) then
-                Error(MissingQtyErr);
-
             if Cancel_P then begin
                 Quantity_L := PhysInvtRecordLine_LT.Quantity - Quantity_P;
                 if Quantity_L < 0 then
                     Quantity_L := 0;
-            end else
+            end else begin
+                if SerialNo_P <> '' then
+                    if PhysInvtRecordLine_LT.Quantity > 0 then
+                        Error(MissingQtyErr, ItemNo_P, MDEProcess_PT."Phys. Inventory Order No.", MDEProcess_PT."Phys. Inventory Recording No.");
                 Quantity_L := PhysInvtRecordLine_LT.Quantity + Quantity_P;
+            end;
 
             PhysInvtRecordLine_LT.Validate(Quantity, Quantity_L);
             PhysInvtRecordLine_LT.Modify();
@@ -759,7 +819,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         end;
 
         if Cancel_P then
-            Error(CantCancelErr);
+            Error(CantCancelErr, ItemNo_P, MDEProcess_PT."Phys. Inventory Order No.", MDEProcess_PT."Phys. Inventory Recording No.");
 
         PhysInvtRecordLine_LT.Init();
         PhysInvtRecordLine_LT."Order No." := MDEProcess_PT."Phys. Inventory Order No.";

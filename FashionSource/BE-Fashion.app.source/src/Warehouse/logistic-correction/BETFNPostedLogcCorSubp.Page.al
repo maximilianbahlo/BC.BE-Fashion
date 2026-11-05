@@ -58,6 +58,12 @@ page 5407662 "BET FN Posted Logc Cor Subp"
                 field(Quantity; Rec.Quantity)
                 {
                 }
+                field("Serial No."; Rec."Serial No.")
+                {
+                }
+                field("Lot No."; Rec."Lot No.")
+                {
+                }
                 field("Location Code"; Rec."Location Code")
                 {
                 }

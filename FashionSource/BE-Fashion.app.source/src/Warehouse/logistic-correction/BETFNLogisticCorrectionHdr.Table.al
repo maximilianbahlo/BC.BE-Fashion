@@ -53,6 +53,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
                 if (xRec."Location Code" <> "Location Code") then begin
+                    CheckTrackingContextChange(FieldCaption("Location Code"));
                     UpdateLines(FieldCaption("Location Code"), CurrFieldNo <> 0);
                     BETFNLogisticCorrectionMgt.AssignShadowStockPostingGroups(Rec);
                 end;
@@ -77,6 +78,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
+                if "Entry Type" <> xRec."Entry Type" then
+                    CheckTrackingContextChange(FieldCaption("Entry Type"));
                 UpdateLines(FieldCaption("Entry Type"), false);
                 BETFNLogisticCorrectionMgt.AssignShadowStockPostingGroups(Rec);
             end;
@@ -284,6 +287,21 @@ table 5407653 "BET FN Logistic Correction Hdr"
             exit(true);
         end;
 
+    end;
+
+    local procedure CheckTrackingContextChange(ChangedFieldCaption: Text)
+    var
+        CorrectionLine: Record "BET FN Logistic Correction Ln";
+        TrackingContextErr: Label 'Correction %1 contains assigned tracking. Remove or recreate the affected line assignments before changing %2.', Comment = '%1 = correction no., %2 = changed field';
+    begin
+        CorrectionLine.SetRange("Document No.", "No.");
+        CorrectionLine.SetFilter("Serial No.", '<>%1', '');
+        if not CorrectionLine.IsEmpty() then
+            Error(TrackingContextErr, "No.", ChangedFieldCaption);
+        CorrectionLine.SetRange("Serial No.");
+        CorrectionLine.SetFilter("Lot No.", '<>%1', '');
+        if not CorrectionLine.IsEmpty() then
+            Error(TrackingContextErr, "No.", ChangedFieldCaption);
     end;
 
     local procedure UpdateLines(ChangedFieldName_P: Text; AskQuestion_P: Boolean)

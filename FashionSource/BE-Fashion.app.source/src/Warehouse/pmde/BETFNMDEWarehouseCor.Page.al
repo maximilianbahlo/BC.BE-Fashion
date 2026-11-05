@@ -455,6 +455,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
         Text_L: Text;
         TextPushButton_L: Text;
     begin
+        CheckLocationChange(MDEProcess_PT, Value_P);
         if MDEWarehouseCorrectionMgt_LC.LocationCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
 
@@ -522,16 +523,33 @@ page 5407716 "BET FN MDE Warehouse Cor"
     var
         MDEWarehouseCorrectionMgt_LC: Codeunit "BET FN MDE Warehouse Cor Mgt";
     begin
+        CheckLocationChange(MDEProcess_PT, '');
         if MDEWarehouseCorrectionMgt_LC.SelectLocation(MDEProcess_PT) then begin
             CurrPage.BETFNScanField.Value('');
             SetScanStateFromLocation(MDEProcess_PT);
         end;
     end;
 
+    local procedure CheckLocationChange(MDEProcess: Record "BET FN MDE Process"; NewLocationCode: Text)
+    var
+        TempScan: Record "BET FN MDE Process" temporary;
+        LocationChangeErr: Label 'Correction in location %1 still contains scanned items. Post or deliberately cancel these scans before selecting another location.', Comment = '%1 = location';
+    begin
+        if NewLocationCode = MDEProcess."Location Code" then
+            exit;
+        TempScan.Copy(TempMDEProcess_GTT, true);
+        TempScan.Reset();
+        if not TempScan.IsEmpty() then
+            Error(LocationChangeErr, MDEProcess."Location Code");
+    end;
+
     local procedure SetQuantity(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
+        SerialQuantityErr: Label 'Serial %1 for item %2 in correction location %3 uses quantity 1. Use the cancellation action to remove this scan.', Comment = '%1 = serial, %2 = item, %3 = location';
     begin
+        if MDEProcess_PT."Serial No." <> '' then
+            Error(SerialQuantityErr, MDEProcess_PT."Serial No.", MDEProcess_PT."Item No.", MDEProcess_PT."Location Code");
         MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, TempMDEProcess_GTT);
         UpdateTotals(MDEProcess_PT);
     end;

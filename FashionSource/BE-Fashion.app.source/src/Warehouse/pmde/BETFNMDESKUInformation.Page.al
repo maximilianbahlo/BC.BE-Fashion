@@ -47,13 +47,13 @@ page 5407720 "BET FN MDE SKU Information"
             }
             field(ScannedValue_G; ScannedValue_G)
             {
-                Caption = 'GTIN Code';
+                Caption = 'Scan Value';
                 Importance = Promoted;
                 Style = Strong;
                 StyleExpr = true;
                 ToolTip = 'Specifies the current scan value.';
             }
-            field(ItemNo; ItemVariant_GT."Item No.")
+            field(ItemNo; Item_GT."No.")
             {
                 Caption = 'Item No.';
                 ToolTip = 'Specifies the Item No.';
@@ -62,6 +62,21 @@ page 5407720 "BET FN MDE SKU Information"
             {
                 Caption = 'Description';
                 ToolTip = 'Specifies the Item Description.';
+            }
+            field(VariantCode; ItemVariant_GT.Code)
+            {
+                Caption = 'Variant Code';
+                ToolTip = 'Specifies the variant of the resolved item.';
+            }
+            field(SerialNo; TempInformationResult."Serial No.")
+            {
+                Caption = 'Serial No.';
+                ToolTip = 'Specifies the resolved serial identity.';
+            }
+            field(LotNo; TempInformationResult."Lot No.")
+            {
+                Caption = 'Lot No.';
+                ToolTip = 'Specifies the resolved lot identity.';
             }
             field("ItemVariant_GT.Colour"; ItemVariant_GT."BET FN Colour")
             {
@@ -100,12 +115,16 @@ page 5407720 "BET FN MDE SKU Information"
                 Caption = 'Bins';
                 ToolTip = 'Bins';
                 Image = Bins;
+                Enabled = HasInformationItem_G;
 
                 trigger OnAction()
+                var
+                    BinContents: Page "BET FN MDE Bin Contents";
                 begin
-                    Clear(MDEGeneralMgt_GC);
-                    if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(ItemVariant_GT."Item No.", ItemVariant_GT.Code) then
-                        MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText());
+                    if Item_GT."No." = '' then
+                        Error(NoInformationItemErr, LocationCode_G);
+                    BinContents.SetInformationContext(Item_GT."No.", TempInformationResult."Variant Code", LocationCode_G);
+                    BinContents.RunModal();
                 end;
             }
             action(Picture)
@@ -113,11 +132,14 @@ page 5407720 "BET FN MDE SKU Information"
                 Caption = 'Picture';
                 ToolTip = 'Picture';
                 Image = Picture;
+                Enabled = HasInformationItem_G;
 
                 trigger OnAction()
                 var
                     MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                 begin
+                    if Item_GT."No." = '' then
+                        Error(NoInformationItemErr, LocationCode_G);
                     MDEPicturePreview_LP.SetItem(Item_GT);
                     MDEPicturePreview_LP.RunModal();
                 end;
@@ -143,16 +165,69 @@ page 5407720 "BET FN MDE SKU Information"
         Item_GT: Record Item;
         ItemVariant_GT: Record "Item Variant";
         WarehouseEmployee_GT: Record "Warehouse Employee";
+        TempInformationResult: Record "BET FN MDE Process" temporary;
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         DeactivateScan_G: Boolean;
+        HasInformationItem_G: Boolean;
         LocationCode_G: Code[10];
-        ScannedValue_G: Code[20];
+        ScannedValue_G: Code[50];
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
-        LocationMustBeChoosedErr: Label 'Select Location.';
-        NoValidValueScannedErr: Label 'Invalid value scanned.';
-        NoValidValueWasScannedErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        ErrorOption_G: Option "Ungültiger Wert","Fehler in CU",Lagerort;
+        NoInformationItemErr: Label 'MDE information in location %1 has no current item. Scan a valid identity or reference before opening item information.', Comment = '%1 = location';
+
+    /// <summary>
+    /// Applies a scan to the actual page state without invoking presentation controls.
+    /// </summary>
+    /// <param name="Value">Complete information input.</param>
+    /// <param name="ErrorText">Contextual error.</param>
+    /// <returns>True if the information state was updated successfully.</returns>
+    procedure ApplyInformationInput(Value: Text; var ErrorText: Text): Boolean
+    begin
+        if not MDEInformationMgt_GC.ProcessInformationInput(Value, LocationCode_G, TempInformationResult, Item_GT, ItemVariant_GT, ScannedValue_G, BETFNMDEScannedValue, ErrorText) then begin
+            ClearItemFields();
+            exit(false);
+        end;
+        LocationCode_G := CopyStr(TempInformationResult."Location Code", 1, MaxStrLen(LocationCode_G));
+        HasInformationItem_G := Item_GT."No." <> '';
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Applies the same permitted location transition used by the scanner.
+    /// </summary>
+    /// <param name="LocationCode">Explicitly selected location.</param>
+    /// <param name="ErrorText">Contextual error.</param>
+    /// <returns>True for a permitted location.</returns>
+    procedure ApplyInformationLocation(LocationCode: Code[10]; var ErrorText: Text): Boolean
+    begin
+        if not MDEInformationMgt_GC.ChangeInformationLocation(LocationCode, TempInformationResult, Item_GT, ItemVariant_GT, ScannedValue_G, BETFNMDEScannedValue, ErrorText) then begin
+            ClearItemFields();
+            exit(false);
+        end;
+        LocationCode_G := CopyStr(TempInformationResult."Location Code", 1, MaxStrLen(LocationCode_G));
+        HasInformationItem_G := Item_GT."No." <> '';
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Returns copies of the actual page state for process verification.
+    /// </summary>
+    /// <param name="ScanResult">Temporary identity.</param>
+    /// <param name="InformationItem">Displayed item and inventory filters.</param>
+    /// <param name="InformationVariant">Displayed optional variant.</param>
+    /// <param name="ScannedValue">Displayed complete scan.</param>
+    /// <param name="LocationCode">Current location.</param>
+    /// <param name="InputType">Current input classification.</param>
+    procedure GetInformationState(var ScanResult: Record "BET FN MDE Process" temporary; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var ScannedValue: Code[50]; var LocationCode: Code[10]; var InputType: Enum "BET FN MDE Scanned Value")
+    begin
+        ScanResult := TempInformationResult;
+        ScanResult."Location Code" := LocationCode_G;
+        InformationItem.Copy(Item_GT);
+        InformationVariant.Copy(ItemVariant_GT);
+        ScannedValue := ScannedValue_G;
+        LocationCode := LocationCode_G;
+        InputType := BETFNMDEScannedValue;
+    end;
 
     local procedure InitializeButton()
     var
@@ -163,10 +238,15 @@ page 5407720 "BET FN MDE SKU Information"
     end;
 
     local procedure ValidateButton()
+    var
+        ErrorText: Text;
     begin
         if MDEGeneralMgt_GC.LookupWarehouseEmployee(WarehouseEmployee_GT, '') then begin
-            LocationCode_G := WarehouseEmployee_GT."Location Code";
-            UpdatePutBox();
+            if ApplyInformationLocation(WarehouseEmployee_GT."Location Code", ErrorText) then
+                UpdatePutBox()
+            else
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+            CurrPage.Update(false);
         end;
         ClearPutBox();
     end;
@@ -180,34 +260,15 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure ValidateScanField(Value: Text)
     var
-        HasError_L: Boolean;
+        ErrorText: Text;
     begin
-        if not DeactivateScan_G then
-            if Value <> '' then begin
-                HasError_L := StrLen(Value) > 20;
-                if not HasError_L then
-                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(CopyStr(Value, 1, 50));
-
-                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location]) then begin
-                    HasError_L := true;
-                    ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
-                end;
-
-                if not HasError_L then
-                    case BETFNMDEScannedValue of
-                        BETFNMDEScannedValue::Location:
-                            ScanLocation(Value, HasError_L);
-                        BETFNMDEScannedValue::EAN:
-                            ScanEAN(Value, HasError_L);
-                    end;
-                if HasError_L then begin
-                    ClearPutBox();
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
-                end else
-                    PlaySound(Enum::"BET ADD AudioType"::Success, '');
-            end else
-                PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
-
+        if DeactivateScan_G then
+            exit;
+        if ApplyInformationInput(Value, ErrorText) then
+            PlaySound(Enum::"BET ADD AudioType"::Success, '')
+        else
+            PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+        CurrPage.Update(false);
         ClearPutBox();
     end;
 
@@ -224,14 +285,6 @@ page 5407720 "BET FN MDE SKU Information"
             Sleep(50); // Sound vollständig abspielen
         end;
 
-        if (BETFNAudioType <> BETFNAudioType::Success) then
-            case ErrorOption_G of
-                ErrorOption_G::"Ungültiger Wert":
-                    Message_P := NoValidValueScannedErr;
-                ErrorOption_G::Lagerort:
-                    Message_P := LocationMustBeChoosedErr;
-            end;
-
         if Message_P <> '' then begin
             DeactivateScan_G := true;
             DeactivateScan_G := not MDEGeneralMgt_GC.ShowErrorText(Message_P);
@@ -245,44 +298,14 @@ page 5407720 "BET FN MDE SKU Information"
         CurrPage.BETFNScanField.Caption(ScanBarcodeLbl);
     end;
 
-    #region Scan
-
-    local procedure ScanLocation(Value_P: Text; var HasError_P: Boolean)
-    var
-        Location_LT: Record Location;
-    begin
-        if not Location_LT.Get(CopyStr(Value_P, 1, MaxStrLen(Location_LT."Code"))) then begin
-            ErrorOption_G := ErrorOption_G::Lagerort;
-            HasError_P := true;
-        end else begin
-            LocationCode_G := CopyStr(Value_P, 1, MaxStrLen(LocationCode_G));
-            ClearItemFields();
-            UpdatePutBox();
-        end;
-    end;
-
-    local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
-    begin
-        if not HasError_P then
-            if not MDEGeneralMgt_GC.GetItemVariantFromItemReferenceBarcode(CopyStr(Value_P, 1, 20), ItemVariant_GT) then begin
-                HasError_P := true;
-                Clear(Item_GT);
-                Clear(ScannedValue_G);
-            end else begin
-                Item_GT.Get(ItemVariant_GT."Item No.");
-                Item_GT.SetFilter("Location Filter", LocationCode_G);
-                Item_GT.SetFilter("Variant Filter", ItemVariant_GT.Code);
-                Item_GT.CalcFields(Inventory);
-                ScannedValue_G := CopyStr(Value_P, 1, MaxStrLen(ScannedValue_G));
-            end;
-    end;
-
     local procedure ClearItemFields()
     begin
         Clear(Item_GT);
+        HasInformationItem_G := false;
         Clear(ItemVariant_GT);
+        Clear(TempInformationResult);
+        Clear(ScannedValue_G);
+        BETFNMDEScannedValue := BETFNMDEScannedValue::Error;
     end;
-
-    #endregion
 }
 

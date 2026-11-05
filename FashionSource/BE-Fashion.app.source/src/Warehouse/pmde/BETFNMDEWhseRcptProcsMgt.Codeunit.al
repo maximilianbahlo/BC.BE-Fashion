@@ -87,9 +87,11 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
     var
         WarehouseEmployee: Record "Warehouse Employee";
         WhseReceiptHeaderLookup: Record "Warehouse Receipt Header";
+        TempScanResult: Record "BET FN MDE Process" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         IsHandled: Boolean;
+        KnownIdentity: Boolean;
         Result: Boolean;
     begin
         IsHandled := false;
@@ -97,12 +99,24 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
         if IsHandled then
             exit(Result);
 
-        if StrLen(Value) > 20 then begin
-            ErrorText := ScanValueIsNotValidErr;
-            exit(false);
+        Clear(ErrorText);
+        if (TempBETFNMDEProcess."Location Code" <> '') and (TempBETFNMDEProcess."Whse. Receipt No." <> '') then begin
+            Result := BETFNMDEGeneralMgt.ResolveReceiptItemScan(Value, TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText);
+            if not Result then
+                if KnownIdentity or (StrLen(Value) > 20) then
+                    exit(false);
         end;
 
-        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
+        if TempScanResult."Item No." <> '' then
+            BETFNMDEScannedValue := BETFNMDEScannedValue::EAN
+        else begin
+            if StrLen(Value) > 20 then begin
+                ErrorText := ScanValueIsNotValidErr;
+                exit(false);
+            end;
+            BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
+        end;
+        Clear(ErrorText);
 
         if (TempBETFNMDEProcess."Location Code" = '') and (BETFNMDEScannedValue <> BETFNMDEScannedValue::Location) then
             if BETFNMDEGeneralMgt.LookupWarehouseEmployee(WarehouseEmployee, Value) then
@@ -135,7 +149,7 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
                     Result := true;
                 end;
             BETFNMDEScannedValue::EAN:
-                Result := ScanEANForReceipt(TempBETFNMDEProcess, Value, ErrorText);
+                Result := ScanEANForReceipt(TempBETFNMDEProcess, TempScanResult, Value, ErrorText);
         end;
 
         OnAfterHandleScanFieldValidateReceipt(TempBETFNMDEProcess, WarehouseReceiptHeader, ScanCheckHeader, Value, ErrorText, Result);
@@ -230,10 +244,11 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
     /// Posts the scanned barcode for the current warehouse receipt.
     /// </summary>
     /// <param name="TempBETFNMDEProcess">Temporary MDE process state used for posting.</param>
+    /// <param name="TempScanResult">Resolved item, variant and tracking identity.</param>
     /// <param name="Value">Scanned barcode value.</param>
     /// <param name="ErrorText">Error message returned when posting fails.</param>
     /// <returns>True if the barcode was posted successfully; otherwise false.</returns>
-    local procedure ScanEANForReceipt(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    local procedure ScanEANForReceipt(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; TempScanResult: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
         IsHandled: Boolean;
@@ -252,7 +267,11 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
             ErrorText := ChooseWhseReceiptErr;
             exit(false);
         end;
-        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
+        TempBETFNMDEProcess."Scan Input" := '';
+        if TempScanResult."Item No." <> '' then
+            BETFNMDEPostDocuments.SetReceiptScanResult(TempScanResult)
+        else
+            TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
             exit(false);

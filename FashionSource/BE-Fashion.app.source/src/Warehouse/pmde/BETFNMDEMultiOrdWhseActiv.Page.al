@@ -89,7 +89,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Caption = 'Colour Container No.';
                 Editable = false;
             }
-            field(NextScan; TempBETFNMDEProcess."Bin Code" + ' |  ' + TempBETFNMDEProcess.Barcode + ' |  ' + TempBETFNMDEProcess."Container No.")
+            field(NextScan; TempBETFNMDEProcess."Bin Code" + ' |  ' + GetScannedItemText() + ' |  ' + TempBETFNMDEProcess."Container No.")
             {
                 Caption = 'Next Scan (Bin | EAN | Container |Quantity)';
                 Editable = false;
@@ -374,6 +374,21 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             DeactivateScan_G := not BETFNMDEGeneralMgt.ShowErrorText(Message_P);
         end;
         CurrPage.BETFNScanField.Focus();
+    end;
+
+    local procedure GetScannedItemText(): Text
+    begin
+        if TempBETFNMDEProcess."Item No." = '' then
+            exit('');
+        if (TempBETFNMDEProcess."Serial No." <> '') and (TempBETFNMDEProcess."Lot No." <> '') then
+            exit(TempBETFNMDEProcess."Serial No." + ' | ' + TempBETFNMDEProcess."Lot No.");
+        if TempBETFNMDEProcess."Serial No." <> '' then
+            exit(TempBETFNMDEProcess."Serial No.");
+        if TempBETFNMDEProcess."Lot No." <> '' then
+            exit(TempBETFNMDEProcess."Lot No.");
+        if TempBETFNMDEProcess.Barcode <> '' then
+            exit(TempBETFNMDEProcess.Barcode);
+        exit(TempBETFNMDEProcess."Item No." + ' | ' + TempBETFNMDEProcess."Variant Code");
     end;
 
     local procedure UpdatePutBox()

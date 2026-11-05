@@ -13,32 +13,76 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         tabledata "Location" = r,
         tabledata "User Setup" = r;
 
+    var
+        HideDialog: Boolean;
+
+    procedure SetHideDialog(NewHideDialog: Boolean)
+    begin
+        HideDialog := NewHideDialog;
+    end;
+
+    procedure ConfirmPosting(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"): Boolean
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
+        PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
+        MDECorrectionContextLbl: Label 'MDE correction for location %1', Comment = '%1 = Location code';
+        DocumentContext: Text;
+        IsHandled: Boolean;
+    begin
+        if HideDialog then
+            exit(true);
+
+        DocumentContext := LogisticCorrectionHeader."No.";
+        if DocumentContext = '' then
+            DocumentContext := StrSubstNo(MDECorrectionContextLbl, LogisticCorrectionHeader."Location Code");
+
+        // confirm posting of the logistic correction document
+        OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
+        if not IsHandled then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, DocumentContext), false) then
+                exit(false);
+
+        // confirm different posting date to work date
+        IsHandled := false;
+        OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
+        if not IsHandled then
+            if LogisticCorrectionHeader."Posting Date" <> WorkDate() then
+                if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
+                    exit(false);
+
+        exit(true);
+    end;
+
     procedure PostCorrectionDoc(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
     var
         LogisticCorrectionLine: Record "BET FN Logistic Correction Ln";
         PostedLogCorrectionHeader_LT: Record "BET FN Posted Logistic Cor Hdr";
         ItemJournalLine: Record "Item Journal Line";
         UserSetup: Record "User Setup";
+        TempTrackingSpecification: Record "Tracking Specification" temporary;
         DialogMgt: Codeunit "BET FN Dialog Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
         PageManagement: Codeunit "Page Management";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         PostingNo_L: Code[20];
         PostingNoSeries_L: Code[20];
+        OriginalQuantity: Decimal;
+        OriginalQuantityBase: Decimal;
         ErrorInfo: ErrorInfo;
         MissingSetupLbl: Label 'Missing Setup';
         GoToFieldLbl: Label 'Go to Setup';
         NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.', Comment = '%1';
-        PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
-        PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
         PostLbl: Label 'Post:';
+        HidePostingDialogs: Boolean;
         IsHandled: Boolean;
     begin
-        LogisticCorrectionHeader.TestField(Status, LogisticCorrectionHeader.Status::Released);
+        HidePostingDialogs := HideDialog or not GuiAllowed();
 
-        OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
-        if not IsHandled then
-            if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader."No."), false) then
+        LogisticCorrectionHeader.TestField(Status, LogisticCorrectionHeader.Status::Released);
+        CheckBeforeRelease(LogisticCorrectionHeader);
+
+        if not HidePostingDialogs then
+            if not ConfirmPosting(LogisticCorrectionHeader) then
                 Error('');
 
         Clear(DialogMgt);
@@ -59,17 +103,11 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             Error(ErrorInfo);
         end;
 
-        IsHandled := false;
-        OnBeforeConfirm(LogisticCorrectionHeader, IsHandled);
-        if not IsHandled then
-            if LogisticCorrectionHeader."Posting Date" <> WorkDate() then
-                if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
-                    Error('');
-
         LogisticCorrectionLine.Reset();
         LogisticCorrectionLine.SetRange("Document No.", LogisticCorrectionHeader."No.");
 
-        DialogMgt.OpenDialog(LogisticCorrectionLine.Count(), PostLbl);
+        if not HidePostingDialogs then
+            DialogMgt.OpenDialog(LogisticCorrectionLine.Count(), PostLbl);
 
         if LogisticCorrectionLine.FindSet(true) then begin
             GetPostingNo(LogisticCorrectionHeader, PostingNo_L, PostingNoSeries_L);
@@ -81,6 +119,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                     LogisticCorrectionLine."Entry Type"::"Negative Adjmt.":
                         begin
                             OnBeforeCreateItemJnlLine(LogisticCorrectionLine);
+                            LogisticCorrectionLine.CheckItemTracking(true);
                             CreateItemJnlLine(
                                 LogisticCorrectionHeader,
                                 LogisticCorrectionLine,
@@ -95,16 +134,25 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                 end;
 
                 Clear(ItemJnlPostLine);
-                ItemJnlPostLine.Run(ItemJournalLine);
+                PrepareItemTracking(LogisticCorrectionLine, ItemJournalLine);
+                OriginalQuantity := ItemJournalLine.Quantity;
+                OriginalQuantityBase := ItemJournalLine."Quantity (Base)";
+                if not ItemJnlPostLine.RunWithCheck(ItemJournalLine) then
+                    ItemJnlPostLine.CheckItemTracking(ItemJournalLine);
+                ItemJnlPostLine.CollectTrackingSpecification(TempTrackingSpecification);
+                ItemJournalLine.Quantity := OriginalQuantity;
+                ItemJournalLine."Quantity (Base)" := OriginalQuantityBase;
 
-                PostWarehouseJournalLine(ItemJournalLine);
+                PostWarehouseJournalLine(ItemJournalLine, TempTrackingSpecification);
 
                 CreatePostedLines(PostedLogCorrectionHeader_LT, LogisticCorrectionLine);
 
-                DialogMgt.UpdateDialog(0);
+                if not HidePostingDialogs then
+                    DialogMgt.UpdateDialog(0);
             until LogisticCorrectionLine.Next() = 0;
             DeleteUnpostedDocument(LogisticCorrectionHeader);
-            DialogMgt.CloseDialog();
+            if not HidePostingDialogs then
+                DialogMgt.CloseDialog();
         end;
     end;
 
@@ -136,8 +184,9 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
         InvPostingGroupCode: Code[20];
     begin
+        Clear(ItemJournalLine);
         ItemJournalLine.Init();
-        ItemJournalLine."Line No." := ItemJournalLine."Line No." + 1;
+        AssignItemJournalSource(ItemJournalLine);
         case BETFNLogisticCorrectionLine."Entry Type" of
             BETFNLogisticCorrectionLine."Entry Type"::"Positive Adjmt.":
                 ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
@@ -179,6 +228,96 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
                 ItemJournalLine."Inventory Posting Group" := InvPostingGroupCode;
         end;
         #endregion [shadow-stock]
+    end;
+
+    local procedure AssignItemJournalSource(var ItemJournalLine: Record "Item Journal Line")
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+        ExistingJournalLine: Record "Item Journal Line";
+        ReservationEntry: Record "Reservation Entry";
+        SourceLineNo: BigInteger;
+        SourceExists: Boolean;
+        SourceSequenceTok: Label 'BETFNLogCorItemJnlSource', Locked = true;
+        SourceExhaustedErr: Label 'The journal tracking source for correction posting is exhausted. Contact the administrator before posting another correction.';
+    begin
+        if not NumberSequence.Exists(SourceSequenceTok, true) then begin
+            FashionSetup.ReadIsolation(IsolationLevel::UpdLock);
+            FashionSetup.Get();
+            if not NumberSequence.Exists(SourceSequenceTok, true) then
+                NumberSequence.Insert(SourceSequenceTok, 1, 1, true);
+        end;
+        ReservationEntry.SetRange("Source Type", Database::"Item Journal Line");
+        ReservationEntry.SetRange("Source ID", ItemJournalLine."Journal Template Name");
+        ReservationEntry.SetRange("Source Batch Name", ItemJournalLine."Journal Batch Name");
+        repeat
+            SourceLineNo := NumberSequence.Next(SourceSequenceTok, true);
+            if (SourceLineNo < 1) or (SourceLineNo > 2147483647) then
+                Error(SourceExhaustedErr);
+            ItemJournalLine."Line No." := SourceLineNo;
+            ReservationEntry.SetRange("Source Ref. No.", ItemJournalLine."Line No.");
+            SourceExists := not ReservationEntry.IsEmpty();
+            if not SourceExists then
+                SourceExists := ExistingJournalLine.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name", ItemJournalLine."Line No.");
+        until not SourceExists;
+    end;
+
+    local procedure PrepareItemTracking(CorrectionLine: Record "BET FN Logistic Correction Ln"; var ItemJournalLine: Record "Item Journal Line")
+    var
+        IdentificationCard: Record "BET FN Identification Card";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ReservationEntry: Record "Reservation Entry";
+        ItemJournalReserve: Codeunit "Item Jnl. Line-Reserve";
+        IdentityNo: Code[50];
+        ExpectedBaseQuantity: Decimal;
+        TrackingSourceErr: Label 'Correction %1, line %2 for item %3 could not register the exact tracking source. Check the identification card and tracking quantities before retrying.', Comment = '%1 = document no., %2 = line no., %3 = item no.';
+    begin
+        if (CorrectionLine."Serial No." = '') and (CorrectionLine."Lot No." = '') then
+            exit;
+        IdentityNo := CorrectionLine."Serial No.";
+        if IdentityNo = '' then
+            IdentityNo := CorrectionLine."Lot No.";
+        IdentificationCard.ReadIsolation(IsolationLevel::UpdLock);
+        if not IdentificationCard.Get(CopyStr(IdentityNo, 1, MaxStrLen(IdentificationCard."No."))) then
+            Error(TrackingSourceErr, CorrectionLine."Document No.", CorrectionLine."Line No.", CorrectionLine."Item No.");
+        if (IdentificationCard."Item No." <> CorrectionLine."Item No.") or (IdentificationCard."Variant Code" <> CorrectionLine."Variant Code") then
+            Error(TrackingSourceErr, CorrectionLine."Document No.", CorrectionLine."Line No.", CorrectionLine."Item No.");
+        if CorrectionLine."Serial No." <> '' then
+            if IdentificationCard."Main Ident No." <> CorrectionLine."Lot No." then
+                Error(TrackingSourceErr, CorrectionLine."Document No.", CorrectionLine."Line No.", CorrectionLine."Item No.");
+        ItemJournalLine."Serial No." := CorrectionLine."Serial No.";
+        ItemJournalLine."Lot No." := CorrectionLine."Lot No.";
+        ItemLedgerEntry.SetRange("Item No.", CorrectionLine."Item No.");
+        ItemLedgerEntry.SetRange("Variant Code", CorrectionLine."Variant Code");
+        ItemLedgerEntry.SetRange("Serial No.", CorrectionLine."Serial No.");
+        ItemLedgerEntry.SetRange("Lot No.", CorrectionLine."Lot No.");
+        if ItemLedgerEntry.FindLast() then begin
+            ItemJournalLine."Expiration Date" := ItemLedgerEntry."Expiration Date";
+            ItemJournalLine."Warranty Date" := ItemLedgerEntry."Warranty Date";
+        end;
+        ItemJournalReserve.CreateItemTracking(ItemJournalLine);
+        ItemJournalLine.SetReservEntrySourceFilters(ReservationEntry, true);
+        ExpectedBaseQuantity := ItemJournalLine."Quantity (Base)";
+        if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::"Negative Adjmt." then
+            ExpectedBaseQuantity := -ExpectedBaseQuantity;
+        if not ReservationEntry.FindSet() then
+            Error(TrackingSourceErr, CorrectionLine."Document No.", CorrectionLine."Line No.", CorrectionLine."Item No.");
+        repeat
+            if (ReservationEntry."Item No." <> CorrectionLine."Item No.") or
+               (ReservationEntry."Variant Code" <> CorrectionLine."Variant Code") or
+               (ReservationEntry."Location Code" <> CorrectionLine."Location Code") or
+               (ReservationEntry."Serial No." <> CorrectionLine."Serial No.") or
+               (ReservationEntry."Lot No." <> CorrectionLine."Lot No.")
+            then
+                Error(TrackingSourceErr, CorrectionLine."Document No.", CorrectionLine."Line No.", CorrectionLine."Item No.");
+        until ReservationEntry.Next() = 0;
+        ReservationEntry.CalcSums("Quantity (Base)", "Qty. to Handle (Base)", "Qty. to Invoice (Base)");
+        if (ReservationEntry."Quantity (Base)" <> ExpectedBaseQuantity) or
+           (ReservationEntry."Qty. to Handle (Base)" <> ExpectedBaseQuantity) or
+           (ReservationEntry."Qty. to Invoice (Base)" <> ExpectedBaseQuantity)
+        then
+            Error(TrackingSourceErr, CorrectionLine."Document No.", CorrectionLine."Line No.", CorrectionLine."Item No.");
+        ItemJournalLine.ClearTracking();
+        ItemJournalLine.ClearDates();
     end;
 
     local procedure CallAdjustment(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
@@ -249,12 +388,11 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             LogisticCorrectionLine_LT.DeleteAll();
     end;
 
-    local procedure PostWarehouseJournalLine(ItemJournalLine: Record "Item Journal Line")
+    local procedure PostWarehouseJournalLine(ItemJournalLine: Record "Item Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary)
     var
         Location: Record Location;
         TempWhseJnlLine: Record "Warehouse Journal Line" temporary;
         WhseJnlLine: Record "Warehouse Journal Line";
-        TempTrackingSpecification: Record "Tracking Specification" temporary;
         WMSMgmt: Codeunit "WMS Management";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
@@ -280,6 +418,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         if TempWhseJnlLine.FindSet() then
             repeat
                 WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine, 1, 0, ToTransfer);
+                IsHandled := false;
                 if Location."Directed Put-away and Pick" then begin
                     BETFNWhseGoodDataMgt.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, TempWhseJnlLine, IsHandled);
                     if not IsHandled then
@@ -300,9 +439,11 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
     local procedure CheckBeforeRelease(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
     var
+        Item: Record Item;
         LogisticCorrectionLine: Record "BET FN Logistic Correction Ln";
         Location: Record Location;
         NothingToReleaseErr: Label 'There is nothing to release.';
+        TrackingContextErr: Label 'Correction %1, line %2 has tracking assigned to a different location or correction direction. Recreate the assignment before posting.', Comment = '%1 = correction, %2 = line';
     begin
         LogisticCorrectionHeader.TestField("Posting Date");
         LogisticCorrectionHeader.TestField("Gen. Bus. Posting Group");
@@ -317,9 +458,17 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
         if LogisticCorrectionLine.FindSet() then
             repeat
+                LogisticCorrectionLine.CheckItemTracking(true);
+                if (LogisticCorrectionLine."Serial No." <> '') or (LogisticCorrectionLine."Lot No." <> '') then
+                    if (LogisticCorrectionLine."Location Code" <> LogisticCorrectionHeader."Location Code") or
+                       (LogisticCorrectionLine."Entry Type" <> LogisticCorrectionHeader."Entry Type")
+                    then
+                        Error(TrackingContextErr, LogisticCorrectionHeader."No.", LogisticCorrectionLine."Line No.");
                 LogisticCorrectionLine.TestField("Item No.");
                 LogisticCorrectionLine.TestField("Location Code");
-                LogisticCorrectionLine.TestField("Variant Code");
+                Item.Get(LogisticCorrectionLine."Item No.");
+                if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                    LogisticCorrectionLine.TestField("Variant Code");
                 LogisticCorrectionLine.TestField("Unit of Measure Code");
                 LogisticCorrectionLine.TestField("Quantity");
                 LogisticCorrectionLine.TestField("Gen. Bus. Posting Group");

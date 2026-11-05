@@ -26,6 +26,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         tabledata "Posted Whse. Receipt Header" = r,
         tabledata "Purchase Header" = rm,
         tabledata "Purchase Line" = rmi,
+        tabledata "Reservation Entry" = rm,
         tabledata "Transfer Header" = rm,
         tabledata "Transfer Line" = rmi,
         tabledata "Transfer Receipt Header" = r,
@@ -289,10 +290,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
-        Item: Record Item;
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         LineNo: Integer;
-        IdentNosReceiptNotImplementedErr: Label 'Identification numbers for warehouse receipt are not implemented.';
     begin
         GetScanCheckSourceTable(BETFNScanCheckSourceTable, Database::"Warehouse Receipt Header");
 
@@ -325,28 +324,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if BETFNScanCheckSourceTable."Scan Check Sum Item Variant" then
                     CreateItemVariantLine(BETFNScanCheckLineVariant, BETFNScanCheckHeader, WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Variant Code", WarehouseReceiptLine."Qty. Outstanding", LineNo);
 
-                //check ident nr. 
-                Item.Get(WarehouseReceiptLine."Item No.");
-                if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then
-                    Error(IdentNosReceiptNotImplementedErr)
-                /*
-                if ItemLedgerEntry_LTT.FindSet() then begin
-                  repeat
-                    if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                  ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT."Qty. Outstanding",WarehouseReceiptLine_LT."Line No.",LineNo_L) then begin
-                      AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
-                      ScanCheckLine_LT.Modify();
-                    end;
-                  until ItemLedgerEntry_LTT.Next() = 0;
+                if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Variant Code", '',
+                                 '', WarehouseReceiptLine."Qty. Outstanding", WarehouseReceiptLine."Line No.", LineNo) then begin
+                    AddFieldsFromWhseReceiptLine(BETFNScanCheckLine, WarehouseReceiptLine);
+                    AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
+                    BETFNScanCheckLine.Modify();
                 end;
-                */
-                else
-                    if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Variant Code", '',
-                                  '', WarehouseReceiptLine."Qty. Outstanding", WarehouseReceiptLine."Line No.", LineNo) then begin
-                        AddFieldsFromWhseReceiptLine(BETFNScanCheckLine, WarehouseReceiptLine);
-                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
-                        BETFNScanCheckLine.Modify();
-                    end;
             until WarehouseReceiptLine.Next() = 0;
         exit(BETFNScanCheckHeader."Document No.");
 
@@ -855,13 +838,118 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     #region scanning and complete confirmation
 
     /// <summary>
-    /// Control if scanned input is valid. 
+    /// Records or cancels a resolved warehouse receipt scan.
     /// </summary>
-    /// <param name="Barcode"></param>
-    /// <param name="Cancel"></param>
-    /// <param name="Qty"></param>
-    /// <param name="BETFNScanCheckHeader"></param>
-    /// <returns>LineNo of BETFNScanCheckLine</returns>
+    /// <param name="ScanCheckHeader">Scan document for the warehouse receipt.</param>
+    /// <param name="ScanResult">Resolved item, variant and tracking identity.</param>
+    /// <param name="Quantity">Quantity to record or cancel.</param>
+    /// <param name="Cancel">Specifies whether to cancel the recorded quantity.</param>
+    /// <returns>The affected scan line number.</returns>
+    procedure ControlReceiptScan(var ScanCheckHeader: Record "BET FN Scan Check Header"; ScanResult: Record "BET FN MDE Process" temporary; Quantity: Decimal; Cancel: Boolean): Integer
+    var
+        ScanCheckLine: Record "BET FN Scan Check Line";
+        SKULine: Record "BET FN Scan Check Line";
+        SourceSetup: Record "BET FN Scan Check Source Table";
+        NewQuantity: Decimal;
+        InvalidContextErr: Label 'Receipt %1 cannot be counted in scan document %2. Select an unfinished scan document for this receipt.', Comment = '%1 = receipt, %2 = scan document';
+        MissingItemErr: Label 'Receipt %1 has no countable line for item %2, variant %3. Check the selected receipt and its outstanding lines.', Comment = '%1 = receipt, %2 = item, %3 = variant';
+        InvalidQuantityErr: Label 'Receipt %1 has invalid count quantity %2 for item %3, serial %4. Use a positive quantity and exactly one unit per serial scan.', Comment = '%1 = receipt, %2 = quantity, %3 = item, %4 = serial';
+        OvershipErr: Label 'Receipt %1 allows only %2 units of item %3, variant %4; the new count would be %5. Check the scan or the receipt allowance.', Comment = '%1 = receipt, %2 = expected, %3 = item, %4 = variant, %5 = recorded';
+        SerialErr: Label 'Receipt %1 already contains serial %2 for item %3. Cancel its existing count before recounting it.', Comment = '%1 = receipt, %2 = serial, %3 = item';
+        CancelErr: Label 'Receipt %1 has no sufficient count for item %2, serial %3, lot %4 to cancel %5 units. Check the identity and counted quantity.', Comment = '%1 = receipt, %2 = item, %3 = serial, %4 = lot, %5 = quantity';
+    begin
+        ScanCheckHeader.ReadIsolation(IsolationLevel::UpdLock);
+        ScanCheckHeader.Get(ScanCheckHeader."Document No.");
+        if (ScanCheckHeader."Source Type" <> Database::"Warehouse Receipt Header") or
+           (ScanCheckHeader."Source No." <> ScanResult."Whse. Receipt No.") or ScanCheckHeader."Scan Finished" then
+            Error(InvalidContextErr, ScanResult."Whse. Receipt No.", ScanCheckHeader."Document No.");
+        SourceSetup.Get(ScanCheckHeader."Source Type");
+        if Quantity <= 0 then
+            Error(InvalidQuantityErr, ScanCheckHeader."Source No.", Quantity, ScanResult."Item No.", ScanResult."Serial No.");
+        if ScanResult."Serial No." <> '' then
+            if Quantity <> 1 then
+                Error(InvalidQuantityErr, ScanCheckHeader."Source No.", Quantity, ScanResult."Item No.", ScanResult."Serial No.");
+        SKULine.ReadIsolation(IsolationLevel::UpdLock);
+        SKULine.SetRange("Document No.", ScanCheckHeader."Document No.");
+        SKULine.SetRange("Scan Line Type", SKULine."Scan Line Type"::SKU);
+        SKULine.SetRange("Item No.", ScanResult."Item No.");
+        SKULine.SetRange("Variant Code", ScanResult."Variant Code");
+        SKULine.SetRange("Serial No.", '');
+        SKULine.SetRange("Lot No.", '');
+        SKULine.SetRange("Line processed", false);
+        if not SKULine.FindFirst() then begin
+            if Cancel or not ScanCheckHeader."Add new Lines allowed" then
+                Error(MissingItemErr, ScanCheckHeader."Source No.", ScanResult."Item No.", ScanResult."Variant Code");
+            AddNewLineFromControlScan(SKULine, ScanCheckHeader, "BET FN Barcode Scan Source"::"Item Reference", ScanResult."Item No.", ScanResult."Variant Code", '', 0);
+        end;
+        if not Cancel then
+            if not SourceSetup."Allow Overship" then
+                if SKULine."Qty. Recorded" + Quantity > SKULine."Qty. Expected" then
+                    Error(OvershipErr, ScanCheckHeader."Source No.", SKULine."Qty. Expected", ScanResult."Item No.", ScanResult."Variant Code", SKULine."Qty. Recorded" + Quantity);
+        if (ScanResult."Serial No." = '') and (ScanResult."Lot No." = '') then
+            ScanCheckLine := SKULine
+        else begin
+            ScanCheckLine.ReadIsolation(IsolationLevel::UpdLock);
+            ScanCheckLine.SetRange("Document No.", SKULine."Document No.");
+            ScanCheckLine.SetRange("Scan Line Type", ScanCheckLine."Scan Line Type"::Ident);
+            ScanCheckLine.SetRange("SKU Line No.", SKULine."Line No.");
+            ScanCheckLine.SetRange("Serial No.", ScanResult."Serial No.");
+            ScanCheckLine.SetRange("Lot No.", ScanResult."Lot No.");
+            if not ScanCheckLine.FindFirst() then begin
+                if Cancel then
+                    Error(CancelErr, ScanCheckHeader."Source No.", ScanResult."Item No.", ScanResult."Serial No.", ScanResult."Lot No.", Quantity);
+                ScanCheckLine.Init();
+                ScanCheckLine."Document No." := SKULine."Document No.";
+                ScanCheckLine."Line No." := NextReceiptScanLineNo(ScanCheckHeader."Document No.");
+                AddSourceFields(ScanCheckLine, SKULine."Source Type", SKULine."Source Subtype", SKULine."Source ID", SKULine."Source Batch Name", SKULine."Source Prod. Order Line", SKULine."Source Ref. No.");
+                ScanCheckLine.Validate("Item No.", ScanResult."Item No.");
+                ScanCheckLine.Validate("Variant Code", ScanResult."Variant Code");
+                ScanCheckLine.Validate("Scan Line Type", ScanCheckLine."Scan Line Type"::Ident);
+                ScanCheckLine."Serial No." := CopyStr(ScanResult."Serial No.", 1, MaxStrLen(ScanCheckLine."Serial No."));
+                ScanCheckLine."Lot No." := CopyStr(ScanResult."Lot No.", 1, MaxStrLen(ScanCheckLine."Lot No."));
+                ScanCheckLine."Location Code" := SKULine."Location Code";
+                ScanCheckLine."SKU Line No." := SKULine."Line No.";
+                ScanCheckLine.Insert(true);
+            end;
+        end;
+        if ScanCheckLine."Line processed" then
+            Error(InvalidContextErr, ScanResult."Whse. Receipt No.", ScanCheckHeader."Document No.");
+        if Cancel then
+            NewQuantity := ScanCheckLine."Qty. Recorded" - Quantity
+        else
+            NewQuantity := ScanCheckLine."Qty. Recorded" + Quantity;
+        if NewQuantity < 0 then
+            Error(CancelErr, ScanCheckHeader."Source No.", ScanResult."Item No.", ScanResult."Serial No.", ScanResult."Lot No.", Quantity);
+        if ScanResult."Serial No." <> '' then
+            if NewQuantity > 1 then
+                Error(SerialErr, ScanCheckHeader."Source No.", ScanResult."Serial No.", ScanResult."Item No.");
+        if ScanResult.GTIN <> '' then
+            ScanCheckLine."GTIN Code" := ScanResult.GTIN;
+        ScanCheckLine.Validate("Qty. Recorded", NewQuantity);
+        ScanCheckLine.Modify(true);
+        ChecksOnScanning(ScanCheckHeader, ScanCheckLine, ScanResult."Item No.", ScanResult."Variant Code");
+        exit(ScanCheckLine."Line No.");
+    end;
+
+    local procedure NextReceiptScanLineNo(DocumentNo: Code[20]): Integer
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        ScanCheckLine: Record "BET FN Scan Check Line";
+        LineNo: Integer;
+        SequenceNameTok: Label 'BET FN Receipt Scan Line', Locked = true;
+    begin
+        if not NumberSequence.Exists(SequenceNameTok, true) then begin
+            WarehouseSetup.ReadIsolation(IsolationLevel::UpdLock);
+            WarehouseSetup.Get();
+            if not NumberSequence.Exists(SequenceNameTok, true) then
+                NumberSequence.Insert(SequenceNameTok, 1, 1, true);
+        end;
+        repeat
+            LineNo := NumberSequence.Next(SequenceNameTok, true);
+        until not ScanCheckLine.Get(DocumentNo, LineNo);
+        exit(LineNo);
+    end;
+
     procedure ControlScan(Barcode: Code[20]; Cancel: Boolean; Qty: Decimal; BETFNScanCheckHeader: Record "BET FN Scan Check Header"): Integer
     var
         ItemReference: Record "Item Reference";
@@ -1141,7 +1229,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if ScanCheckSourceTable."Scan Check Sum Item" then
                 CreateItemLine(ScanCheckLineItem, BETFNScanCheckHeader, ItemNo, 0, LineNo);
             if ScanCheckSourceTable."Scan Check Sum Item Colour" then begin
-                ItemVariant_LT.Get(ItemNo, ItemVariant);
+                if (BETFNScanCheckHeader."Source Type" <> Database::"Warehouse Receipt Header") or (ItemVariant <> '') then
+                    ItemVariant_LT.Get(ItemNo, ItemVariant);
                 CreateItemColourLine(ScanCheckLineColour, BETFNScanCheckHeader, ItemNo, ItemVariant_LT."BET FN Colour", 0, LineNo);
             end;
             if ScanCheckSourceTable."Scan Check Sum Item Variant" then
@@ -1895,6 +1984,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 end else
                     Error('');
 
+            ApplyReceiptTracking(BETFNScanCheckHeader, BETFNScanCheckLine);
+
+            BETFNScanCheckLine2.ReadIsolation(IsolationLevel::UpdLock);
             BETFNScanCheckLine2.Get(BETFNScanCheckLine."Document No.", BETFNScanCheckLine."Line No.");
             BETFNScanCheckLine2."Line processed" := true;
             BETFNScanCheckLine2.Modify();
@@ -1911,6 +2003,137 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         DialogMgt.CloseDialog();
+    end;
+
+    local procedure ApplyReceiptTracking(ScanCheckHeader: Record "BET FN Scan Check Header"; SKULine: Record "BET FN Scan Check Line")
+    var
+        IdentLine: Record "BET FN Scan Check Line";
+        IdentLineToModify: Record "BET FN Scan Check Line";
+        Item: Record Item;
+        ItemTrackingCode: Record "Item Tracking Code";
+        ReservationEntry: Record "Reservation Entry";
+        ReservationEntryToModify: Record "Reservation Entry";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        TempIdentLine: Record "BET FN Scan Check Line" temporary;
+        TempIdentLineToModify: Record "BET FN Scan Check Line" temporary;
+        QuantityOnLine: Decimal;
+        QuantityToAssign: Decimal;
+        QuantityToHandleBase: Decimal;
+        QuantityRemainingBase: Decimal;
+        TrackingQuantityErr: Label 'Receipt %1 has %2 counted units but %3 tracked units for item %4, variant %5. Complete or correct its identity counts before posting.', Comment = '%1 = receipt, %2 = counted, %3 = tracked, %4 = item, %5 = variant';
+        SourceQuantityErr: Label 'Receipt %1 cannot assign all tracking for item %2, variant %3 to its receiving source lines. Check their quantities and units of measure.', Comment = '%1 = receipt, %2 = item, %3 = variant';
+        SourceTrackingErr: Label 'Receipt %1, item %2 uses source type %3, document %4. Tracking cannot yet be passed to this source-specific posting process. Keep the receipt unposted until that tracking integration is completed.', Comment = '%1 = receipt, %2 = item, %3 = source type, %4 = source document';
+        SerialQuantityErr: Label 'Receipt %1, line %2 cannot receive serial %3 with base quantity %4. Receive exactly one base unit per serial number.', Comment = '%1 = receipt, %2 = line, %3 = serial, %4 = base quantity';
+    begin
+        Item.Get(SKULine."Item No.");
+        if Item."Item Tracking Code" = '' then
+            exit;
+        ItemTrackingCode.Get(Item."Item Tracking Code");
+        if not (ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."Lot Specific Tracking" or
+                ItemTrackingCode."SN Warehouse Tracking" or ItemTrackingCode."Lot Warehouse Tracking") then
+            exit;
+        IdentLine.SetRange("Document No.", SKULine."Document No.");
+        IdentLine.SetRange("SKU Line No.", SKULine."Line No.");
+        IdentLine.SetRange("Scan Line Type", IdentLine."Scan Line Type"::Ident);
+        IdentLine.SetRange("Line processed", false);
+        IdentLine.SetFilter("Qty. Recorded", '>0');
+        IdentLine.CalcSums("Qty. Recorded");
+        if IdentLine."Qty. Recorded" <> SKULine."Qty. Recorded" then
+            Error(TrackingQuantityErr, ScanCheckHeader."Source No.", SKULine."Qty. Recorded", IdentLine."Qty. Recorded", SKULine."Item No.", SKULine."Variant Code");
+        if IdentLine.FindSet() then
+            repeat
+                TempIdentLine := IdentLine;
+                TempIdentLine.Insert();
+            until IdentLine.Next() = 0;
+        TempIdentLineToModify.Copy(TempIdentLine, true);
+        WarehouseReceiptLine.SetRange("No.", ScanCheckHeader."Source No.");
+        WarehouseReceiptLine.SetRange("Item No.", SKULine."Item No.");
+        WarehouseReceiptLine.SetRange("Variant Code", SKULine."Variant Code");
+        WarehouseReceiptLine.SetFilter("Qty. to Receive", '>0');
+        if WarehouseReceiptLine.FindSet() then
+            repeat
+                // TODO: Extend the separately scoped advice/floating-stock receipt process to consume these counted identities in its transfer journals and posted receipt tracking; standard source reservations alone cannot cover that posting path.
+                if not (WarehouseReceiptLine."Source Type" in [Database::"Purchase Line", Database::"Sales Line", Database::"Transfer Line"]) then
+                    Error(SourceTrackingErr, WarehouseReceiptLine."No.", WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Source Type", WarehouseReceiptLine."Source No.");
+                QuantityOnLine := WarehouseReceiptLine."Qty. to Receive";
+                ReservationEntry.Reset();
+                ReservationEntry.ReadIsolation(IsolationLevel::UpdLock);
+                ReservationEntry.SetRange("Source Type", WarehouseReceiptLine."Source Type");
+                ReservationEntry.SetRange("Source Subtype", WarehouseReceiptLine."Source Subtype");
+                ReservationEntry.SetRange("Source ID", WarehouseReceiptLine."Source No.");
+                ReservationEntry.SetRange("Source Batch Name", '');
+                ReservationEntry.SetRange("Source Prod. Order Line", 0);
+                ReservationEntry.SetRange("Source Ref. No.", WarehouseReceiptLine."Source Line No.");
+                ReservationEntry.SetRange(Positive, true);
+                if ReservationEntry.FindSet() then
+                    repeat
+                        ReservationEntryToModify := ReservationEntry;
+                        ReservationEntryToModify."Qty. to Handle (Base)" := 0;
+                        ReservationEntryToModify."Qty. to Invoice (Base)" := 0;
+                        ReservationEntryToModify.Modify(true);
+                    until ReservationEntry.Next() = 0;
+                TempIdentLine.Reset();
+                TempIdentLine.SetFilter("Qty. Recorded", '>0');
+                if TempIdentLine.FindSet() then
+                    repeat
+                        QuantityToAssign := TempIdentLine."Qty. Recorded";
+                        if QuantityToAssign > QuantityOnLine then
+                            QuantityToAssign := QuantityOnLine;
+                        QuantityRemainingBase := Round(QuantityToAssign * WarehouseReceiptLine."Qty. per Unit of Measure", 0.00001);
+                        if TempIdentLine."Serial No." <> '' then
+                            if QuantityRemainingBase <> 1 then
+                                Error(SerialQuantityErr, WarehouseReceiptLine."No.", WarehouseReceiptLine."Line No.", TempIdentLine."Serial No.", QuantityRemainingBase);
+                        ReservationEntry.SetRange("Item No.", TempIdentLine."Item No.");
+                        ReservationEntry.SetRange("Variant Code", TempIdentLine."Variant Code");
+                        ReservationEntry.SetRange("Serial No.", TempIdentLine."Serial No.");
+                        ReservationEntry.SetRange("Lot No.", TempIdentLine."Lot No.");
+                        if ReservationEntry.FindSet() then
+                            repeat
+                                QuantityToHandleBase := ReservationEntry."Quantity (Base)";
+                                if QuantityToHandleBase > QuantityRemainingBase then
+                                    QuantityToHandleBase := QuantityRemainingBase;
+                                ReservationEntryToModify := ReservationEntry;
+                                ReservationEntryToModify."Qty. to Handle (Base)" := QuantityToHandleBase;
+                                ReservationEntryToModify."Qty. to Invoice (Base)" := QuantityToHandleBase;
+                                ReservationEntryToModify.Modify(true);
+                                QuantityRemainingBase -= QuantityToHandleBase;
+                            until (ReservationEntry.Next() = 0) or (QuantityRemainingBase = 0);
+                        if QuantityRemainingBase > 0 then
+                            CreateReceiptTrackingEntry(WarehouseReceiptLine, TempIdentLine, QuantityRemainingBase);
+                        QuantityOnLine -= QuantityToAssign;
+                        TempIdentLineToModify := TempIdentLine;
+                        TempIdentLineToModify."Qty. Recorded" -= QuantityToAssign;
+                        TempIdentLineToModify.Modify();
+                    until (TempIdentLine.Next() = 0) or (QuantityOnLine = 0);
+                if QuantityOnLine <> 0 then
+                    Error(SourceQuantityErr, ScanCheckHeader."Source No.", SKULine."Item No.", SKULine."Variant Code");
+            until WarehouseReceiptLine.Next() = 0;
+        TempIdentLine.Reset();
+        TempIdentLine.SetFilter("Qty. Recorded", '<>0');
+        if not TempIdentLine.IsEmpty() then
+            Error(SourceQuantityErr, ScanCheckHeader."Source No.", SKULine."Item No.", SKULine."Variant Code");
+        if IdentLine.FindSet() then
+            repeat
+                IdentLineToModify.ReadIsolation(IsolationLevel::UpdLock);
+                IdentLineToModify.Get(IdentLine."Document No.", IdentLine."Line No.");
+                IdentLineToModify."Line processed" := true;
+                IdentLineToModify.Modify();
+            until IdentLine.Next() = 0;
+    end;
+
+    local procedure CreateReceiptTrackingEntry(WarehouseReceiptLine: Record "Warehouse Receipt Line"; IdentLine: Record "BET FN Scan Check Line"; QuantityBase: Decimal)
+    var
+        TempReservationEntry: Record "Reservation Entry" temporary;
+        CreateReservEntry: Codeunit "Create Reserv. Entry";
+    begin
+        TempReservationEntry."Serial No." := IdentLine."Serial No.";
+        TempReservationEntry."Lot No." := IdentLine."Lot No.";
+        CreateReservEntry.CreateReservEntryFor(WarehouseReceiptLine."Source Type", WarehouseReceiptLine."Source Subtype", WarehouseReceiptLine."Source No.", '', 0,
+            WarehouseReceiptLine."Source Line No.", WarehouseReceiptLine."Qty. per Unit of Measure",
+            QuantityBase / WarehouseReceiptLine."Qty. per Unit of Measure", QuantityBase, TempReservationEntry);
+        CreateReservEntry.SetQtyToHandleAndInvoice(QuantityBase, QuantityBase);
+        CreateReservEntry.CreateEntry(WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Variant Code", WarehouseReceiptLine."Location Code",
+            WarehouseReceiptLine.Description, WarehouseReceiptLine."Due Date", 0D, 0, TempReservationEntry."Reservation Status"::Surplus);
     end;
 
     // TODO refactor!

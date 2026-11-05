@@ -254,6 +254,118 @@ codeunit 92118 "Logistic Correction ITest"
         BETFNBEWarehouseSetup.Modify(true);
     end;
 
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_Serial_PostsTrackingToDocumentAndEntries()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] A directly entered correction posts a known serial identity.
+        // [GIVEN] Real serial-tracked stock and a manually created correction document.
+        // [WHEN] The serial is validated and the actual document is released and posted.
+        // [THEN] The posted correction line and actual item entry retain the exact identity and quantity.
+        TrackingScenario.VerifyManualCorrection(true, false, true, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_Lot_PostsTrackingToDocumentAndEntries()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] A directly entered correction posts the complete known lot quantity.
+        // [GIVEN] Real lot-tracked stock and a manually created correction document.
+        // [WHEN] The lot is validated and the actual document is released and posted.
+        // [THEN] The posted correction line and actual item entry retain the exact lot and complete quantity.
+        TrackingScenario.VerifyManualCorrection(false, true, true, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_SerialLot_PostsTrackingToDocumentAndEntries()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] A directly entered correction posts one complete serial/lot identity.
+        // [GIVEN] Real combined-tracking stock and a manually created correction document.
+        // [WHEN] Both numbers are validated and the actual document is released and posted.
+        // [THEN] The posted correction line and actual item entry retain both exact numbers and quantity one.
+        TrackingScenario.VerifyManualCorrection(true, true, true, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_Serial_PositivePostsKnownClosedIdentity()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] Direct positive correction posts an existing closed serial identity.
+        // [GIVEN] A serial card from genuinely posted and subsequently consumed stock.
+        // [WHEN] A positive correction is created without a scan, released and posted.
+        // [THEN] The actual posted line and positive item entry retain the known serial and quantity one.
+        TrackingScenario.VerifyManualCorrection(true, false, false, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_Lot_PositivePostsKnownIdentity()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] Direct positive correction posts an existing lot identity.
+        // [GIVEN] A known lot card from genuinely posted and subsequently consumed stock.
+        // [WHEN] A positive correction is created without a scan, released and posted.
+        // [THEN] The actual posted line and positive item entry retain the known lot and complete quantity.
+        TrackingScenario.VerifyManualCorrection(false, true, false, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_SerialLot_PositivePostsKnownClosedPair()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] Direct positive correction posts an existing closed serial/lot pair.
+        // [GIVEN] A known pair from genuinely posted and subsequently consumed stock.
+        // [WHEN] A positive correction is created without a scan, released and posted.
+        // [THEN] The actual posted line and positive item entry retain both exact numbers and quantity one.
+        TrackingScenario.VerifyManualCorrection(true, true, false, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_MultiplePairsAndUntrackedLine_Negative()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] Direct negative correction posts multiple known identities in one document.
+        // [GIVEN] Two real serial/lot pairs of one variant and untracked stock at the same location.
+        // [WHEN] Three correction lines are entered without scans, released and posted together.
+        // [THEN] One posted correction and its negative item entries retain both pairs and blank tracking on the following line.
+        TrackingScenario.VerifyManualCorrection(true, true, true, true);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure ManualCorrection_MultiplePairsAndUntrackedLine_Positive()
+    var
+        TrackingScenario: Codeunit MDEIdentTrackingScenario;
+    begin
+        // [FEATURE] [LogisticCorrection] [Identification] [AB50655]
+        // [SCENARIO] Direct positive correction posts multiple closed identities in one document.
+        // [GIVEN] Two known serial/lot pairs and untracked stock have been genuinely posted and consumed.
+        // [WHEN] Three positive correction lines are entered without scans, released and posted together.
+        // [THEN] One posted correction and its positive item entries retain both pairs and blank tracking on the following line.
+        TrackingScenario.VerifyManualCorrection(true, true, false, true);
+    end;
+
     local procedure CreateLogisticCorrectionHeader(var BETFNCorrectionHeader: Record "BET FN Logistic Correction Hdr"; LocationCode: Code[10]; ReasonCode: Code[10])
     var
         DescriptionLbl: Label 'Test Logistic Correction', Locked = true;

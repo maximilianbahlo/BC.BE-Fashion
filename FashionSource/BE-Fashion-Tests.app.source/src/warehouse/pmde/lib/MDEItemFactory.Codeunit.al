@@ -35,6 +35,23 @@ codeunit 92135 MDEItemFactory
         exit(CreateGTINForItemVariant(Item, ItemVariant));
     end;
 
+    procedure CreateBarcodeReference(Item: Record Item; ItemVariant: Record "Item Variant"): Code[50]
+    var
+        ItemReference: Record "Item Reference";
+        Assert: Codeunit Assert;
+    begin
+        ItemReference.Init();
+        ItemReference.Validate("Item No.", Item."No.");
+        ItemReference.Validate("Variant Code", ItemVariant.Code);
+        ItemReference."Unit of Measure" := Item."Base Unit of Measure";
+        ItemReference."Reference Type" := ItemReference."Reference Type"::"Bar Code";
+        ItemReference."Reference Type No." := '';
+        ItemReference."Reference No." := CopyStr('REF' + DelChr(Format(CreateGuid()), '=', '{}-') + DelChr(Format(CreateGuid()), '=', '{}-'), 1, MaxStrLen(ItemReference."Reference No."));
+        ItemReference.Insert(true);
+        Assert.AreEqual(50, StrLen(ItemReference."Reference No."), 'Barcode reference tests must use the full 50-character reference number.');
+        exit(ItemReference."Reference No.");
+    end;
+
     /// <summary>
     /// Adds a GTIN Item Reference for an existing item variant.
     /// </summary>
@@ -52,8 +69,8 @@ codeunit 92135 MDEItemFactory
         GTINCode := CopyStr(GTINPrefixTok + UpperCase(LibraryRandom.RandText(10)), 1, MaxStrLen(GTINCode));
 
         ItemReference.Init();
-        ItemReference."Item No." := Item."No.";
-        ItemReference."Variant Code" := ItemVariant.Code;
+        ItemReference.Validate("Item No.", Item."No.");
+        ItemReference.Validate("Variant Code", ItemVariant.Code);
         ItemReference."Unit of Measure" := Item."Base Unit of Measure";
         ItemReference."Reference Type" := ItemReference."Reference Type"::"BET FN GTIN";
         ItemReference."Reference Type No." := '';

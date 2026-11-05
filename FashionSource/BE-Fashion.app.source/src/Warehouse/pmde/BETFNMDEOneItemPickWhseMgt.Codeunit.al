@@ -31,6 +31,10 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         PickingCarriageTestFieldErr: Label '%1 must be %2', Comment = '%1 Fieldname, %2 expected value';
         WhseDocAssigned2Err: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
     begin
+        MDEPickWhseMgt_LC.ClearPickingIdentity(MDEProcess_PT);
+        MDEProcess_PT."Container No." := '';
+        MDEProcess_PT."Bin Code" := '';
+        MDEProcess_PT."Next Source Document Line No." := 0;
         //Steuerung TEMP extern
 
         MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
@@ -171,16 +175,14 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     var
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
-        if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
-            exit(false);
-
+        Clear(ErrorText);
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
 
         case BETFNMDEScannedValue of
             "BET FN MDE Scanned Value"::"Picking Trolley":
                 exit(ScanPickingCarriage(TempBETFNMDEProcess, Value, BETFNPickingCarriageHeader, WarehouseActivityHeader, ErrorText));
-            "BET FN MDE Scanned Value"::Bin, "BET FN MDE Scanned Value"::EAN, "BET FN MDE Scanned Value"::Container:
-                exit(CallMDEPostDocument(TempBETFNMDEProcess, Value, ErrorText));
+            else
+                exit(CallMDEPostDocument(TempBETFNMDEProcess, Value, BETFNMDEScannedValue, ErrorText));
         end;
 
     end;
@@ -208,17 +210,35 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     /// </summary>
     /// <param name="TempBETFNMDEProcess">BET FN MDE Process Buffer</param>
     /// <param name="Value">Scanned Value</param>
+    /// <param name="BETFNMDEScannedValue">Classification of the complete scan.</param>
     /// <param name="ErrorText">Error Text</param>
     /// <returns></returns>
-    local procedure CallMDEPostDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
+    local procedure CallMDEPostDocument(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text[50]; BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var ErrorText: Text): Boolean
     var
+        TempBeforeScan: Record "BET FN MDE Process" temporary;
+        TempScanResult: Record "BET FN MDE Process" temporary;
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
+        KnownIdentity: Boolean;
     begin
-        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
+        TempBeforeScan := TempBETFNMDEProcess;
+        BETFNMDEPickWhseMgt.ClearPickingIdentity(TempBETFNMDEProcess);
+        if BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::Container] then
+            TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"))
+        else begin
+            if not BETFNMDEGeneralMgt.ResolvePickingItemScan(Value, TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then
+                exit(false);
+            TempScanResult."Next Container No. For Pick" := TempBETFNMDEProcess."Next Container No. For Pick";
+            BETFNMDEPostDocuments.SetPickingScanResult(TempScanResult);
+        end;
+        ClearLastError();
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
+            TempBETFNMDEProcess := TempBeforeScan;
+            BETFNMDEPickWhseMgt.ClearPickingIdentity(TempBETFNMDEProcess);
             exit(false);
         end;
+        Clear(ErrorText);
         exit(true);
     end;
     #endregion Scan

@@ -216,6 +216,16 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
             end;
         }
         #endregion [pmde]
+        field(29; "Serial No."; Code[50])
+        {
+            Caption = 'Serial No.';
+            ToolTip = 'Specifies the serial number corrected by this posted line.';
+        }
+        field(30; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+            ToolTip = 'Specifies the lot number corrected by this posted line.';
+        }
         field(100; "Source Type"; Integer)
         {
             Caption = 'Source Type';

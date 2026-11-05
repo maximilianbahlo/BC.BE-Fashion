@@ -136,8 +136,8 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     /// <returns>Return value of type Boolean.</returns>
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
     var
-        ItemReference: Record "Item Reference";
-        EanUnkownTxt: Label 'EAN unknown.';
+        ScanResult: Record "BET FN MDE Process";
+        MDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         EmptyScanTxt: Label 'Empty scan.';
     begin
         MDEProcess_PT.TestField("Location Code");
@@ -146,18 +146,11 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             exit(false);
         end;
 
-        ItemReference.Reset();
-        ItemReference.BETFNSetGTINReferenceTypeFilter();
-        ItemReference.SetRange("Reference No.", Value_P);
-
-        if ItemReference.FindFirst() then begin
-            CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, CopyStr(ItemReference."Reference No.", 1, 20), ItemReference."Item No.", ItemReference."Variant Code", 1, MDEProcess_PT."Serial No.", MDEProcess_PT."Lot No.", Cancel_P);
-            MDEProcess_PT.Modify();
-            exit(true);
-        end else begin
-            ErrorMessage_P := EanUnkownTxt;
+        if not MDEGeneralMgt.ResolveCorrectionItemScan(Value_P, CopyStr(MDEProcess_PT."Location Code", 1, 10), ScanResult, ErrorMessage_P) then
             exit(false);
-        end;
+        CreateMDEScanBuffer(MDEProcess_PT, MDEProcess2_PT, CopyStr(ScanResult.GTIN, 1, 20), ScanResult."Item No.", ScanResult."Variant Code", 1, ScanResult."Serial No.", ScanResult."Lot No.", Cancel_P);
+        MDEProcess_PT.Modify();
+        exit(true);
     end;
 
 
@@ -202,60 +195,104 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     procedure CreateAndPostWhseCorrection(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; var ErrorMessage_P: Text; NegAdjustment_P: Boolean): Boolean
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
-        LogisticCorrectionHeader_LT: Record "BET FN Logistic Correction Hdr";
-        LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
+        ConfirmationHeader: Record "BET FN Logistic Correction Hdr";
         Location_LT: Record Location;
         WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
+        TempInputScan: Record "BET FN MDE Process" temporary;
+        TempWorkingScan: Record "BET FN MDE Process" temporary;
+        TempWorkingHeader: Record "BET FN MDE Process" temporary;
         ConfirmManagement: Codeunit "Confirm Management";
-        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
-        NoSeries: Codeunit "No. Series";
         PostLogisticCorrection_LC: Codeunit "BET FN Posting Logistic Cor";
-        EntryType_L: Option "Positive Adjmt.","Negative Adjmt.";
-        NextLineNo_L: Integer;
-        // Text002_L: Label 'Do you really want to post a %2 for %1 items?';
         NothingToPostTxt: Label 'There is nothing to post.';
         PostWhseJournalQst: Label 'Do you want to post warehouse journal %1?', Comment = '%1';
-        EntryTypeTxt: Text;
-        WhseJournalNo_L: Code[20];
     begin
-        MDEProcess2_PT.Reset();
-        MDEProcess2_PT.CalcSums(Quantity);
-        if MDEProcess2_PT.Quantity = 0 then begin
+        Clear(ErrorMessage_P);
+        TempWorkingHeader := MDEProcess_PT;
+        TempWorkingHeader.Insert();
+        TempInputScan.Copy(MDEProcess2_PT, true);
+        TempInputScan.Reset();
+        if TempInputScan.FindSet() then
+            repeat
+                TempWorkingScan := TempInputScan;
+                TempWorkingScan.Insert();
+            until TempInputScan.Next() = 0;
+        if TempWorkingScan.IsEmpty() then begin
             ErrorMessage_P := NothingToPostTxt;
             exit(false);
         end;
-
-        if NegAdjustment_P then begin
-            EntryTypeTxt := Format(LogisticCorrectionHeader_LT."Entry Type"::"Negative Adjmt.");
-            EntryType_L := EntryType_L::"Negative Adjmt.";
-        end else begin
-            EntryTypeTxt := Format(LogisticCorrectionHeader_LT."Entry Type"::"Positive Adjmt.");
-            EntryType_L := EntryType_L::"Positive Adjmt.";
-        end;
-
-        // if not Confirm(Text002_L,false,MDEProcess2_PT.Quantity,EntryTypeText_L) then
-        //  exit(false);
-
-        MDEProcess_PT.TestField("Location Code");
-        MDEProcess_PT.TestField("Item No.");
-        MDEProcess_PT.TestField("Reason Code");
-
+        CheckScanBuffer(TempWorkingHeader, TempWorkingScan);
         Location_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Location_LT.Code)));
         if Location_LT."Directed Put-away and Pick" then begin
             BEWarehouseSetup_LT.Get();
             BEWarehouseSetup_LT.TestField("Whse. Cor. J. Template");
             BEWarehouseSetup_LT.TestField("Whse. Cor. J. Batch Name");
             WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Location_LT.Code)));
-
-            if WarehouseJournalBatch_LT."Registering No. Series" <> '' then
-                WhseJournalNo_L := NoSeries.GetNextNo(WarehouseJournalBatch_LT."Registering No. Series", WorkDate(), false)
-            else
-                WhseJournalNo_L := WarehouseJournalBatch_LT.Name;
-            if not ConfirmManagement.GetResponse(StrSubstNo(PostWhseJournalQst, WhseJournalNo_L), false) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostWhseJournalQst, WarehouseJournalBatch_LT.Name), false) then
                 exit(false);
-            exit(CreateAndPostWhseCorrectionByWhseJournal(MDEProcess_PT, MDEProcess2_PT, NegAdjustment_P));
+        end else begin
+            ConfirmationHeader."Location Code" := Location_LT.Code;
+            if NegAdjustment_P then
+                ConfirmationHeader."Entry Type" := ConfirmationHeader."Entry Type"::"Negative Adjmt."
+            else
+                ConfirmationHeader."Entry Type" := ConfirmationHeader."Entry Type"::"Positive Adjmt.";
+            ConfirmationHeader."Posting Date" := WorkDate();
+            ConfirmationHeader."Reason Code" := MDEProcess_PT."Reason Code";
+            if not PostLogisticCorrection_LC.ConfirmPosting(ConfirmationHeader) then
+                exit(false);
         end;
+        PostCorrectionCore(TempWorkingHeader, TempWorkingScan, NegAdjustment_P);
+        ClearScanBufferAfterPosting(MDEProcess_PT, MDEProcess2_PT);
+        Commit();   // Commit the transaction after posting the correction and clearing the scan buffer
+        exit(true);
+    end;
 
+    local procedure CheckScanBuffer(MDEProcess: Record "BET FN MDE Process"; var TempScan: Record "BET FN MDE Process" temporary)
+    var
+        CorrectionLine: Record "BET FN Logistic Correction Ln";
+        InvalidBufferErr: Label 'Warehouse correction in location %1 has an invalid scan for item %2 at bin %3. Check its location, positive quantity and identification before posting.', Comment = '%1 = location, %2 = item, %3 = bin';
+        MissingReasonErr: Label 'Select a reason code before posting warehouse correction in location %1.', Comment = '%1 = location';
+    begin
+        if MDEProcess."Reason Code" = '' then
+            Error(MissingReasonErr, MDEProcess."Location Code");
+        TempScan.Reset();
+        if TempScan.FindSet() then
+            repeat
+                if (TempScan."Location Code" <> MDEProcess."Location Code") or (TempScan.Quantity <= 0) then
+                    Error(InvalidBufferErr, MDEProcess."Location Code", TempScan."Item No.", TempScan."Bin Code");
+                Clear(CorrectionLine);
+                CorrectionLine."Document No." := 'MDE';
+                CorrectionLine."Line No." := TempScan."Entry No.";
+                CorrectionLine."Item No." := TempScan."Item No.";
+                CorrectionLine."Variant Code" := TempScan."Variant Code";
+                CorrectionLine."Location Code" := CopyStr(TempScan."Location Code", 1, 10);
+                CorrectionLine."Unit of Measure Code" := TempScan."Unit of Measure Code";
+                CorrectionLine.Quantity := TempScan.Quantity;
+                CorrectionLine."Serial No." := TempScan."Serial No.";
+                CorrectionLine."Lot No." := TempScan."Lot No.";
+                CorrectionLine.CheckItemTracking(true);
+            until TempScan.Next() = 0;
+    end;
+
+    [CommitBehavior(CommitBehavior::Ignore)]
+    local procedure PostCorrectionCore(var MDEProcess_PT: Record "BET FN MDE Process" temporary; var MDEProcess2_PT: Record "BET FN MDE Process" temporary; NegAdjustment_P: Boolean)
+    var
+        LogisticCorrectionHeader_LT: Record "BET FN Logistic Correction Hdr";
+        LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
+        Location: Record Location;
+        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
+        PostLogisticCorrection_LC: Codeunit "BET FN Posting Logistic Cor";
+        EntryType_L: Option "Positive Adjmt.","Negative Adjmt.";
+        NextLineNo_L: Integer;
+    begin
+        Location.Get(CopyStr(MDEProcess_PT."Location Code", 1, 10));
+        if Location."Directed Put-away and Pick" then begin
+            CreateAndPostWhseCorrectionByWhseJournal(MDEProcess_PT, MDEProcess2_PT, NegAdjustment_P);
+            exit;
+        end;
+        if NegAdjustment_P then
+            EntryType_L := EntryType_L::"Negative Adjmt."
+        else
+            EntryType_L := EntryType_L::"Positive Adjmt.";
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");  // Sortierung
         if MDEProcess2_PT.FindSet() then begin
             Clear(NextLineNo_L);
@@ -268,29 +305,32 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                 LogisticCorrectionLine_LT.SetRange("Location Code", MDEProcess2_PT."Location Code");
                 LogisticCorrectionLine_LT.SetRange("Bin Code", MDEProcess2_PT."Bin Code");
                 LogisticCorrectionLine_LT.SetRange("Entry Type", EntryType_L);
+                LogisticCorrectionLine_LT.SetRange("Serial No.", MDEProcess2_PT."Serial No.");
+                LogisticCorrectionLine_LT.SetRange("Lot No.", MDEProcess2_PT."Lot No.");
                 if not LogisticCorrectionLine_LT.FindFirst() then begin
                     LogisticCorrectionLine_LT.Reset();
-                    LogisticCorrectionMgt_LC.CreateLogisticCorrectionLine(LogisticCorrectionHeader_LT, LogisticCorrectionLine_LT, NextLineNo_L, CopyStr(MDEProcess_PT."Location Code", 1, 10), MDEProcess_PT."Bin Code", EntryType_L,
+                    LogisticCorrectionMgt_LC.CreateLogisticCorrectionLine(LogisticCorrectionHeader_LT, LogisticCorrectionLine_LT, NextLineNo_L, CopyStr(MDEProcess2_PT."Location Code", 1, 10), MDEProcess2_PT."Bin Code", EntryType_L,
                                                                           MDEProcess_PT."Reason Code", '', MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", MDEProcess2_PT.Quantity, Database::"BET FN MDE Process", 0, '', 0);
+                    LogisticCorrectionLine_LT.Validate("Serial No.", MDEProcess2_PT."Serial No.");
+                    LogisticCorrectionLine_LT.Validate("Lot No.", MDEProcess2_PT."Lot No.");
+                    LogisticCorrectionLine_LT.Modify();
                 end else begin
                     LogisticCorrectionLine_LT.Validate(Quantity, LogisticCorrectionLine_LT.Quantity + MDEProcess2_PT.Quantity);
                     LogisticCorrectionLine_LT.Modify();
                 end;
 
-            // Tracking kann an dieser Stelle noch ergänzt werden
             until MDEProcess2_PT.Next() = 0;
         end;
 
+        PostLogisticCorrection_LC.SetStatus(LogisticCorrectionHeader_LT, LogisticCorrectionHeader_LT.Status::Released);
+        PostLogisticCorrection_LC.SetHideDialog(true);
         PostLogisticCorrection_LC.PostCorrectionDoc(LogisticCorrectionHeader_LT);
 
-        ClearScanBufferAfterPosting(MDEProcess_PT, MDEProcess2_PT);
-        exit(true);
     end;
 
     local procedure CreateAndPostWhseCorrectionByWhseJournal(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; NegAdjustment_P: Boolean): Boolean
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
-        Bin_LT: Record Bin;
         ItemVariant_LT: Record "Item Variant";
         WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
         WarehouseJournalLine_LT: Record "Warehouse Journal Line";
@@ -298,7 +338,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
         WarehouseJnlLnFuncs_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        NextLineNo_L: Integer;
+        WhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
     begin
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."Whse. Cor. J. Template" = '' then
@@ -307,53 +347,52 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
 
         WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
+        WarehouseJournalBatch_LT.ReadIsolation(IsolationLevel::UpdLock);
         WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(WarehouseJournalBatch_LT."Location Code")));
+        WhseGoodDataMgt.CheckCorrectionJournalBatchIsEmpty(WarehouseJournalBatch_LT);
 
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");
         if MDEProcess2_PT.FindSet() then
             repeat
-                NextLineNo_L += 10000;
-
+                Clear(WarehouseJournalLine_LT);
                 WarehouseJournalLine_LT.Init();
                 WarehouseJournalLine_LT.Validate("Journal Template Name", BEWarehouseSetup_LT."Whse. Cor. J. Template");
                 WarehouseJournalLine_LT.Validate("Journal Batch Name", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name");
                 WarehouseJournalLine_LT.Validate("Location Code", CopyStr(MDEProcess2_PT."Location Code", 1, 10));
-                WarehouseJournalLine_LT.Validate("Line No.", NextLineNo_L);
+                WarehouseJournalLine_LT.Validate("Line No.", MDEProcess2_PT."Entry No.");
                 WarehouseJournalLine_LT."Source Code" := WarehouseJournalTemplate_LT."Source Code";
                 WarehouseJournalLine_LT.Validate("Reason Code", MDEProcess_PT."Reason Code");
                 WarehouseJournalLine_LT."Registering No. Series" := WarehouseJournalBatch_LT."Registering No. Series";
-                WarehouseJournalLine_LT."Entry Type" := WarehouseJournalLine_LT."Entry Type"::"Positive Adjmt.";
+                if NegAdjustment_P then
+                    WarehouseJournalLine_LT."Entry Type" := WarehouseJournalLine_LT."Entry Type"::"Negative Adjmt."
+                else
+                    WarehouseJournalLine_LT."Entry Type" := WarehouseJournalLine_LT."Entry Type"::"Positive Adjmt.";
                 WarehouseJournalLine_LT.SetUpAdjustmentBin();
                 WarehouseJournalLine_LT."Whse. Document Type" := WarehouseJournalLine_LT."Whse. Document Type"::"Whse. Journal";
                 WarehouseJournalLine_LT."Registering Date" := WorkDate();
 
                 WarehouseJournalLine_LT.Validate("Item No.", MDEProcess2_PT."Item No.");
                 WarehouseJournalLine_LT.Validate("Variant Code", MDEProcess2_PT."Variant Code");
-                WarehouseJnlLnFuncs_LC.FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_LT, ItemVariant_LT);
-
-                if MDEProcess2_PT."Bin Code" <> '' then begin
-                    if Bin_LT.Get(CopyStr(MDEProcess2_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), MDEProcess2_PT."Bin Code") then
-                        WarehouseJournalLine_LT.Validate("Zone Code", Bin_LT."Zone Code");
-                    WarehouseJournalLine_LT.Validate("Bin Code", MDEProcess2_PT."Bin Code");
-                end;
-
+                if MDEProcess2_PT."Variant Code" <> '' then
+                    WarehouseJnlLnFuncs_LC.FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_LT, ItemVariant_LT);
+                WarehouseJournalLine_LT.Validate("Unit of Measure Code", MDEProcess2_PT."Unit of Measure Code");
+                WarehouseJournalLine_LT.Validate(Quantity, MDEProcess2_PT.Quantity);
                 if NegAdjustment_P then
-                    WarehouseJournalLine_LT.Validate(Quantity, -MDEProcess2_PT.Quantity)
+                    WarehouseJournalLine_LT.Validate("From Bin Code", MDEProcess2_PT."Bin Code")
                 else
-                    WarehouseJournalLine_LT.Validate(Quantity, MDEProcess2_PT.Quantity);
+                    WarehouseJournalLine_LT.Validate("To Bin Code", MDEProcess2_PT."Bin Code");
+                if MDEProcess2_PT."Serial No." <> '' then
+                    WarehouseJournalLine_LT.Validate("Serial No.", MDEProcess2_PT."Serial No.");
+                WarehouseJournalLine_LT.Validate("Lot No.", MDEProcess2_PT."Lot No.");
 
                 WhseJnlRegisterLine_LC.Run(WarehouseJournalLine_LT);
             until MDEProcess2_PT.Next() = 0;
 
-        ClearScanBufferAfterPosting(MDEProcess_PT, MDEProcess2_PT);
         exit(true);
     end;
 
     local procedure ClearScanBufferAfterPosting(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process")
     begin
-        MDEProcess2_PT.Reset();
-        MDEProcess2_PT.DeleteAll();
-
         MDEProcess_PT."Item No." := '';
         MDEProcess_PT."Variant Code" := '';
         MDEProcess_PT.Colour := '';
@@ -366,6 +405,8 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess_PT.Quantity := 0;
         MDEProcess_PT."Total Quantity" := 0;
         MDEProcess_PT.Modify();
+        MDEProcess2_PT.Reset();
+        MDEProcess2_PT.DeleteAll();
     end;
 
 
@@ -380,6 +421,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MissingLotNoErr: Label 'Lot No. must be inserted.';
         MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
         MissingSerialNoErr: Label 'Serial No. must be inserted.';
+        DuplicateSerialErr: Label 'Serial %1 for item %2 has already been scanned in correction location %3. Cancel the existing scan before scanning it again.', Comment = '%1 = serial, %2 = item, %3 = location';
     begin
         Item_LT.Get(ItemNo_P);
         if ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code") then begin
@@ -400,16 +442,20 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT.SetRange("Serial No.", SerialNo_P);
         MDEProcess2_PT.SetRange("Lot No.", LotNo_P);
         if MDEProcess2_PT.FindFirst() then begin
-            if (SerialNo_P <> '') and (MDEProcess2_PT.Quantity > 0) then
-                Error(MissingSerialNoErr);
+            if not Cancel_P then
+                if (SerialNo_P <> '') and (MDEProcess2_PT.Quantity > 0) then
+                    Error(DuplicateSerialErr, SerialNo_P, ItemNo_P, MDEProcess_PT."Location Code");
             if Cancel_P then begin
                 MDEProcess2_PT.Quantity -= Quantity_P;
                 if MDEProcess2_PT.Quantity < 0 then
                     MDEProcess2_PT.Quantity := 0;
             end else
                 MDEProcess2_PT.Quantity += Quantity_P;
-            MDEProcess2_PT.Modify();
             SetItemInfoOnMDEProcess(MDEProcess_PT, MDEProcess2_PT);
+            if MDEProcess2_PT.Quantity = 0 then
+                MDEProcess2_PT.Delete()
+            else
+                MDEProcess2_PT.Modify();
             exit;
         end;
 

@@ -21,6 +21,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
 
     procedure InitMDEProcessForPutAwayFromReceipt(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
+        ClearPutAwayItemState(BETFNMDEProcess);
         //Steuerung TEMP extern
         BETFNMDEProcess."Process Type" := BETFNMDEProcess."Process Type"::"Put-away from Receipt";
         BETFNMDEProcess."Picking Complete" := false;
@@ -45,16 +46,25 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     var
         IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        ScanLengthErr: Label 'Put-away %1 in location %2 requires a scan of 1 to 50 characters. Scan the complete item identity, reference or bin.', Comment = '%1 = document, %2 = location';
     begin
         OnBeforeHandleScanFieldValidate(TempBETFNMDEProcess, Value, ErrorText, NoError, IsHandled);
         if IsHandled then
             exit(NoError);
 
-        if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
+        Clear(ErrorText);
+        if (Value = '') or (StrLen(Value) > 50) then begin
+            ErrorText := StrSubstNo(ScanLengthErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code");
             exit(false);
+        end;
 
-        if NeedsPutAwayDocSelection(TempBETFNMDEProcess) then
+        if NeedsPutAwayDocSelection(TempBETFNMDEProcess) then begin
+            if StrLen(Value) > MaxStrLen(TempBETFNMDEProcess."Source Document No.") then begin
+                ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+                exit(false);
+            end;
             exit(ScanPutAwayDocument(TempBETFNMDEProcess, Value, ErrorText));
+        end;
 
         // If no location is set yet, treat any scan as a location scan.
         // WhatIsScanned checks Bin before Location, so a location code that also
@@ -62,6 +72,12 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         if TempBETFNMDEProcess."Location Code" = '' then
             exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
 
+        if TempBETFNMDEProcess."Scan State" = 0 then
+            exit(ScanEANAndBin(TempBETFNMDEProcess, Value, ErrorText));
+        if StrLen(Value) > MaxStrLen(TempBETFNMDEProcess."Scan Input") then begin
+            ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+            exit(false);
+        end;
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
         if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN,
             BETFNMDEScannedValue::Location]) then begin
@@ -121,6 +137,10 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
             exit(false);
         end;
 
+        if TempBETFNMDEProcess."Location Code" <> WarehouseEmployee."Location Code" then begin
+            TempBETFNMDEProcess."Source Document No." := '';
+            ClearPutAwayItemState(TempBETFNMDEProcess);
+        end;
         TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
 
         // Check if Put-away Worksheet is not used, then show put-away document selection
@@ -145,20 +165,35 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
     /// <returns></returns>
     procedure ScanEANAndBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var ErrorText: Text): Boolean
     var
+        TempScanResult: Record "BET FN MDE Process" temporary;
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
         ScanStateBefore: Integer;
+        KnownIdentity: Boolean;
     begin
         if not BETFNMDEGeneralMgt.CheckLocationMDEBuffer(TempBETFNMDEProcess, ErrorText) then
             exit(false);
 
         ScanStateBefore := TempBETFNMDEProcess."Scan State";
-        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
+        if ScanStateBefore = 0 then begin
+            if not BETFNMDEGeneralMgt.ResolvePutAwayItemScan(Value, TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then begin
+                if not KnownIdentity then
+                    if StrLen(Value) <= MaxStrLen(TempBETFNMDEProcess."Location Code") then
+                        if BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50)) = "BET FN MDE Scanned Value"::Location then
+                            exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+                exit(false);
+            end;
+            BETFNMDEPostDocuments.SetPutAwayScanResult(TempScanResult);
+            TempBETFNMDEProcess."Scan Input" := '';
+        end else begin
+            if (Value = '') or (StrLen(Value) > MaxStrLen(TempBETFNMDEProcess."Scan Input")) then begin
+                ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+                exit(false);
+            end;
+            TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
+        end;
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
-            if ScanStateBefore = 1 then begin
-                TempBETFNMDEProcess."Scan State" := 0;
-                TempBETFNMDEProcess.Barcode := '';
-            end;
+            ClearPutAwayItemState(TempBETFNMDEProcess);
             exit(false);
         end;
 
@@ -172,6 +207,31 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
                 end;
         end;
         exit(true);
+    end;
+
+    local procedure ClearPutAwayItemState(var MDEProcess: Record "BET FN MDE Process")
+    begin
+        MDEProcess."Scan State" := 0;
+        MDEProcess."Ready to Post" := false;
+        MDEProcess."Is Cancel" := false;
+        MDEProcess."Scan Input" := '';
+        MDEProcess.Barcode := '';
+        MDEProcess."Bin Code" := '';
+        MDEProcess."Item No." := '';
+        MDEProcess."Variant Code" := '';
+        MDEProcess."Item Descr." := '';
+        MDEProcess.Colour := '';
+        MDEProcess."Colour Description" := '';
+        MDEProcess."Size Run" := '';
+        MDEProcess.Size := '';
+        MDEProcess."Serial No." := '';
+        MDEProcess."Lot No." := '';
+        MDEProcess.GTIN := '';
+        MDEProcess."First Bin Text" := '';
+        MDEProcess."First Bin allready ass." := '';
+        MDEProcess."First Bin allready ass. Desc." := '';
+        MDEProcess."First Bin allready ass. Qty" := 0;
+        MDEProcess."Item No. 2" := '';
     end;
 
     #endregion Init Scans

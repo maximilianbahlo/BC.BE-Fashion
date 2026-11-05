@@ -13,13 +13,18 @@ codeunit 5407666 "BET FN MDE General Mgt"
         tabledata "Bin Content" = r,
         tabledata "Item" = r,
         tabledata "Item Reference" = r,
+        tabledata "Item Ledger Entry" = r,
+        tabledata "Item Tracking Code" = r,
         tabledata "Item Variant" = r,
+        tabledata "BET FN Identification Card" = r,
         tabledata "Location" = r,
+        tabledata "Reservation Entry" = r,
         tabledata "User Setup" = r,
         tabledata "Warehouse Activity Header" = rm,
         tabledata "Warehouse Activity Line" = r,
         tabledata "Warehouse Employee" = r,
         tabledata "Warehouse Receipt Header" = r,
+        tabledata "Warehouse Receipt Line" = r,
         tabledata "Warehouse Shipment Header" = r;
 
     /// <summary>
@@ -66,12 +71,14 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 exit(Enum::"BET FN MDE Scanned Value"::WAH);
         end;
 
-        Clear(WarehouseActivityLine);
-        WarehouseActivityLine.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
-        WarehouseActivityLine.SetRange("Whse. Document Type", WarehouseActivityLine."Whse. Document Type"::Shipment);
-        WarehouseActivityLine.SetRange("Whse. Document No.", Value);
-        if not WarehouseActivityLine.IsEmpty() then
-            exit(Enum::"BET FN MDE Scanned Value"::WAH);
+        if StrLen(Value) <= MaxStrLen(WarehouseActivityLine."Whse. Document No.") then begin
+            Clear(WarehouseActivityLine);
+            WarehouseActivityLine.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
+            WarehouseActivityLine.SetRange("Whse. Document Type", WarehouseActivityLine."Whse. Document Type"::Shipment);
+            WarehouseActivityLine.SetRange("Whse. Document No.", Value);
+            if not WarehouseActivityLine.IsEmpty() then
+                exit(Enum::"BET FN MDE Scanned Value"::WAH);
+        end;
 
         // Stellplatz
         if (StrLen(Value) <= MaxStrLen(Bin.Code)) then begin
@@ -147,6 +154,1595 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
         // kein richtiger Code
         exit(Enum::"BET FN MDE Scanned Value"::Error);
+    end;
+
+    procedure ResolvePickingItemScan(ScanValue: Text; PickingContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var KnownIdentity: Boolean; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        IdentityCode: Code[50];
+        IsHandled: Boolean;
+        Success: Boolean;
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        LengthErr: Label 'Picking %1 in location %2 requires a scan of 1 to 50 characters. Scan the complete existing identity or item reference.', Comment = '%1 = pick, %2 = location';
+        UnknownErr: Label 'Picking %1 in bin %2 does not recognize scan %3. Check the existing identity or item reference.', Comment = '%1 = pick, %2 = bin, %3 = scan';
+        IdentityErr: Label 'Picking %1 has invalid identity data for item %2, variant %3. Check its existing identification card, variant and tracking setup.', Comment = '%1 = pick, %2 = item, %3 = variant';
+        SerialErr: Label 'Picking %1 requires the existing serial number for item %2. Scan the serial identity, not a GTIN, reference or lot.', Comment = '%1 = pick, %2 = item';
+        LotErr: Label 'Picking %1 requires the existing lot number for item %2. Scan the lot identity, not a GTIN or reference.', Comment = '%1 = pick, %2 = item';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        KnownIdentity := false;
+        if (ScanValue = '') or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, PickingContext."Source Document No.", PickingContext."Location Code");
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        WarehouseSetup.Get();
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No."))) then begin
+                    KnownIdentity := true;
+                    TempCandidate."Item No." := IdentificationCard."Item No.";
+                    TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                    if Item.Get(IdentificationCard."Item No.") then
+                        if Item."Item Tracking Code" <> '' then
+                            if ItemTrackingCode.Get(Item."Item Tracking Code") then
+                                if ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking" then begin
+                                    TempCandidate."Serial No." := IdentificationCard."No.";
+                                    TempCandidate."Lot No." := IdentificationCard."Main Ident No.";
+                                end else
+                                    if ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking" then
+                                        TempCandidate."Lot No." := IdentificationCard."No.";
+                end;
+            if not KnownIdentity then begin
+                ItemLedgerEntry.SetRange("Location Code", PickingContext."Location Code");
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                KnownIdentity := ItemLedgerEntry.FindFirst();
+                if not KnownIdentity then begin
+                    ItemLedgerEntry.SetRange("Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    KnownIdentity := ItemLedgerEntry.FindFirst();
+                end;
+                if KnownIdentity then begin
+                    TempCandidate."Item No." := ItemLedgerEntry."Item No.";
+                    TempCandidate."Variant Code" := ItemLedgerEntry."Variant Code";
+                    if ItemLedgerEntry."Serial No." = ScanCode then
+                        TempCandidate."Serial No." := ItemLedgerEntry."Serial No.";
+                    TempCandidate."Lot No." := ItemLedgerEntry."Lot No.";
+                end;
+            end;
+        end;
+        if not KnownIdentity then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                KnownIdentity := ItemReference.FindFirst();
+                if KnownIdentity then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not KnownIdentity then begin
+                ItemReference.Reset();
+                ItemReference.SetRange("Reference No.", ScanCode);
+                KnownIdentity := ItemReference.FindFirst();
+            end;
+            if KnownIdentity then begin
+                TempCandidate."Item No." := ItemReference."Item No.";
+                TempCandidate."Variant Code" := ItemReference."Variant Code";
+            end;
+        end;
+        if not KnownIdentity then begin
+            OnAfterResolvePickingItemScan(ScanValue, 'MDE Picking', PickingContext, TempCandidate, IsHandled, Success, ErrorText);
+            if not IsHandled then begin
+                ErrorText := StrSubstNo(UnknownErr, PickingContext."Source Document No.", PickingContext."Bin Code", ScanValue);
+                exit(false);
+            end;
+            KnownIdentity := true;
+            if not Success then begin
+                if ErrorText = '' then
+                    ErrorText := StrSubstNo(UnknownErr, PickingContext."Source Document No.", PickingContext."Bin Code", ScanValue);
+                exit(false);
+            end;
+        end;
+        ErrorText := StrSubstNo(IdentityErr, PickingContext."Source Document No.", TempCandidate."Item No.", TempCandidate."Variant Code");
+        if not Item.Get(TempCandidate."Item No.") then
+            exit(false);
+        Clear(ItemVariant);
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+            if TempCandidate."Variant Code" = '' then
+                exit(false);
+        if TempCandidate."Variant Code" <> '' then begin
+            if not ItemVariant.Get(Item."No.", TempCandidate."Variant Code") then
+                exit(false);
+            if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                if (ItemVariant."BET FN Colour" = '') or (ItemVariant."BET FN Size Run" = '') or (ItemVariant."BET FN Size" = '') then
+                    exit(false);
+        end;
+        TempCandidate.Colour := ItemVariant."BET FN Colour";
+        TempCandidate."Size Run" := ItemVariant."BET FN Size Run";
+        TempCandidate.Size := ItemVariant."BET FN Size";
+        TempCandidate."Item Descr." := Item.Description;
+        TempCandidate."Colour Description" := '';
+        if TempCandidate."Variant Code" <> '' then begin
+            ItemVariant.CalcFields("BET FN Colour Description");
+            TempCandidate."Colour Description" := ItemVariant."BET FN Colour Description";
+        end;
+        TempCandidate.Barcode := '';
+        if StrLen(ScanCode) <= MaxStrLen(TempCandidate.Barcode) then
+            TempCandidate.Barcode := CopyStr(ScanCode, 1, MaxStrLen(TempCandidate.Barcode));
+        Clear(ItemTrackingCode);
+        if Item."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(Item."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if SerialTracked then
+            if TempCandidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, PickingContext."Source Document No.", Item."No.");
+                exit(false);
+            end;
+        if LotTracked then
+            if TempCandidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, PickingContext."Source Document No.", Item."No.");
+                exit(false);
+            end;
+        if TempCandidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if TempCandidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            IdentityCode := TempCandidate."Serial No.";
+            if IdentityCode = '' then
+                IdentityCode := TempCandidate."Lot No.";
+            if StrLen(IdentityCode) > MaxStrLen(IdentificationCard."No.") then
+                exit(false);
+            if not IdentificationCard.Get(CopyStr(IdentityCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                exit(false);
+            if (IdentificationCard."Item No." <> Item."No.") or (IdentificationCard."Variant Code" <> TempCandidate."Variant Code") or
+               (IdentificationCard."Ident Numbers Type Enum" <> Item."BET FN Ident Nos Type Enum") then
+                exit(false);
+            if SerialTracked then
+                if LotTracked then
+                    if TempCandidate."Lot No." <> IdentificationCard."Main Ident No." then
+                        exit(false);
+        end;
+        if TempCandidate.GTIN <> '' then begin
+            if not (StrLen(TempCandidate.GTIN) in [8, 12, 13, 14]) then
+                exit(false);
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", TempCandidate.GTIN);
+            ItemReference.SetRange("Item No.", TempCandidate."Item No.");
+            ItemReference.SetRange("Variant Code", TempCandidate."Variant Code");
+            if ItemReference.IsEmpty() then
+                exit(false);
+        end;
+        TempCandidate."Process Type" := PickingContext."Process Type";
+        TempCandidate."Source Table" := PickingContext."Source Table";
+        TempCandidate."Source Document Type" := PickingContext."Source Document Type";
+        TempCandidate."Source Document No." := PickingContext."Source Document No.";
+        TempCandidate."Curr. Package to Pick in" := PickingContext."Curr. Package to Pick in";
+        TempCandidate."Picking Carriage No." := PickingContext."Picking Carriage No.";
+        TempCandidate."Container No." := PickingContext."Container No.";
+        TempCandidate."Next Source Document Line No." := PickingContext."Next Source Document Line No.";
+        TempCandidate."Location Code" := PickingContext."Location Code";
+        TempCandidate."Bin Code" := PickingContext."Bin Code";
+        TempCandidate.Quantity := PickingContext.Quantity;
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolvePickingItemScan(ScanValue: Text; ProcessContext: Text; PickingContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
+    end;
+
+    procedure ResolveFreePutAwayItemScan(ScanValue: Text; FreePutAwayContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var KnownIdentity: Boolean; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        IdentityCode: Code[50];
+        IsHandled: Boolean;
+        Success: Boolean;
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        LengthErr: Label 'Free put-away in location %1 from bin %2 requires a scan of 1 to 50 characters. Scan the complete existing identity or item reference.', Comment = '%1 = location, %2 = source bin';
+        UnknownErr: Label 'Free put-away in location %1 from bin %2 does not recognize scan %3. Check the existing identity or item reference.', Comment = '%1 = location, %2 = source bin, %3 = scan';
+        IdentityErr: Label 'Free put-away in location %1 from bin %2 has invalid identity data for item %3, variant %4. Check its existing identification card, variant and tracking setup.', Comment = '%1 = location, %2 = source bin, %3 = item, %4 = variant';
+        SerialErr: Label 'Free put-away in location %1 from bin %2 requires the existing serial number for item %3. Scan the serial identity, not a GTIN, reference or lot.', Comment = '%1 = location, %2 = source bin, %3 = item';
+        LotErr: Label 'Free put-away in location %1 from bin %2 requires the existing lot number for item %3. Scan the lot identity, not a GTIN or reference.', Comment = '%1 = location, %2 = source bin, %3 = item';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        KnownIdentity := false;
+        if (ScanValue = '') or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, FreePutAwayContext."Location Code", FreePutAwayContext."Transfer Bin Code");
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        WarehouseSetup.Get();
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No."))) then begin
+                    KnownIdentity := true;
+                    TempCandidate."Item No." := IdentificationCard."Item No.";
+                    TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                    if Item.Get(IdentificationCard."Item No.") then
+                        if Item."Item Tracking Code" <> '' then
+                            if ItemTrackingCode.Get(Item."Item Tracking Code") then
+                                if ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking" then begin
+                                    TempCandidate."Serial No." := IdentificationCard."No.";
+                                    TempCandidate."Lot No." := IdentificationCard."Main Ident No.";
+                                end else
+                                    if ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking" then
+                                        TempCandidate."Lot No." := IdentificationCard."No.";
+                end;
+            if not KnownIdentity then begin
+                ItemLedgerEntry.SetRange("Location Code", FreePutAwayContext."Location Code");
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                KnownIdentity := ItemLedgerEntry.FindFirst();
+                if not KnownIdentity then begin
+                    ItemLedgerEntry.SetRange("Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    KnownIdentity := ItemLedgerEntry.FindFirst();
+                end;
+                if KnownIdentity then begin
+                    TempCandidate."Item No." := ItemLedgerEntry."Item No.";
+                    TempCandidate."Variant Code" := ItemLedgerEntry."Variant Code";
+                    if ItemLedgerEntry."Serial No." = ScanCode then
+                        TempCandidate."Serial No." := ItemLedgerEntry."Serial No.";
+                    TempCandidate."Lot No." := ItemLedgerEntry."Lot No.";
+                end;
+            end;
+        end;
+        if not KnownIdentity then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                KnownIdentity := ItemReference.FindFirst();
+                if KnownIdentity then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not KnownIdentity then begin
+                ItemReference.Reset();
+                ItemReference.SetRange("Reference No.", ScanCode);
+                KnownIdentity := ItemReference.FindFirst();
+            end;
+            if KnownIdentity then begin
+                TempCandidate."Item No." := ItemReference."Item No.";
+                TempCandidate."Variant Code" := ItemReference."Variant Code";
+            end;
+        end;
+        if not KnownIdentity then begin
+            OnAfterResolveFreePutAwayItemScan(ScanValue, 'MDE FreePutAway', FreePutAwayContext, TempCandidate, IsHandled, Success, ErrorText);
+            if not IsHandled then begin
+                ErrorText := StrSubstNo(UnknownErr, FreePutAwayContext."Location Code", FreePutAwayContext."Transfer Bin Code", ScanValue);
+                exit(false);
+            end;
+            KnownIdentity := true;
+            if not Success then begin
+                if ErrorText = '' then
+                    ErrorText := StrSubstNo(UnknownErr, FreePutAwayContext."Location Code", FreePutAwayContext."Transfer Bin Code", ScanValue);
+                exit(false);
+            end;
+        end;
+        ErrorText := StrSubstNo(IdentityErr, FreePutAwayContext."Location Code", FreePutAwayContext."Transfer Bin Code", TempCandidate."Item No.", TempCandidate."Variant Code");
+        if not Item.Get(TempCandidate."Item No.") then
+            exit(false);
+        Clear(ItemVariant);
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+            if TempCandidate."Variant Code" = '' then
+                exit(false);
+        if TempCandidate."Variant Code" <> '' then begin
+            if not ItemVariant.Get(Item."No.", TempCandidate."Variant Code") then
+                exit(false);
+            if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                if (ItemVariant."BET FN Colour" = '') or (ItemVariant."BET FN Size Run" = '') or (ItemVariant."BET FN Size" = '') then
+                    exit(false);
+        end;
+        TempCandidate.Colour := ItemVariant."BET FN Colour";
+        TempCandidate."Size Run" := ItemVariant."BET FN Size Run";
+        TempCandidate.Size := ItemVariant."BET FN Size";
+        TempCandidate."Colour Description" := '';
+        TempCandidate."Item Descr." := Item.Description;
+        if TempCandidate."Variant Code" <> '' then begin
+            ItemVariant.CalcFields("BET FN Colour Description");
+            TempCandidate."Colour Description" := ItemVariant."BET FN Colour Description";
+        end;
+        TempCandidate.Barcode := '';
+        if StrLen(ScanCode) <= MaxStrLen(TempCandidate.Barcode) then
+            TempCandidate.Barcode := CopyStr(ScanCode, 1, MaxStrLen(TempCandidate.Barcode));
+        Clear(ItemTrackingCode);
+        if Item."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(Item."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if SerialTracked then
+            if TempCandidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, FreePutAwayContext."Location Code", FreePutAwayContext."Transfer Bin Code", Item."No.");
+                exit(false);
+            end;
+        if LotTracked then
+            if TempCandidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, FreePutAwayContext."Location Code", FreePutAwayContext."Transfer Bin Code", Item."No.");
+                exit(false);
+            end;
+        if TempCandidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if TempCandidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            IdentityCode := TempCandidate."Serial No.";
+            if IdentityCode = '' then
+                IdentityCode := TempCandidate."Lot No.";
+            if StrLen(IdentityCode) > MaxStrLen(IdentificationCard."No.") then
+                exit(false);
+            if not IdentificationCard.Get(CopyStr(IdentityCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                exit(false);
+            if (IdentificationCard."Item No." <> Item."No.") or (IdentificationCard."Variant Code" <> TempCandidate."Variant Code") or
+               (IdentificationCard."Ident Numbers Type Enum" <> Item."BET FN Ident Nos Type Enum") then
+                exit(false);
+            if SerialTracked then
+                if LotTracked then
+                    if TempCandidate."Lot No." <> IdentificationCard."Main Ident No." then
+                        exit(false);
+        end;
+        if TempCandidate.GTIN <> '' then begin
+            if not (StrLen(TempCandidate.GTIN) in [8, 12, 13, 14]) then
+                exit(false);
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", TempCandidate.GTIN);
+            ItemReference.SetRange("Item No.", TempCandidate."Item No.");
+            ItemReference.SetRange("Variant Code", TempCandidate."Variant Code");
+            if ItemReference.IsEmpty() then
+                exit(false);
+        end;
+        TempCandidate."Location Code" := FreePutAwayContext."Location Code";
+        TempCandidate."Transfer Bin Code" := FreePutAwayContext."Transfer Bin Code";
+        TempCandidate."Bin Code" := '';
+        TempCandidate.Quantity := FreePutAwayContext.Quantity;
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolveFreePutAwayItemScan(ScanValue: Text; ProcessContext: Text; FreePutAwayContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
+    end;
+
+    procedure ResolveFreeTakeItemScan(ScanValue: Text; FreeTakeContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var KnownIdentity: Boolean; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        IdentityCode: Code[50];
+        IsHandled: Boolean;
+        Success: Boolean;
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        LengthErr: Label 'Free take in location %1 from bin %2 to bin %3 requires a scan of 1 to 50 characters. Scan the complete existing identity or item reference.', Comment = '%1 = location, %2 = source bin, %3 = target bin';
+        UnknownErr: Label 'Free take in location %1 from bin %2 to bin %3 does not recognize scan %4. Check the existing identity or item reference.', Comment = '%1 = location, %2 = source bin, %3 = target bin, %4 = scan';
+        AmbiguousReferenceErr: Label 'Free take in location %1 from bin %2 to bin %3 cannot resolve reference %4 because it identifies different items or variants. Scan a reference assigned to exactly one item and variant.', Comment = '%1 = location, %2 = source bin, %3 = target bin, %4 = scan';
+        IdentityErr: Label 'Free take in location %1 from bin %2 has invalid identity data for item %3, variant %4. Check its existing identification card, variant and tracking setup.', Comment = '%1 = location, %2 = source bin, %3 = item, %4 = variant';
+        SerialErr: Label 'Free take in location %1 from bin %2 requires the existing serial number for item %3. Scan the serial identity, not a GTIN, reference or lot.', Comment = '%1 = location, %2 = source bin, %3 = item';
+        LotErr: Label 'Free take in location %1 from bin %2 requires the existing lot number for item %3. Scan the lot identity, not a GTIN or reference.', Comment = '%1 = location, %2 = source bin, %3 = item';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        KnownIdentity := false;
+        if (ScanValue = '') or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", FreeTakeContext."Transfer Bin Code");
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        WarehouseSetup.Get();
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No."))) then begin
+                    KnownIdentity := true;
+                    TempCandidate."Item No." := IdentificationCard."Item No.";
+                    TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                    if Item.Get(IdentificationCard."Item No.") then
+                        if Item."Item Tracking Code" <> '' then
+                            if ItemTrackingCode.Get(Item."Item Tracking Code") then
+                                if ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking" then begin
+                                    TempCandidate."Serial No." := IdentificationCard."No.";
+                                    TempCandidate."Lot No." := IdentificationCard."Main Ident No.";
+                                end else
+                                    if ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking" then
+                                        TempCandidate."Lot No." := IdentificationCard."No.";
+                end;
+            if not KnownIdentity then begin
+                ItemLedgerEntry.SetRange("Location Code", FreeTakeContext."Location Code");
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                KnownIdentity := ItemLedgerEntry.FindFirst();
+                if not KnownIdentity then begin
+                    ItemLedgerEntry.SetRange("Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    KnownIdentity := ItemLedgerEntry.FindFirst();
+                end;
+                if KnownIdentity then begin
+                    TempCandidate."Item No." := ItemLedgerEntry."Item No.";
+                    TempCandidate."Variant Code" := ItemLedgerEntry."Variant Code";
+                    if ItemLedgerEntry."Serial No." = ScanCode then
+                        TempCandidate."Serial No." := ItemLedgerEntry."Serial No.";
+                    TempCandidate."Lot No." := ItemLedgerEntry."Lot No.";
+                end;
+            end;
+        end;
+        if not KnownIdentity then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                KnownIdentity := ItemReference.FindFirst();
+                if KnownIdentity then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not KnownIdentity then begin
+                ItemReference.Reset();
+                ItemReference.SetRange("Reference No.", ScanCode);
+                KnownIdentity := ItemReference.FindFirst();
+            end;
+            if KnownIdentity then begin
+                TempCandidate."Item No." := ItemReference."Item No.";
+                TempCandidate."Variant Code" := ItemReference."Variant Code";
+                ErrorText := StrSubstNo(AmbiguousReferenceErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", FreeTakeContext."Transfer Bin Code", ScanValue);
+                ItemReference.SetFilter("Item No.", '<>%1', TempCandidate."Item No.");
+                if not ItemReference.IsEmpty() then
+                    exit(false);
+                ItemReference.SetRange("Item No.", TempCandidate."Item No.");
+                ItemReference.SetFilter("Variant Code", '<>%1', TempCandidate."Variant Code");
+                if not ItemReference.IsEmpty() then
+                    exit(false);
+            end;
+        end;
+        if not KnownIdentity then begin
+            OnAfterResolveFreeTakeItemScan(ScanValue, 'MDE FreeTake', FreeTakeContext, TempCandidate, IsHandled, Success, ErrorText);
+            if not IsHandled then begin
+                ErrorText := StrSubstNo(UnknownErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", FreeTakeContext."Transfer Bin Code", ScanValue);
+                exit(false);
+            end;
+            KnownIdentity := true;
+            if not Success then begin
+                if ErrorText = '' then
+                    ErrorText := StrSubstNo(UnknownErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", FreeTakeContext."Transfer Bin Code", ScanValue);
+                exit(false);
+            end;
+        end;
+        ErrorText := StrSubstNo(IdentityErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", TempCandidate."Item No.", TempCandidate."Variant Code");
+        if not Item.Get(TempCandidate."Item No.") then
+            exit(false);
+        Clear(ItemVariant);
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+            if TempCandidate."Variant Code" = '' then
+                exit(false);
+        if TempCandidate."Variant Code" <> '' then begin
+            if not ItemVariant.Get(Item."No.", TempCandidate."Variant Code") then
+                exit(false);
+            if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                if (ItemVariant."BET FN Colour" = '') or (ItemVariant."BET FN Size Run" = '') or (ItemVariant."BET FN Size" = '') then
+                    exit(false);
+        end;
+        TempCandidate.Colour := ItemVariant."BET FN Colour";
+        TempCandidate."Size Run" := ItemVariant."BET FN Size Run";
+        TempCandidate.Size := ItemVariant."BET FN Size";
+        TempCandidate."Colour Description" := '';
+        TempCandidate."Item Descr." := Item.Description;
+        if TempCandidate."Variant Code" <> '' then begin
+            ItemVariant.CalcFields("BET FN Colour Description");
+            TempCandidate."Colour Description" := ItemVariant."BET FN Colour Description";
+        end;
+        TempCandidate.Barcode := '';
+        if StrLen(ScanCode) <= MaxStrLen(TempCandidate.Barcode) then
+            TempCandidate.Barcode := CopyStr(ScanCode, 1, MaxStrLen(TempCandidate.Barcode));
+        Clear(ItemTrackingCode);
+        if Item."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(Item."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if SerialTracked then
+            if TempCandidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", Item."No.");
+                exit(false);
+            end;
+        if LotTracked then
+            if TempCandidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, FreeTakeContext."Location Code", FreeTakeContext."Bin Code", Item."No.");
+                exit(false);
+            end;
+        if TempCandidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if TempCandidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            IdentityCode := TempCandidate."Serial No.";
+            if IdentityCode = '' then
+                IdentityCode := TempCandidate."Lot No.";
+            if StrLen(IdentityCode) > MaxStrLen(IdentificationCard."No.") then
+                exit(false);
+            if not IdentificationCard.Get(CopyStr(IdentityCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                exit(false);
+            if (IdentificationCard."Item No." <> Item."No.") or (IdentificationCard."Variant Code" <> TempCandidate."Variant Code") or
+               (IdentificationCard."Ident Numbers Type Enum" <> Item."BET FN Ident Nos Type Enum") then
+                exit(false);
+            if SerialTracked then
+                if LotTracked then
+                    if TempCandidate."Lot No." <> IdentificationCard."Main Ident No." then
+                        exit(false);
+        end;
+        if TempCandidate.GTIN <> '' then begin
+            if not (StrLen(TempCandidate.GTIN) in [8, 12, 13, 14]) then
+                exit(false);
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", TempCandidate.GTIN);
+            ItemReference.SetRange("Item No.", TempCandidate."Item No.");
+            ItemReference.SetRange("Variant Code", TempCandidate."Variant Code");
+            if ItemReference.IsEmpty() then
+                exit(false);
+        end;
+        TempCandidate."Location Code" := FreeTakeContext."Location Code";
+        TempCandidate."Bin Code" := FreeTakeContext."Bin Code";
+        TempCandidate."Transfer Bin Code" := FreeTakeContext."Transfer Bin Code";
+        TempCandidate.Quantity := FreeTakeContext.Quantity;
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolveFreeTakeItemScan(ScanValue: Text; ProcessContext: Text; FreeTakeContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
+    end;
+
+    procedure ResolvePutAwayItemScan(ScanValue: Text; PutAwayContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var KnownIdentity: Boolean; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        IdentityCode: Code[50];
+        IsHandled: Boolean;
+        Success: Boolean;
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        LengthErr: Label 'Put-away %1 in location %2 requires a scan of 1 to 50 characters. Scan the complete existing identity or item reference.', Comment = '%1 = document, %2 = location';
+        UnknownErr: Label 'Put-away %1 in location %2 does not recognize scan %3. Check the existing identity or item reference.', Comment = '%1 = document, %2 = location, %3 = scan';
+        IdentityErr: Label 'Put-away %1 in location %2 has invalid identity data for item %3, variant %4. Check its existing identification card, variant and tracking setup.', Comment = '%1 = document, %2 = location, %3 = item, %4 = variant';
+        SerialErr: Label 'Put-away %1 in location %2 requires the existing serial number for item %3. Scan the serial identity, not a GTIN, reference or lot.', Comment = '%1 = document, %2 = location, %3 = item';
+        LotErr: Label 'Put-away %1 in location %2 requires the existing lot number for item %3. Scan the lot identity, not a GTIN or reference.', Comment = '%1 = document, %2 = location, %3 = item';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        KnownIdentity := false;
+        if (ScanValue = '') or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, PutAwayContext."Source Document No.", PutAwayContext."Location Code");
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        WarehouseSetup.Get();
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No."))) then begin
+                    KnownIdentity := true;
+                    TempCandidate."Item No." := IdentificationCard."Item No.";
+                    TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                    if Item.Get(IdentificationCard."Item No.") then
+                        if Item."Item Tracking Code" <> '' then
+                            if ItemTrackingCode.Get(Item."Item Tracking Code") then
+                                if ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking" then begin
+                                    TempCandidate."Serial No." := IdentificationCard."No.";
+                                    TempCandidate."Lot No." := IdentificationCard."Main Ident No.";
+                                end else
+                                    if ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking" then
+                                        TempCandidate."Lot No." := IdentificationCard."No.";
+                end;
+            if not KnownIdentity then
+                if PutAwayContext."Source Document No." <> '' then begin
+                    WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type"::"Put-away");
+                    WarehouseActivityLine.SetRange("No.", PutAwayContext."Source Document No.");
+                    WarehouseActivityLine.SetRange("Location Code", PutAwayContext."Location Code");
+                    WarehouseActivityLine.SetFilter("Qty. Outstanding", '>0');
+                    WarehouseActivityLine.SetRange("Serial No.", ScanCode);
+                    KnownIdentity := WarehouseActivityLine.FindFirst();
+                    if not KnownIdentity then begin
+                        WarehouseActivityLine.SetRange("Serial No.");
+                        WarehouseActivityLine.SetRange("Lot No.", ScanCode);
+                        KnownIdentity := WarehouseActivityLine.FindFirst();
+                    end;
+                    if KnownIdentity then begin
+                        TempCandidate."Item No." := WarehouseActivityLine."Item No.";
+                        TempCandidate."Variant Code" := WarehouseActivityLine."Variant Code";
+                        if WarehouseActivityLine."Serial No." = ScanCode then
+                            TempCandidate."Serial No." := WarehouseActivityLine."Serial No.";
+                        TempCandidate."Lot No." := WarehouseActivityLine."Lot No.";
+                    end;
+                end;
+            if not KnownIdentity then begin
+                ItemLedgerEntry.SetRange("Location Code", PutAwayContext."Location Code");
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                KnownIdentity := ItemLedgerEntry.FindFirst();
+                if not KnownIdentity then begin
+                    ItemLedgerEntry.SetRange("Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    KnownIdentity := ItemLedgerEntry.FindFirst();
+                end;
+                if KnownIdentity then begin
+                    TempCandidate."Item No." := ItemLedgerEntry."Item No.";
+                    TempCandidate."Variant Code" := ItemLedgerEntry."Variant Code";
+                    if ItemLedgerEntry."Serial No." = ScanCode then
+                        TempCandidate."Serial No." := ItemLedgerEntry."Serial No.";
+                    TempCandidate."Lot No." := ItemLedgerEntry."Lot No.";
+                end;
+            end;
+        end;
+        if not KnownIdentity then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                KnownIdentity := ItemReference.FindFirst();
+                if KnownIdentity then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not KnownIdentity then begin
+                ItemReference.Reset();
+                ItemReference.SetRange("Reference No.", ScanCode);
+                KnownIdentity := ItemReference.FindFirst();
+            end;
+            if KnownIdentity then begin
+                TempCandidate."Item No." := ItemReference."Item No.";
+                TempCandidate."Variant Code" := ItemReference."Variant Code";
+            end;
+        end;
+        if not KnownIdentity then begin
+            OnAfterResolvePutAwayItemScan(ScanValue, 'MDE PutAway', PutAwayContext, TempCandidate, IsHandled, Success, ErrorText);
+            if not IsHandled then begin
+                ErrorText := StrSubstNo(UnknownErr, PutAwayContext."Source Document No.", PutAwayContext."Location Code", ScanValue);
+                exit(false);
+            end;
+            KnownIdentity := true;
+            if not Success then begin
+                if ErrorText = '' then
+                    ErrorText := StrSubstNo(UnknownErr, PutAwayContext."Source Document No.", PutAwayContext."Location Code", ScanValue);
+                exit(false);
+            end;
+        end;
+        ErrorText := StrSubstNo(IdentityErr, PutAwayContext."Source Document No.", PutAwayContext."Location Code", TempCandidate."Item No.", TempCandidate."Variant Code");
+        if not Item.Get(TempCandidate."Item No.") then
+            exit(false);
+        Clear(ItemVariant);
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+            if TempCandidate."Variant Code" = '' then
+                exit(false);
+        if TempCandidate."Variant Code" <> '' then begin
+            if not ItemVariant.Get(Item."No.", TempCandidate."Variant Code") then
+                exit(false);
+            if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                if (ItemVariant."BET FN Colour" = '') or (ItemVariant."BET FN Size Run" = '') or (ItemVariant."BET FN Size" = '') then
+                    exit(false);
+        end;
+        TempCandidate.Colour := ItemVariant."BET FN Colour";
+        TempCandidate."Size Run" := ItemVariant."BET FN Size Run";
+        TempCandidate.Size := ItemVariant."BET FN Size";
+        TempCandidate."Item Descr." := Item.Description;
+        if TempCandidate."Variant Code" <> '' then begin
+            ItemVariant.CalcFields("BET FN Colour Description");
+            TempCandidate."Colour Description" := ItemVariant."BET FN Colour Description";
+        end;
+        if StrLen(ScanCode) <= MaxStrLen(TempCandidate.Barcode) then
+            TempCandidate.Barcode := CopyStr(ScanCode, 1, MaxStrLen(TempCandidate.Barcode));
+        Clear(ItemTrackingCode);
+        if Item."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(Item."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if SerialTracked then
+            if TempCandidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, PutAwayContext."Source Document No.", PutAwayContext."Location Code", Item."No.");
+                exit(false);
+            end;
+        if LotTracked then
+            if TempCandidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, PutAwayContext."Source Document No.", PutAwayContext."Location Code", Item."No.");
+                exit(false);
+            end;
+        if TempCandidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if TempCandidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            IdentityCode := TempCandidate."Serial No.";
+            if IdentityCode = '' then
+                IdentityCode := TempCandidate."Lot No.";
+            if StrLen(IdentityCode) > MaxStrLen(IdentificationCard."No.") then
+                exit(false);
+            if not IdentificationCard.Get(CopyStr(IdentityCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                exit(false);
+            if (IdentificationCard."Item No." <> Item."No.") or (IdentificationCard."Variant Code" <> TempCandidate."Variant Code") or
+               (IdentificationCard."Ident Numbers Type Enum" <> Item."BET FN Ident Nos Type Enum") then
+                exit(false);
+            if SerialTracked then
+                if LotTracked then
+                    if TempCandidate."Lot No." <> IdentificationCard."Main Ident No." then
+                        exit(false);
+        end;
+        if TempCandidate.GTIN <> '' then begin
+            ItemReference.Reset();
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", TempCandidate.GTIN);
+            ItemReference.SetRange("Item No.", TempCandidate."Item No.");
+            ItemReference.SetRange("Variant Code", TempCandidate."Variant Code");
+            if ItemReference.IsEmpty() then
+                exit(false);
+        end;
+        TempCandidate."Location Code" := PutAwayContext."Location Code";
+        TempCandidate."Source Document No." := PutAwayContext."Source Document No.";
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolvePutAwayItemScan(ScanValue: Text; ProcessContext: Text; PutAwayContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
+    end;
+
+    procedure ResolveReceiptItemScan(ScanValue: Text; ReceiptContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var KnownIdentity: Boolean; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ReservationEntry: Record "Reservation Entry";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        IsHandled: Boolean;
+        Success: Boolean;
+        LengthErr: Label 'Receipt %1 in location %2 requires a scan of 1 to 50 characters. Scan the complete identity or reference.', Comment = '%1 = receipt, %2 = location';
+        UnknownErr: Label 'Receipt %1 in location %2 does not recognize scan %3. Check the existing identity or item reference.', Comment = '%1 = receipt, %2 = location, %3 = scan';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        KnownIdentity := false;
+        if (ScanValue = '') or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, ReceiptContext."Whse. Receipt No.", ReceiptContext."Location Code");
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        WarehouseSetup.Get();
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No."))) then begin
+                    KnownIdentity := true;
+                    TempCandidate."Item No." := IdentificationCard."Item No.";
+                    TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                    case IdentificationCard."Ident Numbers Type Enum" of
+                        IdentificationCard."Ident Numbers Type Enum"::"Single Ident":
+                            begin
+                                TempCandidate."Serial No." := IdentificationCard."No.";
+                                TempCandidate."Lot No." := IdentificationCard."Main Ident No.";
+                            end;
+                        IdentificationCard."Ident Numbers Type Enum"::"Group Ident":
+                            TempCandidate."Lot No." := IdentificationCard."No.";
+                        else
+                            if Item.Get(IdentificationCard."Item No.") then
+                                if Item."Item Tracking Code" <> '' then
+                                    if ItemTrackingCode.Get(Item."Item Tracking Code") then
+                                        if ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking" then begin
+                                            TempCandidate."Serial No." := IdentificationCard."No.";
+                                            TempCandidate."Lot No." := IdentificationCard."Main Ident No.";
+                                        end else
+                                            if ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking" then
+                                                TempCandidate."Lot No." := IdentificationCard."No.";
+                    end;
+                end;
+            if not KnownIdentity then begin
+                WarehouseReceiptLine.SetRange("No.", ReceiptContext."Whse. Receipt No.");
+                if WarehouseReceiptLine.FindSet() then
+                    repeat
+                        ReservationEntry.Reset();
+                        ReservationEntry.SetRange("Source Type", WarehouseReceiptLine."Source Type");
+                        ReservationEntry.SetRange("Source Subtype", WarehouseReceiptLine."Source Subtype");
+                        ReservationEntry.SetRange("Source ID", WarehouseReceiptLine."Source No.");
+                        ReservationEntry.SetRange("Source Ref. No.", WarehouseReceiptLine."Source Line No.");
+                        ReservationEntry.SetRange("Item No.", WarehouseReceiptLine."Item No.");
+                        ReservationEntry.SetRange("Variant Code", WarehouseReceiptLine."Variant Code");
+                        ReservationEntry.SetRange("Serial No.", ScanCode);
+                        KnownIdentity := ReservationEntry.FindFirst();
+                        if not KnownIdentity then begin
+                            ReservationEntry.SetRange("Serial No.");
+                            ReservationEntry.SetRange("Lot No.", ScanCode);
+                            KnownIdentity := ReservationEntry.FindFirst();
+                        end;
+                        if KnownIdentity then begin
+                            TempCandidate."Item No." := ReservationEntry."Item No.";
+                            TempCandidate."Variant Code" := ReservationEntry."Variant Code";
+                            if ReservationEntry."Serial No." = ScanCode then
+                                TempCandidate."Serial No." := ReservationEntry."Serial No.";
+                            TempCandidate."Lot No." := ReservationEntry."Lot No.";
+                        end;
+                    until (WarehouseReceiptLine.Next() = 0) or KnownIdentity;
+            end;
+            if not KnownIdentity then begin
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                KnownIdentity := ItemLedgerEntry.FindFirst();
+                if not KnownIdentity then begin
+                    ItemLedgerEntry.SetRange("Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    KnownIdentity := ItemLedgerEntry.FindFirst();
+                end;
+                if KnownIdentity then begin
+                    TempCandidate."Item No." := ItemLedgerEntry."Item No.";
+                    TempCandidate."Variant Code" := ItemLedgerEntry."Variant Code";
+                    if ItemLedgerEntry."Serial No." = ScanCode then
+                        TempCandidate."Serial No." := ItemLedgerEntry."Serial No.";
+                    TempCandidate."Lot No." := ItemLedgerEntry."Lot No.";
+                end;
+            end;
+        end;
+        if not KnownIdentity then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                KnownIdentity := ItemReference.FindFirst();
+                if KnownIdentity then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not KnownIdentity then begin
+                ItemReference.Reset();
+                ItemReference.SetRange("Reference No.", ScanCode);
+                KnownIdentity := ItemReference.FindFirst();
+            end;
+            if KnownIdentity then begin
+                TempCandidate."Item No." := ItemReference."Item No.";
+                TempCandidate."Variant Code" := ItemReference."Variant Code";
+            end;
+        end;
+        if not KnownIdentity then begin
+            OnAfterResolveReceiptItemScan(ScanValue, 'MDE Receipt', ReceiptContext, TempCandidate, IsHandled, Success, ErrorText);
+            if IsHandled then begin
+                KnownIdentity := true;
+                if not Success then begin
+                    if ErrorText = '' then
+                        ErrorText := StrSubstNo(UnknownErr, ReceiptContext."Whse. Receipt No.", ReceiptContext."Location Code", ScanValue);
+                    exit(false);
+                end;
+            end else begin
+                ErrorText := StrSubstNo(UnknownErr, ReceiptContext."Whse. Receipt No.", ReceiptContext."Location Code", ScanValue);
+                exit(false);
+            end;
+        end;
+        if not CheckReceiptIdentity(ReceiptContext, TempCandidate, ErrorText) then
+            exit(false);
+        TempCandidate."Location Code" := ReceiptContext."Location Code";
+        TempCandidate."Whse. Receipt No." := ReceiptContext."Whse. Receipt No.";
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    local procedure CheckReceiptIdentity(ReceiptContext: Record "BET FN MDE Process"; var Candidate: Record "BET FN MDE Process" temporary; var ErrorText: Text): Boolean
+    var
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        ScanCheckLine: Record "BET FN Scan Check Line";
+        IdentityCode: Code[50];
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        InvalidErr: Label 'Receipt %1 in location %2 has an invalid identity for item %3, variant %4. Check the existing identification, variant and tracking setup.', Comment = '%1 = receipt, %2 = location, %3 = item, %4 = variant';
+        SerialErr: Label 'Receipt %1 requires the serial number for item %2. Scan its existing serial identity, not a GTIN, reference or lot.', Comment = '%1 = receipt, %2 = item';
+        LotErr: Label 'Receipt %1 requires the lot number for item %2. Scan its existing lot identity.', Comment = '%1 = receipt, %2 = item';
+        LengthErr: Label 'Receipt %1 cannot record serial %2 or lot %3 in its existing tracking fields. Use an identity fitting the scan-control fields; no value was shortened.', Comment = '%1 = receipt, %2 = serial, %3 = lot';
+    begin
+        ErrorText := StrSubstNo(InvalidErr, ReceiptContext."Whse. Receipt No.", ReceiptContext."Location Code", Candidate."Item No.", Candidate."Variant Code");
+        if not Item.Get(Candidate."Item No.") then
+            exit(false);
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+            if Candidate."Variant Code" = '' then
+                exit(false);
+        if Candidate."Variant Code" <> '' then begin
+            if not ItemVariant.Get(Item."No.", Candidate."Variant Code") then
+                exit(false);
+            if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                if (ItemVariant."BET FN Colour" = '') or (ItemVariant."BET FN Size Run" = '') or (ItemVariant."BET FN Size" = '') then
+                    exit(false);
+        end;
+        Candidate.Colour := ItemVariant."BET FN Colour";
+        Candidate."Size Run" := ItemVariant."BET FN Size Run";
+        Candidate.Size := ItemVariant."BET FN Size";
+        if Item."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(Item."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if SerialTracked then
+            if Candidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, ReceiptContext."Whse. Receipt No.", Item."No.");
+                exit(false);
+            end;
+        if LotTracked then
+            if Candidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, ReceiptContext."Whse. Receipt No.", Item."No.");
+                exit(false);
+            end;
+        if Candidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if Candidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if (StrLen(Candidate."Serial No.") > MaxStrLen(ScanCheckLine."Serial No.")) or (StrLen(Candidate."Lot No.") > MaxStrLen(ScanCheckLine."Lot No.")) then begin
+            ErrorText := StrSubstNo(LengthErr, ReceiptContext."Whse. Receipt No.", Candidate."Serial No.", Candidate."Lot No.");
+            exit(false);
+        end;
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            IdentityCode := Candidate."Serial No.";
+            if IdentityCode = '' then
+                IdentityCode := Candidate."Lot No.";
+            if StrLen(IdentityCode) > MaxStrLen(IdentificationCard."No.") then
+                exit(false);
+            if not IdentificationCard.Get(CopyStr(IdentityCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                exit(false);
+            if (IdentificationCard."Item No." <> Item."No.") or (IdentificationCard."Variant Code" <> Candidate."Variant Code") or
+               (IdentificationCard."Ident Numbers Type Enum" <> Item."BET FN Ident Nos Type Enum") then
+                exit(false);
+            if SerialTracked then
+                if LotTracked then
+                    if Candidate."Lot No." <> IdentificationCard."Main Ident No." then
+                        exit(false);
+        end;
+        if Candidate.GTIN <> '' then begin
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", Candidate.GTIN);
+            ItemReference.SetRange("Item No.", Candidate."Item No.");
+            ItemReference.SetRange("Variant Code", Candidate."Variant Code");
+            if ItemReference.IsEmpty() then
+                exit(false);
+        end;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolveReceiptItemScan(ScanValue: Text; ProcessContext: Text; ReceiptContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
+    end;
+
+    procedure ResolveInventoryItemScan(ScanValue: Text; InventoryContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        IdentityFound: Boolean;
+        IsHandled: Boolean;
+        ProjectSuccess: Boolean;
+        LengthErr: Label 'Inventory scan %1 for order %2, recording %3 in location %4 must contain 1 to 50 characters. Scan the complete identity or reference.', Comment = '%1 = scan, %2 = order, %3 = recording, %4 = location';
+        LocationErr: Label 'Inventory order %1, recording %2 has invalid location %3. Select an existing location whose code contains at most 10 characters.', Comment = '%1 = order, %2 = recording, %3 = location';
+        SetupErr: Label 'Inventory in location %1 requires Fashion warehouse setup. Complete Warehouse Setup before scanning.', Comment = '%1 = location';
+        UnknownErr: Label 'Inventory scan %1 for order %2, recording %3 in location %4 is unknown. Check the existing identity or item reference.', Comment = '%1 = scan, %2 = order, %3 = recording, %4 = location';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        if (StrLen(ScanValue) = 0) or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, ScanValue, InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code");
+            exit(false);
+        end;
+        if StrLen(InventoryContext."Location Code") > 10 then begin
+            ErrorText := StrSubstNo(LocationErr, InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code");
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        if not WarehouseSetup.Get() then begin
+            ErrorText := StrSubstNo(SetupErr, InventoryContext."Location Code");
+            exit(false);
+        end;
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                    if IdentificationCard."Ident Numbers Type Enum" in [IdentificationCard."Ident Numbers Type Enum"::"Single Ident", IdentificationCard."Ident Numbers Type Enum"::"Group Ident"] then begin
+                        IdentityFound := true;
+                        TempCandidate."Item No." := IdentificationCard."Item No.";
+                        TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                        if IdentificationCard."Ident Numbers Type Enum" = IdentificationCard."Ident Numbers Type Enum"::"Single Ident" then
+                            TempCandidate."Serial No." := IdentificationCard."No."
+                        else
+                            TempCandidate."Lot No." := IdentificationCard."No.";
+                    end;
+            if not IdentityFound then begin
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                IdentityFound := ItemLedgerEntry.FindFirst();
+                if not IdentityFound then begin
+                    ItemLedgerEntry.SetRange("Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    IdentityFound := ItemLedgerEntry.FindFirst();
+                end;
+                if IdentityFound then begin
+                    TempCandidate."Item No." := ItemLedgerEntry."Item No.";
+                    TempCandidate."Variant Code" := ItemLedgerEntry."Variant Code";
+                    if ItemLedgerEntry."Serial No." = ScanCode then
+                        TempCandidate."Serial No." := ItemLedgerEntry."Serial No.";
+                    TempCandidate."Lot No." := ItemLedgerEntry."Lot No.";
+                end;
+            end;
+        end;
+        if not IdentityFound then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                IdentityFound := ItemReference.FindFirst();
+                if IdentityFound then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not IdentityFound then begin
+                ItemReference.Reset();
+                ItemReference.SetCurrentKey("Reference Type", "Reference No.");
+                ItemReference.SetRange("Reference No.", ScanCode);
+                IdentityFound := ItemReference.FindFirst();
+            end;
+            if IdentityFound then begin
+                TempCandidate."Item No." := ItemReference."Item No.";
+                TempCandidate."Variant Code" := ItemReference."Variant Code";
+            end;
+        end;
+        if not IdentityFound then begin
+            OnAfterResolveInventoryItemScan(ScanValue, 'MDE Inventory', InventoryContext, TempCandidate, IsHandled, ProjectSuccess, ErrorText);
+            if IsHandled then
+                IdentityFound := ProjectSuccess;
+        end;
+        if not IdentityFound then begin
+            if ErrorText = '' then
+                ErrorText := StrSubstNo(UnknownErr, ScanValue, InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code");
+            exit(false);
+        end;
+        if not CheckInventoryIdentity(ScanValue, InventoryContext, TempCandidate, ErrorText) then
+            exit(false);
+        TempCandidate."Location Code" := InventoryContext."Location Code";
+        TempCandidate."Bin Code" := InventoryContext."Bin Code";
+        TempCandidate."Phys. Inventory Order No." := InventoryContext."Phys. Inventory Order No.";
+        TempCandidate."Phys. Inventory Recording No." := InventoryContext."Phys. Inventory Recording No.";
+        TempCandidate.Quantity := 1;
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    local procedure CheckInventoryIdentity(ScanValue: Text; InventoryContext: Record "BET FN MDE Process"; var Candidate: Record "BET FN MDE Process" temporary; var ErrorText: Text): Boolean
+    var
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        IdentityCode: Code[50];
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        InvalidErr: Label 'Inventory scan %1 for item %2, order %3, recording %4 in location %5 has an invalid item, variant or tracking assignment. Check the existing identification and item setup.', Comment = '%1 = scan, %2 = item, %3 = order, %4 = recording, %5 = location';
+        SerialErr: Label 'Inventory for item %1, order %2, recording %3 in location %4 requires its serial number. Scan the existing serial identity instead of %5.', Comment = '%1 = item, %2 = order, %3 = recording, %4 = location, %5 = scan';
+        LotErr: Label 'Inventory for item %1, order %2, recording %3 in location %4 requires its lot number. Scan the existing lot identity instead of %5.', Comment = '%1 = item, %2 = order, %3 = recording, %4 = location, %5 = scan';
+    begin
+        ErrorText := StrSubstNo(InvalidErr, ScanValue, Candidate."Item No.", InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code");
+        if not Item.Get(Candidate."Item No.") then
+            exit(false);
+        if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then begin
+            if Candidate."Variant Code" = '' then
+                exit(false);
+            if not ItemVariant.Get(Item."No.", Candidate."Variant Code") then
+                exit(false);
+            if (ItemVariant."BET FN Colour" = '') or (ItemVariant."BET FN Size Run" = '') or (ItemVariant."BET FN Size" = '') then
+                exit(false);
+        end else
+            if Candidate."Variant Code" <> '' then
+                if not ItemVariant.Get(Item."No.", Candidate."Variant Code") then
+                    exit(false);
+        Candidate.Colour := ItemVariant."BET FN Colour";
+        Candidate."Size Run" := ItemVariant."BET FN Size Run";
+        Candidate.Size := ItemVariant."BET FN Size";
+        if Item."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(Item."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if SerialTracked then
+            if Candidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, Item."No.", InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code", ScanValue);
+                exit(false);
+            end;
+        if not SerialTracked then
+            if LotTracked then
+                if Candidate."Lot No." = '' then begin
+                    ErrorText := StrSubstNo(LotErr, Item."No.", InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code", ScanValue);
+                    exit(false);
+                end;
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::"Single Ident", Item."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            IdentityCode := Candidate."Serial No.";
+            if IdentityCode = '' then
+                IdentityCode := Candidate."Lot No.";
+            if StrLen(IdentityCode) > MaxStrLen(IdentificationCard."No.") then
+                exit(false);
+            if not IdentificationCard.Get(CopyStr(IdentityCode, 1, MaxStrLen(IdentificationCard."No."))) then
+                exit(false);
+            if (IdentificationCard."Item No." <> Item."No.") or (IdentificationCard."Variant Code" <> Candidate."Variant Code") then
+                exit(false);
+            if IdentificationCard."Ident Numbers Type Enum" <> Item."BET FN Ident Nos Type Enum" then
+                exit(false);
+            if SerialTracked then begin
+                if IdentificationCard."Ident Numbers Type Enum" <> IdentificationCard."Ident Numbers Type Enum"::"Single Ident" then
+                    exit(false);
+                if LotTracked then begin
+                    if Candidate."Lot No." = '' then
+                        Candidate."Lot No." := IdentificationCard."Main Ident No.";
+                    if Candidate."Lot No." <> IdentificationCard."Main Ident No." then
+                        exit(false);
+                end;
+            end else
+                if IdentificationCard."Ident Numbers Type Enum" <> IdentificationCard."Ident Numbers Type Enum"::"Group Ident" then
+                    exit(false);
+        end;
+        if LotTracked then
+            if Candidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, Item."No.", InventoryContext."Phys. Inventory Order No.", InventoryContext."Phys. Inventory Recording No.", InventoryContext."Location Code", ScanValue);
+                exit(false);
+            end;
+        if Candidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if Candidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if Item."BET FN Ident Nos Type Enum" in [Item."BET FN Ident Nos Type Enum"::Default, Item."BET FN Ident Nos Type Enum"::GTIN] then
+            if (Candidate."Serial No." <> '') or (Candidate."Lot No." <> '') then begin
+                ItemLedgerEntry.SetRange("Item No.", Item."No.");
+                ItemLedgerEntry.SetRange("Variant Code", Candidate."Variant Code");
+                ItemLedgerEntry.SetRange("Serial No.", Candidate."Serial No.");
+                ItemLedgerEntry.SetRange("Lot No.", Candidate."Lot No.");
+                if ItemLedgerEntry.IsEmpty() then
+                    exit(false);
+            end;
+        if Candidate.GTIN <> '' then begin
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            ItemReference.SetRange("Reference No.", Candidate.GTIN);
+            ItemReference.SetRange("Item No.", Item."No.");
+            ItemReference.SetRange("Variant Code", Candidate."Variant Code");
+            if ItemReference.IsEmpty() then
+                exit(false);
+        end;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolveInventoryItemScan(ScanValue: Text; ProcessContext: Text; InventoryContext: Record "BET FN MDE Process"; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
+    end;
+
+    procedure ResolveCorrectionItemScan(ScanValue: Text; LocationCode: Code[10]; var ScanResult: Record "BET FN MDE Process"; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        Item: Record Item;
+        ItemReference: Record "Item Reference";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemVariant: Record "Item Variant";
+        UnknownScanErr: Label 'Scan %1 is not a known identification number, GTIN or barcode reference for warehouse correction in location %2.', Comment = '%1 = scan value, %2 = location';
+        TrackingScanErr: Label 'Scan %1 for item %2 in correction location %3 requires its existing serial/lot identification card. Scan the known identification number instead of a GTIN or barcode reference.', Comment = '%1 = scan value, %2 = item, %3 = location';
+        InvalidIdentityErr: Label 'Identification %1 for item %2 is incompatible with its tracking setup in correction location %3. Check the existing card and its serial/lot assignment.', Comment = '%1 = identity, %2 = item, %3 = location';
+    begin
+        Clear(ScanResult);
+        Clear(ErrorText);
+        WarehouseSetup.Get();
+        if WarehouseSetup."Main ScanPage enable Ident No." then
+            if StrLen(ScanValue) <= MaxStrLen(IdentificationCard."No.") then
+                if IdentificationCard.Get(CopyStr(ScanValue, 1, MaxStrLen(IdentificationCard."No."))) then begin
+                    Item.Get(IdentificationCard."Item No.");
+                    if not ItemTrackingCode.Get(Item."Item Tracking Code") then begin
+                        ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                        exit(false);
+                    end;
+                    case IdentificationCard."Ident Numbers Type Enum" of
+                        IdentificationCard."Ident Numbers Type Enum"::"Single Ident":
+                            begin
+                                ScanResult."Serial No." := IdentificationCard."No.";
+                                if ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking" then
+                                    ScanResult."Lot No." := IdentificationCard."Main Ident No.";
+                            end;
+                        IdentificationCard."Ident Numbers Type Enum"::"Group Ident":
+                            ScanResult."Lot No." := IdentificationCard."No.";
+                        else begin
+                            ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                            exit(false);
+                        end;
+                    end;
+                    if (ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking") then
+                        if ScanResult."Serial No." = '' then begin
+                            ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                            exit(false);
+                        end;
+                    if (ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking") then
+                        if ScanResult."Lot No." = '' then begin
+                            ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                            exit(false);
+                        end;
+                    if ScanResult."Serial No." <> '' then
+                        if not (ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking") then begin
+                            ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                            exit(false);
+                        end;
+                    if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                        if IdentificationCard."Variant Code" = '' then begin
+                            ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                            exit(false);
+                        end;
+                    if IdentificationCard."Variant Code" <> '' then
+                        if not ItemVariant.Get(Item."No.", IdentificationCard."Variant Code") then begin
+                            ErrorText := StrSubstNo(InvalidIdentityErr, ScanValue, Item."No.", LocationCode);
+                            exit(false);
+                        end;
+                    ScanResult."Item No." := IdentificationCard."Item No.";
+                    ScanResult."Variant Code" := IdentificationCard."Variant Code";
+                    exit(true);
+                end;
+
+        ItemReference.SetRange("Reference No.", ScanValue);
+        if StrLen(ScanValue) in [8, 12, 13, 14] then begin
+            ItemReference.BETFNSetGTINReferenceTypeFilter();
+            if ItemReference.FindFirst() then
+                ScanResult.GTIN := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(ScanResult.GTIN));
+        end;
+        if ScanResult.GTIN = '' then begin
+            ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
+            if not ItemReference.FindSet() then begin
+                ErrorText := StrSubstNo(UnknownScanErr, ScanValue, LocationCode);
+                exit(false);
+            end;
+            if ItemReference.Next() <> 0 then begin
+                ErrorText := StrSubstNo(UnknownScanErr, ScanValue, LocationCode);
+                exit(false);
+            end;
+        end;
+        Item.Get(ItemReference."Item No.");
+        if ItemTrackingCode.Get(Item."Item Tracking Code") then
+            if ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking" or
+               ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking"
+            then begin
+                ErrorText := StrSubstNo(TrackingScanErr, ScanValue, Item."No.", LocationCode);
+                exit(false);
+            end;
+        ScanResult."Item No." := ItemReference."Item No.";
+        ScanResult."Variant Code" := ItemReference."Variant Code";
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Resolves an information scan without creating or changing business records.
+    /// </summary>
+    /// <param name="ScanValue">Complete scanned identity or reference.</param>
+    /// <param name="LocationCode">Current information location.</param>
+    /// <param name="ScanResult">Temporary resolved identity.</param>
+    /// <param name="InformationItem">Existing resolved item.</param>
+    /// <param name="InformationVariant">Optional existing variant.</param>
+    /// <param name="RecognizedItemInput">Distinguishes invalid identities from unknown input.</param>
+    /// <param name="ErrorText">Actionable information error.</param>
+    /// <returns>True for a complete valid identity.</returns>
+    procedure ResolveInformationItemScan(ScanValue: Text; LocationCode: Code[10]; var ScanResult: Record "BET FN MDE Process" temporary; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var RecognizedItemInput: Boolean; var ErrorText: Text): Boolean
+    var
+        WarehouseSetup: Record "BET FN BE Warehouse Setup";
+        IdentificationCard: Record "BET FN Identification Card";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ItemReference: Record "Item Reference";
+        TempCandidate: Record "BET FN MDE Process" temporary;
+        ScanCode: Code[50];
+        CardFound: Boolean;
+        IdentityFound: Boolean;
+        IsHandled: Boolean;
+        ProjectSuccess: Boolean;
+        LengthErr: Label 'MDE information scan %1 in location %2 must contain between 1 and 50 characters. Scan the complete identity or reference.', Comment = '%1 = scan, %2 = location';
+        SetupErr: Label 'MDE information in location %1 requires Fashion warehouse setup. Open Warehouse Setup and complete the scan settings.', Comment = '%1 = location';
+        UnknownErr: Label 'MDE information scan %1 in location %2 is unknown. Check the existing identity or item reference.', Comment = '%1 = scan, %2 = location';
+        CardTypeErr: Label 'MDE information identity %1 in location %2 has an unsupported identification type. Check its existing identification card.', Comment = '%1 = scan, %2 = location';
+        CardAssignmentErr: Label 'MDE information identity %1 in location %2 has no consistent posted tracking assignment. Check the existing identification card and item tracking entries.', Comment = '%1 = scan, %2 = location';
+    begin
+        Clear(ScanResult);
+        Clear(InformationItem);
+        Clear(InformationVariant);
+        Clear(ErrorText);
+        RecognizedItemInput := false;
+        if (StrLen(ScanValue) = 0) or (StrLen(ScanValue) > MaxStrLen(ScanCode)) then begin
+            ErrorText := StrSubstNo(LengthErr, ScanValue, LocationCode);
+            exit(false);
+        end;
+        ScanCode := CopyStr(ScanValue, 1, MaxStrLen(ScanCode));
+        if not WarehouseSetup.Get() then begin
+            ErrorText := StrSubstNo(SetupErr, LocationCode);
+            exit(false);
+        end;
+
+        if WarehouseSetup."Main ScanPage enable Ident No." then begin
+            if StrLen(ScanCode) <= MaxStrLen(IdentificationCard."No.") then
+                CardFound := IdentificationCard.Get(CopyStr(ScanCode, 1, MaxStrLen(IdentificationCard."No.")));
+            if CardFound then begin
+                RecognizedItemInput := true;
+                TempCandidate."Item No." := IdentificationCard."Item No.";
+                TempCandidate."Variant Code" := IdentificationCard."Variant Code";
+                case IdentificationCard."Ident Numbers Type Enum" of
+                    IdentificationCard."Ident Numbers Type Enum"::"Single Ident":
+                        TempCandidate."Serial No." := IdentificationCard."No.";
+                    IdentificationCard."Ident Numbers Type Enum"::"Group Ident":
+                        TempCandidate."Lot No." := IdentificationCard."No.";
+                    IdentificationCard."Ident Numbers Type Enum"::Default,
+                    IdentificationCard."Ident Numbers Type Enum"::GTIN:
+                        begin
+                            ItemLedgerEntry.SetRange("Item No.", IdentificationCard."Item No.");
+                            ItemLedgerEntry.SetRange("Variant Code", IdentificationCard."Variant Code");
+                            ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                            IdentityFound := CollectInformationLedgerIdentity(ItemLedgerEntry, true, TempCandidate, RecognizedItemInput, ErrorText, ScanValue, LocationCode);
+                            if not IdentityFound then
+                                if ErrorText = '' then begin
+                                    ItemLedgerEntry.SetRange("Serial No.");
+                                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                                    IdentityFound := CollectInformationLedgerIdentity(ItemLedgerEntry, false, TempCandidate, RecognizedItemInput, ErrorText, ScanValue, LocationCode);
+                                end;
+                            if not IdentityFound then begin
+                                if ErrorText = '' then
+                                    ErrorText := StrSubstNo(CardAssignmentErr, ScanValue, LocationCode);
+                                exit(false);
+                            end;
+                        end;
+                    else begin
+                        ErrorText := StrSubstNo(CardTypeErr, ScanValue, LocationCode);
+                        exit(false);
+                    end;
+                end;
+                IdentityFound := true;
+            end else begin
+                ItemLedgerEntry.SetRange("Serial No.", ScanCode);
+                IdentityFound := CollectInformationLedgerIdentity(ItemLedgerEntry, true, TempCandidate, RecognizedItemInput, ErrorText, ScanValue, LocationCode);
+                if not RecognizedItemInput then begin
+                    ItemLedgerEntry.Reset();
+                    ItemLedgerEntry.SetRange("Lot No.", ScanCode);
+                    IdentityFound := CollectInformationLedgerIdentity(ItemLedgerEntry, false, TempCandidate, RecognizedItemInput, ErrorText, ScanValue, LocationCode);
+                end;
+            end;
+        end;
+
+        if not RecognizedItemInput then begin
+            ItemReference.SetRange("Reference No.", ScanCode);
+            if StrLen(ScanCode) in [8, 12, 13, 14] then begin
+                ItemReference.BETFNSetGTINReferenceTypeFilter();
+                IdentityFound := CollectInformationReferenceIdentity(ItemReference, TempCandidate, RecognizedItemInput, ErrorText, ScanValue, LocationCode);
+                if IdentityFound then
+                    TempCandidate.GTIN := ScanCode;
+            end;
+            if not RecognizedItemInput then begin
+                ItemReference.Reset();
+                ItemReference.SetCurrentKey("Reference Type", "Reference No.");
+                ItemReference.SetRange("Reference No.", ScanCode);
+                IdentityFound := CollectInformationReferenceIdentity(ItemReference, TempCandidate, RecognizedItemInput, ErrorText, ScanValue, LocationCode);
+            end;
+        end;
+
+        if not RecognizedItemInput then begin
+            OnAfterResolveInformationItemScan(ScanValue, 'MDE Information', LocationCode, true, TempCandidate, IsHandled, ProjectSuccess, ErrorText);
+            if IsHandled then begin
+                RecognizedItemInput := true;
+                IdentityFound := ProjectSuccess;
+            end;
+        end;
+        if not IdentityFound then begin
+            if ErrorText = '' then
+                ErrorText := StrSubstNo(UnknownErr, ScanValue, LocationCode);
+            exit(false);
+        end;
+        if not CheckInformationIdentity(ScanValue, LocationCode, TempCandidate, IdentificationCard, CardFound, InformationItem, InformationVariant, ErrorText) then begin
+            Clear(InformationItem);
+            Clear(InformationVariant);
+            exit(false);
+        end;
+        TempCandidate."Location Code" := LocationCode;
+        TempCandidate.Quantity := 0;
+        ScanResult := TempCandidate;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    local procedure CollectInformationReferenceIdentity(var ItemReference: Record "Item Reference"; var Candidate: Record "BET FN MDE Process" temporary; var RecognizedItemInput: Boolean; var ErrorText: Text; ScanValue: Text; LocationCode: Code[10]): Boolean
+    var
+        AmbiguousErr: Label 'MDE information reference %1 in location %2 refers to different items or variants. Correct the duplicate item references.', Comment = '%1 = reference, %2 = location';
+    begin
+        if not ItemReference.FindSet() then
+            exit(false);
+        RecognizedItemInput := true;
+        Candidate."Item No." := ItemReference."Item No.";
+        Candidate."Variant Code" := ItemReference."Variant Code";
+        repeat
+            if (ItemReference."Item No." <> Candidate."Item No.") or (ItemReference."Variant Code" <> Candidate."Variant Code") then begin
+                ErrorText := StrSubstNo(AmbiguousErr, ScanValue, LocationCode);
+                exit(false);
+            end;
+        until ItemReference.Next() = 0;
+        exit(true);
+    end;
+
+    local procedure CollectInformationLedgerIdentity(var ItemLedgerEntry: Record "Item Ledger Entry"; SerialInput: Boolean; var Candidate: Record "BET FN MDE Process" temporary; var RecognizedItemInput: Boolean; var ErrorText: Text; ScanValue: Text; LocationCode: Code[10]): Boolean
+    var
+        AmbiguousErr: Label 'MDE information identity %1 in location %2 has different item, variant or tracking assignments. Check the existing tracking entries.', Comment = '%1 = identity, %2 = location';
+    begin
+        if not ItemLedgerEntry.FindSet() then
+            exit(false);
+        RecognizedItemInput := true;
+        Candidate."Item No." := ItemLedgerEntry."Item No.";
+        Candidate."Variant Code" := ItemLedgerEntry."Variant Code";
+        Candidate."Lot No." := ItemLedgerEntry."Lot No.";
+        if SerialInput then
+            Candidate."Serial No." := ItemLedgerEntry."Serial No.";
+        repeat
+            if (ItemLedgerEntry."Item No." <> Candidate."Item No.") or (ItemLedgerEntry."Variant Code" <> Candidate."Variant Code") or
+               (ItemLedgerEntry."Lot No." <> Candidate."Lot No.") then begin
+                ErrorText := StrSubstNo(AmbiguousErr, ScanValue, LocationCode);
+                exit(false);
+            end;
+            if SerialInput then
+                if ItemLedgerEntry."Serial No." <> Candidate."Serial No." then begin
+                    ErrorText := StrSubstNo(AmbiguousErr, ScanValue, LocationCode);
+                    exit(false);
+                end;
+        until ItemLedgerEntry.Next() = 0;
+        exit(true);
+    end;
+
+    local procedure CheckInformationIdentity(ScanValue: Text; LocationCode: Code[10]; var Candidate: Record "BET FN MDE Process" temporary; var IdentificationCard: Record "BET FN Identification Card"; CardFound: Boolean; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var ErrorText: Text): Boolean
+    var
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        SerialTracked: Boolean;
+        LotTracked: Boolean;
+        InvalidErr: Label 'MDE information scan %1 for item %2 in location %3 has an invalid item, variant or tracking assignment. Check the item and existing identity.', Comment = '%1 = scan, %2 = item, %3 = location';
+        SerialErr: Label 'MDE information for item %1 in location %2 requires its serial number. Scan the existing serial identity instead of %3.', Comment = '%1 = item, %2 = location, %3 = scan';
+        LotErr: Label 'MDE information for item %1 in location %2 requires its lot number. Scan the existing lot identity instead of %3.', Comment = '%1 = item, %2 = location, %3 = scan';
+        CardErr: Label 'MDE information identity %1 for item %2 in location %3 requires its valid existing Fashion identification card. Correct the card assignment in Identification Cards.', Comment = '%1 = scan, %2 = item, %3 = location';
+    begin
+        ErrorText := StrSubstNo(InvalidErr, ScanValue, Candidate."Item No.", LocationCode);
+        if Candidate."Item No." = '' then
+            exit(false);
+        if not InformationItem.Get(Candidate."Item No.") then
+            exit(false);
+        if CardFound then
+            if IdentificationCard."Ident Numbers Type Enum" in [IdentificationCard."Ident Numbers Type Enum"::Default, IdentificationCard."Ident Numbers Type Enum"::GTIN] then
+                if IdentificationCard."Ident Numbers Type Enum" <> InformationItem."BET FN Ident Nos Type Enum" then
+                    exit(false);
+        if InformationItem."BET FN Ident Nos Type Enum" <> InformationItem."BET FN Ident Nos Type Enum"::Default then
+            if Candidate."Variant Code" = '' then
+                exit(false);
+        if Candidate."Variant Code" <> '' then
+            if not InformationVariant.Get(Candidate."Item No.", Candidate."Variant Code") then
+                exit(false);
+        if InformationItem."Item Tracking Code" <> '' then begin
+            if not ItemTrackingCode.Get(InformationItem."Item Tracking Code") then
+                exit(false);
+            SerialTracked := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotTracked := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if CardFound then
+            if IdentificationCard."Ident Numbers Type Enum" = IdentificationCard."Ident Numbers Type Enum"::"Single Ident" then
+                if LotTracked then
+                    Candidate."Lot No." := IdentificationCard."Main Ident No.";
+        if SerialTracked then
+            if Candidate."Serial No." = '' then begin
+                ErrorText := StrSubstNo(SerialErr, Candidate."Item No.", LocationCode, ScanValue);
+                exit(false);
+            end;
+        if LotTracked then
+            if Candidate."Lot No." = '' then begin
+                ErrorText := StrSubstNo(LotErr, Candidate."Item No.", LocationCode, ScanValue);
+                exit(false);
+            end;
+        if Candidate."Serial No." <> '' then
+            if not SerialTracked then
+                exit(false);
+        if Candidate."Lot No." <> '' then
+            if not LotTracked then
+                exit(false);
+        if not CardFound then
+            if InformationItem."BET FN Ident Nos Type Enum" in [InformationItem."BET FN Ident Nos Type Enum"::Default, InformationItem."BET FN Ident Nos Type Enum"::GTIN] then
+                if (Candidate."Serial No." <> '') or (Candidate."Lot No." <> '') then begin
+                    ItemLedgerEntry.SetRange("Item No.", Candidate."Item No.");
+                    ItemLedgerEntry.SetRange("Variant Code", Candidate."Variant Code");
+                    ItemLedgerEntry.SetRange("Serial No.", Candidate."Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", Candidate."Lot No.");
+                    if ItemLedgerEntry.IsEmpty() then
+                        exit(false);
+                end;
+        if InformationItem."BET FN Ident Nos Type Enum" in [InformationItem."BET FN Ident Nos Type Enum"::"Single Ident", InformationItem."BET FN Ident Nos Type Enum"::"Group Ident"] then begin
+            if not CardFound then
+                if Candidate."Serial No." <> '' then begin
+                    if StrLen(Candidate."Serial No.") <= MaxStrLen(IdentificationCard."No.") then
+                        CardFound := IdentificationCard.Get(CopyStr(Candidate."Serial No.", 1, MaxStrLen(IdentificationCard."No.")));
+                end else
+                    if StrLen(Candidate."Lot No.") <= MaxStrLen(IdentificationCard."No.") then
+                        CardFound := IdentificationCard.Get(CopyStr(Candidate."Lot No.", 1, MaxStrLen(IdentificationCard."No.")));
+            ErrorText := StrSubstNo(CardErr, ScanValue, Candidate."Item No.", LocationCode);
+            if not CardFound then
+                exit(false);
+            if (IdentificationCard."Item No." <> Candidate."Item No.") or (IdentificationCard."Variant Code" <> Candidate."Variant Code") then
+                exit(false);
+            if SerialTracked then begin
+                if IdentificationCard."Ident Numbers Type Enum" <> IdentificationCard."Ident Numbers Type Enum"::"Single Ident" then
+                    exit(false);
+                if IdentificationCard."No." <> Candidate."Serial No." then
+                    exit(false);
+                if LotTracked then
+                    if IdentificationCard."Main Ident No." <> Candidate."Lot No." then
+                        exit(false);
+            end else begin
+                if IdentificationCard."Ident Numbers Type Enum" <> IdentificationCard."Ident Numbers Type Enum"::"Group Ident" then
+                    exit(false);
+                if IdentificationCard."No." <> Candidate."Lot No." then
+                    exit(false);
+            end;
+        end;
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResolveInformationItemScan(ScanValue: Text; ProcessContext: Text; LocationCode: Code[10]; ReadOnly: Boolean; var ScanResult: Record "BET FN MDE Process" temporary; var IsHandled: Boolean; var Success: Boolean; var ErrorText: Text)
+    begin
     end;
 
     /// <summary>
@@ -1228,16 +2824,97 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure CheckMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
         Bin: Record Bin;
+        Item: Record Item;
         ItemVariant: Record "Item Variant";
         Location: Record Location;
+        FreePutAwayContextErr: Label 'Free put-away in location %1 from bin %2 to bin %3 is incomplete for item %4. Select both bins, enter a positive quantity and scan the existing identity again.', Comment = '%1 = location, %2 = source bin, %3 = target bin, %4 = item';
+        FreePutAwayVariantErr: Label 'Free put-away of item %1 in location %2 from bin %3 requires a valid Fashion variant. Check the existing identity and its variant.', Comment = '%1 = item, %2 = location, %3 = source bin';
+        FreePutAwaySerialQtyErr: Label 'Free put-away of item %1, serial %2 in location %3 from bin %4 requires quantity 1. Correct the quantity before scanning the target bin.', Comment = '%1 = item, %2 = serial, %3 = location, %4 = source bin';
+        FreeTakeContextErr: Label 'Free take in location %1 from bin %2 to bin %3 is incomplete for item %4. Select both bins, enter a positive quantity and scan the existing identity again.', Comment = '%1 = location, %2 = source bin, %3 = target bin, %4 = item';
+        FreeTakeVariantErr: Label 'Free take of item %1 in location %2 from bin %3 requires a valid Fashion variant. Check the existing identity and its variant.', Comment = '%1 = item, %2 = location, %3 = source bin';
+        FreeTakeSerialQtyErr: Label 'Free take of item %1, serial %2 in location %3 from bin %4 requires quantity 1. Scan the serial identity again.', Comment = '%1 = item, %2 = serial, %3 = location, %4 = source bin';
+        PutAwayContextErr: Label 'Put-away %1 in location %2 is incomplete for item %3, target bin %4. Scan the item and target bin and enter a positive quantity.', Comment = '%1 = document, %2 = location, %3 = item, %4 = bin';
+        PutAwayVariantErr: Label 'Put-away %1 in location %2 requires a valid variant for item %3. Check its Fashion variant and scan the existing identity again.', Comment = '%1 = document, %2 = location, %3 = item';
+        PutAwaySerialQtyErr: Label 'Put-away %1 in location %2 requires quantity 1 for item %3, serial %4. Correct the quantity before scanning the target bin.', Comment = '%1 = document, %2 = location, %3 = item, %4 = serial';
+        PickingContextErr: Label 'Picking %1 in location %2 is incomplete for item %3, bin %4. Select a package and bin, scan the existing identity and enter a positive quantity.', Comment = '%1 = pick, %2 = location, %3 = item, %4 = bin';
+        PickingVariantErr: Label 'Picking %1 requires a valid variant for item %2. Check its Fashion variant and scan the existing identity again.', Comment = '%1 = pick, %2 = item';
     begin
-        TempBETFNMDEProcess.TestField("Location Code");
-        TempBETFNMDEProcess.TestField("Bin Code");
-        TempBETFNMDEProcess.TestField(Quantity);
-        TempBETFNMDEProcess.TestField("Item No.");
-        TempBETFNMDEProcess.TestField("Variant Code");
-
-        ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+        case TempBETFNMDEProcess."Process Type" of
+            TempBETFNMDEProcess."Process Type"::Picking,
+            TempBETFNMDEProcess."Process Type"::"Multi Picking",
+            TempBETFNMDEProcess."Process Type"::"One Item Picking":
+                begin
+                    if (TempBETFNMDEProcess."Source Document No." = '') or (TempBETFNMDEProcess."Location Code" = '') or
+                       (TempBETFNMDEProcess."Bin Code" = '') or (TempBETFNMDEProcess."Curr. Package to Pick in" = '') or
+                       (TempBETFNMDEProcess."Item No." = '') or (TempBETFNMDEProcess.Quantity <= 0) then
+                        Error(PickingContextErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Bin Code");
+                    Item.Get(TempBETFNMDEProcess."Item No.");
+                    if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                        if TempBETFNMDEProcess."Variant Code" = '' then
+                            Error(PickingVariantErr, TempBETFNMDEProcess."Source Document No.", Item."No.");
+                    if TempBETFNMDEProcess."Variant Code" <> '' then
+                        if not ItemVariant.Get(Item."No.", TempBETFNMDEProcess."Variant Code") then
+                            Error(PickingVariantErr, TempBETFNMDEProcess."Source Document No.", Item."No.");
+                end;
+            TempBETFNMDEProcess."Process Type"::"Put-away from Receipt":
+                begin
+                    if (TempBETFNMDEProcess."Location Code" = '') or (TempBETFNMDEProcess."Bin Code" = '') or
+                       (TempBETFNMDEProcess."Item No." = '') or (TempBETFNMDEProcess.Quantity <= 0) then
+                        Error(PutAwayContextErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Bin Code");
+                    Item.Get(TempBETFNMDEProcess."Item No.");
+                    if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                        if TempBETFNMDEProcess."Variant Code" = '' then
+                            Error(PutAwayVariantErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code", Item."No.");
+                    if TempBETFNMDEProcess."Variant Code" <> '' then
+                        if not ItemVariant.Get(Item."No.", TempBETFNMDEProcess."Variant Code") then
+                            Error(PutAwayVariantErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code", Item."No.");
+                    if TempBETFNMDEProcess."Serial No." <> '' then
+                        if TempBETFNMDEProcess.Quantity <> 1 then
+                            Error(PutAwaySerialQtyErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code", Item."No.", TempBETFNMDEProcess."Serial No.");
+                end;
+            TempBETFNMDEProcess."Process Type"::"Free Take":
+                begin
+                    if (TempBETFNMDEProcess."Location Code" = '') or (TempBETFNMDEProcess."Bin Code" = '') or
+                       (TempBETFNMDEProcess."Transfer Bin Code" = '') or (TempBETFNMDEProcess."Item No." = '') or
+                       (TempBETFNMDEProcess.Quantity <= 0) then
+                        Error(FreeTakeContextErr, TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code", TempBETFNMDEProcess."Transfer Bin Code", TempBETFNMDEProcess."Item No.");
+                    Item.Get(TempBETFNMDEProcess."Item No.");
+                    if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                        if TempBETFNMDEProcess."Variant Code" = '' then
+                            Error(FreeTakeVariantErr, Item."No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
+                    if TempBETFNMDEProcess."Variant Code" <> '' then
+                        if not ItemVariant.Get(Item."No.", TempBETFNMDEProcess."Variant Code") then
+                            Error(FreeTakeVariantErr, Item."No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
+                    if TempBETFNMDEProcess."Serial No." <> '' then
+                        if TempBETFNMDEProcess.Quantity <> 1 then
+                            Error(FreeTakeSerialQtyErr, Item."No.", TempBETFNMDEProcess."Serial No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
+                end;
+            TempBETFNMDEProcess."Process Type"::"Free Put-away":
+                begin
+                    if (TempBETFNMDEProcess."Location Code" = '') or (TempBETFNMDEProcess."Transfer Bin Code" = '') or
+                       (TempBETFNMDEProcess."Bin Code" = '') or (TempBETFNMDEProcess."Item No." = '') or
+                       (TempBETFNMDEProcess.Quantity <= 0) then
+                        Error(FreePutAwayContextErr, TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Transfer Bin Code", TempBETFNMDEProcess."Bin Code", TempBETFNMDEProcess."Item No.");
+                    Item.Get(TempBETFNMDEProcess."Item No.");
+                    if Item."BET FN Ident Nos Type Enum" <> Item."BET FN Ident Nos Type Enum"::Default then
+                        if TempBETFNMDEProcess."Variant Code" = '' then
+                            Error(FreePutAwayVariantErr, Item."No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Transfer Bin Code");
+                    if TempBETFNMDEProcess."Variant Code" <> '' then
+                        if not ItemVariant.Get(Item."No.", TempBETFNMDEProcess."Variant Code") then
+                            Error(FreePutAwayVariantErr, Item."No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Transfer Bin Code");
+                    if TempBETFNMDEProcess."Serial No." <> '' then
+                        if TempBETFNMDEProcess.Quantity <> 1 then
+                            Error(FreePutAwaySerialQtyErr, Item."No.", TempBETFNMDEProcess."Serial No.", TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Transfer Bin Code");
+                end;
+            else begin
+                TempBETFNMDEProcess.TestField("Location Code");
+                TempBETFNMDEProcess.TestField("Bin Code");
+                TempBETFNMDEProcess.TestField(Quantity);
+                TempBETFNMDEProcess.TestField("Item No.");
+                TempBETFNMDEProcess.TestField("Variant Code");
+                ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+            end;
+        end;
         Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
         if Location."Bin Mandatory" then
             Bin.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Bin."Location Code")), CopyStr(TempBETFNMDEProcess."Bin Code", 1, MaxStrLen(Bin.Code)));

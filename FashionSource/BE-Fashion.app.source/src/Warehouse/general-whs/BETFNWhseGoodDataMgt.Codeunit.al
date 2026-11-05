@@ -514,40 +514,38 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BaseQuantityErr: Label 'Warehouse correction %1 for item %2 has inconsistent base quantities in its journal follow-up.', Comment = '%1 = document, %2 = item';
     begin
         if ItemJournalLine_PT."Bin Code" <> '' then
-            if Location_LT.Get(WarehouseJournalLine_PT."Location Code") and Location_LT."Directed Put-away and Pick" then
+            if Location_LT.Get(WarehouseJournalLine_PT."Location Code") then
+                if Location_LT."Directed Put-away and Pick" then
                 if ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Positive Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."To Bin Code")) or
                    ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."From Bin Code"))
                 then begin
-                    WhseJnlRegisterLine_LC.Run(WarehouseJournalLine_PT);
-                    IsHandled_P := true;
-
                     BEWarehouseSetup_LT.Get();
                     if BEWarehouseSetup_LT."Whse. Cor. J. Template" = '' then
                         BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Template"));
                     if BEWarehouseSetup_LT."Whse. Cor. J. Batch Name" = '' then
                         BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
                     WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
+                    WarehouseJournalBatch_LT.ReadIsolation(IsolationLevel::UpdLock);
                     WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", WarehouseJournalLine_PT."Location Code");
+                    CheckCorrectionJournalBatchIsEmpty(WarehouseJournalBatch_LT);
 
-                    WarehouseJournalLine_LT.Reset();
-                    WarehouseJournalLine_LT.SetRange("Journal Template Name", BEWarehouseSetup_LT."Whse. Cor. J. Template");
-                    WarehouseJournalLine_LT.SetRange("Journal Batch Name", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name");
-                    WarehouseJournalLine_LT.SetRange("Location Code", WarehouseJournalLine_PT."Location Code");
-                    WarehouseJournalLine_LT.DeleteAll(true);
+                    WhseJnlRegisterLine_LC.Run(WarehouseJournalLine_PT);
+                    IsHandled_P := true;
 
-                    WarehouseJournalLine_LT.Reset();
+                    Clear(WarehouseJournalLine_LT);
                     WarehouseJournalLine_LT.Init();
                     WarehouseJournalLine_LT."Journal Template Name" := BEWarehouseSetup_LT."Whse. Cor. J. Template";
                     WarehouseJournalLine_LT."Journal Batch Name" := BEWarehouseSetup_LT."Whse. Cor. J. Batch Name";
                     WarehouseJournalLine_LT."Location Code" := WarehouseJournalLine_PT."Location Code";
-                    WarehouseJournalLine_LT."Line No." := 10000;
+                    WarehouseJournalLine_LT."Line No." := 1;
 
                     WarehouseJournalLine_LT."Source Code" := WarehouseJournalTemplate_LT."Source Code";
                     WarehouseJournalLine_LT."Reason Code" := WarehouseJournalBatch_LT."Reason Code";
                     WarehouseJournalLine_LT."Registering No. Series" := WarehouseJournalBatch_LT."Registering No. Series";
-                    WarehouseJournalLine_LT."Entry Type" := WarehouseJournalLine_LT."Entry Type"::"Positive Adjmt.";
+                    WarehouseJournalLine_LT."Entry Type" := WarehouseJournalLine_PT."Entry Type";
                     WarehouseJournalLine_LT.SetUpAdjustmentBin();
 
                     WarehouseJournalLine_LT."Registering Date" := WarehouseJournalLine_PT."Registering Date";
@@ -560,17 +558,40 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
                     WarehouseJournalLine_LT.Validate("Item No.", WarehouseJournalLine_PT."Item No.");
                     WarehouseJournalLine_LT.Validate("Variant Code", WarehouseJournalLine_PT."Variant Code");
-                    if WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt." then
-                        WarehouseJournalLine_LT.Validate(Quantity, -WarehouseJournalLine_PT.Quantity)
+                    WarehouseJournalLine_LT."BET FN Colour" := WarehouseJournalLine_PT."BET FN Colour";
+                    WarehouseJournalLine_LT."BET FN Size Run" := WarehouseJournalLine_PT."BET FN Size Run";
+                    WarehouseJournalLine_LT."BET FN Size" := WarehouseJournalLine_PT."BET FN Size";
+                    WarehouseJournalLine_LT.Validate("Unit of Measure Code", WarehouseJournalLine_PT."Unit of Measure Code");
+                    WarehouseJournalLine_LT.Validate(Quantity, Abs(WarehouseJournalLine_PT.Quantity));
+                    if Abs(WarehouseJournalLine_LT."Qty. (Base)") <> Abs(WarehouseJournalLine_PT."Qty. (Base)") then
+                        Error(BaseQuantityErr, ItemJournalLine_PT."Document No.", ItemJournalLine_PT."Item No.");
+                    if WarehouseJournalLine_LT."Entry Type" = WarehouseJournalLine_LT."Entry Type"::"Negative Adjmt." then
+                        WarehouseJournalLine_LT.Validate("From Bin Code", ItemJournalLine_PT."Bin Code")
                     else
-                        WarehouseJournalLine_LT.Validate(Quantity, WarehouseJournalLine_PT.Quantity);
-                    WarehouseJournalLine_LT.Validate("Zone Code", ItemJournalLine_PT."BET FN Zone Code");
-                    WarehouseJournalLine_LT.Validate("Bin Code", ItemJournalLine_PT."Bin Code");
+                        WarehouseJournalLine_LT.Validate("To Bin Code", ItemJournalLine_PT."Bin Code");
+                    WarehouseJournalLine_LT."Bin Code" := ItemJournalLine_PT."Bin Code";
+                    WarehouseJournalLine_LT."Warranty Date" := WarehouseJournalLine_PT."Warranty Date";
+                    WarehouseJournalLine_LT."Expiration Date" := WarehouseJournalLine_PT."Expiration Date";
+                    if WarehouseJournalLine_PT."Serial No." <> '' then
+                        WarehouseJournalLine_LT.Validate("Serial No.", WarehouseJournalLine_PT."Serial No.");
+                    WarehouseJournalLine_LT.Validate("Lot No.", WarehouseJournalLine_PT."Lot No.");
                     WarehouseJournalLine_LT.Insert(true);
 
                     Clear(WhseJnlRegisterBatch_LC);
                     WhseJnlRegisterBatch_LC.Run(WarehouseJournalLine_LT);
                 end;
+    end;
+
+    procedure CheckCorrectionJournalBatchIsEmpty(WarehouseJournalBatch: Record "Warehouse Journal Batch")
+    var
+        WarehouseJournalLine: Record "Warehouse Journal Line";
+        JournalOccupiedErr: Label 'Correction journal %1/%2 in location %3 contains prepared lines. Process or remove those lines before posting this correction; they will not be deleted or posted automatically.', Comment = '%1 = template, %2 = batch, %3 = location';
+    begin
+        WarehouseJournalLine.SetRange("Journal Template Name", WarehouseJournalBatch."Journal Template Name");
+        WarehouseJournalLine.SetRange("Journal Batch Name", WarehouseJournalBatch.Name);
+        WarehouseJournalLine.SetRange("Location Code", WarehouseJournalBatch."Location Code");
+        if not WarehouseJournalLine.IsEmpty() then
+            Error(JournalOccupiedErr, WarehouseJournalBatch."Journal Template Name", WarehouseJournalBatch.Name, WarehouseJournalBatch."Location Code");
     end;
 
     internal procedure SetInventoryDataFromRegisteredWhseJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line")

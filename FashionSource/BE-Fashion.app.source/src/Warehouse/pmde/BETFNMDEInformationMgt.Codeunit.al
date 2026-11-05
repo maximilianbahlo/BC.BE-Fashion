@@ -8,7 +8,125 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     Permissions = tabledata "Warehouse Activity Header" = r,
         tabledata "Warehouse Activity Line" = r,
         tabledata "Warehouse Shipment Header" = r,
-        tabledata "Warehouse Shipment Line" = r;
+        tabledata "Warehouse Shipment Line" = r,
+        tabledata Item = r,
+        tabledata Location = r,
+        tabledata "Warehouse Employee" = r;
+
+    /// <summary>
+    /// Processes the complete read-only SKU information input.
+    /// </summary>
+    /// <param name="InputValue">Complete scan value.</param>
+    /// <param name="CurrentLocationCode">Current optional location.</param>
+    /// <param name="ScanResult">Temporary identity and resulting location.</param>
+    /// <param name="InformationItem">Item with calculated SKU inventory.</param>
+    /// <param name="InformationVariant">Optional existing variant.</param>
+    /// <param name="ScannedValue">Complete successful item scan.</param>
+    /// <param name="InputType">Information input classification.</param>
+    /// <param name="ErrorText">Contextual error.</param>
+    /// <returns>True for a valid item or location input.</returns>
+    procedure ProcessInformationInput(InputValue: Text; CurrentLocationCode: Code[10]; var ScanResult: Record "BET FN MDE Process" temporary; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var ScannedValue: Code[50]; var InputType: Enum "BET FN MDE Scanned Value"; var ErrorText: Text): Boolean
+    var
+        CandidateLocation: Record Location;
+        CurrentLocation: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+        MDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        CandidateError: Text;
+        RecognizedItemInput: Boolean;
+        ResolvedItemInput: Boolean;
+        LocationInput: Boolean;
+        LengthErr: Label 'MDE information input %1 in location %2 must contain between 1 and 50 characters. Scan a complete identity or select a location.', Comment = '%1 = input, %2 = location';
+        CollisionErr: Label 'MDE information value %1 identifies both an item and a permitted location. Use the location selection button to choose the location; no information state was adopted.', Comment = '%1 = input';
+    begin
+        ClearInformationResult(ScanResult, InformationItem, InformationVariant, ScannedValue, InputType, ErrorText);
+        if (StrLen(InputValue) = 0) or (StrLen(InputValue) > MaxStrLen(ScannedValue)) then begin
+            ErrorText := StrSubstNo(LengthErr, InputValue, CurrentLocationCode);
+            exit(false);
+        end;
+        if CurrentLocationCode <> '' then
+            if not CheckInformationLocation(CurrentLocationCode, CurrentLocation, WarehouseEmployee, ErrorText) then
+                exit(false);
+        if StrLen(InputValue) <= MaxStrLen(CandidateLocation.Code) then
+            LocationInput := CheckInformationLocation(CopyStr(InputValue, 1, MaxStrLen(CandidateLocation.Code)), CandidateLocation, WarehouseEmployee, CandidateError);
+        ResolvedItemInput := MDEGeneralMgt.ResolveInformationItemScan(InputValue, CurrentLocationCode, ScanResult, InformationItem, InformationVariant, RecognizedItemInput, ErrorText);
+        if LocationInput then begin
+            if RecognizedItemInput then begin
+                ClearInformationResult(ScanResult, InformationItem, InformationVariant, ScannedValue, InputType, ErrorText);
+                ErrorText := StrSubstNo(CollisionErr, InputValue);
+                exit(false);
+            end;
+            ApplyInformationLocation(CandidateLocation, ScanResult, InformationItem, InformationVariant, ScannedValue, InputType, ErrorText);
+            exit(true);
+        end;
+        if not ResolvedItemInput then
+            exit(false);
+        InformationItem.SetRange("Variant Filter", ScanResult."Variant Code");
+        if CurrentLocationCode = '' then
+            InformationItem.SetRange("Location Filter")
+        else
+            InformationItem.SetRange("Location Filter", CurrentLocationCode);
+        InformationItem.CalcFields(Inventory);
+        ScannedValue := CopyStr(InputValue, 1, MaxStrLen(ScannedValue));
+        InputType := InputType::EAN;
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Validates an explicitly selected location and resets the information state.
+    /// </summary>
+    /// <param name="LocationCode">Selected location.</param>
+    /// <param name="ScanResult">Temporary resulting location.</param>
+    /// <param name="InformationItem">Cleared item state.</param>
+    /// <param name="InformationVariant">Cleared variant state.</param>
+    /// <param name="ScannedValue">Cleared displayed scan.</param>
+    /// <param name="InputType">Location or error input type.</param>
+    /// <param name="ErrorText">Contextual error.</param>
+    /// <returns>True for a permitted existing location.</returns>
+    procedure ChangeInformationLocation(LocationCode: Code[10]; var ScanResult: Record "BET FN MDE Process" temporary; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var ScannedValue: Code[50]; var InputType: Enum "BET FN MDE Scanned Value"; var ErrorText: Text): Boolean
+    var
+        Location: Record Location;
+        WarehouseEmployee: Record "Warehouse Employee";
+    begin
+        ClearInformationResult(ScanResult, InformationItem, InformationVariant, ScannedValue, InputType, ErrorText);
+        if not CheckInformationLocation(LocationCode, Location, WarehouseEmployee, ErrorText) then
+            exit(false);
+        ApplyInformationLocation(Location, ScanResult, InformationItem, InformationVariant, ScannedValue, InputType, ErrorText);
+        exit(true);
+    end;
+
+    local procedure CheckInformationLocation(LocationCode: Code[10]; var Location: Record Location; var WarehouseEmployee: Record "Warehouse Employee"; var ErrorText: Text): Boolean
+    var
+        LocationErr: Label 'MDE information location %1 is missing or is not assigned to warehouse user %2. Select a location assigned in Warehouse Employees.', Comment = '%1 = location, %2 = user';
+    begin
+        ErrorText := StrSubstNo(LocationErr, LocationCode, UserId());
+        if LocationCode = '' then
+            exit(false);
+        if UserId() = '' then
+            exit(false);
+        if not Location.Get(LocationCode) then
+            exit(false);
+        if not WarehouseEmployee.Get(UserId(), LocationCode) then
+            exit(false);
+        Clear(ErrorText);
+        exit(true);
+    end;
+
+    local procedure ApplyInformationLocation(Location: Record Location; var ScanResult: Record "BET FN MDE Process" temporary; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var ScannedValue: Code[50]; var InputType: Enum "BET FN MDE Scanned Value"; var ErrorText: Text)
+    begin
+        ClearInformationResult(ScanResult, InformationItem, InformationVariant, ScannedValue, InputType, ErrorText);
+        ScanResult."Location Code" := Location.Code;
+        InputType := InputType::Location;
+    end;
+
+    local procedure ClearInformationResult(var ScanResult: Record "BET FN MDE Process" temporary; var InformationItem: Record Item; var InformationVariant: Record "Item Variant"; var ScannedValue: Code[50]; var InputType: Enum "BET FN MDE Scanned Value"; var ErrorText: Text)
+    begin
+        Clear(ScanResult);
+        Clear(InformationItem);
+        Clear(InformationVariant);
+        Clear(ScannedValue);
+        Clear(ErrorText);
+        InputType := InputType::Error;
+    end;
 
     /// <summary>
     /// GetMDEScanTitle.

@@ -56,6 +56,8 @@ table 5407654 "BET FN Logistic Correction Ln"
                 IsHandled: Boolean;
             begin
                 if "Item No." <> xRec."Item No." then begin
+                    "Serial No." := '';
+                    "Lot No." := '';
                     Validate("Variant Code", '');
 
                     "Item No. 2" := '';
@@ -91,6 +93,10 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 IsHandled: Boolean;
             begin
+                if "Variant Code" <> xRec."Variant Code" then begin
+                    "Serial No." := '';
+                    "Lot No." := '';
+                end;
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
                 GetGTIN(Rec);
                 OnBeforeCalcCosts(Rec, CurrFieldNo, IsHandled);
@@ -122,6 +128,10 @@ table 5407654 "BET FN Logistic Correction Ln"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             ToolTip = 'Specifies the Quantity.';
+            trigger OnValidate()
+            begin
+                CheckItemTracking(false);
+            end;
         }
         field(9; "Size Run"; Code[10])
         {
@@ -377,6 +387,24 @@ table 5407654 "BET FN Logistic Correction Ln"
             end;
         }
         #endregion [pmde]
+        field(29; "Serial No."; Code[50])
+        {
+            Caption = 'Serial No.';
+            ToolTip = 'Specifies the serial number corrected by this line.';
+            trigger OnValidate()
+            begin
+                CheckItemTracking(false);
+            end;
+        }
+        field(30; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+            ToolTip = 'Specifies the lot number corrected by this line.';
+            trigger OnValidate()
+            begin
+                CheckItemTracking(false);
+            end;
+        }
         field(100; "Source Type"; Integer)
         {
             Caption = 'Source Type';
@@ -436,6 +464,66 @@ table 5407654 "BET FN Logistic Correction Ln"
 
     var
         LogisticCorrectionHeader_GT: Record "BET FN Logistic Correction Hdr";
+
+    procedure CheckItemTracking(RequireComplete: Boolean)
+    var
+        Item: Record Item;
+        ItemTrackingCode: Record "Item Tracking Code";
+        IdentificationCard: Record "BET FN Identification Card";
+        IdentityNo: Code[50];
+        SerialRequired: Boolean;
+        LotRequired: Boolean;
+        MissingTrackingErr: Label 'Correction %1, line %2 for item %3 requires %4. Assign the known identification number before releasing or posting.', Comment = '%1 = document no., %2 = line no., %3 = item no., %4 = tracking field';
+        InvalidTrackingErr: Label 'Correction %1, line %2 for item %3 contains incompatible tracking. Check the item, variant, serial and lot against the existing identification card.', Comment = '%1 = document no., %2 = line no., %3 = item no.';
+        SerialQuantityErr: Label 'Correction %1, line %2 for serial %3 must use quantity 1 in the base unit of measure.', Comment = '%1 = document no., %2 = line no., %3 = serial no.';
+        PositiveQuantityErr: Label 'Correction %1, line %2 for item %3 requires a positive quantity. Remove unused lines or correct their quantity before posting.', Comment = '%1 = correction, %2 = line, %3 = item';
+    begin
+        if "Item No." = '' then begin
+            if ("Serial No." <> '') or ("Lot No." <> '') then
+                Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+            exit;
+        end;
+        Item.Get("Item No.");
+        if ItemTrackingCode.Get(Item."Item Tracking Code") then begin
+            SerialRequired := ItemTrackingCode."SN Specific Tracking" or ItemTrackingCode."SN Warehouse Tracking";
+            LotRequired := ItemTrackingCode."Lot Specific Tracking" or ItemTrackingCode."Lot Warehouse Tracking";
+        end;
+        if RequireComplete then begin
+            if Quantity <= 0 then
+                Error(PositiveQuantityErr, "Document No.", "Line No.", "Item No.");
+            if SerialRequired then
+                if "Serial No." = '' then
+                    Error(MissingTrackingErr, "Document No.", "Line No.", "Item No.", FieldCaption("Serial No."));
+            if LotRequired then
+                if "Lot No." = '' then
+                    Error(MissingTrackingErr, "Document No.", "Line No.", "Item No.", FieldCaption("Lot No."));
+        end;
+        if "Serial No." <> '' then begin
+            if not SerialRequired then
+                Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+            if Quantity <> 0 then
+                if (Quantity <> 1) or ("Unit of Measure Code" <> Item."Base Unit of Measure") then
+                    Error(SerialQuantityErr, "Document No.", "Line No.", "Serial No.");
+        end;
+        if "Lot No." <> '' then
+            if not LotRequired then
+                Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+        IdentityNo := "Serial No.";
+        if IdentityNo = '' then
+            IdentityNo := "Lot No.";
+        if IdentityNo = '' then
+            exit;
+        if StrLen(IdentityNo) > MaxStrLen(IdentificationCard."No.") then
+            Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+        if not IdentificationCard.Get(CopyStr(IdentityNo, 1, MaxStrLen(IdentificationCard."No."))) then
+            Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+        if (IdentificationCard."Item No." <> "Item No.") or (IdentificationCard."Variant Code" <> "Variant Code") then
+            Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+        if "Serial No." <> '' then
+            if "Lot No." <> '' then
+                if IdentificationCard."Main Ident No." <> "Lot No." then
+                    Error(InvalidTrackingErr, "Document No.", "Line No.", "Item No.");
+    end;
 
     local procedure GetHeader()
     begin

@@ -21,6 +21,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         tabledata "Warehouse Shipment Line" = r;
 
     var
+        TempPendingPickingScan: Record "BET FN MDE Process" temporary;
+        TempPendingActivityLine: Record "Warehouse Activity Line" temporary;
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
 
@@ -36,6 +38,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
         WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
     begin
+        ClearPendingPickingIdentity(MDEProcess_PT);
         //Steuerung TEMP extern
 
         MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
@@ -911,41 +914,131 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 #pragma warning restore AA0150
                                                     ; var ErrorText: Text): Boolean
     var
+        CurrentActivityLine: Record "Warehouse Activity Line";
+        TempBeforeScan: Record "BET FN MDE Process" temporary;
+        TempScanResult: Record "BET FN MDE Process" temporary;
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        KnownIdentity: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        PendingScanErr: Label 'Picking %1, line %2 has no valid pending item scan for container %3. Scan the current bin and item again after changing the pick, trolley, container or quantity.', Comment = '%1 = pick, %2 = activity line, %3 = expected container';
     begin
-        if not BETFNMDEGeneralMgtGlobal.CheckScanValueFormat(Value, ErrorText) then
-            exit(false);
-
+        Clear(ErrorText);
+        TempBeforeScan := TempBETFNMDEProcess;
         BETFNMDEScannedValue := BETFNMDEGeneralMgtGlobal.WhatIsScanned(Value);
-
-        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
-
         case BETFNMDEScannedValue of
             "BET FN MDE Scanned Value"::"Picking Trolley":
                 begin
+                    ClearPendingPickingIdentity(TempBETFNMDEProcess);
                     if not ScanPickingCarriage(BETFNPickingCarriageHeader, WarehouseActivityHeader, TempBETFNMDEProcess, Value) then begin
                         ErrorText := GetErrorMessageNoPickCarriageFound(Value);
                         exit(false);
                     end;
                     exit(true);
                 end;
-            "BET FN MDE Scanned Value"::Bin,
-            "BET FN MDE Scanned Value"::EAN,
+            "BET FN MDE Scanned Value"::Bin:
+                begin
+                    ClearPendingPickingIdentity(TempBETFNMDEProcess);
+                    TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
+                end;
             "BET FN MDE Scanned Value"::Container:
                 begin
-                    if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
-                        ErrorText := GetLastErrorText();
+                    if (TempPendingPickingScan."Item No." = '') or
+                       (TempPendingPickingScan."Process Type" <> TempBETFNMDEProcess."Process Type") or
+                       (TempPendingPickingScan."Source Table" <> TempBETFNMDEProcess."Source Table") or
+                       (TempPendingPickingScan."Source Document Type" <> TempBETFNMDEProcess."Source Document Type") or
+                       (TempPendingPickingScan."Source Document No." <> TempBETFNMDEProcess."Source Document No.") or
+                       (TempPendingPickingScan."Next Source Document Line No." <> TempBETFNMDEProcess."Next Source Document Line No.") or
+                       (TempPendingPickingScan."Picking Carriage No." <> TempBETFNMDEProcess."Picking Carriage No.") or
+                       (TempPendingPickingScan."Location Code" <> TempBETFNMDEProcess."Location Code") or
+                       (TempPendingPickingScan."Bin Code" <> TempBETFNMDEProcess."Bin Code") or
+                       (TempPendingPickingScan."Next Bin Code For Pick" <> TempBETFNMDEProcess."Next Bin Code For Pick") or
+                       (TempPendingPickingScan."Curr. Package to Pick in" <> TempBETFNMDEProcess."Curr. Package to Pick in") or
+                       (TempPendingPickingScan."Next Container No. For Pick" <> TempBETFNMDEProcess."Next Container No. For Pick") or
+                       (TempPendingPickingScan."Whse. Shipment No." <> TempBETFNMDEProcess."Whse. Shipment No.") or
+                       (TempPendingPickingScan."Item No." <> TempBETFNMDEProcess."Item No.") or
+                       (TempPendingPickingScan."Variant Code" <> TempBETFNMDEProcess."Variant Code") or
+                       (TempPendingPickingScan."Serial No." <> TempBETFNMDEProcess."Serial No.") or
+                       (TempPendingPickingScan."Lot No." <> TempBETFNMDEProcess."Lot No.") or
+                       (TempPendingPickingScan.Quantity <> TempBETFNMDEProcess.Quantity) then begin
+                        ErrorText := StrSubstNo(PendingScanErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Next Source Document Line No.", TempBETFNMDEProcess."Next Container No. For Pick");
+                        ClearPendingPickingIdentity(TempBETFNMDEProcess);
                         exit(false);
                     end;
-                    exit(true);
+                    if not FindCurrentActivityLine(TempBETFNMDEProcess, CurrentActivityLine) then begin
+                        ErrorText := StrSubstNo(PendingScanErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Next Source Document Line No.", TempBETFNMDEProcess."Next Container No. For Pick");
+                        ClearPendingPickingIdentity(TempBETFNMDEProcess);
+                        exit(false);
+                    end;
+                    if (CurrentActivityLine.SystemId <> TempPendingActivityLine.SystemId) or
+                       (CurrentActivityLine."Source Type" <> TempPendingActivityLine."Source Type") or
+                       (CurrentActivityLine."Source Subtype" <> TempPendingActivityLine."Source Subtype") or
+                       (CurrentActivityLine."Source No." <> TempPendingActivityLine."Source No.") or
+                       (CurrentActivityLine."Source Line No." <> TempPendingActivityLine."Source Line No.") or
+                       (CurrentActivityLine."Source Subline No." <> TempPendingActivityLine."Source Subline No.") or
+                       (CurrentActivityLine."Whse. Document Type" <> TempPendingActivityLine."Whse. Document Type") or
+                       (CurrentActivityLine."Whse. Document No." <> TempPendingActivityLine."Whse. Document No.") or
+                       (CurrentActivityLine."Whse. Document Line No." <> TempPendingActivityLine."Whse. Document Line No.") or
+                       (CurrentActivityLine."Serial No." <> TempPendingActivityLine."Serial No.") or
+                       (CurrentActivityLine."Lot No." <> TempPendingActivityLine."Lot No.") then begin
+                        ErrorText := StrSubstNo(PendingScanErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Next Source Document Line No.", TempBETFNMDEProcess."Next Container No. For Pick");
+                        ClearPendingPickingIdentity(TempBETFNMDEProcess);
+                        exit(false);
+                    end;
+                    TempScanResult := TempPendingPickingScan;
+                    TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
                 end;
             else begin
-                ErrorText := BETFNMDEGeneralMgtGlobal.GetScanValueNotValid(Value);
-                exit(false);
+                ClearPendingPickingIdentity(TempBETFNMDEProcess);
+                if not BETFNMDEGeneralMgtGlobal.ResolvePickingItemScan(Value, TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then
+                    exit(false);
+                TempScanResult."Next Bin Code For Pick" := TempBETFNMDEProcess."Next Bin Code For Pick";
+                TempScanResult."Next Container No. For Pick" := TempBETFNMDEProcess."Next Container No. For Pick";
+                TempScanResult."Whse. Shipment No." := TempBETFNMDEProcess."Whse. Shipment No.";
+                FindCurrentActivityLine(TempBETFNMDEProcess, CurrentActivityLine);
+                if TempScanResult."Serial No." <> '' then begin
+                    TempScanResult.Quantity := 1;
+                    TempBETFNMDEProcess.Quantity := 1;
+                end;
+                TempBETFNMDEProcess."Scan Input" := '';
             end;
-        end
+        end;
+        TempBETFNMDEProcess."Ready to Post" := false;
+        BETFNMDEPostDocuments.SetPickingScanResult(TempScanResult);
+        ClearLastError();
+        if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
+            ErrorText := GetLastErrorText();
+            TempBETFNMDEProcess := TempBeforeScan;
+            ClearPendingPickingIdentity(TempBETFNMDEProcess);
+            exit(false);
+        end;
+        if BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::Container] then begin
+            Clear(TempPendingPickingScan);
+            Clear(TempPendingActivityLine);
+        end else begin
+            TempPendingPickingScan := TempScanResult;
+            TempPendingActivityLine := CurrentActivityLine;
+        end;
+        exit(true);
+    end;
 
+    local procedure ClearPendingPickingIdentity(var MDEProcess: Record "BET FN MDE Process")
+    begin
+        Clear(TempPendingPickingScan);
+        Clear(TempPendingActivityLine);
+        MDEProcess."Ready to Post" := false;
+        MDEProcess."Scan Input" := '';
+        MDEProcess."Container No." := '';
+        MDEProcess."Item No." := '';
+        MDEProcess."Variant Code" := '';
+        MDEProcess.Colour := '';
+        MDEProcess."Size Run" := '';
+        MDEProcess.Size := '';
+        MDEProcess."Item Descr." := '';
+        MDEProcess."Colour Description" := '';
+        MDEProcess."Serial No." := '';
+        MDEProcess."Lot No." := '';
+        MDEProcess.GTIN := '';
+        MDEProcess.Barcode := '';
     end;
 
     /// <summary>
@@ -1029,7 +1122,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 exit(ScanRecordPickingCarriageLbl);
             TempBETFNMDEProcess."Bin Code" = '':
                 exit(BETFNMDEGeneralMgt.GetScanBinLabel());
-            TempBETFNMDEProcess.Barcode = '':
+            TempBETFNMDEProcess."Item No." = '':
                 exit(BETFNMDEGeneralMgt.GetScanEANLabel());
             else
                 exit(ScanContainerLbl);

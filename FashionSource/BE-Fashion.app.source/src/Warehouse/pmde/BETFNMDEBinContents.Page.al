@@ -19,6 +19,12 @@ page 5407687 "BET FN MDE Bin Contents"
         {
             repeater(Group)
             {
+                field(InformationLocationCode; Rec."Location Code")
+                {
+                    Caption = 'Location Code';
+                    Visible = ContextMode_G = ContextMode_G::Information;
+                    ToolTip = 'Specifies the location of the displayed bin inventory.';
+                }
                 field("Bin Code"; Rec."Bin Code")
                 {
                     ToolTip = 'Specifies the current bin code.';
@@ -35,11 +41,20 @@ page 5407687 "BET FN MDE Bin Contents"
                 }
                 field("InventoryLbl + FORMAT(PhysicalInventory_G)"; InventoryLbl + Format(PhysicalInventory_G))
                 {
+                    Visible = ContextMode_G = ContextMode_G::Legacy;
                     Caption = 'physically Inventory';
                     ShowCaption = false;
                     Style = Strong;
                     StyleExpr = true;
                     ToolTip = 'Specifies the current Inventory where the item located.';
+                }
+                field(InformationPhysicalInventory; PhysicalInventory_G)
+                {
+                    Caption = 'Inventory (Base)';
+                    Visible = ContextMode_G = ContextMode_G::Information;
+                    Style = Strong;
+                    StyleExpr = true;
+                    ToolTip = 'Specifies the bin balance in base units after pending outbound movements and transfers.';
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
@@ -89,6 +104,7 @@ page 5407687 "BET FN MDE Bin Contents"
         BinContentLbl: Label 'Bin Content';
         InventoryLbl: Label 'Inventory: ';
         DataCaptionExpr_G: Text;
+        ContextMode_G: Option Legacy,Information;
 
 
     /// <summary>
@@ -98,6 +114,10 @@ page 5407687 "BET FN MDE Bin Contents"
     var
         CalcWHSKeydataMgt_LC: Codeunit "BET FN Calc Whse Keydata Mgt";
     begin
+        if ContextMode_G = ContextMode_G::Information then begin
+            PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventoryForInformation(Rec);
+            exit;
+        end;
         // Fashion WHS...
         PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory(Rec."Item No.",
                                                                           Rec."Variant Code",
@@ -107,6 +127,26 @@ page 5407687 "BET FN MDE Bin Contents"
                                                                           false);
     end;
 
+
+    /// <summary>
+    /// Sets the exact read-only SKU information context.
+    /// </summary>
+    /// <param name="ItemNo">Resolved item.</param>
+    /// <param name="VariantCode">Exact variant, including blank.</param>
+    /// <param name="LocationCodeFilter">Optional location restriction.</param>
+    procedure SetInformationContext(ItemNo: Code[20]; VariantCode: Code[10]; LocationCodeFilter: Code[10])
+    var
+        MissingItemErr: Label 'MDE bin information in location %1 requires a resolved item. Scan a valid item identity first.', Comment = '%1 = location';
+    begin
+        if ItemNo = '' then
+            Error(MissingItemErr, LocationCodeFilter);
+        ContextMode_G := ContextMode_G::Information;
+        SetFilterItemVariant(ItemNo, VariantCode);
+        Rec.SetRange("Location Code");
+        Rec.SetRange("Bin Code");
+        if LocationCodeFilter <> '' then
+            SetFilterLocation(LocationCodeFilter);
+    end;
 
     /// <summary>
     /// SetFilterItemVariant.

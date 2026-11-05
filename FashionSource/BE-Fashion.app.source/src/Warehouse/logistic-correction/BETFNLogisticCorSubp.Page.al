@@ -71,6 +71,12 @@ page 5407659 "BET FN Logistic Cor Subp"
                 field(Quantity; Rec.Quantity)
                 {
                 }
+                field("Serial No."; Rec."Serial No.")
+                {
+                }
+                field("Lot No."; Rec."Lot No.")
+                {
+                }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
                     Editable = false;

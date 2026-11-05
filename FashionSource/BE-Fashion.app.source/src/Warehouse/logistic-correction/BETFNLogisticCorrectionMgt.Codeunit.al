@@ -42,6 +42,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
         LogisticCorrectionLine_LT.SetRange("Item No.", ItemReference."Item No.");
         LogisticCorrectionLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
+        LogisticCorrectionLine_LT.SetRange("Serial No.", '');
+        LogisticCorrectionLine_LT.SetRange("Lot No.", '');
         LogisticCorrectionLine_LT.SetRange("Posting Date", LogisticCorrectionHeader_PT."Posting Date");
         LogisticCorrectionLine_LT.SetRange("Entry Type", LogisticCorrectionHeader_PT."Entry Type");
         LogisticCorrectionLine_LT.SetRange("Location Code", LogisticCorrectionHeader_PT."Location Code");
@@ -159,6 +161,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_PT."Line No." := NextLineNo_P;
         LogisticCorrectionLine_PT.Insert(true);
 
+        LogisticCorrectionLine_PT.Validate("Item No.", ItemNo_P);
+        LogisticCorrectionLine_PT.Validate("Variant Code", VariantCode_P);
         if LocationCode_P <> '' then
             LogisticCorrectionLine_PT.Validate("Location Code", LocationCode_P);
         if BinCode_P <> '' then
@@ -170,8 +174,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         if GenBusPostingGroup_P <> '' then
             LogisticCorrectionLine_PT."Gen. Bus. Posting Group" := GenBusPostingGroup_P;
 
-        LogisticCorrectionLine_PT.Validate("Item No.", ItemNo_P);
-        LogisticCorrectionLine_PT.Validate("Variant Code", VariantCode_P);
         LogisticCorrectionLine_PT.Validate(Quantity, Quantity_P);
 
         LogisticCorrectionLine_PT."Source Type" := SourceType_P;
