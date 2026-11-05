@@ -1326,7 +1326,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             if BlockOrderLine_LT."Line Discount %" <> SourceBlockOrderLine_LT."Line Discount %" then
                 BlockOrderLine_LT.Validate("Line Discount %", SourceBlockOrderLine_LT."Line Discount %");
             if BlockOrderLine_LT."BET FN Block Order Quantity" = 0 then
-                BlockOrderLine_LT."BET FN Block Order Quantity" := SourceBlockOrderLine_LT."Outstanding Quantity";
+                BlockOrderLine_LT.Validate("BET FN Block Order Quantity", SourceBlockOrderLine_LT."Outstanding Quantity");
             BlockOrderLine_LT.Modify();
 
             // Lotzeilen aktualisieren

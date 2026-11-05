@@ -553,6 +553,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             ToolTip = 'Specifies the quantity to pack (Base).';
             DecimalPlaces = 0 : 5;
             Editable = false;
+
+            trigger OnValidate()
+            begin
+                TestField("Qty. per Unit of Measure", 1);
+                Rec.Validate("BET FN Quantity To Package", Rec."BET FN Quantity To Pkg Base");
+            end;
+
         }
         field(5079383; "BET FN Outstanding Qty In Whse"; Decimal)
         {
@@ -592,6 +599,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Block Order Quantity';
             ToolTip = 'Specifies the Block Order Quantity.';
+            DecimalPlaces = 0 : 2;
+            trigger OnValidate()
+            begin
+                "BET FN Block Order Qty. (Base)" := UnitofMeasureManagementGlobal.CalcBaseQty("BET FN Block Order Quantity", "Qty. per Unit of Measure");
+            end;
         }
         field(5079386; "BET FN Attached To Blk Ord No"; Code[20])
         {
@@ -781,6 +793,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Block Order';
             ToolTip = 'Specifies if the sales document line is part of a Block Order.';
+
+            trigger OnValidate()
+            var
+                BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
+            begin
+                BETFNBlockOrderMgt.SetBlockOrderQuantity(Rec);
+            end;
         }
         #endregion [distribution]
         field(5079407; "BET FN Suggested Retail Price"; Decimal)
@@ -1098,20 +1117,15 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                                                           Rec."BET FN Cancel Reason Code");
 
                     Rec.Validate(Quantity, Rec.Quantity - Rec."BET FN Qty. to Cancel");
-
-                    if Rec."BET FN Block Order" then
-                        Rec."BET FN Block Order Quantity" := Rec."BET FN Block Order Quantity" - Rec."BET FN Qty. to Cancel";
-
                     Rec.Validate("Unit Price", SalesLine."Unit Price");
                     Rec.Validate("Line Discount %", SalesLine."Line Discount %");
-
                     Rec."BET FN Quantity Canceled" := Rec."BET FN Quantity Canceled" + Rec."BET FN Qty. to Cancel";
-                    Rec."BET FN Canceled" := Rec."BET FN Quantity Canceled" <> 0;
                     BETFNSalesLineFunctions.UpdateCanceledAmounts(Rec);
                 end;
 
                 Rec."BET FN Qty. to Cancel" := 0;
                 Rec."BET FN Cancel Reason Code" := '';
+                Rec."BET FN Canceled" := Rec."BET FN Quantity Canceled" <> 0;
 
 #pragma warning disable AL0432
                 OnAfterOnValidateQtytoCancel_BETFN(SalesLine);
@@ -1149,6 +1163,20 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of unfinished picking proposal lines that reference this sales line.';
         }
+        field(5407838; "BET FN Block Order Qty. (Base)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Block Order Qty. (Base)';
+            ToolTip = 'Specifies the Block Order Quantity in the base unit of measure.';
+            DecimalPlaces = 0 : 5;
+            Editable = false;
+            trigger OnValidate()
+            begin
+                Rec.TestField("Qty. per Unit of Measure", 1);
+                Rec.Validate("BET FN Block Order Quantity", Rec."BET FN Block Order Qty. (Base)");
+            end;
+        }
+
     }
 
     keys

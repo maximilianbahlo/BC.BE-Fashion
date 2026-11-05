@@ -397,7 +397,9 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine."BET FN Original Quantity" := 0;
 
         // [distribution]
+        SalesLine."BET FN Block Order" := false;
         SalesLine."BET FN Block Order Quantity" := 0;
+        SalesLine."BET FN Block Order Qty. (Base)" := 0;
         SalesLine."BET FN Attached To Blk Ord No" := '';
         SalesLine."BET FN Attached To Blk Ord Ln" := 0;
 

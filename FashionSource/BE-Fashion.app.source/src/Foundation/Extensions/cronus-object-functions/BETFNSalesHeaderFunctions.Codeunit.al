@@ -1175,27 +1175,20 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader"></param>
     procedure UpdateBlockOrder_FN(var SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
+        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader."No.");
-        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        if SalesLine_LT.Find('-') then
+        SalesLine.Reset();
+        SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        if SalesLine.Find('-') then
             repeat
-                if SalesHeader."BET FN Block Order" then
-                    SalesLine_LT."BET FN Block Order Quantity" := SalesLine_LT.Quantity
-                else
-                    SalesLine_LT."BET FN Block Order Quantity" := 0;
-                SalesLine_LT.Modify();
-            until SalesLine_LT.Next() = 0;
-
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        SalesLine_LT.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader."No.");
-        if not SalesLine_LT.IsEmpty() then
-            SalesLine_LT.ModifyAll("BET FN Block Order", SalesHeader."BET FN Block Order");
+                SalesLine."BET FN Block Order" := SalesHeader."BET FN Block Order";
+                BETFNBlockOrderMgt.SetBlockOrderQuantity(SalesLine);
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
     end;
 
     /// <summary>

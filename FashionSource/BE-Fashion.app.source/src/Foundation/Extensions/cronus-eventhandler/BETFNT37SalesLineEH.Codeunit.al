@@ -29,16 +29,12 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeDeleteEvent, '', false, false)]
     local procedure SalesLine_OnBeforeDeleteEvent(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
-        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
         BETFNWarehouseFrtCstMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
-            // [distribution] Set block order quantity if sales order is a block order.
-            BETFNBlockOrderMgt.SetBlockOrderQuantity(Rec);
-
             // [invoiced-qty] Reset "Quantity in Cr. Memo" on return receipt line.
             BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
 
@@ -92,19 +88,20 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, Quantity, false, false)]
     local procedure SalesLine_OnAfterValidateEvent_Quantity(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-        WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
+        SalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+        WhseFreightCostMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
+        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
     begin
         // [cronus-object-functions]  Set "Amount (LCY)" to zero if amount/quantity is zero.
-        SalesLineFunctions_LC.ResetAmountLCY(Rec);
+        SalesLineFunctions.ResetAmountLCY(Rec);
         if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document
-            ICPostingMgt_LC.SalesLineCheckChange(Rec, Rec.FieldNo(Quantity));
+            ICPostingMgt.SalesLineCheckChange(Rec, Rec.FieldNo(Quantity));
 
             // [cronus-object-functions] Check item availability.
-            SalesLineFunctions_LC.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
+            SalesLineFunctions.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
 
             // [invoiced-qty] Update "Quantity in Invoice" on sales shipment.
             BETFNInvoicedQtyMgt.UpdateQuantityInInvoice(Rec, xRec);
@@ -113,7 +110,10 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             BETFNInvoicedQtyMgt.UpdateQuantityInCrMemo(Rec, xRec);
 
             // [freight-costs] Prüfung Frachtkostenmenge (Menge in Rechnung ändern).
-            WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsChange(Rec, xRec);
+            WhseFreightCostMgt.UpdateQtyInInvInPostedWhseAdditionalCostsChange(Rec, xRec);
+
+            // [distribution] Set block order quantity if sales order is a block order.
+            BETFNBlockOrderMgt.SetBlockOrderQuantity(Rec);
         end;
     end;
 

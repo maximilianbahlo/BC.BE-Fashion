@@ -13,12 +13,11 @@ codeunit 5079356 "BET FN Block Order Mgt"
     /// </summary>
     /// <param name="SalesLine"></param>
     procedure SetBlockOrderQuantity(var SalesLine: Record "Sales Line")
-    var
-        SalesHeader: Record "Sales Header";
     begin
-        SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-        if SalesHeader."BET FN Block Order" then
-            SalesLine."BET FN Block Order Quantity" := SalesLine.Quantity;
+        if SalesLine."BET FN Block Order" then
+            SalesLine.Validate("BET FN Block Order Quantity", SalesLine.Quantity)
+        else
+            SalesLine.Validate("BET FN Block Order Quantity", 0);
     end;
 
     /// <summary>
