@@ -1113,7 +1113,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         AvailabilityBtnVisible := (SalesHeader_GT.Status = SalesHeader_GT.Status::Open) and not IsWithoutAvailability();
 
         ItemNoVisible := IsCompleteDocument_G;
-        ItemDescriptionVisible := IsCompleteDocument_G;
+        ItemDescriptionVisible := IsCompleteDocument_G or (rec."Line Type" = rec."Line Type"::Quantity);
 
         SubFormVisible := not IsWithoutAvailability();
     end;
@@ -1238,7 +1238,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
     begin
         if not Item_LT.Get(MatrixBuffer_PT."Item No.") then
             Clear(Item_LT);
-        if (Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default) or
+        if ((Item_LT."BET FN Ident Nos Type Enum" = Item_LT."BET FN Ident Nos Type Enum"::Default) and (MatrixBuffer_PT."Line Type" = MatrixBuffer_PT."Line Type"::Quantity)) or
          ((Item_LT."BET FN Ident Nos Type Enum" <> Item_LT."BET FN Ident Nos Type Enum"::Default) and
           (MatrixBuffer_PT.Colour <> '') and (MatrixBuffer_PT."Size Run" <> ''))
         then begin

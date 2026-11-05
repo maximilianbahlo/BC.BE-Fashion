@@ -262,7 +262,8 @@ codeunit 5594155 "Prod Deliv Planning Mgt"
         // Flexible filters: value OR empty
         ProductDeliveryPlanning.SetFilter("Item No.", '%1|%2', SearchCriteria."Item No.", '');
         ProductDeliveryPlanning.SetFilter("Colour Code", '%1|%2', SearchCriteria."Colour Code", '');
-        ProductDeliveryPlanning.SetFilter("Vendor No.", '%1|%2', SearchCriteria."Vendor No.", '');
+        if SearchCriteria."Vendor No." <> '' then
+            ProductDeliveryPlanning.SetFilter("Vendor No.", '%1|%2', SearchCriteria."Vendor No.", '');
         ProductDeliveryPlanning.SetFilter("Item Category Code", '%1|%2', SearchCriteria."Item Category Code", '');
         ProductDeliveryPlanning.SetFilter("Division Code", '%1|%2', SearchCriteria."Division Code", '');
 

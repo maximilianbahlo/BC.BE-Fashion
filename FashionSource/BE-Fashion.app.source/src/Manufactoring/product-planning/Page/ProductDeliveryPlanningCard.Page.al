@@ -25,6 +25,7 @@ page 5594149 "Product Delivery Planning Card"
 
                 field("Entry No."; Rec."Entry No.")
                 {
+                    Editable = PageEditable;
                 }
                 field(Status; Rec.Status)
                 {
@@ -38,6 +39,7 @@ page 5594149 "Product Delivery Planning Card"
 
                 field("Item No."; Rec."Item No.")
                 {
+                    Editable = PageEditable;
                     trigger OnValidate()
                     begin
                         SetFieldEditability();
@@ -45,32 +47,39 @@ page 5594149 "Product Delivery Planning Card"
                 }
                 field("Item Description"; Rec."Item Description")
                 {
+                    Editable = PageEditable;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
+                    Editable = PageEditable;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
+                    Editable = PageEditable;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
+                    Editable = PageEditable;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
+                    Editable = PageEditable;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    Editable = ItemCategoryEditable;
+                    Editable = PageEditable and ItemCategoryEditable;
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
+                    Editable = PageEditable;
                 }
                 field("Division Code"; Rec."Division Code")
                 {
-                    Editable = DivisionEditable;
+                    Editable = PageEditable and DivisionEditable;
                 }
                 field("Division Description"; Rec."Division Description")
                 {
+                    Editable = PageEditable;
                 }
             }
             group(Delivery)
@@ -79,6 +88,7 @@ page 5594149 "Product Delivery Planning Card"
 
                 field("Delivery Type"; Rec."Delivery Type")
                 {
+                    Editable = PageEditable;
                     trigger OnValidate()
                     begin
                         SetFieldEditability();
@@ -87,10 +97,11 @@ page 5594149 "Product Delivery Planning Card"
                 }
                 field("First Delivery Date"; Rec."First Delivery Date")
                 {
+                    Editable = PageEditable;
                 }
                 field("Delivery Rhythm"; Rec."Delivery Rhythm")
                 {
-                    Editable = DeliveryRhythmEditable;
+                    Editable = PageEditable and DeliveryRhythmEditable;
                 }
             }
             group(Validity)
@@ -99,9 +110,11 @@ page 5594149 "Product Delivery Planning Card"
 
                 field("Start Date"; Rec."Start Date")
                 {
+                    Editable = PageEditable;
                 }
                 field("End Date"; Rec."End Date")
                 {
+                    Editable = PageEditable;
                 }
             }
         }
@@ -195,6 +208,7 @@ page 5594149 "Product Delivery Planning Card"
         ItemCategoryEditable: Boolean;
         DivisionEditable: Boolean;
         DeliveryRhythmEditable: Boolean;
+        PageEditable: Boolean;
         StatusStyle: Text;
 
     local procedure SetFieldEditability()
@@ -203,6 +217,7 @@ page 5594149 "Product Delivery Planning Card"
         // Division is editable only when Item Category is empty (independent of Item No.)
         DivisionEditable := (Rec."Item Category Code" = '');
         DeliveryRhythmEditable := (Rec."Delivery Type" = Rec."Delivery Type"::Periodically);
+        PageEditable := (Rec.Status = Rec.Status::Inactive);
     end;
 
     local procedure SetStatusStyle()
