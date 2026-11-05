@@ -153,9 +153,8 @@ codeunit 5407590 "BET FN Colour Functions FN"
                 ProcessedCount += 1;
                 BETFNDialogMgt.UpdateDialog(0);
 
-                // commit periodically to avoid locking the whole table for the duration of the run
                 if ProcessedCount mod 100 = 0 then
-                    Commit();
+                    Commit(); // commit periodically to avoid locking the whole table for the duration of the run
             until BETFNColoursAssigned.Next() = 0;
 
             BETFNDialogMgt.CloseDialog();

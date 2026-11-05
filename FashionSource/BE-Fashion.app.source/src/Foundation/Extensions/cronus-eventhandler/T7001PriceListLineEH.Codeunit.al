@@ -11,7 +11,7 @@ codeunit 5581079 T7001PriceListLineEH
     Access = Public;
 
     [EventSubscriber(ObjectType::Table, Database::"Price List Line", OnBeforeCopyFilteredLinesToTemporaryBuffer, '', false, false)]
-    local procedure PriceListLine_OnBeforeCopyFilteredLinesToTemporaryBuffer(var Sender: Record "Price List Line"; var PriceListLine: Record "Price List Line"; var TempPriceListLine: Record "Price List Line" temporary; var Copied: Boolean; var IsHandled: Boolean)
+    local procedure PriceListLine_OnBeforeCopyFilteredLinesToTemporaryBuffer(var PriceListLine: Record "Price List Line"; var IsHandled: Boolean)
     begin
         if IsHandled then
             exit;
