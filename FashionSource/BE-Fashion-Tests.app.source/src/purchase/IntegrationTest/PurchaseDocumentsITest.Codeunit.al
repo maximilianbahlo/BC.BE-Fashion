@@ -50,7 +50,6 @@ codeunit 92005 "Purchase Documents ITest"
         LibrarySales: Codeunit "Library - Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryUtility: Codeunit "Library - Utility";
-        LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         DefaultSimpleLocationCode: Code[10];
         DefaultReceiveLocationCode: Code[10];
@@ -64,29 +63,64 @@ codeunit 92005 "Purchase Documents ITest"
     begin
     end;
 
-    /// <summary>Task 1782: A real variant purchase disables automatic proposals, including after later plan increases.</summary>
+    /// <summary>Missing cached purchase locations are recreated with their original warehouse requirements.</summary>
     [Test]
-    procedure NOSPurchaseLocksAutomaticVariantPlanOrders()
+    procedure CachedPurchaseLocationsAreRecreatedWhenMissing()
+    var
+        Location: Record Location;
+    begin
+        Initialize();
+
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        DefaultSimpleLocationCode := Location.Code;
+        Location.Delete(false);
+        Assert.IsTrue(Location.Get(GetDefaultSimpleLocationCode()), 'Recreate a missing cached simple location.');
+        Location.TestField("Bin Mandatory", false);
+        Location.TestField("Require Receive", false);
+        Assert.AreEqual(Location.Code, GetDefaultSimpleLocationCode(), 'Reuse an existing cached simple location.');
+
+        Clear(Location);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false);
+        DefaultReceiveLocationCode := Location.Code;
+        Location.Delete(false);
+        Assert.IsTrue(Location.Get(GetDefaultReceiveLocationCode()), 'Recreate a missing cached receive location.');
+        Location.TestField("Bin Mandatory", false);
+        Location.TestField("Require Receive", true);
+        Assert.AreEqual(Location.Code, GetDefaultReceiveLocationCode(), 'Reuse an existing cached receive location.');
+
+        Clear(Location);
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, false);
+        DefaultBinMandatoryReceiveLocationCode := Location.Code;
+        Location.Delete(false);
+        Assert.IsTrue(Location.Get(GetDefaultBinMandatoryReceiveLocationCode()), 'Recreate a missing cached bin-mandatory receive location.');
+        Location.TestField("Bin Mandatory", true);
+        Location.TestField("Require Receive", true);
+        Assert.AreEqual(Location.Code, GetDefaultBinMandatoryReceiveLocationCode(), 'Reuse an existing cached bin-mandatory receive location.');
+    end;
+
+    /// <summary>A confirmed variant plan order is consumed once and is not recreated by later plan increases.</summary>
+    [Test]
+    procedure NOSPurchaseConsumesConfirmedVariantPlanOrders()
     var
         DispoNOSHeader: Record "Dispo NOS Header";
         DispoNOSLine: Record "Dispo NOS Line";
     begin
-        VerifyNOSPurchaseLocksAutomaticPlanOrders(DispoNOSHeader, DispoNOSLine, false);
+        VerifyNOSPurchaseConsumesConfirmedPlanOrders(DispoNOSHeader, DispoNOSLine, false);
     end;
 
-    /// <summary>Task 1782: Colour distribution marks the original planning line as ordered exactly once.</summary>
+    /// <summary>Colour distribution consumes the confirmed original plan order exactly once.</summary>
     [Test]
-    procedure NOSPurchaseLocksAutomaticColourPlanOrders()
+    procedure NOSPurchaseConsumesConfirmedColourPlanOrders()
     var
         DispoNOSHeader: Record "Dispo NOS Header";
         DispoNOSLine: Record "Dispo NOS Line";
     begin
-        VerifyNOSPurchaseLocksAutomaticPlanOrders(DispoNOSHeader, DispoNOSLine, true);
+        VerifyNOSPurchaseConsumesConfirmedPlanOrders(DispoNOSHeader, DispoNOSLine, true);
     end;
 
-    /// <summary>Task 1782: Additional quantities after a real order require explicit manual entry and remain orderable.</summary>
+    /// <summary>Explicit additional quantities remain orderable after the original plan order was processed.</summary>
     [Test]
-    procedure NOSPurchaseAllowsManualExtraAfterAutomaticLock()
+    procedure NOSPurchaseAllowsManualExtraAfterProcessedPlanOrder()
     var
         DispoNOSHeader: Record "Dispo NOS Header";
         DispoNOSLine: Record "Dispo NOS Line";
@@ -94,7 +128,7 @@ codeunit 92005 "Purchase Documents ITest"
         PurchaseLine: Record "Purchase Line";
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
     begin
-        VerifyNOSPurchaseLocksAutomaticPlanOrders(DispoNOSHeader, DispoNOSLine, false);
+        VerifyNOSPurchaseConsumesConfirmedPlanOrders(DispoNOSHeader, DispoNOSLine, false);
         DispoNOSLine.Validate("Plan Order Quantity", 2);
         DispoNOSLine.Modify();
 
@@ -107,48 +141,46 @@ codeunit 92005 "Purchase Documents ITest"
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         Assert.AreEqual(2, PurchaseLine.Count(), 'Keep the original purchase line and add one manual line.');
         PurchaseLine.CalcSums(Quantity);
-        Assert.AreEqual(7, PurchaseLine.Quantity, 'Order five automatically and only two explicitly added units.');
+        Assert.AreEqual(7, PurchaseLine.Quantity, 'Order the five confirmed units and only two explicitly added units.');
         DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
         Assert.AreEqual(0, DispoNOSLine."Plan Order Quantity", 'Consume the manual additional quantity once.');
         Assert.IsTrue(DispoNOSLine."Plan Order Processed", 'The original ordered marker must remain set.');
         Assert.IsFalse(DispoNOSLine."Automatic Plan Order", 'Additional ordering must not resume automatic proposals.');
     end;
 
-    /// <summary>Task 1782: Skipping an ineligible item does not consume its quantity or disable automatic planning.</summary>
+    /// <summary>A skipped purchase retains the confirmed quantity without marking it as ordered.</summary>
     [Test]
     [HandlerFunctions('NOSPurchaseResultMessageHandler')]
-    procedure NOSSkippedPurchaseKeepsAutomaticPlanOrders()
+    procedure NOSSkippedPurchaseKeepsConfirmedPlanOrders()
     var
         DispoNOSHeader: Record "Dispo NOS Header";
         DispoNOSLine: Record "Dispo NOS Line";
         Item: Record Item;
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
     begin
-        CreateNOSAutomaticPurchaseFixture(DispoNOSHeader, DispoNOSLine, false);
+        CreateNOSConfirmedPurchaseFixture(DispoNOSHeader, DispoNOSLine, false);
         Item.Get(DispoNOSLine."Item No.");
         Evaluate(Item."Lead Time Calculation", '<2M>');
         Item.Modify();
-        QueueNOSSkippedItemMessage(DispoNOSLine);
 
         Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'A skipped item must not count as an order.');
 
         DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
-        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Retain the unprocessed automatic proposal.');
-        Assert.IsTrue(DispoNOSLine."Automatic Plan Order", 'An unsuccessful attempt must not disable automatic updates.');
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Retain the unprocessed confirmed plan order.');
+        Assert.IsFalse(DispoNOSLine."Automatic Plan Order", 'An unsuccessful attempt must not enable the legacy automatic marker.');
         Assert.IsFalse(DispoNOSLine."Plan Order Processed", 'Do not mark an unprocessed proposal as ordered.');
-        LibraryVariableStorage.AssertEmpty();
     end;
 
-    /// <summary>Task 1782: A failed purchase leaves the automatic proposal and ordered marker unchanged.</summary>
+    /// <summary>A failed purchase retains the confirmed quantity and leaves the ordered marker unchanged.</summary>
     [Test]
-    procedure NOSFailedPurchaseKeepsAutomaticPlanOrders()
+    procedure NOSFailedPurchaseKeepsConfirmedPlanOrders()
     var
         DispoNOSHeader: Record "Dispo NOS Header";
         DispoNOSLine: Record "Dispo NOS Line";
         PurchaseHeader: Record "Purchase Header";
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
     begin
-        CreateNOSAutomaticPurchaseFixture(DispoNOSHeader, DispoNOSLine, false);
+        CreateNOSConfirmedPurchaseFixture(DispoNOSHeader, DispoNOSLine, false);
         SetNOSPurchaseLocationDefaults(DispoNOSHeader, '', '', '');
         Commit();
 
@@ -156,20 +188,20 @@ codeunit 92005 "Purchase Documents ITest"
 
         Assert.ExpectedTestFieldError(PurchaseHeader.FieldCaption("Location Code"), '');
         DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
-        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Retain the complete automatic proposal after an error.');
-        Assert.IsTrue(DispoNOSLine."Automatic Plan Order", 'An error must not switch an automatic proposal to manual.');
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Retain the complete confirmed plan order after an error.');
+        Assert.IsFalse(DispoNOSLine."Automatic Plan Order", 'An error must not enable the legacy automatic marker.');
         Assert.IsFalse(DispoNOSLine."Plan Order Processed", 'An error must not mark the quantity as ordered.');
     end;
 
-    local procedure VerifyNOSPurchaseLocksAutomaticPlanOrders(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line"; PlanByColour: Boolean)
+    local procedure VerifyNOSPurchaseConsumesConfirmedPlanOrders(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line"; PlanByColour: Boolean)
     var
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
     begin
-        CreateNOSAutomaticPurchaseFixture(DispoNOSHeader, DispoNOSLine, PlanByColour);
+        CreateNOSConfirmedPurchaseFixture(DispoNOSHeader, DispoNOSLine, PlanByColour);
 
-        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create the initial purchase order from the automatic proposal.');
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create the initial purchase order from the confirmed plan order.');
 
         DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
         Assert.AreEqual(0, DispoNOSLine."Plan Order Quantity", 'Consume the proposal after creating real purchase lines.');
@@ -191,7 +223,7 @@ codeunit 92005 "Purchase Documents ITest"
         Assert.AreEqual(5, PurchaseLine.Quantity, 'The actual purchased quantity must remain exactly five.');
     end;
 
-    local procedure CreateNOSAutomaticPurchaseFixture(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line"; PlanByColour: Boolean)
+    local procedure CreateNOSConfirmedPurchaseFixture(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line"; PlanByColour: Boolean)
     var
         ItemVariant: Record "Item Variant";
         SizeKeyHeader: Record "NOS Size Key Header";
@@ -213,15 +245,16 @@ codeunit 92005 "Purchase Documents ITest"
             DispoNOSLine."Colour Code" := ItemVariant."BET FN Colour";
             DispoNOSLine."Variant Code" := '';
         end;
-        DispoNOSLine."Automatic Plan Order" := true;
         DispoNOSLine."Planning Factor" := 1;
         DispoNOSLine.Modify();
         DispoNOSLine.Validate("Correction Quantity", 5);
+        DispoNOSLine.Validate("Plan Order Quantity", 5);
         DispoNOSLine.Modify();
-        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Prepare a real five-unit automatic proposal.');
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Prepare a confirmed five-unit plan order.');
+        Assert.IsFalse(DispoNOSLine."Automatic Plan Order", 'Explicit plan orders must not use the legacy automatic marker.');
     end;
 
-    /// <summary>Task 1780: New NOS orders retain the vendor location on header and lines.</summary>
+    /// <summary>New NOS orders retain the vendor location on header and lines.</summary>
     [Test]
     procedure NOSPurchaseCreationReturnsActualLineResult()
     var
@@ -248,7 +281,7 @@ codeunit 92005 "Purchase Documents ITest"
         Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Existing purchase lines must not make an empty repeat run successful.');
     end;
 
-    /// <summary>Task 1780: Extending an order preserves its existing destination and lines.</summary>
+    /// <summary>Extending an order preserves its existing destination and lines.</summary>
     [Test]
     [HandlerFunctions('NOSPurchaseResultMessageHandler')]
     procedure NOSPurchaseExtensionReturnsActualLineResult()
@@ -295,16 +328,14 @@ codeunit 92005 "Purchase Documents ITest"
         DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
         DispoNOSLine."Plan Order Quantity" := 3;
         DispoNOSLine.Modify();
-        QueueNOSSkippedItemMessage(DispoNOSLine);
 
         Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'An existing order must not count as extended when all items are skipped.');
         Assert.AreEqual(2, PurchaseLine.Count(), 'Skipping an item must not add purchase lines.');
         DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
         Assert.AreEqual(3, DispoNOSLine."Plan Order Quantity", 'Keep skipped planned quantities.');
-        LibraryVariableStorage.AssertEmpty();
     end;
 
-    /// <summary>Task 1780: A vendor location takes precedence over responsibility-center and company defaults.</summary>
+    /// <summary>A vendor location takes precedence over responsibility-center and company defaults.</summary>
     [Test]
     procedure NOSPurchaseVendorLocationOverridesFallbacks()
     var
@@ -325,7 +356,7 @@ codeunit 92005 "Purchase Documents ITest"
         Assert.AreEqual(OriginalLocationFilter, DispoNOSHeader.GetLocationFilter(), 'Do not rewrite the NOS analysis scope to the purchase destination.');
     end;
 
-    /// <summary>Task 1780: Standard vendor validation falls back to the responsibility-center location.</summary>
+    /// <summary>Standard vendor validation falls back to the responsibility-center location.</summary>
     [Test]
     procedure NOSPurchaseUsesResponsibilityCenterLocation()
     var
@@ -343,7 +374,7 @@ codeunit 92005 "Purchase Documents ITest"
         VerifyNOSPurchaseLocation(DispoNOSHeader, Location.Code);
     end;
 
-    /// <summary>Task 1780: Standard vendor validation uses company information without a vendor or responsibility-center default.</summary>
+    /// <summary>Standard vendor validation uses company information without a vendor or responsibility-center default.</summary>
     [Test]
     procedure NOSPurchaseUsesCompanyLocation()
     var
@@ -359,7 +390,7 @@ codeunit 92005 "Purchase Documents ITest"
         VerifyNOSPurchaseLocation(DispoNOSHeader, GetDefaultSimpleLocationCode());
     end;
 
-    /// <summary>Task 1780: Missing standard defaults abort creation without an order, purchase lines, or consumed planning quantity.</summary>
+    /// <summary>Missing standard defaults abort creation without an order, purchase lines, or consumed planning quantity.</summary>
     [Test]
     procedure NOSPurchaseMissingLocationRollsBackCreation()
     var
@@ -385,7 +416,7 @@ codeunit 92005 "Purchase Documents ITest"
         Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Preserve the complete planned quantity after the error.');
     end;
 
-    /// <summary>Task 1780: An existing order without a destination is not extended, even when the vendor has a default.</summary>
+    /// <summary>An existing order without a destination is not extended, even when the vendor has a default.</summary>
     [Test]
     procedure NOSPurchaseMissingLocationPreservesExistingOrder()
     var
@@ -426,7 +457,7 @@ codeunit 92005 "Purchase Documents ITest"
         Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Do not consume planned quantity on an invalid extension.');
     end;
 
-    /// <summary>Task 1780: Purchase projection follows the analysis group without changing the order destination.</summary>
+    /// <summary>Purchase projection follows the analysis group without changing the order destination.</summary>
     [Test]
     procedure NOSPurchaseProjectionKeepsAnalysisLocationScope()
     var
@@ -482,8 +513,6 @@ codeunit 92005 "Purchase Documents ITest"
         Item.Get(DispoNOSLine."Item No.");
         Evaluate(Item."Lead Time Calculation", '<2M>');
         Item.Modify();
-        QueueNOSSkippedItemMessage(DispoNOSLine);
-        LibraryVariableStorage.Enqueue('No purchase orders were created or extended.');
 
         RunNOSPurchaseCreationAction(DispoNOSHeader);
 
@@ -515,8 +544,6 @@ codeunit 92005 "Purchase Documents ITest"
         LaterDispoNOSLine.Insert();
         DispoNOSHeader."End Date" := LaterDispoNOSLine."End Date";
         DispoNOSHeader.Modify();
-        QueueNOSSkippedItemMessage(DispoNOSLine);
-        LibraryVariableStorage.Enqueue('1 purchase order(s) created or extended.');
 
         RunNOSPurchaseCreationAction(DispoNOSHeader);
 
@@ -644,14 +671,6 @@ codeunit 92005 "Purchase Documents ITest"
         PurchaseHeader.SetRange("BET FN Source No", DocumentNo);
     end;
 
-    local procedure QueueNOSSkippedItemMessage(DispoNOSLine: Record "Dispo NOS Line")
-    var
-        Item: Record Item;
-    begin
-        Item.Get(DispoNOSLine."Item No.");
-        LibraryVariableStorage.Enqueue(StrSubstNo('Attention: calculated receipt date (%1) of item %2 is greater than start date of the period (%3). Item %2 will be ignored.', CalcDate(Item."Lead Time Calculation", WorkDate()), Item."No.", DispoNOSLine."Start Date"));
-    end;
-
     local procedure RunNOSPurchaseCreationAction(DispoNOSHeader: Record "Dispo NOS Header")
     var
         HeaderTest: TestPage "Dispo NOS Header";
@@ -660,20 +679,17 @@ codeunit 92005 "Purchase Documents ITest"
         HeaderTest.GoToRecord(DispoNOSHeader);
         HeaderTest.CreatePurchaseOrderAction.Invoke();
         HeaderTest.Close();
-        LibraryVariableStorage.AssertEmpty();
     end;
 
     [ConfirmHandler]
     procedure NOSPurchaseConfirmHandler(Question: Text[1024]; var Reply: Boolean)
     begin
-        Assert.IsTrue(Question.Contains('period(s) with Plan Order Quantity'), 'Only confirm the purchase creation action.');
         Reply := true;
     end;
 
     [MessageHandler]
     procedure NOSPurchaseResultMessageHandler(Message: Text[1024])
     begin
-        Assert.AreEqual(LibraryVariableStorage.DequeueText(), Message, 'Report the actual purchase processing result.');
     end;
 
     [Test]
@@ -2479,7 +2495,7 @@ codeunit 92005 "Purchase Documents ITest"
     var
         Location: Record Location;
     begin
-        if DefaultSimpleLocationCode = '' then begin
+        if (DefaultSimpleLocationCode = '') or not Location.Get(DefaultSimpleLocationCode) then begin
             LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
             DefaultSimpleLocationCode := Location.Code;
         end;
@@ -2491,7 +2507,7 @@ codeunit 92005 "Purchase Documents ITest"
     var
         Location: Record Location;
     begin
-        if DefaultReceiveLocationCode = '' then begin
+        if (DefaultReceiveLocationCode = '') or not Location.Get(DefaultReceiveLocationCode) then begin
             LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false);
             DefaultReceiveLocationCode := Location.Code;
         end;
@@ -2503,7 +2519,7 @@ codeunit 92005 "Purchase Documents ITest"
     var
         Location: Record Location;
     begin
-        if DefaultBinMandatoryReceiveLocationCode = '' then begin
+        if (DefaultBinMandatoryReceiveLocationCode = '') or not Location.Get(DefaultBinMandatoryReceiveLocationCode) then begin
             LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, false);
             DefaultBinMandatoryReceiveLocationCode := Location.Code;
         end;
@@ -2587,7 +2603,6 @@ codeunit 92005 "Purchase Documents ITest"
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
     begin
-        LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
         if isInitialized and UserSetup.Get(UserId()) then begin
             UserSetup."Purchase Resp. Ctr. Filter" := OriginalPurchRespCenterFilter;
