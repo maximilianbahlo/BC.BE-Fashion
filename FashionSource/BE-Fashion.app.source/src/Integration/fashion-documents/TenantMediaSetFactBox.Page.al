@@ -11,7 +11,7 @@ page 5594129 "Tenant Media Set FactBox"
     Caption = 'External Document';
     PageType = CardPart;
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     SourceTable = "BET FN Fashion Document";
     SourceTableTemporary = true;
     Extensible = true;

@@ -239,32 +239,14 @@ codeunit 5407623 "Visual Doc. Mgt."
     local procedure GetMediaFromSource(var VisualDocBuffer: Record "Visual Doc. Buffer" temporary; SourceType: Integer; SourceId: Guid)
     var
         FashionDocument: Record "BET FN Fashion Document";
-        BETFNAzureBlobStorageMgt: Codeunit "BET FN FN Doc Az Blob Stor. Ex";
-        BETFNUrlStorageMgt: Codeunit "BET FN FN Doc URL Storage Ex";
-        TempBlob: Codeunit "Temp Blob";
-        InStr: InStream;
     begin
         FashionDocument.Reset();
         FashionDocument.SetRange("Source Table", SourceType);
         FashionDocument.SetRange("Source SystemId", SourceId);
-        if FashionDocument.FindFirst() then
-            case FashionDocument."Storage Type Ex" of
-                FashionDocument."Storage Type Ex"::Database:
-                    if not IsNullGuid(FashionDocument.Media.MediaId()) then
-                        VisualDocBuffer.Image := FashionDocument.Media;
-                FashionDocument."Storage Type Ex"::"Azure Blob Storage":
-                    if FashionDocument."Storage Pointer" <> '' then begin
-                        BETFNAzureBlobStorageMgt.FetchFileFromRemote(FashionDocument, TempBlob);
-                        TempBlob.CreateInStream(InStr);
-                        VisualDocBuffer.Image.ImportStream(InStr, FashionDocument.Description);
-                    end;
-                FashionDocument."Storage Type Ex"::URL:
-                    if FashionDocument."Storage Pointer" <> '' then begin
-                        BETFNUrlStorageMgt.FetchFileFromRemote(FashionDocument, TempBlob);
-                        TempBlob.CreateInStream(InStr);
-                        VisualDocBuffer.Image.ImportStream(InStr, FashionDocument.Description);
-                    end;
-            end;
+        if FashionDocument.FindFirst() and not IsNullGuid(FashionDocument.Media.MediaId()) then begin
+            Clear(VisualDocBuffer.Image);
+            VisualDocBuffer.Image := FashionDocument.Media;
+        end;
     end;
 
     local procedure UpdateAmounts(var VisualDocBuffer: Record "Visual Doc. Buffer" temporary; QuantityBase: Decimal; OutstandingQtyBase: Decimal; Amount: Decimal; OutstandingAmount: Decimal)
