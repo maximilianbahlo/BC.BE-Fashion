@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Demo.Sales;
 
+using BeTerna.Fashion.Demo.Purchase;
 using Microsoft.CRM.Team;
 using Microsoft.Sales.Customer;
 using Microsoft.Sales.Document;

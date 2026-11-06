@@ -432,6 +432,91 @@ table 5138637 "BET FN Planning Setup"
             MinValue = 1;
             MaxValue = 34;
         }
+        field(411; "NOS Include Overdue Purch."; Boolean)
+        {
+            Caption = 'NOS Include Overdue Purchases';
+            ToolTip = 'Specifies whether outstanding purchase orders due before the current period are included once in the current period and excluded from past periods using the outstanding quantity basis. Orders without an expected receipt date are excluded.';
+        }
+        field(412; "NOS Hist. Purch. Qty. Basis"; Enum "Dispo NOS Hist. Purch. Qty.")
+        {
+            Caption = 'NOS Historical Purchase Quantity Basis';
+            ToolTip = 'Specifies whether past periods use outstanding or total quantities on purchase orders by expected receipt date, or posted purchase receipt quantities by posting date. Current and future periods always use outstanding purchase quantities.';
+        }
+        field(413; "NOS Keep Past Plan Values"; Boolean)
+        {
+            Caption = 'Keep NOS Plan Values in Past Periods';
+            ToolTip = 'Specifies whether planned order quantities and corrections are copied into past periods when NOS documents are recreated, refreshed, or copied from a previous document. If disabled, only current and future periods retain these values.';
+        }
+        field(414; "NOS Show Item No. 2"; Boolean)
+        {
+            Caption = 'Show Item No. 2 in NOS Matrix';
+            ToolTip = 'Specifies whether the Item No. 2 column is shown in the NOS planning matrix.';
+        }
+        field(415; "NOS Calculation Periods"; Integer)
+        {
+            Caption = 'NOS Calculation Periods';
+            ToolTip = 'Specifies the default number of completed periods used for NOS calculations, independently of visible columns. The optional current period counts toward the limit of 36 periods.';
+            InitValue = 6;
+            MinValue = 1;
+            MaxValue = 36;
+
+            trigger OnValidate()
+            var
+                CalculationPeriods: Integer;
+            begin
+                CalculationPeriods := "NOS Calculation Periods";
+                InitializeNOSCalculationParameters();
+                "NOS Calculation Periods" := CalculationPeriods;
+                TestNOSCalculationPeriodLimit();
+            end;
+        }
+        field(416; "NOS Include Current Period"; Boolean)
+        {
+            Caption = 'Include Current Period in NOS Calculation';
+            ToolTip = 'Specifies whether new NOS documents also include actuals through the work date in the current period, without extrapolation. At most 35 completed periods can then be selected.';
+
+            trigger OnValidate()
+            var
+                IncludeCurrentPeriod: Boolean;
+            begin
+                IncludeCurrentPeriod := "NOS Include Current Period";
+                InitializeNOSCalculationParameters();
+                "NOS Include Current Period" := IncludeCurrentPeriod;
+                TestNOSCalculationPeriodLimit();
+            end;
+        }
+        field(417; "NOS Count Zero Periods"; Boolean)
+        {
+            Caption = 'Count Zero Periods in NOS Calculation';
+            ToolTip = 'Specifies whether periods with zero net sales are included in the average for new NOS documents.';
+            InitValue = true;
+
+            trigger OnValidate()
+            var
+                CountZeroPeriods: Boolean;
+            begin
+                CountZeroPeriods := "NOS Count Zero Periods";
+                InitializeNOSCalculationParameters();
+                "NOS Count Zero Periods" := CountZeroPeriods;
+            end;
+        }
+        field(418; "NOS Calc. Params. Initialized"; Boolean)
+        {
+            Caption = 'NOS Calculation Parameters Initialized';
+            ToolTip = 'Specifies whether the NOS calculation defaults have been initialized.';
+            Editable = false;
+        }
+        field(419; "NOS Previous Year Mode"; Enum "Dispo NOS Previous Year Mode")
+        {
+            Caption = 'NOS Previous-Year Mode';
+            ToolTip = 'Specifies whether new NOS documents hide previous-year actuals, display them only, or average them with recent average sales. Missing previous-year data leaves the recent average unchanged.';
+            InitValue = "Display Only";
+        }
+        field(420; "NOS Include Transfer Demand"; Boolean)
+        {
+            Caption = 'NOS Include Transfer Demand';
+            ToolTip = 'Specifies whether new NOS documents use net sales and transfers across the selected supplying location group instead of group sales. Only supplying locations may be included in that group.';
+        }
 
     }
 
@@ -446,5 +531,35 @@ table 5138637 "BET FN Planning Setup"
     fieldgroups
     {
     }
+
+    trigger OnInsert()
+    begin
+        InitializeNOSCalculationParameters();
+        TestNOSCalculationPeriodLimit();
+    end;
+
+    internal procedure InitializeNOSCalculationParameters(): Boolean
+    begin
+        if "NOS Calc. Params. Initialized" then
+            exit(false);
+
+        "NOS Calculation Periods" := 6;
+        "NOS Include Current Period" := false;
+        "NOS Count Zero Periods" := true;
+        "NOS Calc. Params. Initialized" := true;
+        exit(true);
+    end;
+
+    local procedure TestNOSCalculationPeriodLimit()
+    var
+        MaximumPeriods: Integer;
+        CalculationPeriodsErr: Label 'Enter between 1 and %1 completed calculation periods. Including the current period must not exceed 36 periods in total.', Comment = '%1 = Maximum number of completed periods';
+    begin
+        MaximumPeriods := 36;
+        if "NOS Include Current Period" then
+            MaximumPeriods -= 1;
+        if ("NOS Calculation Periods" < 1) or ("NOS Calculation Periods" > MaximumPeriods) then
+            Error(CalculationPeriodsErr, MaximumPeriods);
+    end;
 }
 

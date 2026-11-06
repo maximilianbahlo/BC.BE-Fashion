@@ -74,8 +74,8 @@ table 5232590 "Dispo NOS Line"
         }
         field(12; "Ref. Sales Quantity"; Decimal)
         {
-            Caption = 'Ref. Sales Quantity';
-            ToolTip = 'Specifies the reference sales quantity from historical data used as basis for planning.';
+            Caption = 'Actuals Previous Year';
+            ToolTip = 'Specifies the actual sales quantity from the matching previous-year period.';
 
             trigger OnValidate()
             begin
@@ -94,7 +94,7 @@ table 5232590 "Dispo NOS Line"
         field(14; "Correction Quantity"; Decimal)
         {
             Caption = 'Correction Quantity';
-            ToolTip = 'Specifies a manual correction quantity to adjust the planned values.';
+            ToolTip = 'Specifies a positive or negative correction added only to planned sales after comparing the forecast with outstanding sales orders.';
             trigger OnValidate()
             begin
                 CalcPlanValue();
@@ -102,18 +102,18 @@ table 5232590 "Dispo NOS Line"
         }
         field(15; "Plan Quantity Base"; Decimal)
         {
-            Caption = 'Plan Quantity Base';
-            ToolTip = 'Specifies the base planned quantity (reference sales + depot + correction) before applying the planning factor.';
+            Caption = 'Forecast Quantity';
+            ToolTip = 'Specifies the forecast basis (sales basis + depot) without correction. The matrix forecast multiplies this basis by the planning factor. The previous-year mode determines whether the sales basis averages recent sales with matching previous-year actuals.';
         }
         field(16; "Actual Order Quantity"; Decimal)
         {
             Caption = 'Actual Order Quantity';
-            ToolTip = 'Specifies the actual sales order quantity for this period.';
+            ToolTip = 'Specifies outstanding sales demand used for planning. The current period includes overdue orders, while sales-order matrix cells show only the shipment period.';
         }
         field(17; "Planning Factor"; Decimal)
         {
             Caption = 'Planning Factor';
-            ToolTip = 'Specifies the planning factor multiplier applied to the base quantity to calculate planned sales.';
+            ToolTip = 'Specifies the multiplier applied only to the forecast quantity before comparing it with outstanding sales orders and adding the correction.';
 
             trigger OnValidate()
             begin
@@ -123,26 +123,30 @@ table 5232590 "Dispo NOS Line"
         field(18; "Plan Sales Quantity"; Decimal)
         {
             Caption = 'Plan Sales Quantity';
-            ToolTip = 'Specifies the planned sales quantity for this period (base quantity multiplied by planning factor).';
+            ToolTip = 'Specifies the full-period maximum of the rounded factored forecast and outstanding sales orders, plus correction, rounded to whole pieces. The current period includes overdue orders once. Only inventory projection deducts current actual sales from the forecast.';
         }
         field(19; "Init. Inventory"; Decimal)
         {
             Caption = 'Init. Inventory';
-            ToolTip = 'Specifies the starting inventory at the beginning of this planning period.';
+            ToolTip = 'Specifies posted inventory before a past period, actual inventory through the work date for the current period, or the previous projected closing inventory for a future period.';
         }
         field(20; "Closing Inventory"; Decimal)
         {
             Caption = 'Closing Inventory';
-            ToolTip = 'Specifies the projected closing inventory at the end of this planning period.';
+            ToolTip = 'Specifies posted inventory through the end of a past period, or projected inventory after remaining demand and expected receipts. Linked purchase orders and advices contribute the same receipt only once.';
         }
         field(21; "Plan Order Quantity"; Decimal)
         {
             Caption = 'Plan Order Quantity';
-            ToolTip = 'Specifies the planned purchase order quantity to be ordered for this period.';
+            ToolTip = 'Specifies the planned purchase order quantity for this period, rounded to whole pieces. Entry asks before clearing covered unprocessed plan orders in later periods, including manual quantities.';
 
             trigger OnValidate()
+            var
+                DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
             begin
-                UpdateInventory();
+                "Automatic Plan Order" := false;
+                UpdateInventory(false);
+                DispoPlanNOSMgt.CalcInventoryProjectionVariant(Rec, true);
             end;
         }
         field(22; "Plan Receipt Quantity"; Decimal)
@@ -194,6 +198,30 @@ table 5232590 "Dispo NOS Line"
             Caption = 'Advice Quantity';
             ToolTip = 'Specifies the advice (Avis) quantity from open purchase advices expected to be received in this period.';
         }
+        field(30; "Automatic Plan Order"; Boolean)
+        {
+            Caption = 'Automatic Plan Order';
+            ToolTip = 'Identifies an unconfirmed legacy automatic quantity. It is not counted as a planned receipt; purchase quantities must be entered or explicitly calculated by the user.';
+            Editable = false;
+        }
+        field(31; "Plan Order Processed"; Boolean)
+        {
+            Caption = 'Plan Order Processed';
+            ToolTip = 'Specifies whether this planning line has already been used to create purchase order lines and must not resume automatic proposals.';
+            Editable = false;
+        }
+        field(32; "Average Sales Quantity"; Decimal)
+        {
+            Caption = 'Average Sales Quantity';
+            ToolTip = 'Specifies the unrounded average net sales over the selected calculation periods, including the optional current period through the work date.';
+            Editable = false;
+        }
+        field(33; "Has Ref. Sales Entries"; Boolean)
+        {
+            Caption = 'Has Previous-Year Sales Data';
+            ToolTip = 'Specifies whether the matching previous-year period has sales data, including entries whose net quantity is zero.';
+            Editable = false;
+        }
     }
 
     keys
@@ -222,18 +250,52 @@ table 5232590 "Dispo NOS Line"
 
     procedure CalcPlanValue()
     begin
-        CalcFields("Cust. Corr. Qty. Total", "Calc. Planning Factor");
-        "Plan Quantity Base" := "Ref. Sales Quantity"
-                                + "Ref. Depot Quantity"
-                                + "Correction Quantity";
-        "Plan Sales Quantity" := "Plan Quantity Base" * "Calc. Planning Factor";
-        UpdateInventory();
+        CalcPlanValue(true);
     end;
 
-    local procedure UpdateInventory()
+    internal procedure CalcPlanValue(UpdateInventoryProjection: Boolean)
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+    begin
+        CalcFields("Cust. Corr. Qty. Total");
+        if "Line Type" = "Line Type"::SKU then begin
+            "Plan Quantity Base" := "Average Sales Quantity";
+            if "Has Ref. Sales Entries" then
+                if DispoNOSHeader.Get("Document No.") then
+                    if DispoNOSHeader."Previous Year Mode" = DispoNOSHeader."Previous Year Mode"::"Display and Calculate" then
+                        "Plan Quantity Base" := ("Ref. Sales Quantity" + "Average Sales Quantity") / 2;
+        end else
+            "Plan Quantity Base" := "Ref. Sales Quantity";
+        "Plan Quantity Base" := "Plan Quantity Base" + "Ref. Depot Quantity";
+        "Plan Sales Quantity" := Round(GetForecastQuantity(), 1);
+        if "Actual Order Quantity" > "Plan Sales Quantity" then
+            "Plan Sales Quantity" := "Actual Order Quantity";
+        "Plan Sales Quantity" += "Correction Quantity";
+        UpdateInventory(UpdateInventoryProjection);
+    end;
+
+    internal procedure GetForecastQuantity() ForecastQuantity: Decimal
+    begin
+        CalcFields("Calc. Planning Factor");
+        ForecastQuantity := "Plan Quantity Base" * "Calc. Planning Factor";
+        OnAfterGetForecastQuantity(Rec, ForecastQuantity);
+    end;
+
+    local procedure UpdateInventory(UpdateInventoryProjection: Boolean)
     var
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
     begin
-        DispoPlanNOSMgt.CalcInventoryProjectionVariant(Rec);
+        "Plan Sales Quantity" := Round("Plan Sales Quantity", 1);
+        if "Automatic Plan Order" and not "Plan Order Processed" then
+            if ("End Date" <> 0D) and ("End Date" < WorkDate()) then
+                "Plan Order Quantity" := 0;
+        "Plan Order Quantity" := Round("Plan Order Quantity", 1);
+        if UpdateInventoryProjection then
+            DispoPlanNOSMgt.CalcInventoryProjectionVariant(Rec);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetForecastQuantity(DispoNOSLine: Record "Dispo NOS Line"; var ForecastQuantity: Decimal)
+    begin
     end;
 }

@@ -116,6 +116,9 @@ page 5138638 "BET FN Planning Setup"
                 field("NOS Planning Type"; Rec."NOS Planning Type")
                 {
                 }
+                field("NOS Show Item No. 2"; Rec."NOS Show Item No. 2")
+                {
+                }
                 field("NOS Period Type"; Rec."NOS Period Type")
                 {
                 }
@@ -131,10 +134,34 @@ page 5138638 "BET FN Planning Setup"
                 field("Dispo NOS Hist. Val. Edit"; Rec."Dispo NOS Hist. Val. Edit")
                 {
                 }
+                field("NOS Hist. Purch. Qty. Basis"; Rec."NOS Hist. Purch. Qty. Basis")
+                {
+                }
+                field("NOS Include Overdue Purch."; Rec."NOS Include Overdue Purch.")
+                {
+                }
+                field("NOS Keep Past Plan Values"; Rec."NOS Keep Past Plan Values")
+                {
+                }
                 field("NOS Default Periods Before"; Rec."NOS Plan Def Periods Before")
                 {
                 }
                 field("NOS Default Periods After"; Rec."NOS Plan Def Periods After")
+                {
+                }
+                field("NOS Calculation Periods"; Rec."NOS Calculation Periods")
+                {
+                }
+                field("NOS Include Current Period"; Rec."NOS Include Current Period")
+                {
+                }
+                field("NOS Count Zero Periods"; Rec."NOS Count Zero Periods")
+                {
+                }
+                field("NOS Previous Year Mode"; Rec."NOS Previous Year Mode")
+                {
+                }
+                field("NOS Include Transfer Demand"; Rec."NOS Include Transfer Demand")
                 {
                 }
             }
@@ -179,4 +206,9 @@ page 5138638 "BET FN Planning Setup"
             }
         }
     }
+
+    trigger OnAfterGetRecord()
+    begin
+        Rec.InitializeNOSCalculationParameters();
+    end;
 }

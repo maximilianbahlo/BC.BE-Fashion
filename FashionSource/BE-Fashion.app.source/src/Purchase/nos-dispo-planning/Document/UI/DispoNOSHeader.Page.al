@@ -80,6 +80,36 @@ page 5594136 "Dispo NOS Header"
                         NotifyFiltersChanged(Rec.FieldNo("Periods After"));
                     end;
                 }
+                field("Calculation Periods"; Rec."Calculation Periods")
+                {
+                    Importance = Additional;
+                    Editable = IsEditable;
+                }
+                field("Include Current Period"; Rec."Include Current Period")
+                {
+                    Importance = Additional;
+                    Editable = IsEditable;
+                }
+                field("Count Zero Periods"; Rec."Count Zero Periods")
+                {
+                    Importance = Additional;
+                    Editable = IsEditable;
+                }
+                field("Previous Year Mode"; Rec."Previous Year Mode")
+                {
+                    Importance = Additional;
+                    Editable = IsEditable;
+                }
+                field("Include Transfer Demand"; Rec."Include Transfer Demand")
+                {
+                    Importance = Additional;
+                    Editable = IsEditable;
+
+                    trigger OnValidate()
+                    begin
+                        NotifyFiltersChanged(Rec.FieldNo("Include Transfer Demand"));
+                    end;
+                }
                 field("NOS Size Key"; Rec."NOS Size Key")
                 {
                     Editable = IsEditable;
@@ -376,11 +406,12 @@ page 5594136 "Dispo NOS Header"
                 {
                 }
             }
-            group(Category_Report)
+            actionref(PurchOrders_Promoted; PurchOrders)
             {
-                actionref(PurchOrders_Promoted; PurchOrders)
-                {
-                }
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#50814 Pending removal - Not needed (will be removed in [31.0])';
+                ObsoleteTag = '29.0';
             }
         }
     }
@@ -464,7 +495,8 @@ page 5594136 "Dispo NOS Header"
         PeriodIndex: Integer;
         CreatePurchOrderQst: Label 'This will create purchase orders for %1 period(s) with Plan Order Quantity. Continue?', Comment = '%1 = Number of periods';
         NoPlanOrderQtyErr: Label 'No Plan Order Quantity found in any period.';
-        CreatedOrdersMsg: Label '%1 purchase order(s) created.', Comment = '%1 = Number of orders created';
+        CreatedOrdersMsg: Label '%1 purchase order(s) created or extended.', Comment = '%1 = Number of orders with new purchase lines';
+        NoOrdersCreatedMsg: Label 'No purchase orders were created or extended.';
         StartDate: Date;
         EndDate: Date;
         LastStartDate: Date;
@@ -474,6 +506,7 @@ page 5594136 "Dispo NOS Header"
         DispoNOSLine.Reset();
         DispoNOSLine.SetRange("Document No.", Rec."No.");
         DispoNOSLine.SetRange("Line Type", DispoNOSLine."Line Type"::SKU);
+        DispoNOSLine.SetFilter("End Date", '>=%1', WorkDate());
         DispoNOSLine.SetFilter("Plan Order Quantity", '>%1', 0);
 
         if DispoNOSLine.IsEmpty() then
@@ -502,15 +535,18 @@ page 5594136 "Dispo NOS Header"
             StartDate := PeriodStartDates.Get(PeriodIndex);
             EndDate := PeriodEndDates.Get(PeriodIndex);
 
-            DispoPlanMgt.CreatePurchaseOrder(Rec, StartDate, EndDate);
-            OrdersCreated += 1;
+            if DispoPlanMgt.CreatePurchaseOrder(Rec, StartDate, EndDate) then
+                OrdersCreated += 1;
         end;
 
         CurrPage.Lines.Page.SetParameters(Rec."No.");
         CurrPage.Lines.Page.ReloadMatrix();
         CurrPage.Update(false);
 
-        Message(CreatedOrdersMsg, OrdersCreated);
+        if OrdersCreated > 0 then
+            Message(CreatedOrdersMsg, OrdersCreated)
+        else
+            Message(NoOrdersCreatedMsg);
     end;
 
     local procedure ReleaseDocument()

@@ -25,6 +25,11 @@ using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Purchases.Payables;
 using Microsoft.Finance.VAT.Ledger;
 using BeTerna.Fashion.Test.LazySetup;
+using BeTerna.Fashion.Purchasing.DispoNOSPlanning.Document;
+using Microsoft.Sales.Document;
+using Microsoft.Sales.Customer;
+using Microsoft.Foundation.Company;
+using System.Security.User;
 // [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [edi] [FN WHS] [adv-text]
 codeunit 92005 "Purchase Documents ITest"
 {
@@ -50,12 +55,625 @@ codeunit 92005 "Purchase Documents ITest"
         DefaultSimpleLocationCode: Code[10];
         DefaultReceiveLocationCode: Code[10];
         DefaultBinMandatoryReceiveLocationCode: Code[10];
+        OriginalPurchRespCenterFilter: Code[10];
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1,%2,%3';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
 
     trigger OnRun()
     begin
+    end;
+
+    /// <summary>Task 1782: A real variant purchase disables automatic proposals, including after later plan increases.</summary>
+    [Test]
+    procedure NOSPurchaseLocksAutomaticVariantPlanOrders()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+    begin
+        VerifyNOSPurchaseLocksAutomaticPlanOrders(DispoNOSHeader, DispoNOSLine, false);
+    end;
+
+    /// <summary>Task 1782: Colour distribution marks the original planning line as ordered exactly once.</summary>
+    [Test]
+    procedure NOSPurchaseLocksAutomaticColourPlanOrders()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+    begin
+        VerifyNOSPurchaseLocksAutomaticPlanOrders(DispoNOSHeader, DispoNOSLine, true);
+    end;
+
+    /// <summary>Task 1782: Additional quantities after a real order require explicit manual entry and remain orderable.</summary>
+    [Test]
+    procedure NOSPurchaseAllowsManualExtraAfterAutomaticLock()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        VerifyNOSPurchaseLocksAutomaticPlanOrders(DispoNOSHeader, DispoNOSLine, false);
+        DispoNOSLine.Validate("Plan Order Quantity", 2);
+        DispoNOSLine.Modify();
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Explicit manual additional quantities must remain orderable.');
+
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Append the manual quantity to the existing order.');
+        PurchaseHeader.FindFirst();
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.AreEqual(2, PurchaseLine.Count(), 'Keep the original purchase line and add one manual line.');
+        PurchaseLine.CalcSums(Quantity);
+        Assert.AreEqual(7, PurchaseLine.Quantity, 'Order five automatically and only two explicitly added units.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(0, DispoNOSLine."Plan Order Quantity", 'Consume the manual additional quantity once.');
+        Assert.IsTrue(DispoNOSLine."Plan Order Processed", 'The original ordered marker must remain set.');
+        Assert.IsFalse(DispoNOSLine."Automatic Plan Order", 'Additional ordering must not resume automatic proposals.');
+    end;
+
+    /// <summary>Task 1782: Skipping an ineligible item does not consume its quantity or disable automatic planning.</summary>
+    [Test]
+    [HandlerFunctions('NOSPurchaseResultMessageHandler')]
+    procedure NOSSkippedPurchaseKeepsAutomaticPlanOrders()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        Item: Record Item;
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSAutomaticPurchaseFixture(DispoNOSHeader, DispoNOSLine, false);
+        Item.Get(DispoNOSLine."Item No.");
+        Evaluate(Item."Lead Time Calculation", '<2M>');
+        Item.Modify();
+        QueueNOSSkippedItemMessage(DispoNOSLine);
+
+        Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'A skipped item must not count as an order.');
+
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Retain the unprocessed automatic proposal.');
+        Assert.IsTrue(DispoNOSLine."Automatic Plan Order", 'An unsuccessful attempt must not disable automatic updates.');
+        Assert.IsFalse(DispoNOSLine."Plan Order Processed", 'Do not mark an unprocessed proposal as ordered.');
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
+    /// <summary>Task 1782: A failed purchase leaves the automatic proposal and ordered marker unchanged.</summary>
+    [Test]
+    procedure NOSFailedPurchaseKeepsAutomaticPlanOrders()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSAutomaticPurchaseFixture(DispoNOSHeader, DispoNOSLine, false);
+        SetNOSPurchaseLocationDefaults(DispoNOSHeader, '', '', '');
+        Commit();
+
+        asserterror DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date");
+
+        Assert.ExpectedTestFieldError(PurchaseHeader.FieldCaption("Location Code"), '');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Retain the complete automatic proposal after an error.');
+        Assert.IsTrue(DispoNOSLine."Automatic Plan Order", 'An error must not switch an automatic proposal to manual.');
+        Assert.IsFalse(DispoNOSLine."Plan Order Processed", 'An error must not mark the quantity as ordered.');
+    end;
+
+    local procedure VerifyNOSPurchaseLocksAutomaticPlanOrders(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line"; PlanByColour: Boolean)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSAutomaticPurchaseFixture(DispoNOSHeader, DispoNOSLine, PlanByColour);
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create the initial purchase order from the automatic proposal.');
+
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(0, DispoNOSLine."Plan Order Quantity", 'Consume the proposal after creating real purchase lines.');
+        Assert.IsTrue(DispoNOSLine."Plan Order Processed", 'Mark the original planning period as ordered.');
+        Assert.IsFalse(DispoNOSLine."Automatic Plan Order", 'Disable further automatic proposals for the ordered period.');
+        DispoNOSLine.Validate("Correction Quantity", 8);
+        DispoNOSLine.Modify();
+        Assert.AreEqual(8, DispoNOSLine."Plan Sales Quantity", 'The sales plan must still respond to later changes.');
+        Assert.AreEqual(0, DispoNOSLine."Plan Order Quantity", 'A later plan increase must not create another automatic purchase proposal.');
+        DispoPlanNOSMgt.CopyPlanSalesToPlanOrder(DispoNOSHeader."No.", DispoNOSLine."Start Date");
+        Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Neither recalculation nor the legacy copy path may order the same period again.');
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Do not create a duplicate order.');
+        PurchaseHeader.FindFirst();
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.AreEqual(1, PurchaseLine.Count(), 'Do not duplicate the original purchase line.');
+        PurchaseLine.FindFirst();
+        Assert.AreEqual(5, PurchaseLine.Quantity, 'The actual purchased quantity must remain exactly five.');
+    end;
+
+    local procedure CreateNOSAutomaticPurchaseFixture(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line"; PlanByColour: Boolean)
+    var
+        ItemVariant: Record "Item Variant";
+        SizeKeyHeader: Record "NOS Size Key Header";
+        SizeKeyLine: Record "NOS Size Key Line";
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        if PlanByColour then begin
+            ItemVariant.Get(DispoNOSLine."Item No.", DispoNOSLine."Variant Code");
+            SizeKeyHeader."No." := DispoNOSHeader."No.";
+            SizeKeyHeader.Insert();
+            SizeKeyLine."Header No." := SizeKeyHeader."No.";
+            SizeKeyLine."Size Run Code" := ItemVariant."BET FN Size Run";
+            SizeKeyLine.Size := ItemVariant."BET FN Size";
+            SizeKeyLine.Percentage := 100;
+            SizeKeyLine.Insert();
+            DispoNOSHeader."NOS Planning Type" := DispoNOSHeader."NOS Planning Type"::ItemColour;
+            DispoNOSHeader."NOS Size Key" := SizeKeyHeader."No.";
+            DispoNOSHeader.Modify();
+            DispoNOSLine."Colour Code" := ItemVariant."BET FN Colour";
+            DispoNOSLine."Variant Code" := '';
+        end;
+        DispoNOSLine."Automatic Plan Order" := true;
+        DispoNOSLine."Planning Factor" := 1;
+        DispoNOSLine.Modify();
+        DispoNOSLine.Validate("Correction Quantity", 5);
+        DispoNOSLine.Modify();
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Prepare a real five-unit automatic proposal.');
+    end;
+
+    /// <summary>Task 1780: New NOS orders retain the vendor location on header and lines.</summary>
+    [Test]
+    procedure NOSPurchaseCreationReturnsActualLineResult()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'New purchase lines must report success.');
+
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Create one purchase order for the processed period.');
+        PurchaseHeader.FindFirst();
+        Assert.AreEqual(GetDefaultSimpleLocationCode(), PurchaseHeader."Location Code", 'Use the vendor location, not the NOS analysis locations.');
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.AreEqual(1, PurchaseLine.Count(), 'Create the planned purchase line.');
+        PurchaseLine.FindFirst();
+        Assert.AreEqual(5, PurchaseLine.Quantity, 'Keep the processed planned quantity.');
+        Assert.AreEqual(GetDefaultSimpleLocationCode(), PurchaseLine."Location Code", 'Default the purchase line to the header location.');
+        Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Existing purchase lines must not make an empty repeat run successful.');
+    end;
+
+    /// <summary>Task 1780: Extending an order preserves its existing destination and lines.</summary>
+    [Test]
+    [HandlerFunctions('NOSPurchaseResultMessageHandler')]
+    procedure NOSPurchaseExtensionReturnsActualLineResult()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        Item: Record Item;
+        Location: Record Location;
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, DispoNOSHeader."Vendor No.");
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        PurchaseHeader.Validate("Location Code", Location.Code);
+        PurchaseHeader."BET FN Source Type" := Database::"Dispo NOS Header";
+        PurchaseHeader."BET FN Source No" := DispoNOSHeader."No.";
+        PurchaseHeader."Expected Receipt Date" := DispoNOSLine."Start Date";
+        PurchaseHeader.Modify();
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, DispoNOSLine."Item No.", 2);
+        PurchaseLine.Validate("Variant Code", DispoNOSLine."Variant Code");
+        PurchaseLine.Modify();
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Adding purchase lines to an existing order must report success.');
+
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Reuse the existing purchase order.');
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.AreEqual(2, PurchaseLine.Count(), 'Append a new line without replacing the existing line.');
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        Assert.AreEqual(Location.Code, PurchaseHeader."Location Code", 'Do not replace an existing destination with the current vendor default.');
+        PurchaseLine.FindFirst();
+        Assert.AreEqual(2, PurchaseLine.Quantity, 'Keep the original purchase line quantity.');
+        Assert.AreEqual(Location.Code, PurchaseLine."Location Code", 'Keep the original line destination.');
+        PurchaseLine.FindLast();
+        Assert.AreEqual(5, PurchaseLine.Quantity, 'Append the planned quantity.');
+        Assert.AreEqual(Location.Code, PurchaseLine."Location Code", 'Use the existing header destination for appended lines.');
+
+        Item.Get(DispoNOSLine."Item No.");
+        Evaluate(Item."Lead Time Calculation", '<2M>');
+        Item.Modify();
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        DispoNOSLine."Plan Order Quantity" := 3;
+        DispoNOSLine.Modify();
+        QueueNOSSkippedItemMessage(DispoNOSLine);
+
+        Assert.IsFalse(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'An existing order must not count as extended when all items are skipped.');
+        Assert.AreEqual(2, PurchaseLine.Count(), 'Skipping an item must not add purchase lines.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(3, DispoNOSLine."Plan Order Quantity", 'Keep skipped planned quantities.');
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
+    /// <summary>Task 1780: A vendor location takes precedence over responsibility-center and company defaults.</summary>
+    [Test]
+    procedure NOSPurchaseVendorLocationOverridesFallbacks()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        FallbackLocation: Record Location;
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+        OriginalLocationFilter: Text;
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        LibraryWarehouse.CreateLocationWMS(FallbackLocation, false, false, false, false, false);
+        SetNOSPurchaseLocationDefaults(DispoNOSHeader, GetDefaultSimpleLocationCode(), FallbackLocation.Code, FallbackLocation.Code);
+        OriginalLocationFilter := DispoNOSHeader.GetLocationFilter();
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create the planned vendor order.');
+
+        VerifyNOSPurchaseLocation(DispoNOSHeader, GetDefaultSimpleLocationCode());
+        Assert.AreEqual(OriginalLocationFilter, DispoNOSHeader.GetLocationFilter(), 'Do not rewrite the NOS analysis scope to the purchase destination.');
+    end;
+
+    /// <summary>Task 1780: Standard vendor validation falls back to the responsibility-center location.</summary>
+    [Test]
+    procedure NOSPurchaseUsesResponsibilityCenterLocation()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        Location: Record Location;
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        SetNOSPurchaseLocationDefaults(DispoNOSHeader, '', Location.Code, GetDefaultSimpleLocationCode());
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create an order using the responsibility-center default.');
+
+        VerifyNOSPurchaseLocation(DispoNOSHeader, Location.Code);
+    end;
+
+    /// <summary>Task 1780: Standard vendor validation uses company information without a vendor or responsibility-center default.</summary>
+    [Test]
+    procedure NOSPurchaseUsesCompanyLocation()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        SetNOSPurchaseLocationDefaults(DispoNOSHeader, '', '', GetDefaultSimpleLocationCode());
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create an order using the company default.');
+
+        VerifyNOSPurchaseLocation(DispoNOSHeader, GetDefaultSimpleLocationCode());
+    end;
+
+    /// <summary>Task 1780: Missing standard defaults abort creation without an order, purchase lines, or consumed planning quantity.</summary>
+    [Test]
+    procedure NOSPurchaseMissingLocationRollsBackCreation()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        SetNOSPurchaseLocationDefaults(DispoNOSHeader, '', '', '');
+        Commit();
+
+        asserterror DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date");
+
+        Assert.ExpectedTestFieldError(PurchaseHeader.FieldCaption("Location Code"), '');
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.IsTrue(PurchaseHeader.IsEmpty(), 'Do not leave an incomplete purchase header.');
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("No.", DispoNOSLine."Item No.");
+        Assert.IsTrue(PurchaseLine.IsEmpty(), 'Do not leave purchase lines for the rejected order.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Preserve the complete planned quantity after the error.');
+    end;
+
+    /// <summary>Task 1780: An existing order without a destination is not extended, even when the vendor has a default.</summary>
+    [Test]
+    procedure NOSPurchaseMissingLocationPreservesExistingOrder()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+        ExistingLineNo: Integer;
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, DispoNOSHeader."Vendor No.");
+        PurchaseHeader.Validate("Location Code", '');
+        PurchaseHeader."BET FN Source Type" := Database::"Dispo NOS Header";
+        PurchaseHeader."BET FN Source No" := DispoNOSHeader."No.";
+        PurchaseHeader."Expected Receipt Date" := DispoNOSLine."Start Date";
+        PurchaseHeader.Modify();
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, DispoNOSLine."Item No.", 2);
+        PurchaseLine.Validate("Variant Code", DispoNOSLine."Variant Code");
+        PurchaseLine.Modify();
+        ExistingLineNo := PurchaseLine."Line No.";
+        Commit();
+
+        asserterror DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date");
+
+        Assert.ExpectedTestFieldError(PurchaseHeader.FieldCaption("Location Code"), '');
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Preserve the existing order without creating a replacement.');
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        Assert.AreEqual('', PurchaseHeader."Location Code", 'Do not silently re-resolve an existing order destination.');
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.AreEqual(1, PurchaseLine.Count(), 'Do not append lines to an order without a destination.');
+        PurchaseLine.Get(PurchaseHeader."Document Type", PurchaseHeader."No.", ExistingLineNo);
+        Assert.AreEqual(2, PurchaseLine.Quantity, 'Keep the original line unchanged.');
+        Assert.AreEqual('', PurchaseLine."Location Code", 'Keep the original line destination unchanged.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Do not consume planned quantity on an invalid extension.');
+    end;
+
+    /// <summary>Task 1780: Purchase projection follows the analysis group without changing the order destination.</summary>
+    [Test]
+    procedure NOSPurchaseProjectionKeepsAnalysisLocationScope()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        Location: Record Location;
+        LocationAssigned: Record "BET FN Location Assigned";
+        Vendor: Record Vendor;
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+        OriginalLocationFilter: Text;
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        Vendor.Get(DispoNOSHeader."Vendor No.");
+        Vendor.Validate("Location Code", Location.Code);
+        Vendor.Modify();
+        OriginalLocationFilter := DispoNOSHeader.GetLocationFilter();
+        Location.SetRange(SystemId, Location.SystemId);
+        Location.SetFilter(Code, OriginalLocationFilter);
+        Assert.IsTrue(Location.IsEmpty(), 'The destination created after the analysis group must be outside its scope.');
+
+        Assert.IsTrue(DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, DispoNOSLine."Start Date", DispoNOSLine."End Date"), 'Create the order outside the current analysis scope.');
+
+        VerifyNOSPurchaseLocation(DispoNOSHeader, Location.Code);
+        Assert.AreEqual(OriginalLocationFilter, DispoNOSHeader.GetLocationFilter(), 'Keep the original analysis filter.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(0, DispoNOSLine."Plan Order Quantity", 'Clear the successfully processed planned quantity.');
+        Assert.AreEqual(0, DispoNOSLine."Purch. Order Quantity", 'Exclude purchase receipts outside the analysis locations.');
+        Assert.AreEqual(0, DispoNOSLine."Closing Inventory", 'Do not project stock in an unrelated analysis group.');
+
+        LocationAssigned."Location Group Code" := DispoNOSHeader."Location Group";
+        LocationAssigned."Location Code" := Location.Code;
+        LocationAssigned.Insert();
+
+        DispoPlanNOSMgt.CalcInventoryProjectionComplete(DispoNOSHeader);
+
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Purch. Order Quantity", 'Include the same purchase receipt when its destination belongs to the analysis group.');
+        Assert.AreEqual(5, DispoNOSLine."Closing Inventory", 'Project the five ordered units exactly once.');
+        VerifyNOSPurchaseLocation(DispoNOSHeader, Location.Code);
+    end;
+
+    [Test]
+    [HandlerFunctions('NOSPurchaseConfirmHandler,NOSPurchaseResultMessageHandler')]
+    procedure NOSAllSkippedPeriodsReportNoPurchaseOrders()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        Item: Record Item;
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        Item.Get(DispoNOSLine."Item No.");
+        Evaluate(Item."Lead Time Calculation", '<2M>');
+        Item.Modify();
+        QueueNOSSkippedItemMessage(DispoNOSLine);
+        LibraryVariableStorage.Enqueue('No purchase orders were created or extended.');
+
+        RunNOSPurchaseCreationAction(DispoNOSHeader);
+
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.IsTrue(PurchaseHeader.IsEmpty(), 'Do not create an order when all items are skipped.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Keep the skipped planned quantity.');
+    end;
+
+    [Test]
+    [HandlerFunctions('NOSPurchaseConfirmHandler,NOSPurchaseResultMessageHandler')]
+    procedure NOSMixedPeriodsCountOnlyProcessedOrders()
+    var
+        DispoNOSHeader: Record "Dispo NOS Header";
+        DispoNOSLine: Record "Dispo NOS Line";
+        LaterDispoNOSLine: Record "Dispo NOS Line";
+        PurchaseHeader: Record "Purchase Header";
+        Item: Record Item;
+    begin
+        CreateNOSPurchaseFixture(DispoNOSHeader, DispoNOSLine);
+        Item.Get(DispoNOSLine."Item No.");
+        Evaluate(Item."Lead Time Calculation", '<2M>');
+        Item.Modify();
+        LaterDispoNOSLine := DispoNOSLine;
+        LaterDispoNOSLine."Line No." := 2;
+        LaterDispoNOSLine."Period No." := 4;
+        LaterDispoNOSLine."Start Date" := CalcDate('<3M>', DispoNOSLine."Start Date");
+        LaterDispoNOSLine."End Date" := CalcDate('<CM>', LaterDispoNOSLine."Start Date");
+        LaterDispoNOSLine.Insert();
+        DispoNOSHeader."End Date" := LaterDispoNOSLine."End Date";
+        DispoNOSHeader.Modify();
+        QueueNOSSkippedItemMessage(DispoNOSLine);
+        LibraryVariableStorage.Enqueue('1 purchase order(s) created or extended.');
+
+        RunNOSPurchaseCreationAction(DispoNOSHeader);
+
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Do not count the skipped period as a processed purchase order.');
+        PurchaseHeader.FindFirst();
+        Assert.AreEqual(LaterDispoNOSLine."Start Date", PurchaseHeader."Expected Receipt Date", 'Only process the eligible period.');
+        DispoNOSLine.Get(DispoNOSLine."Document No.", DispoNOSLine."Line No.");
+        Assert.AreEqual(5, DispoNOSLine."Plan Order Quantity", 'Keep the skipped period planned quantity.');
+        LaterDispoNOSLine.Get(LaterDispoNOSLine."Document No.", LaterDispoNOSLine."Line No.");
+        Assert.AreEqual(0, LaterDispoNOSLine."Plan Order Quantity", 'Clear the processed period planned quantity.');
+    end;
+
+    local procedure CreateNOSPurchaseFixture(var DispoNOSHeader: Record "Dispo NOS Header"; var DispoNOSLine: Record "Dispo NOS Line")
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Vendor: Record Vendor;
+        LocationGroup: Record "BET FN Location Group";
+        OrderType: Record "BET FN Order Type";
+        Season: Record "BET FN Season";
+        PlanningSetup: Record "BET FN Planning Setup";
+        InventoryItemRequestHelper: Codeunit InventoryItemRequestHelper;
+    begin
+        Initialize();
+        if not PlanningSetup.Get(0) then begin
+            PlanningSetup.Init();
+            PlanningSetup.Insert();
+        end;
+        PlanningSetup."NOS Hist. Purch. Qty. Basis" := Enum::"Dispo NOS Hist. Purch. Qty."::Outstanding;
+        PlanningSetup."NOS Include Overdue Purch." := false;
+        PlanningSetup.Modify();
+        InventoryScenario.CreateItemWithSingleVariant(Item, ItemVariant);
+        DispoNOSHeader.Init();
+        DispoNOSHeader."No." := Item."No.";
+        DispoNOSHeader."NOS Planning Type" := DispoNOSHeader."NOS Planning Type"::ItemVariant;
+        DispoNOSHeader."NOS Period Type" := DispoNOSHeader."NOS Period Type"::Month;
+        DispoNOSHeader."Start Date" := CalcDate('<-CM>', WorkDate());
+        DispoNOSHeader."End Date" := CalcDate('<CM>', DispoNOSHeader."Start Date");
+        DispoNOSHeader.Insert();
+        DispoNOSLine.Init();
+        DispoNOSLine."Document No." := DispoNOSHeader."No.";
+        DispoNOSLine."Line No." := 1;
+        DispoNOSLine."Line Type" := DispoNOSLine."Line Type"::SKU;
+        DispoNOSLine."Item No." := Item."No.";
+        DispoNOSLine."Variant Code" := ItemVariant.Code;
+        DispoNOSLine."Colour Code" := 'NOS-BLUE';
+        DispoNOSLine."Period No." := 1;
+        DispoNOSLine."Start Date" := DispoNOSHeader."Start Date";
+        DispoNOSLine."End Date" := DispoNOSHeader."End Date";
+        DispoNOSLine.Insert();
+        LibraryPurchase.CreateVendor(Vendor);
+        Vendor.Validate("Location Code", GetDefaultSimpleLocationCode());
+        Evaluate(Vendor."Lead Time Calculation", '<0D>');
+        Vendor.Modify();
+        Item.Get(DispoNOSLine."Item No.");
+        Evaluate(Item."Lead Time Calculation", '<0D>');
+        Item.Modify();
+        InventoryItemRequestHelper.CreateLocationGroupWithAssignments(LocationGroup, 1);
+        PurchaseFactory.CreateOrderType(OrderType, false, false);
+        InventoryScenario.CreateSeason(Season);
+        PlanningSetup.Get(0);
+        PlanningSetup."Dispo NOS Default Order Type" := OrderType.Code;
+        PlanningSetup."Order Season NOS" := Season.Code;
+        PlanningSetup.Modify();
+        DispoNOSHeader."Item No. Filter" := Item."No.";
+        DispoNOSHeader."Vendor No." := Vendor."No.";
+        DispoNOSHeader."Location Group" := LocationGroup.Code;
+        DispoNOSHeader."Start Date" := CalcDate('<CM+1D>', WorkDate());
+        DispoNOSHeader."End Date" := CalcDate('<CM>', DispoNOSHeader."Start Date");
+        DispoNOSHeader.Modify();
+        DispoNOSLine."Start Date" := DispoNOSHeader."Start Date";
+        DispoNOSLine."End Date" := DispoNOSHeader."End Date";
+        DispoNOSLine."Plan Order Quantity" := 5;
+        DispoNOSLine.Modify();
+    end;
+
+    local procedure SetNOSPurchaseLocationDefaults(DispoNOSHeader: Record "Dispo NOS Header"; VendorLocationCode: Code[10]; ResponsibilityLocationCode: Code[10]; CompanyLocationCode: Code[10])
+    var
+        Vendor: Record Vendor;
+        CompanyInformation: Record "Company Information";
+        ResponsibilityCenter: Record "Responsibility Center";
+        UserSetup: Record "User Setup";
+    begin
+        if ResponsibilityLocationCode <> '' then begin
+            ResponsibilityCenter.Code := LibraryUtility.GenerateRandomCode(ResponsibilityCenter.FieldNo(Code), Database::"Responsibility Center");
+            ResponsibilityCenter.Validate("Location Code", ResponsibilityLocationCode);
+            ResponsibilityCenter.Insert();
+        end;
+        CompanyInformation.Get();
+        CompanyInformation.Validate("Location Code", CompanyLocationCode);
+        CompanyInformation."Responsibility Center" := ResponsibilityCenter.Code;
+        CompanyInformation.Modify();
+        if UserSetup.Get(UserId()) then begin
+            UserSetup."Purchase Resp. Ctr. Filter" := '';
+            UserSetup.Modify();
+        end;
+        Vendor.Get(DispoNOSHeader."Vendor No.");
+        Vendor.Validate("Location Code", VendorLocationCode);
+        Vendor.Validate("Responsibility Center", ResponsibilityCenter.Code);
+        Vendor.Modify();
+    end;
+
+    local procedure VerifyNOSPurchaseLocation(DispoNOSHeader: Record "Dispo NOS Header"; ExpectedLocationCode: Code[10])
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+    begin
+        FilterNOSPurchaseOrders(PurchaseHeader, DispoNOSHeader."No.");
+        Assert.AreEqual(1, PurchaseHeader.Count(), 'Create exactly one order with one destination.');
+        PurchaseHeader.FindFirst();
+        Assert.AreEqual(ExpectedLocationCode, PurchaseHeader."Location Code", 'Use the location resolved by the BC standard.');
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.AreEqual(1, PurchaseLine.Count(), 'Create exactly one planned purchase line.');
+        PurchaseLine.FindFirst();
+        Assert.AreEqual(ExpectedLocationCode, PurchaseLine."Location Code", 'Keep the line consistent with the final header location.');
+        Assert.AreEqual(5, PurchaseLine.Quantity, 'Preserve the planned purchase quantity.');
+    end;
+
+    local procedure FilterNOSPurchaseOrders(var PurchaseHeader: Record "Purchase Header"; DocumentNo: Code[20])
+    begin
+        PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Order);
+        PurchaseHeader.SetRange("BET FN Source Type", Database::"Dispo NOS Header");
+        PurchaseHeader.SetRange("BET FN Source No", DocumentNo);
+    end;
+
+    local procedure QueueNOSSkippedItemMessage(DispoNOSLine: Record "Dispo NOS Line")
+    var
+        Item: Record Item;
+    begin
+        Item.Get(DispoNOSLine."Item No.");
+        LibraryVariableStorage.Enqueue(StrSubstNo('Attention: calculated receipt date (%1) of item %2 is greater than start date of the period (%3). Item %2 will be ignored.', CalcDate(Item."Lead Time Calculation", WorkDate()), Item."No.", DispoNOSLine."Start Date"));
+    end;
+
+    local procedure RunNOSPurchaseCreationAction(DispoNOSHeader: Record "Dispo NOS Header")
+    var
+        HeaderTest: TestPage "Dispo NOS Header";
+    begin
+        HeaderTest.OpenEdit();
+        HeaderTest.GoToRecord(DispoNOSHeader);
+        HeaderTest.CreatePurchaseOrderAction.Invoke();
+        HeaderTest.Close();
+        LibraryVariableStorage.AssertEmpty();
+    end;
+
+    [ConfirmHandler]
+    procedure NOSPurchaseConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Assert.IsTrue(Question.Contains('period(s) with Plan Order Quantity'), 'Only confirm the purchase creation action.');
+        Reply := true;
+    end;
+
+    [MessageHandler]
+    procedure NOSPurchaseResultMessageHandler(Message: Text[1024])
+    begin
+        Assert.AreEqual(LibraryVariableStorage.DequeueText(), Message, 'Report the actual purchase processing result.');
     end;
 
     [Test]
@@ -1963,6 +2581,7 @@ codeunit 92005 "Purchase Documents ITest"
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
+        UserSetup: Record "User Setup";
         BETFNLazySetup: Codeunit "LazySetupFixture";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
@@ -1970,6 +2589,10 @@ codeunit 92005 "Purchase Documents ITest"
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
+        if isInitialized and UserSetup.Get(UserId()) then begin
+            UserSetup."Purchase Resp. Ctr. Filter" := OriginalPurchRespCenterFilter;
+            UserSetup.Modify();
+        end;
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyVendorAddressNotificationId());
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
@@ -1999,6 +2622,9 @@ codeunit 92005 "Purchase Documents ITest"
         LibraryERMCountryData.UpdateGeneralPostingSetup();
         LibrarySetupStorage.Save(Database::"General Ledger Setup");
         LibrarySetupStorage.Save(Database::"Purchases & Payables Setup");
+        LibrarySetupStorage.Save(Database::"Company Information");
+        if UserSetup.Get(UserId()) then
+            OriginalPurchRespCenterFilter := UserSetup."Purchase Resp. Ctr. Filter";
         isInitialized := true;
         Commit();
     end;

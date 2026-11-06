@@ -69,6 +69,5 @@ codeunit 5241255 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
 
     procedure CreateHistoricalData()
     begin
-
     end;
 }

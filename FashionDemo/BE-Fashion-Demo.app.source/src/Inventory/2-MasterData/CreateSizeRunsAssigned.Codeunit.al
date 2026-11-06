@@ -17,7 +17,7 @@ codeunit 5241270 "Create SizeRuns Assigned"
         // CreateSizeRunsAssigned Aufurfe in Fashion Item
     end;
 
-    local procedure CreateSizeRunAssigned(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+    internal procedure CreateSizeRunAssigned(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
     "Size Run": Code[10];
     "Item No.": Code[20];
     "Size Run Group Sequence": Integer)

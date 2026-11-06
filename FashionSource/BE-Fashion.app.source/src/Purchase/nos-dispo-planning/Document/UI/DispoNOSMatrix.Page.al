@@ -23,7 +23,6 @@ page 5594139 "Dispo NOS Matrix"
                 FreezeColumn = "Customer No.";
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the line number.';
                     Visible = false;
                     Editable = false;
                     HideValue = HideValue;
@@ -31,27 +30,29 @@ page 5594139 "Dispo NOS Matrix"
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the line type.';
                     Editable = false;
                     HideValue = HideValue;
                     StyleExpr = LineStyle;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the item number.';
                     Editable = false;
                     HideValue = HideValue;
                     StyleExpr = LineStyle;
                 }
+                field("Item No 2"; Rec."Item No 2")
+                {
+                    Editable = false;
+                    HideValue = HideValue;
+                    Visible = ItemNo2Visible;
+                }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the item description.';
                     Editable = false;
                     HideValue = HideValue;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the variant code.';
                     Editable = false;
                     HideValue = HideValue;
                     StyleExpr = LineStyle;
@@ -59,42 +60,34 @@ page 5594139 "Dispo NOS Matrix"
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    Caption = 'Colour';
-                    ToolTip = 'Specifies the colour description.';
                     Editable = false;
                     HideValue = HideValue;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the colour code.';
                     Editable = false;
                     HideValue = HideValue;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the size run.';
                     Editable = false;
                     HideValue = HideValue;
                     Visible = SizeVisible;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the size.';
                     Editable = false;
                     HideValue = HideValue;
                     Visible = SizeVisible;
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
-                    Caption = 'Sell-to Customer No.';
-                    ToolTip = 'Specifies the customer number.';
                     Editable = false;
                     HideValue = HideValue;
                     Visible = ShowCustomerLines;
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
-                    ToolTip = 'Specifies the customer name.';
                     Editable = false;
                     Visible = ShowCustomerLines;
                     StyleExpr = LineStyle;
@@ -115,12 +108,19 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_1; ValueArray[1])
                 {
                     ToolTip = 'Specifies the value for column 1.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable01;
+                    BlankZero = false;
+                    HideValue = CellHideValue01;
                     CaptionClass = CaptionArray[1];
-                    Lookup = true;
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
                     StyleExpr = LineStyle01;
                     DecimalPlaces = 0 : 0;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(1);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -130,12 +130,20 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_2; ValueArray[2])
                 {
                     ToolTip = 'Specifies the value for column 2.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable02;
+                    BlankZero = false;
+                    HideValue = CellHideValue02;
                     CaptionClass = CaptionArray[2];
-                    Lookup = true;
                     StyleExpr = LineStyle02;
                     DecimalPlaces = 0 : 0;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(2);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -145,12 +153,20 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_3; ValueArray[3])
                 {
                     ToolTip = 'Specifies the value for column 3.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable03;
+                    BlankZero = false;
+                    HideValue = CellHideValue03;
                     CaptionClass = CaptionArray[3];
                     StyleExpr = LineStyle03;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(3);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -160,12 +176,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_4; ValueArray[4])
                 {
                     ToolTip = 'Specifies the value for column 4.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable04;
+                    BlankZero = false;
+                    HideValue = CellHideValue04;
                     CaptionClass = CaptionArray[4];
                     StyleExpr = LineStyle04;
                     Visible = Col04Visible;
                     DecimalPlaces = 0 : 0;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(4);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -175,12 +200,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_5; ValueArray[5])
                 {
                     ToolTip = 'Specifies the value for column 5.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable05;
+                    BlankZero = false;
+                    HideValue = CellHideValue05;
                     CaptionClass = CaptionArray[5];
                     StyleExpr = LineStyle05;
                     Visible = Col05Visible;
                     DecimalPlaces = 0 : 0;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(5);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -190,13 +224,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_6; ValueArray[6])
                 {
                     ToolTip = 'Specifies the value for column 6.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable06;
+                    BlankZero = false;
+                    HideValue = CellHideValue06;
                     CaptionClass = CaptionArray[6];
                     StyleExpr = LineStyle06;
                     Visible = Col06Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(6);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -207,13 +249,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_7; ValueArray[7])
                 {
                     ToolTip = 'Specifies the value for column 7.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable07;
+                    BlankZero = false;
+                    HideValue = CellHideValue07;
                     CaptionClass = CaptionArray[7];
                     StyleExpr = LineStyle07;
                     Visible = Col07Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(7);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -223,13 +273,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_8; ValueArray[8])
                 {
                     ToolTip = 'Specifies the value for column 8.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable08;
+                    BlankZero = false;
+                    HideValue = CellHideValue08;
                     CaptionClass = CaptionArray[8];
                     StyleExpr = LineStyle08;
                     Visible = Col08Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(8);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -239,13 +297,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_9; ValueArray[9])
                 {
                     ToolTip = 'Specifies the value for column 9.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable09;
+                    BlankZero = false;
+                    HideValue = CellHideValue09;
                     CaptionClass = CaptionArray[9];
                     StyleExpr = LineStyle09;
                     Visible = Col09Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(9);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -255,13 +321,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_10; ValueArray[10])
                 {
                     ToolTip = 'Specifies the value for column 10.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable10;
+                    BlankZero = false;
+                    HideValue = CellHideValue10;
                     CaptionClass = CaptionArray[10];
                     StyleExpr = LineStyle10;
                     Visible = Col10Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(10);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -271,13 +345,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_11; ValueArray[11])
                 {
                     ToolTip = 'Specifies the value for column 11.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable11;
+                    BlankZero = false;
+                    HideValue = CellHideValue11;
                     CaptionClass = CaptionArray[11];
                     StyleExpr = LineStyle11;
                     Visible = Col11Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(11);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -287,13 +369,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_12; ValueArray[12])
                 {
                     ToolTip = 'Specifies the value for column 12.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable12;
+                    BlankZero = false;
+                    HideValue = CellHideValue12;
                     CaptionClass = CaptionArray[12];
                     StyleExpr = LineStyle12;
                     Visible = Col12Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(12);
+                    end;
+
                     trigger OnValidate()
                     begin
                         StoreValue(Rec, 12, ValueArray[12]);
@@ -302,13 +392,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_13; ValueArray[13])
                 {
                     ToolTip = 'Specifies the value for column 13.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable13;
+                    BlankZero = false;
+                    HideValue = CellHideValue13;
                     CaptionClass = CaptionArray[13];
                     StyleExpr = LineStyle13;
                     Visible = Col13Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(13);
+                    end;
+
                     trigger OnValidate()
                     begin
                         StoreValue(Rec, 13, ValueArray[13]);
@@ -317,13 +415,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_14; ValueArray[14])
                 {
                     ToolTip = 'Specifies the value for column 14.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable14;
+                    BlankZero = false;
+                    HideValue = CellHideValue14;
                     CaptionClass = CaptionArray[14];
                     StyleExpr = LineStyle14;
                     Visible = WeeksCol14Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(14);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -333,13 +439,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_15; ValueArray[15])
                 {
                     ToolTip = 'Specifies the value for column 15.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable15;
+                    BlankZero = false;
+                    HideValue = CellHideValue15;
                     CaptionClass = CaptionArray[15];
                     StyleExpr = LineStyle15;
                     Visible = WeeksCol15Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(15);
+                    end;
+
                     trigger OnValidate()
                     begin
                         StoreValue(Rec, 15, ValueArray[15]);
@@ -348,13 +462,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_16; ValueArray[16])
                 {
                     ToolTip = 'Specifies the value for column 16.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable16;
+                    BlankZero = false;
+                    HideValue = CellHideValue16;
                     CaptionClass = CaptionArray[16];
                     StyleExpr = LineStyle16;
                     Visible = WeeksCol16Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(16);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -364,13 +486,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_17; ValueArray[17])
                 {
                     ToolTip = 'Specifies the value for column 17.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable17;
+                    BlankZero = false;
+                    HideValue = CellHideValue17;
                     CaptionClass = CaptionArray[17];
                     StyleExpr = LineStyle17;
                     Visible = WeeksCol17Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(17);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -380,13 +510,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_18; ValueArray[18])
                 {
                     ToolTip = 'Specifies the value for column 18.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable18;
+                    BlankZero = false;
+                    HideValue = CellHideValue18;
                     CaptionClass = CaptionArray[18];
                     StyleExpr = LineStyle18;
                     Visible = WeeksCol18Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(18);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -396,13 +534,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_19; ValueArray[19])
                 {
                     ToolTip = 'Specifies the value for column 19.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable19;
+                    BlankZero = false;
+                    HideValue = CellHideValue19;
                     CaptionClass = CaptionArray[19];
                     StyleExpr = LineStyle19;
                     Visible = WeeksCol19Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(19);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -412,13 +558,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_20; ValueArray[20])
                 {
                     ToolTip = 'Specifies the value for column 20.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable20;
+                    BlankZero = false;
+                    HideValue = CellHideValue20;
                     CaptionClass = CaptionArray[20];
                     StyleExpr = LineStyle20;
                     Visible = WeeksCol20Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(20);
+                    end;
+
                     trigger OnValidate()
                     begin
                         StoreValue(Rec, 20, ValueArray[20]);
@@ -427,13 +581,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_21; ValueArray[21])
                 {
                     ToolTip = 'Specifies the value for column 21.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable21;
+                    BlankZero = false;
+                    HideValue = CellHideValue21;
                     CaptionClass = CaptionArray[21];
                     StyleExpr = LineStyle21;
                     Visible = WeeksCol21Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(21);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -443,13 +605,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_22; ValueArray[22])
                 {
                     ToolTip = 'Specifies the value for column 22.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable22;
+                    BlankZero = false;
+                    HideValue = CellHideValue22;
                     CaptionClass = CaptionArray[22];
                     StyleExpr = LineStyle22;
                     Visible = WeeksCol22Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(22);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -459,13 +629,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_23; ValueArray[23])
                 {
                     ToolTip = 'Specifies the value for column 23.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable23;
+                    BlankZero = false;
+                    HideValue = CellHideValue23;
                     CaptionClass = CaptionArray[23];
                     StyleExpr = LineStyle23;
                     Visible = WeeksCol23Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(23);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -475,13 +653,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_24; ValueArray[24])
                 {
                     ToolTip = 'Specifies the value for column 24.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable24;
+                    BlankZero = false;
+                    HideValue = CellHideValue24;
                     CaptionClass = CaptionArray[24];
                     StyleExpr = LineStyle24;
                     Visible = WeeksCol24Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(24);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -491,13 +677,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_25; ValueArray[25])
                 {
                     ToolTip = 'Specifies the value for column 25.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable25;
+                    BlankZero = false;
+                    HideValue = CellHideValue25;
                     CaptionClass = CaptionArray[25];
                     StyleExpr = LineStyle25;
                     Visible = WeeksCol25Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(25);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -507,13 +701,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_26; ValueArray[26])
                 {
                     ToolTip = 'Specifies the value for column 26.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable26;
+                    BlankZero = false;
+                    HideValue = CellHideValue26;
                     CaptionClass = CaptionArray[26];
                     StyleExpr = LineStyle26;
                     Visible = WeeksCol26Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(26);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -523,13 +725,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_27; ValueArray[27])
                 {
                     ToolTip = 'Specifies the value for column 27.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable27;
+                    BlankZero = false;
+                    HideValue = CellHideValue27;
                     CaptionClass = CaptionArray[27];
                     StyleExpr = LineStyle27;
                     Visible = WeeksCol27Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(27);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -539,13 +749,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_28; ValueArray[28])
                 {
                     ToolTip = 'Specifies the value for column 28.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable28;
+                    BlankZero = false;
+                    HideValue = CellHideValue28;
                     CaptionClass = CaptionArray[28];
                     StyleExpr = LineStyle28;
                     Visible = WeeksCol28Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(28);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -555,13 +773,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_29; ValueArray[29])
                 {
                     ToolTip = 'Specifies the value for column 29.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable29;
+                    BlankZero = false;
+                    HideValue = CellHideValue29;
                     CaptionClass = CaptionArray[29];
                     StyleExpr = LineStyle29;
                     Visible = WeeksCol29Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(29);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -571,13 +797,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_30; ValueArray[30])
                 {
                     ToolTip = 'Specifies the value for column 30.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable30;
+                    BlankZero = false;
+                    HideValue = CellHideValue30;
                     CaptionClass = CaptionArray[30];
                     StyleExpr = LineStyle30;
                     Visible = WeeksCol30Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(30);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -587,13 +821,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_31; ValueArray[31])
                 {
                     ToolTip = 'Specifies the value for column 31.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable31;
+                    BlankZero = false;
+                    HideValue = CellHideValue31;
                     CaptionClass = CaptionArray[31];
                     StyleExpr = LineStyle31;
                     Visible = WeeksCol31Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(31);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -603,13 +845,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_32; ValueArray[32])
                 {
                     ToolTip = 'Specifies the value for column 32.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable32;
+                    BlankZero = false;
+                    HideValue = CellHideValue32;
                     CaptionClass = CaptionArray[32];
                     StyleExpr = LineStyle32;
                     Visible = WeeksCol32Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(32);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -619,13 +869,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_33; ValueArray[33])
                 {
                     ToolTip = 'Specifies the value for column 33.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable33;
+                    BlankZero = false;
+                    HideValue = CellHideValue33;
                     CaptionClass = CaptionArray[33];
                     StyleExpr = LineStyle33;
                     Visible = WeeksCol33Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(33);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -635,13 +893,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_34; ValueArray[34])
                 {
                     ToolTip = 'Specifies the value for column 34.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable34;
+                    BlankZero = false;
+                    HideValue = CellHideValue34;
                     CaptionClass = CaptionArray[34];
                     StyleExpr = LineStyle34;
                     Visible = WeeksCol34Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(34);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -651,13 +917,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_35; ValueArray[35])
                 {
                     ToolTip = 'Specifies the value for column 35.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable35;
+                    BlankZero = false;
+                    HideValue = CellHideValue35;
                     CaptionClass = CaptionArray[35];
                     StyleExpr = LineStyle35;
                     Visible = WeeksCol35Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(35);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -667,13 +941,21 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_36; ValueArray[36])
                 {
                     ToolTip = 'Specifies the value for column 36.';
-                    Editable = IsEditable;
-                    BlankZero = true;
+                    Editable = CellIsEditable36;
+                    BlankZero = false;
+                    HideValue = CellHideValue36;
                     CaptionClass = CaptionArray[36];
                     StyleExpr = LineStyle36;
                     Visible = WeeksCol36Visible;
                     DecimalPlaces = 0 : 0;
-                    Lookup = true;
+
+                    DrillDown = true;
+                    Enabled = CellIsEnabled;
+
+                    trigger OnDrillDown()
+                    begin
+                        LookupColumnDetails(36);
+                    end;
 
                     trigger OnValidate()
                     begin
@@ -683,10 +965,11 @@ page 5594139 "Dispo NOS Matrix"
                 field(ValueArray_100; ValueArray[100])
                 {
                     Caption = 'Total';
-                    ToolTip = 'Specifies the total value.';
+                    ToolTip = 'Specifies the sum over the displayed periods. For opening and closing inventory, this is the average per period, displayed in whole pieces, not the final period''s balance.';
                     Style = Strong;
                     StyleExpr = true;
-                    BlankZero = true;
+                    BlankZero = false;
+                    HideValue = HideTotalValue;
                     Editable = false;
                     DecimalPlaces = 0 : 0;
                 }
@@ -727,6 +1010,45 @@ page 5594139 "Dispo NOS Matrix"
                 separator(Sep1)
                 {
                 }
+                action(CopyLineCorrectionsAction)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Copy Line Corrections Forward';
+                    Image = Copy;
+                    ToolTip = 'Copies the selected planning line correction to all following periods in this document.';
+                    Enabled = CanCopyLineCorrections;
+
+                    trigger OnAction()
+                    begin
+                        CopyCorrections(false);
+                    end;
+                }
+                action(CopyAllCorrectionsAction)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Copy All Corrections Forward';
+                    Image = Copy;
+                    ToolTip = 'Copies each planning line own nonzero correction to all following periods, including lines hidden by matrix filters.';
+                    Enabled = CanCopyAllCorrections;
+
+                    trigger OnAction()
+                    begin
+                        CopyCorrections(true);
+                    end;
+                }
+                action(RestoreAutomaticPlanOrderAction)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Calculate Plan Order';
+                    Image = Recalculate;
+                    ToolTip = 'Calculates a purchase quantity once for the selected planning line and period. Later recalculations do not increase it automatically. Processed periods remain protected.';
+                    Enabled = CanRestoreAutomaticPlanOrder;
+
+                    trigger OnAction()
+                    begin
+                        RestoreAutomaticPlanOrder();
+                    end;
+                }
                 action(CreatePurchOrderAction)
                 {
                     ApplicationArea = All;
@@ -762,6 +1084,45 @@ page 5594139 "Dispo NOS Matrix"
         GlobalPlanningSetup: Record "BET FN Planning Setup";
         GlobalDocumentNo: Code[20];
         ShowCustomerLines: Boolean;
+        HideZeroValues: Boolean;
+        HideTotalValue: Boolean;
+        CellHideValueArray: array[36] of Boolean;
+        CellHideValue01: Boolean;
+        CellHideValue02: Boolean;
+        CellHideValue03: Boolean;
+        CellHideValue04: Boolean;
+        CellHideValue05: Boolean;
+        CellHideValue06: Boolean;
+        CellHideValue07: Boolean;
+        CellHideValue08: Boolean;
+        CellHideValue09: Boolean;
+        CellHideValue10: Boolean;
+        CellHideValue11: Boolean;
+        CellHideValue12: Boolean;
+        CellHideValue13: Boolean;
+        CellHideValue14: Boolean;
+        CellHideValue15: Boolean;
+        CellHideValue16: Boolean;
+        CellHideValue17: Boolean;
+        CellHideValue18: Boolean;
+        CellHideValue19: Boolean;
+        CellHideValue20: Boolean;
+        CellHideValue21: Boolean;
+        CellHideValue22: Boolean;
+        CellHideValue23: Boolean;
+        CellHideValue24: Boolean;
+        CellHideValue25: Boolean;
+        CellHideValue26: Boolean;
+        CellHideValue27: Boolean;
+        CellHideValue28: Boolean;
+        CellHideValue29: Boolean;
+        CellHideValue30: Boolean;
+        CellHideValue31: Boolean;
+        CellHideValue32: Boolean;
+        CellHideValue33: Boolean;
+        CellHideValue34: Boolean;
+        CellHideValue35: Boolean;
+        CellHideValue36: Boolean;
         ValueArray: array[100] of Decimal;
         StartDateArray: array[100] of Date;
         LineStyle: Text;
@@ -804,11 +1165,53 @@ page 5594139 "Dispo NOS Matrix"
         LineStyle35: Text;
         LineStyle36: Text;
         IsEditable: Boolean;
+        CellIsEditableArray: array[36] of Boolean;
+        CellIsEditable01: Boolean;
+        CellIsEditable02: Boolean;
+        CellIsEditable03: Boolean;
+        CellIsEditable04: Boolean;
+        CellIsEditable05: Boolean;
+        CellIsEditable06: Boolean;
+        CellIsEditable07: Boolean;
+        CellIsEditable08: Boolean;
+        CellIsEditable09: Boolean;
+        CellIsEditable10: Boolean;
+        CellIsEditable11: Boolean;
+        CellIsEditable12: Boolean;
+        CellIsEditable13: Boolean;
+        CellIsEditable14: Boolean;
+        CellIsEditable15: Boolean;
+        CellIsEditable16: Boolean;
+        CellIsEditable17: Boolean;
+        CellIsEditable18: Boolean;
+        CellIsEditable19: Boolean;
+        CellIsEditable20: Boolean;
+        CellIsEditable21: Boolean;
+        CellIsEditable22: Boolean;
+        CellIsEditable23: Boolean;
+        CellIsEditable24: Boolean;
+        CellIsEditable25: Boolean;
+        CellIsEditable26: Boolean;
+        CellIsEditable27: Boolean;
+        CellIsEditable28: Boolean;
+        CellIsEditable29: Boolean;
+        CellIsEditable30: Boolean;
+        CellIsEditable31: Boolean;
+        CellIsEditable32: Boolean;
+        CellIsEditable33: Boolean;
+        CellIsEditable34: Boolean;
+        CellIsEditable35: Boolean;
+        CellIsEditable36: Boolean;
+        CellIsEnabled: Boolean;
         FactorIsEditable: Boolean;
+        CanCopyLineCorrections: Boolean;
+        CanCopyAllCorrections: Boolean;
+        CanRestoreAutomaticPlanOrder: Boolean;
         HideValue: Boolean;
         EndDateArray: array[100] of Date;
         CaptionArray: array[100] of Text;
         SizeVisible: Boolean;
+        ItemNo2Visible: Boolean;
         Col04Visible: Boolean;
         Col05Visible: Boolean;
         Col06Visible: Boolean;
@@ -855,9 +1258,44 @@ page 5594139 "Dispo NOS Matrix"
         DispoPlanNOSMgt.CalcTempValueArray(Rec, ValueArray);
         SetStyle();
         SetEditable();
+        CellIsEnabled := (IsEditable and (GlobalDispoNOSHeader.Status = GlobalDispoNOSHeader.Status::Open)) or
+            (Rec."Line Type" in [Rec."Line Type"::SalesOrder, Rec."Line Type"::Hist, Rec."Line Type"::PurchOrder,
+                Rec."Line Type"::ActualSales, Rec."Line Type"::ColourSummarySalesOrder, Rec."Line Type"::ColourSummaryHist,
+                Rec."Line Type"::ColourSummaryActualSales, Rec."Line Type"::ColourSummaryPurchOrder]);
         SetVisibility();
+        SetActionAvailability();
     end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetActionAvailability();
+    end;
+
+    local procedure SetActionAvailability()
+    begin
+        CanCopyAllCorrections := GlobalDispoNOSHeader.Status = GlobalDispoNOSHeader.Status::Open;
+        CanCopyLineCorrections := CanCopyAllCorrections and (Rec."Line Type" = Rec."Line Type"::Correction);
+        CanRestoreAutomaticPlanOrder := CanCopyAllCorrections and (Rec."Line Type" = Rec."Line Type"::PlanOrder);
+    end;
+
+
+    local procedure LookupColumnDetails(ColumnNo: Integer): Boolean
+    var
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+        DocumentContextErr: Label 'No drilldown: the matrix row does not belong to the displayed NOS document.';
+    begin
+        if not (Rec."Line Type" in [Rec."Line Type"::SalesOrder, Rec."Line Type"::Hist, Rec."Line Type"::PurchOrder,
+            Rec."Line Type"::ActualSales, Rec."Line Type"::ColourSummarySalesOrder, Rec."Line Type"::ColourSummaryHist,
+            Rec."Line Type"::ColourSummaryActualSales, Rec."Line Type"::ColourSummaryPurchOrder]) then
+            exit(true);
+        if Rec."Document No." <> GlobalDocumentNo then
+            Error(DocumentContextErr);
+        if (Rec."Line Type" in [Rec."Line Type"::ActualSales, Rec."Line Type"::ColourSummaryActualSales]) and
+            (StartDateArray[ColumnNo] > WorkDate()) then
+            exit(true);
+        DispoPlanNOSMgt.ShowMatrixCellDetails(Rec, ColumnNo, StartDateArray[ColumnNo], EndDateArray[ColumnNo], ValueArray[ColumnNo]);
+        exit(true);
+    end;
 
     procedure SetParameters(DocumentNo: Code[20])
     begin
@@ -884,9 +1322,11 @@ page 5594139 "Dispo NOS Matrix"
         DispoPlanNOSMgt.CreateTempNOSMatrix(GlobalDispoNOSHeader, Rec, ShowCustomerLines, GlobalDispoNOSHeader."Hide Covered Colours");
         DispoPlanNOSMgt.GetDateArrays(GlobalDispoNOSHeader, StartDateArray, EndDateArray, CaptionArray);
         SizeVisible := (GlobalDispoNOSHeader."NOS Planning Type" = GlobalDispoNOSHeader."NOS Planning Type"::ItemVariant);
+        ItemNo2Visible := GlobalPlanningSetup."NOS Show Item No. 2";
         TotalWeeks := DispoPlanNOSMgt.GetTotalPeriodColumns(GlobalDispoNOSHeader);
         SetWeeksColVisibility(TotalWeeks);
         Rec.Reset();
+        Rec.SetCurrentKey("Item No.", "Colour Code", "Sort Size Run", "Sort Size Sequence", "Variant Code", "Line No.");
         if not Rec.IsEmpty() then
             Rec.FindSet();
     end;
@@ -943,7 +1383,7 @@ page 5594139 "Dispo NOS Matrix"
         end;
 
         case Rec."Line Type" of
-            Rec."Line Type"::Hist, Rec."Line Type"::Depot, Rec."Line Type"::SalesOrder:
+            Rec."Line Type"::Hist, Rec."Line Type"::ActualSales, Rec."Line Type"::Depot, Rec."Line Type"::SalesOrder:
                 begin
                     LineStyle := Format(PageStyle::Subordinate);
                     StylePlanFactor := Format(PageStyle::Subordinate);
@@ -959,15 +1399,45 @@ page 5594139 "Dispo NOS Matrix"
             Rec."Line Type"::StartInv, Rec."Line Type"::ClosInv:
                 SetNegativeValueStyles(Format(PageStyle::Attention));
 
-            Rec."Line Type"::PlanOrder, Rec."Line Type"::Correction:
+            Rec."Line Type"::PlanOrder:
+                begin
+                    LineStyle := Format(PageStyle::StandardAccent);
+                    SetDecadeStyles(LineStyle);
+                    SetPlanOrderStyles();
+                end;
+
+            Rec."Line Type"::Correction:
                 begin
                     LineStyle := Format(PageStyle::StandardAccent);
                     SetDecadeStyles(LineStyle);
                 end;
 
-            Rec."Line Type"::Plan:
+            Rec."Line Type"::Base:
                 StylePlanFactor := Format(PageStyle::StrongAccent);
         end;
+    end;
+
+    local procedure SetPlanOrderStyles()
+    var
+        DispoNOSLine: Record "Dispo NOS Line";
+        ColumnNo: Integer;
+    begin
+        DispoNOSLine.SetRange("Document No.", Rec."Document No.");
+        DispoNOSLine.SetRange("Line Type", DispoNOSLine."Line Type"::SKU);
+        DispoNOSLine.SetRange("Item No.", Rec."Item No.");
+        DispoNOSLine.SetRange("Variant Code", Rec."Variant Code");
+        DispoNOSLine.SetRange("Colour Code", Rec."Colour Code");
+        DispoNOSLine.SetRange("Automatic Plan Order", false);
+        if DispoNOSLine.FindSet() then
+            repeat
+                for ColumnNo := 1 to 36 do
+                    if StartDateArray[ColumnNo] = DispoNOSLine."Start Date" then
+                        if DispoNOSLine."Plan Order Processed" and (DispoNOSLine."Plan Order Quantity" = 0) then
+                            LineStyleArray[ColumnNo] := Format(PageStyle::Subordinate)
+                        else
+                            LineStyleArray[ColumnNo] := Format(PageStyle::StrongAccent);
+            until DispoNOSLine.Next() = 0;
+        SyncStyleArrayToVariables();
     end;
 
     local procedure SetDecadeStyles(Style: Text)
@@ -1035,6 +1505,7 @@ page 5594139 "Dispo NOS Matrix"
         if IsColourSummaryLineType() then begin
             IsEditable := false;
             FactorIsEditable := false;
+            SetColumnEditable();
             exit;
         end;
 
@@ -1045,13 +1516,61 @@ page 5594139 "Dispo NOS Matrix"
             IsEditable := (GlobalDispoNOSHeader.Status = GlobalDispoNOSHeader.Status::Open) and
                           (Rec."Line Type" in [Rec."Line Type"::Correction, Rec."Line Type"::PlanOrder]);
 
-        FactorIsEditable := (GlobalDispoNOSHeader.Status = GlobalDispoNOSHeader.Status::Open) and (Rec."Line Type" = Rec."Line Type"::Plan);
+        FactorIsEditable := (GlobalDispoNOSHeader.Status = GlobalDispoNOSHeader.Status::Open) and (Rec."Line Type" = Rec."Line Type"::Base);
+        SetColumnEditable();
+    end;
+
+    local procedure SetColumnEditable()
+    var
+        ColumnNo: Integer;
+    begin
+        for ColumnNo := 1 to ArrayLen(CellIsEditableArray) do
+            CellIsEditableArray[ColumnNo] := IsEditable and
+                ((Rec."Line Type" <> Rec."Line Type"::PlanOrder) or (EndDateArray[ColumnNo] >= WorkDate()));
+
+        CellIsEditable01 := CellIsEditableArray[1];
+        CellIsEditable02 := CellIsEditableArray[2];
+        CellIsEditable03 := CellIsEditableArray[3];
+        CellIsEditable04 := CellIsEditableArray[4];
+        CellIsEditable05 := CellIsEditableArray[5];
+        CellIsEditable06 := CellIsEditableArray[6];
+        CellIsEditable07 := CellIsEditableArray[7];
+        CellIsEditable08 := CellIsEditableArray[8];
+        CellIsEditable09 := CellIsEditableArray[9];
+        CellIsEditable10 := CellIsEditableArray[10];
+        CellIsEditable11 := CellIsEditableArray[11];
+        CellIsEditable12 := CellIsEditableArray[12];
+        CellIsEditable13 := CellIsEditableArray[13];
+        CellIsEditable14 := CellIsEditableArray[14];
+        CellIsEditable15 := CellIsEditableArray[15];
+        CellIsEditable16 := CellIsEditableArray[16];
+        CellIsEditable17 := CellIsEditableArray[17];
+        CellIsEditable18 := CellIsEditableArray[18];
+        CellIsEditable19 := CellIsEditableArray[19];
+        CellIsEditable20 := CellIsEditableArray[20];
+        CellIsEditable21 := CellIsEditableArray[21];
+        CellIsEditable22 := CellIsEditableArray[22];
+        CellIsEditable23 := CellIsEditableArray[23];
+        CellIsEditable24 := CellIsEditableArray[24];
+        CellIsEditable25 := CellIsEditableArray[25];
+        CellIsEditable26 := CellIsEditableArray[26];
+        CellIsEditable27 := CellIsEditableArray[27];
+        CellIsEditable28 := CellIsEditableArray[28];
+        CellIsEditable29 := CellIsEditableArray[29];
+        CellIsEditable30 := CellIsEditableArray[30];
+        CellIsEditable31 := CellIsEditableArray[31];
+        CellIsEditable32 := CellIsEditableArray[32];
+        CellIsEditable33 := CellIsEditableArray[33];
+        CellIsEditable34 := CellIsEditableArray[34];
+        CellIsEditable35 := CellIsEditableArray[35];
+        CellIsEditable36 := CellIsEditableArray[36];
     end;
 
     local procedure IsColourSummaryLineType(): Boolean
     begin
         exit(Rec."Line Type" in [
             Rec."Line Type"::ColourSummaryHist,
+            Rec."Line Type"::ColourSummaryActualSales,
             Rec."Line Type"::ColourSummaryCorrection,
             Rec."Line Type"::ColourSummaryBase,
             Rec."Line Type"::ColourSummarySalesOrder,
@@ -1066,8 +1585,53 @@ page 5594139 "Dispo NOS Matrix"
     end;
 
     local procedure SetVisibility()
+    var
+        ColumnNo: Integer;
     begin
         HideValue := (Rec."Line Type" = Rec."Line Type"::Empty) or (Rec."Line Type" = Rec."Line Type"::ColourSummaryEmpty);
+        HideZeroValues := not (Rec."Line Type" in [Rec."Line Type"::StartInv, Rec."Line Type"::ClosInv,
+            Rec."Line Type"::ColourSummaryStartInv, Rec."Line Type"::ColourSummaryClosInv]);
+        for ColumnNo := 1 to ArrayLen(CellHideValueArray) do
+            CellHideValueArray[ColumnNo] := (ValueArray[ColumnNo] = 0) and
+                (HideZeroValues or (StartDateArray[ColumnNo] = 0D));
+        HideTotalValue := HideZeroValues and (ValueArray[100] = 0);
+
+        CellHideValue01 := CellHideValueArray[1];
+        CellHideValue02 := CellHideValueArray[2];
+        CellHideValue03 := CellHideValueArray[3];
+        CellHideValue04 := CellHideValueArray[4];
+        CellHideValue05 := CellHideValueArray[5];
+        CellHideValue06 := CellHideValueArray[6];
+        CellHideValue07 := CellHideValueArray[7];
+        CellHideValue08 := CellHideValueArray[8];
+        CellHideValue09 := CellHideValueArray[9];
+        CellHideValue10 := CellHideValueArray[10];
+        CellHideValue11 := CellHideValueArray[11];
+        CellHideValue12 := CellHideValueArray[12];
+        CellHideValue13 := CellHideValueArray[13];
+        CellHideValue14 := CellHideValueArray[14];
+        CellHideValue15 := CellHideValueArray[15];
+        CellHideValue16 := CellHideValueArray[16];
+        CellHideValue17 := CellHideValueArray[17];
+        CellHideValue18 := CellHideValueArray[18];
+        CellHideValue19 := CellHideValueArray[19];
+        CellHideValue20 := CellHideValueArray[20];
+        CellHideValue21 := CellHideValueArray[21];
+        CellHideValue22 := CellHideValueArray[22];
+        CellHideValue23 := CellHideValueArray[23];
+        CellHideValue24 := CellHideValueArray[24];
+        CellHideValue25 := CellHideValueArray[25];
+        CellHideValue26 := CellHideValueArray[26];
+        CellHideValue27 := CellHideValueArray[27];
+        CellHideValue28 := CellHideValueArray[28];
+        CellHideValue29 := CellHideValueArray[29];
+        CellHideValue30 := CellHideValueArray[30];
+        CellHideValue31 := CellHideValueArray[31];
+        CellHideValue32 := CellHideValueArray[32];
+        CellHideValue33 := CellHideValueArray[33];
+        CellHideValue34 := CellHideValueArray[34];
+        CellHideValue35 := CellHideValueArray[35];
+        CellHideValue36 := CellHideValueArray[36];
     end;
 
     local procedure StoreValue(var DispoNOSMatrix: Record "Dispo NOS Matrix" temporary; ColNo: Integer; NewValue: Decimal)
@@ -1089,6 +1653,34 @@ page 5594139 "Dispo NOS Matrix"
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
     begin
         DispoPlanNOSMgt.CalculateLotSize(Rec);
+    end;
+
+    local procedure CopyCorrections(AllLines: Boolean)
+    var
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+        ColNo: Integer;
+    begin
+        ColNo := SelectPeriodByDate();
+        if ColNo < 1 then
+            exit;
+
+        DispoPlanNOSMgt.CopyCorrectionsToFollowingPeriods(Rec, StartDateArray[ColNo], AllLines);
+        ReloadMatrix();
+        CurrPage.Update(false);
+    end;
+
+    local procedure RestoreAutomaticPlanOrder()
+    var
+        DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
+        ColNo: Integer;
+    begin
+        ColNo := SelectPeriodByDate();
+        if ColNo < 1 then
+            exit;
+
+        DispoPlanNOSMgt.RestoreAutomaticPlanOrder(Rec, StartDateArray[ColNo]);
+        ReloadMatrix();
+        CurrPage.Update(false);
     end;
 
     local procedure CreateOrderForSelectedPeriod()
@@ -1154,8 +1746,10 @@ page 5594139 "Dispo NOS Matrix"
         DispoPlanNOSMgt: Codeunit "Dispo Plan NOS Mgt";
         StartDate: Date;
         EndDate: Date;
+        PurchaseOrderProcessed: Boolean;
         CreatePurchOrderQst: Label 'Create purchase order for period %1 - %2?', Comment = '%1 = Start date, %2 = End date';
-        CopyPlanSalesQst: Label 'No Plan Order Quantity found. Copy Plan Sales Quantity to Plan Order Quantity?';
+        CreatedOrderMsg: Label 'A purchase order was created or extended.';
+        NoOrderCreatedMsg: Label 'No purchase orders were created or extended.';
     begin
         if (ColNo < 1) or (ColNo > 36) then
             exit;
@@ -1172,19 +1766,25 @@ page 5594139 "Dispo NOS Matrix"
 
         DispoNOSHeader.Get(DispoNOSMatrix."Document No.");
 
-        if not DispoPlanNOSMgt.HasPlanOrderQuantity(DispoNOSHeader."No.", StartDate) then
-            if Confirm(CopyPlanSalesQst, true) then begin
-                DispoPlanNOSMgt.CopyPlanSalesToPlanOrder(DispoNOSHeader."No.", StartDate);
-                ReloadMatrix();
-            end else
+        if not DispoPlanNOSMgt.HasPlanOrderQuantity(DispoNOSHeader."No.", StartDate) then begin
+            DispoPlanNOSMgt.CopyPlanSalesToPlanOrder(DispoNOSHeader."No.", StartDate);
+            if not DispoPlanNOSMgt.HasPlanOrderQuantity(DispoNOSHeader."No.", StartDate) then begin
+                Message(NoOrderCreatedMsg);
                 exit;
+            end;
+        end;
 
-        DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, StartDate, EndDate);
+        PurchaseOrderProcessed := DispoPlanNOSMgt.CreatePurchaseOrder(DispoNOSHeader, StartDate, EndDate);
 
         SetParameters(DispoNOSHeader."No.");
         ReloadMatrix();
 
         CurrPage.Update(false);
+
+        if PurchaseOrderProcessed then
+            Message(CreatedOrderMsg)
+        else
+            Message(NoOrderCreatedMsg);
     end;
 }
 

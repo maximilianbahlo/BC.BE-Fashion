@@ -92,6 +92,24 @@ table 5232591 "Dispo NOS Matrix"
             ToolTip = 'Specifies the field "Colour Description".';
             Editable = false;
         }
+        field(13; "Item No 2"; Code[20])
+        {
+            Caption = 'Item No 2';
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
+            ToolTip = 'Specifies the field "Item No 2".';
+            Editable = false;
+        }
+        field(14; "Sort Size Run"; Code[10])
+        {
+            Caption = 'Sort Size Run';
+            ToolTip = 'Specifies the size run used to sort matrix rows.';
+        }
+        field(15; "Sort Size Sequence"; Integer)
+        {
+            Caption = 'Sort Size Sequence';
+            ToolTip = 'Specifies the size sequence used to sort matrix rows within a size run.';
+        }
     }
 
     keys
@@ -99,6 +117,9 @@ table 5232591 "Dispo NOS Matrix"
         key(PK; "Line No.")
         {
             Clustered = true;
+        }
+        key(Key2; "Item No.", "Colour Code", "Sort Size Run", "Sort Size Sequence", "Variant Code", "Line No.")
+        {
         }
     }
 }

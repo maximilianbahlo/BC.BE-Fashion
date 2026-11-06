@@ -1553,7 +1553,7 @@ codeunit 5594416 "Create Fashion Item"
         Item.Modify(true);
     end;
 
-    local procedure InsertFashionData(var Item: Record Item; "Identification NosType": Enum "BET FN Identification Nos Type"; Season: Code[10];
+    internal procedure InsertFashionData(var Item: Record Item; "Identification NosType": Enum "BET FN Identification Nos Type"; Season: Code[10];
                     Brand: Code[10]; Division: Code[10]; MainWaregroup: Code[10]; LabelPriceLCY: Decimal;
                     LabelType: Code[10]; InSeasItemTrkgActiv: Boolean;
                     InSeasShowItemTrkg: Boolean; Ingredient: Boolean; FDim3: Code[20])

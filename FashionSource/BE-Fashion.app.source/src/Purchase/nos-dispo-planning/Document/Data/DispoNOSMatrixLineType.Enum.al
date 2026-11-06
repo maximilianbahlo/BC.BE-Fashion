@@ -8,7 +8,7 @@ enum 5079285 "Dispo NOS Matrix Line Type"
 
     value(0; Hist)
     {
-        Caption = 'Hist';
+        Caption = 'Actuals Previous Year';
     }
     value(1; Depot)
     {
@@ -24,7 +24,7 @@ enum 5079285 "Dispo NOS Matrix Line Type"
     }
     value(4; Base)
     {
-        Caption = 'Base';
+        Caption = 'Forecast';
     }
     value(5; SalesOrder)
     {
@@ -32,7 +32,7 @@ enum 5079285 "Dispo NOS Matrix Line Type"
     }
     value(6; Plan)
     {
-        Caption = 'Plan';
+        Caption = 'Planned Sales';
     }
     value(7; PlanOrder)
     {
@@ -62,9 +62,13 @@ enum 5079285 "Dispo NOS Matrix Line Type"
     {
         Caption = 'Advice';
     }
+    value(14; ActualSales)
+    {
+        Caption = 'Actuals Current';
+    }
     value(20; ColourSummaryHist)
     {
-        Caption = 'Colour Summary - Hist';
+        Caption = 'Colour Summary - Actuals Previous Year';
     }
     value(21; ColourSummaryCorrection)
     {
@@ -72,7 +76,7 @@ enum 5079285 "Dispo NOS Matrix Line Type"
     }
     value(22; ColourSummaryBase)
     {
-        Caption = 'Colour Summary - Base';
+        Caption = 'Colour Summary - Forecast';
     }
     value(23; ColourSummarySalesOrder)
     {
@@ -80,7 +84,7 @@ enum 5079285 "Dispo NOS Matrix Line Type"
     }
     value(24; ColourSummaryPlan)
     {
-        Caption = 'Colour Summary - Plan';
+        Caption = 'Colour Summary - Planned Sales';
     }
     value(25; ColourSummaryPlanOrder)
     {
@@ -105,5 +109,9 @@ enum 5079285 "Dispo NOS Matrix Line Type"
     value(30; ColourSummaryAdvice)
     {
         Caption = 'Colour Summary - Advice';
+    }
+    value(31; ColourSummaryActualSales)
+    {
+        Caption = 'Colour Summary - Actuals Current';
     }
 }
