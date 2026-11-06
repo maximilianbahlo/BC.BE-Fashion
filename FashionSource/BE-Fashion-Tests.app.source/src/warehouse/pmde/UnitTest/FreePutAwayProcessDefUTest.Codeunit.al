@@ -22,9 +22,8 @@ using Microsoft.Warehouse.Setup;
 ///     Driving that deterministically into a specific classification (Location /
 ///     Bin / EAN / invalid) needs controlling ten-plus unrelated tables at once -
 ///     IntegrationTest scope, not UnitTest (see FreeTakeProcessDefUTest's scope
-///     note for the full table list). Only the CheckScanValueFormat
-///     length-defect branch (shared with both other Process Def implementations,
-///     since it is the same General Mgt method) is covered below.
+///     note for the full table list). Only the 50-character length guard in
+///     HandleScanFieldValidateFreePutAway is covered below.
 ///   - GetDisplayFieldValue, Slot 1, success path: InitializeProcessOnce's own
 ///     effect is fully known (InitMDEProcessForFreePutAway just sets Process
 ///     Type), and GetUserLocation()'s failure path is deterministic and covered
@@ -82,7 +81,7 @@ codeunit 92139 FreePutAwayProcessDefUTest
     // ------------------------------------------------------------------
     // Process
     // ------------------------------------------------------------------
-    // Only the "scan value too long" defect-echo branch is covered - see the
+    // Only the "scan value too long" guard is covered - see the
     // scope note in the codeunit's documentation comment for everything else
     // excluded here.
 
@@ -94,39 +93,28 @@ codeunit 92139 FreePutAwayProcessDefUTest
         ErrorText: Text;
         OversizedScanValue: Text;
         MaxScanValueLength: Integer;
+        ScanLengthErr: Label 'Free put-away in location %1 from bin %2 requires a scan of 1 to 50 characters. Scan the complete location, bin or existing item identity.', Comment = '%1 = location, %2 = source bin', Locked = true;
     begin
         // [FEATURE] [FreePutAway] [Process]
-        // [SCENARIO] A scan value longer than 20 characters is rejected by
-        //            CheckScanValueFormat, the same shared BET FN MDE General
-        //            Mgt method used by the other two Process Def
-        //            implementations.
-        //
-        //            KNOWN DEFECT (same root cause as documented in
-        //            PutAwayProcessDefUTest / FreeTakeProcessDefUTest):
-        //            BET FN MDE General Mgt.CheckScanValueFormat declares its
-        //            ErrorText parameter WITHOUT "var", so the "too long"
-        //            message it builds internally is discarded on return. This
-        //            test documents the CURRENT behavior; it does not assert
-        //            that this is correct.
+        // [SCENARIO] A scan value longer than 50 characters is rejected with
+        //            the contextual length error before location validation.
 
-        // [GIVEN] A scan value one character longer than CheckScanValueFormat's
-        // hard-coded limit (not exposed as a constant there either - mirrored
-        // here so the boundary intent stays explicit if it changes) and an
-        // initialized MDE process record
-        MaxScanValueLength := 20;
+        // [GIVEN] A scan value one character longer than the 50-character limit
+        // and an initialized process without a location
+        MaxScanValueLength := 50;
         OversizedScanValue := PadStr('', MaxScanValueLength + 1, '9');
         TempBETFNMDEProcess.Init();
         ErrorText := '';
 
         // [WHEN] Process is called with the oversized scan value
-        // [THEN] Process returns false, and ErrorText remains empty due to the defect
+        // [THEN] Process returns false and reports the exact length error
         Assert.IsFalse(
             FreePutAwayProcessDef.Process(TempBETFNMDEProcess, OversizedScanValue, ErrorText),
-            'Process must return false for a scan value longer than 20 characters.');
+            'Process must return false for a scan value longer than 50 characters.');
         Assert.AreEqual(
-            '',
+            StrSubstNo(ScanLengthErr, TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Transfer Bin Code"),
             ErrorText,
-            'Known defect: ErrorText is not propagated because CheckScanValueFormat''s ErrorText parameter is not declared as var.');
+            'An oversized scan must report the contextual length error before checking the missing location.');
     end;
 
     // ------------------------------------------------------------------

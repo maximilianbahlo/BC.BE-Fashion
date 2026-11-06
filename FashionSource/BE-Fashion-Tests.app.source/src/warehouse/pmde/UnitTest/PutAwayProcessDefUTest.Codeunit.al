@@ -45,11 +45,9 @@ using Microsoft.Inventory.Item;
 ///     Not unit-testable.
 ///   - ExecuteAction, Action 2 "Picture", existing-item branch: opens a modal page.
 ///
-/// Known defect documented by a test in this file (Process_WhenScanValueExceedsMaxLength):
-///   BET FN MDE General Mgt.CheckScanValueFormat declares its ErrorText parameter
-///   without "var". The "too long" message it builds is discarded on return, so
-///   Process/HandleScanFieldValidate report failure without a reason. See the test
-///   for details; do not treat this as intended behavior.
+/// Process_WhenScanValueExceedsMaxLength verifies the 50-character guard in
+/// BET FN MDE Put Away Mgt.HandleScanFieldValidate and its contextual error
+/// before location validation.
 ///
 /// Language note: expected caption and error texts below are declared as Locked
 /// labels (e.g. SelectLocationLbl, LocationDoesNotExistErr) so the base-language
@@ -184,37 +182,28 @@ codeunit 92148 PutAwayProcessDefUTest
         ErrorText: Text;
         OversizedScanValue: Text;
         MaxScanValueLength: Integer;
+        ScanLengthErr: Label 'Put-away %1 in location %2 requires a scan of 1 to 50 characters. Scan the complete item identity, reference or bin.', Comment = '%1 = document, %2 = location', Locked = true;
     begin
         // [FEATURE] [PutAway] [Process]
-        // [SCENARIO] A scan value longer than 20 characters is rejected by
-        //            CheckScanValueFormat.
-        //
-        //            KNOWN DEFECT: BET FN MDE General Mgt.CheckScanValueFormat
-        //            declares its ErrorText parameter WITHOUT "var", so the
-        //            "too long" message it builds internally is discarded on
-        //            return. The caller only learns that Process failed (false),
-        //            not why - ErrorText stays whatever it was before the call.
-        //            This test documents the CURRENT behavior; it does not assert
-        //            that this is correct.
+        // [SCENARIO] A scan value longer than 50 characters is rejected with
+        //            the contextual length error before location validation.
 
-        // [GIVEN] A scan value one character longer than CheckScanValueFormat's
-        // hard-coded limit (not exposed as a constant there either - mirrored
-        // here so the boundary intent stays explicit if it changes) and an
-        // initialized MDE process record
-        MaxScanValueLength := 20;
+        // [GIVEN] A scan value one character longer than the 50-character limit
+        // and an initialized process without a location
+        MaxScanValueLength := 50;
         OversizedScanValue := PadStr('', MaxScanValueLength + 1, '9');
         TempBETFNMDEProcess.Init();
         ErrorText := '';
 
         // [WHEN] Process is called with the oversized scan value
-        // [THEN] Process returns false, and ErrorText remains empty due to the defect
+        // [THEN] Process returns false and reports the exact length error
         Assert.IsFalse(
             PutAwayProcessDef.Process(TempBETFNMDEProcess, OversizedScanValue, ErrorText),
-            'Process must return false for a scan value longer than 20 characters.');
+            'Process must return false for a scan value longer than 50 characters.');
         Assert.AreEqual(
-            '',
+            StrSubstNo(ScanLengthErr, TempBETFNMDEProcess."Source Document No.", TempBETFNMDEProcess."Location Code"),
             ErrorText,
-            'Known defect: ErrorText is not propagated because CheckScanValueFormat''s ErrorText parameter is not declared as var.');
+            'An oversized scan must report the contextual length error before checking the missing location.');
     end;
 
     [Test]

@@ -236,8 +236,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
                         exit(not HasError);
                     end;
                     if TempScanResult."Item No." = '' then
-                        if not BETFNMDEGeneralMgt.ResolvePutAwayItemScan(BETFNMDEProcess."Scan Input", BETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then
+                        if not BETFNMDEGeneralMgt.ResolvePutAwayItemScan(BETFNMDEProcess."Scan Input", BETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then begin
+                            if not KnownIdentity then
+                                if BETFNMDEGeneralMgt.WhatIsScanned(BETFNMDEProcess."Scan Input") = BETFNMDEScannedValue::Bin then
+                                    ErrorText := BETFNMDEGeneralMgt.GetScanEANFirstError();
                             RaiseTextError(ErrorText);
+                        end;
                     if (TempScanResult."Location Code" <> BETFNMDEProcess."Location Code") or
                        (TempScanResult."Source Document No." <> BETFNMDEProcess."Source Document No.") then
                         Error(ScanContextErr, BETFNMDEProcess."Source Document No.", BETFNMDEProcess."Location Code");
@@ -375,6 +379,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEScannedValue := BETFNMDEScannedValue::EAN
         else begin
             BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(TempBETFNMDEProcess."Scan Input");
+            if (TempBETFNMDEProcess."Scan State" in [1, 2]) and (TempBETFNMDEProcess."Bin Code" = '') then
+                if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::Location]) then
+                    RaiseTextError(BETFNMDEGeneralMgt.GetMissingSourceBinErr());
             if TempBETFNMDEProcess."Scan State" in [1, 2] then
                 if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then begin
                     if not BETFNMDEGeneralMgt.ResolveFreeTakeItemScan(TempBETFNMDEProcess."Scan Input", TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then

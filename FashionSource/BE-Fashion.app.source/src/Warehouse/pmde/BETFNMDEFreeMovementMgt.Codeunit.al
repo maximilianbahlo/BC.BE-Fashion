@@ -175,6 +175,12 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
                     ScanCode := CopyStr(Value, 1, MaxStrLen(ScanCode));
                     if StrLen(Value) <= MaxStrLen(TempBETFNMDEProcess."Scan Input") then
                         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(ScanCode);
+                    if (TempBETFNMDEProcess."Scan State" in [1, 2]) and (TempBETFNMDEProcess."Bin Code" = '') then
+                        if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::Location]) then begin
+                            ErrorText := BETFNMDEGeneralMgt.GetMissingSourceBinErr();
+                            ClearFreeMovementItemState(TempBETFNMDEProcess);
+                            exit(false);
+                        end;
                     if TempBETFNMDEProcess."Scan State" in [1, 2] then
                         if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then
                             if not BETFNMDEGeneralMgt.ResolveFreeTakeItemScan(Value, TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then

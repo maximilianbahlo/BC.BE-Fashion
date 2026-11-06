@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Test.Warehouse;
 
+using BeTerna.Fashion.Test.Inventory;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Item.Catalog;
 
@@ -18,7 +19,7 @@ codeunit 92135 MDEItemFactory
     Access = Public;
 
     var
-        LibraryInventory: Codeunit "Library - Inventory";
+        InventoryScenarioLib: Codeunit InventoryScenario;
         LibraryRandom: Codeunit "Library - Random";
         GTINPrefixTok: Label 'GTIN', Locked = true;
 
@@ -30,8 +31,7 @@ codeunit 92135 MDEItemFactory
     /// <returns>The GTIN code that can be passed to the MDE scan field.</returns>
     procedure CreateItemWithVariantAndGTIN(var Item: Record Item; var ItemVariant: Record "Item Variant"): Code[20]
     begin
-        LibraryInventory.CreateItem(Item);
-        LibraryInventory.CreateItemVariant(ItemVariant, Item."No.");
+        InventoryScenarioLib.CreateItemWithSingleVariant(Item, ItemVariant);
         exit(CreateGTINForItemVariant(Item, ItemVariant));
     end;
 

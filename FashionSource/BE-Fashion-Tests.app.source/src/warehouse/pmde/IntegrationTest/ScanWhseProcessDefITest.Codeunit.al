@@ -78,10 +78,9 @@ using Microsoft.Warehouse.Document;
 /// Assumptions worth verifying once against the container (same category as
 /// the assumptions already made in FreeTakeProcessDefITest /
 /// PutAwayProcessDefITest / FreePutAwayProcessDefITest):
-///   - MissingQtyErr ('Please insert Quantity.') and OvershipErr ('Overship
-///     not allowed for this document. Qty. Recorded: %1, Qty. Expected: %2')
-///     are private Labels inside BET FN MDE Post Documents.ProcessInputWhseReceipt
-///     and BET FN Scan Check Mgt.ControlScan respectively, with no public
+///   - ReceiptContextErr and OvershipErr are contextual private Labels inside
+///     BET FN MDE Post Documents.ProcessInputWhseReceipt and
+///     BET FN Scan Check Mgt.ControlReceiptScan respectively, with no public
 ///     getters (unlike BET FN MDE General Mgt's Get*Err() methods used by the
 ///     other three suites) - their exact literal text is duplicated here on
 ///     purpose instead of matching a loose substring.
@@ -105,13 +104,13 @@ codeunit 92147 ScanWhseProcessDefITest
         // Private Label inside BET FN MDE Post Documents.ProcessInputWhseReceipt,
         // no public getter exists - see this codeunit's top-level documentation
         // comment.
-        MissingQtyErr: Label 'Please insert Quantity.', Locked = true;
-        // Private Label inside BET FN Scan Check Mgt.ControlScan, no public
+        ReceiptContextErr: Label 'Receipt %1 in location %2 is not ready for an item scan. Select its location and receipt and enter a positive quantity.', Locked = true, Comment = '%1 = receipt, %2 = location';
+        // Private Label inside BET FN Scan Check Mgt.ControlReceiptScan, no public
         // getter exists - see this codeunit's top-level documentation comment.
-        OvershipErr: Label 'Overship not allowed for this document. Qty. Recorded: %1, Qty. Expected: %2', Locked = true, Comment = '%1 = Qty. Recorded + scanned Qty, %2 = Qty. Expected';
+        OvershipErr: Label 'Receipt %1 allows only %2 units of item %3, variant %4; the new count would be %5. Check the scan or the receipt allowance.', Locked = true, Comment = '%1 = receipt, %2 = expected, %3 = item, %4 = variant, %5 = recorded';
         // Private Labels inside BET FN MDE Whse Rcpt Procs
         // Mgt.HandleScanFieldValidateReceipt/ScanEANForReceipt, no public
-        // getters exist - same treatment as MissingQtyErr/OvershipErr above.
+        // getters exist - same treatment as ReceiptContextErr/OvershipErr above.
         // Confirmed identical to the Locked Labels ScanWhseProcessDefUTest
         // already declares for the same texts.
         ChooseLocationErr: Label 'Select Location.', Locked = true;
@@ -332,7 +331,7 @@ codeunit 92147 ScanWhseProcessDefITest
         ErrorText: Text;
     begin
         // [FEATURE] [ScanWhse] [Process]
-        // [SCENARIO] BET FN Scan Check Mgt.ControlScan compares the scanned
+        // [SCENARIO] BET FN Scan Check Mgt.ControlReceiptScan compares the scanned
         //            quantity against "Qty. Expected" on the pre-existing SKU
         //            line and rejects with OvershipErr when
         //            "Allow Overship" is false (the default this Test app's
@@ -359,9 +358,9 @@ codeunit 92147 ScanWhseProcessDefITest
             MDEScanWhseScenarioLib.Scan(TempBETFNMDEProcess, GTINCode, ErrorText),
             'A quantity above Qty. Outstanding must be rejected as Overship.');
         Assert.AreEqual(
-            StrSubstNo(OvershipErr, ExpectedQty + 1, ExpectedQty),
+            StrSubstNo(OvershipErr, WarehouseReceiptHeader."No.", ExpectedQty, Item."No.", ItemVariant.Code, ExpectedQty + 1),
             ErrorText,
-            'The error text must report the Overship with the recorded/expected quantities.');
+            'The error text must report the receipt, item, variant and recorded/expected quantities.');
         ScanCheckHeader := MDEScanWhseScenarioLib.GetScanCheckHeader(WarehouseReceiptHeader."No.");
         Assert.AreEqual(
             0,
@@ -382,7 +381,7 @@ codeunit 92147 ScanWhseProcessDefITest
     begin
         // [FEATURE] [ScanWhse] [Process]
         // [SCENARIO] BET FN MDE Post Documents.ProcessInputWhseReceipt rejects
-        //            a resolved GTIN scan with MissingQtyErr when Quantity is
+        //            a resolved GTIN scan with ReceiptContextErr when Quantity is
         //            0 - reachable only by explicitly zeroing Quantity first,
         //            since InitMDEProcessForReceipt always defaults it to 1.
         //            BET FN MDE Whse Rcpt Procs Mgt.ScanEANForReceipt's own
@@ -406,9 +405,9 @@ codeunit 92147 ScanWhseProcessDefITest
             MDEScanWhseScenarioLib.Scan(TempBETFNMDEProcess, GTINCode, ErrorText),
             'A GTIN scan with Quantity = 0 must be rejected.');
         Assert.AreEqual(
-            MissingQtyErr,
+            StrSubstNo(ReceiptContextErr, WarehouseReceiptHeader."No.", Location.Code),
             ErrorText,
-            'The error text must report the missing quantity.');
+            'The error text must identify the receipt and location and require a positive quantity.');
     end;
 
     // ------------------------------------------------------------------

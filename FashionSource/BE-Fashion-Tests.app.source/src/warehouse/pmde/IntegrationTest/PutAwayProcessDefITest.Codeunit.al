@@ -422,12 +422,12 @@ codeunit 92143 PutAwayProcessDefITest
         Location: Record Location;
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         ErrorText: Text;
+        UnknownScanErr: Label 'Put-away %1 in location %2 does not recognize scan %3. Check the existing identity or item reference.', Comment = '%1 = document, %2 = location, %3 = scan', Locked = true;
     begin
         // [FEATURE] [PutAway] [Process]
-        // [SCENARIO] HandleScanFieldValidate only accepts Bin, EAN and
-        //            Location once a location is set. A value WhatIsScanned
-        //            cannot classify is rejected before
-        //            BET FN MDE Post Documents is involved at all.
+        // [SCENARIO] An unknown item identity or reference is rejected by
+        //            ResolvePutAwayItemScan with the document, location and
+        //            complete scan value before posting is invoked.
 
         // [GIVEN] A started PutAway process
         Initialize();
@@ -435,14 +435,14 @@ codeunit 92143 PutAwayProcessDefITest
         MDEPutAwayScenarioLib.StartPutAwayProcess(TempBETFNMDEProcess, Location.Code);
 
         // [WHEN] An unclassifiable value is scanned
-        // [THEN] The scan is rejected and reports an invalid barcode
+        // [THEN] The scan is rejected with the exact contextual error
         Assert.IsFalse(
             MDEPutAwayScenarioLib.Scan(TempBETFNMDEProcess, UnknownScanValueTok, ErrorText),
             'An unclassifiable scan value must be rejected.');
         Assert.AreEqual(
-            BETFNMDEGeneralMgt.GetScanValueNotValid(UnknownScanValueTok),
+            StrSubstNo(UnknownScanErr, TempBETFNMDEProcess."Source Document No.", Location.Code, UnknownScanValueTok),
             ErrorText,
-            'The error text must report an invalid barcode.');
+            'The error text must identify the put-away document, location and unknown scan value.');
     end;
 
     // ------------------------------------------------------------------

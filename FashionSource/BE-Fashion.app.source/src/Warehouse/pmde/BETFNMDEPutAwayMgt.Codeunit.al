@@ -169,6 +169,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
         ScanStateBefore: Integer;
         KnownIdentity: Boolean;
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
         if not BETFNMDEGeneralMgt.CheckLocationMDEBuffer(TempBETFNMDEProcess, ErrorText) then
             exit(false);
@@ -177,9 +178,16 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         if ScanStateBefore = 0 then begin
             if not BETFNMDEGeneralMgt.ResolvePutAwayItemScan(Value, TempBETFNMDEProcess, TempScanResult, KnownIdentity, ErrorText) then begin
                 if not KnownIdentity then
-                    if StrLen(Value) <= MaxStrLen(TempBETFNMDEProcess."Location Code") then
-                        if BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50)) = "BET FN MDE Scanned Value"::Location then
-                            exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+                    if StrLen(Value) <= MaxStrLen(TempBETFNMDEProcess."Bin Code") then begin
+                        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
+                        case BETFNMDEScannedValue of
+                            BETFNMDEScannedValue::Bin:
+                                ErrorText := BETFNMDEGeneralMgt.GetScanEANFirstError();
+                            BETFNMDEScannedValue::Location:
+                                if StrLen(Value) <= MaxStrLen(TempBETFNMDEProcess."Location Code") then
+                                    exit(ScanLocation(TempBETFNMDEProcess, Value, ErrorText));
+                        end;
+                    end;
                 exit(false);
             end;
             BETFNMDEPostDocuments.SetPutAwayScanResult(TempScanResult);
