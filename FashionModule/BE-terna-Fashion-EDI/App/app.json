@@ -43,6 +43,7 @@
     {
       "from": 5594501,
       "to": 5594770
+    }
   ],
   "target": "Cloud",
   "resourceExposurePolicy": {
