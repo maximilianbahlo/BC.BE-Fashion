@@ -2099,9 +2099,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             if BETFNKeepInStockQties."Keep in Stock Quantity" <> DecimalBuffer then begin
                                 BETFNKeepInStockQties."Keep in Stock Quantity" := DecimalBuffer;
                                 BETFNKeepInStockQties.Modify();
-
-                                if BETFNKeepInStockQties."Keep in Stock Quantity" = 0 then
-                                    BETFNKeepInStockQties.Delete();
                             end;
                             // Update Ending Date
                             if BETFNKeepInStockQties."Ending Date" <> InventoryMatrixFilter."Ending Date Keep in Stock Qty." then begin
