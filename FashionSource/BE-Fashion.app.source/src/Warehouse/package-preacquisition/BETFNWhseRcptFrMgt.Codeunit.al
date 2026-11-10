@@ -348,7 +348,7 @@
                                 WhseRcptPackageQty -= Quantity;
                                 TempPurchaseLine."Outstanding Quantity" -= Quantity;  // Overshipping is always on the last position -> negative temp. Outst. Qty.
                                 TempPurchaseLine.Modify();
-                                TempPurchaseLine2."Outstanding Quantity" -= Quantity;
+                                TempPurchaseLine2.Quantity += Quantity;
                                 TempPurchaseLine2.Modify();
                             end else
                                 Error(OvershipErr, BETFNWhseReceiptPLine."Item No.", BETFNWhseReceiptPLine.Colour, BETFNWhseReceiptPLine."Size Run", BETFNWhseReceiptPLine.Size,
@@ -407,6 +407,11 @@
                     FindOrCreateWhseReceiptHeader(WarehouseReceiptHeader, TempPurchaseLine2."Location Code", WorkDate(), BETFNWhseRcptFreightH."No.",
                                                   PurchaseLine."Buy-from Vendor No.", PurchaseHeader);
                 SetPackageInfoOnWhseRcptHeader(WarehouseReceiptHeader, TempBETFNPackagePreVariant);
+
+                if TempPurchaseLine2."BET FN Canceled" and not WarehouseReceiptHeader."BET FN Allowance Overship" then begin  // Boolean-Field with a temp. different purpose
+                    WarehouseReceiptHeader."BET FN Allowance Overship" := true;
+                    WarehouseReceiptHeader.Modify();
+                end;
 
                 WarehouseRequest.Get(WarehouseRequest.Type::Inbound, PurchaseLine."Location Code", Database::"Purchase Line", PurchaseLine."Document Type".AsInteger(), PurchaseLine."Document No.");
                 WarehouseRequest.TestField("Document Status", WarehouseRequest."Document Status"::Released);
