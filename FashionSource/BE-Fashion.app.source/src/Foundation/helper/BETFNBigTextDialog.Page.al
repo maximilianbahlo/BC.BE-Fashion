@@ -4,7 +4,8 @@
 /// </summary>
 page 5232592 "BET FN BigText Dialog"
 {
-
+    Caption = 'Text';
+    PageType = Card;
     ApplicationArea = All;
     UsageCategory = None;
     LinksAllowed = false;
@@ -16,11 +17,17 @@ page 5232592 "BET FN BigText Dialog"
     {
         area(Content)
         {
-            field(BigTextFieldCtrl; BigTextField_G)
+            group(Text)
             {
-                Caption = 'Text';
-                ToolTip = 'Specifies the Text.';
-                MultiLine = true;
+                ShowCaption = false;
+                field(BigTextFieldCtrl; BigTextField_G)
+                {
+                    Caption = 'Text';
+                    ShowCaption = true;
+                    ToolTip = 'Specifies the Text.';
+                    ExtendedDatatype = RichContent;
+                    MultiLine = true;
+                }
             }
         }
     }
@@ -38,82 +45,312 @@ page 5232592 "BET FN BigText Dialog"
         BigTextField_G: BigText;
 
     procedure GetBigText(var BigText_P: BigText)
+    var
+        PlainText: Text;
     begin
-        BigText_P := BigTextField_G;
+        PlainText := GetPlainText();
+        Clear(BigText_P);
+        BigText_P.AddText(PlainText);
     end;
 
     procedure GetBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
-        TypeHelper: Codeunit "Type Helper";
-        BigText_L: BigText;
-        CR_L: Char;
-        NextLineStartPos_L: Integer;
-        Comment: Text;
+        PlainText: Text;
+        CR: Char;
+        LF: Char;
+        PlainTextLength: Integer;
+        Index: Integer;
+        LineBreakPosition: Integer;
+        LineLength: Integer;
+        LineStart: Integer;
+        SegmentLength: Integer;
+        SegmentIndex: Integer;
+        LineNo: Integer;
+        Comment: Text[80];
+        LastWasLineBreak: Boolean;
     begin
         CommentLine_PTT.Reset();
         CommentLine_PTT.DeleteAll();
-        CommentLine_PTT."Line No." := 0;
 
-        CR_L := 13;
-        // if MaxLineLength_G = 0 then
-        //  MaxLineLength_G := MaxStrLen(CommentLine_PTT.Comment);
+        CR := 13;
+        LF := 10;
+        PlainText := GetPlainText();
+        PlainTextLength := StrLen(PlainText);
+        Index := 1;
+        while Index <= PlainTextLength do begin
+            LineBreakPosition := Index;
+            while (LineBreakPosition <= PlainTextLength) and
+                (PlainText[LineBreakPosition] <> CR) and
+                (PlainText[LineBreakPosition] <> LF) do
+                LineBreakPosition += 1;
 
-        BigText_L := BigTextField_G;
-        while BigText_L.Length() > 0 do begin
-            CommentLine_PTT.Init();
-            if CommentLine_PTT.FindLast() then;
-            CommentLine_PTT."Line No." := CommentLine_PTT."Line No." + 1;
+            LineLength := LineBreakPosition - Index;
 
-            NextLineStartPos_L := BigText_L.TextPos(Format(CR_L));
-            if NextLineStartPos_L = 0 then
-                NextLineStartPos_L := BigText_L.TextPos(TypeHelper.LFSeparator());
+            if LineLength = 0 then
+                InsertCommentLine(CommentLine_PTT, LineNo, '')
+            else begin
+                LineStart := Index;
+                while LineLength > 0 do begin
+                    SegmentLength := LineLength;
+                    if SegmentLength > MaxStrLen(CommentLine_PTT.Comment) then
+                        SegmentLength := MaxStrLen(CommentLine_PTT.Comment);
+                    Clear(Comment);
+                    SegmentIndex := 0;
+                    while SegmentIndex < SegmentLength do begin
+                        Comment += Format(PlainText[LineStart + SegmentIndex]);
+                        SegmentIndex += 1;
+                    end;
+                    InsertCommentLine(CommentLine_PTT, LineNo, Comment);
+                    LineStart += SegmentLength;
+                    LineLength -= SegmentLength;
+                end;
+            end;
 
-            //  if NextLineStartPos_L > (MaxLineLength_G+1) then
-            //    NextLineStartPos_L := MaxLineLength_G + 1 ;
-
-            Comment := CommentLine_PTT.Comment;
-            if NextLineStartPos_L = 0 then
-                BigText_L.GetSubText(Comment, 1)
-            else
-                BigText_L.GetSubText(Comment, 1, NextLineStartPos_L - 1);
-            CommentLine_PTT.Comment := CopyStr(Comment, 1, MaxStrLen(CommentLine_PTT.Comment));
-            CommentLine_PTT.Insert();
-
-            if NextLineStartPos_L > 0 then begin
-                if (NextLineStartPos_L = BigText_L.TextPos(Format(CR_L))) then
-                    NextLineStartPos_L := NextLineStartPos_L + 1;
-                if (NextLineStartPos_L = BigText_L.TextPos(TypeHelper.LFSeparator())) then
-                    NextLineStartPos_L := NextLineStartPos_L + 1;
-                BigText_L.GetSubText(BigText_L, NextLineStartPos_L);
-            end else
-                Clear(BigText_L);
+            if LineBreakPosition > PlainTextLength then begin
+                Index := PlainTextLength + 1;
+                LastWasLineBreak := false;
+            end else begin
+                Index := LineBreakPosition + 1;
+                if (PlainText[LineBreakPosition] = CR) and
+                    (Index <= PlainTextLength) and
+                    (PlainText[Index] = LF) then
+                    Index += 1;
+                LastWasLineBreak := Index > PlainTextLength;
+            end;
         end;
-        if NextLineStartPos_L > 0 then begin //evtl. Noch unbehandeltes (CR)LF am Ende des Textes
-            CommentLine_PTT.Init();
-            if CommentLine_PTT.FindLast() then;
-            CommentLine_PTT."Line No." := CommentLine_PTT."Line No." + 1;
-            CommentLine_PTT.Comment := '';
-            CommentLine_PTT.Insert();
-        end;
+        if LastWasLineBreak then
+            InsertCommentLine(CommentLine_PTT, LineNo, '');
     end;
 
     procedure AddBigText(BigText_P: BigText)
+    var
+        PlainText: Text;
     begin
-        BigTextField_G.AddText(BigText_P);
+        BigText_P.GetSubText(PlainText, 1);
+        BigTextField_G.AddText(ConvertPlainTextToHtml(PlainText));
     end;
 
     procedure AddBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
         TypeHelper: Codeunit "Type Helper";
+        PlainBigText: BigText;
+        HasLine: Boolean;
     begin
         if CommentLine_PTT.FindSet() then begin
+            repeat
+                if HasLine then
+                    PlainBigText.AddText(TypeHelper.CRLFSeparator());
+                PlainBigText.AddText(CommentLine_PTT.Comment);
+                HasLine := true;
+            until CommentLine_PTT.Next() = 0;
+
             Clear(BigTextField_G);
-            BigTextField_G.AddText(CommentLine_PTT.Comment);
-            if CommentLine_PTT.Find('>') then
-                repeat
-                    BigTextField_G.AddText(TypeHelper.CRLFSeparator() + CommentLine_PTT.Comment);
-                until CommentLine_PTT.Next() = 0;
+            AddBigText(PlainBigText);
         end;
     end;
-}
 
+    local procedure GetPlainText(): Text
+    var
+        TypeHelper: Codeunit "Type Helper";
+        HtmlText: Text;
+        PlainText: Text;
+    begin
+        if BigTextField_G.Length() = 0 then
+            exit('');
+
+        BigTextField_G.GetSubText(HtmlText, 1);
+        PlainText := ConvertHtmlToPlainText(HtmlText);
+        exit(TypeHelper.HtmlDecode(PlainText));
+    end;
+
+    local procedure ConvertHtmlToPlainText(HtmlText: Text): Text
+    var
+        TypeHelper: Codeunit "Type Helper";
+        PlainTextBuilder: TextBuilder;
+        PlainText: Text;
+        TagContent: Text;
+        TagName: Text;
+        CRLF: Text;
+        HtmlLength: Integer;
+        Index: Integer;
+        TagEndPosition: Integer;
+        SpacePosition: Integer;
+        CR: Char;
+        LF: Char;
+        LastCharacter: Char;
+        IsClosingTag: Boolean;
+        InParagraph: Boolean;
+        ParagraphHasText: Boolean;
+        LastParagraphWasEmpty: Boolean;
+        LastWasBlockBreak: Boolean;
+    begin
+        CRLF := TypeHelper.CRLFSeparator();
+        CR := 13;
+        LF := 10;
+        HtmlLength := StrLen(HtmlText);
+        Index := 1;
+        while Index <= HtmlLength do
+            if HtmlText[Index] <> '<' then begin
+                PlainTextBuilder.Append(Format(HtmlText[Index]));
+                LastCharacter := HtmlText[Index];
+                if InParagraph then
+                    ParagraphHasText := true;
+                LastWasBlockBreak := false;
+                Index += 1;
+            end else begin
+                TagEndPosition := Index + 1;
+                while (TagEndPosition <= HtmlLength) and (HtmlText[TagEndPosition] <> '>') do
+                    TagEndPosition += 1;
+
+                if TagEndPosition > HtmlLength then begin
+                    PlainTextBuilder.Append(CopyStr(HtmlText, Index, HtmlLength - Index + 1));
+                    if InParagraph then
+                        ParagraphHasText := true;
+                    LastWasBlockBreak := false;
+                    Index := HtmlLength + 1;
+                end else begin
+                    TagContent := CopyStr(HtmlText, Index + 1, TagEndPosition - Index - 1);
+                    TagName := LowerCase(DelChr(TagContent, '>', ' '));
+                    IsClosingTag := CopyStr(TagName, 1, 1) = '/';
+                    if IsClosingTag then
+                        TagName := CopyStr(TagName, 2);
+
+                    SpacePosition := StrPos(TagName, ' ');
+                    if SpacePosition > 0 then
+                        TagName := CopyStr(TagName, 1, SpacePosition - 1);
+                    if StrLen(TagName) > 0 then
+                        if CopyStr(TagName, StrLen(TagName), 1) = '/' then
+                            TagName := CopyStr(TagName, 1, StrLen(TagName) - 1);
+
+                    if not IsKnownHtmlTag(TagName) then begin
+                        PlainTextBuilder.Append(CopyStr(HtmlText, Index, TagEndPosition - Index + 1));
+                        if InParagraph then
+                            ParagraphHasText := true;
+                        LastCharacter := '>';
+                        LastWasBlockBreak := false;
+                        Index := TagEndPosition + 1;
+                    end else begin
+                        if (TagName = 'p') and not IsClosingTag then begin
+                            InParagraph := true;
+                            ParagraphHasText := false;
+                            LastParagraphWasEmpty := false;
+                        end;
+                        if (TagName = 'p') and IsClosingTag then begin
+                            InParagraph := false;
+                            LastParagraphWasEmpty := not ParagraphHasText;
+                        end;
+
+                        if TagName = 'br' then begin
+                            PlainTextBuilder.Append(CRLF);
+                            LastCharacter := LF;
+                            LastWasBlockBreak := false;
+                        end else
+                            if IsClosingTag and IsHtmlBlockTag(TagName) and (PlainTextBuilder.Length() <> 0) then
+                                if (LastCharacter <> LF) and (LastCharacter <> CR) then begin
+                                    PlainTextBuilder.Append(CRLF);
+                                    LastCharacter := LF;
+                                    LastWasBlockBreak := true;
+                                end;
+                        Index := TagEndPosition + 1;
+                    end;
+                end;
+            end;
+
+        PlainText := PlainTextBuilder.ToText();
+        if LastWasBlockBreak then
+            PlainText := CopyStr(PlainText, 1, StrLen(PlainText) - StrLen(CRLF));
+        if LastParagraphWasEmpty and (StrLen(PlainText) >= StrLen(CRLF)) then
+            if CopyStr(PlainText, StrLen(PlainText) - StrLen(CRLF) + 1, StrLen(CRLF)) = CRLF then
+                PlainText := CopyStr(PlainText, 1, StrLen(PlainText) - StrLen(CRLF));
+        exit(PlainText);
+    end;
+
+    local procedure ConvertPlainTextToHtml(PlainText: Text): Text
+    var
+        TypeHelper: Codeunit "Type Helper";
+        HtmlTextBuilder: TextBuilder;
+        HtmlText: Text;
+        TextLine: Text;
+        CR: Char;
+        LF: Char;
+        PlainTextLength: Integer;
+        Index: Integer;
+        LineBreakPosition: Integer;
+        LineLength: Integer;
+        LastWasLineBreak: Boolean;
+    begin
+        if PlainText = '' then
+            exit('');
+
+        CR := 13;
+        LF := 10;
+        PlainTextLength := StrLen(PlainText);
+        Index := 1;
+        while Index <= PlainTextLength do begin
+            LineBreakPosition := Index;
+            while (LineBreakPosition <= PlainTextLength) and
+                (PlainText[LineBreakPosition] <> CR) and
+                (PlainText[LineBreakPosition] <> LF) do
+                LineBreakPosition += 1;
+
+            LineLength := LineBreakPosition - Index;
+
+            if LineLength = 0 then
+                HtmlTextBuilder.Append('<p><br></p>')
+            else begin
+                TextLine := CopyStr(PlainText, Index, LineLength);
+                TextLine := TypeHelper.HtmlEncode(TextLine);
+                HtmlTextBuilder.Append('<p>');
+                HtmlTextBuilder.Append(TextLine);
+                HtmlTextBuilder.Append('</p>');
+            end;
+
+            if LineBreakPosition > PlainTextLength then begin
+                Index := PlainTextLength + 1;
+                LastWasLineBreak := false;
+            end else begin
+                Index := LineBreakPosition + 1;
+                if (PlainText[LineBreakPosition] = CR) and
+                    (Index <= PlainTextLength) and
+                    (PlainText[Index] = LF) then
+                    Index += 1;
+                LastWasLineBreak := Index > PlainTextLength;
+            end;
+        end;
+
+        if LastWasLineBreak then
+            HtmlTextBuilder.Append('<p><br></p>');
+        HtmlText := HtmlTextBuilder.ToText();
+        exit(HtmlText);
+    end;
+
+    local procedure IsKnownHtmlTag(TagName: Text): Boolean
+    begin
+        case TagName of
+            'html', 'head', 'body', 'p', 'br', 'div', 'span', 'strong', 'b', 'em', 'i', 'u', 's', 'strike',
+            'ul', 'ol', 'li', 'blockquote', 'pre', 'code', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr',
+            'font', 'a', 'meta', 'title', 'style', 'script', 'table', 'tbody', 'thead', 'tfoot', 'tr',
+            'td', 'th', 'img', '!doctype', '!--':
+                exit(true);
+        end;
+        exit(false);
+    end;
+
+    local procedure IsHtmlBlockTag(TagName: Text): Boolean
+    begin
+        case TagName of
+            'p', 'div', 'li', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6':
+                exit(true);
+        end;
+        exit(false);
+    end;
+
+    local procedure InsertCommentLine(var CommentLine_PTT: Record "Comment Line" temporary; var LineNo: Integer; CommentParam: Text[80])
+    begin
+        LineNo += 1;
+        CommentLine_PTT.Init();
+        CommentLine_PTT."Line No." := LineNo;
+        CommentLine_PTT.Comment := CommentParam;
+        CommentLine_PTT.Insert();
+    end;
+}

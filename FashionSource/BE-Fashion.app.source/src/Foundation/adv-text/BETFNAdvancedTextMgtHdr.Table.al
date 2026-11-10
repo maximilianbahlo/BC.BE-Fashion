@@ -404,38 +404,103 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
     procedure EditTextLines()
     var
         BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln";
-        TempCommentLine: Record "Comment Line" temporary;
+        TypeHelper: Codeunit "Type Helper";
         BETFNBigTextDialog: Page "BET FN BigText Dialog";
-        LineDistance: Integer;
+        BigText: BigText;
+        EditedBigText: BigText;
+        HasLine: Boolean;
     begin
-        LineDistance := 10000;
-
-        TempCommentLine.Reset();
-        TempCommentLine.DeleteAll();
-
         BETFNAdvancedTextMgtLn.Reset();
         BETFNAdvancedTextMgtLn.SetRange("Advanced Text Mgt. No.", "Entry No.");
         if BETFNAdvancedTextMgtLn.FindSet(false) then
             repeat
-                TempCommentLine."Line No." := TempCommentLine."Line No." + 1;
-                TempCommentLine.Comment := CopyStr(BETFNAdvancedTextMgtLn.Text, 1, 80);
-                TempCommentLine.Insert();
+                if HasLine then
+                    BigText.AddText(TypeHelper.CRLFSeparator());
+                BigText.AddText(BETFNAdvancedTextMgtLn.Text);
+                HasLine := true;
             until BETFNAdvancedTextMgtLn.Next() = 0;
 
-        BETFNBigTextDialog.AddBigTextLines(TempCommentLine);
+        BETFNBigTextDialog.AddBigText(BigText);
         if BETFNBigTextDialog.RunModal() = Action::OK then begin
-            BETFNBigTextDialog.GetBigTextLines(TempCommentLine);
-            if not BETFNAdvancedTextMgtLn.IsEmpty() then
-                BETFNAdvancedTextMgtLn.DeleteAll();
-            if TempCommentLine.Find('-') then
-                repeat
-                    BETFNAdvancedTextMgtLn.Init();
-                    BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := "Entry No.";
-                    BETFNAdvancedTextMgtLn."Line No." := BETFNAdvancedTextMgtLn."Line No." + LineDistance;
-                    BETFNAdvancedTextMgtLn.Text := TempCommentLine.Comment;
-                    BETFNAdvancedTextMgtLn.Insert(true);
-                until TempCommentLine.Next() = 0;
+            BETFNBigTextDialog.GetBigText(EditedBigText);
+            SaveBigTextLines(EditedBigText);
         end;
+    end;
+
+    local procedure SaveBigTextLines(var BigTextParam: BigText)
+    var
+        BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln";
+        TypeHelper: Codeunit "Type Helper";
+        TextContent: Text;
+        LineNo: Integer;
+        LineBreakPosition: Integer;
+        CRPosition: Integer;
+        LFPosition: Integer;
+        LineLength: Integer;
+        SegmentLength: Integer;
+        CR: Char;
+        TextSegment: Text[250];
+        LastWasLineBreak: Boolean;
+    begin
+        BETFNAdvancedTextMgtLn.SetRange("Advanced Text Mgt. No.", "Entry No.");
+        if not BETFNAdvancedTextMgtLn.IsEmpty() then
+            BETFNAdvancedTextMgtLn.DeleteAll();
+
+        CR := 13;
+        BigTextParam.GetSubText(TextContent, 1);
+        while StrLen(TextContent) > 0 do begin
+            CRPosition := StrPos(TextContent, Format(CR));
+            LFPosition := StrPos(TextContent, TypeHelper.LFSeparator());
+            if (CRPosition > 0) and ((LFPosition = 0) or (CRPosition < LFPosition)) then
+                LineBreakPosition := CRPosition
+            else
+                LineBreakPosition := LFPosition;
+
+            if LineBreakPosition = 0 then
+                LineLength := StrLen(TextContent)
+            else
+                LineLength := LineBreakPosition - 1;
+
+            if LineLength = 0 then
+                InsertAdvancedTextLine(BETFNAdvancedTextMgtLn, LineNo, '')
+            else
+                while LineLength > 0 do begin
+                    SegmentLength := LineLength;
+                    if SegmentLength > MaxStrLen(BETFNAdvancedTextMgtLn.Text) then
+                        SegmentLength := MaxStrLen(BETFNAdvancedTextMgtLn.Text);
+#pragma warning disable AA0139
+                    TextSegment := CopyStr(TextContent, 1, SegmentLength);
+#pragma warning restore AA0139
+                    InsertAdvancedTextLine(BETFNAdvancedTextMgtLn, LineNo, TextSegment);
+                    TextContent := DelStr(TextContent, 1, SegmentLength);
+                    LineLength -= SegmentLength;
+                end;
+
+            if LineBreakPosition = 0 then
+                Clear(TextContent)
+            else begin
+                if StrPos(TextContent, Format(CR)) = 1 then begin
+                    TextContent := DelStr(TextContent, 1, 1);
+                    if StrPos(TextContent, TypeHelper.LFSeparator()) = 1 then
+                        TextContent := DelStr(TextContent, 1, 1);
+                end else
+                    TextContent := DelStr(TextContent, 1, 1);
+                LastWasLineBreak := StrLen(TextContent) = 0;
+            end;
+        end;
+
+        if LastWasLineBreak then
+            InsertAdvancedTextLine(BETFNAdvancedTextMgtLn, LineNo, '');
+    end;
+
+    local procedure InsertAdvancedTextLine(var BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln"; var LineNo: Integer; TextParam: Text[250])
+    begin
+        LineNo += 10000;
+        BETFNAdvancedTextMgtLn.Init();
+        BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := "Entry No.";
+        BETFNAdvancedTextMgtLn."Line No." := LineNo;
+        BETFNAdvancedTextMgtLn.Text := TextParam;
+        BETFNAdvancedTextMgtLn.Insert(true);
     end;
 
     /// <summary>
