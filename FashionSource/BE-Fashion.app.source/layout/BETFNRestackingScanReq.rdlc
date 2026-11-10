@@ -1,16 +1,207 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>e6b44f2d-a011-47e9-a648-67829de63d2e</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2026-11-10T13:20:30.1432183Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="DataSource">
+      <rd:SecurityType>None</rd:SecurityType>
       <ConnectionProperties>
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
-      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>42f15e4b-c879-4da0-b600-8eec1c64e777</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="Head_CompanyToUse">
+          <DataField>Head_CompanyToUse</DataField>
+        </Field>
+        <Field Name="Head_WorkDate">
+          <DataField>Head_WorkDate</DataField>
+        </Field>
+        <Field Name="Head_PrintTime">
+          <DataField>Head_PrintTime</DataField>
+        </Field>
+        <Field Name="Head_UserID">
+          <DataField>Head_UserID</DataField>
+        </Field>
+        <Field Name="Head_CopyText">
+          <DataField>Head_CopyText</DataField>
+        </Field>
+        <Field Name="Head_BarcodeRestackNo">
+          <DataField>Head_BarcodeRestackNo</DataField>
+        </Field>
+        <Field Name="Head_DocumentNo">
+          <DataField>Head_DocumentNo</DataField>
+        </Field>
+        <Field Name="Head_CopyNo">
+          <DataField>Head_CopyNo</DataField>
+        </Field>
+        <Field Name="Head_FromLocationCode">
+          <DataField>Head_FromLocationCode</DataField>
+        </Field>
+        <Field Name="Head_ToLocationCode">
+          <DataField>Head_ToLocationCode</DataField>
+        </Field>
+        <Field Name="Head_FromLocationName">
+          <DataField>Head_FromLocationName</DataField>
+        </Field>
+        <Field Name="Head_ToLocationName">
+          <DataField>Head_ToLocationName</DataField>
+        </Field>
+        <Field Name="Head_DocDescription">
+          <DataField>Head_DocDescription</DataField>
+        </Field>
+        <Field Name="Head_SKUCalcAtDate">
+          <DataField>Head_SKUCalcAtDate</DataField>
+        </Field>
+        <Field Name="Head_SubDocumentNo">
+          <DataField>Head_SubDocumentNo</DataField>
+        </Field>
+        <Field Name="Head_PrintQty">
+          <DataField>Head_PrintQty</DataField>
+        </Field>
+        <Field Name="Report_Caption">
+          <DataField>Report_Caption</DataField>
+        </Field>
+        <Field Name="ItemCat_Caption">
+          <DataField>ItemCat_Caption</DataField>
+        </Field>
+        <Field Name="ItemNo_Caption">
+          <DataField>ItemNo_Caption</DataField>
+        </Field>
+        <Field Name="Colour_Caption">
+          <DataField>Colour_Caption</DataField>
+        </Field>
+        <Field Name="Descr_Caption">
+          <DataField>Descr_Caption</DataField>
+        </Field>
+        <Field Name="CalcQty_Caption">
+          <DataField>CalcQty_Caption</DataField>
+        </Field>
+        <Field Name="Comment_Caption">
+          <DataField>Comment_Caption</DataField>
+        </Field>
+        <Field Name="FinishedBy_Caption">
+          <DataField>FinishedBy_Caption</DataField>
+        </Field>
+        <Field Name="FinishedDate_Caption">
+          <DataField>FinishedDate_Caption</DataField>
+        </Field>
+        <Field Name="FinishedTime_Caption">
+          <DataField>FinishedTime_Caption</DataField>
+        </Field>
+        <Field Name="DocNo_Caption">
+          <DataField>DocNo_Caption</DataField>
+        </Field>
+        <Field Name="StartDate_Caption">
+          <DataField>StartDate_Caption</DataField>
+        </Field>
+        <Field Name="EndDate_Caption">
+          <DataField>EndDate_Caption</DataField>
+        </Field>
+        <Field Name="FromLoc_Caption">
+          <DataField>FromLoc_Caption</DataField>
+        </Field>
+        <Field Name="ToLoc_Caption">
+          <DataField>ToLoc_Caption</DataField>
+        </Field>
+        <Field Name="Company_Caption">
+          <DataField>Company_Caption</DataField>
+        </Field>
+        <Field Name="PrintDate_Caption">
+          <DataField>PrintDate_Caption</DataField>
+        </Field>
+        <Field Name="PrintTime_Caption">
+          <DataField>PrintTime_Caption</DataField>
+        </Field>
+        <Field Name="PrintUser_Caption">
+          <DataField>PrintUser_Caption</DataField>
+        </Field>
+        <Field Name="SizeRun_Caption">
+          <DataField>SizeRun_Caption</DataField>
+        </Field>
+        <Field Name="Size_Caption">
+          <DataField>Size_Caption</DataField>
+        </Field>
+        <Field Name="Page_Caption">
+          <DataField>Page_Caption</DataField>
+        </Field>
+        <Field Name="TotalQty_Caption">
+          <DataField>TotalQty_Caption</DataField>
+        </Field>
+        <Field Name="Of_Caption">
+          <DataField>Of_Caption</DataField>
+        </Field>
+        <Field Name="BarcodeBlob">
+          <DataField>BarcodeBlob</DataField>
+        </Field>
+        <Field Name="Com_IsComment">
+          <DataField>Com_IsComment</DataField>
+        </Field>
+        <Field Name="Com_Comment">
+          <DataField>Com_Comment</DataField>
+        </Field>
+        <Field Name="Line_IsLine">
+          <DataField>Line_IsLine</DataField>
+        </Field>
+        <Field Name="Line_ItemCatCode">
+          <DataField>Line_ItemCatCode</DataField>
+        </Field>
+        <Field Name="Line_ItemNo2">
+          <DataField>Line_ItemNo2</DataField>
+        </Field>
+        <Field Name="Line_Colour">
+          <DataField>Line_Colour</DataField>
+        </Field>
+        <Field Name="Line_ColourText">
+          <DataField>Line_ColourText</DataField>
+        </Field>
+        <Field Name="Line_SizeRun">
+          <DataField>Line_SizeRun</DataField>
+        </Field>
+        <Field Name="Line_Size">
+          <DataField>Line_Size</DataField>
+        </Field>
+        <Field Name="Line_Description">
+          <DataField>Line_Description</DataField>
+        </Field>
+        <Field Name="Line_Quantity">
+          <DataField>Line_Quantity</DataField>
+        </Field>
+        <Field Name="Line_QuantityFormat">
+          <DataField>Line_QuantityFormat</DataField>
+        </Field>
+        <Field Name="Line_PrintQuantity">
+          <DataField>Line_PrintQuantity</DataField>
+        </Field>
+        <Field Name="Line_SplitQtyforNoOfLocation">
+          <DataField>Line_SplitQtyforNoOfLocation</DataField>
+        </Field>
+        <Field Name="Line_Comment">
+          <DataField>Line_Comment</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -67,6 +258,7 @@
                                           <Rectangle Name="Rectangle1">
                                             <ReportItems>
                                               <Textbox Name="Head_CompanyToUse">
+                                                <rd:DefaultName>Head_CompanyToUse</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -80,7 +272,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_CompanyToUse</rd:DefaultName>
                                                 <Top>0.26312cm</Top>
                                                 <Left>3.72377cm</Left>
                                                 <Height>0.6cm</Height>
@@ -96,6 +287,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Company_Caption">
+                                                <rd:DefaultName>Company_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -109,7 +301,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Company_Caption</rd:DefaultName>
                                                 <Top>0.26312cm</Top>
                                                 <Height>0.6cm</Height>
                                                 <Width>3.61793cm</Width>
@@ -125,6 +316,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="PrintDate_Caption">
+                                                <rd:DefaultName>PrintDate_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -138,7 +330,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>PrintDate_Caption</rd:DefaultName>
                                                 <Top>0.26312cm</Top>
                                                 <Left>10.47184cm</Left>
                                                 <Height>0.6cm</Height>
@@ -155,6 +346,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Head_WorkDate">
+                                                <rd:DefaultName>Head_WorkDate</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -170,7 +362,6 @@
                                                     </Style>
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_WorkDate</rd:DefaultName>
                                                 <Top>0.26312cm</Top>
                                                 <Left>14.49012cm</Left>
                                                 <Height>0.6cm</Height>
@@ -187,6 +378,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="PrintTime_Caption">
+                                                <rd:DefaultName>PrintTime_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -200,7 +392,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>PrintTime_Caption</rd:DefaultName>
                                                 <Top>0.86312cm</Top>
                                                 <Left>10.4665cm</Left>
                                                 <Height>0.6cm</Height>
@@ -217,6 +408,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Head_PrintTime">
+                                                <rd:DefaultName>Head_PrintTime</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -232,7 +424,6 @@
                                                     </Style>
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_PrintTime</rd:DefaultName>
                                                 <Top>0.86312cm</Top>
                                                 <Left>14.49013cm</Left>
                                                 <Height>0.6cm</Height>
@@ -249,6 +440,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="PrintUser_Caption">
+                                                <rd:DefaultName>PrintUser_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -262,7 +454,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>PrintUser_Caption</rd:DefaultName>
                                                 <Top>1.46313cm</Top>
                                                 <Left>10.47184cm</Left>
                                                 <Height>0.6cm</Height>
@@ -279,6 +470,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Head_UserID">
+                                                <rd:DefaultName>Head_UserID</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -292,7 +484,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_UserID</rd:DefaultName>
                                                 <Top>1.46312cm</Top>
                                                 <Left>14.49013cm</Left>
                                                 <Height>0.6cm</Height>
@@ -309,6 +500,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="FromLoc_Caption">
+                                                <rd:DefaultName>FromLoc_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -322,7 +514,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>FromLoc_Caption</rd:DefaultName>
                                                 <Top>0.86312cm</Top>
                                                 <Height>0.6cm</Height>
                                                 <Width>3.61793cm</Width>
@@ -338,6 +529,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Head_FromLocationCode">
+                                                <rd:DefaultName>Head_FromLocationCode</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -351,7 +543,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_FromLocationCode</rd:DefaultName>
                                                 <Top>0.86312cm</Top>
                                                 <Left>3.72376cm</Left>
                                                 <Height>0.6cm</Height>
@@ -368,6 +559,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="ToLoc_Caption">
+                                                <rd:DefaultName>ToLoc_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -381,7 +573,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>ToLoc_Caption</rd:DefaultName>
                                                 <Top>1.46312cm</Top>
                                                 <Height>0.6cm</Height>
                                                 <Width>3.61793cm</Width>
@@ -397,6 +588,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Head_ToLocationCode">
+                                                <rd:DefaultName>Head_ToLocationCode</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -412,7 +604,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_ToLocationCode</rd:DefaultName>
                                                 <Top>1.46312cm</Top>
                                                 <Left>3.72377cm</Left>
                                                 <Height>0.6cm</Height>
@@ -429,6 +620,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Descr_Caption">
+                                                <rd:DefaultName>Descr_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -442,7 +634,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Descr_Caption</rd:DefaultName>
                                                 <Top>2.06312cm</Top>
                                                 <Height>0.56472cm</Height>
                                                 <Width>3.61793cm</Width>
@@ -458,6 +649,7 @@
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="Head_DocDescription">
+                                                <rd:DefaultName>Head_DocDescription</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -471,7 +663,6 @@
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>Head_DocDescription</rd:DefaultName>
                                                 <Top>2.06313cm</Top>
                                                 <Left>3.72377cm</Left>
                                                 <Height>0.56472cm</Height>
@@ -569,6 +760,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                         <TablixCell>
                                                           <CellContents>
                                                             <Textbox Name="Com_Comment">
+                                                              <rd:DefaultName>Com_Comment</rd:DefaultName>
                                                               <CanGrow>true</CanGrow>
                                                               <KeepTogether>true</KeepTogether>
                                                               <Paragraphs>
@@ -582,7 +774,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                                   <Style />
                                                                 </Paragraph>
                                                               </Paragraphs>
-                                                              <rd:DefaultName>Com_Comment</rd:DefaultName>
                                                               <Style>
                                                                 <Border>
                                                                   <Color>LightGrey</Color>
@@ -657,6 +848,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="ItemNo_Caption">
+                                            <rd:DefaultName>ItemNo_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -672,7 +864,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>ItemNo_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -693,6 +884,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Descr_Caption1">
+                                            <rd:DefaultName>Descr_Caption1</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -708,7 +900,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Descr_Caption1</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -729,6 +920,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Colour_Caption">
+                                            <rd:DefaultName>Colour_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -744,7 +936,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Colour_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -765,6 +956,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="SizeRun_Caption">
+                                            <rd:DefaultName>SizeRun_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -780,7 +972,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>SizeRun_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -801,6 +992,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Size_Caption">
+                                            <rd:DefaultName>Size_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -816,7 +1008,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Size_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -837,6 +1028,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox3">
+                                            <rd:DefaultName>Textbox3</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -852,7 +1044,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox3</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -873,6 +1064,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="CalcQty_Caption">
+                                            <rd:DefaultName>CalcQty_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -890,7 +1082,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>CalcQty_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -911,6 +1102,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Comment_Caption">
+                                            <rd:DefaultName>Comment_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -926,7 +1118,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Comment_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -952,6 +1143,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_ItemNo2">
+                                            <rd:DefaultName>Line_ItemNo2</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -965,7 +1157,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_ItemNo2</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -981,6 +1172,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_Description">
+                                            <rd:DefaultName>Line_Description</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -994,7 +1186,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_Description</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1010,6 +1201,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_Colour">
+                                            <rd:DefaultName>Line_Colour</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1023,7 +1215,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_Colour</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1039,6 +1230,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_SizeRun">
+                                            <rd:DefaultName>Line_SizeRun</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1052,7 +1244,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_SizeRun</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1068,6 +1259,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_Size">
+                                            <rd:DefaultName>Line_Size</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1081,7 +1273,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_Size</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1097,6 +1288,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_SplitQtyforNoOfLocation">
+                                            <rd:DefaultName>Line_SplitQtyforNoOfLocation</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1110,7 +1302,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_SplitQtyforNoOfLocation</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1126,6 +1317,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_PrintQuantity">
+                                            <rd:DefaultName>Line_PrintQuantity</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1143,7 +1335,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_PrintQuantity</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1159,6 +1350,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Line_Comment">
+                                            <rd:DefaultName>Line_Comment</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1172,7 +1364,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Line_Comment</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1198,6 +1389,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox8">
+                                            <rd:DefaultName>Textbox8</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1211,7 +1403,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox8</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1232,6 +1423,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox9">
+                                            <rd:DefaultName>Textbox9</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1245,7 +1437,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox9</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1266,6 +1457,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="TotalQty_Caption">
+                                            <rd:DefaultName>TotalQty_Caption</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1281,7 +1473,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>TotalQty_Caption</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1302,6 +1493,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox6">
+                                            <rd:DefaultName>Textbox6</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1317,7 +1509,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox6</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1338,6 +1529,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox12">
+                                            <rd:DefaultName>Textbox12</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1353,7 +1545,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox12</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1374,6 +1565,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox5">
+                                            <rd:DefaultName>Textbox5</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1389,7 +1581,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox5</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1410,6 +1601,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox7">
+                                            <rd:DefaultName>Textbox7</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1426,7 +1618,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox7</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1447,6 +1638,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                       <TablixCell>
                                         <CellContents>
                                           <Textbox Name="Textbox17">
+                                            <rd:DefaultName>Textbox17</rd:DefaultName>
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
@@ -1460,7 +1652,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>Textbox17</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -1488,6 +1679,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                           <Rectangle Name="Rectangle3">
                                             <ReportItems>
                                               <Textbox Name="FinishedBy_Caption">
+                                                <rd:DefaultName>FinishedBy_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -1501,7 +1693,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>FinishedBy_Caption</rd:DefaultName>
                                                 <Top>0.12561in</Top>
                                                 <Left>0.00001cm</Left>
                                                 <Height>0.25in</Height>
@@ -1517,6 +1708,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="FinishedDate_Caption">
+                                                <rd:DefaultName>FinishedDate_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -1530,7 +1722,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>FinishedDate_Caption</rd:DefaultName>
                                                 <Top>0.12561in</Top>
                                                 <Left>2.57099in</Left>
                                                 <Height>0.25in</Height>
@@ -1547,6 +1738,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                 </Style>
                                               </Textbox>
                                               <Textbox Name="FinishedTime_Caption">
+                                                <rd:DefaultName>FinishedTime_Caption</rd:DefaultName>
                                                 <CanGrow>true</CanGrow>
                                                 <KeepTogether>true</KeepTogether>
                                                 <Paragraphs>
@@ -1560,7 +1752,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                                                     <Style />
                                                   </Paragraph>
                                                 </Paragraphs>
-                                                <rd:DefaultName>FinishedTime_Caption</rd:DefaultName>
                                                 <Top>0.12561in</Top>
                                                 <Left>5.07784in</Left>
                                                 <Height>0.25in</Height>
@@ -1759,6 +1950,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
             <Textbox Name="Textbox1">
+              <rd:DefaultName>Textbox1</rd:DefaultName>
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -1774,7 +1966,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>Textbox1</rd:DefaultName>
               <Left>5.89598in</Left>
               <Height>0.34834in</Height>
               <Width>1.56465in</Width>
@@ -1789,6 +1980,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
               </Style>
             </Textbox>
             <Textbox Name="Report_Caption">
+              <rd:DefaultName>Report_Caption</rd:DefaultName>
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -1806,7 +1998,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>Report_Caption</rd:DefaultName>
               <Height>0.88479cm</Height>
               <Width>14.83467cm</Width>
               <ZIndex>1</ZIndex>
@@ -1821,6 +2012,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
               </Style>
             </Textbox>
             <Textbox Name="DocNo_Caption">
+              <rd:DefaultName>DocNo_Caption</rd:DefaultName>
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -1836,7 +2028,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>DocNo_Caption</rd:DefaultName>
               <Top>0.92006cm</Top>
               <Height>0.6cm</Height>
               <Width>3.61793cm</Width>
@@ -1852,6 +2043,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
               </Style>
             </Textbox>
             <Textbox Name="Head_DocumentNo">
+              <rd:DefaultName>Head_DocumentNo</rd:DefaultName>
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -1867,7 +2059,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                   <Style />
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>Head_DocumentNo</rd:DefaultName>
               <Top>0.92006cm</Top>
               <Left>3.72377cm</Left>
               <Height>0.6cm</Height>
@@ -1884,6 +2075,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
               </Style>
             </Textbox>
             <Textbox Name="Head_CopyText">
+              <rd:DefaultName>Head_CopyText</rd:DefaultName>
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -1899,7 +2091,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>Head_CopyText</rd:DefaultName>
               <Top>0.92006cm</Top>
               <Left>14.97578cm</Left>
               <Height>0.62154cm</Height>
@@ -1916,6 +2107,7 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
               </Style>
             </Textbox>
             <Textbox Name="PrintDate_Caption2">
+              <rd:DefaultName>PrintDate_Caption</rd:DefaultName>
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
@@ -1933,7 +2125,6 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <rd:DefaultName>PrintDate_Caption</rd:DefaultName>
               <Top>2.95424cm</Top>
               <Left>0.00001cm</Left>
               <Height>0.52944cm</Height>
@@ -1949,11 +2140,11 @@ Cstr(Fields!BarcodeBlob.Value))</Hidden>
               <Source>Database</Source>
               <Value>=Code.GetData(11)</Value>
               <MIMEType>image/png</MIMEType>
-              <Sizing>Clip</Sizing>
+              <Sizing>FitProportional</Sizing>
               <Top>1.59062cm</Top>
               <Left>7.43685cm</Left>
               <Height>1.29307cm</Height>
-              <Width>6.31542cm</Width>
+              <Width>4.81542cm</Width>
               <ZIndex>6</ZIndex>
               <Style>
                 <Border>
@@ -2060,184 +2251,4 @@ Public Function ConvertImageToString(Image as Object) As String
 End Function</Code>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
-  <rd:ReportUnitType>Cm</rd:ReportUnitType>
-  <rd:ReportID>e6b44f2d-a011-47e9-a648-67829de63d2e</rd:ReportID>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="Head_CompanyToUse">
-          <DataField>Head_CompanyToUse</DataField>
-        </Field>
-        <Field Name="Head_WorkDate">
-          <DataField>Head_WorkDate</DataField>
-        </Field>
-        <Field Name="Head_PrintTime">
-          <DataField>Head_PrintTime</DataField>
-        </Field>
-        <Field Name="Head_UserID">
-          <DataField>Head_UserID</DataField>
-        </Field>
-        <Field Name="Head_CopyText">
-          <DataField>Head_CopyText</DataField>
-        </Field>
-        <Field Name="Head_BarcodeRestackNo">
-          <DataField>Head_BarcodeRestackNo</DataField>
-        </Field>
-        <Field Name="Head_DocumentNo">
-          <DataField>Head_DocumentNo</DataField>
-        </Field>
-        <Field Name="Head_CopyNo">
-          <DataField>Head_CopyNo</DataField>
-        </Field>
-        <Field Name="Head_FromLocationCode">
-          <DataField>Head_FromLocationCode</DataField>
-        </Field>
-        <Field Name="Head_ToLocationCode">
-          <DataField>Head_ToLocationCode</DataField>
-        </Field>
-        <Field Name="Head_FromLocationName">
-          <DataField>Head_FromLocationName</DataField>
-        </Field>
-        <Field Name="Head_ToLocationName">
-          <DataField>Head_ToLocationName</DataField>
-        </Field>
-        <Field Name="Head_DocDescription">
-          <DataField>Head_DocDescription</DataField>
-        </Field>
-        <Field Name="Head_SKUCalcAtDate">
-          <DataField>Head_SKUCalcAtDate</DataField>
-        </Field>
-        <Field Name="Head_SubDocumentNo">
-          <DataField>Head_SubDocumentNo</DataField>
-        </Field>
-        <Field Name="Head_PrintQty">
-          <DataField>Head_PrintQty</DataField>
-        </Field>
-        <Field Name="Report_Caption">
-          <DataField>Report_Caption</DataField>
-        </Field>
-        <Field Name="ItemCat_Caption">
-          <DataField>ItemCat_Caption</DataField>
-        </Field>
-        <Field Name="ItemNo_Caption">
-          <DataField>ItemNo_Caption</DataField>
-        </Field>
-        <Field Name="Colour_Caption">
-          <DataField>Colour_Caption</DataField>
-        </Field>
-        <Field Name="Descr_Caption">
-          <DataField>Descr_Caption</DataField>
-        </Field>
-        <Field Name="CalcQty_Caption">
-          <DataField>CalcQty_Caption</DataField>
-        </Field>
-        <Field Name="Comment_Caption">
-          <DataField>Comment_Caption</DataField>
-        </Field>
-        <Field Name="FinishedBy_Caption">
-          <DataField>FinishedBy_Caption</DataField>
-        </Field>
-        <Field Name="FinishedDate_Caption">
-          <DataField>FinishedDate_Caption</DataField>
-        </Field>
-        <Field Name="FinishedTime_Caption">
-          <DataField>FinishedTime_Caption</DataField>
-        </Field>
-        <Field Name="DocNo_Caption">
-          <DataField>DocNo_Caption</DataField>
-        </Field>
-        <Field Name="StartDate_Caption">
-          <DataField>StartDate_Caption</DataField>
-        </Field>
-        <Field Name="EndDate_Caption">
-          <DataField>EndDate_Caption</DataField>
-        </Field>
-        <Field Name="FromLoc_Caption">
-          <DataField>FromLoc_Caption</DataField>
-        </Field>
-        <Field Name="ToLoc_Caption">
-          <DataField>ToLoc_Caption</DataField>
-        </Field>
-        <Field Name="Company_Caption">
-          <DataField>Company_Caption</DataField>
-        </Field>
-        <Field Name="PrintDate_Caption">
-          <DataField>PrintDate_Caption</DataField>
-        </Field>
-        <Field Name="PrintTime_Caption">
-          <DataField>PrintTime_Caption</DataField>
-        </Field>
-        <Field Name="PrintUser_Caption">
-          <DataField>PrintUser_Caption</DataField>
-        </Field>
-        <Field Name="SizeRun_Caption">
-          <DataField>SizeRun_Caption</DataField>
-        </Field>
-        <Field Name="Size_Caption">
-          <DataField>Size_Caption</DataField>
-        </Field>
-        <Field Name="Page_Caption">
-          <DataField>Page_Caption</DataField>
-        </Field>
-        <Field Name="TotalQty_Caption">
-          <DataField>TotalQty_Caption</DataField>
-        </Field>
-        <Field Name="Of_Caption">
-          <DataField>Of_Caption</DataField>
-        </Field>
-        <Field Name="BarcodeBlob">
-          <DataField>BarcodeBlob</DataField>
-        </Field>
-        <Field Name="Com_IsComment">
-          <DataField>Com_IsComment</DataField>
-        </Field>
-        <Field Name="Com_Comment">
-          <DataField>Com_Comment</DataField>
-        </Field>
-        <Field Name="Line_IsLine">
-          <DataField>Line_IsLine</DataField>
-        </Field>
-        <Field Name="Line_ItemCatCode">
-          <DataField>Line_ItemCatCode</DataField>
-        </Field>
-        <Field Name="Line_ItemNo2">
-          <DataField>Line_ItemNo2</DataField>
-        </Field>
-        <Field Name="Line_Colour">
-          <DataField>Line_Colour</DataField>
-        </Field>
-        <Field Name="Line_ColourText">
-          <DataField>Line_ColourText</DataField>
-        </Field>
-        <Field Name="Line_SizeRun">
-          <DataField>Line_SizeRun</DataField>
-        </Field>
-        <Field Name="Line_Size">
-          <DataField>Line_Size</DataField>
-        </Field>
-        <Field Name="Line_Description">
-          <DataField>Line_Description</DataField>
-        </Field>
-        <Field Name="Line_Quantity">
-          <DataField>Line_Quantity</DataField>
-        </Field>
-        <Field Name="Line_QuantityFormat">
-          <DataField>Line_QuantityFormat</DataField>
-        </Field>
-        <Field Name="Line_PrintQuantity">
-          <DataField>Line_PrintQuantity</DataField>
-        </Field>
-        <Field Name="Line_SplitQtyforNoOfLocation">
-          <DataField>Line_SplitQtyforNoOfLocation</DataField>
-        </Field>
-        <Field Name="Line_Comment">
-          <DataField>Line_Comment</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
 </Report>
