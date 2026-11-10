@@ -191,6 +191,106 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
     end;
 
     /// <summary>
+    /// Calculates the availability for a specific item variant and date
+    /// </summary>
+    /// <param name="TempAvailabilityParameter"></param>
+    /// <param name="ItemVariant"></param>
+    /// <param name="Date"></param>
+    /// <param name="LocationCode"></param>
+    /// <returns>Calculated availability for the requested item variant.</returns>
+    internal procedure GetAvailabilityForVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary; ItemVariant: Record "Item Variant"; Date: Date; LocationCode: Code[10]): Decimal
+    var
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        Item: Record Item;
+        TempAvailabilityEntry_Date: Record "Availability Entry" temporary;
+        TempAvailabilityEntry_Variant: Record "Availability Entry" temporary;
+        TempAvailabilityEntry: Record "Availability Entry" temporary;
+        TempAvailabilityApplyEntry: Record "Availability Apply Entry" temporary;
+    begin
+        Location.Get(LocationCode);
+        Item.Get(ItemVariant."Item No.");
+
+        SalesLine.Init();
+        SalesLine."No." := ItemVariant."Item No.";
+        SalesLine."BET FN Colour" := ItemVariant."BET FN Colour";
+        SalesLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
+        SalesLine."Variant Code" := ItemVariant.Code;
+        SalesLine."Shipment Date" := Date;
+        SalesLine."Unit of Measure Code" := Item."Base Unit of Measure";
+        SalesLine."Qty. per Unit of Measure" := 1;
+        SalesLine."Location Code" := LocationCode;
+        if Format(Location."Outbound Whse. Handling Time") = '' then
+            Evaluate(SalesLine."Outbound Whse. Handling Time", '<0D>')
+        else
+            Evaluate(SalesLine."Outbound Whse. Handling Time", Format(Location."Outbound Whse. Handling Time"));
+
+        AvailabilityFacade.Calculate(
+            SalesLine,
+            TempAvailabilityParameter,
+            TempAvailabilityEntry_Date,
+            TempAvailabilityEntry_Variant,
+            TempAvailabilityEntry,
+            TempAvailabilityApplyEntry
+        );
+
+        TempAvailabilityEntry.Reset();
+        TempAvailabilityEntry.SetRange("Item No.", ItemVariant."Item No.");
+        TempAvailabilityEntry.SetRange("Variant Code", ItemVariant.Code);
+        TempAvailabilityEntry.SetRange("Start Date", 0D, Date);
+        TempAvailabilityEntry.CalcSums("Available Qty. (actual)");
+        exit(TempAvailabilityEntry."Available Qty. (actual)")
+    end;
+
+    /// <summary>
+    /// This function is used to get the colours assigned to a given item based on the availability parameter settings.
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="AvailabilityParameter"></param>
+    /// <param name="BETFNColoursAssigned"></param>
+    local procedure GetColoursAssigned(Item: Record Item; var AvailabilityParameter: Record "Availability Parameter"; var BETFNColoursAssigned: Record "BET FN Colours Assigned")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNColoursAssignedLoop: Record "BET FN Colours Assigned";
+        BETFNSeasonColour: Record "BET FN Season Colour";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNColoursAssigned.Reset();
+        if not BETFNColoursAssigned.IsEmpty() then
+            BETFNColoursAssigned.DeleteAll();
+
+        if AvailabilityParameter."Show All Colours" then begin
+            BETFNColoursAssignedLoop.Reset();
+            BETFNColoursAssignedLoop.SetRange("Item No.", Item."No.");
+            if AvailabilityParameter.GetFilter("Colour Filter") <> '' then
+                BETFNColoursAssignedLoop.SetFilter("Colour Code", AvailabilityParameter.GetFilter("Colour Filter"));
+            if BETFNColoursAssignedLoop.Find('-') then
+                repeat
+                    BETFNColoursAssigned.Init();
+                    BETFNColoursAssigned := BETFNColoursAssignedLoop;
+                    BETFNColoursAssigned.Insert();
+                until BETFNColoursAssignedLoop.Next() = 0;
+        end else begin
+            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+            if BETFNFashionSetup."Current Sales Season" = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Sales Season"));
+
+            BETFNSeasonColour.Reset();
+            BETFNSeasonColour.SetRange("Item No.", Item."No.");
+            if AvailabilityParameter.GetFilter("Colour Filter") <> '' then
+                BETFNSeasonColour.SetFilter("Colour Code", AvailabilityParameter.GetFilter("Colour Filter"));
+            BETFNSeasonColour.SetRange("Season Code", BETFNFashionSetup."Current Sales Season");
+            if BETFNSeasonColour.Find('-') then
+                repeat
+                    BETFNColoursAssigned.Init();
+                    BETFNColoursAssigned."Item No." := BETFNSeasonColour."Item No.";
+                    BETFNColoursAssigned."Colour Code" := BETFNSeasonColour."Colour Code";
+                    BETFNColoursAssigned.Insert();
+                until BETFNSeasonColour.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
     /// This function is used to write the availability tables.
     /// </summary>
     /// <param name="FromAvailabilityEntry_Date"></param>
@@ -327,106 +427,6 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
                 ToAvailabilityApplyEntry."Avail. Entry No. (Apply)" := FromAvailabilityApplyEntry."Avail. Entry No. (Apply) to";
                 ToAvailabilityApplyEntry.Insert();
             until FromAvailabilityApplyEntry.Next() = 0;
-    end;
-
-    /// <summary>
-    /// This function is used to get the colours assigned to a given item based on the availability parameter settings.
-    /// </summary>
-    /// <param name="Item"></param>
-    /// <param name="AvailabilityParameter"></param>
-    /// <param name="BETFNColoursAssigned"></param>
-    local procedure GetColoursAssigned(Item: Record Item; var AvailabilityParameter: Record "Availability Parameter"; var BETFNColoursAssigned: Record "BET FN Colours Assigned")
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNColoursAssignedLoop: Record "BET FN Colours Assigned";
-        BETFNSeasonColour: Record "BET FN Season Colour";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-    begin
-        BETFNColoursAssigned.Reset();
-        if not BETFNColoursAssigned.IsEmpty() then
-            BETFNColoursAssigned.DeleteAll();
-
-        if AvailabilityParameter."Show All Colours" then begin
-            BETFNColoursAssignedLoop.Reset();
-            BETFNColoursAssignedLoop.SetRange("Item No.", Item."No.");
-            if AvailabilityParameter.GetFilter("Colour Filter") <> '' then
-                BETFNColoursAssignedLoop.SetFilter("Colour Code", AvailabilityParameter.GetFilter("Colour Filter"));
-            if BETFNColoursAssignedLoop.Find('-') then
-                repeat
-                    BETFNColoursAssigned.Init();
-                    BETFNColoursAssigned := BETFNColoursAssignedLoop;
-                    BETFNColoursAssigned.Insert();
-                until BETFNColoursAssignedLoop.Next() = 0;
-        end else begin
-            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-            if BETFNFashionSetup."Current Sales Season" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Sales Season"));
-
-            BETFNSeasonColour.Reset();
-            BETFNSeasonColour.SetRange("Item No.", Item."No.");
-            if AvailabilityParameter.GetFilter("Colour Filter") <> '' then
-                BETFNSeasonColour.SetFilter("Colour Code", AvailabilityParameter.GetFilter("Colour Filter"));
-            BETFNSeasonColour.SetRange("Season Code", BETFNFashionSetup."Current Sales Season");
-            if BETFNSeasonColour.Find('-') then
-                repeat
-                    BETFNColoursAssigned.Init();
-                    BETFNColoursAssigned."Item No." := BETFNSeasonColour."Item No.";
-                    BETFNColoursAssigned."Colour Code" := BETFNSeasonColour."Colour Code";
-                    BETFNColoursAssigned.Insert();
-                until BETFNSeasonColour.Next() = 0;
-        end;
-    end;
-
-    /// <summary>
-    /// Calculates the availability for a specific item variant and date
-    /// </summary>
-    /// <param name="TempAvailabilityParameter"></param>
-    /// <param name="ItemVariant"></param>
-    /// <param name="Date"></param>
-    /// <param name="LocationCode"></param>
-    /// <returns>Calculated availability for the requested item variant.</returns>
-    internal procedure GetAvailabilityForVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary; ItemVariant: Record "Item Variant"; Date: Date; LocationCode: Code[10]): Decimal
-    var
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        Item: Record Item;
-        TempAvailabilityEntry_Date: Record "Availability Entry" temporary;
-        TempAvailabilityEntry_Variant: Record "Availability Entry" temporary;
-        TempAvailabilityEntry: Record "Availability Entry" temporary;
-        TempAvailabilityApplyEntry: Record "Availability Apply Entry" temporary;
-    begin
-        Location.Get(LocationCode);
-        Item.Get(ItemVariant."Item No.");
-
-        SalesLine.Init();
-        SalesLine."No." := ItemVariant."Item No.";
-        SalesLine."BET FN Colour" := ItemVariant."BET FN Colour";
-        SalesLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
-        SalesLine."Variant Code" := ItemVariant.Code;
-        SalesLine."Shipment Date" := Date;
-        SalesLine."Unit of Measure Code" := Item."Base Unit of Measure";
-        SalesLine."Qty. per Unit of Measure" := 1;
-        SalesLine."Location Code" := LocationCode;
-        if Format(Location."Outbound Whse. Handling Time") = '' then
-            Evaluate(SalesLine."Outbound Whse. Handling Time", '<0D>')
-        else
-            Evaluate(SalesLine."Outbound Whse. Handling Time", Format(Location."Outbound Whse. Handling Time"));
-
-        AvailabilityFacade.Calculate(
-            SalesLine,
-            TempAvailabilityParameter,
-            TempAvailabilityEntry_Date,
-            TempAvailabilityEntry_Variant,
-            TempAvailabilityEntry,
-            TempAvailabilityApplyEntry
-        );
-
-        TempAvailabilityEntry.Reset();
-        TempAvailabilityEntry.SetRange("Item No.", ItemVariant."Item No.");
-        TempAvailabilityEntry.SetRange("Variant Code", ItemVariant.Code);
-        TempAvailabilityEntry.SetRange("Start Date", 0D, Date);
-        TempAvailabilityEntry.CalcSums("Available Qty. (actual)");
-        exit(TempAvailabilityEntry."Available Qty. (actual)")
     end;
 
     [IntegrationEvent(false, false)]

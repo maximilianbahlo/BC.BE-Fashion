@@ -267,19 +267,19 @@ page 5407744 "Item Avail Matrix"
     /// </summary>
     local procedure CallCalculation()
     var
-        TempAvailability_Matrix: Record "Availability Entry" temporary;
-        TempAvailabilityEntry: Record "Availability Entry" temporary;
         TempAvailabilityApplyEntry: Record "Availability Apply Entry" temporary;
         TempAvailability_Items: Record "Availability Entry" temporary;
+        TempAvailability_Matrix: Record "Availability Entry" temporary;
+        TempAvailabilityEntry: Record "Availability Entry" temporary;
         TempItemVariant: Record "Item Variant" temporary;
-        AvailCalculationMatrixMgt: Codeunit "Avail Calculation Matrix Mgt";
     begin
-        AvailCalculationMatrixMgt.GetAvailabilityForItems(TempAvailabilityParameter,
-                                                          TempAvailability_Matrix,
-                                                          TempAvailabilityEntry,
-                                                          TempAvailabilityApplyEntry,
-                                                          TempAvailability_Items,
-                                                          TempItemVariant);
+
+        AvailabilityFacade.GetAvailabilityForItems(TempAvailabilityParameter,
+                                                   TempAvailability_Matrix,
+                                                   TempAvailabilityEntry,
+                                                   TempAvailabilityApplyEntry,
+                                                   TempAvailability_Items,
+                                                   TempItemVariant);
 
         CurrPage.ItemAvailMatrixSub.Page.SetParameters(TempAvailability_Matrix,
                                                        TempAvailabilityParameter,
