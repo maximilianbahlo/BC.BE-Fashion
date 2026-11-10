@@ -66,13 +66,17 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     /// <param name="WarehouseReceiptHeader">Warehouse receipt header to validate before posting.</param>
     local procedure FashionChecks(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         CannotBeErr: Label 'cannot be %1', Comment = '%1';
     begin
         // [quality-check] [advice]
         CheckQty2Quality(WarehouseReceiptHeader);
 
-        if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.SetRange("Source Type", Database::"Purchase Line");
+        if not WarehouseReceiptLine.IsEmpty() then begin
             WarehouseReceiptHeader.TestField("Vendor Shipment No.");
 
             if CreateInvoice then
