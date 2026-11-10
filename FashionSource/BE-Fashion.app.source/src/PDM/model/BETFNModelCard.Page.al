@@ -2006,6 +2006,11 @@ page 5138671 "BET FN Model Card"
     end;
 
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage."Quality Checks".Page.SetItemNo(Rec."No.");
+    end;
+
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
         Rec."BET FN Ingredient" := false;
@@ -2298,4 +2303,3 @@ page 5138671 "BET FN Model Card"
 
 
 }
-

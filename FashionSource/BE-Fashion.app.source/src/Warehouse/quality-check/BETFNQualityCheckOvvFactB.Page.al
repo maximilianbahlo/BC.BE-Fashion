@@ -50,10 +50,10 @@ page 5232678 "BET FN Quality Check Ovv FactB"
                     QualityCheckPage: Page "BET FN Quality Check";
                     ItemContextRequiredErr: Label 'Item No. context is required to create a new Quality Check.', Comment = 'Shown when the factbox action is used without an item context.';
                 begin
-                    if Rec."Item No." = '' then
+                    if CurrentItemNo = '' then
                         Error(ItemContextRequiredErr);
 
-                    QualityCheckPage.InitializeNew(Rec."Item No.");
+                    QualityCheckPage.InitializeNew(CurrentItemNo);
                     QualityCheckPage.RunModal();
                 end;
             }
@@ -68,5 +68,11 @@ page 5232678 "BET FN Quality Check Ovv FactB"
         }
     }
 
-}
+    var
+        CurrentItemNo: Code[20];
 
+    procedure SetItemNo(ItemNo: Code[20])
+    begin
+        CurrentItemNo := ItemNo;
+    end;
+}

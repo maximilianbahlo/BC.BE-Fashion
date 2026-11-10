@@ -1324,6 +1324,11 @@ page 5138689 "BET FN Model List"
         SetActionsVisible(Rec);
     end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage."Quality Checks".Page.SetItemNo(Rec."No.");
+    end;
+
     protected var
         // [OBSOLETE] Season-based planning is obsolete. Use Product Delivery Planning instead. (27.6)
 #pragma warning disable AL0432
@@ -1558,4 +1563,3 @@ page 5138689 "BET FN Model List"
         MainWaregroupVisible: Boolean;
         ItemCategoryCodeVisible: Boolean;
 }
-

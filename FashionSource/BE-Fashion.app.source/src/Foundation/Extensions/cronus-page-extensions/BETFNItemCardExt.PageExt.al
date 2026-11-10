@@ -1142,6 +1142,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         BETFNShowAndEditableDim();
     end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage."BET FN Quality Checks".Page.SetItemNo(Rec."No.");
+    end;
+
     var
         DivisionVisible: Boolean;
         FDim1Visible: Boolean;
@@ -1203,5 +1208,4 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
 
 }
-
 
