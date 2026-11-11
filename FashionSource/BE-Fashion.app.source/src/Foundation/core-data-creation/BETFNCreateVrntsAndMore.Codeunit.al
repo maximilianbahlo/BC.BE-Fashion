@@ -67,9 +67,17 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         OneOrMoreFieldsAreEmptyErr: Label 'Item No., Colour, Size Run and Size has to be filled in.';
     begin
         IsHandled_L := false;
+#pragma warning disable AL0432
         OnBeforeCreateNewVariant(ItemNo, ColourCode, SizeRunCode, SizeCode, FashNewVariant, IsHandled_L);
+#pragma warning restore AL0432
         if IsHandled_L then
             exit;
+
+        IsHandled_L := false;
+        OnBeforeCreateNewItemVariant(ItemNo, ColourCode, SizeRunCode, SizeCode, FashNewVariant, IsHandled_L);
+
+        if IsHandled_L then
+            exit(FashNewVariant);
 
         if (ItemNo = '') or (ColourCode = '') or (SizeRunCode = '') or (SizeCode = '') then
             Error(OneOrMoreFieldsAreEmptyErr);
@@ -565,8 +573,14 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     end;
 
 
+    [Obsolete('#50784. Pending Removal - FashNewVariant changed to var; Use OnBeforeCreateNewItemVariant instead (will be removed in [31.0])', '29.0')]
     [IntegrationEvent(true, false)]
     local procedure OnBeforeCreateNewVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; FashNewVariant: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCreateNewItemVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; var FashNewVariant: Code[10]; var IsHandled: Boolean)
     begin
     end;
 
@@ -646,4 +660,3 @@ codeunit 5079305 "BET FN Create Vrnts And More"
             until CreateVariants.Next() = 0;
     end;
 }
-
