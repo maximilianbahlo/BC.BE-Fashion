@@ -153,8 +153,8 @@
 			{
 				"type": "al",
 				"request": "launch",
-				"name": "Cronus29-0",
-				"server": "https://Cronus29-0",
+				"name": "Cronus29-1",
+				"server": "https://Cronus29-1",
 				"port": 7049,
 				"serverInstance": "BC",
 				"authentication": "Windows",

@@ -2,7 +2,7 @@
   "id": "74a6d9ad-4170-42b0-830a-98c1e60b8e3b",
   "name": "BE-terna Fashion Purchase Matrix Test",
   "publisher": "BE-terna",
-  "version": "29.0.0.0",
+  "version": "29.1.0.0",
   "brief": "BE-terna Fashion Purchase Matrix",
   "description": "This extension provides Purchase Matrix functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
   "privacyStatement": "https://www.be-terna.com/legal",

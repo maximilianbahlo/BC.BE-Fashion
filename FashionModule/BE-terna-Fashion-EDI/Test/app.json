@@ -2,7 +2,7 @@
   "id": "ee21a50f-4791-48ea-9463-9178069e5de6",
   "name": "BE-terna Fashion EDI Test",
   "publisher": "Be-terna",
-  "version": "29.0.0.0",
+  "version": "29.1.0.0",
   "brief": "BE-terna Fashion EDI",
   "description": "This extension provides EDI (Electronic Data Interchange) functionality for the BE-terna Fashion solution, enabling seamless integration and automated data exchange with business partners.",
   "privacyStatement": "https://www.be-terna.com/legal",

@@ -2,7 +2,7 @@
   "id": "872aa5f5-1ca1-46f9-9e91-bc38d5b9da54",
   "name": "BE-terna Fashion WAIRConnector Test",
   "publisher": "BE-terna",
-  "version": "29.0.0.0",
+  "version": "29.1.0.0",
   "brief": "BE-terna Fashion-WAIRConnector Test",
   "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "description": "BE-terna Fashion-WAIRConnector Test",

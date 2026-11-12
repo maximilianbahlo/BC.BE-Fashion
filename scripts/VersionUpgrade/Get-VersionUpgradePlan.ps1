@@ -99,6 +99,13 @@ $internalDependencies = @(
 
 $globalSettingsPath = Join-Path $root '.github/AL-Go-Settings.json'
 $globalSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath $globalSettingsPath | ConvertFrom-Json -ErrorAction Stop
+$testCurrentSettingsPath = Join-Path $root '.github/Test Current.settings.json'
+$testCurrentSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath $testCurrentSettingsPath | ConvertFrom-Json -ErrorAction Stop
+$testCurrentArtifact = [string]$testCurrentSettings.artifact
+if ($testCurrentArtifact -notmatch '^//\d+\.\d+//') {
+    throw "Invalid artifact setting in '.github/Test Current.settings.json': '$testCurrentArtifact'."
+}
+$proposedTestCurrentArtifact = [regex]::Replace($testCurrentArtifact, '^//\d+\.\d+//', '//' + $TargetVersion + '//', 1)
 $settingsFiles = @(
     Get-Item -LiteralPath $globalSettingsPath
     Get-ChildItem -LiteralPath $root -Recurse -Force -File -Filter settings.json |
@@ -136,5 +143,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Unable to read the Git status.' }
     Manifests = @($manifests)
     InternalDependencies = $internalDependencies
     FashionModuleDependenciesRequiringApproval = @($internalDependencies | Where-Object IsFashionModuleDependency)
+    TestCurrentSettings = [pscustomobject]@{
+        Path = '.github/Test Current.settings.json'
+        Artifact = $testCurrentArtifact
+        ProposedArtifact = $proposedTestCurrentArtifact
+    }
     ALGoSettings = $settings
 } | ConvertTo-Json -Depth 8

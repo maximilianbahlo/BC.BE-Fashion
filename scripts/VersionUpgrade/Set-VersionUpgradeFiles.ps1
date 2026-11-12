@@ -34,10 +34,16 @@ param(
     [switch]$IncludeFashionDependencies,
 
     [Parameter()]
+    [switch]$KeepInternalDependencies,
+
+    [Parameter()]
     [switch]$UpdateLocalEnvironment
 )
 
 $ErrorActionPreference = 'Stop'
+if ($KeepInternalDependencies -and $IncludeFashionDependencies) {
+    throw 'KeepInternalDependencies cannot be combined with IncludeFashionDependencies.'
+}
 $root = (Resolve-Path -LiteralPath $RootPath).Path
 $target = [version]$TargetVersion
 $utf8WithoutBom = New-Object System.Text.UTF8Encoding($false)
@@ -100,7 +106,7 @@ foreach ($entry in $manifests.Values) {
 
     foreach ($dependency in @($manifest.dependencies)) {
         $dependencyId = [string]$dependency.id.ToLowerInvariant()
-        if (-not $manifests.ContainsKey($dependencyId)) { continue }
+        if ($KeepInternalDependencies -or -not $manifests.ContainsKey($dependencyId)) { continue }
         $relativePath = [IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')
         $isProtectedFashionDependency = $relativePath.StartsWith('FashionModule/', [StringComparison]::OrdinalIgnoreCase) -and
             $dependencyId -eq $mainAppId
@@ -133,6 +139,15 @@ foreach ($file in $settingsFiles) {
     $newText = Set-JsonStringProperty -Text $oldText -Name 'repoVersion' -Value $TargetVersion
     Set-FileText -Path $file.FullName -OldText $oldText -NewText $newText
 }
+
+$testCurrentSettingsPath = Join-Path $root '.github/Test Current.settings.json'
+$oldText = Get-Content -Raw -Encoding UTF8 -LiteralPath $testCurrentSettingsPath
+$testArtifactPattern = [regex]'("artifact"\s*:\s*")//\d+\.\d+(//[^"]*")'
+if ($testArtifactPattern.Matches($oldText).Count -ne 1) {
+    throw 'Expected one //Major.Minor// artifact in .github/Test Current.settings.json.'
+}
+$newText = $testArtifactPattern.Replace($oldText, '${1}//' + $TargetVersion + '${2}', 1)
+Set-FileText -Path $testCurrentSettingsPath -OldText $oldText -NewText $newText
 
 $nugetPath = Join-Path $root '.nuget/nugetSpec.src.nuspec'
 if (Test-Path -LiteralPath $nugetPath) {

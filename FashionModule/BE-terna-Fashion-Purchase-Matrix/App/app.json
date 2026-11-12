@@ -2,7 +2,7 @@
   "id": "fa1f460a-452f-4338-a340-a229f90c2a19",
   "name": "BE-terna Fashion Purchase Matrix",
   "publisher": "BE-terna",
-  "version": "29.0.0.0",
+  "version": "29.1.0.0",
   "brief": "BE-terna Fashion Purchase Matrix",
   "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
   "description": "This extension provides purchase matrix functionality for the BE-terna Fashion solution",

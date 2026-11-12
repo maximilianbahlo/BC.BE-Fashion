@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
-  "artifact": "//29.0//latest",
+  "artifact": "//29.1//latest",
   "cacheImageName": "",
   "versioningStrategy": 15,
   "workflowSchedule": {

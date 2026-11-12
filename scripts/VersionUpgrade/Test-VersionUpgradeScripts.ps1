@@ -5,6 +5,7 @@
     Captures protected dependency versions before editing and verifies that they
     remain unchanged without approval, regardless of the repository release.
     Tests repository repoVersion updates, project overrides, and inheritance.
+    Verifies that KeepInternalDependencies leaves internal dependencies unchanged.
     Verifies that WhatIf leaves the temporary repository unchanged.
 #>
 [CmdletBinding()]
@@ -31,6 +32,9 @@ try {
     $globalSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $globalSettingsPath
     $globalSettingsText = [regex]::Replace($globalSettingsText, '("repoVersion"\s*:\s*")[^"]*(")', '${1}0.0${2}')
     [IO.File]::WriteAllText($globalSettingsPath, $globalSettingsText, $utf8WithoutBom)
+    $testCurrentSettingsPath = Join-Path $temporaryRoot '.github/Test Current.settings.json'
+    $testCurrentSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath $testCurrentSettingsPath | ConvertFrom-Json
+    $originalTestCurrentArtifact = [string]$testCurrentSettings.artifact
     $projectSettingsPath = Join-Path $temporaryRoot 'build/projects/FashionModule-ItemCorrection/.AL-Go/settings.json'
     $projectSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $projectSettingsPath
     $projectSettings = $projectSettingsText | ConvertFrom-Json
@@ -63,6 +67,11 @@ try {
     }
 
     $initialPlan = & $plannerPath -RootPath $temporaryRoot -TargetVersion '29.0' | ConvertFrom-Json
+    if ($initialPlan.TestCurrentSettings.Artifact -ne $originalTestCurrentArtifact -or
+        $initialPlan.TestCurrentSettings.ProposedArtifact -ne '//29.0//latest') {
+        throw 'The planner did not report the current and proposed Test Current artifact settings.'
+    }
+
     $protectedDependencies = @($initialPlan.FashionModuleDependenciesRequiringApproval)
     if ($protectedDependencies.Count -eq 0) {
         throw 'No protected Fashion module dependencies found to test.'
@@ -79,6 +88,11 @@ try {
     }
 
     $firstRun = & $editorPath @editorParameters | ConvertFrom-Json
+    $testCurrentSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath $testCurrentSettingsPath | ConvertFrom-Json
+    if ($testCurrentSettings.artifact -notmatch '^//29\.0//') {
+        throw ".github/Test Current.settings.json: artifact is $($testCurrentSettings.artifact)"
+    }
+
     $plan = & $plannerPath -RootPath $temporaryRoot -TargetVersion '29.0' | ConvertFrom-Json
     $changedProtectedDependencies = @(Compare-Object -ReferenceObject $protectedDependencies `
         -DifferenceObject @($plan.FashionModuleDependenciesRequiringApproval) `
@@ -120,6 +134,39 @@ try {
         if (-not $rejected) { throw "The validator accepted an incorrect repoVersion in '$relativePath'." }
         [IO.File]::WriteAllText($settingsPath, $settingsText, $utf8WithoutBom)
     }
+
+    $testCurrentSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $testCurrentSettingsPath
+    $invalidTestCurrentSettingsText = [regex]::Replace($testCurrentSettingsText, '("artifact"\s*:\s*")//29\.0//', '${1}//0.0//')
+    [IO.File]::WriteAllText($testCurrentSettingsPath, $invalidTestCurrentSettingsText, $utf8WithoutBom)
+    $rejectedTestCurrentArtifact = $false
+    try {
+        & $validatorPath @validatorParameters | Out-Null
+    } catch {
+        if ($_.Exception.Message -notlike '*.github/Test Current.settings.json: artifact is*') { throw }
+        $rejectedTestCurrentArtifact = $true
+    }
+    if (-not $rejectedTestCurrentArtifact) {
+        throw 'The validator accepted an incorrect artifact in .github/Test Current.settings.json.'
+    }
+    [IO.File]::WriteAllText($testCurrentSettingsPath, $testCurrentSettingsText, $utf8WithoutBom)
+
+    $keepTarget = '99.1'
+    $keepArtifactVersion = '99.1.12345.67890'
+    $planBeforeKeep = & $plannerPath -RootPath $temporaryRoot -TargetVersion $keepTarget | ConvertFrom-Json
+    if (@($planBeforeKeep.InternalDependencies | Where-Object { $_.Version -ne $_.ProposedVersion }).Count -eq 0) {
+        throw 'No internal dependencies differ from the KeepInternalDependencies target.'
+    }
+    & $editorPath -RootPath $temporaryRoot -TargetVersion $keepTarget -ArtifactVersion $keepArtifactVersion `
+        -UpdateLocalEnvironment -KeepInternalDependencies | Out-Null
+    $planAfterKeep = & $plannerPath -RootPath $temporaryRoot -TargetVersion $keepTarget | ConvertFrom-Json
+    $changedInternalDependencies = @(Compare-Object -ReferenceObject @($planBeforeKeep.InternalDependencies) `
+        -DifferenceObject @($planAfterKeep.InternalDependencies) `
+        -Property ManifestPath, DependencyId, Version)
+    if ($changedInternalDependencies.Count -ne 0) {
+        throw 'Internal dependencies changed despite KeepInternalDependencies.'
+    }
+    & $validatorPath -RootPath $temporaryRoot -TargetVersion $keepTarget -ArtifactVersion $keepArtifactVersion `
+        -RequireLocalEnvironment -KeepInternalDependencies | Out-Null
 
     [pscustomobject]@{
         InitialChangedFileCount = @($firstRun.ChangedFiles).Count

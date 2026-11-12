@@ -30,10 +30,16 @@ param(
     [switch]$RequireFashionDependencies,
 
     [Parameter()]
+    [switch]$KeepInternalDependencies,
+
+    [Parameter()]
     [switch]$RequireLocalEnvironment
 )
 
 $ErrorActionPreference = 'Stop'
+if ($KeepInternalDependencies -and $RequireFashionDependencies) {
+    throw 'KeepInternalDependencies cannot be combined with RequireFashionDependencies.'
+}
 $root = (Resolve-Path -LiteralPath $RootPath).Path
 $plannerPath = Join-Path $PSScriptRoot 'Get-VersionUpgradePlan.ps1'
 $plan = & $plannerPath -RootPath $root -TargetVersion $TargetVersion | ConvertFrom-Json
@@ -55,7 +61,7 @@ foreach ($manifest in $plan.Manifests) {
 }
 
 foreach ($dependency in $plan.InternalDependencies) {
-    if ($dependency.IsFashionModuleDependency -and -not $RequireFashionDependencies) { continue }
+    if ($KeepInternalDependencies -or ($dependency.IsFashionModuleDependency -and -not $RequireFashionDependencies)) { continue }
     if ($dependency.Version -ne $dependency.ProposedVersion) {
         $errors.Add("$($dependency.ManifestPath): dependency $($dependency.DependencyName) is $($dependency.Version), expected $($dependency.ProposedVersion)")
     }
@@ -77,6 +83,11 @@ if ($ArtifactVersion) {
     if ([string]$globalSettings.artifact -notmatch ('^bcartifacts/Sandbox/' + [regex]::Escape($ArtifactVersion) + '/de(?:/|$)')) {
         $errors.Add(".github/AL-Go-Settings.json: artifact is $($globalSettings.artifact)")
     }
+}
+
+$testCurrentSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root '.github/Test Current.settings.json') | ConvertFrom-Json
+if ([string]$testCurrentSettings.artifact -notmatch ('^//' + [regex]::Escape($TargetVersion) + '//')) {
+    $errors.Add(".github/Test Current.settings.json: artifact is $($testCurrentSettings.artifact)")
 }
 
 if ($RequireLocalEnvironment) {
