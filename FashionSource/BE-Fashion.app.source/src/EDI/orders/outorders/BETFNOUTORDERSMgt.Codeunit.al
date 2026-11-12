@@ -310,12 +310,18 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        IsHandled: Boolean;
         ErrorText_L: Text;
         ConstKeyHeader_L: Text[6];
         ConstKeyInformation_L: Text[6];
         ConstKeySum_L: Text[6];
         ConstMessageName_L: Text[6];
     begin
+        IsHandled := false;
+        OnBeforeCreateORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT, PurchaseLine_PT, EDIExportHandler_PT, IsHandled);
+        if IsHandled then
+            exit;
+        
         //Neue Funktion zu Erstellung von OUT ORDERS
 
         EDISetup_LT.Get();
@@ -562,6 +568,11 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyOUTORDERSHeaderOnCreateORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateORDERSHeader(var OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseLine_PT: Record "Purchase Line"; EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
     begin
     end;
 }
