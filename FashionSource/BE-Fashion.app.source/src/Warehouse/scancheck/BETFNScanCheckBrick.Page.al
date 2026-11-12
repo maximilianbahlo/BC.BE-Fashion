@@ -68,6 +68,7 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field(AddNewLinesAllowed; ScanCheckHeader_GT."Add new Lines allowed")
                 {
+                    Caption = 'Add new Lines allowed';
                     ToolTip = 'Specifies if adding of new lines is allowed.';
                     QuickEntry = false;
                     Visible = AddNewLineVis_G;
@@ -218,6 +219,7 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Approval Reason"; ScanCheckHeader_GT."Approval Reason")
                 {
+                    Caption = 'Approval Reason';
                     Editable = false;
                     Importance = Promoted;
                 }

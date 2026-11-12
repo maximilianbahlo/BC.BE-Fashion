@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
   <file datatype="xml" source-language="en-US" target-language="de-AT" original="BE-terna Fashion">
     <body>
@@ -89339,25 +89339,25 @@
         </trans-unit>
         <trans-unit id="Table 808192657 - Method 3085068152 - NamedType 1694500194" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction %1, line %2 for item %3 requires %4. Assign the known identification number before releasing or posting.</source>
-          <target state="translated">Korrektur %1, Zeile %2 f oder Zeile %3 erfordert %4. Geben Sie die bekannte Identnummer ein, bevor Sie die Freigabe oder Buchung vornehmen.</target>
+          <target state="translated">Korrektur %1, Zeile %2 oder Zeile %3 erfordert %4. Geben Sie die bekannte Identnummer ein, bevor Sie die Freigabe oder Buchung vornehmen.</target>
           <note from="Developer" annotates="general" priority="2">%1 = document no., %2 = line no., %3 = item no., %4 = tracking field</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Method CheckItemTracking - NamedType MissingTrackingErr</note>
         </trans-unit>
         <trans-unit id="Table 808192657 - Method 3085068152 - NamedType 1824919557" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction %1, line %2 for item %3 contains incompatible tracking. Check the item, variant, serial and lot against the existing identification card.</source>
-          <target state="translated">Korrektur %1, Zeile %2 f oder Artikel %3 enthält inkonsistente Artikelverfolgungen. Vergleichen Sie den Artikel, die Variante, die Seriennummer und die Charge mit der vorhandenen Ident-Karte.</target>
+          <target state="translated">Korrektur %1, Zeile %2 oder Artikel %3 enthält inkonsistente Artikelverfolgungen. Vergleichen Sie den Artikel, die Variante, die Seriennummer und die Charge mit der vorhandenen Ident-Karte.</target>
           <note from="Developer" annotates="general" priority="2">%1 = document no., %2 = line no., %3 = item no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Method CheckItemTracking - NamedType InvalidTrackingErr</note>
         </trans-unit>
         <trans-unit id="Table 808192657 - Method 3085068152 - NamedType 2451442874" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction %1, line %2 for serial %3 must use quantity 1 in the base unit of measure.</source>
-          <target state="translated">Korrektur %1, Zeile %2 f oder Seriennummer %3 muss die Menge 1 in der Basismengeneinheit enthalten.</target>
+          <target state="translated">Korrektur %1, Zeile %2 oder Seriennummer %3 muss die Menge 1 in der Basismengeneinheit enthalten.</target>
           <note from="Developer" annotates="general" priority="2">%1 = document no., %2 = line no., %3 = serial no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Method CheckItemTracking - NamedType SerialQuantityErr</note>
         </trans-unit>
         <trans-unit id="Table 808192657 - Method 3085068152 - NamedType 3887309751" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction %1, line %2 for item %3 requires a positive quantity. Remove unused lines or correct their quantity before posting.</source>
-          <target state="translated">Korrektur %1, Zeile %2 f oder Zeile %3 erfordert eine positive Menge. Entfernen Sie nicht verwendete Zeilen oder korrigieren Sie deren Menge vor dem Buchen.</target>
+          <target state="translated">Korrektur %1, Zeile %2 oder Zeile %3 erfordert eine positive Menge. Entfernen Sie nicht verwendete Zeilen oder korrigieren Sie deren Menge vor dem Buchen.</target>
           <note from="Developer" annotates="general" priority="2">%1 = correction, %2 = line, %3 = item</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Logistic Correction Ln - Method CheckItemTracking - NamedType PositiveQuantityErr</note>
         </trans-unit>
@@ -169829,7 +169829,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2637776541 - Method 2314806423 - NamedType 4188119112" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan bin %1 before the item for picking %2.</source>
-          <target state="translated">Scan-Behälter %1 vor dem Artikel für die Kommissionierung %2.</target>
+          <target state="translated">Scannen Sie den Lagerplatz %1 vor dem Artikel für die Kommissionierung %2.</target>
           <note from="Developer" annotates="general" priority="2">%1 = expected bin, %2 = pick</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN MDE Post Documents - Method ProcessInputOneItemPicking - NamedType MissingBinErr</note>
         </trans-unit>
@@ -172337,7 +172337,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1109992503 - Method 117076734 - NamedType 3613364727" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to post the inventory correction document %1?</source>
-          <target state="translated">Wollen Sie die Lagekorrekturbeleg %1 buchen?</target>
+          <target state="translated">Wollen Sie den Lagekorrekturbeleg %1 buchen?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method ConfirmPosting - NamedType PostInventoryCorrectionDocumentQst</note>
         </trans-unit>
@@ -172379,7 +172379,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1109992503 - Method 329568701 - NamedType 1832721065" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction %1, line %2 for item %3 could not register the exact tracking source. Check the identification card and tracking quantities before retrying.</source>
-          <target state="translated">Korrektur %1, Zeile %2 f oder Zeile %3 konnte die genaue Artikelverfolgung nicht erfassen. Überprüfen Sie die Ident-Karte und die Mengenangaben, bevor Sie es erneut versuchen.</target>
+          <target state="translated">Korrektur %1, Zeile %2 oder Zeile %3 konnte die genaue Artikelverfolgung nicht erfassen. Überprüfen Sie die Ident-Karte und die Mengenangaben, bevor Sie es erneut versuchen.</target>
           <note from="Developer" annotates="general" priority="2">%1 = document no., %2 = line no., %3 = item no.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method PrepareItemTracking - NamedType TrackingSourceErr</note>
         </trans-unit>
@@ -245175,6 +245175,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control AddNewLinesAllowed - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 3645866148 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add new Lines allowed</source>
+          <target state="translated">Errichten neuer Zeilen erlaubt</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control AddNewLinesAllowed - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1673516877 - Control 2058501442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the cancel field.</source>
           <target>Gibt den Wert des Abbruchfelds an.</target>
@@ -245228,6 +245234,12 @@
           <target>Genehmigung notwendig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control Approval Needed - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 3738558069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Approval Reason</source>
+          <target state="translated">Genehmigungsgrund</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control Approval Reason - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1673516877 - Control 1085576984 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document is approved</source>
