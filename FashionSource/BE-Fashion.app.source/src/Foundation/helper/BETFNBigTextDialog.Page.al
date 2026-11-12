@@ -55,7 +55,9 @@ page 5232592 "BET FN BigText Dialog"
 
     procedure GetBigTextLines(var CommentLine_PTT: Record "Comment Line" temporary)
     var
+        TypeHelper: Codeunit "Type Helper";
         PlainText: Text;
+        CRLF: Text;
         CR: Char;
         LF: Char;
         PlainTextLength: Integer;
@@ -72,8 +74,9 @@ page 5232592 "BET FN BigText Dialog"
         CommentLine_PTT.Reset();
         CommentLine_PTT.DeleteAll();
 
-        CR := 13;
-        LF := 10;
+        CRLF := TypeHelper.CRLFSeparator();
+        CR := CRLF[1];
+        LF := CRLF[2];
         PlainText := GetPlainText();
         PlainTextLength := StrLen(PlainText);
         Index := 1;
@@ -185,8 +188,8 @@ page 5232592 "BET FN BigText Dialog"
         LastWasBlockBreak: Boolean;
     begin
         CRLF := TypeHelper.CRLFSeparator();
-        CR := 13;
-        LF := 10;
+        CR := CRLF[1];
+        LF := CRLF[2];
         HtmlLength := StrLen(HtmlText);
         Index := 1;
         while Index <= HtmlLength do
@@ -271,6 +274,7 @@ page 5232592 "BET FN BigText Dialog"
         HtmlTextBuilder: TextBuilder;
         HtmlText: Text;
         TextLine: Text;
+        CRLF: Text;
         CR: Char;
         LF: Char;
         PlainTextLength: Integer;
@@ -282,8 +286,9 @@ page 5232592 "BET FN BigText Dialog"
         if PlainText = '' then
             exit('');
 
-        CR := 13;
-        LF := 10;
+        CRLF := TypeHelper.CRLFSeparator();
+        CR := CRLF[1];
+        LF := CRLF[2];
         PlainTextLength := StrLen(PlainText);
         Index := 1;
         while Index <= PlainTextLength do begin
