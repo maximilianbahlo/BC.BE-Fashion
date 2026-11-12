@@ -341,6 +341,31 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 }
             }
         }
+        addafter(GetPrices)
+        {
+            action("BET FN Get Prices Selected Lines")
+            {
+                AccessByPermission = tabledata "Sales Price Access" = r;
+                ApplicationArea = All;
+                Caption = 'Get Prices for Selected Lines';
+                ToolTip = 'Run the price finding again for all selected lines and update the unit price and line discount with the current price information.';
+                Image = UpdateUnitCost;
+
+                trigger OnAction()
+                var
+                    SalesLine: Record "Sales Line";
+                    BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    CurrPage.SaveRecord();
+                    CurrPage.SetSelectionFilter(SalesLine);
+                    BETFNSalesPriceCalcFuncs.UpdatePricesForSelectedSalesLines(SalesLine);
+                    CurrPage.Update(false);
+                end;
+            }
+        }
         addafter(SelectItemSubstitution)
         {
             action("BET FN DocCommissionLines")

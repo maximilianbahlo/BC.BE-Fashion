@@ -463,6 +463,63 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     #endregion itemjournallineprice_eh
 
+    #region salesorderprices
+
+    /// <summary>
+    /// Runs the price finding again for every sales line in the filter and updates "Unit Price" and "Line Discount %".
+    /// Used by the action "Get Prices for Selected Lines" on the sales order subpage.
+    /// </summary>
+    /// <param name="SelectedSalesLine">Sales lines with the selection filter of the page applied.</param>
+    procedure UpdatePricesForSelectedSalesLines(var SelectedSalesLine: Record "Sales Line")
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
+        SkippedLines: Integer;
+        UpdatedLines: Integer;
+        PricesUpdatedMsg: Label 'Prices were updated for %1 line(s).\Skipped lines: %2', Comment = '%1 = number of updated lines, %2 = number of skipped lines';
+        UpdatePricesQst: Label 'Do you want to get the current prices for %1 selected line(s)?', Comment = '%1 = number of selected lines';
+    begin
+        if not SelectedSalesLine.FindSet() then
+            exit;
+
+        SalesHeader.Get(SelectedSalesLine."Document Type", SelectedSalesLine."Document No.");
+        SalesHeader.TestStatusOpen();
+
+        if GuiAllowed() then
+            if not ConfirmManagement.GetResponse(StrSubstNo(UpdatePricesQst, SelectedSalesLine.Count()), true) then
+                exit;
+
+        repeat
+            SalesLine := SelectedSalesLine;
+            if IsPriceUpdateApplicable(SalesLine) then begin
+                RefreshPriceOnSalesLine(SalesLine);
+                SalesLine.Modify(true);
+                UpdatedLines += 1;
+            end else
+                SkippedLines += 1;
+        until SelectedSalesLine.Next() = 0;
+
+        if GuiAllowed() then
+            Message(PricesUpdatedMsg, UpdatedLines, SkippedLines);
+    end;
+
+    local procedure IsPriceUpdateApplicable(SalesLine: Record "Sales Line"): Boolean
+    begin
+        if SalesLine."No." = '' then
+            exit(false);
+
+        exit(SalesLine.Type in [SalesLine.Type::Item, SalesLine.Type::Resource, SalesLine.Type::"G/L Account"]);
+    end;
+
+    local procedure RefreshPriceOnSalesLine(var SalesLine: Record "Sales Line")
+    begin
+        SalesLine.SetHideValidationDialog(true);
+        SalesLine.UpdateUnitPrice(0);
+    end;
+
+    #endregion salesorderprices
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSalesPriceV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; Season: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date; var IsHandled: Boolean)
     begin
