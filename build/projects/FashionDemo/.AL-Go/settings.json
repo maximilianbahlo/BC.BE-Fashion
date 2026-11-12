@@ -6,7 +6,7 @@
   "enableAppSourceCop": true,
   "enableUICop": true,
   "enableCodeCop": true,
-  "rulesetFile": "../../../.rulesets/FashionDemo.ruleset.json",
+  "rulesetFile": "../../../.codeAnalyse/FashionDemo.ruleset.json",
   "customCodeCops": [
     "../../../.alcops/ALCops.ApplicationCop.dll",
     "../../../.alcops/ALCops.DocumentationCop.dll",

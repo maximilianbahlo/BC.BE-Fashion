@@ -8,6 +8,7 @@ on:
       - completed
 
 permissions:
+  actions: read
   contents: read
   pull-requests: write
   issues: write
@@ -18,8 +19,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.intake.outputs.should_run }}
+    steps:
+      - name: Check intake job result
+        id: intake
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          CONCLUSION=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
+            --jq '[.jobs[] | select(.name == "intake")][0].conclusion // ""')
+          if [[ "$CONCLUSION" == "success" ]]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   review:
-    if: github.event.workflow_run.conclusion == 'success'
+    needs: gate
+    if: github.event.workflow_run.conclusion == 'success' && needs.gate.outputs.should_run == 'true'
     uses: microsoft/BC-ALAgents/.github/workflows/review.yml@dbf9e70dea9eb489e822da8cd8927e92c75d8c97
     with:
       target_repo: ${{ github.repository }}

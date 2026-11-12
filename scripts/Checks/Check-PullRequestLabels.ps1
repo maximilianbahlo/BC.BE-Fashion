@@ -5,15 +5,16 @@ function Invoke-PullRequestLabelCheck {
 	
 	.DESCRIPTION
 	According to release.yml and ConventionalCommits.yml, PRs should be labeled with:
-	fix, feature, refactor, docu, devops, test, obsolete, or release-critical.
+	fix, bug, feature, task, event, billable, refactor, docu, devops, test,
+	obsolete, internal, or release-critical.
 	This ensures PRs appear correctly in release notes.
 	#>
 	[CmdletBinding()]
 	param()
 
 	$requiredLabels = @(
-		'fix', 'feature', 'refactor', 'docu', 
-		'devops', 'test', 'obsolete', 'release-critical'
+		'fix', 'bug', 'feature', 'task', 'event', 'billable',
+		'refactor', 'docu', 'devops', 'test', 'obsolete', 'internal', 'release-critical'
 	)
 
 	# Get labels from GitHub Actions context (passed as comma-separated string)

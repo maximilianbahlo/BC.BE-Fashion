@@ -3,6 +3,11 @@
     "description": "Ruleset for PC (https://alcops.dev/docs/analyzers/platformcop/)",
     "rules": [
         {
+            "id": "PC0037",
+            "action": "Info",
+            "justification": "Review field validation recommendations without blocking module builds."
+        },
+        {
             "id": "PC0021",
             "action": "Warning",
             "justification": "[modified from Info] TransferFields name mismatch"

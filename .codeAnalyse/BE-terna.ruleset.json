@@ -1,0 +1,14 @@
+{
+  "name": "BE-terna",
+  "includedRuleSets": [
+    { "path": "./CodeCop.ruleset.json", "action": "Default" },
+    { "path": "./AppSourceCop.ruleset.json", "action": "Default" },
+    { "path": "./UICop.ruleset.json", "action": "Default" },
+    { "path": "./ApplicationCop.ruleset.json", "action": "Default" },
+    { "path": "./DocumentationCop.ruleset.json", "action": "Default" },
+    { "path": "./FormattingCop.ruleset.json", "action": "Default" },
+    { "path": "./LinterCop.ruleset.json", "action": "Default" },
+    { "path": "./PlatformCop.ruleset.json", "action": "Default" },
+    { "path": "./TestAutomationCop.ruleset.json", "action": "Default" }
+  ]
+}

@@ -1,26 +1,17 @@
-## Summary 
-<!--- Use the Github Copilot Action to generate a summary or do it manually -->
+## Summary
+<!--- Write a summary manually or generate one with GitHub Copilot in the PR description editor. -->
 
-## Checklists 
+## Checklists
 <!--- Go over all the following points, and put an `x` in all the boxes that apply. -->
 
-**Author** 
+**Author**
 - [ ] Meaningful Pull Request Title (for Release Notes)
-- [ ] Linked to DevOps Ticket
+- [ ] At least one valid label added (assigned automatically only for same-repository PRs to `main`)
 
 **Reviewer**
- - [ ] Summary exist
- - [ ] Label(s) on PR exist
- - [ ] No breaking changes
+- [ ] Summary exists
+- [ ] At least one valid label exists (`fix`, `bug`, `feature`, `task`, `event`, `billable`, `refactor`, `docu`, `devops`, `test`, `obsolete`, `internal`, or `release-critical`)
+- [ ] No breaking changes
 
-**Optional (for now)**
-- [ ] Documentation updated 
-- [ ] Tests updated
-- [ ] Demo updated
-- [ ] Translations updated
- 
 ## Additional Notes & Links
-[DevOps Board Fashion](https://dev.azure.com/BE-terna-Development/BC%20DACH/_boards/board/t/BC%20Fashion/Requirements) 
-- DevOps Ticket No.: Fixed AB#
-
-## Screenshots (optional)
+[DevOps Board](https://dev.azure.com/BE-terna-Development/BC%20DACH/)

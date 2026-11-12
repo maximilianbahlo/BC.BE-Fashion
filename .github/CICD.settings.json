@@ -1,4 +1,7 @@
 {
+    "doNotPublishApps": false,
+    "doNotBuildTests": false,
+    "doNotRunTests": false,
     "workflowConcurrency": [
         "group: ${{ github.workflow }}-${{ github.ref }}",
         "cancel-in-progress: true"

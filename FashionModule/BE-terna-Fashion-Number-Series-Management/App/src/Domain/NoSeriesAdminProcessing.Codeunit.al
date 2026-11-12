@@ -54,7 +54,7 @@ codeunit 5594897 "No Series Admin Processing"
 
         this.SetNoSeriesAdministrationProcessed(NoSeriesAdministration);
 
-        FieldRef.Value := NoSeries.Code;
+        FieldRef.Value(NoSeries.Code);
         RecordRef.Modify();
         RecordRef.Close();
     end;
@@ -119,7 +119,7 @@ codeunit 5594897 "No Series Admin Processing"
         NoSeriesLine.Reset();
         NoSeriesLine.SetRange("Series Code", NoSeriesCode);
         NoSeriesLine.SetLoadFields("Line No.");
-        NoSeriesLine.ReadIsolation := NoSeriesLine.ReadIsolation::UpdLock;
+        NoSeriesLine.ReadIsolation(IsolationLevel::UpdLock);
         if NoSeriesLine.FindLast() then
             exit(NoSeriesLine."Line No." + 10000);
 

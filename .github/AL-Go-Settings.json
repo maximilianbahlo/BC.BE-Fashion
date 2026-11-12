@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
   "type": "AppSource App",
-  "templateSha": "2fe76ea957d364d5d7a7892fc4081404fa3a69b7",
-  "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
+  "templateSha": "97e8050800359ca8b59d19caeabc040990a31811",
+  "templateUrl": "https://github.com/BE-terna-OneBC/BE-terna-AL-Go-Template@main",
   "artifact": "bcartifacts/Sandbox/29.1.57326.58076/de/latest",
   "repoVersion": "29.1",
   "versioningStrategy": 16,
@@ -10,9 +10,15 @@
   "installOnlyReferencedApps": true,
   "generateDependencyArtifact": true,
   "useProjectDependencies": true,
+  "useCompilerFolder": false,
+  "workspaceCompilation": {
+    "enabled": false
+  },
   "fullBuildPatterns": [
     ".github/*",
-    "build/scripts/*"
+    "build/scripts/*",
+    ".codeAnalyse/*",
+    "Fashion*/.codeAnalyse/*"
   ],
   "incrementalBuilds": {
     "onPush": true,

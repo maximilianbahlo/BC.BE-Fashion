@@ -74,7 +74,7 @@ codeunit 5594301 "Item Correction Mgt"
     begin
         if FieldToChange(CorrectionEntryItem, '', ItemFieldNo) then
             if RecordRefTarget.Field(TargetFieldNo).Value() <> RecordRefItem.Field(ItemFieldNo).Value() then begin
-                RecordRefTarget.Field(TargetFieldNo).Value := RecordRefItem.Field(ItemFieldNo).Value();
+                RecordRefTarget.Field(TargetFieldNo).Value(RecordRefItem.Field(ItemFieldNo).Value());
                 Changed := true;
             end;
     end;

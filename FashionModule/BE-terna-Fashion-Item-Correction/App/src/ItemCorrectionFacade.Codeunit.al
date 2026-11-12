@@ -152,8 +152,8 @@ codeunit 5594300 "Item Correction Facade"
             exit(true);
 
         if ThrowError then begin
-            ErrorInfo.Title := ItemCorrectionInactiveLbl;
-            ErrorInfo.Message := ActivateItemCorrectionErr;
+            ErrorInfo.Title(ItemCorrectionInactiveLbl);
+            ErrorInfo.Message(ActivateItemCorrectionErr);
             ErrorInfo.PageNo(Page::"BET FN Fashion Setup");
             ErrorInfo.FieldNo(BETFNFashionSetup.FieldNo("Use Item Correction"));
             if HasFashionSetup then

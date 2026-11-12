@@ -5,6 +5,8 @@
 *.g.xlf
 *.rdlc
 *.docx
+# Keep the default commission email layout available when layout generation is disabled.
+!FashionSource/BE-Fashion.app.source/layout/CommissionCalculationAgentMailBody.docx
 rad.json
 **/.vscode/launch.json
 .output/
@@ -33,4 +35,5 @@ BuildOutput.txt
 # Local workspace files
 FashionSource/BE-Fashion.app.source/app.json
 .github/copilot-instructions.md
-
+/.superpowers/
+/docs/superpowers/

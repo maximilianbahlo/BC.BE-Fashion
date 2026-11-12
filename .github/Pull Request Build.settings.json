@@ -1,5 +1,8 @@
 {
     "useCompilerFolder": true,
+    "workspaceCompilation": {
+        "enabled": true
+    },
     "doNotPublishApps": true,
     "doNotBuildTests": true,
     "workflowConcurrency": [

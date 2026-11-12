@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
+  "type": "AppSource App",
+  "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
+  "generateDependencyArtifact": true,
+  "useProjectDependencies": true,
+  "failOn": "error",
+  "versioningStrategy": 16,
+  "artifact": "//*//latest",
+  "trustMicrosoftNuGetFeeds": false,
+  "incrementalBuilds": {
+    "onPush": true,
+    "onPull_Request": true,
+    "onSchedule": false,
+    "retentionDays": 30,
+    "mode": "modifiedApps"
+  },
+  "fullBuildPatterns": [
+    ".github/*",
+    "build/scripts/*",
+    ".codeAnalyse/*"
+  ],
+  "workspaceCompilation": {
+    "enabled": true
+  },
+  "customALGoFiles": {
+    "filesToInclude": [
+      { "sourceFolder": "scripts/Checks", "filter": "*.ps1" },
+      { "sourceFolder": "build/scripts", "filter": "*.ps1" },
+      { "sourceFolder": ".codeAnalyse", "filter": "*.json" },
+      { "sourceFolder": ".github", "filter": "ConventionalCommits.yml" },
+      { "sourceFolder": ".github", "filter": "release.yml" },
+      { "sourceFolder": ".github", "filter": "bcquality.config.yaml" },
+      { "sourceFolder": ".github", "filter": "pull_request_template.md" }
+    ]
+  }
+}

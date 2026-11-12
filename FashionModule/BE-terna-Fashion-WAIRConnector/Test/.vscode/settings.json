@@ -1,5 +1,5 @@
 {
-    "al.ruleSetPath": "../../../.rulesets/FashionModule.ruleset.json",
+    "al.ruleSetPath": "../../../.codeAnalyse/FashionModule.ruleset.json",
     "al.codeAnalyzers": [
         "${CodeCop}",
         "${UICop}",

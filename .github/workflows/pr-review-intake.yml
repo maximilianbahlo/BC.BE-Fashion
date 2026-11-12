@@ -5,20 +5,18 @@ on:
     branches:
       - main
     types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
+      - review_requested
 
 permissions:
   contents: read
 
 concurrency:
-  group: bc-pr-review-intake-${{ github.event.pull_request.number }}
+  group: bc-pr-review-intake-${{ github.event.pull_request.number }}-${{ github.event.requested_reviewer.login || 'none' }}
   cancel-in-progress: true
 
 jobs:
   intake:
+    if: github.event.requested_reviewer.login == 'Copilot'
     runs-on: ubuntu-latest
     steps:
       - name: Record pull request metadata

@@ -2,7 +2,8 @@ changelog:
   exclude:
     labels:
       - devops
-      - events
+      - event
+      - billable
       - internal
       - test
   categories:
@@ -14,6 +15,7 @@ changelog:
         - feature
     - title: Improvements 
       labels:
+        - task
         - refactor
         - docu
         - test
@@ -22,4 +24,5 @@ changelog:
         - obsolete
     - title: Bug Fixes
       labels:
+        - bug
         - fix
