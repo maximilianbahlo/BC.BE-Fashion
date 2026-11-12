@@ -1625,16 +1625,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         BETFNCancelReason: Record "BET FN Cancel Reason";
         PurchaseHeader: Record "Purchase Header";
-        PurchaseLine2: Record "Purchase Line";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
-        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
-        CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
         PurchaseLineCount: Integer;
-        IsHandled: Boolean;
     begin
         PurchaseLineCount := PurchaseLine.Count();
         if PurchaseLine.FindFirst() then begin
@@ -1656,37 +1651,58 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     exit;
             end;
 
-            PurchaseLine.FindSet(true);
-            Clear(BETFNDialogMgt);
-            BETFNDialogMgt.OpenDialog(PurchaseLineCount, CancelledTxt);
-            repeat
-                BETFNDialogMgt.UpdateDialog(50);
-                PurchaseLine2 := PurchaseLine;
-
-                if BETFNFeatureKeyMig.IsCancelEntryEnabled() then
-                    PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-
-                if IsCancel then begin
-                    PurchaseLine2.Validate("BET FN Canceled", true);
-                    if not BETFNFeatureKeyMig.IsCancelEntryEnabled() then
-                        if PurchaseLine2."BET FN Canceled Quantity" > 0 then
-                            PurchaseLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-                end else begin
-                    PurchaseLine2.Validate("BET FN Canceled", false);
-                    PurchaseLine2."BET FN Cancel Reason Code" := '';
-                end;
-
-                PurchaseLine2.Modify();
-            until PurchaseLine.Next() = 0;
-            BETFNDialogMgt.CloseDialog();
-
-            IsHandled := false;
-            OnBeforeFinishComponentProviding(PurchaseHeader, PurchaseLine, IsHandled);
-            if not IsHandled then
-                BETFNPurchaseComponentMgt.FinishComponentProviding(PurchaseHeader, false);
-
-            BETFNOnAfterCancelSelectedLines(PurchaseHeader);
+            CancelLines(PurchaseHeader, PurchaseLine, IsCancel, BETFNCancelReason.Code);
         end;
+    end;
+
+    /// <summary>
+    /// Activates/deactivates cancel for all lines within the filter of PurchaseLine, without any dialog.
+    /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="IsCancel"></param>
+    /// <param name="CancelReasonCode"></param>
+    internal procedure CancelLines(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; IsCancel: Boolean; CancelReasonCode: Code[10])
+    var
+        PurchaseLine2: Record "Purchase Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNFeatureKeyMig: Codeunit "BET FN Feature Key Mig";
+        BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
+        CancelledTxt: Label 'Canceled...';
+        IsHandled: Boolean;
+    begin
+        if not PurchaseLine.FindSet(true) then
+            exit;
+
+        Clear(BETFNDialogMgt);
+        BETFNDialogMgt.OpenDialog(PurchaseLine.Count(), CancelledTxt);
+        repeat
+            BETFNDialogMgt.UpdateDialog(50);
+            PurchaseLine2 := PurchaseLine;
+
+            if BETFNFeatureKeyMig.IsCancelEntryEnabled() then
+                PurchaseLine2."BET FN Cancel Reason Code" := CancelReasonCode;
+
+            if IsCancel then begin
+                PurchaseLine2.Validate("BET FN Canceled", true);
+                if not BETFNFeatureKeyMig.IsCancelEntryEnabled() then
+                    if PurchaseLine2."BET FN Canceled Quantity" > 0 then
+                        PurchaseLine2."BET FN Cancel Reason Code" := CancelReasonCode;
+            end else begin
+                PurchaseLine2.Validate("BET FN Canceled", false);
+                PurchaseLine2."BET FN Cancel Reason Code" := '';
+            end;
+
+            PurchaseLine2.Modify();
+        until PurchaseLine.Next() = 0;
+        BETFNDialogMgt.CloseDialog();
+
+        IsHandled := false;
+        OnBeforeFinishComponentProviding(PurchaseHeader, PurchaseLine, IsHandled);
+        if not IsHandled then
+            BETFNPurchaseComponentMgt.FinishComponentProviding(PurchaseHeader, false);
+
+        BETFNOnAfterCancelSelectedLines(PurchaseHeader);
     end;
 
 

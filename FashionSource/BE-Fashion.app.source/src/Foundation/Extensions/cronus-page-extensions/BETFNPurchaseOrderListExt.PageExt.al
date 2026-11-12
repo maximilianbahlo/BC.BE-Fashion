@@ -200,6 +200,26 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
                     BETFNPurchaseComponentMgt.UpdatePurchaseComponentLinesBatch(PurchaseHeader);
                 end;
             }
+            action("BET FN Cancel Remaining Qty.")
+            {
+                ApplicationArea = All;
+                Caption = 'Cancel Remaining Quantities';
+                ToolTip = 'Cancels the remaining quantities of all lines of the selected purchase orders with one cancel reason. Lines that are included in an unposted warehouse receipt are not canceled.';
+                Image = CancelLine;
+
+                trigger OnAction()
+                var
+                    PurchaseHeader: Record "Purchase Header";
+                    BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+                    BETFNPurchaseHeaderFuncs: Codeunit "BET FN Purchase Header Funcs";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    CurrPage.SetSelectionFilter(PurchaseHeader);
+                    BETFNPurchaseHeaderFuncs.CancelRemainingQtyFromPurchaseOrderList(PurchaseHeader);
+                end;
+            }
         }
     }
     analysisviews

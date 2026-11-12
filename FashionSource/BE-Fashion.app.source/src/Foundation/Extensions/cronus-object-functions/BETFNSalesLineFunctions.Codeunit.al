@@ -1313,12 +1313,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         BETFNCancelReason: Record "BET FN Cancel Reason";
         SalesHeader: Record "Sales Header";
-        SalesLine2: Record "Sales Line";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
-        CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
         SalesLineCount: Integer;
     begin
@@ -1343,30 +1340,49 @@ codeunit 5079401 "BET FN Sales Line Functions"
                     exit;
             end;
 
-            SalesLine.FindSet(true);
-            Clear(BETFNDialogMgt);
-            BETFNDialogMgt.OpenDialog(SalesLineCount, CancelledTxt);
-            repeat
-                BETFNDialogMgt.UpdateDialog(50);
-                SalesLine2 := SalesLine;
-                BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader, SalesLine2, IsCancel);
-
-                if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                    SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-
-                if IsCancel then begin
-                    SalesLine2.Validate("BET FN Canceled", true);
-                    if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
-                        if SalesLine2."BET FN Canceled Quantity" > 0 then
-                            SalesLine2."BET FN Cancel Reason Code" := BETFNCancelReason.Code;
-                end else
-                    SalesLine2.Validate("BET FN Canceled", false);
-
-                SalesLine2.Modify();
-                BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader, SalesLine2, IsCancel);
-            until SalesLine.Next() = 0;
-            BETFNDialogMgt.CloseDialog();
+            CancelLines(SalesHeader, SalesLine, IsCancel, BETFNCancelReason.Code);
         end;
+    end;
+
+    /// <summary>
+    /// Activates/deactivates cancel for all lines within the filter of SalesLine, without any dialog.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="IsCancel"></param>
+    /// <param name="CancelReasonCode"></param>
+    internal procedure CancelLines(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; IsCancel: Boolean; CancelReasonCode: Code[10])
+    var
+        SalesLine2: Record "Sales Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
+        CancelledTxt: Label 'Canceled...';
+    begin
+        if not SalesLine.FindSet(true) then
+            exit;
+
+        Clear(BETFNDialogMgt);
+        BETFNDialogMgt.OpenDialog(SalesLine.Count(), CancelledTxt);
+        repeat
+            BETFNDialogMgt.UpdateDialog(50);
+            SalesLine2 := SalesLine;
+            BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader, SalesLine2, IsCancel);
+
+            if BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                SalesLine2."BET FN Cancel Reason Code" := CancelReasonCode;
+
+            if IsCancel then begin
+                SalesLine2.Validate("BET FN Canceled", true);
+                if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then
+                    if SalesLine2."BET FN Canceled Quantity" > 0 then
+                        SalesLine2."BET FN Cancel Reason Code" := CancelReasonCode;
+            end else
+                SalesLine2.Validate("BET FN Canceled", false);
+
+            SalesLine2.Modify();
+            BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader, SalesLine2, IsCancel);
+        until SalesLine.Next() = 0;
+        BETFNDialogMgt.CloseDialog();
     end;
 
 

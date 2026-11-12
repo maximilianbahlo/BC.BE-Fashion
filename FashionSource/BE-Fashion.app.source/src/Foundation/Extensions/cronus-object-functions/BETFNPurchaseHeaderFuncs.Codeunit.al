@@ -563,6 +563,48 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             end;
     end;
 
+    internal procedure CancelRemainingQtyFromPurchaseOrderList(var PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+        PurchaseLine: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmQst: Label 'Would you like to cancel the remaining quantities of %1 marked purchase orders?', Comment = '%1 = No of Documents';
+        ProcessLbl: Label 'Canceling remaining quantities';
+        IsHandled: Boolean;
+    begin
+        if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+            exit;
+
+        if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmQst, PurchaseHeader.Count()), false) then
+            exit;
+
+        PurchaseHeader.FindSet();
+        BETFNDialogMgt.OpenDialog(PurchaseHeader.Count(), ProcessLbl);
+        repeat
+            BETFNDialogMgt.UpdateDialog(0);
+            IsHandled := false;
+            OnBeforeCancelRemainingQtyPurchaseOrder(PurchaseHeader, BETFNCancelReason.Code, IsHandled);
+            if not IsHandled then begin
+                PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
+
+                PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+                PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+                PurchaseLine.SetFilter("Outstanding Quantity", '>0');
+                // lines included in an unposted warehouse receipt must not be canceled
+                PurchaseLine.SetRange("BET FN Outstanding Qty In Whse", 0);
+                BETFNPurchaseLineFunctions.CancelLines(PurchaseHeader, PurchaseLine, true, BETFNCancelReason.Code);
+            end;
+        until PurchaseHeader.Next() = 0;
+        BETFNDialogMgt.CloseDialog();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCancelRemainingQtyPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; CancelReasonCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCalcLeadTimeFN_OnBeforeValidateExpectedReceiptDate(var PurchaseHeader: Record "Purchase Header"; FieldNo: Integer; var IsHandled: Boolean)
     begin

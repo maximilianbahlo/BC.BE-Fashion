@@ -1115,6 +1115,43 @@ codeunit 5079400 "BET FN Sales Header Functions"
         OpenSalesOrdersWithoutCommissionLines(ShowConfirm, TempSalesHeader);
     end;
 
+    internal procedure CancelRemainingQtyFromSalesOrderList(var SalesHeader: Record "Sales Header")
+    var
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+        SalesLine: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmQst: Label 'Would you like to cancel the remaining quantities of %1 marked sales orders?', Comment = '%1 = No of Documents';
+        ProcessLbl: Label 'Canceling remaining quantities';
+        IsHandled: Boolean;
+    begin
+        if not (Page.RunModal(Page::"BET FN Cancel Reason", BETFNCancelReason) = Action::LookupOK) then
+            exit;
+
+        if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmQst, SalesHeader.Count()), false) then
+            exit;
+
+        SalesHeader.FindSet();
+        BETFNDialogMgt.OpenDialog(SalesHeader.Count(), ProcessLbl);
+        repeat
+            BETFNDialogMgt.UpdateDialog(0);
+            IsHandled := false;
+            OnBeforeCancelRemainingQtySalesOrder(SalesHeader, BETFNCancelReason.Code, IsHandled);
+            if not IsHandled then begin
+                SalesHeader.TestStatusOpen();
+
+                SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+                SalesLine.SetRange("Document No.", SalesHeader."No.");
+                SalesLine.SetFilter("Outstanding Quantity", '>0');
+                // lines included in an unposted warehouse shipment must not be canceled
+                SalesLine.SetRange("Whse. Outstanding Qty.", 0);
+                BETFNSalesLineFunctions.CancelLines(SalesHeader, SalesLine, true, BETFNCancelReason.Code);
+            end;
+        until SalesHeader.Next() = 0;
+        BETFNDialogMgt.CloseDialog();
+    end;
+
     internal procedure UpdateCommissionLines(var SalesHeader: Record "Sales Header"; TempSalesHeader: Record "Sales Header" temporary)
     var
         SalesLine: Record "Sales Line";
@@ -1449,6 +1486,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckOrderTypeMandatory(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCancelRemainingQtySalesOrder(var SalesHeader: Record "Sales Header"; CancelReasonCode: Code[10]; var IsHandled: Boolean)
     begin
     end;
 }

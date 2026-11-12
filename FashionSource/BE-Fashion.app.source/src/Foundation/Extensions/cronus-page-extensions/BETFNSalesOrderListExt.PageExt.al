@@ -203,6 +203,25 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                     BETFNSalesHeaderFunctions.UpdateCommissionFromSalesOrderList(SalesHeader, true);
                 end;
             }
+            action("BET FN Cancel Remaining Qty.")
+            {
+                ApplicationArea = All;
+                Caption = 'Cancel Remaining Quantities';
+                ToolTip = 'Cancels the remaining quantities of all lines of the selected sales orders with one cancel reason. Lines that are included in an unposted warehouse shipment are not canceled.';
+                Image = CancelLine;
+
+                trigger OnAction()
+                var
+                    SalesHeader: Record "Sales Header";
+                    BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                begin
+                    // [licensing]
+                    BETFNLicenseCheckMgt.CheckLicense();
+
+                    CurrPage.SetSelectionFilter(SalesHeader);
+                    BETFNSalesHeaderFunctions.CancelRemainingQtyFromSalesOrderList(SalesHeader);
+                end;
+            }
         }
         addafter("Create &Warehouse Shipment_Promoted")
         {
