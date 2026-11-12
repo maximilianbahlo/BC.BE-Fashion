@@ -301,66 +301,88 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     /// <summary>
     /// GetAvailableQuantityWithItemFilter_FN.
+    /// Creates transfer lines with the available quantity for all item variants matching the filters
+    /// entered on the item filter page. Item+Variant combinations already present in the
+    /// transfer order are skipped.
     /// </summary>
     /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
     procedure GetAvailableQuantityWithItemFilter_FN(TransferHeader_PT: Record "Transfer Header")
     var
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        ExistingTransferLine_LT: Record "Transfer Line";
         TransferLine_LT: Record "Transfer Line";
-        SetItemFilter_LR: Report "BET FN Set Item Filter";
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
+        FilterPageBuilder_L: FilterPageBuilder;
         AvailQty_L: Decimal;
         NextLineNo_L: Integer;
         CalculateInventoryLbl: Label 'Calculate Inventory';
-        CancelledByUserErr: Label 'Canceled by User.';
         EnterMinOneFilterErr: Label 'Please, give minimum one Filter.';
         FinishedMsg: Label 'Finished.';
-        LinesExistErr: Label 'There are already lines existing.';
+        ItemFilterCaptionLbl: Label 'Item';
+        NoItemsFoundMsg: Label 'No items found for the specified filters.';
         PasteInventoryIntoTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 into a transfer order? \Continue.', Comment = '%1';
+        SetItemFilterCaptionLbl: Label 'Set Item Filter';
     begin
         TransferHeader_PT.TestField("Transfer-from Code");
 
-        TransferLine_LT.Reset();
-        TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
-        if not TransferLine_LT.IsEmpty() then
-            Error(LinesExistErr);
-
         if not ConfirmManagement.GetResponse(StrSubstNo(PasteInventoryIntoTransferOrderQst, TransferHeader_PT."Transfer-from Code"), true) then
-            Error(CancelledByUserErr);
+            exit;
 
-        NextLineNo_L := 10000;
-
-        Clear(SetItemFilter_LR);
-        SetItemFilter_LR.RunModal();
-        SetItemFilter_LR.GetItemFilters(Item_LT);
+        FilterPageBuilder_L.PageCaption(SetItemFilterCaptionLbl);
+        FilterPageBuilder_L.AddRecord(ItemFilterCaptionLbl, Item_LT);
+        FilterPageBuilder_L.AddField(ItemFilterCaptionLbl, Item_LT."No.");
+        FilterPageBuilder_L.AddField(ItemFilterCaptionLbl, Item_LT."No. 2");
+        FilterPageBuilder_L.AddField(ItemFilterCaptionLbl, Item_LT."Item Category Code");
+        FilterPageBuilder_L.AddField(ItemFilterCaptionLbl, Item_LT."BET FN Main Waregroup");
+        FilterPageBuilder_L.AddField(ItemFilterCaptionLbl, Item_LT."BET FN Season");
+        FilterPageBuilder_L.AddField(ItemFilterCaptionLbl, Item_LT."BET FN Collection");
+        if not FilterPageBuilder_L.RunModal() then
+            exit;
+        Item_LT.SetView(FilterPageBuilder_L.GetView(ItemFilterCaptionLbl, false));
         if Item_LT.GetFilters() = '' then
             Error(EnterMinOneFilterErr);
 
-        Item_LT.FindSet();
+        Item_LT.SetLoadFields("No.");
+        if not Item_LT.FindSet() then begin
+            Message(NoItemsFoundMsg);
+            exit;
+        end;
+
+        NextLineNo_L := 10000;
+        TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
+        if TransferLine_LT.FindLast() then
+            NextLineNo_L := TransferLine_LT."Line No." + 10000;
+
+        ExistingTransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
+
+        ItemVariant_LT.SetLoadFields("Item No.", Code, "BET FN Colour", "BET FN Size Run", "BET FN Size");
 
         Clear(DialogMgt_LC);
         DialogMgt_LC.OpenDialog(Item_LT.Count(), CalculateInventoryLbl);
         repeat
-            DialogMgt_LC.UpdateDialog(50);
-            ItemVariant_LT.Reset();
+            DialogMgt_LC.UpdateDialog(0);
             ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
             if ItemVariant_LT.FindSet() then
                 repeat
-                    Clear(AvailabilityCalcMgt_LC);
-                    AvailQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT, WorkDate(), TransferHeader_PT."Transfer-from Code");
-                    if AvailQty_L > 0 then begin
-                        TransferLine_LT.Init();
-                        TransferLine_LT."Document No." := TransferHeader_PT."No.";
-                        TransferLine_LT."Line No." := NextLineNo_L;
-                        TransferLine_LT.Validate("Item No.", ItemVariant_LT."Item No.");
-                        TransferLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
-                        TransferLine_LT.Validate(Quantity, AvailQty_L);
-                        TransferLine_LT.Insert(true);
+                    ExistingTransferLine_LT.SetRange("Item No.", ItemVariant_LT."Item No.");
+                    ExistingTransferLine_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+                    if ExistingTransferLine_LT.IsEmpty() then begin
+                        Clear(AvailabilityCalcMgt_LC);
+                        AvailQty_L := AvailabilityCalcMgt_LC.GetVariantAvailability(ItemVariant_LT, WorkDate(), TransferHeader_PT."Transfer-from Code");
+                        if AvailQty_L > 0 then begin
+                            TransferLine_LT.Init();
+                            TransferLine_LT."Document No." := TransferHeader_PT."No.";
+                            TransferLine_LT."Line No." := NextLineNo_L;
+                            TransferLine_LT.Validate("Item No.", ItemVariant_LT."Item No.");
+                            TransferLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
+                            TransferLine_LT.Validate(Quantity, AvailQty_L);
+                            TransferLine_LT.Insert(true);
 
-                        NextLineNo_L += 10000;
+                            NextLineNo_L += 10000;
+                        end;
                     end;
                 until ItemVariant_LT.Next() = 0;
         until Item_LT.Next() = 0;
