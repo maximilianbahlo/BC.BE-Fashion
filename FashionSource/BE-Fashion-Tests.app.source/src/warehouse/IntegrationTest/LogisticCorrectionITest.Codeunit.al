@@ -37,10 +37,23 @@ codeunit 92118 "Logistic Correction ITest"
         Zone: Record Zone;
         AdjustZone: Record Zone;
         ReasonCode: Record "Reason Code";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        WarehouseJournalTemplate: Record "Warehouse Journal Template";
+        WarehouseJournalBatch: Record "Warehouse Journal Batch";
+        PreparedWarehouseJournalLine: Record "Warehouse Journal Line";
+        WarehouseJournalLineAfterPosting: Record "Warehouse Journal Line";
+        WarehouseEntry: Record "Warehouse Entry";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryUtility: Codeunit "Library - Utility";
         InventoryScenario: Codeunit "InventoryScenario";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        Assert: Codeunit Assert;
+        PreparedLineBefore: RecordRef;
+        PreparedLineAfter: RecordRef;
+        PreparedFieldBefore: FieldRef;
+        PreparedFieldAfter: FieldRef;
+        FieldIndex: Integer;
+        PreparedDocumentNoTok: Label 'PREPARED', Locked = true;
+        PreparedFieldChangedErr: Label 'Posting the correction must not change field %1 of the prepared warehouse journal line.', Comment = '%1 = field name', Locked = true;
     begin
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -72,6 +85,39 @@ codeunit 92118 "Logistic Correction ITest"
         // [GIVEN] Fashion Item + Variant is created
         InventoryScenario.CreateItemWithSingleVariant(Item, ItemVariant);
 
+        // [GIVEN] The configured correction journal already contains a prepared line.
+        BEWarehouseSetup.Get();
+        WarehouseJournalTemplate.Get(BEWarehouseSetup."Whse. Cor. J. Template");
+        WarehouseJournalBatch.Get(BEWarehouseSetup."Whse. Cor. J. Template", BEWarehouseSetup."Whse. Cor. J. Batch Name", Location.Code);
+        PreparedWarehouseJournalLine.Init();
+        PreparedWarehouseJournalLine."Journal Template Name" := WarehouseJournalBatch."Journal Template Name";
+        PreparedWarehouseJournalLine."Journal Batch Name" := WarehouseJournalBatch.Name;
+        PreparedWarehouseJournalLine."Location Code" := Location.Code;
+        PreparedWarehouseJournalLine."Line No." := 1;
+        PreparedWarehouseJournalLine."Source Code" := WarehouseJournalTemplate."Source Code";
+        PreparedWarehouseJournalLine."Reason Code" := WarehouseJournalBatch."Reason Code";
+        PreparedWarehouseJournalLine."Registering No. Series" := WarehouseJournalBatch."Registering No. Series";
+        PreparedWarehouseJournalLine."Registering Date" := WorkDate();
+        PreparedWarehouseJournalLine."Whse. Document Type" := PreparedWarehouseJournalLine."Whse. Document Type"::"Whse. Journal";
+        PreparedWarehouseJournalLine."Whse. Document No." := PreparedDocumentNoTok;
+        PreparedWarehouseJournalLine."Entry Type" := PreparedWarehouseJournalLine."Entry Type"::"Positive Adjmt.";
+        PreparedWarehouseJournalLine.SetUpAdjustmentBin();
+        PreparedWarehouseJournalLine.Validate("Item No.", Item."No.");
+        PreparedWarehouseJournalLine.Validate("Variant Code", ItemVariant.Code);
+        PreparedWarehouseJournalLine."BET FN Colour" := ItemVariant."BET FN Colour";
+        PreparedWarehouseJournalLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
+        PreparedWarehouseJournalLine."BET FN Size" := ItemVariant."BET FN Size";
+        PreparedWarehouseJournalLine.Validate("Unit of Measure Code", Item."Base Unit of Measure");
+        PreparedWarehouseJournalLine.Validate(Quantity, 1);
+        PreparedWarehouseJournalLine.Validate("To Bin Code", Bin.Code);
+        PreparedWarehouseJournalLine.Insert(true);
+        PreparedWarehouseJournalLine.Get(
+            WarehouseJournalBatch."Journal Template Name", WarehouseJournalBatch.Name, Location.Code, PreparedWarehouseJournalLine."Line No.");
+        PreparedWarehouseJournalLine.SetRange("Journal Template Name", WarehouseJournalBatch."Journal Template Name");
+        PreparedWarehouseJournalLine.SetRange("Journal Batch Name", WarehouseJournalBatch.Name);
+        PreparedWarehouseJournalLine.SetRange("Location Code", Location.Code);
+        Assert.IsFalse(PreparedWarehouseJournalLine.IsEmpty(), 'The configured correction journal must contain a prepared line before posting the correction document.');
+
         //  [GIVEN] Logistic Correction Header is created
         CreateLogisticCorrectionHeader(BETFNCorrectionHeader, Location.Code, ReasonCode.Code);
 
@@ -96,6 +142,39 @@ codeunit 92118 "Logistic Correction ITest"
         // [THEN] Verify that warehouse entries are created correctly
         ValidateWarehouseEntries4AdjustmentBin(Location.Code, AdjustmentBin.Code, Item."No.", 10);
         ValidateWarehouseEntries4Bin(Location.Code, Bin.Code, Item."No.", 10);
+
+        Assert.IsTrue(
+            WarehouseJournalLineAfterPosting.Get(
+                PreparedWarehouseJournalLine."Journal Template Name", PreparedWarehouseJournalLine."Journal Batch Name",
+                PreparedWarehouseJournalLine."Location Code", PreparedWarehouseJournalLine."Line No."),
+            'Posting the correction must not delete the prepared warehouse journal line.');
+        PreparedLineBefore.GetTable(PreparedWarehouseJournalLine);
+        PreparedLineAfter.GetTable(WarehouseJournalLineAfterPosting);
+        for FieldIndex := 1 to PreparedLineBefore.FieldCount() do begin
+            PreparedFieldBefore := PreparedLineBefore.FieldIndex(FieldIndex);
+            if PreparedFieldBefore.Class() = FieldClass::Normal then
+                if not (PreparedFieldBefore.Type() in [FieldType::Blob, FieldType::Media, FieldType::MediaSet]) then begin
+                    PreparedFieldAfter := PreparedLineAfter.Field(PreparedFieldBefore.Number());
+                    Assert.AreEqual(
+                        Format(PreparedFieldBefore.Value(), 0, 9), Format(PreparedFieldAfter.Value(), 0, 9),
+                        StrSubstNo(PreparedFieldChangedErr, PreparedFieldBefore.Name()));
+                end;
+        end;
+        PreparedLineBefore.Close();
+        PreparedLineAfter.Close();
+
+        WarehouseJournalLineAfterPosting.SetRange("Journal Template Name", WarehouseJournalBatch."Journal Template Name");
+        WarehouseJournalLineAfterPosting.SetRange("Journal Batch Name", WarehouseJournalBatch.Name);
+        WarehouseJournalLineAfterPosting.SetRange("Location Code", Location.Code);
+        WarehouseJournalLineAfterPosting.SetFilter("Line No.", '<>%1', PreparedWarehouseJournalLine."Line No.");
+        Assert.IsTrue(WarehouseJournalLineAfterPosting.IsEmpty(), 'The registered correction follow-up must not leave another warehouse journal line.');
+
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.CalcSums(Quantity);
+        Assert.AreEqual(10, WarehouseEntry.Quantity, 'The prepared journal quantity must not be registered with the correction quantity.');
     end;
 
     local procedure ValidateWarehouseEntries4AdjustmentBin(LocationCode: Code[10]; BinCode: Code[20]; ItemNo: Code[20]; Quantity: Decimal)

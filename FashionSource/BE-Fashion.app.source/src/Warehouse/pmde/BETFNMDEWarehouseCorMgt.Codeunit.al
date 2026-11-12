@@ -338,7 +338,6 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
         WarehouseJnlLnFuncs_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        WhseGoodDataMgt: Codeunit "BET FN Whse Good Data Mgt";
     begin
         BEWarehouseSetup_LT.Get();
         if BEWarehouseSetup_LT."Whse. Cor. J. Template" = '' then
@@ -347,9 +346,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
 
         WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
-        WarehouseJournalBatch_LT.ReadIsolation(IsolationLevel::UpdLock);
         WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(WarehouseJournalBatch_LT."Location Code")));
-        WhseGoodDataMgt.CheckCorrectionJournalBatchIsEmpty(WarehouseJournalBatch_LT);
 
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");
         if MDEProcess2_PT.FindSet() then
