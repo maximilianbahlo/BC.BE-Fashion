@@ -337,6 +337,9 @@ page 5407658 "BET FN Logistic Correction"
                 actionref(Release2_Promoted; Release2)
                 {
                 }
+                actionref(Reopen_Promoted; Reopen)
+                {
+                }
                 actionref(Post_Promoted; Post)
                 {
                 }
