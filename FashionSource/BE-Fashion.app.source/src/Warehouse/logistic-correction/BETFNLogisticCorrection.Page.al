@@ -74,6 +74,11 @@ page 5407658 "BET FN Logistic Correction"
                     Importance = Additional;
                     Editable = false;
                 }
+                field(Status; Rec.Status)
+                {
+                    Importance = Promoted;
+                    Editable = false;
+                }
             }
             part(Lines; "BET FN Logistic Cor Subp")
             {
@@ -269,20 +274,7 @@ page 5407658 "BET FN Logistic Correction"
             group(Release)
             {
                 Caption = 'Release';
-                action(Reopen)
-                {
-                    Caption = 'Reopen';
-                    Image = ReOpen;
-                    ToolTip = 'Reopen';
-                    Enabled = Rec.Status = Rec.Status::Released;
 
-                    trigger OnAction()
-                    var
-                        PostLogisticCorrection_LC: Codeunit "BET FN Posting Logistic Cor";
-                    begin
-                        PostLogisticCorrection_LC.SetStatus(Rec, Rec.Status::Open);
-                    end;
-                }
                 action(Release2)
                 {
                     Caption = 'Release';
@@ -295,6 +287,21 @@ page 5407658 "BET FN Logistic Correction"
                         PostLogisticCorrection_LC: Codeunit "BET FN Posting Logistic Cor";
                     begin
                         PostLogisticCorrection_LC.SetStatus(Rec, Rec.Status::Released);
+                    end;
+                }
+
+                action(Reopen)
+                {
+                    Caption = 'Reopen';
+                    Image = ReOpen;
+                    ToolTip = 'Reopen';
+                    Enabled = Rec.Status = Rec.Status::Released;
+
+                    trigger OnAction()
+                    var
+                        PostLogisticCorrection_LC: Codeunit "BET FN Posting Logistic Cor";
+                    begin
+                        PostLogisticCorrection_LC.SetStatus(Rec, Rec.Status::Open);
                     end;
                 }
             }
@@ -327,9 +334,6 @@ page 5407658 "BET FN Logistic Correction"
                 actionref("Get Inventory_Promoted"; "Get Inventory")
                 {
                 }
-                actionref(Reopen_Promoted; Reopen)
-                {
-                }
                 actionref(Release2_Promoted; Release2)
                 {
                 }
@@ -349,11 +353,12 @@ page 5407658 "BET FN Logistic Correction"
             UseAssignedColours := true
         else
             UseAssignedColours := false;
+        SetEditable(Rec);
     end;
 
     trigger OnAfterGetRecord()
     begin
-        IsEditable := Rec.Status = Rec.Status::Open;
+        SetEditable(Rec);
     end;
 
     var
@@ -369,5 +374,12 @@ page 5407658 "BET FN Logistic Correction"
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[100];
         IsEditable: Boolean;
+
+    procedure SetEditable(BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr")
+    begin
+        IsEditable := true;
+        if BETFNLogisticCorrectionHdr.Status <> BETFNLogisticCorrectionHdr.Status::Open then
+            IsEditable := false;
+    end;
 }
 

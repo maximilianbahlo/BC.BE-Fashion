@@ -211,6 +211,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the status of the logistic correction document.';
         }
     }
 

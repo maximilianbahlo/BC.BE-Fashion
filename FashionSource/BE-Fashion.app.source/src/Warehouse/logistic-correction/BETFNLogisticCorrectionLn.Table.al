@@ -541,6 +541,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         "Reason Code" := LogisticCorrectionHeader."Reason Code";
         "Gen. Bus. Posting Group" := LogisticCorrectionHeader."Gen. Bus. Posting Group";
         "Posting Date" := LogisticCorrectionHeader."Posting Date";
+        "Entry Type" := LogisticCorrectionHeader."Entry Type";
     end;
 
     local procedure VerifyFashionAttributes(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; CalledByFieldNo_P: Integer)

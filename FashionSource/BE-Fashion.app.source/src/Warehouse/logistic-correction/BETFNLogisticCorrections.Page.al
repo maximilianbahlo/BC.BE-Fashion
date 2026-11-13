@@ -31,6 +31,10 @@ page 5407657 "BET FN Logistic Corrections"
                 }
                 field("Entry Type"; Rec."Entry Type")
                 {
+                    Visible = false;
+                }
+                field(Status; Rec.Status)
+                {
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {

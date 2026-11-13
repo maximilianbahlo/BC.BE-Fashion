@@ -22,6 +22,10 @@ page 5407659 "BET FN Logistic Cor Subp"
                 }
                 field("Item No."; Rec."Item No.")
                 {
+                    trigger OnValidate()
+                    begin
+                        Rec.CalcFields("Item Description");
+                    end;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
