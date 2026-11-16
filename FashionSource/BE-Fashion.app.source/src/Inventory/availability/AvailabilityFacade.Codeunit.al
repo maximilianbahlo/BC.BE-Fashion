@@ -51,13 +51,25 @@ codeunit 5232706 "Availability Facade"
     end;
 
     procedure GetAvailabilityForVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary;
-                                        ItemVariant: Record "Item Variant";
-                                        Date: Date;
-                                        LocationCode: Code[10]): Decimal
+                                                ItemVariant: Record "Item Variant";
+                                                Date: Date;
+                                                LocationCode: Code[10]): Decimal
     var
         AvailCalculationMatrixMgt: Codeunit "Avail Calculation Matrix Mgt";
     begin
         exit(AvailCalculationMatrixMgt.GetAvailabilityForVariant(TempAvailabilityParameter, ItemVariant, Date, LocationCode));
+    end;
+
+    procedure GetAvailabilitiesForItemVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary;
+                                              ItemVariant: Record "Item Variant";
+                                              Date: Date;
+                                              LocationCode: Code[10];
+                                              var AvailabilityEntry: Record "Availability Entry";
+                                              var AvailabilityApplyEntry: Record "Availability Apply Entry")
+    var
+        AvailCalculationMatrixMgt: Codeunit "Avail Calculation Matrix Mgt";
+    begin
+        AvailCalculationMatrixMgt.GetAvailabilitiesForItemVariant(TempAvailabilityParameter, ItemVariant, Date, LocationCode, AvailabilityEntry, AvailabilityApplyEntry);
     end;
 
     local procedure GetImplementation(): Interface "I Availability Calculation"

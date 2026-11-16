@@ -197,16 +197,38 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
     /// <param name="ItemVariant"></param>
     /// <param name="Date"></param>
     /// <param name="LocationCode"></param>
-    /// <returns>Calculated availability for the requested item variant.</returns>
+    /// <returns>Calculated availability quantity for the requested item variant.</returns>
     internal procedure GetAvailabilityForVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary; ItemVariant: Record "Item Variant"; Date: Date; LocationCode: Code[10]): Decimal
+    var
+        TempAvailabilityEntry: Record "Availability Entry" temporary;
+        TempAvailabilityApplyEntry: Record "Availability Apply Entry" temporary;
+    begin
+        this.GetAvailabilitiesForItemVariant(TempAvailabilityParameter, ItemVariant, Date, LocationCode, TempAvailabilityEntry, TempAvailabilityApplyEntry);
+
+        TempAvailabilityEntry.Reset();
+        TempAvailabilityEntry.SetRange("Item No.", ItemVariant."Item No.");
+        TempAvailabilityEntry.SetRange("Variant Code", ItemVariant.Code);
+        TempAvailabilityEntry.SetRange("Start Date", 0D, Date);
+        TempAvailabilityEntry.CalcSums("Available Qty. (actual)");
+        exit(TempAvailabilityEntry."Available Qty. (actual)")
+    end;
+
+    /// <summary>
+    /// Calculates the availability for a specific item variant and date
+    /// </summary>
+    /// <param name="TempAvailabilityParameter"></param>
+    /// <param name="ItemVariant"></param>
+    /// <param name="Date"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="AvailabilityEntry"></param>
+    /// <param name="AvailabilityApplyEntry"></param>
+    internal procedure GetAvailabilitiesForItemVariant(var TempAvailabilityParameter: Record "Availability Parameter" temporary; ItemVariant: Record "Item Variant"; Date: Date; LocationCode: Code[10]; var AvailabilityEntry: Record "Availability Entry"; var AvailabilityApplyEntry: Record "Availability Apply Entry")
     var
         SalesLine: Record "Sales Line";
         Location: Record Location;
         Item: Record Item;
         TempAvailabilityEntry_Date: Record "Availability Entry" temporary;
         TempAvailabilityEntry_Variant: Record "Availability Entry" temporary;
-        TempAvailabilityEntry: Record "Availability Entry" temporary;
-        TempAvailabilityApplyEntry: Record "Availability Apply Entry" temporary;
     begin
         Location.Get(LocationCode);
         Item.Get(ItemVariant."Item No.");
@@ -230,16 +252,9 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
             TempAvailabilityParameter,
             TempAvailabilityEntry_Date,
             TempAvailabilityEntry_Variant,
-            TempAvailabilityEntry,
-            TempAvailabilityApplyEntry
+            AvailabilityEntry,
+            AvailabilityApplyEntry
         );
-
-        TempAvailabilityEntry.Reset();
-        TempAvailabilityEntry.SetRange("Item No.", ItemVariant."Item No.");
-        TempAvailabilityEntry.SetRange("Variant Code", ItemVariant.Code);
-        TempAvailabilityEntry.SetRange("Start Date", 0D, Date);
-        TempAvailabilityEntry.CalcSums("Available Qty. (actual)");
-        exit(TempAvailabilityEntry."Available Qty. (actual)")
     end;
 
     /// <summary>
@@ -428,6 +443,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
                 ToAvailabilityApplyEntry.Insert();
             until FromAvailabilityApplyEntry.Next() = 0;
     end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterAvailabilityItems(var Availability_Items: Record "Availability Entry"; var AvailabilityEntry_Date: Record "Availability Entry")
