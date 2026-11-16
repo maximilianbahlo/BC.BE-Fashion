@@ -1273,9 +1273,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure UpdateOrderTypeVariable_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
     var
         OrderType_LT: Record "BET FN Order Type";
+        IsHandled: Boolean;
         OrderTypeRequiresInventoryCheckErr: Label 'The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.', Comment = '%1';
         OrderTypeRequiresSeasonColoursCheckErr: Label 'The change was prevented because the order type %1 requires a season colours check.\\Changes in an order type without season colours check are allowed.', Comment = '%1';
     begin
+        OnBeforeUpdateOrderTypeVariable_FN(SalesHeader, xSalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         if xSalesHeader."BET FN Order Type Variable" <> SalesHeader."BET FN Order Type Variable" then
             if SalesHeader."BET FN Order Type Variable" <> '' then begin
                 OrderType_LT.Get(OrderType_LT.Type::Sale, SalesHeader."BET FN Order Type Variable");
@@ -1491,6 +1496,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCancelRemainingQtySalesOrder(var SalesHeader: Record "Sales Header"; CancelReasonCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateOrderTypeVariable_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }
