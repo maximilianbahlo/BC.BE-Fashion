@@ -42,8 +42,9 @@ jobs:
   review:
     needs: gate
     if: github.event.workflow_run.conclusion == 'success' && needs.gate.outputs.should_run == 'true'
-    uses: microsoft/BC-ALAgents/.github/workflows/review.yml@dbf9e70dea9eb489e822da8cd8927e92c75d8c97
+    uses: microsoft/BC-ALAgents/.github/workflows/review.yml@9607dea1c84fcf660983a5e3791dece1fb2f1623
     with:
       target_repo: ${{ github.repository }}
-      engine_ref: dbf9e70dea9eb489e822da8cd8927e92c75d8c97
+      engine_ref: 9607dea1c84fcf660983a5e3791dece1fb2f1623
+      copilot_cli_version: '1.0.88'
       config_path: .github/bcquality.config.yaml

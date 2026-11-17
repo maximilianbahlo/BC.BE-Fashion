@@ -1,18 +1,22 @@
 # Repository policy for microsoft/BC-ALAgents.
 # Keep the knowledge source pinned so pull-request reviews are reproducible.
 bcquality:
-  repo: https://github.com/microsoft/BCQuality
-  ref: 712dee9ec1f0b098f859753e083e8c6efa903d01
-  version: "1.4"
+  repo: https://github.com/BE-terna-OneBC/BE-terna-BCQuality
+  ref: c69ddf12c48fd35824e415e09f563f31f6ae125a
+  version: "1.10"
 
 enabled-layers:
   - microsoft
+  - community
+  - custom
 
 disabled-skills: []
 
 knowledge:
   allow:
     - "microsoft/knowledge/**"
+    - "community/knowledge/**"
+    - "custom/knowledge/**"
   deny: []
 
 task-context:

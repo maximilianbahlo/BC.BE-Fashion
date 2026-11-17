@@ -20,6 +20,17 @@
     "build/scripts/*",
     ".codeAnalyse/*"
   ],
+  "conditionalSettings": [
+    {
+      "workflows": [ "CI/CD" ],
+      "settings": {
+        "workflowConcurrency": [
+          "group: ${{ github.workflow }}-${{ github.ref }}",
+          "cancel-in-progress: true"
+        ]
+      }
+    }
+  ],
   "workspaceCompilation": {
     "enabled": true
   },
