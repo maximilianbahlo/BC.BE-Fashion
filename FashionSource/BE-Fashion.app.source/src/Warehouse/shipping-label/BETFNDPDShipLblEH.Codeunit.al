@@ -22,6 +22,9 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
         Item: Record Item;
         EmptyTariffNoErr: Label 'Tariff No. on Item must be filled for International shipment.';
     begin
+        if not (BETSALShLabelBufHeader."Source Type" in [BETSALShLabelBufHeader."Source Type"::"BET FN Package Header", BETSALShLabelBufHeader."Source Type"::"BET FN Package Header Archive"]) then
+            exit;
+
         case BETSALShLabelBufHeader."Source Type" of
 
             BETSALShLabelBufHeader."Source Type"::"BET FN Package Header":
@@ -64,6 +67,9 @@ codeunit 5079269 "BET FN DPD Ship. Lbl. EH"
         CustomsAmountLine: Decimal;
         InnerIsHandled: Boolean;
     begin
+        if not (BETSALShLabelBufHeader."Source Type" in [BETSALShLabelBufHeader."Source Type"::"BET FN Package Header", BETSALShLabelBufHeader."Source Type"::"BET FN Package Header Archive"]) then
+            exit;
+
         case BETSALShLabelBufHeader."Source Type" of
 
             BETSALShLabelBufHeader."Source Type"::"BET FN Package Header":
