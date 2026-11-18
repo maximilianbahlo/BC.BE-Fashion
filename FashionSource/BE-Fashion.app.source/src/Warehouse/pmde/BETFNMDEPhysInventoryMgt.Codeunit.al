@@ -92,13 +92,16 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseEntry_LT: Record "Warehouse Entry";
         BinNotExistingTxt: Label 'Bin %1 does not exist in location %2.', Comment = '%1 %2';
         BinExistingWhseActTxt: Label 'Bin %1 has existing warehouse activity in location %2.', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
         MDEProcess_PT.TestField("Location Code");
         if Bin_LT.Get(CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(Bin_LT."Location Code")), CopyStr(Value_P, 1, MaxStrLen(Bin_LT.Code))) then begin
-            if ExistWarehouseActivity(MDEProcess_PT."Location Code", Bin_LT.Code) then begin
-                ErrorMessage_P := StrSubstNo(BinExistingWhseActTxt, Bin_LT.Code, MDEProcess_PT."Location Code");
-                exit(false);
-            end;
+            OnBeforeExistWarehouseActivity(MDEProcess_PT, IsHandled);
+            if not IsHandled then
+                if ExistWarehouseActivity(MDEProcess_PT."Location Code", Bin_LT.Code) then begin
+                    ErrorMessage_P := StrSubstNo(BinExistingWhseActTxt, Bin_LT.Code, MDEProcess_PT."Location Code");
+                    exit(false);
+                end;
 
             WarehouseEntry_LT.Reset();
             WarehouseEntry_LT.SetCurrentKey("Bin Code", "Location Code", "Item No.");
@@ -887,5 +890,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     local procedure OnExistWarehouseActivityOnAfterFilterWarehouseActivityLine(var WarehouseActivityLine: Record "Warehouse Activity Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExistWarehouseActivity(var MDEProcess_PT: Record "BET FN MDE Process"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
