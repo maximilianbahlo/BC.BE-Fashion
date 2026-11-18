@@ -74,6 +74,7 @@ codeunit 5594425 "Create Fashion Location"
         CreateLocationLeipzig();
         CreateLocationVienna();
         CreateLocationMunich();
+        CreateLocationQualityCheck();
 
         //Location Groups
         CreateLocationGroupNOSBranches();
@@ -242,6 +243,19 @@ codeunit 5594425 "Create Fashion Location"
             CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), '', '', '');
             LocationGlobal."BET FN Active" := true;
             LocationGlobal."BET FN Description" := LabelMgmt.GetDescQAWarehouseLbl();
+            LocationGlobal.Modify(false);
+        end;
+        exit(LocationGlobal.Code);
+    end;
+
+    procedure CreateLocationQualityCheck(): Code[10]
+    begin
+        UpdateFashionLocationSetup();
+        if not LocationGlobal.Get(LabelMgmt.GetLocQSTok()) then begin
+            CreateLocation(LocationGlobal, LabelMgmt.GetLocQSTok(), LabelMgmt.GetQualityCheckWarehouseLbl(), false, false, false, false, false);
+            CreateLocationInfo(LocationGlobal, AddressLabels.GetBornaerStrTok(), AddressLabels.GetPostCode04288Tok(), AddressLabels.GetLeipzigLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            LocationGlobal."BET FN Active" := true;
+            LocationGlobal."BET FN Description" := LabelMgmt.GetQualityCheckWarehouseLbl();
             LocationGlobal.Modify(false);
         end;
         exit(LocationGlobal.Code);

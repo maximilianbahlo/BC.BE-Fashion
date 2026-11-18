@@ -12,6 +12,8 @@ codeunit 5241256 "Create Warehouse No Series"
     Permissions =
         tabledata "BET FN BE Warehouse Setup" = rim,
         tabledata "BET FN Fashion Setup" = rm,
+        tabledata "BET FN Quality Check Setup" = rim,
+        tabledata "No. Series Line" = rm,
         tabledata "Warehouse Journal Batch" = ri,
         tabledata "Warehouse Journal Template" = ri,
         tabledata "Warehouse Setup" = rim;
@@ -31,6 +33,33 @@ codeunit 5241256 "Create Warehouse No Series"
         CreateWarehouseNoSeries();
         //CreateFashionWarehouseNoSeries();
         CreateDeficiencyNoSeries();
+        CreateQualityCheckNoSeries();
+    end;
+
+    local procedure CreateQualityCheckNoSeries()
+    var
+        QualityCheckSetup: Record "BET FN Quality Check Setup";
+        NoSeriesLine: Record "No. Series Line";
+        QualityCheckNoSeriesCode: Code[20];
+    begin
+        QualityCheckNoSeriesCode := WarehouseLabels.GetQualityCheckNoSeriesTok();
+
+        Clear(NoSeries);
+        CoreNo.CreateNoSeriesCode(NoSeries, QualityCheckNoSeriesCode, WarehouseLabels.GetQualityCheckDocumentsLbl(), true, false, 'QS00000001', 'QS99999999');
+
+        NoSeriesLine.SetRange("Series Code", QualityCheckNoSeriesCode);
+        NoSeriesLine.SetRange("Warning No.", '');
+        if NoSeriesLine.FindFirst() then begin
+            NoSeriesLine.Validate("Warning No.", 'QS99999900');
+            NoSeriesLine.Modify(true);
+        end;
+
+        if not QualityCheckSetup.Get() then begin
+            QualityCheckSetup.Init();
+            QualityCheckSetup.Insert(false);
+        end;
+        QualityCheckSetup.Validate("Quality Check Document Nos.", QualityCheckNoSeriesCode);
+        QualityCheckSetup.Modify(false);
     end;
 
     local procedure CreateDeficiencyNoSeries()

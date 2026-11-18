@@ -3933,6 +3933,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType QAWarehouseLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1312350451 - NamedType 1762701720" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Location for Quality Check</source>
+          <target>Lager für QS</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Inventory General Label Mgmt - NamedType QualityCheckWarehouseLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1312350451 - NamedType 1992025393" maxwidth="10" size-unit="char" translate="yes" xml:space="preserve">
           <source>Quasar</source>
           <target>Quasar</target>
@@ -15721,6 +15727,120 @@
           <target>Sonstiges</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType OtherLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 1726438947" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Color</source>
+          <target>Farbe</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckColorLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 1052726422" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cutting</source>
+          <target>Schnitt</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckCuttingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 2498478525" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Features</source>
+          <target>Ausstattung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckFeaturesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 3969602393" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fit</source>
+          <target>Passform</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckFitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 409618266" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Measurement</source>
+          <target>Maße</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckMeasurementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 3973803661" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Packaging</source>
+          <target>Verpackung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckPackagingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 1881458705" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing</source>
+          <target>Verarbeitung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckProcessingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 2334832507" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quality</source>
+          <target>Qualität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckQualityLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 963850102" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Very high quality</source>
+          <target>Sehr hohe Qualität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckRatingALbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 799870163" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>High quality</source>
+          <target>Hohe Qualität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckRatingBLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 668373748" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Medium quality</source>
+          <target>Mittlere Qualität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckRatingCLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 2099438801" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Low quality</source>
+          <target>Niedrige Qualität</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckRatingDLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 390441065" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Smell</source>
+          <target>Geruch</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckSmellLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 2576971204" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Maximum quality check</source>
+          <target>Maximale Qualitätsprüfung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckTypeBigLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 3359954291" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Normal quality check</source>
+          <target>Normale Qualitätsprüfung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckTypeMediumLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 405197445" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Small quality check</source>
+          <target>Kleine Qualitätsprüfung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckTypeSmallLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 3385861499" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Washing</source>
+          <target>Wäsche</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckWashingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 3571222016" maxwidth="50" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Weight</source>
+          <target>Gewicht</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QltyCheckWeightLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3639031772 - NamedType 1579078647" maxwidth="100" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quality Check Documents</source>
+          <target>QS-Belege</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Warehouse Labels - NamedType QualityCheckDocumentsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3639031772 - NamedType 602955090" maxwidth="80" size-unit="char" translate="yes" xml:space="preserve">
           <source>Receiver was not printed on the carton</source>

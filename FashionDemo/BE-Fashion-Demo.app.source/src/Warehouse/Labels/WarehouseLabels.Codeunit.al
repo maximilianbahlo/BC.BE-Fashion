@@ -53,6 +53,48 @@ codeunit 5241259 "Warehouse Labels"
         MDEWarehouseJournalTok: Label 'MDE', Locked = true, MaxLength = 10;
         ScanCodeWeightLbl: Label 'WEIGHT', MaxLength = 20;
 
+        // ========================================
+        // QUALITY CHECK
+        // ========================================
+        QualityCheckNoSeriesTok: Label 'QS', Locked = true, MaxLength = 20;
+        QualityCheckDocumentsLbl: Label 'Quality Check Documents', MaxLength = 100;
+        QltyCheckCriteria010Tok: Label '010', Locked = true, MaxLength = 10;
+        QltyCheckCriteria020Tok: Label '020', Locked = true, MaxLength = 10;
+        QltyCheckCriteria030Tok: Label '030', Locked = true, MaxLength = 10;
+        QltyCheckCriteria040Tok: Label '040', Locked = true, MaxLength = 10;
+        QltyCheckCriteria050Tok: Label '050', Locked = true, MaxLength = 10;
+        QltyCheckCriteria060Tok: Label '060', Locked = true, MaxLength = 10;
+        QltyCheckCriteria070Tok: Label '070', Locked = true, MaxLength = 10;
+        QltyCheckCriteria080Tok: Label '080', Locked = true, MaxLength = 10;
+        QltyCheckCriteria090Tok: Label '090', Locked = true, MaxLength = 10;
+        QltyCheckCriteria100Tok: Label '100', Locked = true, MaxLength = 10;
+        QltyCheckCriteria110Tok: Label '110', Locked = true, MaxLength = 10;
+        QltyCheckPackagingLbl: Label 'Packaging', MaxLength = 50;
+        QltyCheckSmellLbl: Label 'Smell', MaxLength = 50;
+        QltyCheckWeightLbl: Label 'Weight', MaxLength = 50;
+        QltyCheckColorLbl: Label 'Color', MaxLength = 50;
+        QltyCheckFeaturesLbl: Label 'Features', MaxLength = 50;
+        QltyCheckQualityLbl: Label 'Quality', MaxLength = 50;
+        QltyCheckMeasurementLbl: Label 'Measurement', MaxLength = 50;
+        QltyCheckProcessingLbl: Label 'Processing', MaxLength = 50;
+        QltyCheckFitLbl: Label 'Fit', MaxLength = 50;
+        QltyCheckCuttingLbl: Label 'Cutting', MaxLength = 50;
+        QltyCheckWashingLbl: Label 'Washing', MaxLength = 50;
+        QltyCheckTypeBigTok: Label 'BIG', Locked = true, MaxLength = 20;
+        QltyCheckTypeMediumTok: Label 'MEDIUM', Locked = true, MaxLength = 20;
+        QltyCheckTypeSmallTok: Label 'SMALL', Locked = true, MaxLength = 20;
+        QltyCheckTypeBigLbl: Label 'Maximum quality check', MaxLength = 50;
+        QltyCheckTypeMediumLbl: Label 'Normal quality check', MaxLength = 50;
+        QltyCheckTypeSmallLbl: Label 'Small quality check', MaxLength = 50;
+        QltyCheckRatingATok: Label 'A', Locked = true, MaxLength = 10;
+        QltyCheckRatingBTok: Label 'B', Locked = true, MaxLength = 10;
+        QltyCheckRatingCTok: Label 'C', Locked = true, MaxLength = 10;
+        QltyCheckRatingDTok: Label 'D', Locked = true, MaxLength = 10;
+        QltyCheckRatingALbl: Label 'Very high quality', MaxLength = 50;
+        QltyCheckRatingBLbl: Label 'High quality', MaxLength = 50;
+        QltyCheckRatingCLbl: Label 'Medium quality', MaxLength = 50;
+        QltyCheckRatingDLbl: Label 'Low quality', MaxLength = 50;
+
     // ========================================
     // GETTERS: DEFICIENCY TASK CODES
     // ========================================
@@ -194,5 +236,199 @@ codeunit 5241259 "Warehouse Labels"
     procedure GetScanCodeWeightLbl(): Text[20]
     begin
         exit(ScanCodeWeightLbl);
+    end;
+
+    // ========================================
+    // GETTERS: QUALITY CHECK
+    // ========================================
+
+    procedure GetQualityCheckNoSeriesTok(): Code[20]
+    begin
+        exit(QualityCheckNoSeriesTok);
+    end;
+
+    procedure GetQualityCheckDocumentsLbl(): Text[100]
+    begin
+        exit(QualityCheckDocumentsLbl);
+    end;
+
+    procedure GetQltyCheckCriteria010Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria010Tok);
+    end;
+
+    procedure GetQltyCheckCriteria020Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria020Tok);
+    end;
+
+    procedure GetQltyCheckCriteria030Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria030Tok);
+    end;
+
+    procedure GetQltyCheckCriteria040Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria040Tok);
+    end;
+
+    procedure GetQltyCheckCriteria050Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria050Tok);
+    end;
+
+    procedure GetQltyCheckCriteria060Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria060Tok);
+    end;
+
+    procedure GetQltyCheckCriteria070Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria070Tok);
+    end;
+
+    procedure GetQltyCheckCriteria080Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria080Tok);
+    end;
+
+    procedure GetQltyCheckCriteria090Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria090Tok);
+    end;
+
+    procedure GetQltyCheckCriteria100Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria100Tok);
+    end;
+
+    procedure GetQltyCheckCriteria110Tok(): Code[10]
+    begin
+        exit(QltyCheckCriteria110Tok);
+    end;
+
+    procedure GetQltyCheckPackagingLbl(): Text[50]
+    begin
+        exit(QltyCheckPackagingLbl);
+    end;
+
+    procedure GetQltyCheckSmellLbl(): Text[50]
+    begin
+        exit(QltyCheckSmellLbl);
+    end;
+
+    procedure GetQltyCheckWeightLbl(): Text[50]
+    begin
+        exit(QltyCheckWeightLbl);
+    end;
+
+    procedure GetQltyCheckColorLbl(): Text[50]
+    begin
+        exit(QltyCheckColorLbl);
+    end;
+
+    procedure GetQltyCheckFeaturesLbl(): Text[50]
+    begin
+        exit(QltyCheckFeaturesLbl);
+    end;
+
+    procedure GetQltyCheckQualityLbl(): Text[50]
+    begin
+        exit(QltyCheckQualityLbl);
+    end;
+
+    procedure GetQltyCheckMeasurementLbl(): Text[50]
+    begin
+        exit(QltyCheckMeasurementLbl);
+    end;
+
+    procedure GetQltyCheckProcessingLbl(): Text[50]
+    begin
+        exit(QltyCheckProcessingLbl);
+    end;
+
+    procedure GetQltyCheckFitLbl(): Text[50]
+    begin
+        exit(QltyCheckFitLbl);
+    end;
+
+    procedure GetQltyCheckCuttingLbl(): Text[50]
+    begin
+        exit(QltyCheckCuttingLbl);
+    end;
+
+    procedure GetQltyCheckWashingLbl(): Text[50]
+    begin
+        exit(QltyCheckWashingLbl);
+    end;
+
+    procedure GetQltyCheckTypeBigTok(): Code[20]
+    begin
+        exit(QltyCheckTypeBigTok);
+    end;
+
+    procedure GetQltyCheckTypeMediumTok(): Code[20]
+    begin
+        exit(QltyCheckTypeMediumTok);
+    end;
+
+    procedure GetQltyCheckTypeSmallTok(): Code[20]
+    begin
+        exit(QltyCheckTypeSmallTok);
+    end;
+
+    procedure GetQltyCheckTypeBigLbl(): Text[50]
+    begin
+        exit(QltyCheckTypeBigLbl);
+    end;
+
+    procedure GetQltyCheckTypeMediumLbl(): Text[50]
+    begin
+        exit(QltyCheckTypeMediumLbl);
+    end;
+
+    procedure GetQltyCheckTypeSmallLbl(): Text[50]
+    begin
+        exit(QltyCheckTypeSmallLbl);
+    end;
+
+    procedure GetQltyCheckRatingATok(): Code[10]
+    begin
+        exit(QltyCheckRatingATok);
+    end;
+
+    procedure GetQltyCheckRatingBTok(): Code[10]
+    begin
+        exit(QltyCheckRatingBTok);
+    end;
+
+    procedure GetQltyCheckRatingCTok(): Code[10]
+    begin
+        exit(QltyCheckRatingCTok);
+    end;
+
+    procedure GetQltyCheckRatingDTok(): Code[10]
+    begin
+        exit(QltyCheckRatingDTok);
+    end;
+
+    procedure GetQltyCheckRatingALbl(): Text[50]
+    begin
+        exit(QltyCheckRatingALbl);
+    end;
+
+    procedure GetQltyCheckRatingBLbl(): Text[50]
+    begin
+        exit(QltyCheckRatingBLbl);
+    end;
+
+    procedure GetQltyCheckRatingCLbl(): Text[50]
+    begin
+        exit(QltyCheckRatingCLbl);
+    end;
+
+    procedure GetQltyCheckRatingDLbl(): Text[50]
+    begin
+        exit(QltyCheckRatingDLbl);
     end;
 }

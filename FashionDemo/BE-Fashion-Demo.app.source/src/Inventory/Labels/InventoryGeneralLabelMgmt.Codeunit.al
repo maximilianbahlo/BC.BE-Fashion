@@ -71,7 +71,9 @@ codeunit 5399153 "Inventory General Label Mgmt"
         LocHash101Tok: Label '101', Locked = true, MaxLength = 10;
         LocHash102Tok: Label '102', Locked = true, MaxLength = 10;
         LocHash103Tok: Label '103', Locked = true, MaxLength = 10;
+        LocQSTok: Label 'QS', Locked = true, MaxLength = 10;
         QAWarehouseLbl: Label 'QA-WH', MaxLength = 50;
+        QualityCheckWarehouseLbl: Label 'Location for Quality Check', MaxLength = 50;
         RawMaterialWarehouseLbl: Label 'RAW-MAT-WH', MaxLength = 50;
         ReturnsWarehouseLbl: Label 'RETURN-WH', MaxLength = 50;
         SampleWarehouseBinManagedLbl: Label 'SampleWarehouse', MaxLength = 50;
@@ -738,9 +740,19 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(LocHash103Tok);
     end;
 
+    procedure GetLocQSTok(): Code[10]
+    begin
+        exit(LocQSTok);
+    end;
+
     procedure GetQAWarehouseLbl(): Text[50]
     begin
         exit(QAWarehouseLbl);
+    end;
+
+    procedure GetQualityCheckWarehouseLbl(): Text[50]
+    begin
+        exit(QualityCheckWarehouseLbl);
     end;
 
     procedure GetRawMaterialWarehouseLbl(): Text[50]

@@ -87,6 +87,7 @@ codeunit 5241221 "Create Inventory Posting Setup"
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc101Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc102Tok());
         CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLoc103Tok());
+        CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocLbl.GetLocQSTok());
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;

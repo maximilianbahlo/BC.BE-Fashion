@@ -33,8 +33,10 @@ codeunit 5241260 "BE-Fashion Warehouse Impl" implements "Contoso Demo Data Modul
     procedure CreateMasterData()
     var
         CreateDeficiency: Codeunit "Create Deficiency";
+        CreateQualityCheck: Codeunit "Create Quality Check";
     begin
         CreateDeficiency.Run();
+        CreateQualityCheck.Run();
     end;
 
     procedure CreateTransactionalData()
