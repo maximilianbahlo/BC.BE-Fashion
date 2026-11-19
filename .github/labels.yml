@@ -1,0 +1,43 @@
+# Single source of truth for the PR labels: the PR label check and the AI tagging read this file,
+# and the AI prompt is built from the descriptions. Keep it aligned with .github/release.yml
+# (categories and excluded labels). Labels missing in a repository are created on demand with this
+# color and description. Format: one entry per label, keys name, color (6 hex digits), description (max 100 characters).
+- name: release-critical
+  color: B60205
+  description: Must be highlighted in the release notes
+- name: feature
+  color: 0E8A16
+  description: New functionality
+- name: task
+  color: 1D76DB
+  description: Improvement or small enhancement
+- name: refactor
+  color: 5319E7
+  description: Restructuring without behavior change
+- name: docu
+  color: 0075CA
+  description: Documentation only
+- name: obsolete
+  color: E99695
+  description: Deprecation or removal
+- name: bug
+  color: D73A4A
+  description: Bug fix
+- name: fix
+  color: D73A4A
+  description: Bug fix, same release notes category as bug
+- name: event
+  color: FBCA04
+  description: New or changed events; not in the release notes
+- name: billable
+  color: C5DEF5
+  description: Customer-billable work; not in the release notes
+- name: devops
+  color: BFD4F2
+  description: CI/CD, build or pipelines; not in the release notes
+- name: test
+  color: BFDADC
+  description: Tests only; not in the release notes
+- name: internal
+  color: EDEDED
+  description: Internal-only change; not in the release notes
