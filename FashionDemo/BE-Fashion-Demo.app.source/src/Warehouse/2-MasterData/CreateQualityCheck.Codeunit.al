@@ -1,6 +1,6 @@
 namespace BeTerna.Fashion.Demo.Warehouse;
 
-codeunit 5399188 "Create Quality Check"
+codeunit 5240882 "Create Quality Check"
 {
     Access = Internal;
     Permissions =
