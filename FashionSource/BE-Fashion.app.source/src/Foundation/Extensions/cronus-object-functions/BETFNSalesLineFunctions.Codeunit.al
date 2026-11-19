@@ -1140,7 +1140,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SeasonColour_LT: Record "BET FN Season Colour";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
         ColourFromItemNotAssignedToOrderSeasonErr: Label 'The colour "%1" from item "%2" is not assigned to order season "%3".', Comment = '%1 %2 %3';
+        IsHandled: Boolean;
     begin
+        OnBeforeCheckSeasonInSalesLine(SalesLine_PT, ThrowError_P, IsHandled);
+        if IsHandled then
+            exit(true);
+
         // Check if item is assigned to order season
         if not SalesHeaderFunctions_LC.CheckSeasonColour(1, SalesLine_PT."BET FN Order Type Variable") then
             exit(true);
@@ -1639,6 +1644,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSingleFashionAttributesForItemNo(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckSeasonInSalesLine(var SalesLine: Record "Sales Line"; var ThrowError: Boolean; var IsHandled: Boolean)
     begin
     end;
 
