@@ -5,21 +5,65 @@ on:
     branches:
       - main
     types:
+      - opened
+      - reopened
+      - ready_for_review
       - review_requested
 
 permissions:
+  actions: read
   contents: read
+  pull-requests: read
 
 concurrency:
-  group: bc-pr-review-intake-${{ github.event.pull_request.number }}-${{ github.event.requested_reviewer.login || 'none' }}
-  cancel-in-progress: true
+  group: bc-pr-review-intake-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 jobs:
   intake:
-    if: github.event.requested_reviewer.login == 'Copilot'
     runs-on: ubuntu-latest
     steps:
-      - name: Record pull request metadata
+      - name: Check review readiness
+        id: readiness
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          "should_run=false" >> $env:GITHUB_OUTPUT
+          $prJson = gh api "repos/$env:GH_REPO/pulls/$env:PR_NUMBER"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read pull request readiness.' }
+          $pr = $prJson | ConvertFrom-Json
+          $humanReviewers = @($pr.requested_reviewers | Where-Object { $_.type -eq 'User' })
+          if ($pr.state -ne 'open' -or $pr.draft -or $pr.base.ref -ne 'main' -or
+              $pr.head.sha -ne $env:HEAD_SHA -or
+              ($humanReviewers.Count -eq 0 -and @($pr.requested_teams).Count -eq 0)) {
+            Write-Host 'Waiting for an open, non-draft PR with a human reviewer or team requested at this head.'
+            return
+          }
+
+          $runsJson = gh api --paginate --slurp "repos/$env:GH_REPO/actions/workflows/pr-review-intake.yml/runs?event=pull_request&status=success&head_sha=$env:HEAD_SHA&per_page=100"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read previous review intake runs.' }
+          $acceptedStep = "Accept BCQuality review for PR #$env:PR_NUMBER"
+          foreach ($previous in (($runsJson | ConvertFrom-Json).workflow_runs)) {
+            if ([string]$previous.id -eq $env:GITHUB_RUN_ID) { continue }
+            $jobsJson = gh api --paginate --slurp "repos/$env:GH_REPO/actions/runs/$($previous.id)/jobs?per_page=100"
+            if ($LASTEXITCODE -ne 0) { throw "Could not read intake jobs for run $($previous.id)." }
+            $accepted = @(($jobsJson | ConvertFrom-Json).jobs |
+              Where-Object { $_.name -eq 'intake' } |
+              ForEach-Object { $_.steps } |
+              Where-Object { $_.name -eq $acceptedStep -and $_.conclusion -eq 'success' })
+            if ($accepted.Count -gt 0) {
+              Write-Host "BCQuality review already accepted for this PR head in intake run $($previous.id). Rerun its BC PR Review workflow to retry."
+              return
+            }
+          }
+          "should_run=true" >> $env:GITHUB_OUTPUT
+      - name: "Accept BCQuality review for PR #${{ github.event.pull_request.number }}"
+        if: steps.readiness.outputs.should_run == 'true'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}

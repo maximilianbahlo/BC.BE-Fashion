@@ -22,10 +22,17 @@ Write-Host "Installing ALCops analyzers..."
 Write-Host "  Output path: $outputPath"
 Write-Host "  Detect using: $env:artifact"
 
+# BC 28.x artifacts >= 28.4.54974 report .NET 10, but the net10.0 ALCops build needs the BC 29+ compiler (CodeAnalysis 18.x).
+$tfmArgs = @('--detect-using', $env:artifact, '--detect-from', 'bc-artifact')
+if ($env:artifact -match '/(\d+)\.\d+\.\d+\.\d+(/|$)') {
+    $tfm = if ([int]$Matches[1] -lt 29) { 'net8.0' } else { 'net10.0' }
+    Write-Host "  TFM (from BC major $($Matches[1])): $tfm"
+    $tfmArgs = @('--tfm', $tfm)
+}
+
 npx --yes @alcops/core download `
     --output $outputPath `
-    --detect-using $env:artifact `
-    --detect-from bc-artifact `
+    @tfmArgs `
     --version $version
 
 if ($LASTEXITCODE -ne 0) {

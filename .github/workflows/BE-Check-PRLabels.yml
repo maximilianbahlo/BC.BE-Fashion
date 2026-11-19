@@ -25,19 +25,22 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
 
-      - name: Assign labels
+      - name: Tag PR (AI)
         if: >-
           github.event.action != 'labeled' &&
           github.event.action != 'unlabeled' &&
-          github.event.pull_request.base.ref == 'main' &&
           github.event.pull_request.head.repo.full_name == github.repository
-        uses: mauroalderete/action-assign-labels@671a4ca2da0f900464c58b8b5540a1e07133e915 # v1.5.1
-        with:
-          pull-request-number: ${{ github.event.pull_request.number }}
-          github-token: ${{ github.token }}
-          conventional-commits: .github/ConventionalCommits.yml
-          maintain-labels-not-matched: true
-          apply-changes: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RELEASE_NOTES_FOUNDRY_ENDPOINT: ${{ secrets.RELEASE_NOTES_FOUNDRY_ENDPOINT }}
+          RELEASE_NOTES_FOUNDRY_API_KEY: ${{ secrets.RELEASE_NOTES_FOUNDRY_API_KEY }}
+          RELEASE_NOTES_MODEL: ${{ vars.RELEASE_NOTES_MODEL }}
+        run: |
+          . ./scripts/Checks/Set-PullRequestAI.ps1
+          Invoke-PullRequestAI
 
       - name: Run Check
         shell: pwsh

@@ -10,6 +10,68 @@ param (
     [Hashtable]$parameters
 )
 
+function Get-PackagePayloadHashes([string]$packagePath, [string]$packageName) {
+    $hashes = [System.Collections.Generic.Dictionary[string, string]]::new([StringComparer]::Ordinal)
+    $archive = [System.IO.Compression.ZipFile]::OpenRead($packagePath)
+    try {
+        foreach ($entry in $archive.Entries) {
+            # Compare the delivered files, not NuGet-generated metadata or ZIP timestamps.
+            if (!$entry.Name -or $entry.FullName -in @('[Content_Types].xml', '_rels/.rels', '.signature.p7s', "$packageName.nuspec") -or
+                $entry.FullName -match '^package/services/metadata/core-properties/[0-9a-f]{32}\.psmdcp$') {
+                continue
+            }
+            $stream = $entry.Open()
+            try {
+                $hashes.Add($entry.FullName, (Get-FileHash -InputStream $stream -Algorithm SHA256 -ErrorAction Stop).Hash)
+            }
+            finally {
+                $stream.Dispose()
+            }
+        }
+    }
+    finally {
+        $archive.Dispose()
+    }
+    return ,$hashes
+}
+
+function Confirm-PublishedPackage([uri]$feedUrl, [string]$token, [string]$packageName, [string]$packageVersion, [string]$packagePath) {
+    if (!$feedUrl.IsAbsoluteUri -or $feedUrl.Scheme -ne 'https') {
+        throw 'MMI package verification requires an HTTPS NuGet feed URL.'
+    }
+    $credential = [pscredential]::new('user', (ConvertTo-SecureString $token -AsPlainText -Force))
+    $index = Invoke-RestMethod -Uri $feedUrl -Authentication Basic -Credential $credential -ErrorAction Stop
+    [uri]$flatContainer = $index.resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' } |
+        Select-Object -First 1 -ExpandProperty '@id'
+    if (!$flatContainer -or !$flatContainer.IsAbsoluteUri -or $flatContainer.Scheme -ne 'https' -or
+        $flatContainer.Authority -ne $feedUrl.Authority) {
+        throw 'The MMI NuGet service index did not advertise a package download endpoint on the configured HTTPS feed host.'
+    }
+
+    $id = $packageName.ToLowerInvariant()
+    $downloadUrl = "$($flatContainer.AbsoluteUri.TrimEnd('/'))/$id/$packageVersion/$id.$packageVersion.nupkg"
+    $downloadPath = Join-Path (Split-Path -Parent $packagePath) 'published.nupkg'
+    try {
+        Invoke-RestMethod -Uri $downloadUrl -Authentication Basic -Credential $credential -OutFile $downloadPath -ErrorAction Stop
+        $local = Get-PackagePayloadHashes -packagePath $packagePath -packageName $packageName
+        $published = Get-PackagePayloadHashes -packagePath $downloadPath -packageName $packageName
+        if ($local.Count -eq 0 -or $local.Count -ne $published.Count) {
+            return $false
+        }
+        foreach ($path in $local.Keys) {
+            if (!$published.ContainsKey($path) -or $local[$path] -ne $published[$path]) {
+                return $false
+            }
+        }
+        return $true
+    }
+    finally {
+        if (Test-Path -LiteralPath $downloadPath) {
+            Remove-Item -LiteralPath $downloadPath -Force
+        }
+    }
+}
+
 $secrets = $Env:Secrets | ConvertFrom-Json
 $context = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($secrets.DevOpsMMIFeedContext)) | ConvertFrom-Json
 
@@ -55,5 +117,29 @@ Get-Item -Path (Join-Path "$($parameters.appsFolder)" "*.app") | ForEach-Object 
     dotnet pack "$projectFile" -p:NuspecFile="$nuspecPath" -p:NuspecBasePath="$tempNugetFolder" --output "$tempFolder"
     
     $package = Get-Item -Path (Join-Path "$tempFolder" "*.nupkg") | Select-Object -First 1
-    Push-BcNuGetPackage -nuGetServerUrl $context.serverUrl -nuGetToken $context.token -bcNuGetPackage "$package"
+    try {
+        Push-BcNuGetPackage -nuGetServerUrl $context.serverUrl -nuGetToken $context.token -bcNuGetPackage "$package"
+    }
+    catch {
+        $exception = $_.Exception
+        while ($exception -and $exception -isnot [Microsoft.PowerShell.Commands.HttpResponseException]) {
+            $exception = $exception.InnerException
+        }
+        # BcContainerHelper can flatten the HTTP response into an exception message.
+        $duplicateMessage = [regex]::Escape("Response status code does not indicate success: 409 (Conflict - The feed already contains '$packageName $packageVersion'.")
+        $isConflict = if ($exception) {
+            $exception.Response.StatusCode -eq [System.Net.HttpStatusCode]::Conflict
+        }
+        else {
+            $_.Exception.Message -match "^$duplicateMessage"
+        }
+        if (!$isConflict) {
+            throw
+        }
+        if (!(Confirm-PublishedPackage -feedUrl $context.serverUrl -token $context.token -packageName $packageName `
+                    -packageVersion $packageVersion -packagePath $package.FullName)) {
+            throw "MMI package '$packageName $packageVersion' already exists with different contents. Publish the changed app or scripts under a new package version."
+        }
+        Write-Host "MMI package '$packageName $packageVersion' is already published with identical contents; skipping duplicate upload."
+    }
 }

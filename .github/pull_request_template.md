@@ -1,17 +1,12 @@
 ## Summary
-<!--- Write a summary manually or generate one with GitHub Copilot in the PR description editor. -->
+<!--- Filled in automatically by AI for same-repository PRs (block between the ai-summary markers, refreshed on every push). Add your own notes above or below it. -->
 
-## Checklists
-<!--- Go over all the following points, and put an `x` in all the boxes that apply. -->
+## Checklist
+<!--- Title, label and summary are set by AI and checked by the PR label check. Only tick what a human has to judge. -->
 
-**Author**
-- [ ] Meaningful Pull Request Title (for Release Notes)
-- [ ] At least one valid label added (assigned automatically only for same-repository PRs to `main`)
-
-**Reviewer**
-- [ ] Summary exists
-- [ ] At least one valid label exists (`fix`, `bug`, `feature`, `task`, `event`, `billable`, `refactor`, `docu`, `devops`, `test`, `obsolete`, `internal`, or `release-critical`)
-- [ ] No breaking changes
+- [ ] AI label, title and summary match the change (fix them if not; valid labels: `.github/labels.yml`)
+- [ ] No breaking changes (or they are called out in the summary)
+- [ ] Tested, or a test was added where it matters
 
 ## Additional Notes & Links
 [DevOps Board](https://dev.azure.com/BE-terna-Development/BC%20DACH/)

@@ -1,21 +1,18 @@
+. "$PSScriptRoot/Get-PullRequestLabelSet.ps1"
+
 function Invoke-PullRequestLabelCheck {
 	<#
 	.SYNOPSIS
 	Ensures pull requests have at least one label for proper changelog categorization.
 	
 	.DESCRIPTION
-	According to release.yml and ConventionalCommits.yml, PRs should be labeled with:
-	fix, bug, feature, task, event, billable, refactor, docu, devops, test,
-	obsolete, internal, or release-critical.
+	PRs should carry at least one label from .github/labels.yml (aligned with release.yml).
 	This ensures PRs appear correctly in release notes.
 	#>
 	[CmdletBinding()]
 	param()
 
-	$requiredLabels = @(
-		'fix', 'bug', 'feature', 'task', 'event', 'billable',
-		'refactor', 'docu', 'devops', 'test', 'obsolete', 'internal', 'release-critical'
-	)
+	$requiredLabels = @(Get-PullRequestLabelSet | ForEach-Object { $_.Name })
 
 	# Get labels from GitHub Actions context (passed as comma-separated string)
 	$labelsString = $env:PR_LABELS
@@ -32,7 +29,7 @@ function Invoke-PullRequestLabelCheck {
 		}
 		Write-Error ""
 		Write-Error "Labels ensure proper categorization in release notes."
-		Write-Error "See: .github/release.yml and ConventionalCommits.yml"
+		Write-Error "See: .github/release.yml"
 		Write-Error "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 		exit 1
 	}
