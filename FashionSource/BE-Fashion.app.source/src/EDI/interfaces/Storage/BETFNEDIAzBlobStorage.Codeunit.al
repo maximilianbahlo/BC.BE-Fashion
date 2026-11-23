@@ -515,6 +515,8 @@
         ContainerRegex := '[a-z0-9](?!.*--)[a-z0-9-]{1,61}[a-z0-9]';
         BlobRegex := '.{1,1024}';
         BlobUriRegex := '^http[s]?:\/\/(' + StorageAccountRegex + ')\.blob.core.windows.net\/(?:(\$root|(?:' + ContainerRegex + '))\/)?(' + BlobRegex + ')$';
+        // an encoded path separator (%2f) hides the container from the regex and ends up in the blob name
+        URI := Regex.Replace(URI, '(?i)%2f', '/');
         Regex.Match(URI, BlobUriRegex, 0, TempMatches);
         Regex.Groups(TempMatches, TempGroups);
         if TempGroups.Get(1) then
