@@ -345,8 +345,8 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Rec."Location Code 1" := Loc1_P;
             Rec."Location Code 2" := Loc2_P;
             Rec."Item Colour" := Col_P;
-            Rec.Code := CopyStr(Code_P, 0, MaxStrLen(Rec.Code));
-            Rec.Description := CopyStr(Description_P, 0, MaxStrLen(Rec.Description));
+            Rec.Code := CopyStr(Code_P, 1, MaxStrLen(Rec.Code));
+            Rec.Description := CopyStr(Description_P, 1, MaxStrLen(Rec.Description));
             Rec."From-Location Code" := InQty_PT."From-Location Code";
             Rec."To-Location Code" := InQty_PT."To-Location Code";
             Rec."Item No." := InQty_PT."Item No.";
