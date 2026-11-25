@@ -220,10 +220,6 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferLine_LT."BET FN Source No" := ComponentProvidingLine_PT."Document No.";
         TransferLine_LT."BET FN Source Line No" := ComponentProvidingLine_PT."Line No.";
 
-        TransferLine_LT."Dimension Set ID" := TransferHeader_PT."Dimension Set ID";
-        TransferLine_LT."Shortcut Dimension 1 Code" := TransferHeader_PT."Shortcut Dimension 1 Code";
-        TransferLine_LT."Shortcut Dimension 2 Code" := TransferHeader_PT."Shortcut Dimension 2 Code";
-
         OnBeforeInsertTransferLine(TransferLine_LT, ComponentProvidingLine_PT);
 
         TransferLine_LT.Modify();
