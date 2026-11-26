@@ -104,6 +104,16 @@ page 5079215 "BET FN Colours"
                     RunPageView = sorting("Colour Code");
                     Visible = true;
                 }
+                action("Season Colours")
+                {
+                    Caption = 'Season Colours';
+                    ToolTip = 'View the season colours for the selected colour.';
+                    Image = Category;
+                    RunObject = page "BET FN Season Colours";
+                    RunPageLink = "Colour Code" = field(Code);
+                    RunPageMode = View;
+                    RunPageView = sorting("Item No.", "Colour Code", "Season Code");
+                }
             }
 
         }
