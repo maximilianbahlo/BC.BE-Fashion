@@ -1132,7 +1132,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             ImageWRG.Validate("Item Id", ItemId);
             ImageWRG.Validate("Color Id", ColorId);
             GetWAIRAttachmentType(BETFNFashionDocument, BETFNAttachmentType);
-            ImageWRG.Validate(Type, BETFNAttachmentType."WAIR Attachment Type");
+            // ImageWRG.Validate(Type, BETFNAttachmentType."WAIR Attachment Type"); // TODO 51287 
             TenantMedia.SetLoadFields(ID);
             case BETFNFashionDocument."Storage Type Ex" of
                 BETFNFashionDocument."Storage Type Ex"::"Azure Blob Storage":
@@ -1215,7 +1215,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         BETFNFashionDocument.TestField("Attachment Type");
 
-        BETFNAttachmentType.SetLoadFields("WAIR Attachment Type");
+        // BETFNAttachmentType.SetLoadFields("WAIR Attachment Type"); // TODO 51287
         if not BETFNAttachmentType.Get(BETFNFashionDocument."Attachment Type") then
             Error(WAIRAttachmentTypeNotFoundErr, BETFNFashionDocument."Attachment Type");
     end;

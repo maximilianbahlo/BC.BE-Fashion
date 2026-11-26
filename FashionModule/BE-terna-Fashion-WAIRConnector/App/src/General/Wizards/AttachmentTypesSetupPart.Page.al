@@ -26,7 +26,10 @@ page 5241093 "Attachment Types Setup Part"
                 }
                 field("WAIR Attachment Type"; Rec."WAIR Attachment Type")
                 {
-
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#51287 Pending removal - Dependency changed (will be removed soon)';
+                    ObsoleteTag = '29.1';
+                    Visible = false;
                 }
             }
         }
