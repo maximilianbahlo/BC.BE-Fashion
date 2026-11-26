@@ -16,6 +16,9 @@ page 5407571 "BET FN Price Notif. Worksheet"
         tabledata "Item" = r,
         tabledata "Item Variant" = r,
         tabledata "Location" = r;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#51306 Pending removal - Replaced with "BET FN Price Notifications" (will be removed in [31.1])';
+    ObsoleteTag = '29.1';
 
     layout
     {
