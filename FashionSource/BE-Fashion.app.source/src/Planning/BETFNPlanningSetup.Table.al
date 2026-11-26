@@ -10,6 +10,7 @@ table 5138637 "BET FN Planning Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Planning Setup";
     Permissions = tabledata "AllObjWithCaption" = r;
 
     fields

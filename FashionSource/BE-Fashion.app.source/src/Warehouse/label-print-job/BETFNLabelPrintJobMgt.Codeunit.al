@@ -141,7 +141,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         HideDialog_L: Boolean;
         IsHandled_L: Boolean;
         OpenCard_L: Boolean;
@@ -202,8 +201,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";
                 end else begin
                     FashionSetup_LT.Get();
-                    if FashionSetup_LT."Retail Price Group" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+                    FashionSetup_LT.TestField("Retail Price Group");
                     GetSalesPrice(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", UnitPrice_L, LabelPrice_L,
                                   WarehouseReceiptLine_LT."Unit of Measure Code", 1, FashionSetup_LT."Retail Price Group", WarehouseReceiptHeader_PT."Posting Date", WarehouseReceiptHeader_PT."BET FN Currency Code");
                 end;
@@ -242,7 +240,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         HideDialog_L: Boolean;
         IsHandled_L: Boolean;
         OpenCard_L: Boolean;
@@ -303,8 +300,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";
                 end else begin
                     FashionSetup_LT.Get();
-                    if FashionSetup_LT."Retail Price Group" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+                    FashionSetup_LT.TestField("Retail Price Group");
                     GetSalesPrice(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, PostedWhseReceiptLine_LT."Item No.", PostedWhseReceiptLine_LT."Variant Code", UnitPrice_L, LabelPrice_L,
                                   PostedWhseReceiptLine_LT."Unit of Measure Code", 1, FashionSetup_LT."Retail Price Group", PostedWhseReceiptHeader_PT."Posting Date", PostedWhseReceiptHeader_PT."BET FN Currency Code");
                 end;
@@ -450,7 +446,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         SalesLine_LT: Record "Sales Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         HideDialog_L: Boolean;
         IsHandled_L: Boolean;
         OpenCard_L: Boolean;
@@ -511,8 +506,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     LabelPrice_L := SalesLine_LT."BET FN Label Price LCY";
                 end else begin
                     FashionSetup_LT.Get();
-                    if FashionSetup_LT."Retail Price Group" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+                    FashionSetup_LT.TestField("Retail Price Group");
                     GetSalesPrice(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, WarehouseShipmentLine_LT."Item No.", WarehouseShipmentLine_LT."Variant Code", UnitPrice_L, LabelPrice_L,
                                   WarehouseShipmentLine_LT."Unit of Measure Code", 1, FashionSetup_LT."Retail Price Group", WarehouseShipmentHeader_PT."Posting Date", WarehouseShipmentHeader_PT."BET FN Currency Code");
                 end;

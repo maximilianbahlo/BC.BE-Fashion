@@ -275,12 +275,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     /// Test No Series.
     /// </summary>
     procedure TestNoSeries()
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNPDMSetup.Get();
-        if BETFNPDMSetup."Prod. Admeasurement Scale Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", BETFNPDMSetup.FieldNo("Prod. Admeasurement Scale Nos."));
+        BETFNPDMSetup.TestField("Prod. Admeasurement Scale Nos.");
     end;
 
     /// <summary>

@@ -379,7 +379,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         TransferLine_LT: Record "Transfer Line";
         ToLocation: Record Location;
         TransferRoute: Record "Transfer Route";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ErrorInfo: ErrorInfo;
         QtyToTransfer_L: Decimal;
         NextLineNo_L: Integer;
@@ -391,8 +390,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         if ToLocation_P = '' then
             Error(NoDestinationLocationChosenErr);
         QualityCheckSetup_LT.Get();
-        if QualityCheckSetup_LT."Quality Check Doc.PostingGroup" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Quality Check Setup", QualityCheckSetup_LT.FieldNo("Quality Check Doc.PostingGroup"));
+        QualityCheckSetup_LT.TestField("Quality Check Doc.PostingGroup");
 
         QualityCheckLine_LT.Reset();
         QualityCheckLine_LT.SetRange("Document No.", QualityCheckHeader_PT."No.");

@@ -280,12 +280,9 @@ table 5138689 "BET FN Admeasurement Scale"
     /// Test No Series.
     /// </summary>
     procedure TestNoSeries()
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNPDMSetupGlobal.Get();
-        if BETFNPDMSetupGlobal."Admeasurement Scale Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", BETFNPDMSetupGlobal.FieldNo("Admeasurement Scale Nos."));
+        BETFNPDMSetupGlobal.TestField("Admeasurement Scale Nos.");
     end;
 
     /// <summary>

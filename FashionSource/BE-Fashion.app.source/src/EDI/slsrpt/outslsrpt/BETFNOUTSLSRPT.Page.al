@@ -177,8 +177,7 @@ page 5079424 "BET FN OUT SLSRPT"
                         exit;
 
                     BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                    if BETFNEDISetup."SLSRPT Message name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("SLSRPT Message name"));
+                    BETFNEDISetup.TestField("SLSRPT Message name");
 
                     RecordVariant := Rec;
                     BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."SLSRPT Message name", RecordVariant);

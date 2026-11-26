@@ -10,6 +10,7 @@ table 5138661 "BET FN PDM Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN PDM Setup";
 
     fields
     {

@@ -164,7 +164,6 @@ codeunit 5407732 "BET FN Register Component Prov"
     procedure InsertTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header")
     var
         BETFNProvidingSetup: Record "BET FN Providing Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         TransferHeader_PT.Init();
         TransferHeader_PT."No." := '';
@@ -178,8 +177,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_PT."BET FN Source No" := ComponentProvidingHeader_PT."No.";
 
         BETFNProvidingSetup.Get();
-        if BETFNProvidingSetup."Comp. Transfer GenB.Post. Grp." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", BETFNProvidingSetup.FieldNo("Comp. Transfer GenB.Post. Grp."));
+        BETFNProvidingSetup.TestField("Comp. Transfer GenB.Post. Grp.");
         TransferHeader_PT.Validate("BET FN General Bus Post Gr", BETFNProvidingSetup."Comp. Transfer GenB.Post. Grp.");
 
         FillTransHeaderDimensionValues(TransferHeader_PT, ComponentProvidingHeader_PT);

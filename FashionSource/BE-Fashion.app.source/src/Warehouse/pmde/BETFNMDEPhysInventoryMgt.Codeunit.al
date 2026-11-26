@@ -668,16 +668,13 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseEntry_LT: Record "Warehouse Entry";
         WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
         WarehouseJournalLine_LT: Record "Warehouse Journal Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNWarehouseJnlLnFuncs: Codeunit "BET FN Warehouse Jnl Ln Funcs";
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         DocumentNo_L: Code[20];
     begin
         BEWarehouseSetup_LT.Get();
-        if BEWarehouseSetup_LT."Phys. Invt. W. T. Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Phys. Invt. W. T. Name"));
-        if BEWarehouseSetup_LT."Phys. Invt. W. B. Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Phys. Invt. W. B. Name"));
+        BEWarehouseSetup_LT.TestField("Phys. Invt. W. T. Name");
+        BEWarehouseSetup_LT.TestField("Phys. Invt. W. B. Name");
         SourceCodeSetup_LT.Get();
         WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Phys. Invt. W. T. Name", BEWarehouseSetup_LT."Phys. Invt. W. B. Name", InventoryBuffer_PT."Location Code");
         WarehouseJournalBatch_LT.TestField("No. Series", '');

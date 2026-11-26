@@ -16,7 +16,6 @@
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNLocationGroup: Record "BET FN Location Group";
         Location: Record Location;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LocationWithHighestAvailability: Code[10];
         HighestAvailability: Decimal;
         ImmediateAvailableQty: Decimal;
@@ -24,8 +23,7 @@
     begin
 
         BETFNItemRequestSetup.Get();
-        if BETFNItemRequestSetup."Availability Location Group" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Item Request Setup", BETFNItemRequestSetup.FieldNo("Availability Location Group"));
+        BETFNItemRequestSetup.TestField("Availability Location Group");
 
         LocationFilter := BETFNLocationGroup.GetLocationFilter(BETFNItemRequestSetup."Availability Location Group", CompanyName());
 

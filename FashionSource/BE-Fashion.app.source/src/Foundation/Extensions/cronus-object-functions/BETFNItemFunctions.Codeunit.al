@@ -144,7 +144,6 @@ codeunit 5079410 "BET FN Item Functions"
         ItemVariant: Record "Item Variant";
         BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -158,8 +157,7 @@ codeunit 5079410 "BET FN Item Functions"
         ItemVariant.SetRange("Item No.", Item."No.");
         BETFNFashionSetup.Get();
 
-        if BETFNFashionSetup."GTIN Codes" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("GTIN Codes"));
+        BETFNFashionSetup.TestField("GTIN Codes");
 
         if ItemVariant.Find('-') then
             repeat
@@ -949,8 +947,7 @@ codeunit 5079410 "BET FN Item Functions"
 
     begin
         BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Current Purchase Season" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+        BETFNFashionSetup.TestField("Current Purchase Season");
 #pragma warning disable AL0432
         if not BETFNProductPlanning.PlanExistsForItem(Item, BETFNProductPlanning) then
 #pragma warning restore AL0432

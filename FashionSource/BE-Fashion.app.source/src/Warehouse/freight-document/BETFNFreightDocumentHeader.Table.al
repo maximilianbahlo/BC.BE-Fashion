@@ -440,13 +440,11 @@ table 5079332 "BET FN Freight Document Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         TestField(Status, Status::Open);
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Freight List Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Freight List Nos."));
+            FashionSetup_LT.TestField("Freight List Nos.");
             if NoSeries.AreRelated(FashionSetup_LT."Freight List Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -477,12 +475,10 @@ table 5079332 "BET FN Freight Document Header"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         FreightDocumentHeader_LT: Record "BET FN Freight Document Header";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FreightDocumentHeader_LT := Rec;
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Freight List Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Freight List Nos."));
+        FashionSetup_LT.TestField("Freight List Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocHeader_PT."No. Series",
            FreightDocumentHeader_LT."No. Series")
         then begin

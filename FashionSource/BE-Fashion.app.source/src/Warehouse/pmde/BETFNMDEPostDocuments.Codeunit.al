@@ -1736,14 +1736,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WarehouseJournalBatch: Record "Warehouse Journal Batch";
         WarehouseJournalTemplate: Record "Warehouse Journal Template";
         WarehouseJnlLnFuncs: Codeunit "BET FN Warehouse Jnl Ln Funcs";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //Warehouse Journal Line aus MDE Process Container füllen. Entry Type muss außerhalb gefüllt werden
         BETFNBEWarehouseSetup.Get();
-        if BETFNBEWarehouseSetup."MDE Whse. J. Template" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("MDE Whse. J. Template"));
-        if BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("MDE Whse. J. Batch Name"));
+        BETFNBEWarehouseSetup.TestField("MDE Whse. J. Template");
+        BETFNBEWarehouseSetup.TestField("MDE Whse. J. Batch Name");
 
         Location.Get(CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(Location.Code)));
 
@@ -1802,14 +1799,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
         FromBin: Record Bin;
         ToBin: Record Bin;
         Location: Record Location;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //Warehouse Journal Line aus Bin Content füllen. Entry Type muss außerhalb gefüllt werden
         BETFNBEWarehouseSetup.Get();
-        if BETFNBEWarehouseSetup."MDE Whse. J. Template" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("MDE Whse. J. Template"));
-        if BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("MDE Whse. J. Batch Name"));
+        BETFNBEWarehouseSetup.TestField("MDE Whse. J. Template");
+        BETFNBEWarehouseSetup.TestField("MDE Whse. J. Batch Name");
 
         Location.Get(BinContent."Location Code");
 

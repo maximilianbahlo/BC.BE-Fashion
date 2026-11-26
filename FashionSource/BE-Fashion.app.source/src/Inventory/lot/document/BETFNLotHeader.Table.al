@@ -526,8 +526,7 @@ table 5079211 "BET FN Lot Header"
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
-        if BETFNFashionSetup."GTIN Codes" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("GTIN Codes"));
+        BETFNFashionSetup.TestField("GTIN Codes");
 
         ItemReference2.Reset();
         ItemReference2.SetCurrentKey("Item No.");

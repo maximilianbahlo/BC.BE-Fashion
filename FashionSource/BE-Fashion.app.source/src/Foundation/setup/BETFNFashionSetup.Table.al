@@ -10,6 +10,7 @@ table 5079200 "BET FN Fashion Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Fashion Setup";
     Permissions = tabledata "BET FN Fashion Setup" = r,
         tabledata "G/L Account" = r,
         tabledata "Inventory Setup" = rm;
@@ -1555,15 +1556,13 @@ table 5079200 "BET FN Fashion Setup"
     procedure IsTestDatabase(ShowErrorIfDatabasIsNoTestDatabase: Boolean): Boolean
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNFashionSetup.Reset();
         if not BETFNFashionSetup.FindFirst() then
             exit(false);
 
         if ShowErrorIfDatabasIsNoTestDatabase then
-            if not BETFNFashionSetup."Test Database" then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Test Database"));
+            BETFNFashionSetup.TestField("Test Database", true);
 
         exit(BETFNFashionSetup."Test Database");
     end;

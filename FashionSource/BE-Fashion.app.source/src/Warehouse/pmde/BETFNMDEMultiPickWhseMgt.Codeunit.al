@@ -566,7 +566,6 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
         ReturnValue: Code[20];
         NoOfKLTs_L: Integer;
@@ -589,8 +588,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             PickingCarriageHeader_PT.Type::"One Item Order":
                 begin
                     BEWarehouseSetup_LT.Get();
-                    if not BEWarehouseSetup_LT."Activate One Item Orders" then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Activate One Item Orders"));
+                    BEWarehouseSetup_LT.TestField("Activate One Item Orders", true);
                     BEWarehouseSetup_LT.TestField("No. of. Order per Pick");
                     NoOfWhseShipmentsToCollect_L := BEWarehouseSetup_LT."No. of. Order per Pick";
                 end;

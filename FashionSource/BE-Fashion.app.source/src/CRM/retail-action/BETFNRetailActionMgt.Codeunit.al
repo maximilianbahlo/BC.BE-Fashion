@@ -107,15 +107,13 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         ItemVariant_LT: Record "Item Variant";
         TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Date_L: Date;
     begin
         if RetailActionAssigned_PT."Item No." = '' then
             exit;
 
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Retail Price Group" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+        FashionSetup_LT.TestField("Retail Price Group");
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", RetailActionAssigned_PT."Item No.");
         if ItemVariant_LT.FindFirst() then begin

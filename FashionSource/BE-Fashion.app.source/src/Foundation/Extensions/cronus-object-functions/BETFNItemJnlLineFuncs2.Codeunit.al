@@ -36,7 +36,6 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         SalesLine: Record "Sales Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if ItemNetChange > 0 then begin
             IsHandled := true;
@@ -53,8 +52,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 
         BETFNFashionSetup.Get();
         if BETFNFashionSetup."Check Current Sales Season" then
-            if BETFNFashionSetup."Current Sales Season" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Sales Season"));
+            BETFNFashionSetup.TestField("Current Sales Season");
         SalesLine."BET FN Order Type Variable" := BETFNFashionSetup."Sales Reorder Order Type";
 
         SalesLine."BET FN Colour" := ItemJournalLine."BET FN Colour";

@@ -261,8 +261,7 @@ page 5079460 "BET FN IN ORDERS List"
                             //INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
                             BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
 
-                            if BETFNEDISetup."ORDERS Message name" = '' then
-                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+                            BETFNEDISetup.TestField("ORDERS Message name");
 
                             RecordVariant := BETFNINORDERSHeader;
                             BETFNINEDIMessageMgt.Check(BETFNEDISetup."ORDERS Message name", RecordVariant, false);
@@ -295,8 +294,7 @@ page 5079460 "BET FN IN ORDERS List"
                             //INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
                             BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
 
-                            if BETFNEDISetup."ORDERS Message name" = '' then
-                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+                            BETFNEDISetup.TestField("ORDERS Message name");
 
                             RecordVariant := BETFNINORDERSHeader;
                             BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDERS Message name", RecordVariant, true, false, false);

@@ -513,7 +513,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         WarehouseJournalTemplate_LT: Record "Warehouse Journal Template";
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo_L: Integer;
         BaseQuantityErr: Label 'Item journal line %1 for item %2 has inconsistent base quantities in its warehouse journal follow-up. Check the unit of measure and quantity before posting.', Comment = '%1 = document, %2 = item';
     begin
@@ -524,10 +523,8 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                    ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."From Bin Code"))
                 then begin
                     BEWarehouseSetup_LT.Get();
-                    if BEWarehouseSetup_LT."Whse. Cor. J. Template" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Template"));
-                    if BEWarehouseSetup_LT."Whse. Cor. J. Batch Name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
+                    BEWarehouseSetup_LT.TestField("Whse. Cor. J. Template");
+                    BEWarehouseSetup_LT.TestField("Whse. Cor. J. Batch Name");
                     WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
                     WarehouseJournalBatch_LT.ReadIsolation(IsolationLevel::UpdLock);
                     WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", WarehouseJournalLine_PT."Location Code");

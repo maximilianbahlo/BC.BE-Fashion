@@ -10,6 +10,7 @@ table 5079339 "BET FN Commission Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Commission Setup";
 
     fields
     {

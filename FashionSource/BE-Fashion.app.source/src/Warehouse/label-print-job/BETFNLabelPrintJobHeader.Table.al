@@ -188,12 +188,10 @@ table 5079320 "BET FN Label Print Job Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Label Print Job Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Label Print Job Nos."));
+            FashionSetup_LT.TestField("Label Print Job Nos.");
             if NoSeries.AreRelated(FashionSetup_LT."Label Print Job Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -214,11 +212,9 @@ table 5079320 "BET FN Label Print Job Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Label Print Job Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Label Print Job Nos."));
+        FashionSetup_LT.TestField("Label Print Job Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Label Print Job Nos.", xLabelPrintJobHeader_PT."No. Series", LabelPrintJobHeader_PT."No. Series") then begin
             Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);

@@ -144,13 +144,10 @@ table 5138708 "BET FN Collection Header"
     end;
 
     trigger OnInsert()
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         PDMSetup_GT.Get();
         if "No." = '' then begin
-            if PDMSetup_GT.Collections = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
+            PDMSetup_GT.TestField(Collections);
             if NoSeries.AreRelated(PDMSetup_GT.Collections, xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -171,19 +168,15 @@ table 5138708 "BET FN Collection Header"
     /// <param name="OldColl_PT">Record "BET FN Collection Header".</param>
     /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldColl_PT: Record "BET FN Collection Header"): Boolean
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Collection_GT := Rec;
         PDMSetup_GT.Get();
-        if PDMSetup_GT.Collections = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
+        PDMSetup_GT.TestField(Collections);
         if NoSeries.LookupRelatedNoSeries(PDMSetup_GT.Collections, OldColl_PT."No. Series",
            OldColl_PT."No. Series")
         then begin
             PDMSetup_GT.Get();
-            if PDMSetup_GT.Collections = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
+            PDMSetup_GT.TestField(Collections);
             Rec := Collection_GT;
             Rec."No." := NoSeries.GetNextNo(OldColl_PT."No. Series");
             exit(true);

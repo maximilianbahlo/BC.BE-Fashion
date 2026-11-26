@@ -417,12 +417,10 @@ table 5079418 "BET FN Advice Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             FashionSetup_LT.Get();
-            if FashionSetup_LT."Advices" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
+            FashionSetup_LT.TestField("Advices");
             if NoSeries.AreRelated(FashionSetup_LT.Advices, xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -440,11 +438,9 @@ table 5079418 "BET FN Advice Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Advices" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
+        FashionSetup_LT.TestField("Advices");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Advices,
            OldQualityControlHeader_PT."No. Series", "No. Series")
         then begin

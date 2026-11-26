@@ -150,12 +150,10 @@ table 5079487 "BET FN EDI Event Journal"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "Event No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."Event Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Event Nos."));
+            EDISetup_LT.TestField("Event Nos.");
             if NoSeries.AreRelated(EDISetup_LT."Event Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

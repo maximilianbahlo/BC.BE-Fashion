@@ -137,7 +137,6 @@ codeunit 5407595 "BET FN Comp. Prov. Cancel Mgt."
     local procedure CreateNewTransferHeader(PurchaseHeader: Record "Purchase Header"; TransferShipmentHeader: Record "Transfer Shipment Header"; var TransferHeader: Record "Transfer Header")
     var
         BETFNProvidingSetup: Record "BET FN Providing Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         TransferHeader.Init();
         TransferHeader."No." := '';
@@ -152,8 +151,7 @@ codeunit 5407595 "BET FN Comp. Prov. Cancel Mgt."
         TransferHeader."BET FN Source No" := PurchaseHeader."No.";
 
         BETFNProvidingSetup.Get();
-        if BETFNProvidingSetup."Comp. Transfer GenB.Post. Grp." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", BETFNProvidingSetup.FieldNo("Comp. Transfer GenB.Post. Grp."));
+        BETFNProvidingSetup.TestField("Comp. Transfer GenB.Post. Grp.");
         TransferHeader.Validate("BET FN General Bus Post Gr", BETFNProvidingSetup."Comp. Transfer GenB.Post. Grp.");
 
         TransferHeader.Modify();

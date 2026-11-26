@@ -137,7 +137,6 @@
     /// </remarks>
     local procedure GetVendorNo(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"; SalesHeader: Record "Sales Header"): Code[20]
     var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         VendorNo: Code[20];
         IsHandled: Boolean;
     begin
@@ -146,8 +145,7 @@
         if IsHandled then
             exit(VendorNo);
 
-        if BETFNIntercompanySetup."Vendor No" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Vendor No"));
+        BETFNIntercompanySetup.TestField("Vendor No");
 
         exit(BETFNIntercompanySetup."Vendor No");
     end;
@@ -165,7 +163,6 @@
     /// </remarks>
     local procedure GetOrderTypeVariable(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"; SalesHeader: Record "Sales Header"): Code[10]
     var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         OrderTypeVariable: Code[10];
         IsHandled: Boolean;
     begin
@@ -181,8 +178,7 @@
         if IsHandled then
             exit(OrderTypeVariable);
 
-        if BETFNIntercompanySetup."Purchase Order Type Var" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Purchase Order Type Var"));
+        BETFNIntercompanySetup.TestField("Purchase Order Type Var");
 
         exit(BETFNIntercompanySetup."Purchase Order Type Var");
     end;

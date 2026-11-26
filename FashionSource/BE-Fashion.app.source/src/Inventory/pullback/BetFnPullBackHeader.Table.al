@@ -370,12 +370,10 @@ table 5594100 "BET FN Pull Back Header"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         UserSetup_LT: Record "User Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Pull Back Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Pull Back Nos."));
+            FashionSetup_LT.TestField("Pull Back Nos.");
             if NoSeries.AreRelated(FashionSetup_LT."Pull Back Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -400,12 +398,10 @@ table 5594100 "BET FN Pull Back Header"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PullBackHeader_LT: Record "BET FN Pull Back Header";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         PullBackHeader_LT := Rec;
-        if FashionSetup_LT."Pull Back Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Pull Back Nos."));
+        FashionSetup_LT.TestField("Pull Back Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Pull Back Nos.", OldPullBackHeader_PT."No. Series", PullBackHeader_LT."No. Series")
         then begin
             Rec := PullBackHeader_LT;

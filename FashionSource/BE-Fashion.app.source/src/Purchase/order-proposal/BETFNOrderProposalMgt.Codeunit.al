@@ -101,7 +101,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
         PurchaseLine_LT: Record "Purchase Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         SkipCheckVendorNo: Boolean;
     begin
         SkipCheckVendorNo := false;
@@ -116,8 +115,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchHeader_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
         if OrderProposalLine_PT."Component Line" then begin
             ProvidingSetup_LT.Get();
-            if ProvidingSetup_LT."Purch. Component Order Type" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Purch. Component Order Type"));
+            ProvidingSetup_LT.TestField("Purch. Component Order Type");
 
             PurchHeader_PT.SetRange("BET FN Order Type Variable", ProvidingSetup_LT."Purch. Component Order Type");
         end;
@@ -140,7 +138,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure CreatePurchOrderHeader(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; ReplenDate_P: Date)
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Clear(PurchHeader_PT);
         PurchHeader_PT.Init();
@@ -153,8 +150,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchHeader_PT.Validate("Location Code", OrderProposalLine_PT."Location Code");
         if OrderProposalLine_PT."Component Line" then begin
             ProvidingSetup_LT.Get();
-            if ProvidingSetup_LT."Purch. Component Order Type" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Purch. Component Order Type"));
+            ProvidingSetup_LT.TestField("Purch. Component Order Type");
 
             PurchHeader_PT.Validate("BET FN Order Type Variable", ProvidingSetup_LT."Purch. Component Order Type");
         end;
@@ -368,7 +364,6 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         UnitofMeasureManagement_LC: Codeunit "Unit of Measure Management";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
         BETFNPurchCompOrdPrps: Query "BET FN Purch Comp Ord Prps";
         SalesLineOrdProp_LQ: Query "BET FN Sales Line Ord Prpsl";
@@ -438,8 +433,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             OrderProposalHeader_PT.TestField("Purch.-Comp. until Provi.-Date");
 
             ProvidingSetup_LT.Get();
-            if ProvidingSetup_LT."Prod. Component Location Code" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Prod. Component Location Code"));
+            ProvidingSetup_LT.TestField("Prod. Component Location Code");
 
             Clear(BETFNPurchCompOrdPrps);
             BETFNPurchCompOrdPrps.SetFilter(Component_Location_Code, ProvidingSetup_LT."Prod. Component Location Code");

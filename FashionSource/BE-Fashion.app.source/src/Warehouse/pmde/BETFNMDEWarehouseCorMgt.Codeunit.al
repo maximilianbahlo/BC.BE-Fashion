@@ -337,13 +337,10 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         WarehouseJournalTemplate_LT: Record "Warehouse Journal Template";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
         WarehouseJnlLnFuncs_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BEWarehouseSetup_LT.Get();
-        if BEWarehouseSetup_LT."Whse. Cor. J. Template" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Template"));
-        if BEWarehouseSetup_LT."Whse. Cor. J. Batch Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
+        BEWarehouseSetup_LT.TestField("Whse. Cor. J. Template");
+        BEWarehouseSetup_LT.TestField("Whse. Cor. J. Batch Name");
 
         WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
         WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(WarehouseJournalBatch_LT."Location Code")));

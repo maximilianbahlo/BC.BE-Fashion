@@ -5,6 +5,7 @@ table 5079288 "BET FN Item Request Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Item Request Setup";
 
     fields
     {

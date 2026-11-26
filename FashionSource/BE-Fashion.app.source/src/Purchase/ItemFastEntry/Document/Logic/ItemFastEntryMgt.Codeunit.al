@@ -402,7 +402,6 @@ codeunit 5079274 "Item Fast Entry Mgt"
         TempItemFastEntryColour3: Record "Item Fast Entry Colour" temporary;
         TempItemFastEntryVariant2: Record "Item Fast Entry Variant" temporary;
         TempItemFastEntryVariant3: Record "Item Fast Entry Variant" temporary;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NoSeries: Codeunit "No. Series";
         BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
 
@@ -453,8 +452,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
                 TempItemFastEntryVariant3."Internal GTIN Created" := false;
 
                 if TempItemFastEntryVariant2."Internal GTIN Created" and ItemFastEntrySetup."Cr. int. GTINs on colour copy" then begin
-                    if BETFNFashionSetup."GTIN Codes" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("GTIN Codes"));
+                    BETFNFashionSetup.TestField("GTIN Codes");
 
                     TempItemFastEntryVariant3.GTIN := BETFNCreateVrntsAndMore.CreateNewGTIN(CopyStr(NoSeries.GetNextNo(BETFNFashionSetup."GTIN Codes"), 1, 12));
                     TempItemFastEntryVariant3."Internal GTIN Created" := true;
@@ -1218,8 +1216,7 @@ codeunit 5079274 "Item Fast Entry Mgt"
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
-        if BETFNFashionSetup."Retail Price Group" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Retail Price Group"));
+        BETFNFashionSetup.TestField("Retail Price Group");
 
         ItemFastEntryItem."Season Code" := BETFNFashionSetup."Current Purchase Season";
         ItemFastEntryItem."Retail Cust. Price Gr. Code" := BETFNFashionSetup."Retail Price Group";

@@ -453,7 +453,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionLine_LT: Record "BET FN Posting Order Cor Ln";
         ConfirmManagement: Codeunit "Confirm Management";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         EntriesExisting_L: Boolean;
         Window_L: Dialog;
         a: Integer;
@@ -480,8 +479,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             OrderCorrectionHeader_PT.TestField("Cancel Reason Code");
 
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Posted Sales Order Corrections" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Sales Order Corrections"));
+        FashionSetup_LT.TestField("Posted Sales Order Corrections");
 
         CorrectionEntry_LT.Reset();
         CorrectionEntry_LT.ReadIsolation(CorrectionEntry_LT.ReadIsolation::UpdLock);

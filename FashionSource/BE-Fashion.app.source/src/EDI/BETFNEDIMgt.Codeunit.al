@@ -899,11 +899,9 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         Currency_LT: Record Currency;
         GLSetup_LT: Record "General Ledger Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT."LCY Code ISO" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("LCY Code ISO"));
+        EDISetup_LT.TestField("LCY Code ISO");
         if (EDISetup_LT."LCY Code ISO" = EDICurrencyString_P) or (EDICurrencyString_P = '') then begin
             GLSetup_LT.Get();
             GLSetup_LT.TestField("LCY Code");
@@ -954,12 +952,10 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         Currency_LT: Record Currency;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if CurrencyCode_P = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."LCY Code ISO" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("LCY Code ISO"));
+            EDISetup_LT.TestField("LCY Code ISO");
             exit(EDISetup_LT."LCY Code ISO");
         end;
 

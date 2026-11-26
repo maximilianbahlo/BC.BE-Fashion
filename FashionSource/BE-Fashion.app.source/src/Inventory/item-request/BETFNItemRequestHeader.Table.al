@@ -454,12 +454,10 @@ table 5079283 "BET FN Item Request Header"
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             BETFNItemRequestSetup.Get();
-            if BETFNItemRequestSetup."Item Request Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Item Request Setup", BETFNItemRequestSetup.FieldNo("Item Request Nos."));
+            BETFNItemRequestSetup.TestField("Item Request Nos.");
             if NoSeries.AreRelated(BETFNItemRequestSetup."Item Request Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

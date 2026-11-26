@@ -302,12 +302,10 @@ table 5079251 "BET FN Price Mgt Header"
     trigger OnInsert()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Retail Price Reductions" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
+            FashionSetup_LT.TestField("Retail Price Reductions");
             if NoSeries.AreRelated(FashionSetup_LT."Retail Price Reductions", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -340,11 +338,9 @@ table 5079251 "BET FN Price Mgt Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesLcl: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Retail Price Reductions" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
+        FashionSetup_LT.TestField("Retail Price Reductions");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Retail Price Reductions",
                                               PriceManagement_PT."No. Series",
                                               "No. Series")

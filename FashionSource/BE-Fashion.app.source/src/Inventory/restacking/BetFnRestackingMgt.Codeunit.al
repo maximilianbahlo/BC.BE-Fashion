@@ -1212,7 +1212,6 @@ codeunit 5594111 "BET FN Restacking Mgt."
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoSeries: Codeunit "No. Series";
         ConfirmManagement: Codeunit "Confirm Management";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         CreateScanRequests_Lbl: Label 'Create Scan Requests';
         ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
         ScanRequestsExist_Err: Label 'Scan requests exists!';
@@ -1231,11 +1230,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Error(ScanRequestsExist_Err);
 
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Restacking Scan Nos." = '' then
-            if not SkipConfirmation then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Scan Nos."))
-            else
-                FashionSetup_LT.TestField("Restacking Scan Nos.");
+        FashionSetup_LT.TestField("Restacking Scan Nos.");
 
         TransferQty_LT.Reset();
         TransferQty_LT.SetRange("Document No.", RestackingHeader_PT."No.");

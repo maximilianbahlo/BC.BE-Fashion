@@ -586,7 +586,6 @@ codeunit 5079252 "BET FN Price Mgt"
         Location_LT: Record Location;
         TransferRoute_LT: Record "Transfer Route";
         ValueEntry_LT: Record "Value Entry";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         SequenceNoMgt: Codeunit "Sequence No. Mgt.";
         IsHandled: Boolean;
         Inventory_L: Decimal;
@@ -608,8 +607,7 @@ codeunit 5079252 "BET FN Price Mgt"
             exit;
 
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Central Warehouse Retail" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
+        FashionSetup_LT.TestField("Central Warehouse Retail");
 
         Location_LT.Reset();
         Location_LT.SetRange("Use As In-Transit", false);

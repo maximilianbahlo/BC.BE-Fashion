@@ -48,7 +48,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPLineSearch_LT: Record "BET FN IN ORDRSP Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -66,8 +65,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTERSP';
         ConstKeyLine_L := 'ORDRSP';

@@ -269,12 +269,10 @@ table 5079396 "BET FN Replenishment Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Replenishments" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
+            FashionSetup_LT.TestField("Replenishments");
             if NoSeries.AreRelated(FashionSetup_LT.Replenishments, xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -299,18 +297,15 @@ table 5079396 "BET FN Replenishment Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         ReplenishmentHeader_GT := Rec;
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Replenishments" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
+        FashionSetup_LT.TestField("Replenishments");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Replenishments, ReplenishmentHeader_PT."No. Series",
            ReplenishmentHeader_GT."No. Series")
         then begin
             FashionSetup_LT.Get();
-            if FashionSetup_LT."Replenishments" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
+            FashionSetup_LT.TestField("Replenishments");
             Rec := ReplenishmentHeader_GT;
             Rec."No." := NoSeries.GetNextNo(ReplenishmentHeader_GT."No. Series");
             exit(true);

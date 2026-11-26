@@ -447,12 +447,10 @@ table 5232714 "BET FN Picking Proposal Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Allocations" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
+            FashionSetup_LT.TestField("Allocations");
             if NoSeries.AreRelated(FashionSetup_LT.Allocations, xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -465,11 +463,9 @@ table 5232714 "BET FN Picking Proposal Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Allocations" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
+        FashionSetup_LT.TestField("Allocations");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Allocations,
            OldPickingProposalHeader_PT."No. Series", "No. Series") then begin
             Rec."No." := NoSeries.GetNextNo("No. Series");

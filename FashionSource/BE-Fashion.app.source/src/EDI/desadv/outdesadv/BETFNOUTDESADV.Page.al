@@ -148,8 +148,7 @@ page 5079496 "BET FN OUT DESADV"
                         exit;
 
                     BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                    if BETFNEDISetup."DESADV Message name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("DESADV Message name"));
+                    BETFNEDISetup.TestField("DESADV Message name");
 
                     RecordVariant := Rec;
                     BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."DESADV Message name", RecordVariant);

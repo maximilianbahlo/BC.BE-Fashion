@@ -362,12 +362,10 @@ table 5079327 "BET FN Commission Calcu Hdr"
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             CommissionSetup_LT.Get();
-            if CommissionSetup_LT."Commission Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Commission Nos."));
+            CommissionSetup_LT.TestField("Commission Nos.");
             if NoSeries.AreRelated(CommissionSetup_LT."Commission Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -390,11 +388,9 @@ table 5079327 "BET FN Commission Calcu Hdr"
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         CommissionSetup_LT.Get();
-        if CommissionSetup_LT."Commission Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Commission Nos."));
+        CommissionSetup_LT.TestField("Commission Nos.");
         if NoSeries.LookupRelatedNoSeries(CommissionSetup_LT."Commission Nos.",
                                               CommisionHeader_PT."No. Series",
                                               "No. Series") then begin

@@ -255,12 +255,10 @@ table 5079467 "BET FN OUT INVRPT Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."OUT INVRPT-Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("OUT INVRPT-Nos."));
+            EDISetup_LT.TestField("OUT INVRPT-Nos.");
             if NoSeries.AreRelated(EDISetup_LT."OUT INVRPT-Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

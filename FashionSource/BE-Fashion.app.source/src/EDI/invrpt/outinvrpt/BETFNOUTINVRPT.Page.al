@@ -203,8 +203,7 @@ page 5079475 "BET FN OUT INVRPT"
                         exit;
 
                     BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                    if BETFNEDISetup."INVRPT Message name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("INVRPT Message name"));
+                    BETFNEDISetup.TestField("INVRPT Message name");
 
                     RecordVariant := Rec;
                     BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."INVRPT Message name", RecordVariant);

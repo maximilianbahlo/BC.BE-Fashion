@@ -9,6 +9,7 @@ table 5079440 "BET FN EDI Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN EDI Setup";
 
     fields
     {

@@ -354,8 +354,7 @@ page 5079421 "BET FN OUT INVOIC"
                         exit;
 
                     BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                    if BETFNEDISetup."INVOIC Message name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("INVOIC Message name"));
+                    BETFNEDISetup.TestField("INVOIC Message name");
 
                     RecordVariant := Rec;
                     BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."INVOIC Message name", RecordVariant);

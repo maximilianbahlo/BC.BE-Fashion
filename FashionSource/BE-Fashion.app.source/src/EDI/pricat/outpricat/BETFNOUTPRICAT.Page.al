@@ -152,8 +152,7 @@ page 5079453 "BET FN OUT PRICAT"
                         exit;
 
                     BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                    if BETFNEDISetup."PRICAT Message Name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("PRICAT Message Name"));
+                    BETFNEDISetup.TestField("PRICAT Message Name");
 
                     RecordVariant := Rec;
                     BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."PRICAT Message Name", RecordVariant);

@@ -42,7 +42,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -61,8 +60,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPSLS';
@@ -621,7 +619,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         DateNotAllowed_L: Boolean;
         DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1 %2';
         HasToBeEmptyErr: Label '%1 has to be empty or %2 in %3 %4', Comment = '%1 %2 %3 %4';
@@ -750,8 +747,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                     EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end else begin
                 EDISetup_LT.Get();
-                if EDISetup_LT."Return Reason Consignation" = '' then
-                    BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Return Reason Consignation"));
+                EDISetup_LT.TestField("Return Reason Consignation");
                 ReturnReason_LT.Get(EDISetup_LT."Return Reason Consignation");
                 if (Customer_LT."BET FN Transfer Cust Loc Code" <> ReturnReason_LT."Default Location Code") and (ReturnReason_LT."Default Location Code" <> '') then begin
                     INSLSRPTLine_PT."Has Error" := true;
@@ -1260,7 +1256,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         Customer_LT: Record Customer;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         CreateReturnOrder_L: Boolean;
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
         ValueMustBeEmptyErr: Label 'The value of the field "%1" of record "%2" must be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
@@ -1271,10 +1266,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             exit;
 
         EDISetup_LT.Get();
-        if EDISetup_LT."Order Type Consignation" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Order Type Consignation"));
-        if EDISetup_LT."Return Reason Consignation" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Return Reason Consignation"));
+        EDISetup_LT.TestField("Order Type Consignation");
+        EDISetup_LT.TestField("Return Reason Consignation");
 
         Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
         if Customer_LT."BET FN Transfer Cust Loc Code" = '' then

@@ -17,8 +17,7 @@ codeunit 5079395 "IFE Create GTIN Default"
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
-        if BETFNFashionSetup."GTIN Codes" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("GTIN Codes"));
+        BETFNFashionSetup.TestField("GTIN Codes");
 
         TempItemFastEntryVariant.TestField("Colour Code");
         TempItemFastEntryVariant.TestField("Size Run");

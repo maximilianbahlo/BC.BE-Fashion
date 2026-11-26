@@ -14,8 +14,7 @@
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
-        if BETFNFashionSetup."Cons. Cleanup Paym. Meth. Code" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Cons. Cleanup Paym. Meth. Code"));
+        BETFNFashionSetup.TestField("Cons. Cleanup Paym. Meth. Code");
 
         TempPurchaseHeader.Reset();
         TempPurchaseHeader.DeleteAll();

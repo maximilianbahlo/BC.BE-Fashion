@@ -164,12 +164,10 @@ table 5079450 "BET FN IN PRICAT Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."IN PRICAT-Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("IN PRICAT-Nos."));
+            EDISetup_LT.TestField("IN PRICAT-Nos.");
             if NoSeries.AreRelated(EDISetup_LT."IN PRICAT-Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

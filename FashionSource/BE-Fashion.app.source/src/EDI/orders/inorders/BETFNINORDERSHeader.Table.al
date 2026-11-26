@@ -404,12 +404,10 @@ table 5079456 "BET FN IN ORDERS Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."IN ORDERS-Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("IN ORDERS-Nos."));
+            EDISetup_LT.TestField("IN ORDERS-Nos.");
             if NoSeries.AreRelated(EDISetup_LT."IN ORDERS-Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

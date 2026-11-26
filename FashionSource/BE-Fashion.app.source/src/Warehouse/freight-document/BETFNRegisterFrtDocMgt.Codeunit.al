@@ -63,11 +63,9 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Registered Freight List Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Registered Freight List Nos."));
+        FashionSetup_LT.TestField("Registered Freight List Nos.");
         FreightDocumentHeader_PT."Posted No. Series" := FashionSetup_LT."Registered Freight List Nos.";
         FreightDocumentHeader_PT."Posted No." := NoSeries.GetNextNo(FreightDocumentHeader_PT."Posted No. Series", WorkDate(), true);
         FreightDocumentHeader_PT.Modify();

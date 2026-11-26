@@ -505,12 +505,10 @@ table 5079479 "BET FN OUT INVOIC Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."OUT INVOIC-Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("OUT INVOIC-Nos."));
+            EDISetup_LT.TestField("OUT INVOIC-Nos.");
             if NoSeries.AreRelated(EDISetup_LT."OUT INVOIC-Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

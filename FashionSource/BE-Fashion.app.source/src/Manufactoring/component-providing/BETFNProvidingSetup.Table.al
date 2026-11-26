@@ -10,6 +10,7 @@ table 5407830 "BET FN Providing Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Providing Setup";
 
     fields
     {

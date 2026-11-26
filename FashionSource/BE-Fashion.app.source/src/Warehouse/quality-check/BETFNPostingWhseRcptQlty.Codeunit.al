@@ -68,7 +68,6 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
     var
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         Item_LT: Record Item;
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
         Clear(ItemJnlLine_PT);
@@ -93,8 +92,7 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
                 ItemJnlLine_PT.Validate("Shortcut Dimension 1 Code", Item_LT."Global Dimension 1 Code");
 
         QualityCheckSetup_LT.Get();
-        if QualityCheckSetup_LT."Quality Check Doc.PostingGroup" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Quality Check Setup", QualityCheckSetup_LT.FieldNo("Quality Check Doc.PostingGroup"));
+        QualityCheckSetup_LT.TestField("Quality Check Doc.PostingGroup");
         ItemJnlLine_PT.Validate("Gen. Bus. Posting Group", QualityCheckSetup_LT."Quality Check Doc.PostingGroup");
 
         ItemJnlLine_PT.TestField("Location Code");

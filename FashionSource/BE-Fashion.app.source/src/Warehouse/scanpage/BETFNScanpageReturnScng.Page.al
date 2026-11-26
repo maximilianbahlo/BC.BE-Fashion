@@ -412,12 +412,9 @@ page 5407510 "BET FN Scanpage Return Scng"
     }
 
     trigger OnOpenPage()
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BEWarehouseSetup_GT.Get();
-        if BEWarehouseSetup_GT."Scan Code Weight" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_GT.FieldNo("Scan Code Weight"));
+        BEWarehouseSetup_GT.TestField("Scan Code Weight");
 
         if not UserSetup_GT.Get(UserId()) then
             Clear(UserSetup_GT);

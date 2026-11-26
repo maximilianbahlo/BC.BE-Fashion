@@ -150,8 +150,7 @@ page 5079486 "BET FN OUT ORDRSP"
                         exit;
 
                     BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                    if BETFNEDISetup."ORDRSP Message name" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDRSP Message name"));
+                    BETFNEDISetup.TestField("ORDRSP Message name");
 
                     RecordVariant := Rec;
                     BETFNOUTEDIMessageMgt.ResetForNewExport(BETFNEDISetup."ORDRSP Message name", RecordVariant);

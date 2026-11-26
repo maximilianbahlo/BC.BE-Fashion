@@ -78,14 +78,11 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         Location_LT: Record Location;
         WhseJournalLine_LT: Record "Warehouse Journal Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // aus CU 22: Umlagerung innerhalb eines Lagerorts über Logistikbuchblatt
         BEWarehouseSetup_LT.Get();
-        if BEWarehouseSetup_LT."MDE Whse. J. Template" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("MDE Whse. J. Template"));
-        if BEWarehouseSetup_LT."MDE Whse. J. Batch Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("MDE Whse. J. Batch Name"));
+        BEWarehouseSetup_LT.TestField("MDE Whse. J. Template");
+        BEWarehouseSetup_LT.TestField("MDE Whse. J. Batch Name");
         case WhseDocumentType_P of
             WhseDocumentType_P::Shipment:
                 Location_LT.Get(ItemJnlLine_PT."Location Code");
@@ -221,13 +218,11 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         Location2_LT: Record Location;
         Location_LT: Record Location;
         WhseJournalLine_LT: Record "Warehouse Journal Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NotAllowedErr: Label '%1 %2 no allowed.', Comment = '%1 %2';
     begin
         // Ehemals PostWarehouse_FN() aus CU 22: Buchen einer zugehörigen Warehouse Journal Line aus Item Journal Line
         BEWarehouseSetup_LT.Get();
-        if not BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Fashion Whse. Entry Posting"));
+        BEWarehouseSetup_LT.TestField("Fashion Whse. Entry Posting", true);
 
         ItemLedgerEntry_LT.Get(ItemLedgEntryNo_P);
 
@@ -238,10 +233,8 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         //  if ItemJnlLine_PT."Phys. Inventory" then
         //    exit;
         BEWarehouseSetup_LT.Get();
-        if BEWarehouseSetup_LT."MDE Whse. J. Template" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("MDE Whse. J. Template"));
-        if BEWarehouseSetup_LT."MDE Whse. J. Batch Name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("MDE Whse. J. Batch Name"));
+        BEWarehouseSetup_LT.TestField("MDE Whse. J. Template");
+        BEWarehouseSetup_LT.TestField("MDE Whse. J. Batch Name");
 
         Clear(WhseJournalLine_LT);
         WhseJournalLine_LT.Init();

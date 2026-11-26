@@ -648,8 +648,7 @@
 
         BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
 
-        if BETFNEDISetup."Def. Order Type Purch. Diff" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("Def. Order Type Purch. Diff"));
+        BETFNEDISetup.TestField("Def. Order Type Purch. Diff");
 
         Clear(PurchaseHeader);
         PurchaseHeader.SetHideValidationDialog(true);

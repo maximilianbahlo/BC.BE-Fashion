@@ -98,13 +98,11 @@
 
     procedure ShowIgnoreInvoiceSequenceWarning(BETFNIntercompanySetup: Record "BET FN Intercompany Setup"; xBETFNIntercompanySetup: Record "BET FN Intercompany Setup")
     var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IgnoreInvSequenceMsg: Label 'Warning: This will irgnore the invoicing sequence of the documents using drop shipment. Take care that this setting will not have a negative impact to the item application entry.';
     begin
         if BETFNIntercompanySetup."Ignore Invoicing Sequence" <> xBETFNIntercompanySetup."Ignore Invoicing Sequence" then
             if BETFNIntercompanySetup."Ignore Invoicing Sequence" then begin
-                if not BETFNIntercompanySetup."IC Drop Shipping" then
-                    BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("IC Drop Shipping"));
+                BETFNIntercompanySetup.TestField("IC Drop Shipping", true);
                 Message(IgnoreInvSequenceMsg);
             end;
     end;

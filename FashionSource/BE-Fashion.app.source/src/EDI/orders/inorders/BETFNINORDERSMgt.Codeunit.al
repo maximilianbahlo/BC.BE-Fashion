@@ -37,8 +37,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         //BatchProcessInORDERS(INORDERSHeader_LT, true);
         BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
 
-        if BETFNEDISetup."ORDERS Message name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+        BETFNEDISetup.TestField("ORDERS Message name");
 
         RecordVariant := BETFNINORDERSHeader;
         BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDERS Message name", RecordVariant, true, true, HideDialog_G);
@@ -58,7 +57,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         INORDERSLine_LT: Record "BET FN IN Orders Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -78,8 +76,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPORD';
@@ -910,7 +907,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
         SalesLine_LT: Record "Sales Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
         if INORDERSLine_PT."Ignore Line" then
@@ -938,8 +934,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         if INORDERSLine_PT."Not Available Quantity" <> 0 then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."Cancel Reason Not Avail. Qty." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Cancel Reason Not Avail. Qty."));
+            EDISetup_LT.TestField("Cancel Reason Not Avail. Qty.");
             if not BETFNFeatureKeyMgt.IsCancelEntryEnabled() then begin
                 SalesLine_LT.Validate("BET FN Canceled Quantity", INORDERSLine_PT."Not Available Quantity");
                 SalesLine_LT."BET FN Cancel Reason Code" := EDISetup_LT."Cancel Reason Not Avail. Qty.";

@@ -2239,7 +2239,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         SalesLine_LT: Record "Sales Line";
         SalesLineBuffer_LT: Record "Sales Line";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RecRef_LTR: RecordRef;
         RecRefShow_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
@@ -2344,8 +2343,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     SalesLine_LT."Location Code" := FashionSetup_LT."Central Warehouse Whole Sale";
 
                                 if FashionSetup_LT."Check Current Sales Season" then
-                                    if FashionSetup_LT."Current Sales Season" = '' then
-                                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Sales Season"));
+                                    FashionSetup_LT.TestField("Current Sales Season");
                                 SalesLine_LT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
                                 SalesLine_LT."Shipment Date" := WorkDate();
 

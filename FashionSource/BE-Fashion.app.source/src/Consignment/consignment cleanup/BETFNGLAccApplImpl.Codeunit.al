@@ -18,8 +18,7 @@
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
-        if BETFNFashionSetup."Cons. Cleanup G/L Account No." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Cons. Cleanup G/L Account No."));
+        BETFNFashionSetup.TestField("Cons. Cleanup G/L Account No.");
 
         TempPurchaseHeader.Reset();
         TempPurchaseHeader.DeleteAll();

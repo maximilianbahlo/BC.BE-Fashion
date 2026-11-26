@@ -57,7 +57,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         VERPACLine_LT: Record "BET FN VERPAC Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         CreateVerpacLine_L: Boolean;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
@@ -79,8 +78,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         Error: ErrorInfo;
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEDES';
         ConstKeyLine_L := 'DESADV';
@@ -1146,12 +1144,10 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     procedure CreatePurchHeader(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; var PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //Erstellung EK-Kopf aus IN DESADV
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Purch. Reorder Order Type" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Purch. Reorder Order Type"));
+        FashionSetup_LT.TestField("Purch. Reorder Order Type");
 
         PurchaseHeader_PT.Init();
         PurchaseHeader_PT."Document Type" := PurchaseHeader_PT."Document Type"::Order;

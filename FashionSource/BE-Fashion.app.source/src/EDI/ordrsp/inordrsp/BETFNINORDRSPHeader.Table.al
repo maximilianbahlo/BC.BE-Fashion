@@ -255,12 +255,10 @@ table 5079469 "BET FN IN ORDRSP Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."IN ORDRSP-Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("IN ORDRSP-Nos."));
+            EDISetup_LT.TestField("IN ORDRSP-Nos.");
             if NoSeries.AreRelated(EDISetup_LT."IN ORDRSP-Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

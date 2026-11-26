@@ -143,8 +143,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
                                     SalesLine.Type := SalesLine.Type::Item;
                                     SalesLine."Shipment Date" := WorkDate();
                                     if BETFNFashionSetup."Check Current Sales Season" then
-                                        if BETFNFashionSetup."Current Sales Season" = '' then
-                                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Sales Season"));
+                                        BETFNFashionSetup.TestField("Current Sales Season");
                                     SalesLine."BET FN Order Season" := BETFNFashionSetup."Current Sales Season";
                                     SalesLine."Location Code" := TempLocation.Code;
                                     if Format(Location."Outbound Whse. Handling Time") = '' then
@@ -287,8 +286,7 @@ codeunit 5232532 "Avail Calculation Matrix Mgt"
                 until BETFNColoursAssignedLoop.Next() = 0;
         end else begin
             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-            if BETFNFashionSetup."Current Sales Season" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Sales Season"));
+            BETFNFashionSetup.TestField("Current Sales Season");
 
             BETFNSeasonColour.Reset();
             BETFNSeasonColour.SetRange("Item No.", Item."No.");

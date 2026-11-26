@@ -66,7 +66,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         HeaderCreated_L: Boolean;
         LineIndex_L: Integer;
         NextLineNo: Integer;
@@ -85,8 +84,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Error: ErrorInfo;
     begin
         BETFNEDISetup.Get();
-        if BETFNEDISetup.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo(Separator));
+        BETFNEDISetup.TestField(Separator);
         ConstSeparator := BETFNEDISetup.Separator;
         ConstKeyInformation := 'BTEPRI';
         ConstKeyLine := 'PRICAT';
@@ -1427,7 +1425,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Vendor: Record Vendor;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         CodeBuffer: Code[10];
         IsNotValidErr: Label 'is not valid';
         MultipleItemsErr: Label 'There are multiple items for %1 %2 %3 %4.', Comment = '%1 %2 %3 %4';
@@ -1449,8 +1446,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
             //Prüfen, ob Stammdaten angelegt werden dürfen
             BETFNEDISetup.Get();
-            if not BETFNEDISetup."Create Master Data" then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("Create Master Data"));
+            BETFNEDISetup.TestField("Create Master Data", true);
 
             Item.Reset();
             Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
@@ -1676,8 +1672,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         BETFNEDISetup.Get();
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        if BETFNFashionSetup."Retail Price Group" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Retail Price Group"));
+        BETFNFashionSetup.TestField("Retail Price Group");
 
         if not BETFNINPRICATLine."New Item Variant" then begin
             // Artikelvariante existiert bereits
@@ -1726,8 +1721,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             // Artikelvariante ist neu
             // Anlage von Verkaufspreis
             // Anlage von Einkaufspreis
-            if not BETFNEDISetup."Create Master Data" then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("Create Master Data"));
+            BETFNEDISetup.TestField("Create Master Data", true);
 
             this.CreateDirectUnitCostForNewVariantV16(BETFNEDISetup,
                      BETFNINPRICATLine."Item No. (internal)",
@@ -1743,8 +1737,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                      BETFNINPRICATLine.SystemId // BET FN Source ID
                      );
 
-            if BETFNFashionSetup."Retail Price Group" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Retail Price Group"));
+            BETFNFashionSetup.TestField("Retail Price Group");
 
             IsHandled := false;
             this.OnBeforeCreateSalesPriceForNewVariantV16(BETFNINPRICATLine, IsHandled);

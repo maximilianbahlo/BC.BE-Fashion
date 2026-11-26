@@ -11,6 +11,7 @@ table 5407592 "BET FN Quality Check Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Quality Check Setup";
 
     fields
     {

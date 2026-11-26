@@ -1717,11 +1717,9 @@ page 5079217 "BET FN Bundle Card"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Bundle" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Bundle"));
+        BETFNFashionSetup.TestField("Bundle");
         if NoSeries.LookupRelatedNoSeries(BETFNFashionSetup.Bundle, xRec."No. Series", Rec."No. Series") then begin
             Rec."No." := NoSeries.GetNextNo(Rec."No. Series");
             exit(true);

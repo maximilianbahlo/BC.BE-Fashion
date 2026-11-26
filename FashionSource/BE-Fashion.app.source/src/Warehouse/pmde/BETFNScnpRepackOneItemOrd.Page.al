@@ -315,7 +315,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     local procedure InitOpenPage()
     var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNShpgStatFunction: Codeunit "BET FN Shpg Stat Function";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mig";
     begin
@@ -327,8 +326,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         InitPackageFilter();
 
         BEWarehouseSetup_GT.Get();
-        if BEWarehouseSetup_GT."Scan Code Weight" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_GT.FieldNo("Scan Code Weight"));
+        BEWarehouseSetup_GT.TestField("Scan Code Weight");
 
         Multiplier_G := 1;
 

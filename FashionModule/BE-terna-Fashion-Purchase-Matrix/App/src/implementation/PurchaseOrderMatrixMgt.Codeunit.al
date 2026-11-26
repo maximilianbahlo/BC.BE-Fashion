@@ -1030,9 +1030,7 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Released);
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-
-        if BETFNFashionSetup.Distributions = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo(Distributions));
+        BETFNFashionSetup.TestField(Distributions);
 
         TempBETFNDistributionHdrPurch.Reset();
         TempBETFNDistributionHdrPurch.DeleteAll(false);
@@ -1136,10 +1134,10 @@ codeunit 5618863 "Purchase Order Matrix Mgt"
     begin
         BETFNDistributionHdrPurch.Init();
         BETFNDistributionHdrPurch.Validate("Allocation Type", BETFNDistributionHdrPurch."Allocation Type"::Purchase);
-        #pragma warning disable PC0037
+#pragma warning disable PC0037
         BETFNDistributionHdrPurch."No." := NoSeries.GetNextNo(BETFNFashionSetup.Distributions, WorkDate(), true);
         BETFNDistributionHdrPurch."No. Series" := BETFNFashionSetup.Distributions;
-        #pragma warning restore PC0037
+#pragma warning restore PC0037
         BETFNDistributionHdrPurch.Validate("Source Document No.", PurchaseHeader."No.");
         BETFNDistributionHdrPurch.Validate("Item No.", PurchaseLine."No.");
         BETFNDistributionHdrPurch.Validate("Size Run", PurchaseLine."BET FN Size Run");

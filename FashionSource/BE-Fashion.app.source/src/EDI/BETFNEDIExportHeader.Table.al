@@ -158,13 +158,11 @@ table 5407711 "BET FN EDI Export Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EDISetup_LT.Get();
         if "No." = '' then begin
             Clear(NoSeries);
-            if EDISetup_LT."EDI Export Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("EDI Export Nos."));
+            EDISetup_LT.TestField("EDI Export Nos.");
             if NoSeries.AreRelated(EDISetup_LT."EDI Export Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -185,12 +183,10 @@ table 5407711 "BET FN EDI Export Header"
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EDIExportHeader_LT := Rec;
         EDISetup_LT.Get();
-        if EDISetup_LT."EDI Export Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("EDI Export Nos."));
+        EDISetup_LT.TestField("EDI Export Nos.");
         if NoSeries.LookupRelatedNoSeries(EDISetup_LT."EDI Export Nos.", OldEDIExportHeader_PT."No. Series", EDIExportHeader_LT."No. Series") then begin
             Rec := EDIExportHeader_LT;
             Rec."No." := NoSeries.GetNextNo(EDIExportHeader_LT."No. Series");

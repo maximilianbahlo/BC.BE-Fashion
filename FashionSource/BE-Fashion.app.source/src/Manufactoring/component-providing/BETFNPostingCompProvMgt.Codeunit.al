@@ -85,13 +85,10 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         ItemJournalBatch: Record "Item Journal Batch";
         PurchaseHeader: Record "Purchase Header";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         ProvidingSetup_LT.Get();
-        if ProvidingSetup_LT."Comp. neg.Adj. GenB.Post. Grp." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Comp. neg.Adj. GenB.Post. Grp."));
-        if ProvidingSetup_LT."Comp. neg.Adj. Reason Code" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Comp. neg.Adj. Reason Code"));
+        ProvidingSetup_LT.TestField("Comp. neg.Adj. GenB.Post. Grp.");
+        ProvidingSetup_LT.TestField("Comp. neg.Adj. Reason Code");
         ProvidingSetup_LT.TestField("Journal Template Name");
         ProvidingSetup_LT.TestField("Journal Batch Name");
 

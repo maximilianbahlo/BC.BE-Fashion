@@ -10,6 +10,7 @@ table 5232605 "BET FN Intercompany Setup"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+    LookupPageId = "BET FN Intercompany Setup FN";
 
     fields
     {

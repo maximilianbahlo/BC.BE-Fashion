@@ -1116,6 +1116,7 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// </summary>
     /// <param name="Type">Integer.</param>
     /// <param name="FieldNo">Integer.</param>
+    [Obsolete('#39217 Pending removal - Use Record.TestField instead (will be removed in 31.1)', '29.1')]
     procedure TestSetupFields(Type: Integer; FieldNo: Integer)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

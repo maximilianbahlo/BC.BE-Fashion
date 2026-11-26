@@ -473,12 +473,10 @@ table 5594111 "BET FN Restacking Header"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         UserSetup_LT: Record "User Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Restacking Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
+            FashionSetup_LT.TestField("Restacking Nos.");
             if NoSeries.AreRelated(FashionSetup_LT."Restacking Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -516,12 +514,10 @@ table 5594111 "BET FN Restacking Header"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         RestackingHeader_LT: Record "BET FN Restacking Header";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         RestackingHeader_LT := Rec;
-        if FashionSetup_LT."Restacking Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
+        FashionSetup_LT.TestField("Restacking Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", RestackingHeader_LT."No. Series")
         then begin
             Rec := RestackingHeader_LT;

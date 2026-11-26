@@ -48,7 +48,6 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RecRef_LTR: RecordRef;
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
@@ -68,8 +67,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             exit;
 
         EDISetup_LT.Get();
-        if EDISetup_LT.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
         StartTime := Time();
         ConvertChars := EDIMgt_LC.IsConvertCharacters(EDISetup_LT.ExportFileEncoding);
@@ -724,14 +722,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ErrorText_L: Text;
         ConstKeyInformation_L: Text[6];
         ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT."DESADV Message name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("DESADV Message name"));
+        EDISetup_LT.TestField("DESADV Message name");
         ConstMessageName_L := EDISetup_LT."DESADV Message name";
         ConstKeyInformation_L := 'BTEDES';
 
@@ -975,14 +971,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ErrorText_L: Text;
         ConstKeyInformation_L: Text[6];
         ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
-        if EDISetup_LT."DESADV Message name" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("DESADV Message name"));
+        EDISetup_LT.TestField("DESADV Message name");
         ConstMessageName_L := EDISetup_LT."DESADV Message name";
         ConstKeyInformation_L := 'BTEDES';
 

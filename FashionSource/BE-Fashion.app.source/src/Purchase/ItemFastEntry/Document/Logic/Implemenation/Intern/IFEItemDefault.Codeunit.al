@@ -87,8 +87,7 @@ codeunit 5079382 "IFE Item Default"
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
-        if not BETFNFashionSetup."Use Item Category" then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Use Item Category"));
+        BETFNFashionSetup.TestField("Use Item Category", true);
 
         Clear(ItemCategory);
         Clear(xItemCategory);

@@ -223,12 +223,10 @@ table 5232532 "BET FN IN REMADV Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            if EDISetup_LT."IN REMADV-Nos." = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("IN REMADV-Nos."));
+            EDISetup_LT.TestField("IN REMADV-Nos.");
             if NoSeries.AreRelated(EDISetup_LT."IN REMADV-Nos.", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else

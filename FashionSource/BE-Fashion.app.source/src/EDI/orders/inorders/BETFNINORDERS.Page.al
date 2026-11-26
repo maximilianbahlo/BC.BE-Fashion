@@ -341,8 +341,7 @@ page 5079458 "BET FN IN ORDERS"
                         if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
                             BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                            if BETFNEDISetup."ORDERS Message name" = '' then
-                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+                            BETFNEDISetup.TestField("ORDERS Message name");
 
                             BETFNINORDERSHeader := Rec;
                             BETFNINORDERSHeader.SetRecFilter();
@@ -374,8 +373,7 @@ page 5079458 "BET FN IN ORDERS"
                         if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
                             BETFNHelpersSetup.GetEDISetup(BETFNEDISetup);
-                            if BETFNEDISetup."ORDERS Message name" = '' then
-                                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("ORDERS Message name"));
+                            BETFNEDISetup.TestField("ORDERS Message name");
 
                             BETFNINORDERSHeader := Rec;
                             BETFNINORDERSHeader.SetRecFilter();

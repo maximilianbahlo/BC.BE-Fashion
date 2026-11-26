@@ -502,12 +502,10 @@ table 5079415 "BET FN Package Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            if FashionSetup_LT."Packages" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
+            FashionSetup_LT.TestField("Packages");
             if NoSeries.AreRelated(FashionSetup_LT.Packages, xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
@@ -536,13 +534,11 @@ table 5079415 "BET FN Package Header"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PackageHeader_LT: Record "BET FN Package Header";
         NoSeries: Codeunit "No. Series";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         PackageHeader_LT := Rec;
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Packages" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
+        FashionSetup_LT.TestField("Packages");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Packages, OldPackageHeader_PT."No. Series", PackageHeader_LT."No. Series")
         then begin
             Rec := PackageHeader_LT;
