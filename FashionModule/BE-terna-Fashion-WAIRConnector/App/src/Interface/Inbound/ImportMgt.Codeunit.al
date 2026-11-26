@@ -34,6 +34,19 @@ codeunit 5241097 "Import Mgt."
         RetrieveWRTransfers := FashionWAIRSetup."Transfer Import Impl.";
     end;
 
+    /// <summary>
+    /// ImportReplStatusUpdateFactory resolves the replenishment status update import handler based on setup.
+    /// </summary>
+    /// <param name="RetrieveWRReplStatusUpdate">Output parameter that returns the resolved replenishment status update import handler implementation.</param>
+    internal procedure ImportReplStatusUpdateFactory(var RetrieveWRReplStatusUpdate: Interface "IRetrieve WR ReplActStats Hndl")
+    var
+        FashionWAIRSetup: Record "Fashion-WAIR Setup";
+    begin
+        FashionWAIRSetup.SetLoadFields("Repl. Status Update Impl.");
+        GetSetup(FashionWAIRSetup);
+        RetrieveWRReplStatusUpdate := FashionWAIRSetup."Repl. Status Update Impl.";
+    end;
+
     local procedure GetSetup(var FashionWAIRSetup: Record "Fashion-WAIR Setup")
     var
         SetupMissingErr: Label 'Fashion-WAIR Connector not set up. Please run the setup wizard first.';
@@ -41,4 +54,5 @@ codeunit 5241097 "Import Mgt."
         if not FashionWAIRSetup.Get() then
             Error(SetupMissingErr);
     end;
+
 }

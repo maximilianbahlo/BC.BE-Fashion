@@ -33,7 +33,7 @@ page 5241086 "WR Stock Targets List"
                 {
 
                 }
-                field(Status; Rec.Status)
+                field("Status"; Rec."Status")
                 {
 
                 }

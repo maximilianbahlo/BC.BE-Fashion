@@ -1,7 +1,6 @@
 namespace BeTerna.Fashion.WAIRConnector;
 
 using Microsoft.Foundation.NoSeries;
-using Microsoft.Foundation.UOM;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Location;
 using Microsoft.Purchases.Vendor;
@@ -14,32 +13,29 @@ codeunit 5241089 "WAIR Management"
 {
     Access = Internal;
     Permissions =
-        tabledata "BET FN Brand" = m,
-        tabledata "BET FN Collection Header" = m,
-#pragma warning disable AL0432
-        tabledata "BET FN Collection Themes" = m,
-#pragma warning restore AL0432
-        tabledata "BET FN Colour" = m,
-        tabledata "BET FN Division" = m,
-        tabledata "BET FN Fashion Document" = m,
-        tabledata "BET FN Main Waregroup" = m,
-        tabledata "BET FN Material" = m,
+        tabledata "BET FN Brand" = rm,
+        tabledata "BET FN Collection Header" = rm,
+        tabledata "BET FN Collection Themes" = rm,
+        tabledata "BET FN Colour" = rm,
+        tabledata "BET FN Colours Assigned" = r,
+        tabledata "BET FN Division" = rm,
+        tabledata "BET FN Fashion Document" = rm,
+        tabledata "BET FN Main Waregroup" = rm,
         tabledata "BET FN Season" = rm,
-        tabledata "BET FN Sizes Assigned" = m,
-        tabledata Item = m,
-        tabledata "Item Category" = m,
+        tabledata "BET FN Sizes Assigned" = rm,
+        tabledata Item = rm,
+        tabledata "Item Category" = rm,
         tabledata "Item Variant" = r,
         tabledata Location = rm,
-        tabledata "Unit of Measure" = m,
         tabledata Vendor = r,
-        tabledata "WAIR Event Log" = im;
+        tabledata "WAIR Event Log" = rim;
 
     #region Helper Methods
     internal procedure GetLocationSystemId(LocationCode: Code[10]): Guid
     var
         Location: Record Location;
     begin
-        Location.SetLoadFields("Code", SystemId);
+        Location.SetLoadFields(Code, SystemId);
         if Location.Get(LocationCode) then
             exit(Location.SystemId);
     end;
@@ -48,18 +44,65 @@ codeunit 5241089 "WAIR Management"
     var
         ItemVariant: Record "Item Variant";
     begin
-        ItemVariant.SetLoadFields("Item No.", "Code", SystemId);
+        ItemVariant.SetLoadFields("Item No.", Code, SystemId);
         if ItemVariant.Get(ItemNo, VariantCode) then
             exit(ItemVariant.SystemId);
+    end;
+
+    internal procedure GetItemColourSystemId(ItemNo: Code[20]; ColourCode: Code[35]): Guid
+    var
+        ColoursAssigned: Record "BET FN Colours Assigned";
+    begin
+        ColoursAssigned.SetLoadFields("Item No.", "Colour Code", SystemId);
+        if ColoursAssigned.Get(ItemNo, ColourCode) then
+            exit(ColoursAssigned.SystemId);
+    end;
+
+    internal procedure GetSizeAssignedSystemId(SizeRun: Code[10]; SizeCode: Code[10]): Guid
+    var
+        SizesAssigned: Record "BET FN Sizes Assigned";
+    begin
+        SizesAssigned.SetLoadFields("Size Run", "Size", SystemId);
+        if SizesAssigned.Get(SizeRun, SizeCode) then
+            exit(SizesAssigned.SystemId);
+    end;
+
+    internal procedure GetColourSystemId(ColourCode: Code[35]): Guid
+    var
+        Colour: Record "BET FN Colour";
+    begin
+        Colour.SetLoadFields(Code, SystemId);
+        if Colour.Get(ColourCode) then
+            exit(Colour.SystemId);
     end;
 
     internal procedure GetSeasonSystemId(SeasonCode: Code[10]): Guid
     var
         Season: Record "BET FN Season";
     begin
-        Season.SetLoadFields("Code", SystemId);
+        Season.SetLoadFields(Code, SystemId);
         if Season.Get(SeasonCode) then
             exit(Season.SystemId);
+    end;
+
+    internal procedure GetCollectionSystemId(CollectionCode: Code[20]): Guid
+    var
+        Collection: Record "BET FN Collection Header";
+    begin
+        Collection.SetLoadFields("No.", SystemId);
+        if Collection.Get(CollectionCode) then
+            exit(Collection.SystemId);
+    end;
+
+    internal procedure GetCollectionThemeSystemId(CollectionCode: Code[20]): Guid
+    var
+        Collection: Record "BET FN Collection Header";
+        CollectionTheme: Record "BET FN Collection Themes";
+    begin
+        Collection.SetLoadFields("No.", SystemId, "Theme");
+        CollectionTheme.SetLoadFields(Code, SystemId);
+        if Collection.Get(CollectionCode) and CollectionTheme.Get(Collection."Theme") then
+            exit(CollectionTheme.SystemId);
     end;
 
     internal procedure GetVendorSystemId(VendorNo: Code[20]): Guid
@@ -71,21 +114,29 @@ codeunit 5241089 "WAIR Management"
             exit(Vendor.SystemId);
     end;
 
+    internal procedure GetBrandSystemId(BrandCode: Code[10]): Guid
+    var
+        Brand: Record "BET FN Brand";
+    begin
+        Brand.SetLoadFields(Code, SystemId);
+        if Brand.Get(BrandCode) then
+            exit(Brand.SystemId);
+    end;
+
     internal procedure ResetMasterDataExportStatus(AskQuestion: Boolean)
     var
         Brand: Record "BET FN Brand";
         Collection: Record "BET FN Collection Header";
+        Theme: Record "BET FN Collection Themes";
         Colour: Record "BET FN Colour";
         Division: Record "BET FN Division";
         FashionDocs: Record "BET FN Fashion Document";
         MainWaregroup: Record "BET FN Main Waregroup";
-        Material: Record "BET FN Material";
         Season: Record "BET FN Season";
         SizesAssigned: Record "BET FN Sizes Assigned";
         Item: Record Item;
         ItemCategory: Record "Item Category";
         Location: Record Location;
-        UnitOfMeasure: Record "Unit of Measure";
         ConfirmMgt: Codeunit "Confirm Management";
         ConfirmQst: Label 'Do you really want to reset the synchronization status for all master data? This action cannot be undone.';
     begin
@@ -102,6 +153,11 @@ codeunit 5241089 "WAIR Management"
         Collection.SetCurrentKey("BET F2W Sync with WAIR");
         Collection.SetRange("BET F2W Sync with WAIR", true);
         Collection.ModifyAll("BET F2W Sync with WAIR", false, false);
+
+        Theme.Reset();
+        Theme.SetCurrentKey("BET F2W Sync with WAIR");
+        Theme.SetRange("BET F2W Sync with WAIR", true);
+        Theme.ModifyAll("BET F2W Sync with WAIR", false, false);
 
         Colour.Reset();
         Colour.SetCurrentKey("BET F2W Sync with WAIR");
@@ -122,11 +178,6 @@ codeunit 5241089 "WAIR Management"
         MainWaregroup.SetCurrentKey("BET F2W Sync with WAIR");
         MainWaregroup.SetRange("BET F2W Sync with WAIR", true);
         MainWaregroup.ModifyAll("BET F2W Sync with WAIR", false, false);
-
-        Material.Reset();
-        Material.SetCurrentKey("BET F2W Sync with WAIR");
-        Material.SetRange("BET F2W Sync with WAIR", true);
-        Material.ModifyAll("BET F2W Sync with WAIR", false, false);
 
         Season.Reset();
         Season.SetCurrentKey("BET F2W Sync with WAIR");
@@ -152,11 +203,6 @@ codeunit 5241089 "WAIR Management"
         Location.SetCurrentKey("BET F2W Sync with WAIR");
         Location.SetRange("BET F2W Sync with WAIR", true);
         Location.ModifyAll("BET F2W Sync with WAIR", false, false);
-
-        UnitOfMeasure.Reset();
-        UnitOfMeasure.SetCurrentKey("BET F2W Sync with WAIR");
-        UnitOfMeasure.SetRange("BET F2W Sync with WAIR", true);
-        UnitOfMeasure.ModifyAll("BET F2W Sync with WAIR", false, false);
     end;
     #endregion
 

@@ -18,37 +18,33 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
         tabledata "BET FN Attachment Type" = r,
         tabledata "BET FN Brand" = rm,
         tabledata "BET FN Collection Header" = rm,
+        tabledata "BET FN Collection Themes" = rm,
         tabledata "BET FN Colour" = rm,
         tabledata "BET FN Colours Assigned" = r,
         tabledata "BET FN Division" = rm,
         tabledata "BET FN Fashion Document" = rm,
         tabledata "BET FN Keep In Stock Qties" = rm,
         tabledata "BET FN Main Waregroup" = rm,
-        tabledata "BET FN Material" = rm,
         tabledata "BET FN Season" = rm,
         tabledata "BET FN Sizes Assigned" = rm,
         tabledata "Brand WRG" = ri,
         tabledata "Collection WRG" = ri,
         tabledata "Color WRG" = ri,
+        tabledata "Fashion-WAIR Setup" = rm,
         tabledata "Image WRG" = ri,
         tabledata Item = rm,
         tabledata "Item Category" = rm,
         tabledata "Item Reference" = r,
-        tabledata "Item Unit of Measure" = r,
-        tabledata "Item Unit Of Measure WRG" = i,
         tabledata "Item Variant" = r,
         tabledata "Item WRG" = r,
         tabledata Location = rm,
-        tabledata "Location WRG" = ri,
-        tabledata "Material WRG" = ri,
+        tabledata "Locations WRG" = ri,
         tabledata "Merchandise Category WRG" = ri,
         tabledata "Season WRG" = ri,
         tabledata "Size WRG" = ri,
         tabledata "Stock Target WRG" = ri,
         tabledata "Tenant Media" = r,
         tabledata "Theme WRG" = ri,
-        tabledata "Unit of Measure" = rm,
-        tabledata "Unit Of Measure WRG" = ri,
         tabledata "WAIR Merch. Category Level" = r;
 
     #region Brand
@@ -444,61 +440,14 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     /// If the "FullLoad" parameter is set to true, all records will be exported, otherwise only records that have not been previously exported (determined by the "BET F2W Sync with WAIR" field) will be exported.
     /// </summary>
     /// <param name="FullLoad">Indicates whether all records should be exported (true) or only records that have not been previously exported (false).</param>
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     procedure ExportUnitsOfMeasure(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        UnitofMeasure: Record "Unit of Measure";
-        UnitOfMeasureToModify: Record "Unit of Measure";
-        TempUnitOfMeasureWRG: Record "Unit Of Measure WRG";
-        UoMApiHandlerWRG: Codeunit "UoM Api Handler WRG";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        IsHandled: Boolean;
-        IsSuccessful: Boolean;
-        TotalRecords: Integer;
-        ExportingUoMLbl: Label 'Exporting units of measure...';
         FailedSendErr: Label 'Unit of measure export failed.';
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::"Units of Measure", WAIRTransactionType::"Add Data");
-
-        OnBeforeExportUnitsOfMeasure(IsHandled, FullLoad, TempUnitOfMeasureWRG);
-        if not IsHandled then begin
-            if not FullLoad then begin
-                UnitofMeasure.SetCurrentKey("BET F2W Sync with WAIR");
-                UnitofMeasure.SetRange("BET F2W Sync with WAIR", false);
-            end;
-            if UnitofMeasure.FindSet(true) then begin
-                BETFNDialogMgt.OpenDialog(UnitofMeasure.Count(), ExportingUoMLbl);
-                repeat
-                    ExportUnitOfMeasureToWRG(UnitofMeasure, UnitOfMeasureToModify, TempUnitOfMeasureWRG);
-                    BETFNDialogMgt.UpdateDialog(0);
-                until UnitofMeasure.Next() = 0;
-                BETFNDialogMgt.CloseDialog();
-            end;
-        end;
-
-        TotalRecords := TempUnitOfMeasureWRG.Count();
-        IsSuccessful := TotalRecords = 0;
-        if TotalRecords > 0 then
-            IsSuccessful := UoMApiHandlerWRG.Send(TempUnitOfMeasureWRG, FullLoad);
-        CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
-    end;
-
-    local procedure ExportUnitOfMeasureToWRG(var UnitofMeasure: Record "Unit of Measure"; var UnitOfMeasureToModify: Record "Unit of Measure"; var UnitOfMeasureWRG: Record "Unit Of Measure WRG")
-    begin
-        if not UnitOfMeasureWRG.Get(UnitofMeasure.SystemId) then begin
-            UnitOfMeasureWRG.Init();
-            UnitOfMeasureWRG.Validate("Unit Of Measure Id", UnitofMeasure.SystemId);
-            UnitOfMeasureWRG.Validate(Code, UnitofMeasure.Code);
-            UnitOfMeasureWRG.Validate(Description, UnitofMeasure.Description);
-            OnExportUnitsOfMeasureOnBeforeInsertUnitOfMeasureBuffer(UnitofMeasure, UnitOfMeasureWRG);
-            UnitOfMeasureWRG.Insert(true);
-
-            UnitOfMeasureToModify.ReadIsolation(IsolationLevel::UpdLock);
-            if UnitOfMeasureToModify.Get(UnitofMeasure.Code) and not UnitOfMeasureToModify."BET F2W Sync with WAIR" then begin
-                UnitOfMeasureToModify.Validate("BET F2W Sync with WAIR", true);
-                UnitOfMeasureToModify.Modify(false);
-            end;
-        end;
+        CommitAndLogExport(WAIREventLog, false, 0, FailedSendErr);
     end;
     #endregion Unit of Measure
 
@@ -508,62 +457,14 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     /// If the "FullLoad" parameter is set to true, all records will be exported, otherwise only records that have not been previously exported (determined by the "BET F2W Sync with WAIR" field) will be exported.
     /// </summary>
     /// <param name="FullLoad">Indicates whether all records should be exported (true) or only records that have not been previously exported (false).</param>
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     procedure ExportMaterials(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        BETFNMaterial: Record "BET FN Material";
-        TempMaterialWRG: Record "Material WRG";
-        MaterialApiHandlerWRG: Codeunit "Material Api Handler WRG";
-        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        IsHandled: Boolean;
-        IsSuccessful: Boolean;
-        TotalRecords: Integer;
-        ExportingMaterialLbl: Label 'Exporting materials...';
         FailedSendErr: Label 'Material export failed.';
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Materials, WAIRTransactionType::"Add Data");
-
-        OnBeforeExportMaterials(IsHandled, FullLoad, TempMaterialWRG);
-        if not IsHandled then begin
-            if not FullLoad then begin
-                BETFNMaterial.SetCurrentKey("BET F2W Sync with WAIR");
-                BETFNMaterial.SetRange("BET F2W Sync with WAIR", false);
-            end;
-            if BETFNMaterial.FindSet(true) then begin
-                BETFNDialogMgt.OpenDialog(BETFNMaterial.Count(), ExportingMaterialLbl);
-                repeat
-                    CreateMaterialWRGFromMaterial(BETFNMaterial, TempMaterialWRG);
-                    BETFNDialogMgt.UpdateDialog(0);
-                until BETFNMaterial.Next() = 0;
-                BETFNDialogMgt.CloseDialog();
-            end;
-        end;
-
-        TotalRecords := TempMaterialWRG.Count();
-        IsSuccessful := TotalRecords = 0;
-        if TotalRecords > 0 then
-            IsSuccessful := MaterialApiHandlerWRG.Send(TempMaterialWRG, FullLoad);
-        CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
-    end;
-
-    local procedure CreateMaterialWRGFromMaterial(var BETFNMaterial: Record "BET FN Material"; var MaterialWRG: Record "Material WRG")
-    var
-        BETFNMaterialToModify: Record "BET FN Material";
-    begin
-        if not MaterialWRG.Get(BETFNMaterial.SystemId) then begin
-            MaterialWRG.Init();
-            MaterialWRG.Validate("Material Id", BETFNMaterial.SystemId);
-            MaterialWRG.Validate(Code, BETFNMaterial.Code);
-            MaterialWRG.Validate(Description, BETFNMaterial.Description);
-            OnExportMaterialsOnBeforeInsertMaterialBuffer(BETFNMaterial, MaterialWRG);
-            MaterialWRG.Insert(true);
-
-            BETFNMaterialToModify.ReadIsolation(IsolationLevel::UpdLock);
-            if BETFNMaterialToModify.Get(BETFNMaterial.Code) and not BETFNMaterialToModify."BET F2W Sync with WAIR" then begin
-                BETFNMaterialToModify.Validate("BET F2W Sync with WAIR", true);
-                BETFNMaterialToModify.Modify(false);
-            end;
-        end;
+        CommitAndLogExport(WAIREventLog, false, 0, FailedSendErr);
     end;
     #endregion Material
 
@@ -696,7 +597,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             SizeWRG.Validate("Size Id", BETFNSizesAssigned.SystemId);
             SizeWRG.Validate(Code, BuildSizeCode(BETFNSizesAssigned));
             SizeWRG.Validate(Description, BETFNSizesAssigned.Description);
-            SizeWRG.Validate("Sort Order", Format(BETFNSizesAssigned.Sequence));
+            SizeWRG.Validate("Sorting Order", Format(BETFNSizesAssigned.Sequence));
             //SizeWRG.horizontalComponent := in next release
             //SizeWRG.verticalComponent := in next release
             OnExportSizesOnBeforeInsertSizeBuffer(BETFNSizesAssigned, SizeWRG);
@@ -710,6 +611,71 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
         end;
     end;
     #endregion Sizes
+
+    #region Themes
+    /// <summary>
+    /// ExportThemes exports Theme master data to WAIR.
+    /// If the "FullLoad" parameter is set to true, all records will be exported, otherwise only records that have not been previously exported (determined by the "BET F2W Sync with WAIR" field) will be exported.
+    /// </summary>
+    /// <param name="FullLoad">Indicates whether all records should be exported (true) or only records that have not been previously exported (false).</param>
+    procedure ExportThemes(FullLoad: Boolean)
+    var
+        WAIREventLog: Record "WAIR Event Log";
+        TempThemeWRG: Record "Theme WRG";
+        BETFNCollectionThemes: Record "BET FN Collection Themes";
+        ThemeApiHandlerWRG: Codeunit "Theme Api Handler WRG";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        IsHandled: Boolean;
+        IsSuccessful: Boolean;
+        TotalRecords: Integer;
+        ExportingThemesLbl: Label 'Exporting themes...';
+        FailedSendErr: Label 'Theme export failed.';
+    begin
+        WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Themes, WAIRTransactionType::"Add Data");
+
+        OnBeforeExportThemes(IsHandled, FullLoad, TempThemeWRG);
+        if not IsHandled then begin
+            if not FullLoad then begin
+                BETFNCollectionThemes.SetCurrentKey("BET F2W Sync with WAIR");
+                BETFNCollectionThemes.SetRange("BET F2W Sync with WAIR", false);
+            end;
+            if BETFNCollectionThemes.FindSet(true) then begin
+                BETFNDialogMgt.OpenDialog(BETFNCollectionThemes.Count(), ExportingThemesLbl);
+                repeat
+                    CreateThemesWRGFromCollectionThemes(TempThemeWRG, BETFNCollectionThemes);
+                    BETFNDialogMgt.UpdateDialog(0);
+                until BETFNCollectionThemes.Next() = 0;
+                BETFNDialogMgt.CloseDialog();
+            end;
+        end;
+
+        TotalRecords := TempThemeWRG.Count();
+        IsSuccessful := TotalRecords = 0;
+        if TotalRecords > 0 then
+            IsSuccessful := ThemeApiHandlerWRG.Send(TempThemeWRG, FullLoad);
+        CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
+    end;
+
+    local procedure CreateThemesWRGFromCollectionThemes(var ThemeWRG: Record "Theme WRG"; var BETFNCollectionThemes: Record "BET FN Collection Themes")
+    var
+        BETFNCollectionThemesToModify: Record "BET FN Collection Themes";
+    begin
+        if not ThemeWRG.Get(BETFNCollectionThemes.SystemId) then begin
+            ThemeWRG.Init();
+            ThemeWRG.Validate("Theme Id", BETFNCollectionThemes.SystemId);
+            ThemeWRG.Validate(Code, BETFNCollectionThemes.Code);
+            ThemeWRG.Validate(Description, BETFNCollectionThemes.Description);
+            OnExportThemesOnBeforeInsertThemeBuffer(BETFNCollectionThemes, ThemeWRG);
+            ThemeWRG.Insert(true);
+
+            BETFNCollectionThemesToModify.ReadIsolation(IsolationLevel::UpdLock);
+            if BETFNCollectionThemesToModify.Get(BETFNCollectionThemes.Code) and not BETFNCollectionThemesToModify."BET F2W Sync with WAIR" then begin
+                BETFNCollectionThemesToModify.Validate("BET F2W Sync with WAIR", true);
+                BETFNCollectionThemesToModify.Modify(false);
+            end;
+        end;
+    end;
+    #endregion Themes
 
     #region Item Api
     /// <summary>
@@ -726,8 +692,6 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
         TempItemStyleAttributeWRG: Record "Item Style Attribute WRG";
         TempItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG";
         TempItemSkuBarcodeWRG: Record "Item Sku Barcode WRG";
-        TempItemCategoryWRG: Record "Item Category WRG";
-        TempItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG";
         ItemApiHandlerWRG: Codeunit "Item Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         IsSuccessful: Boolean;
@@ -738,7 +702,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Items, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportItems(IsHandled, TempItemWRG, TempItemAttributeWRG, TempItemStyleAttributeWRG, TempItemStockKeepingUnitWRG, TempItemSkuBarcodeWRG, TempItemCategoryWRG, TempItemUnitOfMeasureWRG);
+        OnBeforeExportItems2(IsHandled, TempItemWRG, TempItemAttributeWRG, TempItemStyleAttributeWRG, TempItemStockKeepingUnitWRG, TempItemSkuBarcodeWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 Item.SetCurrentKey("BET F2W Sync with WAIR");
@@ -748,7 +712,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             if Item.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(Item.Count(), ExportingItemsLbl);
                 repeat
-                    CreateItemWRGsFromItem(Item, TempItemWRG, TempItemStockKeepingUnitWRG, TempItemSkuBarcodeWRG, TempItemUnitOfMeasureWRG);
+                    CreateItemWRGsFromItem(Item, TempItemWRG, TempItemStockKeepingUnitWRG, TempItemSkuBarcodeWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until Item.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
@@ -763,22 +727,19 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
                     TempItemAttributeWRG,
                     TempItemStyleAttributeWRG,
                     TempItemStockKeepingUnitWRG,
-                    TempItemSkuBarcodeWRG,
-                    TempItemCategoryWRG,
-                    TempItemUnitOfMeasureWRG
+                    TempItemSkuBarcodeWRG
                     );
 
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
-    local procedure CreateItemWRGsFromItem(var Item: Record Item; var ItemWRG: Record "Item WRG"; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG"; var ItemSkuBarcodeWRG: Record "Item Sku Barcode WRG"; var ItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG")
+    local procedure CreateItemWRGsFromItem(var Item: Record Item; var ItemWRG: Record "Item WRG"; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG"; var ItemSkuBarcodeWRG: Record "Item Sku Barcode WRG")
     var
         ItemToModify: Record Item;
     begin
         CreateItemBuffer(Item, ItemWRG);
         CreateItemStockKeepingUnitBuffer(Item, ItemStockKeepingUnitWRG);
         CreateItemSKUBarCodeBuffer(Item, ItemSkuBarcodeWRG);
-        CreateItemUnitOfMeasureBuffer(Item, ItemUnitOfMeasureWRG);
 
         ItemToModify.ReadIsolation(IsolationLevel::UpdLock);
         if ItemToModify.Get(Item."No.") and not ItemToModify."BET F2W Sync with WAIR" then begin
@@ -792,28 +753,24 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
         BETFNBrand: Record "BET FN Brand";
         BETFNSeason: Record "BET FN Season";
         BETFNCollectionHeader: Record "BET FN Collection Header";
-        BETFNMaterial: Record "BET FN Material";
         ItemCategory: Record "Item Category";
     begin
         ItemWRG.Init();
-        ItemWRG."Item Id" := Item.SystemId;
-        ItemWRG.Code := Item."No.";
-        ItemWRG.Description := Item.Description;
+        ItemWRG.Validate("Item Id", Item.SystemId);
+        ItemWRG.Validate(Code, Item."No.");
+        ItemWRG.Validate(Description, Item.Description);
         BETFNBrand.SetLoadFields(Code, SystemId);
         if BETFNBrand.Get(Item."BET FN Brand") then
-            ItemWRG."Brand Id" := BETFNBrand.SystemId;
+            ItemWRG.Validate("Brand Id", BETFNBrand.SystemId);
         BETFNSeason.SetLoadFields(Code, SystemId);
         if BETFNSeason.Get(Item."BET FN Season") then
-            ItemWRG."Season Id" := BETFNSeason.SystemId;
+            ItemWRG.Validate("Season Id", BETFNSeason.SystemId);
         BETFNCollectionHeader.SetLoadFields("No.", SystemId);
         if BETFNCollectionHeader.Get(Item."BET FN Collection") then
-            ItemWRG."Collection Id" := BETFNCollectionHeader.SystemId;
-        BETFNMaterial.SetLoadFields(Code, SystemId);
-        if BETFNMaterial.Get(Item."BET FN Main Material") then
-            ItemWRG."Material Id" := BETFNMaterial.SystemId;
+            ItemWRG.Validate("Collection Id", BETFNCollectionHeader.SystemId);
         ItemCategory.SetLoadFields(Code, SystemId);
         if ItemCategory.Get(Item."Item Category Code") then
-            ItemWRG."Merchandise Category Id" := ItemCategory.SystemId;
+            ItemWRG.Validate("Merchandise Category Id", ItemCategory.SystemId);
         OnCreateItemBufferOnBeforeInsertItemBuffer(Item, ItemWRG);
         ItemWRG.Insert(true);
     end;
@@ -821,47 +778,28 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     local procedure CreateItemStockKeepingUnitBuffer(Item: Record Item; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG" temporary)
     var
         ItemVariant: Record "Item Variant";
-        BETFNMaterial: Record "BET FN Material";
-        MaterialId: Guid;
     begin
-        Clear(MaterialId);
-        BETFNMaterial.SetLoadFields(SystemId);
-        if BETFNMaterial.Get(Item."BET FN Main Material") then
-            MaterialId := BETFNMaterial.SystemId;
-
         ItemVariant.SetRange("Item No.", Item."No.");
         if ItemVariant.FindSet() then
             repeat
-                CreateItemStockKeepingUnitWRGFromItemVariant(Item, ItemStockKeepingUnitWRG, ItemVariant, MaterialId);
+                CreateItemStockKeepingUnitWRGFromItemVariant(Item, ItemStockKeepingUnitWRG, ItemVariant);
             until ItemVariant.Next() = 0;
     end;
 
-    local procedure CreateItemStockKeepingUnitWRGFromItemVariant(var Item: Record Item; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG" temporary; var ItemVariant: Record "Item Variant"; MaterialId: Guid)
-    var
-        BETFNColour: Record "BET FN Colour";
-        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+    local procedure CreateItemStockKeepingUnitWRGFromItemVariant(var Item: Record Item; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG" temporary; var ItemVariant: Record "Item Variant")
     begin
-        BETFNColour.SetLoadFields(SystemId);
-        BETFNSizesAssigned.SetLoadFields(SystemId);
-        BETFNColoursAssigned.SetLoadFields(SystemId);
-
         ItemStockKeepingUnitWRG.Init();
-        ItemStockKeepingUnitWRG."Item Id" := Item.SystemId;
-        ItemStockKeepingUnitWRG."Item Stock Keeping Unit Id" := ItemVariant.SystemId;
-        ItemStockKeepingUnitWRG.Code := ItemVariant.Code;
+        ItemStockKeepingUnitWRG.Validate("Item Id", Item.SystemId);
+        ItemStockKeepingUnitWRG.Validate("Item Stock Keeping Unit Id", ItemVariant.SystemId);
+        ItemStockKeepingUnitWRG.Validate(Code, ItemVariant.Code);
+        ItemStockKeepingUnitWRG.Validate("Season Id", WAIRManagement.GetSeasonSystemId(Item."BET FN Season"));
+        ItemStockKeepingUnitWRG.Validate("Collection Id", WAIRManagement.GetCollectionSystemId(Item."BET FN Collection"));
+        ItemStockKeepingUnitWRG.Validate("Theme Id", WAIRManagement.GetCollectionThemeSystemId(Item."BET FN Collection"));
+        ItemStockKeepingUnitWRG.Validate("Brand Id", WAIRManagement.GetBrandSystemId(Item."BET FN Brand"));
+        ItemStockKeepingUnitWRG.Validate("Color Id", WAIRManagement.GetColourSystemId(ItemVariant."BET FN Colour"));
+        ItemStockKeepingUnitWRG.Validate("Size Id", WAIRManagement.GetSizeAssignedSystemId(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size"));
+        ItemStockKeepingUnitWRG.Validate("Style Id", WAIRManagement.GetItemColourSystemId(Item."No.", ItemVariant."BET FN Colour"));
 
-        if BETFNColour.Get(ItemVariant."BET FN Colour") then
-            ItemStockKeepingUnitWRG."Color Id" := BETFNColour.SystemId;
-
-        if BETFNSizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size") then
-            ItemStockKeepingUnitWRG."Size Id" := BETFNSizesAssigned.SystemId;
-
-        if BETFNColoursAssigned.Get(ItemVariant."Item No.", ItemVariant."BET FN Colour") then
-            ItemStockKeepingUnitWRG."Style Id" := BETFNColoursAssigned.SystemId;
-
-        if not IsNullGuid(MaterialId) then
-            ItemStockKeepingUnitWRG."Material Id" := MaterialId;
         OnCreateItemStockKeepingUnitBufferOnBeforeInsertItemStockKeepingUnitBuffer(ItemVariant, ItemStockKeepingUnitWRG);
         ItemStockKeepingUnitWRG.Insert(true);
     end;
@@ -879,37 +817,15 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             repeat
                 if ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code") then begin
                     ItemSkuBarcodeWRG.Init();
-                    ItemSkuBarcodeWRG."Item Sku Id" := ItemVariant.SystemId;
-                    ItemSkuBarcodeWRG."Item Barcode Id" := ItemReference.SystemId;
-                    ItemSkuBarcodeWRG.Code := ItemReference."Reference No.";
+                    ItemSkuBarcodeWRG.Validate("Item Sku Id", ItemVariant.SystemId);
+                    ItemSkuBarcodeWRG.Validate("Item Barcode Id", ItemReference.SystemId);
+                    ItemSkuBarcodeWRG.Validate(Code, ItemReference."Reference No.");
                     OnCreateItemSKUBarCodeBufferOnBeforeInsertItemSKUBarCodeBuffer(ItemReference, ItemSkuBarcodeWRG);
                     ItemSkuBarcodeWRG.Insert(true);
                 end;
             until ItemReference.Next() = 0;
     end;
 
-    local procedure CreateItemUnitOfMeasureBuffer(Item: Record Item; var ItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG")
-    var
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
-    begin
-        ItemUnitOfMeasure.Reset();
-        ItemUnitOfMeasure.SetRange("Item No.", Item."No.");
-        if ItemUnitOfMeasure.FindSet() then
-            repeat
-                ItemUnitOfMeasureWRG.Init();
-                ItemUnitOfMeasureWRG.Validate("Item Id", Item.SystemId);
-                ItemUnitOfMeasureWRG.Validate("Id", ItemUnitOfMeasure.SystemId);
-                ItemUnitOfMeasureWRG.Validate(Code, ItemUnitOfMeasure.Code);
-                ItemUnitOfMeasureWRG.Validate("Quantity Per Unit Of Measure", ItemUnitOfMeasure."Qty. per Unit of Measure");
-                ItemUnitOfMeasureWRG.Validate(Cubage, ItemUnitOfMeasure.Cubage);
-                ItemUnitOfMeasureWRG.Validate(Height, ItemUnitOfMeasure.Height);
-                ItemUnitOfMeasureWRG.Validate(Length, ItemUnitOfMeasure.Length);
-                ItemUnitOfMeasureWRG.Validate(Width, ItemUnitOfMeasure.Width);
-                ItemUnitOfMeasureWRG.Validate(Weight, ItemUnitOfMeasure.Weight);
-                OnCreateItemUnitOfMeasureBufferOnBeforeInsertItemUnitOfMeasureBuffer(ItemUnitOfMeasure, ItemUnitOfMeasureWRG);
-                ItemUnitOfMeasureWRG.Insert(true);
-            until ItemUnitOfMeasure.Next() = 0;
-    end;
     #endregion Item Api
 
     #region Location Api
@@ -920,7 +836,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     procedure ExportLocations(FullLoad: Boolean)
     var
         WAIREventLog: Record "WAIR Event Log";
-        TempLocationWRG: Record "Location WRG";
+        TempLocationWRG: Record "Locations WRG";
         Location: Record Location;
         LocationApiHandlerWRG: Codeunit "Location Api Handler WRG";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -932,7 +848,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Master Data", WAIRDataType::Locations, WAIRTransactionType::"Add Data");
 
-        OnBeforeExportLocations(IsHandled, FullLoad, TempLocationWRG);
+        OnBeforeExportLocations2(IsHandled, FullLoad, TempLocationWRG);
         if not IsHandled then begin
             if not FullLoad then begin
                 Location.SetCurrentKey("BET F2W Sync with WAIR");
@@ -956,7 +872,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
         CommitAndLogExport(WAIREventLog, IsSuccessful, TotalRecords, FailedSendErr);
     end;
 
-    local procedure CreateLocationWRGFromLocation(var LocationWRG: Record "Location WRG"; var Location: Record Location)
+    local procedure CreateLocationWRGFromLocation(var LocationWRG: Record "Locations WRG"; var Location: Record Location)
     var
         LocationToModify: Record Location;
     begin
@@ -964,13 +880,13 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             LocationWRG.Init();
             LocationWRG.Validate("Location Id", Location.SystemId);
             LocationWRG.Validate(Code, Location.Code);
-            LocationWRG.Validate(Name, Location.Name);
+            LocationWRG.Validate(Name, CopyStr(Location.Name, 1, MaxStrLen(LocationWRG.Name)));
             LocationWRG.Validate("Postal Code", Location."Post Code");
             LocationWRG.Validate(Address, Location.Address);
             LocationWRG.Validate(City, Location.City);
             LocationWRG.Validate(Country, Location."Country/Region Code");
             LocationWRG.Validate(Email, Location."E-Mail");
-            OnExportLocationsOnBeforeInsertLocationBuffer(Location, LocationWRG);
+            OnExportLocationsOnBeforeInsertLocationBuffer2(Location, LocationWRG);
             LocationWRG.Insert(true);
 
             LocationToModify.ReadIsolation(IsolationLevel::UpdLock);
@@ -1013,6 +929,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
                 KeepInStockQty.SetCurrentKey("BET F2W Sync with WAIR");
                 KeepInStockQty.SetRange("BET F2W Sync with WAIR", false);
             end;
+            KeepInStockQty.SetFilter("Keep in Stock Quantity", '>%1', 0);
             OnExportStockTargetsOnBeforeFindKeepInStock(KeepInStockQty);
             if KeepInStockQty.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(KeepInStockQty.Count(), ExportingKeepInStockLbl);
@@ -1061,11 +978,15 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     var
         Item: Record Item;
     begin
-        Item.SetLoadFields("BET FN NOS Order Limit Qty");
-        if Item.Get(KeepInStockQty."Item No.") and (Item."BET FN NOS Order Limit Qty" > 0) then
-            exit(Item."BET FN NOS Order Limit Qty")
-        else
-            exit(KeepInStockQty."Keep in Stock Quantity");
+        if KeepInStockQty."Min. Keep in Stock Qty." > 0 then
+            exit(KeepInStockQty."Min. Keep in Stock Qty.")
+        else begin
+            Item.SetLoadFields("BET FN NOS Order Limit Qty");
+            if Item.Get(KeepInStockQty."Item No.") and (Item."BET FN NOS Order Limit Qty" > 0) then
+                exit(Item."BET FN NOS Order Limit Qty")
+            else
+                exit(KeepInStockQty."Keep in Stock Quantity");
+        end;
     end;
     #endregion Stock Targets API 
 
@@ -1132,7 +1053,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
             ImageWRG.Validate("Item Id", ItemId);
             ImageWRG.Validate("Color Id", ColorId);
             GetWAIRAttachmentType(BETFNFashionDocument, BETFNAttachmentType);
-            // ImageWRG.Validate(Type, BETFNAttachmentType."WAIR Attachment Type"); // TODO 51287 
+            ImageWRG.Validate(Type, BETFNAttachmentType."WAIR Attachment Type");
             TenantMedia.SetLoadFields(ID);
             case BETFNFashionDocument."Storage Type Ex" of
                 BETFNFashionDocument."Storage Type Ex"::"Azure Blob Storage":
@@ -1215,7 +1136,7 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
         BETFNFashionDocument.TestField("Attachment Type");
 
-        // BETFNAttachmentType.SetLoadFields("WAIR Attachment Type"); // TODO 51287
+        BETFNAttachmentType.SetLoadFields("WAIR Attachment Type");
         if not BETFNAttachmentType.Get(BETFNFashionDocument."Attachment Type") then
             Error(WAIRAttachmentTypeNotFoundErr, BETFNFashionDocument."Attachment Type");
     end;
@@ -1304,13 +1225,19 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeExportUnitsOfMeasure(var IsHandled: Boolean; FullLoad: Boolean; var UnitOfMeasureWRG: Record "Unit Of Measure WRG")
+#pragma warning restore AL0432
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeExportMaterials(var IsHandled: Boolean; FullLoad: Boolean; var MaterialWRG: Record "Material WRG")
+#pragma warning restore AL0432
     begin
     end;
 
@@ -1324,9 +1251,21 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportThemes(var IsHandled: Boolean; FullLoad: Boolean; var ThemeWRG: Record "Theme WRG")
+    begin
+    end;
+
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
+    local procedure OnBeforeExportItems(var IsHandled: Boolean; var ItemWRG: Record "Item WRG" temporary; var ItemAttributeWRG: Record "Item Attribute WRG" temporary; var ItemStyleAttributeWRG: Record "Item Style Attribute WRG" temporary; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG" temporary; var ItemSkuBarcodeWRG: Record "Item Sku Barcode WRG" temporary; var ItemCategoryWRG: Record "Item Category WRG" temporary; var ItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG" temporary)
+#pragma warning restore AL0432
+    begin
+    end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeExportItems(var IsHandled: Boolean; var ItemWRG: Record "Item WRG" temporary; var ItemAttributeWRG: Record "Item Attribute WRG" temporary; var ItemStyleAttributeWRG: Record "Item Style Attribute WRG" temporary; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG" temporary; var ItemSkuBarcodeWRG: Record "Item Sku Barcode WRG" temporary; var ItemCategoryWRG: Record "Item Category WRG" temporary; var ItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG" temporary)
+    local procedure OnBeforeExportItems2(var IsHandled: Boolean; var ItemWRG: Record "Item WRG" temporary; var ItemAttributeWRG: Record "Item Attribute WRG" temporary; var ItemStyleAttributeWRG: Record "Item Style Attribute WRG" temporary; var ItemStockKeepingUnitWRG: Record "Item Stock Keeping Unit WRG" temporary; var ItemSkuBarcodeWRG: Record "Item Sku Barcode WRG" temporary)
     begin
     end;
 
@@ -1335,8 +1274,16 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeExportLocations(var IsHandled: Boolean; FullLoad: Boolean; var LocationWRG: Record "Location WRG" temporary)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportLocations2(var IsHandled: Boolean; FullLoad: Boolean; var LocationWRG: Record "Locations WRG" temporary)
     begin
     end;
 
@@ -1360,8 +1307,16 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnExportLocationsOnBeforeInsertLocationBuffer(Location: Record Location; var LocationWRG: Record "Location WRG" temporary)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnExportLocationsOnBeforeInsertLocationBuffer2(Location: Record Location; var LocationWRG: Record "Locations WRG" temporary)
     begin
     end;
 
@@ -1380,11 +1335,18 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnCreateItemUnitOfMeasureBufferOnBeforeInsertItemUnitOfMeasureBuffer(ItemUnitOfMeasure: Record "Item Unit of Measure"; var ItemUnitOfMeasureWRG: Record "Item Unit Of Measure WRG" temporary)
+#pragma warning restore AL0432
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnExportThemesOnBeforeInsertThemeBuffer(BETFNCollectionThemes: Record "BET FN Collection Themes"; var ThemeWRG: Record "Theme WRG" temporary)
+    begin
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnExportSizesOnBeforeInsertSizeBuffer(BETFNSizesAssigned: Record "BET FN Sizes Assigned"; var SizeWRG: Record "Size WRG" temporary)
@@ -1396,13 +1358,19 @@ codeunit 5241082 "Export Master Data" implements "IExport Master Data Handler"
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnExportMaterialsOnBeforeInsertMaterialBuffer(BETFNMaterial: Record "BET FN Material"; var MaterialWRG: Record "Material WRG" temporary)
+#pragma warning restore AL0432
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnExportUnitsOfMeasureOnBeforeInsertUnitOfMeasureBuffer(UnitofMeasure: Record "Unit of Measure"; var UnitOfMeasureWRG: Record "Unit Of Measure WRG" temporary)
+#pragma warning restore AL0432
     begin
     end;
 

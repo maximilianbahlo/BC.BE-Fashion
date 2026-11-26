@@ -3,7 +3,6 @@ namespace BeTerna.Fashion.WAIRConnector;
 using Microsoft.Finance.VAT.Setup;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Ledger;
-using Microsoft.Inventory.Location;
 using Wair.Connector.Api.Sales;
 using Wair.Connector.Api.Stock;
 
@@ -13,7 +12,6 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     Permissions =
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN IN SLSRPT Statistic Ent" = r,
-        tabledata "Discount WRG" = d,
         tabledata "Fashion-WAIR Setup" = rm,
         tabledata Item = r,
         tabledata "Item Ledger Entry" = r,
@@ -23,8 +21,7 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
 #pragma warning disable AC0032
         tabledata "Value Entry" = r, // needed since read operation triggered within Value Entry table
 #pragma warning restore AC0032
-        tabledata "VAT Posting Setup" = r,
-        tabledata "WAIR Discount Reason" = r;
+        tabledata "VAT Posting Setup" = r;
 
     #region SalesOrders
 
@@ -138,7 +135,6 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
         ItemLedgerEntry: Record "Item Ledger Entry";
         TempSalesOrderWRG: Record "Sales Order WRG";
         TempSalesOrderLineWRG: Record "Sales Order Line WRG";
-        TempDiscountWRG: Record "Discount WRG";
         FashionWAIRSetup: Record "Fashion-WAIR Setup";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         SalesApiHandlerWRG: Codeunit "Sales Api Handler WRG";
@@ -150,12 +146,12 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Historical Data", WAIRDataType::Sales, WAIRTransactionType::"Add Data");
 
-        ClearExportContainer(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+        ClearExportContainer(TempSalesOrderWRG, TempSalesOrderLineWRG);
 
         FashionWAIRSetup.ReadIsolation(IsolationLevel::UpdLock);
         GetWAIRSetup(FashionWAIRSetup);
 
-        OnBeforeExportSalesILE(ItemLedgerEntry, IsHandled, TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+        OnBeforeExportSalesILE2(ItemLedgerEntry, IsHandled, TempSalesOrderWRG, TempSalesOrderLineWRG);
         if not IsHandled then begin
             // Sales data from Item Ledger Entries for own stores and ecom (no wholesale)
             SalesItemLedgerEntriesSetFilters(FromEntryNo, ToEntryNo, ItemLedgerEntry);
@@ -165,7 +161,7 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count(), StrSubstNo(ExportingSalesLbl, CurrBatch, TotalBatches));
                 repeat
-                    CreateSalesWRGFromItemLedgerEntry(ItemLedgerEntry, TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+                    CreateSalesWRGFromItemLedgerEntry(ItemLedgerEntry, TempSalesOrderWRG, TempSalesOrderLineWRG);
                     BETFNDialogMgt.UpdateDialog(0);
                 until ItemLedgerEntry.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
@@ -174,7 +170,7 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
 
         TotalRecords := TempSalesOrderWRG.Count();
         if TotalRecords > 0 then begin
-            IsSuccessful := SalesApiHandlerWRG.Send(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+            IsSuccessful := SalesApiHandlerWRG.Send(TempSalesOrderWRG, TempSalesOrderLineWRG);
 
             if IsSuccessful and (ItemLedgerEntry."Entry No." >= FashionWAIRSetup."Last ILE No. Historic Sales") then begin
                 FashionWAIRSetup.Validate("Last ILE No. Historic Sales", ItemLedgerEntry."Entry No.");
@@ -206,16 +202,15 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
             ItemLedgerEntry.SetFilter("BET FN Inventory Posting Group", '<>%1', BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp"); // Shadow posting via SLSRPT;
     end;
 
-    local procedure CreateSalesWRGFromItemLedgerEntry(var ItemLedgerEntry: Record "Item Ledger Entry"; var SalesOrderWRG: Record "Sales Order WRG"; var SalesOrderLineWRG: Record "Sales Order Line WRG"; var DiscountWRG: Record "Discount WRG")
+    local procedure CreateSalesWRGFromItemLedgerEntry(var ItemLedgerEntry: Record "Item Ledger Entry"; var SalesOrderWRG: Record "Sales Order WRG"; var SalesOrderLineWRG: Record "Sales Order Line WRG")
     var
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnExportSalesOnBeforeProcessItemLedgerEntry(ItemLedgerEntry, SalesOrderWRG, SalesOrderLineWRG, DiscountWRG, IsHandled);
+        OnExportSalesOnBeforeProcessItemLedgerEntry2(ItemLedgerEntry, SalesOrderWRG, SalesOrderLineWRG, IsHandled);
         if not IsHandled then begin
             CreateSalesOrderBuffer(ItemLedgerEntry, SalesOrderWRG);
             CreateSalesOrderLineBuffer(ItemLedgerEntry, SalesOrderLineWRG);
-            CreateSalesOrderDiscountBuffer(ItemLedgerEntry, DiscountWRG);
         end;
     end;
 
@@ -278,7 +273,6 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
         WAIREventLog: Record "WAIR Event Log";
         TempSalesOrderWRG: Record "Sales Order WRG";
         TempSalesOrderLineWRG: Record "Sales Order Line WRG";
-        TempDiscountWRG: Record "Discount WRG";
         FashionWAIRSetup: Record "Fashion-WAIR Setup";
         BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -291,12 +285,12 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     begin
         WAIRManagement.InitEventLog(WAIREventLog, WAIRInterfaceType::Outbound, WAIREventType::"Historical Data", WAIRDataType::Sales, WAIRTransactionType::"Add Data");
 
-        ClearExportContainer(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+        ClearExportContainer(TempSalesOrderWRG, TempSalesOrderLineWRG);
 
         FashionWAIRSetup.ReadIsolation(IsolationLevel::UpdLock);
         GetWAIRSetup(FashionWAIRSetup);
 
-        OnBeforeExportSalesSLSRPT(BETFNINSLSRPTStatisticEnt, IsHandled, TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+        OnBeforeExportSalesSLSRPT2(BETFNINSLSRPTStatisticEnt, IsHandled, TempSalesOrderWRG, TempSalesOrderLineWRG);
         if not IsHandled then begin
             // SLSRPT Statistic with summarized sales data from foreign areas and consignment
             SLSRPTStatisticEntriesSetFilters(FromEntryNo, ToEntryNo, BETFNINSLSRPTStatisticEnt);
@@ -305,7 +299,7 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(BETFNINSLSRPTStatisticEnt.Count(), StrSubstNo(ExportingSLSRPTLbl, CurrBatch, TotalBatches));
                 repeat
-                    CreateSalesWRGFromSLSRPRTStatisticEntry(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG, BETFNINSLSRPTStatisticEnt, IsHandled);
+                    CreateSalesWRGFromSLSRPRTStatisticEntry(TempSalesOrderWRG, TempSalesOrderLineWRG, BETFNINSLSRPTStatisticEnt, IsHandled);
                     BETFNDialogMgt.UpdateDialog(0);
                 until BETFNINSLSRPTStatisticEnt.Next() = 0;
                 BETFNDialogMgt.CloseDialog();
@@ -314,7 +308,7 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
 
         TotalRecords := TempSalesOrderWRG.Count();
         if TotalRecords > 0 then begin
-            IsSuccessful := SalesApiHandlerWRG.Send(TempSalesOrderWRG, TempSalesOrderLineWRG, TempDiscountWRG);
+            IsSuccessful := SalesApiHandlerWRG.Send(TempSalesOrderWRG, TempSalesOrderLineWRG);
 
             StoreLastExportedSLSRPTStatisticEntryNo(FashionWAIRSetup, BETFNINSLSRPTStatisticEnt, IsSuccessful);
         end else
@@ -341,14 +335,13 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
             BETFNINSLSRPTStatisticEnt.SetFilter("Entry No.", '>=%1', FromEntryNo);
     end;
 
-    local procedure CreateSalesWRGFromSLSRPRTStatisticEntry(var SalesOrderWRG: Record "Sales Order WRG"; var SalesOrderLineWRG: Record "Sales Order Line WRG"; var DiscountWRG: Record "Discount WRG"; var BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var IsHandled: Boolean)
+    local procedure CreateSalesWRGFromSLSRPRTStatisticEntry(var SalesOrderWRG: Record "Sales Order WRG"; var SalesOrderLineWRG: Record "Sales Order Line WRG"; var BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var IsHandled: Boolean)
     begin
         IsHandled := false;
-        OnExportSalesOnBeforeProcessSLSRPTEntry(BETFNINSLSRPTStatisticEnt, SalesOrderWRG, SalesOrderLineWRG, DiscountWRG, IsHandled);
+        OnExportSalesOnBeforeProcessSLSRPTEntry2(BETFNINSLSRPTStatisticEnt, SalesOrderWRG, SalesOrderLineWRG, IsHandled);
         if not IsHandled then begin
             CreateSalesOrderBuffer(BETFNINSLSRPTStatisticEnt, SalesOrderWRG);
             CreateSalesOrderLineBuffer(BETFNINSLSRPTStatisticEnt, SalesOrderLineWRG);
-            CreateSalesOrderDiscountBuffer(BETFNINSLSRPTStatisticEnt, DiscountWRG);
         end;
     end;
 
@@ -361,11 +354,11 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
             exit;
 
         SalesOrderWRG.Init();
-        SalesOrderWRG."Sales Order Id" := ItemLedgerEntry.SystemId;
-        SalesOrderWRG.Code := Format(ItemLedgerEntry."Entry No.");
-        SalesOrderWRG."Sales DateTime" := CreateDateTime(ItemLedgerEntry."Posting Date", 120000T);
-        SalesOrderWRG."Currency Code" := CurrCodeLblTok;
-        SalesOrderWRG."Location Id" := WAIRManagement.GetLocationSystemId(ItemLedgerEntry."Location Code");
+        SalesOrderWRG.Validate("Sales Order Id", ItemLedgerEntry.SystemId);
+        SalesOrderWRG.Validate(Code, Format(ItemLedgerEntry."Entry No."));
+        SalesOrderWRG.Validate("Sales DateTime", CreateDateTime(ItemLedgerEntry."Posting Date", 120000T));
+        SalesOrderWRG.Validate("Currency Code", CurrCodeLblTok);
+        SalesOrderWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(ItemLedgerEntry."Location Code"));
         OnCreateSalesOrderBufferFromILEOnBeforeInsertBuffer(ItemLedgerEntry, SalesOrderWRG);
         SalesOrderWRG.Insert(true);
     end;
@@ -379,11 +372,11 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
             exit;
 
         SalesOrderWRG.Init();
-        SalesOrderWRG."Sales Order Id" := BETFNINSLSRPTStatisticEnt.SystemId;
-        SalesOrderWRG.Code := Format(BETFNINSLSRPTStatisticEnt."Entry No.");
-        SalesOrderWRG."Sales DateTime" := CreateDateTime(BETFNINSLSRPTStatisticEnt."Posting Date", 120000T);
-        SalesOrderWRG."Currency Code" := CurrCodeLblTok;
-        SalesOrderWRG."Location Id" := WAIRManagement.GetLocationSystemId(BETFNINSLSRPTStatisticEnt."Location Code");
+        SalesOrderWRG.Validate("Sales Order Id", BETFNINSLSRPTStatisticEnt.SystemId);
+        SalesOrderWRG.Validate(Code, Format(BETFNINSLSRPTStatisticEnt."Entry No."));
+        SalesOrderWRG.Validate("Sales DateTime", CreateDateTime(BETFNINSLSRPTStatisticEnt."Posting Date", 120000T));
+        SalesOrderWRG.Validate("Currency Code", CurrCodeLblTok);
+        SalesOrderWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(BETFNINSLSRPTStatisticEnt."Location Code"));
         OnCreateSalesOrderBufferFromSLSRPTOnBeforeInsertBuffer(BETFNINSLSRPTStatisticEnt, SalesOrderWRG);
         SalesOrderWRG.Insert(true);
     end;
@@ -391,17 +384,17 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     local procedure CreateSalesOrderLineBuffer(var ItemLedgerEntry: Record "Item Ledger Entry"; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary)
     begin
         SalesOrderLineWRG.Init();
-        SalesOrderLineWRG."Sales Order Id" := ItemLedgerEntry.SystemId;
-        SalesOrderLineWRG."Sales Order Line Id" := ItemLedgerEntry.SystemId;
-        SalesOrderLineWRG."Stock Keeping Unit Id" := WAIRManagement.GetItemVariantSystemId(ItemLedgerEntry."Item No.", ItemLedgerEntry."Variant Code");
-        SalesOrderLineWRG."Line Number" := ItemLedgerEntry."Entry No.";
-        SalesOrderLineWRG."Original Sales Amt. Incl. VAT" := -(ItemLedgerEntry."BET FN Gross Sales Price LCY" * ItemLedgerEntry.Quantity);
-        SalesOrderLineWRG."Sales Amount Incl. VAT" := ItemLedgerEntry."BET FN Realized Gs Sales Amt";
-        SalesOrderLineWRG."Vat Percentage" := GetVATPostingFromItemLedgerEntry(ItemLedgerEntry);
-        SalesOrderLineWRG."Cost Price" := (ItemLedgerEntry."Cost Amount (Expected)" + ItemLedgerEntry."Cost Amount (Actual)") / ItemLedgerEntry.Quantity;
-        SalesOrderLineWRG."Quantity Sold" := -ItemLedgerEntry.Quantity;
-        SalesOrderLineWRG."Quantity Transferred" := SalesOrderLineWRG."Quantity Sold"; //will be deprecated
-        SalesOrderLineWRG."Quantity Cancelled" := 0; //will be deprecated
+        SalesOrderLineWRG.Validate("Sales Order Id", ItemLedgerEntry.SystemId);
+        SalesOrderLineWRG.Validate("Sales Order Line Id", ItemLedgerEntry.SystemId);
+        SalesOrderLineWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(ItemLedgerEntry."Item No.", ItemLedgerEntry."Variant Code"));
+        SalesOrderLineWRG.Validate("Line Number", ItemLedgerEntry."Entry No.");
+        SalesOrderLineWRG.Validate("Original Sales Amt. Incl. VAT", -(ItemLedgerEntry."BET FN Gross Sales Price LCY" * ItemLedgerEntry.Quantity));
+        SalesOrderLineWRG.Validate("Sales Amount Incl. VAT", ItemLedgerEntry."BET FN Realized Gs Sales Amt");
+        SalesOrderLineWRG.Validate("Vat Percentage", GetVATPostingFromItemLedgerEntry(ItemLedgerEntry));
+        SalesOrderLineWRG.Validate("Cost Price", (ItemLedgerEntry."Cost Amount (Expected)" + ItemLedgerEntry."Cost Amount (Actual)") / ItemLedgerEntry.Quantity);
+        SalesOrderLineWRG.Validate("Quantity Sold", -ItemLedgerEntry.Quantity);
+        SalesOrderLineWRG.Validate("Quantity Transferred", SalesOrderLineWRG."Quantity Sold"); //will be deprecated
+        SalesOrderLineWRG.Validate("Quantity Cancelled", 0); //will be deprecated
         OnCreateSalesOrderLineBufferFromILEOnBeforeInsertBuffer(ItemLedgerEntry, SalesOrderLineWRG);
         SalesOrderLineWRG.Insert(true);
     end;
@@ -415,14 +408,18 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
         ValueEntry.FindFirstValueEntryByItemLedgerEntryNo(ItemLedgerEntry."Entry No.");
         if (ValueEntry."BET FN VAT Bus Posting Gr Pr" <> '') and (ValueEntry."BET FN VAT Prod Posting Group" <> '') then begin
             VATPostingSetup.SetLoadFields("VAT %");
-            if VATPostingSetup.Get(ValueEntry."BET FN VAT Bus Posting Gr Pr", ValueEntry."BET FN VAT Prod Posting Group") then
-                exit(VATPostingSetup."VAT %")
+#pragma warning disable AC0030
+            VATPostingSetup.Get(ValueEntry."BET FN VAT Bus Posting Gr Pr", ValueEntry."BET FN VAT Prod Posting Group"); // must exist
+#pragma warning restore AC0030
+            exit(VATPostingSetup."VAT %")
         end else begin
             Item.SetLoadFields("VAT Bus. Posting Gr. (Price)", "VAT Prod. Posting Group");
-            if Item.Get(ItemLedgerEntry."Item No.") then;
             VATPostingSetup.SetLoadFields("VAT %");
-            if VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group") then
-                exit(VATPostingSetup."VAT %");
+#pragma warning disable AC0030
+            Item.Get(ItemLedgerEntry."Item No."); // must exist
+            VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group"); // must exist
+#pragma warning restore AC0030
+            exit(VATPostingSetup."VAT %");
         end;
     end;
 
@@ -432,89 +429,34 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
         VATPostingSetup: Record "VAT Posting Setup";
     begin
         SalesOrderLineWRG.Init();
-        SalesOrderLineWRG."Sales Order Id" := BETFNINSLSRPTStatisticEnt.SystemId;
-        SalesOrderLineWRG."Sales Order Line Id" := BETFNINSLSRPTStatisticEnt.SystemId;
-        SalesOrderLineWRG."Stock Keeping Unit Id" := WAIRManagement.GetItemVariantSystemId(BETFNINSLSRPTStatisticEnt."Item No.", BETFNINSLSRPTStatisticEnt."Variant Code");
-        SalesOrderLineWRG."Line Number" := BETFNINSLSRPTStatisticEnt."Entry No.";
-        SalesOrderLineWRG."Original Sales Amt. Incl. VAT" := BETFNINSLSRPTStatisticEnt."Original Sales Price (LCY)" * BETFNINSLSRPTStatisticEnt."Sales Quantity";
-        SalesOrderLineWRG."Sales Amount Incl. VAT" := BETFNINSLSRPTStatisticEnt."Realized Sales Price (LCY)" * BETFNINSLSRPTStatisticEnt."Sales Quantity";
+        SalesOrderLineWRG.Validate("Sales Order Id", BETFNINSLSRPTStatisticEnt.SystemId);
+        SalesOrderLineWRG.Validate("Sales Order Line Id", BETFNINSLSRPTStatisticEnt.SystemId);
+        SalesOrderLineWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(BETFNINSLSRPTStatisticEnt."Item No.", BETFNINSLSRPTStatisticEnt."Variant Code"));
+        SalesOrderLineWRG.Validate("Line Number", BETFNINSLSRPTStatisticEnt."Entry No.");
+        SalesOrderLineWRG.Validate("Original Sales Amt. Incl. VAT", BETFNINSLSRPTStatisticEnt."Original Sales Price (LCY)" * BETFNINSLSRPTStatisticEnt."Sales Quantity");
+        SalesOrderLineWRG.Validate("Sales Amount Incl. VAT", BETFNINSLSRPTStatisticEnt."Realized Sales Price (LCY)" * BETFNINSLSRPTStatisticEnt."Sales Quantity");
         Item.SetLoadFields("VAT Bus. Posting Gr. (Price)", "VAT Prod. Posting Group");
-        if Item.Get(BETFNINSLSRPTStatisticEnt."Item No.") then;
-        VATPostingSetup.SetLoadFields("VAT %");
-        if VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group") then
-            SalesOrderLineWRG."Vat Percentage" := VATPostingSetup."VAT %";
-        SalesOrderLineWRG."Cost Price" := 0; //we don't have cost info
-        SalesOrderLineWRG."Quantity Sold" := BETFNINSLSRPTStatisticEnt."Sales Quantity";
-        SalesOrderLineWRG."Quantity Transferred" := SalesOrderLineWRG."Quantity Sold"; //will be deprecated
-        SalesOrderLineWRG."Quantity Cancelled" := 0; //will be deprecated
+        if Item.Get(BETFNINSLSRPTStatisticEnt."Item No.") then begin
+            VATPostingSetup.SetLoadFields("VAT %");
+#pragma warning disable AC0030
+            VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group"); // must exist
+#pragma warning restore AC0030
+            SalesOrderLineWRG.Validate("Vat Percentage", VATPostingSetup."VAT %");
+        end;
+        SalesOrderLineWRG.Validate("Cost Price", 0); //we don't have cost info
+        SalesOrderLineWRG.Validate("Quantity Sold", BETFNINSLSRPTStatisticEnt."Sales Quantity");
+        SalesOrderLineWRG.Validate("Quantity Transferred", SalesOrderLineWRG."Quantity Sold"); //will be deprecated
+        SalesOrderLineWRG.Validate("Quantity Cancelled", 0); //will be deprecated
         OnCreateSalesOrderLineBufferFromSLSRPTOnBeforeInsertBuffer(BETFNINSLSRPTStatisticEnt, SalesOrderLineWRG);
         SalesOrderLineWRG.Insert(true);
     end;
 
-    local procedure CreateSalesOrderDiscountBuffer(ItemLedgerEntry: Record "Item Ledger Entry"; var DiscountWRG: Record "Discount WRG" temporary)
-    var
-        WAIRDiscountReason: Record "WAIR Discount Reason";
-        IsHandled: Boolean;
-    begin
-        OnBeforeCreateSalesOrderDiscountBufferFromILE(ItemLedgerEntry, DiscountWRG, IsHandled);
-        if IsHandled then
-            exit;
-
-        if ItemLedgerEntry."BET FN Real Gs Sales Pr LCY" = ItemLedgerEntry."BET FN Gross Sales Price LCY" then
-            exit;
-
-        IsHandled := false;
-        OnBeforeCreateSalesOrderDiscountBufferOnBeforeGetDefaultDiscountReasonILE(ItemLedgerEntry, WAIRDiscountReason, IsHandled);
-        if not IsHandled then
-            GetDefaultWAIRDiscountReason(WAIRDiscountReason);
-
-        if IsNullGuid(WAIRDiscountReason.SystemId) then
-            exit;
-
-        DiscountWRG.Init();
-        DiscountWRG."Sales Order Line Id" := ItemLedgerEntry.SystemId;
-        DiscountWRG."Sales Line Discount Id" := ItemLedgerEntry.SystemId;
-        DiscountWRG."Discount Reason Id" := WAIRDiscountReason.SystemId;
-        DiscountWRG."Discount Amount" := Abs((ItemLedgerEntry."BET FN Gross Sales Price LCY" - ItemLedgerEntry."BET FN Real Gs Sales Pr LCY") * ItemLedgerEntry.Quantity);
-        DiscountWRG.Insert(true);
-    end;
-
-    local procedure CreateSalesOrderDiscountBuffer(BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var DiscountWRG: Record "Discount WRG" temporary)
-    var
-        WAIRDiscountReason: Record "WAIR Discount Reason";
-        IsHandled: Boolean;
-    begin
-        OnBeforeCreateSalesOrderDiscountBufferFromSLSRPT(BETFNINSLSRPTStatisticEnt, DiscountWRG, IsHandled);
-        if IsHandled then
-            exit;
-
-        if BETFNINSLSRPTStatisticEnt."Realized Sales Price (LCY)" = BETFNINSLSRPTStatisticEnt."Original Sales Price (LCY)" then
-            exit;
-
-        IsHandled := false;
-        OnBeforeCreateSalesOrderDiscountBufferOnBeforeGetDefaultDiscountReasonSLSRPT(BETFNINSLSRPTStatisticEnt, WAIRDiscountReason, IsHandled);
-        if not IsHandled then
-            GetDefaultWAIRDiscountReason(WAIRDiscountReason);
-
-        if IsNullGuid(WAIRDiscountReason.SystemId) then
-            exit;
-
-        DiscountWRG.Init();
-        DiscountWRG."Sales Order Line Id" := BETFNINSLSRPTStatisticEnt.SystemId;
-        DiscountWRG."Sales Line Discount Id" := BETFNINSLSRPTStatisticEnt.SystemId;
-        DiscountWRG."Discount Reason Id" := WAIRDiscountReason.SystemId;
-        DiscountWRG."Discount Amount" := BETFNINSLSRPTStatisticEnt."Discount Amount Gross (LCY)";
-        DiscountWRG.Insert(true);
-    end;
-
-    local procedure ClearExportContainer(var SalesOrderWRG: Record "Sales Order WRG"; var SalesOrderLineWRG: Record "Sales Order Line WRG"; var DiscountWRG: Record "Discount WRG")
+    local procedure ClearExportContainer(var SalesOrderWRG: Record "Sales Order WRG"; var SalesOrderLineWRG: Record "Sales Order Line WRG")
     begin
         SalesOrderWRG.Reset();
         SalesOrderWRG.DeleteAll(false);
         SalesOrderLineWRG.Reset();
         SalesOrderLineWRG.DeleteAll(false);
-        DiscountWRG.Reset();
-        DiscountWRG.DeleteAll(false);
     end;
     #endregion SalesOrders
 
@@ -678,13 +620,13 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     local procedure FillStockMutationFromItemLedgerEntry(ItemLedgerEntry: Record "Item Ledger Entry"; var StockMutationWRG: Record "Stock Mutation WRG" temporary)
     begin
         StockMutationWRG.Init();
-        StockMutationWRG."Stock Mutation Id" := ItemLedgerEntry.SystemId;
-        StockMutationWRG.Code := Format(ItemLedgerEntry."Entry No.");
-        StockMutationWRG."Location Id" := WAIRManagement.GetLocationSystemId(ItemLedgerEntry."Location Code");
-        StockMutationWRG."Stock Keeping Unit Id" := WAIRManagement.GetItemVariantSystemId(ItemLedgerEntry."Item No.", ItemLedgerEntry."Variant Code");
-        StockMutationWRG."Stock Mutation DateTime" := CreateDateTime(ItemLedgerEntry."Posting Date", 120000T);
-        StockMutationWRG."Document Type" := MapDocumentType(ItemLedgerEntry."Entry Type");
-        StockMutationWRG.Quantity := ItemLedgerEntry.Quantity;
+        StockMutationWRG.Validate("Stock Mutation Id", ItemLedgerEntry.SystemId);
+        StockMutationWRG.Validate(Code, Format(ItemLedgerEntry."Entry No."));
+        StockMutationWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(ItemLedgerEntry."Location Code"));
+        StockMutationWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(ItemLedgerEntry."Item No.", ItemLedgerEntry."Variant Code"));
+        StockMutationWRG.Validate("Stock Mutation DateTime", CreateDateTime(ItemLedgerEntry."Posting Date", 120000T));
+        StockMutationWRG.Validate("Document Type", MapDocumentType(ItemLedgerEntry."Entry Type"));
+        StockMutationWRG.Validate(Quantity, ItemLedgerEntry.Quantity);
     end;
     #endregion Stock Mutations
 
@@ -732,16 +674,6 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
         exit(true);
     end;
 
-    local procedure GetDefaultWAIRDiscountReason(var WAIRDiscountReason: Record "WAIR Discount Reason")
-    var
-        DefaultDiscountReasonErr: Label 'No default discount reason found. Please set a default discount reason in the WAIR Discount Reason table.';
-    begin
-        WAIRDiscountReason.Reset();
-        WAIRDiscountReason.SetRange("Default Discount Reason", true);
-        WAIRDiscountReason.SetLoadFields(SystemId);
-        if not WAIRDiscountReason.FindFirst() then
-            Error(DefaultDiscountReasonErr);
-    end;
 
     var
         WAIRManagement: Codeunit "WAIR Management";
@@ -752,13 +684,29 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
         WAIRResult: Enum "WAIR Result";
         CurrCodeLblTok: Label 'LOCAL', Locked = true;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeExportSalesSLSRPT(var BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var IsHandled: Boolean; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary; var DiscountWRG: Record "Discount WRG" temporary)
+#pragma warning restore AL0432
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportSalesSLSRPT2(var BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var IsHandled: Boolean; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary)
+    begin
+    end;
+
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeExportSalesILE(var ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary; var DiscountWRG: Record "Discount WRG" temporary)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportSalesILE2(var ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary)
     begin
     end;
 
@@ -817,31 +765,55 @@ codeunit 5241083 "Export Historic Data" implements "IExport Historic Data Handle
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnExportSalesOnBeforeProcessSLSRPTEntry(BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary; var DiscountWRG: Record "Discount WRG" temporary; var IsHandled: Boolean)
+#pragma warning restore AL0432
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnExportSalesOnBeforeProcessSLSRPTEntry2(BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnExportSalesOnBeforeProcessItemLedgerEntry(ItemLedgerEntry: Record "Item Ledger Entry"; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary; var DiscountWRG: Record "Discount WRG" temporary; var IsHandled: Boolean)
+#pragma warning restore AL0432
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesOrderDiscountBufferFromILE(ItemLedgerEntry: Record "Item Ledger Entry"; var DiscountWRG: Record "Discount WRG" temporary; var IsHandled: Boolean)
+    local procedure OnExportSalesOnBeforeProcessItemLedgerEntry2(ItemLedgerEntry: Record "Item Ledger Entry"; var SalesOrderWRG: Record "Sales Order WRG" temporary; var SalesOrderLineWRG: Record "Sales Order Line WRG" temporary; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
+    [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
+    local procedure OnBeforeCreateSalesOrderDiscountBufferFromILE(ItemLedgerEntry: Record "Item Ledger Entry"; var DiscountWRG: Record "Discount WRG" temporary; var IsHandled: Boolean)
+#pragma warning restore AL0432
+    begin
+    end;
+
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesOrderDiscountBufferOnBeforeGetDefaultDiscountReasonILE(ItemLedgerEntry: Record "Item Ledger Entry"; var WAIRDiscountReason: Record "WAIR Discount Reason"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
+#pragma warning disable AL0432
     local procedure OnBeforeCreateSalesOrderDiscountBufferFromSLSRPT(BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var DiscountWRG: Record "Discount WRG" temporary; var IsHandled: Boolean)
+#pragma warning restore AL0432
     begin
     end;
 
+    [Obsolete('Pending removal - Deprecated in WAIR Api(will be removed in [31.1])', '29.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesOrderDiscountBufferOnBeforeGetDefaultDiscountReasonSLSRPT(BETFNINSLSRPTStatisticEnt: Record "BET FN IN SLSRPT Statistic Ent"; var WAIRDiscountReason: Record "WAIR Discount Reason"; var IsHandled: Boolean)
     begin

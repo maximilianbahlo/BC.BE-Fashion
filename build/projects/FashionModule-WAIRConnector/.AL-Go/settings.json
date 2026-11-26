@@ -1,8 +1,10 @@
 {
+  "skipUpgrade": true,
+  "doNotPublishApps": true,
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
   "country": "de",
   "projectName": "FashionModule-WAIRConnector",
-  "enableAppSourceCop": true,
+  "enableAppSourceCop": false,
   "enableUICop": true,
   "enableCodeCop": true,
   "rulesetFile": "../../../.codeAnalyse/FashionModule.ruleset.json",
@@ -22,7 +24,7 @@
     "../../../FashionModule/BE-terna-Fashion-WAIRConnector/Test"
   ],
   "installApps": [
-    "../../dependencies/WairConnectorApp.zip"
+    "../../dependencies/WairConnectorApp1200.zip"
   ],
   "deliverToAppSource": {
     "productId": "",

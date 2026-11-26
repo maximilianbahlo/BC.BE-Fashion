@@ -115,6 +115,11 @@ table 5241084 "WR Stock Target Line"
             FieldClass = FlowField;
             CalcFormula = lookup("Item Variant"."BET FN Size" where(Code = field("Variant Code"), "Item No." = field("Item No.")));
         }
+        field(1009; "Error Text"; Text[2048])
+        {
+            Caption = 'Error Text';
+            ToolTip = 'Specifies the value of the Error Text field.';
+        }
     }
 
     keys

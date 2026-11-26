@@ -13,7 +13,7 @@ page 5241092 "Fashion-WAIR Wizard"
     Extensible = true;
     ApplicationArea = All;
     Permissions =
-        tabledata "Fashion-WAIR Setup" = R,
+        tabledata "Fashion-WAIR Setup" = r,
         tabledata "Media Repository" = r,
         tabledata "Media Resources" = r;
 

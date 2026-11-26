@@ -7,11 +7,16 @@ codeunit 5241107 "Upgrade Management"
 {
     Access = Internal;
     Subtype = Upgrade;
+    Permissions =
+        tabledata "BET FN Keep In Stock Qties" = rm;
 
     trigger OnUpgradePerCompany()
     var
+        RetentionPolicySetup: Codeunit "Retention Policy Setup";
         UpgradeTagMgt: Codeunit "Upgrade Tag";
     begin
+        RetentionPolicySetup.InsertAllowedTables();
+
         if not UpgradeTagMgt.HasUpgradeTag(GetWAIRStockTargetSourceTag()) then begin
             UpdateKeepInStockSourceForWAIR();
             UpgradeTagMgt.SetUpgradeTag(GetWAIRStockTargetSourceTag());
@@ -39,7 +44,7 @@ codeunit 5241107 "Upgrade Management"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
-    local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
+    local procedure UpgradeTag_OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]])
     begin
         PerCompanyUpgradeTags.Add(GetWAIRStockTargetSourceTag());
     end;

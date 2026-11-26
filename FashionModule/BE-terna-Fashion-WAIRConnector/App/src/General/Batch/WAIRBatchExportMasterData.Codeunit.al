@@ -16,13 +16,12 @@ codeunit 5241092 "WAIR Batch Export Master Data"
         WairBatchHandler.BatchStart();
         ExportMasterData.ExportBrands(false);
         ExportMasterData.ExportCollections(false);
+        ExportMasterData.ExportThemes(false);
         ExportMasterData.ExportSeasons(false);
         ExportMasterData.ExportColors(false);
         ExportMasterData.ExportSizes(false);
-        ExportMasterData.ExportUnitsOfMeasure(false);
         ExportMasterData.ExportImages(false, true);
         ExportMasterData.ExportImages(false, false);
-        ExportMasterData.ExportMaterials(false);
         ExportMasterData.ExportMerchandiseCategories(false);
         ExportMasterData.ExportLocations(false);
         ExportMasterData.ExportItems(false);

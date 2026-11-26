@@ -37,6 +37,7 @@ page 5241088 "WR Transfer"
                 }
                 field(Status; Rec."Status")
                 {
+                    StyleExpr = StatusStyle;
                 }
             }
             part(Control12; "WR Transfer Lines Subp")
@@ -119,4 +120,40 @@ page 5241088 "WR Transfer"
             }
         }
     }
+
+    var
+        IsEditable: Boolean;
+        StatusStyle: Text;
+
+    trigger OnOpenPage()
+    begin
+        // to prevent user from losing focus during processing / check
+        if not IsNullGuid(Rec.SystemId) then begin
+            Rec.Reset();
+            Rec.SetRecFilter();
+        end;
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        IsEditable := not (Rec.Status = Rec.Status::"Processed");
+        StatusStyle := SetStyleStatus();
+        CurrPage.Editable(IsEditable);
+    end;
+
+    local procedure SetStyleStatus(): Text
+    begin
+        case Rec.Status of
+            Rec.Status::Pending:
+                exit(Format(PageStyle::Standard));
+            Rec.Status::"Checked":
+                exit(Format(PageStyle::StandardAccent));
+            Rec.Status::"Processed":
+                exit(Format(PageStyle::Favorable));
+            Rec.Status::Abandoned:
+                exit(Format(PageStyle::Unfavorable));
+            else
+                exit(Format(PageStyle::None));
+        end;
+    end;
 }

@@ -62,8 +62,10 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
                 FashionWAIRSetup.Validate("WR Transfer Last Confirmed DT", CurrentDateTime());
                 FashionWAIRSetup.Modify(false);
 
-                if FashionWAIRSetup."WR Transfer Processing" then
+                if FashionWAIRSetup."WR Transfer Processing" then begin
+                    Commit(); // Commit the transaction before processing the transfers
                     ProcessTransfers(WRTransferHeader);
+                end;
             end;
 
         TotalRecords := TempRecommendedTransferWRG.Count();
@@ -114,8 +116,6 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
     /// <param name="WRTransferHeader"></param>
     procedure CheckTransfers(var WRTransferHeader: Record "WR Transfer Header")
     var
-        WRTransferLine: Record "WR Transfer Line";
-        WRTransferLineToModify: Record "WR Transfer Line";
         AnyLineHasError: Boolean;
         IsHandled: Boolean;
     begin
@@ -127,21 +127,11 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
             exit;
 
         CheckTransferHeader(WRTransferHeader);
-        AnyLineHasError := false;
-        WRTransferLine.SetRange("Document No.", WRTransferHeader."No.");
-        WRTransferLine.SetRange("Ignore Line", false);
-        WRTransferLine.SetLoadFields(SystemId);
-        if WRTransferLine.FindSet(true) then
-            repeat
-                if WRTransferLineToModify.GetBySystemId(WRTransferLine.SystemId) then begin
-                    CheckWRTransferLines(WRTransferHeader, WRTransferLineToModify);
-                    if WRTransferLineToModify."Has Error" then
-                        AnyLineHasError := true;
-                end;
-            until WRTransferLine.Next() = 0;
+        CheckTransferLines(WRTransferHeader, AnyLineHasError);
 
         WRTransferHeader.Validate(Status, WRTransferHeader.Status::Checked);
-        WRTransferHeader.Validate("Has Error", AnyLineHasError);
+        if not WRTransferHeader."Has Error" then
+            WRTransferHeader.Validate("Has Error", AnyLineHasError);
         WRTransferHeader.Modify(false);
 
         OnAfterCheckTransfers(WRTransferHeader);
@@ -156,7 +146,33 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
         WRTransferHeader.Modify(false);
     end;
 
-    local procedure CheckWRTransferLines(var WRTransferHeader: Record "WR Transfer Header"; var WRTransferLine: Record "WR Transfer Line")
+    local procedure CheckTransferLines(var WRTransferHeader: Record "WR Transfer Header"; var AnyLineHasError: Boolean)
+    var
+        WRTransferLine: Record "WR Transfer Line";
+        WRTransferLineToModify: Record "WR Transfer Line";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
+        CheckTransfersLbl: Label 'Checking transfer recommendations...';
+    begin
+        AnyLineHasError := false;
+        WRTransferLine.SetRange("Document No.", WRTransferHeader."No.");
+        WRTransferLine.SetRange("Ignore Line", false);
+        WRTransferLine.SetLoadFields(SystemId);
+        if WRTransferLine.FindSet(true) then begin
+            Clear(DialogMgt);
+            DialogMgt.OpenDialog(WRTransferLine.Count(), CheckTransfersLbl);
+            repeat
+                if WRTransferLineToModify.GetBySystemId(WRTransferLine.SystemId) then begin
+                    CheckTransferLine(WRTransferHeader, WRTransferLineToModify);
+                    if WRTransferLineToModify."Has Error" then
+                        AnyLineHasError := true;
+                    DialogMgt.UpdateDialog(0);
+                end;
+            until WRTransferLine.Next() = 0;
+            DialogMgt.CloseDialog();
+        end;
+    end;
+
+    local procedure CheckTransferLine(var WRTransferHeader: Record "WR Transfer Header"; var WRTransferLine: Record "WR Transfer Line")
     var
         FromLocation: Record Location;
         ToLocation: Record Location;
@@ -397,7 +413,6 @@ codeunit 5241088 "Retrieve WR Transfers" implements "IRetrieve WR Transfers Hand
         BETFNRestackingInbound.Validate(Quantity, BETFNRestackingInbound.Quantity + WRTransferLine.Quantity);
         BETFNRestackingInbound.Modify(false);
     end;
-
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateWRTransferHeaderOnBeforeInsert(var WRTransferHeader: Record "WR Transfer Header"; var RecommendedTransferWRG: Record "Recommended Transfer WRG" temporary)

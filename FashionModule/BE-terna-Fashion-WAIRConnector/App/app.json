@@ -20,10 +20,10 @@
       "version": "29.0.0.0"
     },
     {
-      "id": "4c47eb10-a718-4cb7-96b2-8dcbbf3fb439",
-      "name": "Wair Connector App",
+      "id": "57a6f958-fde0-4828-a587-776cf99b5283",
+      "name": "WAIR Connector App for D365 Business Central",
       "publisher": "AI4R B.V.",
-      "version": "1.0.0.0"
+      "version": "1.2.0.0"
     }
   ],
   "screenshots": [],

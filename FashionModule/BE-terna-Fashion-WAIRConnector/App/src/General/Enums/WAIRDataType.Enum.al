@@ -83,4 +83,8 @@ enum 5241089 "WAIR Data Type"
     {
         Caption = 'Stock Targets';
     }
+    value(19; "Replenishment Status")
+    {
+        Caption = 'Replenishment Status';
+    }
 }

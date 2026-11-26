@@ -14,7 +14,8 @@ table 5241083 "WR Stock Target Header"
     AllowInCustomizations = AsReadOnly;
     Permissions =
         tabledata "Fashion-WAIR Setup" = r,
-        tabledata "WR Stock Target Header" = r;
+        tabledata "WR Stock Target Header" = r,
+        tabledata "WR Stock Target Line" = rd;
 
     fields
     {
@@ -77,6 +78,15 @@ table 5241083 "WR Stock Target Header"
     begin
         GetSetup();
         InitInsert();
+    end;
+
+    trigger OnDelete()
+    var
+        StockTargetLine: Record "WR Stock Target Line";
+    begin
+        StockTargetLine.Reset();
+        StockTargetLine.SetRange("Document No.", "No.");
+        StockTargetLine.DeleteAll(false);
     end;
 
     local procedure GetSetup()

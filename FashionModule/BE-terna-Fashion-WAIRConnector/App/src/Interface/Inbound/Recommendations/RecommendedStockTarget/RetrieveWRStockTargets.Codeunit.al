@@ -123,8 +123,6 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
     /// <param name="WRStockTargetHeader"></param>
     procedure CheckStockTarget(var WRStockTargetHeader: Record "WR Stock Target Header")
     var
-        WRStockTargetLine: Record "WR Stock Target Line";
-        WRStockTargetLineToModify: Record "WR Stock Target Line";
         AnyLineHasError: Boolean;
         IsHandled: Boolean;
     begin
@@ -136,22 +134,11 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
             exit;
 
         CheckStockTargetHeader(WRStockTargetHeader);
-
-        AnyLineHasError := false;
-        WRStockTargetLine.SetRange("Document No.", WRStockTargetHeader."No.");
-        WRStockTargetLine.SetRange("Ignore Line", false);
-        WRStockTargetLine.SetLoadFields(SystemId);
-        if WRStockTargetLine.FindSet(true) then
-            repeat
-                if WRStockTargetLineToModify.GetBySystemId(WRStockTargetLine.SystemId) then begin
-                    CheckStockTargetLine(WRStockTargetHeader, WRStockTargetLineToModify);
-                    if WRStockTargetLineToModify."Has Error" then
-                        AnyLineHasError := true;
-                end;
-            until WRStockTargetLine.Next() = 0;
+        CheckStockTargetLines(WRStockTargetHeader, AnyLineHasError);
 
         WRStockTargetHeader.Validate(Status, WRStockTargetHeader.Status::Checked);
-        WRStockTargetHeader.Validate("Has Error", AnyLineHasError);
+        if not WRStockTargetHeader."Has Error" then
+            WRStockTargetHeader.Validate("Has Error", AnyLineHasError);
         WRStockTargetHeader.Modify(false);
 
         OnAfterCheckStockTarget(WRStockTargetHeader);
@@ -159,7 +146,9 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
 
     local procedure CheckStockTargetHeader(var WRStockTargetHeader: Record "WR Stock Target Header")
     var
+        WRStockTargetHeaderOld: Record "WR Stock Target Header";
         ForecastErr: Label 'Forecast Date cannot be empty.';
+        ForecastExistsErr: Label 'Forecast Date already exists.';
     begin
         WRStockTargetHeader.Validate("Has Error", false);
         WRStockTargetHeader.Validate("Error Text", '');
@@ -167,10 +156,44 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
         if WRStockTargetHeader."Forecast Date" = 0DT then begin
             WRStockTargetHeader.Validate("Has Error", true);
             WRStockTargetHeader.Validate("Error Text", CopyStr(ForecastErr, 1, MaxStrLen(WRStockTargetHeader."Error Text")));
+        end else begin
+            WRStockTargetHeaderOld.Reset();
+            WRStockTargetHeaderOld.SetCurrentKey("Forecast Date");
+            WRStockTargetHeaderOld.SetRange("Forecast Date", WRStockTargetHeader."Forecast Date");
+            WRStockTargetHeaderOld.SetFilter("No.", '<>' + WRStockTargetHeader."No.");
+            if not WRStockTargetHeaderOld.IsEmpty() then begin
+                WRStockTargetHeader.Validate("Has Error", true);
+                WRStockTargetHeader.Validate("Error Text", CopyStr(ForecastExistsErr, 1, MaxStrLen(WRStockTargetHeader."Error Text")));
+            end;
         end;
 
         OnCheckStockTargetHeaderOnBeforeModify(WRStockTargetHeader);
         WRStockTargetHeader.Modify(false);
+    end;
+
+    local procedure CheckStockTargetLines(var WRStockTargetHeader: Record "WR Stock Target Header"; var AnyLineHasError: Boolean)
+    var
+        WRStockTargetLine: Record "WR Stock Target Line";
+        WRStockTargetLineToModify: Record "WR Stock Target Line";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
+        CheckStockTargetLbl: Label 'Checking stock targets...';
+    begin
+        AnyLineHasError := false;
+        WRStockTargetLine.SetRange("Document No.", WRStockTargetHeader."No.");
+        WRStockTargetLine.SetRange("Ignore Line", false);
+        WRStockTargetLine.SetLoadFields(SystemId);
+        if WRStockTargetLine.FindSet(true) then begin
+            Clear(DialogMgt);
+            DialogMgt.OpenDialog(WRStockTargetLine.Count(), CheckStockTargetLbl);
+            repeat
+                if WRStockTargetLineToModify.GetBySystemId(WRStockTargetLine.SystemId) then begin
+                    CheckStockTargetLine(WRStockTargetHeader, WRStockTargetLineToModify);
+                    if WRStockTargetLineToModify."Has Error" then
+                        AnyLineHasError := true;
+                    DialogMgt.UpdateDialog(0);
+                end;
+            until WRStockTargetLine.Next() = 0;
+        end;
     end;
 
     local procedure CheckStockTargetLine(var WRStockTargetHeader: Record "WR Stock Target Header"; var WRStockTargetLine: Record "WR Stock Target Line")
@@ -180,18 +203,24 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
         ErrorInLineErr: Label 'Error in line %1.', Comment = '%1 = Line No.';
     begin
         WRStockTargetLine.Validate("Has Error", false);
+        WRStockTargetLine.Validate("Error Text", '');
         Location.SetLoadFields(Code);
-        if not Location.GetBySystemId(WRStockTargetLine."Location ID") then
-            WRStockTargetLine.Validate("Has Error", true)
-        else
+        if not Location.GetBySystemId(WRStockTargetLine."Location ID") then begin
+            WRStockTargetLine.Validate("Has Error", true);
+            WRStockTargetLine.Validate("Error Text", CopyStr(WRStockTargetLine."Error Text" + ' ' + WRStockTargetLine.FieldCaption("Location ID"), 1, MaxStrLen(WRStockTargetLine."Error Text")));
+        end else
             WRStockTargetLine.Validate("Location Code", Location.Code);
         ItemVariant.SetLoadFields(Code, "Item No.");
-        if not ItemVariant.GetBySystemId(WRStockTargetLine."Stock Keeping Unit ID") then
-            WRStockTargetLine.Validate("Has Error", true)
-        else begin
+        if not ItemVariant.GetBySystemId(WRStockTargetLine."Stock Keeping Unit ID") then begin
+            WRStockTargetLine.Validate("Has Error", true);
+            WRStockTargetLine.Validate("Error Text", CopyStr(WRStockTargetLine."Error Text" + ' ' + WRStockTargetLine.FieldCaption("Stock Keeping Unit ID"), 1, MaxStrLen(WRStockTargetLine."Error Text")));
+        end else begin
             WRStockTargetLine.Validate("Item No.", ItemVariant."Item No.");
             WRStockTargetLine.Validate("Variant Code", ItemVariant.Code);
         end;
+
+        if not WRStockTargetLine."Has Error" then
+            CheckActiveKeepInStock(WRStockTargetLine);
 
         OnCheckStockTargetLineOnBeforeModify(WRStockTargetHeader, WRStockTargetLine);
         WRStockTargetLine.Modify(false);
@@ -201,6 +230,29 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
                 WRStockTargetHeader.Validate("Error Text", CopyStr(WRStockTargetHeader."Error Text" + ', ' + StrSubstNo(ErrorInLineErr, WRStockTargetLine."Line No."), 1, MaxStrLen(WRStockTargetHeader."Error Text")))
             else
                 WRStockTargetHeader.Validate("Error Text", CopyStr(StrSubstNo(ErrorInLineErr, WRStockTargetLine."Line No."), 1, MaxStrLen(WRStockTargetHeader."Error Text")));
+    end;
+
+    local procedure CheckActiveKeepInStock(var WRStockTargetLine: Record "WR Stock Target Line")
+    var
+        KeepInStockQty: Record "BET FN Keep In Stock Qties";
+        DeactivatedKeepInStockErr: Label 'Deactivated Keep In Stock Qty. detected';
+    begin
+        // Check if the stock target line has an active keep in stock quantity
+        KeepInStockQty.Reset();
+        KeepInStockQty.SetRange("Location Code", WRStockTargetLine."Location Code");
+        KeepInStockQty.SetRange("Item No.", WRStockTargetLine."Item No.");
+        KeepInStockQty.SetRange("Variant Code", WRStockTargetLine."Variant Code");
+        KeepInStockQty.SetFilter("Starting Date", '%1|<=%2', 0D, WorkDate());
+        KeepInStockQty.SetFilter("Ending Date", '%1|>=%2', 0D, WorkDate());
+        KeepInStockQty.SetLoadFields("Keep in Stock Quantity");
+        if KeepInStockQty.FindLast() then
+            if KeepInStockQty."Keep in Stock Quantity" = 0 then begin
+                WRStockTargetLine.Validate("Has Error", true);
+                if WRStockTargetLine."Error Text" <> '' then
+                    WRStockTargetLine.Validate("Error Text", CopyStr(WRStockTargetLine."Error Text" + ', ' + DeactivatedKeepInStockErr, 1, MaxStrLen(WRStockTargetLine."Error Text")))
+                else
+                    WRStockTargetLine.Validate("Error Text", CopyStr(DeactivatedKeepInStockErr, 1, MaxStrLen(WRStockTargetLine."Error Text")));
+            end;
     end;
 
     /// <summary>
@@ -245,9 +297,9 @@ codeunit 5241085 "Retrieve WR Stock Targets" implements "IRetrieve WR Stock Targ
                 until WRStockTargetLine.Next() = 0;
             WRStockTargetHeader.Validate(Status, WRStockTargetHeader.Status::Processed);
             WRStockTargetHeader.Modify(false);
-        end;
 
-        OnAfterProcessStockTarget(WRStockTargetHeader);
+            OnAfterProcessStockTarget(WRStockTargetHeader);
+        end;
     end;
 
     local procedure ProcessStockTargetLines(var WRStockTargetLine: Record "WR Stock Target Line")

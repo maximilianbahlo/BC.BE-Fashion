@@ -18,7 +18,7 @@ codeunit 5241094 "Fashion-WAIR Checklist"
     /// Uses the current company context and the Checklist codeunit to determine and perform the appropriate initialization.
     /// </remarks>
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", OnAfterLogin, '', false, false)]
-    local procedure OnAfterLogIn()
+    local procedure SystemInitialization_OnAfterLogin()
     var
         Company: Record Company;
         Checklist: Codeunit Checklist;

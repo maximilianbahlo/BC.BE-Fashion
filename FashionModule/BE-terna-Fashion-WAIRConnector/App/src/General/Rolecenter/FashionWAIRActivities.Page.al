@@ -38,6 +38,18 @@ page 5241095 "Fashion-WAIR Activities"
                     StyleExpr = TransfersStyleExpr;
                 }
             }
+            cuegroup(ReplStatusUpdates)
+            {
+                Caption = 'Repl. Status Updates';
+
+                field("Repl. Status Updates Open"; Rec."Repl. Status Updates Open")
+                {
+                }
+                field("Repl. Status Update Failures"; Rec."Repl. Status Update Failures")
+                {
+                    StyleExpr = ReplStatusUpdatesStyleExpr;
+                }
+            }
         }
     }
 
@@ -52,6 +64,7 @@ page 5241095 "Fashion-WAIR Activities"
     var
         TransfersStyleExpr: Text;
         StockTargetsStyleExpr: Text;
+        ReplStatusUpdatesStyleExpr: Text;
 
     trigger OnOpenPage()
     begin
@@ -66,11 +79,15 @@ page 5241095 "Fashion-WAIR Activities"
     begin
         Clear(TransfersStyleExpr);
         Clear(StockTargetsStyleExpr);
+        Clear(ReplStatusUpdatesStyleExpr);
 
         if Rec."Stock Target Failures" > 0 then
             StockTargetsStyleExpr := Format(PageStyle::Unfavorable);
 
         if Rec."Transfer Failures" > 0 then
             TransfersStyleExpr := Format(PageStyle::Unfavorable);
+
+        if Rec."Repl. Status Update Failures" > 0 then
+            ReplStatusUpdatesStyleExpr := Format(PageStyle::Unfavorable);
     end;
 }

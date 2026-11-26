@@ -107,6 +107,32 @@ table 5241082 "Fashion-WAIR Setup"
             Caption = 'WR Transfer Processing';
             ToolTip = 'Specifies whether the automatic processing of WR Transfer recommendations is enabled. If true, the system will process incoming transfer recommendations from the WAIR system.';
         }
+        field(19; "WR Repl. Status Nos."; Code[20])
+        {
+            Caption = 'WR Replenishment Status Numbers';
+            ToolTip = 'Specifies the No. Series that is used to create internal documents for received replenishment status updates from the WAIR system.';
+            TableRelation = "No. Series";
+        }
+        field(20; "WR Repl. Status Processing"; Boolean)
+        {
+            Caption = 'WR Replenishment Status Processing';
+            ToolTip = 'Specifies whether the automatic processing of WR Replenishment Status updates is enabled. If true, the system will process incoming replenishment status updates from the WAIR system.';
+        }
+        field(21; "Last Retrieval Repl. Status"; DateTime)
+        {
+            Caption = 'Last Retrieval Replenishment Status';
+            ToolTip = 'Specifies the last date and time when the replenishment status was retrieved from the WAIR system. This is used to determine which replenishment status updates are new and need to be processed.';
+        }
+        field(22; "Repl. Status Update Impl."; Enum "Retrieve WR ReplActStatus Hndl")
+        {
+            Caption = 'Repl. Status Update Import Implementation';
+            ToolTip = 'Specifies the implementation type for importing replenishment status update data from the WAIR system. This determines how replenishment status update data is imported.';
+        }
+        field(23; "Dummy Guid for Themes"; Guid)
+        {
+            Caption = 'Dummy Guid for Themes';
+            ToolTip = 'Specifies the GUID used as a placeholder Theme Id when exporting items to WAIR, because themes are no longer exported.';
+        }
     }
 
     keys

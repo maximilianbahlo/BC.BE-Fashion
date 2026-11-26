@@ -8,4 +8,8 @@ enumextension 5241083 "Keep In Stock Source Type Ext" extends "Keep In Stock Sou
     {
         Caption = 'WAIR Stock Target';
     }
+    value(5241083; "BET F2W WAIR Repl. Status")
+    {
+        Caption = 'WAIR Replenishment Status';
+    }
 }

@@ -55,6 +55,25 @@ table 5241090 "Fashion-WAIR Cue"
             CalcFormula = count("WR Transfer Header" where(Status = const(Checked),
                                                            "Has Error" = const(true)));
         }
+        field(6; "Repl. Status Updates Open"; Integer)
+        {
+            AllowInCustomizations = Never;
+            Caption = 'Repl. Status Updates - Open';
+            ToolTip = 'Specifies the number of open replenishment status update documents received from WAIR.';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("WR Repl. Status Update Hdr" where(Status = const("Pending")));
+        }
+        field(7; "Repl. Status Update Failures"; Integer)
+        {
+            AllowInCustomizations = Never;
+            Caption = 'Repl. Status Updates - Failures';
+            ToolTip = 'Specifies the number of open replenishment status update documents received from WAIR that have errors.';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("WR Repl. Status Update Hdr" where(Status = const(Checked),
+                                                           "Has Error" = const(true)));
+        }
     }
 
     keys

@@ -7,6 +7,8 @@ page 5241083 "Fashion-WAIR Setup"
 {
     PageType = Card;
     Extensible = true;
+    DeleteAllowed = false;
+    InsertAllowed = false;
     ApplicationArea = All;
     UsageCategory = Administration;
     SourceTable = "Fashion-WAIR Setup";
@@ -64,6 +66,10 @@ page 5241083 "Fashion-WAIR Setup"
                     {
 
                     }
+                    field("Repl. Status Update Impl."; Rec."Repl. Status Update Impl.")
+                    {
+
+                    }
                     field("Transfer Import Impl."; Rec."Transfer Import Impl.")
                     {
 
@@ -116,6 +122,13 @@ page 5241083 "Fashion-WAIR Setup"
                 field("WR Stock Target Processing"; Rec."WR Stock Target Processing")
                 {
                 }
+                field("WR Repl. Status Processing"; Rec."WR Repl. Status Processing")
+                {
+                }
+                field("Last Retrieval Repl. Status"; Rec."Last Retrieval Repl. Status")
+                {
+                    Editable = AdminMode;
+                }
                 field("WR Transfer Processing"; Rec."WR Transfer Processing")
                 {
                 }
@@ -126,6 +139,10 @@ page 5241083 "Fashion-WAIR Setup"
                 Caption = 'Numbering';
 
                 field("WR Stock Target Nos."; Rec."WR Stock Target Nos.")
+                {
+
+                }
+                field("WR Repl. Status Nos."; Rec."WR Repl. Status Nos.")
                 {
 
                 }
@@ -232,18 +249,15 @@ page 5241083 "Fashion-WAIR Setup"
                     Caption = 'Export Units of Measure';
                     ToolTip = 'Export unit of measure master data to WAIR.';
                     Image = UnitOfMeasure;
+                    Visible = false;
                     ApplicationArea = All;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal - Deprecated in WAIR (will be removed in [31.1])';
+                    ObsoleteTag = '29.1';
 
                     trigger OnAction()
-                    var
-                        ExportMgt: Codeunit "Export Mgt.";
-                        ExportMasterData: Interface "IExport Master Data Handler";
-                        FullLoad: Boolean;
-                        FullLoadLbl: Label 'Do you want to run Full load for Units of Measure?';
                     begin
-                        FullLoad := Confirm(FullLoadLbl, false);
-                        ExportMgt.ExportMasterDataFactory(ExportMasterData);
-                        ExportMasterData.ExportUnitsOfMeasure(FullLoad);
+                        Message(ObsoletLblTok);
                     end;
                 }
 
@@ -253,17 +267,14 @@ page 5241083 "Fashion-WAIR Setup"
                     ToolTip = 'Export material master data to WAIR.';
                     Image = Allocate;
                     ApplicationArea = All;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal - Deprecated in WAIR (will be removed in [31.1])';
+                    ObsoleteTag = '29.1';
 
                     trigger OnAction()
-                    var
-                        ExportMgt: Codeunit "Export Mgt.";
-                        ExportMasterData: Interface "IExport Master Data Handler";
-                        FullLoad: Boolean;
-                        FullLoadLbl: Label 'Do you want to run Full load for Materials?';
                     begin
-                        FullLoad := Confirm(FullLoadLbl, false);
-                        ExportMgt.ExportMasterDataFactory(ExportMasterData);
-                        ExportMasterData.ExportMaterials(FullLoad);
+                        Message(ObsoletLblTok);
                     end;
                 }
 
@@ -304,6 +315,26 @@ page 5241083 "Fashion-WAIR Setup"
                         FullLoad := Confirm(FullLoadLbl, false);
                         ExportMgt.ExportMasterDataFactory(ExportMasterData);
                         ExportMasterData.ExportSizes(FullLoad);
+                    end;
+                }
+
+                action(ExportThemes)
+                {
+                    Caption = 'Export Themes';
+                    Image = ImplementPriceChange;
+                    ApplicationArea = All;
+                    ToolTip = 'Export theme master data to WAIR.';
+
+                    trigger OnAction()
+                    var
+                        ExportMgt: Codeunit "Export Mgt.";
+                        ExportMasterData: Interface "IExport Master Data Handler";
+                        FullLoad: Boolean;
+                        FullLoadLbl: Label 'Do you want to run Full load for Themes?';
+                    begin
+                        FullLoad := Confirm(FullLoadLbl, false);
+                        ExportMgt.ExportMasterDataFactory(ExportMasterData);
+                        ExportMasterData.ExportThemes(FullLoad);
                     end;
                 }
 
@@ -621,6 +652,7 @@ page 5241083 "Fashion-WAIR Setup"
     }
 
     var
+        ObsoletLblTok: Label 'Obsolete', Locked = true;
         AdminMode: Boolean;
 
     trigger OnOpenPage()

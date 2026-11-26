@@ -80,6 +80,34 @@ page 5241094 "Fashion-Wair Role Center"
                 }
             }
 
+            group(Documents)
+            {
+                Caption = 'Documents';
+                ToolTip = 'Manage documents related to the Fashion-WAIR Connector.';
+                Image = Transactions;
+
+                action("Stock Target Recommendations")
+                {
+                    Caption = 'Stock Target Recommendations';
+                    ToolTip = 'Opens the Stock Target Recommendations page.';
+                    RunObject = page "WR Stock Targets List";
+                }
+
+                action("Replenishment Status Updates")
+                {
+                    Caption = 'Replenishment Status Updates';
+                    ToolTip = 'Opens the Replenishment Status Updates page.';
+                    RunObject = page "WR Repl. Status Updates List";
+                }
+
+                action("Transfer Recommendations")
+                {
+                    Caption = 'Transfer Recommendations';
+                    ToolTip = 'Opens the Transfer Recommendations page.';
+                    RunObject = page "WR Transfers List";
+                }
+            }
+
             group(History)
             {
                 Caption = 'History';

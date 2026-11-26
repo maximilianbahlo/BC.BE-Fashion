@@ -1,0 +1,3 @@
+{
+    "SubscriberNamingPattern": "{EventSource}_{EventName}[_{ElementName}]"
+}

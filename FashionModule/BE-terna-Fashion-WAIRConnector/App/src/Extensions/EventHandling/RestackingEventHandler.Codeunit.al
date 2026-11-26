@@ -7,7 +7,7 @@ codeunit 5241096 "Restacking Event Handler"
     Access = Internal;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Restacking Mgt.", OnBeforeConfirmReleaseForScan, '', false, false)]
-    local procedure OnBeforeConfirmReleaseForScan(var RestackingHeader_PT: Record "BET FN Restacking Header"; var SkipConfirmation: Boolean)
+    local procedure BETFNRestackingMgt_OnBeforeConfirmReleaseForScan(var RestackingHeader_PT: Record "BET FN Restacking Header"; var SkipConfirmation: Boolean)
     begin
         if RestackingHeader_PT."BET F2W Created from WAIR" then
             SkipConfirmation := true;

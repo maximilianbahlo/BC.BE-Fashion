@@ -95,21 +95,21 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     local procedure CreateTransferBuffer(SalesHeader: Record "Sales Header"; var TransferWRG: Record "Transfer WRG" temporary)
     begin
         TransferWRG.Init();
-        TransferWRG."Transfer Id" := SalesHeader.SystemId;
-        TransferWRG.Code := SalesHeader."No.";
-        TransferWRG."From Location Id" := WAIRManagement.GetLocationSystemId(SalesHeader."Location Code");
+        TransferWRG.Validate("Transfer Id", SalesHeader.SystemId);
+        TransferWRG.Validate(Code, SalesHeader."No.");
+        TransferWRG.Validate("From Location Id", WAIRManagement.GetLocationSystemId(SalesHeader."Location Code"));
         if SalesHeader."BET FN Shadow Loc Customer" then
-            TransferWRG."To Location Id" := WAIRManagement.GetLocationSystemId(SalesHeader."BET FN Shadow Location Code");
+            TransferWRG.Validate("To Location Id", WAIRManagement.GetLocationSystemId(SalesHeader."BET FN Shadow Location Code"));
         if SalesHeader."BET FN Transfer Customer" then
-            TransferWRG."To Location Id" := WAIRManagement.GetLocationSystemId(SalesHeader."BET FN Transfer Cust Loc Code");
+            TransferWRG.Validate("To Location Id", WAIRManagement.GetLocationSystemId(SalesHeader."BET FN Transfer Cust Loc Code"));
         case SalesHeader."BET FN Source Type" of
             Database::"BET FN Replenishment Header":
-                TransferWRG.Type := TransferWRG.Type::Replenishment;
+                TransferWRG.Validate(Type, TransferWRG.Type::Replenishment);
             else
-                TransferWRG.Type := TransferWRG.Type::Unknown;
+                TransferWRG.Validate(Type, TransferWRG.Type::Unknown);
         end;
-        TransferWRG."Creation Date" := SalesHeader.SystemCreatedAt;
-        TransferWRG.Open := not SalesHeader."Completely Shipped";
+        TransferWRG.Validate("Creation Date", SalesHeader.SystemCreatedAt);
+        TransferWRG.Validate(Open, not SalesHeader."Completely Shipped");
         OnBeforeInsertTransfer(TransferWRG, SalesHeader);
         TransferWRG.Insert(true);
     end;
@@ -169,12 +169,12 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
             CreateTransferBuffer(SalesHeader, TransferWRG);
             repeat
                 TransferLineWRG.Init();
-                TransferLineWRG."Transfer Id" := SalesHeader.SystemId;
-                TransferLineWRG."Transfer Line Id" := SalesLine.SystemId;
-                TransferLineWRG."Stock Keeping Unit Id" := WAIRManagement.GetItemVariantSystemId(SalesLine."No.", SalesLine."Variant Code");
-                TransferLineWRG.Quantity := SalesLine.Quantity;
-                TransferLineWRG."Quantity Shipped" := SalesLine."Quantity Shipped";
-                TransferLineWRG."Quantity Received" := SalesLine."Quantity Shipped";
+                TransferLineWRG.Validate("Transfer Id", SalesHeader.SystemId);
+                TransferLineWRG.Validate("Transfer Line Id", SalesLine.SystemId);
+                TransferLineWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(SalesLine."No.", SalesLine."Variant Code"));
+                TransferLineWRG.Validate(Quantity, SalesLine.Quantity);
+                TransferLineWRG.Validate("Quantity Shipped", SalesLine."Quantity Shipped");
+                TransferLineWRG.Validate("Quantity Received", SalesLine."Quantity Shipped");
                 OnCreateTransferLineBufferFromSalesOrderOnBeforeInsert(TransferLineWRG, SalesLine);
                 TransferLineWRG.Insert(true);
             until SalesLine.Next() = 0;
@@ -344,15 +344,17 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     local procedure CreatePurchaseOrderBuffer(PurchaseHeader: Record "Purchase Header"; var PurchaseOrderWRG: Record "Purchase Order WRG" temporary)
     begin
         PurchaseOrderWRG.Init();
-        PurchaseOrderWRG."Purchase Order Id" := PurchaseHeader.SystemId;
-        PurchaseOrderWRG.Code := PurchaseHeader."No.";
-        PurchaseOrderWRG."Season Id" := WAIRManagement.GetSeasonSystemId(PurchaseHeader."BET FN Order Season");
-        PurchaseOrderWRG."Vendor Id" := WAIRManagement.GetVendorSystemId(PurchaseHeader."Buy-from Vendor No.");
-        PurchaseOrderWRG."Location Id" := WAIRManagement.GetLocationSystemId(PurchaseHeader."Location Code");
-        PurchaseOrderWRG."Currency Code" := CurrencyLblTok; //will be deprecated
-        PurchaseOrderWRG."Completely Received" := PurchaseHeader."Completely Received";
-        PurchaseOrderWRG."Order Date" := CreateDateTime(PurchaseHeader."Order Date", 120000T);
-        PurchaseOrderWRG."Order Due Date" := CreateDateTime(PurchaseHeader."Expected Receipt Date", 120000T);
+        PurchaseOrderWRG.Validate("Purchase Order Id", PurchaseHeader.SystemId);
+        PurchaseOrderWRG.Validate(Code, PurchaseHeader."No.");
+        PurchaseOrderWRG.Validate("Season Id", WAIRManagement.GetCollectionSystemId(PurchaseHeader."BET FN Order Season"));
+        PurchaseOrderWRG.Validate("Vendor Id", WAIRManagement.GetVendorSystemId(PurchaseHeader."Buy-from Vendor No."));
+        PurchaseOrderWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(PurchaseHeader."Location Code"));
+        PurchaseOrderWRG.Validate("Currency Code", CurrencyLblTok); //will be deprecated
+        PurchaseOrderWRG.Validate("Completely Received", PurchaseHeader."Completely Received");
+        if PurchaseHeader."Order Date" <> 0D then
+            PurchaseOrderWRG.Validate("Order Date", CreateDateTime(PurchaseHeader."Order Date", 120000T));
+        if PurchaseHeader."Expected Receipt Date" <> 0D then
+            PurchaseOrderWRG.Validate("Order Due Date", CreateDateTime(PurchaseHeader."Expected Receipt Date", 120000T));
         OnCreatePurchaseOrderBufferFromPurchaseOrderOnBeforeInsert(PurchaseOrderWRG, PurchaseHeader);
         PurchaseOrderWRG.Insert(true);
     end;
@@ -363,15 +365,17 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
     begin
         if PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, BETFNAdviceHeader."First Order No.") then begin
             PurchaseOrderWRG.Init();
-            PurchaseOrderWRG."Purchase Order Id" := BETFNAdviceHeader.SystemId;
-            PurchaseOrderWRG.Code := BETFNAdviceHeader."No.";
-            PurchaseOrderWRG."Season Id" := WAIRManagement.GetSeasonSystemId(PurchaseHeader."BET FN Order Season");
-            PurchaseOrderWRG."Vendor Id" := WAIRManagement.GetVendorSystemId(BETFNAdviceHeader."Buy-from Vendor No.");
-            PurchaseOrderWRG."Location Id" := WAIRManagement.GetLocationSystemId(BETFNAdviceHeader."Location Code");
-            PurchaseOrderWRG."Currency Code" := CurrencyLblTok; //will be deprecated
-            PurchaseOrderWRG."Completely Received" := BETFNAdviceHeader."Qty. Outstanding" = 0;
-            PurchaseOrderWRG."Order Date" := CreateDateTime(PurchaseHeader."Order Date", 120000T);
-            PurchaseOrderWRG."Order Due Date" := CreateDateTime(BETFNAdviceHeader."Expected Receipt Date", 120000T);
+            PurchaseOrderWRG.Validate("Purchase Order Id", BETFNAdviceHeader.SystemId);
+            PurchaseOrderWRG.Validate(Code, BETFNAdviceHeader."No.");
+            PurchaseOrderWRG.Validate("Season Id", WAIRManagement.GetSeasonSystemId(PurchaseHeader."BET FN Order Season"));
+            PurchaseOrderWRG.Validate("Vendor Id", WAIRManagement.GetVendorSystemId(BETFNAdviceHeader."Buy-from Vendor No."));
+            PurchaseOrderWRG.Validate("Location Id", WAIRManagement.GetLocationSystemId(BETFNAdviceHeader."Location Code"));
+            PurchaseOrderWRG.Validate("Currency Code", CurrencyLblTok); //will be deprecated
+            PurchaseOrderWRG.Validate("Completely Received", BETFNAdviceHeader."Qty. Outstanding" = 0);
+            if PurchaseHeader."Order Date" <> 0D then
+                PurchaseOrderWRG.Validate("Order Date", CreateDateTime(PurchaseHeader."Order Date", 120000T));
+            if BETFNAdviceHeader."Expected Receipt Date" <> 0D then
+                PurchaseOrderWRG.Validate("Order Due Date", CreateDateTime(BETFNAdviceHeader."Expected Receipt Date", 120000T));
             OnCreatePurchaseOrderBufferFromAdviceOnBeforeInsert(PurchaseOrderWRG, BETFNAdviceHeader, PurchaseHeader);
             PurchaseOrderWRG.Insert(true);
         end;
@@ -388,16 +392,17 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
         if PurchaseLine.FindSet() then
             repeat
                 PurchaseOrderLineWRG.Init();
-                PurchaseOrderLineWRG."Purchase Order Id" := PurchaseHeader.SystemId;
-                PurchaseOrderLineWRG."Purchase Order Line Id" := PurchaseLine.SystemId;
-                PurchaseOrderLineWRG."Line Number" := PurchaseLine."Line No.";
-                PurchaseOrderLineWRG."Stock Keeping Unit Id" := WAIRManagement.GetItemVariantSystemId(PurchaseLine."No.", PurchaseLine."Variant Code");
-                PurchaseOrderLineWRG.Quantity := PurchaseLine.Quantity;
-                PurchaseOrderLineWRG."Quantity Outstanding" := PurchaseLine."Outstanding Quantity";
-                PurchaseOrderLineWRG."Quantity To Receive" := PurchaseLine."Outstanding Quantity"; //will be deprecated, for now- same as outstanding qty
-                PurchaseOrderLineWRG."Unit Cost (LCY)" := PurchaseLine."Unit Cost (LCY)";
-                PurchaseOrderLineWRG."Planned Receipt Date" := PurchaseLine."Expected Receipt Date";
-                PurchaseOrderLineWRG."Vat Percentage" := PurchaseLine."VAT %";
+                PurchaseOrderLineWRG.Validate("Purchase Order Id", PurchaseHeader.SystemId);
+                PurchaseOrderLineWRG.Validate("Purchase Order Line Id", PurchaseLine.SystemId);
+                PurchaseOrderLineWRG.Validate("Line Number", PurchaseLine."Line No.");
+                PurchaseOrderLineWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(PurchaseLine."No.", PurchaseLine."Variant Code"));
+                PurchaseOrderLineWRG.Validate(Quantity, PurchaseLine.Quantity);
+                PurchaseOrderLineWRG.Validate("Quantity Outstanding", PurchaseLine."Outstanding Quantity");
+                PurchaseOrderLineWRG.Validate("Quantity To Receive", PurchaseLine."Outstanding Quantity"); //will be deprecated, for now- same as outstanding qty
+                PurchaseOrderLineWRG.Validate("Unit Cost (LCY)", PurchaseLine."Unit Cost (LCY)");
+                if PurchaseLine."Expected Receipt Date" <> 0D then
+                    PurchaseOrderLineWRG.Validate("Planned Receipt DateTime", CreateDateTime(PurchaseLine."Expected Receipt Date", 120000T));
+                PurchaseOrderLineWRG.Validate("Vat Percentage", PurchaseLine."VAT %");
                 OnCreatePurchaseOrderLineBufferFromPurchOrderOnBeforeInsert(PurchaseOrderLineWRG, PurchaseLine);
                 PurchaseOrderLineWRG.Insert(true);
             until PurchaseLine.Next() = 0;
@@ -414,16 +419,17 @@ codeunit 5241084 "Export Operational Data" implements "IExport Operational Data 
             repeat
                 if PurchaseLine.Get(PurchaseLine."Document Type"::Order, BETFNAdviceLine."Source No.", BETFNAdviceLine."Source Line No.") then begin
                     PurchaseOrderLineWRG.Init();
-                    PurchaseOrderLineWRG."Purchase Order Id" := BETFNAdviceHeader.SystemId;
-                    PurchaseOrderLineWRG."Purchase Order Line Id" := BETFNAdviceLine.SystemId;
-                    PurchaseOrderLineWRG."Line Number" := BETFNAdviceLine."Line No.";
-                    PurchaseOrderLineWRG."Stock Keeping Unit Id" := WAIRManagement.GetItemVariantSystemId(BETFNAdviceLine."Item No.", BETFNAdviceLine."Variant Code");
-                    PurchaseOrderLineWRG.Quantity := BETFNAdviceLine.Quantity;
-                    PurchaseOrderLineWRG."Quantity Outstanding" := BETFNAdviceLine."Outstanding Quantity";
-                    PurchaseOrderLineWRG."Quantity To Receive" := BETFNAdviceLine."Outstanding Quantity"; //will be deprecated, for now- same as outstanding qty
-                    PurchaseOrderLineWRG."Unit Cost (LCY)" := PurchaseLine."Unit Cost (LCY)";
-                    PurchaseOrderLineWRG."Planned Receipt Date" := BETFNAdviceLine."Expected Receipt Date";
-                    PurchaseOrderLineWRG."Vat Percentage" := PurchaseLine."VAT %";
+                    PurchaseOrderLineWRG.Validate("Purchase Order Id", BETFNAdviceHeader.SystemId);
+                    PurchaseOrderLineWRG.Validate("Purchase Order Line Id", BETFNAdviceLine.SystemId);
+                    PurchaseOrderLineWRG.Validate("Line Number", BETFNAdviceLine."Line No.");
+                    PurchaseOrderLineWRG.Validate("Stock Keeping Unit Id", WAIRManagement.GetItemVariantSystemId(BETFNAdviceLine."Item No.", BETFNAdviceLine."Variant Code"));
+                    PurchaseOrderLineWRG.Validate(Quantity, BETFNAdviceLine.Quantity);
+                    PurchaseOrderLineWRG.Validate("Quantity Outstanding", BETFNAdviceLine."Outstanding Quantity");
+                    PurchaseOrderLineWRG.Validate("Quantity To Receive", BETFNAdviceLine."Outstanding Quantity"); //will be deprecated, for now- same as outstanding qty
+                    PurchaseOrderLineWRG.Validate("Unit Cost (LCY)", PurchaseLine."Unit Cost (LCY)");
+                    if BETFNAdviceLine."Expected Receipt Date" <> 0D then
+                        PurchaseOrderLineWRG.Validate("Planned Receipt DateTime", CreateDateTime(BETFNAdviceLine."Expected Receipt Date", 120000T));
+                    PurchaseOrderLineWRG.Validate("Vat Percentage", PurchaseLine."VAT %");
                     OnCreatePurchaseOrderLineBufferFromAdviceOnBeforeInsert(PurchaseOrderLineWRG, BETFNAdviceLine, PurchaseLine);
                     PurchaseOrderLineWRG.Insert(true);
                 end;

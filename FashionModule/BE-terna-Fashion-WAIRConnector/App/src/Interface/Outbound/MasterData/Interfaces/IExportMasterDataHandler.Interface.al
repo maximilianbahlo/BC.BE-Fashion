@@ -53,6 +53,16 @@ interface "IExport Master Data Handler"
     procedure ExportSizes(FullLoad: Boolean)
 
     /// <summary>
+    /// Sends the themes data to WAIR. If FullLoad is true, all themes will be sent. Otherwise, only the themes that have been created or modified since the last export will be sent.
+    /// </summary>
+    /// <param name="FullLoad">Indicates whether to perform a full load or only export delta data.</param>
+    [RequiredPending('Reintroduced ExportThemes in 29.1 - Will become mandatory in 32.0', '29.1')]
+    procedure ExportThemes(FullLoad: Boolean)
+    begin
+        FullLoad := false;
+    end;
+
+    /// <summary>
     /// Sends the item master data to WAIR. If FullLoad is true, all items will be sent. Otherwise, only the items that have been created or modified since the last export will be sent.
     /// </summary>
     /// <param name="FullLoad">Indicates whether to perform a full load or only export delta data.</param>

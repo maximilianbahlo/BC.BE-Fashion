@@ -6,6 +6,7 @@ page 5241085 "WR Stock Target Lines Subp"
     PageType = ListPart;
     ApplicationArea = All;
     InsertAllowed = false;
+    DeleteAllowed = false;
     UsageCategory = None;
     SourceTable = "WR Stock Target Line";
     Extensible = true;
@@ -29,6 +30,14 @@ page 5241085 "WR Stock Target Lines Subp"
                 field("Ignore Line"; Rec."Ignore Line")
                 {
 
+                }
+                field("Has Error"; Rec."Has Error")
+                {
+                    Editable = false;
+                }
+                field("Error Text"; Rec."Error Text")
+                {
+                    Editable = false;
                 }
                 field("Location ID"; Rec."Location ID")
                 {
