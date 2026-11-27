@@ -128,7 +128,7 @@ table 5079261 "BET FN Order Correction Header"
                     "To Order No." := "From Order No.";
 
                 if ("From Order No." = '') and ("To Order No." <> '') then
-                    "From Order No." := "To Order No.";
+                    "To Order No." := '';
             end;
         }
         field(13; "To Order No."; Code[20])
