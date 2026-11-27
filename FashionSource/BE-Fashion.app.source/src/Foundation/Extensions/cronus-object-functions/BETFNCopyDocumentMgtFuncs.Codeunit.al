@@ -33,6 +33,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// ValidateAgentNoOnSalesLine.
     /// </summary>
     /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterRecalculateSalesLine_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure ValidateAgentNoOnSalesLine(var ToSalesLine: Record "Sales Line")
     begin
         // [commission]
@@ -43,10 +44,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// ValidateAgentNoOnPurchLine.
     /// </summary>
     /// <param name="ToPurchaseLine">VAR Record "Purchase Line".</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterRecalculatePurchLine_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure ValidateAgentNoOnPurchLine(var ToPurchaseLine: Record "Purchase Line")
     begin
         // [commission]
+#pragma warning disable AL0432
         ToPurchaseLine.Validate("BET FN Agent No");
+#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -55,9 +59,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromSalesShipmentLine">VAR Record "Sales Shipment Line".</param>
     /// <param name="ToSalesLine">VAR Record "Sales Line".</param>
     /// <param name="RecalculateLines">Boolean.</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopySalesLineFromSalesShptLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopySalesPstdDocCommToDocCommForBuffer(var FromSalesShipmentLine: Record "Sales Shipment Line"; var ToSalesLine: Record "Sales Line"; RecalculateLines: Boolean)
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if not RecalculateLines then
@@ -72,11 +79,14 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="ToSalesHeader">Record "Sales Header".</param>
     /// <param name="FromSalesLine">Record "Sales Line".</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopySalesLineFromSalesLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopySalesPstdDocCommToDocCommForSalesLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesInvoiceLine: Record "Sales Invoice Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLine: Record "Sales Line")
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
-        // [commission] 
+        // [commission]
         if (FromSalesLine.Type = FromSalesLine.Type::Item) and (FromSalesLine.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader) then
             if not RecalculateLines then begin
                 Clear(BETFNCommissionMgt);
@@ -107,9 +117,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="ToSalesHeader">Record "Sales Header".</param>
     /// <param name="FromSalesLine">Record "Sales Line".</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopySalesLineFromSalesCrMemoLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesCrMemoLine: Record "Sales Cr.Memo Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; FromSalesLine: Record "Sales Line")
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if (FromSalesLine.Type = FromSalesLine.Type::Item) and (FromSalesLine.Quantity <> 0) then
@@ -140,9 +153,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="ToSalesHeader">Record "Sales Header".</param>
     /// <param name="CopyItemTrkg">Boolean.</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopySalesLineFromReturnRcptLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer(var ToSalesLine: Record "Sales Line"; FromReturnRceiptLine: Record "Return Receipt Line"; RecalculateLines: Boolean; ToSalesHeader: Record "Sales Header"; CopyItemTrkg: Boolean)
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if CopyItemTrkg then
@@ -173,9 +189,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromPurchRcptLine">Record "Purch. Rcpt. Line".</param>
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="CopyItemTrkg">Boolean.</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopyPurchLineFromPurchRcptLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer(var ToPurchaseLine: Record "Purchase Line"; FromPurchRcptLine: Record "Purch. Rcpt. Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if CopyItemTrkg then
@@ -191,9 +210,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="ToPurchHeader">Record "Purchase Header".</param>
     /// <param name="FromPurchLineBuf">Record "Purchase Line".</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopyPurchLineFromPurchLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopyPurchPstdDocCommToDocCommFromPurchLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
@@ -212,9 +234,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromPurchCrMemoLine">Record "Purch. Cr. Memo Line".</param>
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="FromPurchLineBuf">Record "Purchase Line".</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopyPurchLineFromPurchCrMemoLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
@@ -229,9 +254,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     /// <param name="FromReturnShptLine">Record "Return Shipment Line".</param>
     /// <param name="RecalculateLines">Boolean.</param>
     /// <param name="CopyItemTrkg">Boolean.</param>
+    [Obsolete('Moved to Commission extension. Successor: subscriber OnAfterCopyPurchLineFromReturnShptLineBuffer_FN in codeunit "C6620 CopyDocumentMgt EH", app BE-terna Fashion Commission (will be removed in 31.0)', '29.0')]
     procedure CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(var ToPurchLine: Record "Purchase Line"; FromReturnShptLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg: Boolean)
     var
+#pragma warning disable AL0432
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
     begin
         // [commission]
         if CopyItemTrkg then
@@ -272,7 +300,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
         // [commission]
         //PurchLine_PT."Agent No." := '';
-        PurchLine_PT."BET FN Commission Code" := '';
 
         PurchLine_PT."BET FN Vendor Order No" := '';
         PurchLine_PT."BET FN Campaign No" := '';
@@ -331,7 +358,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
         // [commission]
         PurchHeader_PT."BET FN Component Prov Doc No" := '';
-        PurchHeader_PT."BET FN Created From Commission" := false;
 
         // [currency-planning]
         //PurchHeader_PT."BET FN Fixed Exchange Rate" := false;
@@ -371,7 +397,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
         // [commission]
         SalesHeader."BET FN Component Prov Doc No" := '';
-        SalesHeader."BET FN Created From Commission" := false;
     end;
 
     /// <summary>

@@ -77,6 +77,10 @@ page 5079256 "BET FN Supplier Condition"
                 Caption = 'Details';
                 field("Agent No."; Rec."Agent No.")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - replaced by field "BETFN Agent No" in the BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
                 field("Duty free"; Rec."Duty free")
                 {

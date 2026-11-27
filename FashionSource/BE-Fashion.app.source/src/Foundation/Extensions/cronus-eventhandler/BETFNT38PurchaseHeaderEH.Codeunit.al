@@ -31,14 +31,10 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterDeleteEvent, '', false, false)]
     local procedure PurchaseHeader_OnAfterDeleteEvent(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
-            // [commission] 
-            CommissionMgt_LC.CallResetCommissionHeaderClosed(Rec);
-
             // [intercompany]  Delete linked sales order when purchase order is deleted.
             ICPostingMgt_LC.SendICPurchOrderOnPurchHeaderDelete(Rec);
 
@@ -193,33 +189,6 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         //[cronus-object-functions] Skip update amounts on purchase line for performance reasons.
         // #todo wird zu OnValidateVATBaseAmountPercOnBeforeUpdatePurchAmountLines() in BC16
         PurchaseHeaderFunctions_LC.SkipUpdateAmounts(PurchaseHeader, xPurchaseHeader, CurrentFieldNo, IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnRecreatePurchLinesOnBeforeTempPurchLineInsert, '', false, false)]
-    local procedure PurchaseHeader_OnRecreatePurchLinesOnBeforeTempPurchLineInsert(var TempPurchaseLine: Record "Purchase Line" temporary)
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Copy commission lines for Purchase line to single instance codeunit with global buffer.
-        CommissionMgt_LC.SavePurchLineCommissionLinesInBuffer(TempPurchaseLine);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLine, '', false, false)]
-    local procedure PurchaseHeader_OnAfterRecreatePurchLine(var PurchLine: Record "Purchase Line"; var TempPurchLine: Record "Purchase Line" temporary)
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Rewrite commission lines for purchase line from single instance codeunit with global buffer.
-        CommissionMgt_LC.RewritePurchLineCommissionLinesFromBuffer(TempPurchLine, PurchLine);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeRecreatePurchLines, '', false, false)]
-    local procedure PurchaseHeader_OnBeforeRecreatePurchLines()
-    var
-        DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
-    begin
-        // [commission] Clear single instance buffer before RecreatePurchLines().
-        DocCommissionLineBuffer_LC.ClearBuffer();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeGetNextArchiveDocOccurrenceNo, '', false, false)]

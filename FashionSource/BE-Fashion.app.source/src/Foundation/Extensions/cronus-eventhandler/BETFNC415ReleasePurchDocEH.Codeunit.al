@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 415 "Release Purchase Document".
-/// Modules: [cronus-object-functions] [component-providing] [intercompany] [commission] [edi] [item-distribution-purchase] [purch-freight-cost]
+/// Modules: [cronus-object-functions] [component-providing] [intercompany] [edi] [item-distribution-purchase] [purch-freight-cost]
 /// </summary>
 
 codeunit 5407843 "BET FN C415ReleasePurchDocEH"
@@ -34,7 +34,6 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnAfterReleasePurchaseDoc, '', false, false)]
     local procedure ReleasePurchaseDocument_OnAfterReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         EdiExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
@@ -42,9 +41,6 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         OnAfterOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode, LinesWereModified);
 
         if not PreviewMode then begin
-            // [commission] Berechnung Provision.
-            CommissionMgt_LC.CalculatePurchaseCommissionLines(PurchaseHeader);
-
             // [edi] Als EDI senden.
             EdiExportMgt_LC.SendPurchHeaderAsEDI(PurchaseHeader);
 
@@ -61,12 +57,8 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnAfterReopenPurchaseDoc, '', false, false)]
     local procedure ReleasePurchaseDocument_OnAfterReopenPurchaseDoc(var PurchaseHeader: Record "Purchase Header")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
     begin
-        // [commission] Berechnung Provision.
-        CommissionMgt_LC.ResetPurchCommissionLines(PurchaseHeader);
-
         // [cronus-object-functions] Status auf Purchase Lines setzen.
         ReleasePurchDocumentFcts_LC.SetStatusOnPurchLinesOnReopen_FN(PurchaseHeader);
     end;

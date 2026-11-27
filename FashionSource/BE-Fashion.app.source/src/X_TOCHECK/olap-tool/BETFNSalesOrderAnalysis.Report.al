@@ -423,7 +423,9 @@ report 5407615 "BET FN Sales Order Analysis"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
                             BETFNAgentList: Page "BET FN Agent List";
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
                         begin
                             BETFNAgentList.LookupMode(true);
                             if BETFNAgentList.RunModal() = Action::LookupOK then begin

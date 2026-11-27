@@ -125,6 +125,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 {
                     ToolTip = 'Specifies the Agent No. Filter.';
                     Caption = 'Agent No. Filter';
+                    Visible = false;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -253,7 +254,9 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     local procedure AgentNoFilterGOnAfterValidate()
     begin
+#pragma warning disable AL0432
         Rec.SetFilter("Agent No. Filter", AgentNoFilter);
+#pragma warning restore AL0432
     end;
 
     local procedure OrderTypeFilterGOnAfterValidat()

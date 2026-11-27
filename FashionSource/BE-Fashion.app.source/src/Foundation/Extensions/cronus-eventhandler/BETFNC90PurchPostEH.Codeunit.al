@@ -1,6 +1,6 @@
 ﻿/// <summary>
 /// Codeunit contains event subscribers for codeunit 90.
-/// Modules: [cronus-object-functions] [edi] [component-providing] [commission] [consignment] [intercompany]
+/// Modules: [cronus-object-functions] [edi] [component-providing] [consignment] [intercompany]
 /// </summary>
 codeunit 5407796 "BET FN C90PurchPostEH"
 {
@@ -46,36 +46,19 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.SetReceivedNotInvoicedOnPurchRcptHeader(PurchaseHeader."Last Receiving No.", PurchInvHdrNo);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchInvHeaderInsert, '', false, false)]
-    local procedure PurchPost_OnAfterPurchInvHeaderInsert(var PurchInvHeader: Record "Purch. Inv. Header"; var PurchHeader: Record "Purchase Header")
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Provisionsabrechnung.
-        CommissionMgt_LC.SetPurchaseCommissionHeaderPosted(PurchInvHeader, PurchHeader);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchInvLineInsert, '', false, false)]
     local procedure PurchPost_OnAfterPurchInvLineInsert(var PurchInvLine: Record "Purch. Inv. Line"; PurchInvHeader: Record "Purch. Inv. Header"; PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
         BETFNConsignmentCleanup: Codeunit "BET FN Consignment Cleanup";
     begin
-        // [commission] Provisionsabrechnung.
-        BETFNCommissionMgt.CreateCommissionEntryPurchaseInv(PurchInvLine, PurchInvHeader, PurchLine);
-
         BETFNConsignmentCleanup.HandlePurchasePost(PurchHeader, PurchLine, PurchInvLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchCrMemoLineInsert, '', false, false)]
     local procedure PurchPost_OnAfterPurchCrMemoLineInsert(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header")
     var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
         BETFNConsignmentCleanup: Codeunit "BET FN Consignment Cleanup";
     begin
-        // [commission] Provisionsabrechnung.
-        BETFNCommissionMgt.CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine, PurchCrMemoHdr, PurchLine);
-
         BETFNConsignmentCleanup.HandlePurchasePost(PurchaseHeader, PurchLine, PurchCrMemoLine);
     end;
 

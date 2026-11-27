@@ -69,12 +69,17 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
 
         addafter(CreateCreditMemo)
         {
+#pragma warning disable AL0432
             action("BET FN No Commission2")
             {
                 ApplicationArea = All;
                 Caption = 'No Commission';
                 ToolTip = 'No Commission';
                 Image = DeactivateDiscounts;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
 
                 trigger OnAction()
                 var
@@ -90,6 +95,10 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 Caption = 'Commission allowed';
                 ToolTip = 'Commission allowed';
                 Image = ActivateDiscounts;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
 
                 trigger OnAction()
                 var
@@ -99,6 +108,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                     BETFNCommissionMgt.SetSalesInvoiceCommissionBlocked(Rec, false);
                 end;
             }
+#pragma warning restore AL0432
         }
 
         modify(ShowCreditMemo)

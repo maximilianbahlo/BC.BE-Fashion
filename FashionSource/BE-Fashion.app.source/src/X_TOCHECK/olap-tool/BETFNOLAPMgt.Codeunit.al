@@ -8,7 +8,9 @@ codeunit 5407609 "BET FN OLAP Mgt"
     ObsoleteReason = '#49972 Pending removal - Module not used anymore (will be removed in 30.4)';
     ObsoleteTag = '28.4';
     Access = Public;
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
     Permissions = tabledata "BET FN Agent" = r,
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
         tabledata "BET FN BI Test Tool Parameter" = m,
         tabledata "BET FN BI Test Tool Results" = rimd,
         tabledata "BET FN Brand" = r,
@@ -167,7 +169,9 @@ codeunit 5407609 "BET FN OLAP Mgt"
     /// <param name="FilterText">Text.</param>
     procedure CheckAgentFilter(FilterText: Text)
     var
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
         BETFNAgent: Record "BET FN Agent";
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
     begin
         BETFNAgent.Reset();
         if FilterText <> '' then begin
@@ -880,7 +884,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
     /// <param name="RequestId">Integer.</param>
     procedure FillTable5407646WithRandomValues(RequestId: Integer)
     var
+
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
         BETFNAgent: Record "BET FN Agent";
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
         BETFNRsltsSalesOrdAnaly: Record "BET FN Rslts Sales Ord Analy";
         Customer: Record Customer;
         Item: Record Item;

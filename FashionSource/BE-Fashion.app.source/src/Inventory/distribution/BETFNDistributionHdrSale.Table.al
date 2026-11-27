@@ -1239,7 +1239,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             IsHandled := false;
             OnBeforeSetAgentNoFromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT, IsHandled);
             if not IsHandled then
-                SalesHeader_PT."BET FN Agent No" := SourceSalesHeader_LT."BET FN Agent No";
+                SalesHeader_PT.Validate("BET FN Agent No", SourceSalesHeader_LT."BET FN Agent No");
             OnCreateSalesHeaderfromSourceSalesHeader2(SalesHeader_PT, SourceSalesHeader_LT, DistribLineBranch_PT, DistributionHeader_PT);
             SalesHeader_PT.Modify();
             NextLineNo_G := 10000;
@@ -1372,8 +1372,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             if not IsHandled then begin
                 SalesLine_LT.Validate("Unit Price", BlockOrderLine_LT."Unit Price");
                 SalesLine_LT.Validate("Line Discount %", BlockOrderLine_LT."Line Discount %");
-                if SalesLine_LT."BET FN Commission Code" <> SourceBlockOrderLine_LT."BET FN Commission Code" then
-                    SalesLine_LT."BET FN Commission Code" := SourceBlockOrderLine_LT."BET FN Commission Code";
+                OnAfterSetConditionsfromSourceBlockOrderLine(SalesLine_LT, BlockOrderLine_LT);
 
                 if DistributionHeader_PT."Item Allocation Type" = DistributionHeader_PT."Item Allocation Type"::Lot then begin
                     SalesLineLot_LT.Reset();
@@ -1397,8 +1396,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
                             SalesLineLot_LT.Validate("Unit Price", SourceBlockOrderLineLot_LT."Unit Price");
                             SalesLineLot_LT.Validate("Line Discount %", SourceBlockOrderLineLot_LT."Line Discount %");
-                            if SalesLineLot_LT."BET FN Commission Code" <> SourceBlockOrderLineLot_LT."BET FN Commission Code" then
-                                SalesLineLot_LT."BET FN Commission Code" := SourceBlockOrderLineLot_LT."BET FN Commission Code";
+                            OnAfterSetConditionsfromSourceBlockOrderLine(SalesLineLot_LT, SourceBlockOrderLineLot_LT);
                             SalesLineLot_LT."BET FN Attached To Blk Ord Ln" := SourceBlockOrderLineLot_LT."Line No.";
                             SalesLineLot_LT.Modify();
                         until SalesLineLot_LT.Next() = 0;
@@ -1728,6 +1726,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         end;
     end;
 
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetAgentNoFromSourceSalesHeader(var SalesHeader_PT: Record "Sales Header"; var SourceSalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
@@ -1763,5 +1762,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetConditionsfromSourceBlockOrderLine(var SalesLine: Record "Sales Line"; SourceBlockOrderLine: Record "Sales Line")
+    begin
+    end;
 }
 

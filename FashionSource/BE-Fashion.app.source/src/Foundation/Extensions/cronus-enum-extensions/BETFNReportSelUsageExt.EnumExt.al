@@ -23,5 +23,8 @@ enumextension 5079210 "BET FN Report Sel. Usage Ext." extends "Report Selection 
     value(5079204; "BET FN Commission")
     {
         Caption = 'Commission Settlement';
+        ObsoleteState = Pending;
+        ObsoleteReason = 'Use the BETFN Commission Settlement report usage from the BE-terna Fashion Commission app. Removed in 31.0.';
+        ObsoleteTag = '29.0';
     }
 }

@@ -12,16 +12,8 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 trigger OnValidate()
-                var
-                    CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                 begin
                     InsertExtendedText(false);
-
-                    if Rec."BET FN Agent No" <> '' then begin
-                        CurrPage.SaveRecord();
-                        Clear(CommissionMgt_LC);
-                        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-                    end;
 
                     if (Rec.Type = Rec.Type::"Charge (Item)") and (Rec."BET FN GTIN Code" <> xRec."BET FN GTIN Code") and
                        (xRec."BET FN GTIN Code" <> '')
@@ -279,6 +271,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
         }
         addlast("&Line")
         {
+#pragma warning disable AL0432
             action("BET FN DocCommissionLines")
             {
                 ApplicationArea = All;
@@ -291,7 +284,12 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
                                     "Document No." = field("Document No."),
                                     "Document Line No." = field("Line No.");
                 RunPageMode = View;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
         }
     }
 

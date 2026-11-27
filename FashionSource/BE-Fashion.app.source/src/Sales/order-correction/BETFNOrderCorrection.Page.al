@@ -116,6 +116,7 @@ page 5079261 "BET FN Order Correction"
                     }
                     field("Agent Filter"; Rec."Agent Filter")
                     {
+                        Visible = false;
                     }
                     field("Order Season"; Rec."Order Season")
                     {

@@ -61,6 +61,7 @@ page 5232570 "BET FN Posted Order Correction"
                 }
                 field("Agent Filter"; Rec."Agent Filter")
                 {
+                    Visible = false;
                 }
                 field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                 {

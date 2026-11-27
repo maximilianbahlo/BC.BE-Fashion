@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5063 "ArchiveManagement".
-/// Modules: [cronus-object-functions] [commission]
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407882 "BET FN C5063ArchiveMgtEH"
 {
@@ -13,15 +13,6 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
     begin
         if RunTrigger and not Rec.IsTemporary() then
             BETFNCancelMgt.DeleteArchivedSalesCancelEntries(Rec."Document Type", Rec."No.", Rec."Doc. No. Occurrence", Rec."Version No.");
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStoreSalesLineArchive, '', false, false)]
-    local procedure ArchiveManagement_OnAfterStoreSalesLineArchive(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesHeaderArchive: Record "Sales Header Archive")
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Archive commission.
-        CommissionMgt_LC.ArchiveSalesCommissionLines(SalesHeader, SalesLine, SalesHeaderArchive);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnBeforeSalesLineArchiveInsert, '', false, false)]
@@ -49,15 +40,6 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
         BETFNCancelMgt.ArchiveSalesCancelEntries(SalesHeaderArchive."Document Type", SalesHeaderArchive."No.", SalesHeaderArchive."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStorePurchLineArchive, '', false, false)]
-    local procedure ArchiveManagement_OnAfterStorePurchLineArchive(var PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var PurchHeaderArchive: Record "Purchase Header Archive")
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Archive commission.
-        CommissionMgt_LC.ArchivePurchCommissionLines(PurchHeader, PurchLine, PurchHeaderArchive);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnBeforePurchLineArchiveInsert, '', false, false)]
     local procedure ArchiveManagement_OnBeforePurchLineArchiveInsert(var PurchaseLineArchive: Record "Purchase Line Archive"; PurchaseLine: Record "Purchase Line")
     var
@@ -70,13 +52,10 @@ codeunit 5407882 "BET FN C5063ArchiveMgtEH"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header Archive", OnAfterDeleteEvent, '', false, false)]
     local procedure PurchaseHeaderArchive_OnAfterDeleteEvent(var Rec: Record "Purchase Header Archive"; RunTrigger: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
-            CommissionMgt_LC.DeleteArchivedPurchCommissionLines(Rec);
+        if RunTrigger and not Rec.IsTemporary() then
             BETFNCancelMgt.DeleteArchivedPurchaseCancelEntries(Rec."Document Type", Rec."No.", Rec."Doc. No. Occurrence", Rec."Version No.");
-        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, OnAfterStorePurchDocument, '', false, false)]

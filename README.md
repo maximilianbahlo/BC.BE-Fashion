@@ -19,7 +19,7 @@ The repository uses AL-Go `versioningStrategy` `16`. This keeps Major and Minor 
 | --- | --- | --- |
 | `FashionSource` | Core product source | Contains the main BE-terna Fashion app and its test app. |
 | `FashionDemo` | Demo data app | Depends on the core Fashion app and is not published from the build. |
-| `FashionModule` | Add-on feature apps | Contains standalone module apps (EDI, Item Correction, Number Series Management, Purchase Matrix, WAIRConnector) and their test apps. |
+| `FashionModule` | Add-on feature apps | Contains standalone module apps (Commission, EDI, Item Correction, Number Series Management, Purchase Matrix, WAIRConnector) and their test apps. |
 | `build/projects` | AL-Go projects | One `.AL-Go` folder per project; each project is delivered as its own AppSource offer. |
 | `.github` | AL-Go and GitHub workflows | Controls PR validation, CI/CD, delivery, and repository-wide build settings. |
 | `.codeAnalyse` | Shared analyzer rules | Root-level aggregators combine shared and project-specific rulesets. |
@@ -54,7 +54,7 @@ flowchart TB
   Repo["BC.BE-Fashion Repository"] --> ALGo["AL-Go projects in build/projects: FashionSource, FashionDemo, FashionModule-*"]
   ALGo --> FS["FashionSource: core BE-terna Fashion app and BE-terna Fashion Tests"]
   FS --> FD["FashionDemo: demo dataset app, depends on BE-terna Fashion, doNotPublishApps=true"]
-  FS --> FM["FashionModule-EDI, -ItemCorrection, -PurchaseMatrix, -WAIRConnector: one standalone module app plus test app each, depends on BE-terna Fashion"]
+  FS --> FM["FashionModule-Commission, -EDI, -ItemCorrection, -PurchaseMatrix, -WAIRConnector: one standalone module app plus test app each, depends on BE-terna Fashion"]
   ALGo --> FMN["FashionModule-NumberSeriesManagement: standalone module app plus test app, no Fashion dependency"]
 ```
 

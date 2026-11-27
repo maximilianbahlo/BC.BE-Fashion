@@ -693,6 +693,65 @@ codeunit 92005 "Purchase Documents ITest"
     end;
 
     [Test]
+    procedure PurchaseAgentPropagatesFromHeaderToExistingAndNewLines()
+    var
+        Agent: Record "BET FN Agent";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+    begin
+        Initialize();
+        PurchaseScenario.CreateSingleLinePurchaseOrder(PurchaseHeader, GetDefaultSimpleLocationCode(), '');
+        Agent.Code := CopyStr(LibraryUtility.GenerateRandomCode(Agent.FieldNo(Code), Database::"BET FN Agent"), 1, MaxStrLen(Agent.Code));
+        Agent.Insert(true);
+
+        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
+        PurchaseHeader.Modify(true);
+
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindFirst();
+        PurchaseLine.TestField("BET FN Agent No", Agent.Code);
+
+        Clear(PurchaseLine);
+        PurchaseLineFunctions.InitHeaderDefaults_FN(PurchaseLine, PurchaseHeader);
+        PurchaseLine.TestField("BET FN Agent No", Agent.Code);
+    end;
+
+    [Test]
+    procedure LinkedPurchaseLinesKeepTheirAgent()
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseLine."Receipt No." := 'RECEIPT';
+        VerifyLinkedPurchaseLineAgentIsUnchanged(PurchaseLine);
+
+        Clear(PurchaseLine);
+        PurchaseLine."Receipt Line No." := 10000;
+        VerifyLinkedPurchaseLineAgentIsUnchanged(PurchaseLine);
+
+        Clear(PurchaseLine);
+        PurchaseLine."Return Shipment No." := 'RETURN';
+        VerifyLinkedPurchaseLineAgentIsUnchanged(PurchaseLine);
+
+        Clear(PurchaseLine);
+        PurchaseLine."Return Shipment Line No." := 10000;
+        VerifyLinkedPurchaseLineAgentIsUnchanged(PurchaseLine);
+    end;
+
+    [Test]
+    procedure ReleasedPurchaseHeaderRejectsAgentValidation()
+    var
+        PurchaseHeader: Record "Purchase Header";
+    begin
+        PurchaseHeader.Status := PurchaseHeader.Status::Released;
+
+        asserterror PurchaseHeader.Validate("BET FN Agent No", '');
+
+        Assert.ExpectedError(PurchaseHeader.FieldCaption(Status));
+    end;
+
+    [Test]
     procedure PurchaseOrderCreation()
     var
         PurchaseHeader: Record "Purchase Header";
@@ -1727,232 +1786,6 @@ codeunit 92005 "Purchase Documents ITest"
     end;
 
     [Test]
-    procedure PurchaseOrderCreationWithCommission()
-    var
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        Location: Record Location;
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        SalesScenario: Codeunit "SalesScenario";
-        NoOfDocComLines: Decimal;
-        NoOfPurchLines: Decimal;
-    begin
-        // [FEATURE] [Purchase] [commission]
-        // [SCENARIO] Create fashion purchase order with agent and commission lines
-        // [GIVEN] Setup FN demonstration data
-        Initialize();
-
-        // [GIVEN] Create purchase order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        PurchaseScenario.CreateSingleLinePurchaseOrder(PurchaseHeader, Location.Code, '');
-        PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        PurchaseHeader.Modify();
-
-        // [WHEN] Release purchase order
-        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
-
-        // [THEN] commission lines created and calculated.
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.FindSet();
-        repeat
-            PurchaseLine.TestField("BET FN Agent No", PurchaseHeader."BET FN Agent No");
-
-            // check existance (on purchase line insert)
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
-            BETFNDocumentCommissionLn.FindFirst();
-            BETFNDocumentCommissionLn.TestField("Agent No.", PurchaseLine."BET FN Agent No");
-
-            // check calculation (on release)
-            BETFNDocumentCommissionLn.TestField(Amount, PurchaseLine.Amount);
-            BETFNDocumentCommissionLn.TestField("Amount Including VAT", PurchaseLine."Amount Including VAT");
-            BETFNDocumentCommissionLn.TestField("Discount %", PurchaseLine."Line Discount %");
-
-        until PurchaseLine.Next() = 0;
-
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
-        NoOfPurchLines := PurchaseLine.Count();
-        Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
-    end;
-
-    [Test]
-    procedure PurchaseOrderCreationWithCommissionAndReopenSO()
-    var
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        Location: Record Location;
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        SalesScenario: Codeunit "SalesScenario";
-    begin
-        // [FEATURE] [Purchase] [commission]
-        // [SCENARIO] Create fashion purchase order with agent and commission lines. Reopen purchase order to delete commission lines.
-        // [GIVEN] Setup FN demonstration data
-        Initialize();
-
-        // [GIVEN] Create purchase order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        PurchaseScenario.CreateSingleLinePurchaseOrder(PurchaseHeader, Location.Code, '');
-        PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        PurchaseHeader.Modify();
-
-        // [GIVEN] Release purchase order
-        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
-
-        // [WHEN] Reopen purchase order
-        LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
-
-        // [THEN] No comm. lines existing
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.FindSet();
-        repeat
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
-            BETFNDocumentCommissionLn.FindSet();
-            repeat
-                BETFNDocumentCommissionLn.TestField(Amount, 0);
-                BETFNDocumentCommissionLn.TestField("Amount Including VAT", 0);
-                BETFNDocumentCommissionLn.TestField("Discount Amount", 0);
-                BETFNDocumentCommissionLn.TestField("Currency Code", '');
-                BETFNDocumentCommissionLn.TestField("Posting Date", 0D);
-                BETFNDocumentCommissionLn.TestField("Calculated Commission %", 0);
-                BETFNDocumentCommissionLn.TestField("Commission Amount", 0);
-                BETFNDocumentCommissionLn.TestField("Base Amount", 0);
-                BETFNDocumentCommissionLn.TestField(Status, BETFNDocumentCommissionLn.Status::Open);
-            until BETFNDocumentCommissionLn.Next() = 0;
-        until PurchaseLine.Next() = 0;
-    end;
-
-    [Test]
-    procedure PurchaseOrderCreationWithCommissionAndRecreatePurchaseLines()
-    var
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        Location: Record Location;
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        PurchaseLine2: Record "Purchase Line";
-        SalesScenario: Codeunit "SalesScenario";
-        NoOfDocComLines: Decimal;
-        NoOfPurchLines: Decimal;
-    begin
-        // [FEATURE] [Purchase] [commission]
-        // [SCENARIO] Create fashion purchase order with agent and commission lines. Trigger RecreateSalesLines() an check newly created commission lines.
-
-        Initialize();
-
-        // [GIVEN] Create purchase order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        PurchaseScenario.CreateSingleLinePurchaseOrder(PurchaseHeader, Location.Code, '');
-
-        // [GIVEN] Renumber purchase line line nos (simulate AutoSplitKey).
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.FindSet();
-        repeat
-            PurchaseLine2 := PurchaseLine;
-            PurchaseLine2."Line No." := PurchaseLine."Line No." / 2;
-            PurchaseLine2.Insert(true);
-            PurchaseLine.Delete();
-        until PurchaseLine.Next() = 0;
-
-        NoOfPurchLines := PurchaseLine.Count();
-
-        // validate agent no. to trigger commission line creation
-        PurchaseHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        PurchaseHeader.Modify();
-
-        // [WHEN] Trigger RecreateSalesLines() by validating new customer no. Store existing comm. lines in buffer
-        PurchaseHeader.SetHideValidationDialog(true);
-        PurchaseHeader.Validate("Pay-to Vendor No.", PurchaseScenario.CreateVendorNo());
-        PurchaseHeader.Modify();
-
-        // [THEN] Commission lines must be restored for new purchase line line nos (using 10000-steps).
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.FindSet();
-        repeat
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
-            BETFNDocumentCommissionLn.FindFirst();
-        until PurchaseLine.Next() = 0;
-
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
-        Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
-    end;
-
-    [Test]
-    procedure PurchaseOrderCreationWithCommissionAndLineUpdates()
-    var
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        Location: Record Location;
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        SalesScenario: Codeunit "SalesScenario";
-    begin
-        // [FEATURE] [Purchase] [commission]
-        // [SCENARIO] Create fashion purchase order with agent and commission lines. Change purchase line data to see if com. lines get updated.
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create purchase order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        PurchaseScenario.CreateSingleLinePurchaseOrder(PurchaseHeader, Location.Code, '');
-
-        // [WHEN] Change agent on first purchase line.
-        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
-        PurchaseLine.Reset();
-        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
-        PurchaseLine.FindFirst();
-        Clear(BETFNAgent);
-        SalesScenario.CreateAgent(BETFNAgent);
-        PurchaseLine.Validate("BET FN Agent No", BETFNAgent.Code);
-        PurchaseLine.Modify();
-
-        // [THEN] commission line must be updated with new agent.
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", PurchaseHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", PurchaseHeader."No.");
-        BETFNDocumentCommissionLn.SetRange("Document Line No.", PurchaseLine."Line No.");
-        BETFNDocumentCommissionLn.FindFirst();
-        Assert.AreEqual(BETFNAgent."Commission %", BETFNDocumentCommissionLn."Commission %", 'Commission % not identical');
-        Assert.AreEqual(PurchaseLine."BET FN Agent No", BETFNDocumentCommissionLn."Agent No.", 'Agent No. not identical');
-    end;
-
-    [Test]
     procedure CheckCompleteWhseReceipts()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -2490,6 +2323,21 @@ codeunit 92005 "Purchase Documents ITest"
     #endregion handlers
 
     #region helpers
+
+    local procedure VerifyLinkedPurchaseLineAgentIsUnchanged(PurchaseLine: Record "Purchase Line")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeaderFunctions: Codeunit "BET FN Purchase Header Funcs";
+    begin
+#pragma warning disable PC0037
+        PurchaseHeader."BET FN Agent No" := 'AGENT-NEW';
+#pragma warning restore PC0037
+
+        PurchaseHeaderFunctions.OnUpdatePurchLinesByChangedFieldName_FN(
+            PurchaseHeader, PurchaseLine, PurchaseHeader.FieldName("BET FN Agent No"), PurchaseHeader.FieldNo("BET FN Agent No"));
+
+        PurchaseLine.TestField("BET FN Agent No", '');
+    end;
 
     local procedure GetDefaultSimpleLocationCode(): Code[10]
     var

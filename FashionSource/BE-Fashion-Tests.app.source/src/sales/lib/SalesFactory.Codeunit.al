@@ -99,26 +99,4 @@ codeunit 92071 SalesFactory
 #pragma warning restore AL0603
         BETFNCustomerBlockReason.Insert();
     end;
-
-    procedure CreateAgent(var BETFNAgent: Record "BET FN Agent")
-    var
-        BETFNCommission: Record "BET FN Commission";
-    begin
-        CreateCommission(BETFNCommission);
-
-        BETFNAgent.Init();
-        BETFNAgent.Code := LibraryUtility.GenerateRandomCode(BETFNAgent.FieldNo(Code), Database::"BET FN Agent");
-        BETFNAgent.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNAgent.Description)), 1, MaxStrLen(BETFNAgent.Description));
-        BETFNAgent."Commission %" := LibraryRandom.RandInt(99);
-        BETFNAgent."Commission Code" := BETFNCommission.Code;
-        BETFNAgent.Insert();
-    end;
-
-    procedure CreateCommission(var BETFNCommission: Record "BET FN Commission")
-    begin
-        BETFNCommission.Init();
-        BETFNCommission.Code := LibraryUtility.GenerateRandomCode(BETFNCommission.FieldNo(Code), Database::"BET FN Commission");
-        BETFNCommission.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNCommission.Description)), 1, MaxStrLen(BETFNCommission.Description));
-        BETFNCommission.Insert();
-    end;
 }

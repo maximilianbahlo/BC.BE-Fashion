@@ -9,7 +9,9 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
     Access = Public;
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
+#pragma warning disable AL0432
     Permissions = tabledata "BET FN Agent" = r,
+#pragma warning restore AL0432
         tabledata "Company Information" = r,
         tabledata "Shipping Agent" = r;
 
@@ -574,9 +576,12 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.DocInfoVAT := PurchCrMemoHdr_PT."VAT Registration No.";
     end;
 
+    [Obsolete('#36047 Pending removal - Removed as not used. If used please contact dev team. Has to be moved to commission app. (will be removed in 31.0)', '29.0')]
     procedure SetAdditionalSalesInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesHeader_PT: Record "Sales Header")
     var
+#pragma warning disable AL0432
         Agent_LT: Record "BET FN Agent";
+#pragma warning restore AL0432
         ShippingAgent_LT: Record "Shipping Agent";
         AgentTxt: Label 'Agent', MaxLength = 30;
         ReferenceTxt: Label 'Your reference', MaxLength = 30;
@@ -612,9 +617,12 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         end;
     end;
 
+    [Obsolete('#36047 Pending removal - Removed as not used. If used please contact dev team. Has to be moved to commission app. (will be removed in 31.0)', '29.0')]
     procedure SetAdditionalSalesInvoiceInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
+#pragma warning disable AL0432
         Agent_LT: Record "BET FN Agent";
+#pragma warning restore AL0432
         ShippingAgent_LT: Record "Shipping Agent";
         AgentTxt: Label 'Agent', MaxLength = 30;
         ReferenceTxt: Label 'Your reference', MaxLength = 30;
@@ -650,9 +658,12 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         end;
     end;
 
+    [Obsolete('#36047 Pending removal - Removed as not used. If used please contact dev team. Has to be moved to commission app. (will be removed in 31.0)', '29.0')]
     procedure SetAdditionalSalesCrMemoInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
+#pragma warning disable AL0432
         Agent_LT: Record "BET FN Agent";
+#pragma warning restore AL0432
         AgentTxt: Label 'Agent', MaxLength = 30;
         ReferenceTxt: Label 'Your reference', MaxLength = 30;
         VATNoTxt: Label 'VAT No.', MaxLength = 30;
@@ -683,9 +694,12 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         end;
     end;
 
+    [Obsolete('#36047 Pending removal - Removed as not used. If used please contact dev team. Has to be moved to commission app. (will be removed in 31.0)', '29.0')]
     procedure SetAdditionalSalesShipmentInformation(var PrintMatrixContainer_PTT: Record "BET FN Print Matrix Cntr Hdr" temporary; SalesShipmentHeader_PT: Record "Sales Shipment Header")
     var
+#pragma warning disable AL0432
         Agent_LT: Record "BET FN Agent";
+#pragma warning restore AL0432
         ShippingAgent_LT: Record "Shipping Agent";
         AgentTxt: Label 'Agent', MaxLength = 30;
         ReferenceTxt: Label 'Your reference', MaxLength = 30;

@@ -6,7 +6,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
+#pragma warning disable AL0432
         tabledata "BET FN Document Commission Ln" = r,
+#pragma warning restore AL0432
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Identification Card" = r,
         tabledata "BET FN Order Type" = r,
@@ -926,6 +928,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
             DueDateCalcStartingDate_L := SalesHeader_PT."Document Date";
     end;
 
+    [Obsolete('#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)', '29.0')]
     local procedure OpenSalesOrdersWithoutCommissionLines(ShowConfirm: Boolean; var TempSalesHeader: Record "Sales Header" temporary)
     var
         PageManagement: Codeunit "Page Management";
@@ -1082,6 +1085,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    [Obsolete('#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)', '29.0')]
     internal procedure UpdateCommissionFromSalesOrderList(var SalesHeader: Record "Sales Header"; ShowConfirm: Boolean)
     var
         TempSalesHeader: Record "Sales Header" temporary;
@@ -1094,12 +1098,15 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
         SalesHeader.FindSet(true);
         repeat
+#pragma warning disable AL0432
             UpdateCommissionLines(SalesHeader, TempSalesHeader);
         until SalesHeader.Next() = 0;
 
         OpenSalesOrdersWithoutCommissionLines(ShowConfirm, TempSalesHeader);
+#pragma warning restore AL0432
     end;
 
+    [Obsolete('#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)', '29.0')]
     internal procedure UpdateCommissionFromSalesOrder(var SalesHeader: Record "Sales Header"; ShowConfirm: Boolean)
     var
         TempSalesHeader: Record "Sales Header" temporary;
@@ -1112,7 +1119,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
         UpdateCommissionLines(SalesHeader, TempSalesHeader);
 
+#pragma warning disable AL0432
         OpenSalesOrdersWithoutCommissionLines(ShowConfirm, TempSalesHeader);
+#pragma warning restore AL0432
     end;
 
     internal procedure CancelRemainingQtyFromSalesOrderList(var SalesHeader: Record "Sales Header")
@@ -1155,14 +1164,18 @@ codeunit 5079400 "BET FN Sales Header Functions"
     internal procedure UpdateCommissionLines(var SalesHeader: Record "Sales Header"; TempSalesHeader: Record "Sales Header" temporary)
     var
         SalesLine: Record "Sales Line";
+#pragma warning disable AL0432
         BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
+#pragma warning restore AL0432
         UpdateLines: Boolean;
 
     begin
         UpdateLines := true;
 
+#pragma warning disable AL0432
         OnBeforeUpdateLines(SalesHeader, SalesLine, UpdateLines);
+#pragma warning restore AL0432
         if not UpdateLines then
             exit;
 
@@ -1185,7 +1198,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesLine.SetRange("Document Type", SalesHeader."Document Type");
             SalesLine.SetRange("Document No.", SalesHeader."No.");
             SalesLine.SetRange(Type, SalesLine.Type::Item);
+#pragma warning disable AL0432
             OnBeforeCreateSalesCommissionLines(SalesHeader, SalesLine);
+#pragma warning restore AL0432
             if SalesLine.FindSet(true) then
                 repeat
                     BETFNCommissionMgt.CreateSalesCommissionLines(SalesLine);
@@ -1299,30 +1314,20 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="xSalesHeader"></param>
     procedure UpdateAgentNo_FN(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header")
     var
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        ConfirmManagement: Codeunit "Confirm Management";
         UpdateSalesLines: Boolean;
-        RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
     begin
         SalesHeader.TestField(Status, SalesHeader.Status::Open);
 
-        if (SalesHeader."BET FN Agent No" <> xSalesHeader."BET FN Agent No") and
-          (SalesHeader."BET FN Agent No" <> '')
-        then begin
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            if BETFNDocumentCommissionLn.IsEmpty() then
-                UpdateSalesLines := true
-            else
-                if SalesHeader.GetHideValidationDialog() then
-                    UpdateSalesLines := true
-                else
-                    UpdateSalesLines := ConfirmManagement.GetResponse(StrSubstNo(RecreateProvLinesMsg, SalesHeader.FieldCaption("BET FN Agent No")), false);
-        end;
+        if (SalesHeader."BET FN Agent No" = xSalesHeader."BET FN Agent No") or
+            (SalesHeader."BET FN Agent No" = '')
+        then
+            exit;
+
+        UpdateSalesLines := true;
+        OnBeforeUpdateAgentOnSalesLines(SalesHeader, UpdateSalesLines);
 
         if UpdateSalesLines then
-            SalesHeader.UpdateSalesLines(CopyStr(SalesHeader.FieldCaption("BET FN Agent No"), 1, 100), false);
+            SalesHeader.UpdateSalesLinesByFieldNo(SalesHeader.FieldNo("BET FN Agent No"), false);
     end;
 
     /// <summary>
@@ -1470,11 +1475,19 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateAgentOnSalesLines(var SalesHeader: Record "Sales Header"; var UpdateSalesLines: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    [Obsolete('#36047 Pending removal - Replaced by new Commission Module (will be removed in 31.0)', '29.0')]
     local procedure OnBeforeUpdateLines(var SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var UpdateLines: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#36047 Pending removal - Replaced by new Commission Module (will be removed in 31.0)', '29.0')]
+
     local procedure OnBeforeCreateSalesCommissionLines(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
     begin
     end;

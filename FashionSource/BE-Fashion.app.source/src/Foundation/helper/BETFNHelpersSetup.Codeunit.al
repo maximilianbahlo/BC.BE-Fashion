@@ -6,7 +6,6 @@ codeunit 5079260 "BET FN Helpers - Setup"
 {
     Access = Public;
     Permissions = tabledata "BET FN BE Warehouse Setup" = rm,
-        tabledata "BET FN Commission Setup" = r,
         tabledata "BET FN EDI Setup" = rm,
         tabledata "BET FN Fashion Setup" = rm,
         tabledata "BET FN Intercompany Setup" = rm,
@@ -21,6 +20,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         tabledata "Sales & Receivables Setup" = rm,
         tabledata "User Setup" = r,
         tabledata "Warehouse Setup" = rm;
+
+    var
+        UnsupportedSetupTypeErr: Label 'This setup type is not supported. Contact your administrator.';
+        UnsupportedSetupDetailsLbl: Label 'Unsupported setup table %1, field %2.', Comment = '%1 = Table ID, %2 = Field ID';
 
     /// <summary>
     /// EnableLocationMandatory.
@@ -1042,7 +1045,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// GetCommissionSetup.
     /// </summary>
     /// <param name="BETFNCommissionSetup">VAR Record "BET FN Commission Setup".</param>
+    [Obsolete('#36047 Pending removal - Moved to new Commission Module App (will be removed in 31.0)', '29.0')]
+#pragma warning disable AL0432
     procedure GetCommissionSetup(var BETFNCommissionSetup: Record "BET FN Commission Setup")
+#pragma warning restore AL0432
     var
         NoSetupFoundErr: Label 'No setup found for Commision. Please open Page "Commision Setup" to configure Commision.';
     begin
@@ -1123,7 +1129,6 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNPlanningSetup: Record "BET FN Planning Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
-        BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
@@ -1137,6 +1142,8 @@ codeunit 5079260 "BET FN Helpers - Setup"
         ActionCaptionErr: Label 'Open %1', Comment = '%1 Tablecaption';
         ActionName: Text;
         ActionCaption: Text;
+        ActionCodeunitId: Integer;
+        IsHandled: Boolean;
     begin
         case Type of
             Database::"BET FN Fashion Setup":
@@ -1162,12 +1169,6 @@ codeunit 5079260 "BET FN Helpers - Setup"
                     GetPDMSetup(BETFNPDMSetup);
                     RecordRef.GetTable(BETFNPDMSetup);
                     ActionName := 'OpenPDMSetup';
-                end;
-            Database::"BET FN Commission Setup":
-                begin
-                    GetCommissionSetup(BETFNCommissionSetup);
-                    RecordRef.GetTable(BETFNCommissionSetup);
-                    ActionName := 'OpenCommissionSetup';
                 end;
             Database::"BET FN Intercompany Setup":
                 begin
@@ -1199,6 +1200,18 @@ codeunit 5079260 "BET FN Helpers - Setup"
                     RecordRef.GetTable(BETFNProvidingSetup);
                     ActionName := 'OpenProvidingSetup';
                 end;
+            else begin
+                IsHandled := false;
+                OnTestSetupFieldsElse(Type, FieldNo, RecordRef, ActionName, IsHandled);
+                if not IsHandled then begin
+                    ErrorInfo.Message(UnsupportedSetupTypeErr);
+                    ErrorInfo.Collectible(false);
+                    ErrorInfo.DataClassification(ErrorInfo.DataClassification::SystemMetadata);
+                    ErrorInfo.ErrorType(ErrorInfo.ErrorType::Client);
+                    ErrorInfo.DetailedMessage(StrSubstNo(UnsupportedSetupDetailsLbl, Type, FieldNo));
+                    Error(ErrorInfo);
+                end;
+            end;
         end;
 
         FieldRef := RecordRef.Field(FieldNo);
@@ -1207,7 +1220,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         ErrorInfo.Title(StrSubstNo(FieldNotFilledErr, RecordRef.Caption()));
         ErrorInfo.Message(StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption()));
         ActionCaption := StrSubstNo(ActionCaptionErr, RecordRef.Caption());
-        ErrorInfo.AddAction(ActionCaption, Codeunit::"BET FN Helpers - Setup", ActionName);
+        ActionCodeunitId := Codeunit::"BET FN Helpers - Setup";
+        OnBeforeAddSetupFieldErrorAction(Type, ActionCodeunitId);
+        ErrorInfo.AddAction(ActionCaption, ActionCodeunitId, ActionName);
         Error(ErrorInfo);
     end;
 
@@ -1248,9 +1263,12 @@ codeunit 5079260 "BET FN Helpers - Setup"
     /// OpenCommissionSetup.
     /// </summary>
     /// <param name="ReceivedErr">ErrorInfo.</param>
+    [Obsolete('#36047 Pending removal - Moved to new Commission Module App (will be removed in 31.0)', '29.0')]
     procedure OpenCommissionSetup(ReceivedErr: ErrorInfo)
     var
+#pragma warning disable AL0432
         BETFNCommissionSetup: Page "BET FN Commission Setup";
+#pragma warning restore AL0432
     begin
         BETFNCommissionSetup.Run();
     end;
@@ -1310,5 +1328,15 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNProvidingSetup.Run();
     end;
     #endregion
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAddSetupFieldErrorAction(Type: Integer; var ActionCodeunitId: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestSetupFieldsElse(Type: Integer; FieldNo: Integer; var RecordRef: RecordRef; var ActionName: Text; var IsHandled: Boolean)
+    begin
+    end;
 }
 

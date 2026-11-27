@@ -985,7 +985,9 @@ report 5407616 "BET FN Chief Executive Info"
                         ToolTip = 'Specifies the value of the Agent field.';
                         trigger OnLookup(var Text: Text): Boolean
                         var
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
                             AgentList: Page "BET FN Agent List";
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
                         begin
                             AgentList.LookupMode(true);
                             if AgentList.RunModal() = Action::LookupOK then begin

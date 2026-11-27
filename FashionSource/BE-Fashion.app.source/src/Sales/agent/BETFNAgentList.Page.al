@@ -5,7 +5,7 @@
 page 5079239 "BET FN Agent List"
 {
     // [commission]
-    AccessByPermission = tabledata "BET FN Agent" = r;
+
     ApplicationArea = All;
     Caption = 'Agents';
     PageType = List;
@@ -26,9 +26,17 @@ page 5079239 "BET FN Agent List"
                 }
                 field("Commission %"; Rec."Commission %")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
                 field("Commission Code"; Rec."Commission Code")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
                 field("No Commission"; Rec."No Commission")
                 {
@@ -91,6 +99,10 @@ page 5079239 "BET FN Agent List"
                 RunPageLink = Type = const(Sale),
                               "Document Type" = const(Order),
                               "Agent No." = field(Code);
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
             action("Posted Inv. Commission Lines")
             {
@@ -101,6 +113,10 @@ page 5079239 "BET FN Agent List"
                 RunPageLink = Type = const(Sale),
                               "Source Document Type" = const(Invoice),
                               "Agent No." = field(Code);
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
             action("Posted Cr. Memos Commission Lines")
             {
@@ -111,6 +127,10 @@ page 5079239 "BET FN Agent List"
                 RunPageLink = Type = const(Sale),
                               "Source Document Type" = const("Credit Memo"),
                               "Agent No." = field(Code);
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
             action("Commission Documents")
             {
@@ -119,6 +139,10 @@ page 5079239 "BET FN Agent List"
                 Image = Compress;
                 RunObject = page "BET FN Commission Calcu Lt";
                 RunPageLink = "Agent No." = field(Code);
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
         }
         area(Processing)
@@ -128,6 +152,10 @@ page 5079239 "BET FN Agent List"
                 Caption = 'Create Commission for marked Agents';
                 ToolTip = 'Create Commission for marked Agents';
                 Image = CreateDocument;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
 
                 trigger OnAction()
                 var
@@ -146,8 +174,14 @@ page 5079239 "BET FN Agent List"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("Create Commission for marked Agents_Promoted"; "Create Commission for marked Agents")
+#pragma warning restore AL0432
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
                 actionref(SubAgent_Promoted; SubAgent)
                 {

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 414 "Release Sales Document".
-/// Modules: [cronus-object-functions] [customer-block] [commission] [edi] [intercompany]
+/// Modules: [cronus-object-functions] [customer-block] [edi] [intercompany]
 /// </summary>
 
 codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
@@ -47,7 +47,6 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     local procedure ReleaseSalesDocument_OnAfterReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     var
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
@@ -57,9 +56,6 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         OnAfterOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
 
         if not PreviewMode then begin
-            // [commission] Provisionszeilen erstellen.
-            CommissionMgt_LC.CalculateSalesCommissionLines(SalesHeader);
-
             // [edi] EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP).
             EDIExportMgt_LC.SendSalesHeaderAsEDI(SalesHeader);
 
@@ -90,13 +86,9 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnAfterReopenSalesDoc, '', false, false)]
     local procedure ReleaseSalesDocument_OnAfterReopenSalesDoc(var SalesHeader: Record "Sales Header")
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
     begin
-        // [commission] Provisionszeilen zurücksetzen.
-        CommissionMgt_LC.ResetSalesCommissionLines(SalesHeader);
-
         // [cronus-object-functions] Status auf Sales Lines setzen.
         ReleaseSalesDocumentFcts_LC.SetStatusOnSalesLinesOnReopen(SalesHeader);
 

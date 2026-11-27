@@ -118,6 +118,9 @@ page 5138666 "BET FN Planning Entry Analysis"
                     Caption = 'Agent Filter';
                     TableRelation = "BET FN Agent";
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - not replaced, as not in use. Please contact devs, if there are any questions. (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
                 field(CustomerFilter; FilterArray_G[9])
                 {

@@ -16,15 +16,5 @@ codeunit 5407629 "BET FN T113SalesInvoiceLineEH"
         // [cronus-object-functions] [intercompany]
         SalesInvoiceLineFunctions_LC.FillShipmentNo(SalesInvLine, SalesInvHeader, SalesLine);
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", OnBeforeDeleteEvent, '', false, false)]
-    local procedure SalesInvoiceLine_OnBeforeDeleteEvent(var Rec: Record "Sales Invoice Line"; RunTrigger: Boolean)
-    var
-        SalesInvoiceLineFunctions_LC: Codeunit "BET FN Sales Invoice Ln Funcs";
-    begin
-        if RunTrigger and not Rec.IsTemporary() then
-            // [commission] Delete Posted Document Commission Line.
-            SalesInvoiceLineFunctions_LC.DeletePstdDocCommissionLines_FN(Rec);
-    end;
 }
 

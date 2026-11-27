@@ -5,8 +5,7 @@
 codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
     Access = Public;
-    Permissions = tabledata "BET FN Commission Setup" = rmi,
-        tabledata "BET FN Fashion Setup" = m,
+    Permissions = tabledata "BET FN Fashion Setup" = m,
         tabledata "Inventory Setup" = rmi,
         tabledata "BET FN Order Type" = ri,
         tabledata "BET FN PDM Setup" = rmi,
@@ -267,7 +266,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
     procedure CreateDefaultNumberSeries(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     var
-        BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
         NoSeries: Record "No. Series";
     begin
@@ -436,22 +434,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         CreateNoSeriesCode(NoSeries, 'ICORDERS', 'Intercompanyauftrag', true, false, 'IC00001', '');
         BETFNFashionSetup."IC Order Nos." := NoSeries.Code;
 
-
-        // [commission]
-        if not BETFNCommissionSetup.Get() then begin
-            BETFNCommissionSetup.Init();
-            BETFNCommissionSetup.Insert();
-        end;
-
-        Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'PROV', 'Provision', true, false, 'P000001', '');
-        BETFNCommissionSetup."Commission Nos." := 'PROV';
-
-        Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'PROVABR', 'Provisionsabrechnung', true, false, 'PA000001', '');
-        BETFNCommissionSetup."Account Document Nos." := 'PROVABR';
-
-        BETFNCommissionSetup.Modify();
+        OnCreateCommissionDefaultNumberSeries(NoSeries);
 
         // [pdm]
         if not BETFNPDMSetup.Get() then begin
@@ -636,6 +619,11 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             NoSeriesLine.Validate("Ending No.", EndingNo);
 
         NoSeriesLine.Insert(true)
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateCommissionDefaultNumberSeries(var NoSeries: Record "No. Series")
+    begin
     end;
 
     /// <summary>

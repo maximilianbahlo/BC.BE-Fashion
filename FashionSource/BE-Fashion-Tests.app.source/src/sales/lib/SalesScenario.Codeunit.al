@@ -329,24 +329,6 @@ codeunit 92000 SalesScenario
     end;
 
     /// <summary>
-    /// Create Agent
-    /// </summary>
-    /// <param name="BETFNAgent"></param>
-    procedure CreateAgent(var BETFNAgent: Record "BET FN Agent")
-    begin
-        SalesFactory.CreateAgent(BETFNAgent);
-    end;
-
-    /// <summary>
-    /// Create commission
-    /// </summary>
-    /// <param name="BETFNCommission"></param>
-    procedure CreateCommission(var BETFNCommission: Record "BET FN Commission")
-    begin
-        SalesFactory.CreateCommission(BETFNCommission);
-    end;
-
-    /// <summary>
     /// Create fashion sales order with a single item sales order line. Item has Adv. Text Mgt lines (textbausteine).
     /// </summary>
     procedure CreateSalesOrderWithAdvTextItemLine_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; CustomerCode_P: Code[20])

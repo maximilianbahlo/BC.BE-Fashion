@@ -36,11 +36,16 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
 
         addafter("Shortcut Dimension 2 Code")
         {
+#pragma warning disable AL0432
             field("BET FN No Of Commission Lines"; Rec."BET FN No Of Commission Lines")
             {
                 ApplicationArea = All;
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
         }
     }
 
@@ -48,6 +53,7 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
     {
         addafter(DocumentLineTracking)
         {
+#pragma warning disable AL0432
             action("BET FN DocCommissionLines")
             {
                 ApplicationArea = All;
@@ -59,7 +65,12 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
                                   "Posted Document No." = field("Document No."),
                                   "Posted Document Line No." = field("Line No.");
                 RunPageMode = View;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
         }
     }
 }

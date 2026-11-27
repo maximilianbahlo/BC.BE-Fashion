@@ -1,0 +1,66 @@
+{
+    "id": "e7044477-06c3-4866-be7d-0339a4821332",
+    "name": "BE-terna Fashion Commission Demo",
+    "publisher": "BE-terna",
+    "version": "29.1.0.0",
+    "brief": "BE-terna Fashion Commission Demo Dataset",
+    "description": "Creates demo data for the BE-terna Fashion Commission module on top of the BE-terna Fashion Demo dataset.",
+    "privacyStatement": "https://www.be-terna.com/legal",
+    "EULA": "https://www.be-terna.com/eula",
+    "help": "https://bc.help.be-terna.com/",
+    "url": "https://www.be-terna.com/be-fashion/",
+    "logo": ".resource/logo.png",
+    "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
+    "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
+    "dependencies": [
+        {
+            "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+            "name": "BE-terna Fashion",
+            "publisher": "BE-terna",
+            "version": "29.0.0.0"
+        },
+        {
+            "id": "36883a38-7292-4d65-b0ce-9c3b34aba01d",
+            "name": "BE-terna Fashion Commission",
+            "publisher": "BE-terna",
+            "version": "29.0.0.0"
+        },
+        {
+            "id": "aa24fb91-1d54-4409-8760-e2939f930a8b",
+            "name": "BE-terna Fashion Demo",
+            "publisher": "BE-terna",
+            "version": "29.1.0.0"
+        },
+        {
+            "id": "5a0b41e9-7a42-4123-d521-2265186cfb31",
+            "name": "Contoso Coffee Demo Dataset",
+            "publisher": "Microsoft",
+            "version": "29.0.0.0"
+        }
+    ],
+    "screenshots": [],
+    "platform": "29.0.0.0",
+    "application": "29.0.0.0",
+    "runtime": "18.0",
+    "supportedLocales": [
+        "en-US",
+        "de-DE"
+    ],
+    "idRanges": [
+        {
+            "from": 5595262,
+            "to": 5595281
+        }
+    ],
+    "target": "Cloud",
+    "resourceExposurePolicy": {
+        "allowDebugging": true,
+        "allowDownloadingSource": false,
+        "includeSourceInSymbolFile": false
+    },
+    "features": [
+        "TranslationFile",
+        "NoImplicitWith"
+    ],
+    "preprocessorSymbols": []
+}

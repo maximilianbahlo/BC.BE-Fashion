@@ -10,7 +10,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
         tabledata "BET FN Agent" = r,
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Package Header Archive" = r,
-        tabledata "BET FN Commission Calcu Hdr" = r,
+#pragma warning disable AL0432
+tabledata "BET FN Commission Calcu Hdr" = r,
+#pragma warning restore AL0432
         tabledata "Customer" = r,
         tabledata "Posted Whse. Shipment Header" = r,
         tabledata "Sales Cr.Memo Header" = r,
@@ -161,13 +163,17 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="BETFNEmailDocumentEntry"></param>
     procedure OpenSourceDocuments(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
     var
+#pragma warning disable AL0432
         CommissionHeader: Record "BET FN Commission Calcu Hdr";
+#pragma warning restore AL0432
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         PageManagement: Codeunit "Page Management";
     begin
         case BETFNEmailDocumentEntry."Source Type" of
+#pragma warning disable AL0432
             Database::"BET FN Commission Calcu Hdr":
+#pragma warning restore AL0432
                 begin
                     CommissionHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     PageManagement.PageRun(CommissionHeader);
@@ -579,7 +585,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
         var SourceRecordVariant: Variant)
     var
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+#pragma warning disable AL0432
         CommissionHeader: Record "BET FN Commission Calcu Hdr";
+#pragma warning restore AL0432
         Agent: Record "BET FN Agent";
         Customer: Record Customer;
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
@@ -722,9 +730,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
+#pragma warning disable AL0432
             Database::"BET FN Commission Calcu Hdr":
+#pragma warning restore AL0432
                 begin
+#pragma warning disable AL0432
                     ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Commission";
+#pragma warning restore AL0432
                     CommissionHeader.GetBySystemId(BETFNEmailDocumentEntry."Source SystemId");
                     CommissionHeader.TestField("Agent No.");
                     Agent.Get(CommissionHeader."Agent No.");
@@ -767,6 +779,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
             else
                 OnElseSendEmailDocumentEntry(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
         end;
+
+        OnAfterGetMailData(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName, VendorNo, IsVendor, EmailAddressForBody, SourceRecordVariant);
     end;
 
     /// <summary>
@@ -782,6 +796,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="SendToAddress">The recipient email address.</param>
     /// <param name="EmailSubject">The email subject.</param>
     /// <param name="FileName">The attachment file name.</param>
+    [Obsolete('Legacy commission source only. Use Commission Email Mgt.SendCommissionCalculationByEmail in the BE-terna Fashion Commission app. Removed in 31.0.', '29.0')]
     internal procedure GetSourceMailData(
         SourceRecordVariant: Variant;
         var SourceRecord: RecordRef;
@@ -828,6 +843,57 @@ codeunit 5079207 "BET FN Email Document Mgt"
             CustomerNo, VendorNo, IsVendor, EmailAddressForBody, DocumentNo, EmailScenario,
             ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName,
             MailDataSourceRecordVariant);
+    end;
+
+    /// <summary>
+    /// Resolves the source email data and prepares its attachment and body without sending.
+    /// </summary>
+    /// <param name="SourceRecordVariant">The saved source record.</param>
+    /// <param name="SendToAddress">The resolved recipient email address.</param>
+    /// <param name="EmailSubject">The resolved email subject.</param>
+    /// <param name="FileName">The resolved attachment file name.</param>
+    /// <param name="TempReportSelections">The selected report attachment setup.</param>
+    /// <param name="AttachmentBlob">The generated PDF attachment.</param>
+    /// <param name="BodyBlob">The generated email body.</param>
+    /// <param name="BodyText">The generated email body text.</param>
+    procedure PrepareEmailContent(
+        SourceRecordVariant: Variant;
+        var SendToAddress: Text;
+        var EmailSubject: Text[250];
+        var FileName: Text[250];
+        var TempReportSelections: Record "Report Selections" temporary;
+        var AttachmentBlob: Codeunit "Temp Blob";
+        var BodyBlob: Codeunit "Temp Blob";
+        var BodyText: Text)
+    var
+        TempEmailDocumentEntry: Record "BET FN Email Document Entry" temporary;
+        ReportSelections: Record "Report Selections";
+        DocumentMailing: Codeunit "Document-Mailing";
+        SourceRecord: RecordRef;
+        MailDataSourceRecordVariant: Variant;
+        CustomerNo: Code[20];
+        VendorNo: Code[20];
+        DocumentNo: Code[20];
+        DocumentName: Text;
+        SendToName: Text;
+        EmailAddress: Text[250];
+        EmailAddressForBody: Text[250];
+        IsVendor: Boolean;
+        EmailScenario: Enum "Email Scenario";
+        ReportSelectionUsage: Enum "Report Selection Usage";
+    begin
+        SourceRecord.GetTable(SourceRecordVariant);
+        TempEmailDocumentEntry."Source Type" := SourceRecord.Number();
+        TempEmailDocumentEntry."Source SystemId" := SourceRecord.Field(SourceRecord.SystemIdNo()).Value();
+        MailDataSourceRecordVariant := SourceRecordVariant;
+        GetMailData(
+            TempEmailDocumentEntry, ReportSelections, DocumentMailing, SourceRecord,
+            CustomerNo, VendorNo, IsVendor, EmailAddressForBody, DocumentNo, EmailScenario,
+            ReportSelectionUsage, DocumentName, SendToAddress, SendToName, EmailAddress, EmailSubject, FileName,
+            MailDataSourceRecordVariant);
+        PrepareSourceEmailContent(
+            MailDataSourceRecordVariant, SourceRecord, ReportSelectionUsage, CustomerNo, VendorNo, IsVendor,
+            EmailAddressForBody, TempReportSelections, AttachmentBlob, BodyBlob, BodyText);
     end;
 
     /// <summary>
@@ -1093,6 +1159,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnElseSendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var DocumentName: Text; var EmailSubject: Text[250]; var EmailScenario: Enum "Email Scenario"; var EmailAddress: Text[250]; var SendToName: Text; var SendToAddress: Text; var ReportSelectionUsage: Enum "Report Selection Usage"; var SourceRecord: RecordRef; var DocumentNo: Code[20]; var CustomerNo: Code[20]; var FileName: Text[250])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetMailData(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var DocumentName: Text; var EmailSubject: Text[250]; var EmailScenario: Enum "Email Scenario"; var EmailAddress: Text[250]; var SendToName: Text; var SendToAddress: Text; var ReportSelectionUsage: Enum "Report Selection Usage"; var SourceRecord: RecordRef; var DocumentNo: Code[20]; var CustomerNo: Code[20]; var FileName: Text[250]; var VendorNo: Code[20]; var IsVendor: Boolean; var EmailAddressForBody: Text[250]; var SourceRecordVariant: Variant)
     begin
     end;
 

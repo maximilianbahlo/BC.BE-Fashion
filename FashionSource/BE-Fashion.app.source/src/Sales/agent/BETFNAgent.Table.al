@@ -31,6 +31,9 @@ table 5079239 "BET FN Agent"
         {
             BlankZero = true;
             Caption = 'Commission %';
+            ObsoleteReason = 'Moved to "BETFN Commission %" in the BE-terna Fashion Commission extension of "BET FN Agent" (will be removed in 31.0)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '29.0';
             ToolTip = 'Specifies the value of the Commission % field';
             trigger OnValidate()
             begin
@@ -40,7 +43,12 @@ table 5079239 "BET FN Agent"
         field(4; "Commission Code"; Code[20])
         {
             Caption = 'Commission Code';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
+#pragma warning restore AL0432
+            ObsoleteReason = 'Moved to "BETFN Commission Code" in the BE-terna Fashion Commission extension of "BET FN Agent" (will be removed in 31.0)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '29.0';
             ToolTip = 'Specifies the Commission Code.';
             trigger OnValidate()
             begin

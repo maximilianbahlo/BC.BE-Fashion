@@ -388,13 +388,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
             ToolTip = 'Specifies the Agent No.';
-            trigger OnValidate()
-            var
-                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-            begin
-                // [commission]
-                BETFNCommissionMgt.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Agent No"), 1, 100), Rec);
-            end;
         }
         #endregion [commission]
         field(5079362; "BET FN Option Order"; Boolean)
@@ -439,27 +432,30 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
+#pragma warning restore AL0432
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36047. Replaced by BETFN Commission Code (ID 5595063) in BE-terna Fashion Commission (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
             ToolTip = 'Specifies the Commission Code.';
-            trigger OnValidate()
-            var
-                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-            begin
-                // [commission]
-                BETFNCommissionMgt.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Commission Code"), 1, 100), Rec);
-            end;
         }
         field(5079368; "BET FN No Of Commission Lines"; Integer)
         {
 
             BlankZero = true;
+#pragma warning disable AL0432
             CalcFormula = count("BET FN Document Commission Ln" where(Type = const(Sale),
                                                                   "Document Type" = field("Document Type"),
                                                                   "Document No." = field("Document No."),
                                                                   "Document Line No." = field("Line No.")));
+#pragma warning restore AL0432
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36047. Replaced by BETFN No. of Commission Lines (ID 5595064) in BE-terna Fashion Commission (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
             ToolTip = 'Specifies the number of Commission Lines.';
         }
         field(5079376; "BET FN Order Date"; Date)

@@ -1,6 +1,6 @@
 ﻿/// <summary>
 /// Codeunit contains event subscribers for table 6661 "Return Receipt Line".
-/// Modules: [cronus-object-functions] [commission]
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
 {
@@ -37,15 +37,12 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     local procedure ReturnReceiptLine_OnAftertInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; var SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";
     begin
         // [cronus-object-functions] Copy SalesCommentLine.
         SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine."Document Type",
         ReturnReceiptLine."Return Order No.", SalesLine."Document No.", ReturnReceiptLine."Return Order Line No.", SalesLine."Line No.");
 
-        // [commission] Copy commission.
-        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine, '', false, false)]

@@ -1681,7 +1681,9 @@ table 5138652 "BET FN Planning Statistic"
                 "Main Waregroup" = field(MainWGFilter),
                 Brand = field(BrandFilter),
                 Customer = field(CustomerFilter),
+#pragma warning disable AL0432
                 Agent = field(AgentFilter),
+#pragma warning restore AL0432
                 FDim1 = field(FDim1),
                 FDim2 = field(FDim2),
                 FDim3 = field(FDim3),
@@ -1712,7 +1714,9 @@ table 5138652 "BET FN Planning Statistic"
                 "Main Waregroup" = field(MainWGFilter),
                 Brand = field(BrandFilter),
                 Customer = field(CustomerFilter),
+#pragma warning disable AL0432
                 Agent = field(AgentFilter),
+#pragma warning restore AL0432
                 FDim1 = field(FDim1),
                 FDim2 = field(FDim2),
                 FDim3 = field(FDim3),
@@ -1743,7 +1747,9 @@ table 5138652 "BET FN Planning Statistic"
                 "Main Waregroup" = field(MainWGFilter),
                 Brand = field(BrandFilter),
                 Customer = field(CustomerFilter),
+#pragma warning disable AL0432
                 Agent = field(AgentFilter),
+#pragma warning restore AL0432
                 FDim1 = field(FDim1),
                 FDim2 = field(FDim2),
                 FDim3 = field(FDim3),

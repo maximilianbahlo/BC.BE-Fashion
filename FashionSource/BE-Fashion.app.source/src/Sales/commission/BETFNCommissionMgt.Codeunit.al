@@ -1,10 +1,19 @@
-﻿/// <summary>
+/// <summary>
 /// [commission]
 /// Modules: 
 /// </summary>
 codeunit 5079326 "BET FN Commission Mgt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#36047. Pending removal - moved to separate app (will be removed in 31.0)';
+    ObsoleteTag = '29.0';
     Access = Public;
+    /// <summary>
+    /// Tombstone (29.0 -> 31.0). Behavior is preserved for direct callers and existing event
+    /// subscribers until removal in 31.0. DO NOT change bodies of public procedures - fix any
+    /// behavior change in the corresponding "...Default" codeunit under namespace
+    /// BeTerna.Fashion.Commission instead. See docu/Commission/Migration-29.0.md.
+    /// </summary>
 
     Permissions = tabledata "BET FN Agent" = r,
         tabledata "BET FN Agents Assigned" = r,
@@ -32,6 +41,9 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         CommissionEmailNoticeIdLbl: Label 'BE-TERNA-COMMISSION-EMAIL', Locked = true;
         PrivacyConsentRequiredErr: Label 'Privacy notice consent is required before sending the commission settlement document.';
+    // Tombstone codeunit: internal calls to obsolete local events are intentional — the events
+    // are raised here to support any remaining direct callers until removal in 31.0.
+    // Subscribers should rebind to "Comm Legacy Event Provider"; see Migration-29.0.md.
 
     local procedure CalcCommissionFromDocComLine(var DocCommissionLine_PT: Record "BET FN Document Commission Ln"; DocAmt_P: Decimal; DocAmtVAT_P: Decimal; DocDiscPercent_P: Decimal): Decimal
     var
@@ -46,7 +58,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeCalcCommission_CalcCommissionFromDocComLine(DocCommissionLine_PT, DocAmt_P, DocAmtVAT_P, DocDiscPercent_P, IsHandled, IsHandledExitValue);
+#pragma warning restore AL0432
         if IsHandled then
             exit(IsHandledExitValue);
 
@@ -105,7 +119,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         MinAmtFilterUpperValue_L: Decimal;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeFindCommission_CalcCommissionFromCommEntry(CommEntry_PT, CommCalcLine_PT, DocAmtinclVAT_LCY_P, DocAmtLCY_P, IsHandled);
+#pragma warning restore AL0432
         if not IsHandled then
             if CommEntry_PT."Commission Code" = '' then begin
                 CommCalcLine_PT."Commission %" := CommEntry_PT."Commission %";
@@ -589,7 +605,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeCreateSalesCommissionLines(SalesLine_PT, IsHandled);
+#pragma warning restore AL0432
         if IsHandled then
             exit;
 
@@ -613,7 +631,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
             GetCommissionFromPostedInvoice(DocumentCommissionLine_LT, SalesLine_PT);
 
+#pragma warning disable AL0432
             OnBeforeDocumentCommissionLineInsert_CreateSalesCommissionLines(DocumentCommissionLine_LT, SalesLine_PT, Agent_LT);
+#pragma warning restore AL0432
 
             DocumentCommissionLine_LT.Insert();
 
@@ -627,8 +647,10 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT."Document No." := SalesLine_PT."Document No.";
                     DocumentCommissionLine_LT."Document Line No." := SalesLine_PT."Line No.";
                     DocumentCommissionLine_LT."Agent No." := AgentsAssigned_LT."Sub Agent No.";
+#pragma warning disable AL0432
                     DocumentCommissionLine_LT."Commission Code 20" := AgentsAssigned_LT."Commission Code (Sub Agent)";
                     DocumentCommissionLine_LT."Commission %" := AgentsAssigned_LT."Commission % (Sub Agent)";
+#pragma warning restore AL0432
                     DocumentCommissionLine_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Commission Code 20";
                     DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
                     DocumentCommissionLine_LT."Main Agent" := false;
@@ -701,7 +723,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocCommissionLine_LT."Posting Date" := SalesHeader_PT."Posting Date";
 
                     DocCommissionLine_LT."Calculated Commission %" := CalcCommissionFromDocComLine(DocCommissionLine_LT, DocAmt_L, DocAmtinclVAT_L, SalesLine_LT."Line Discount %");
+#pragma warning disable AL0432
                     OnAfterCalculateCommission_CalculateSalesCommissionLines(DocCommissionLine_LT, SalesHeader_PT, SalesLine_LT);
+#pragma warning restore AL0432
                     DocCommissionLine_LT."Commission Amount" := (DocCommissionLine_LT."Base Amount" / 100) * DocCommissionLine_LT."Calculated Commission %";
                     DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Released;
                     DocCommissionLine_LT.Modify();
@@ -738,7 +762,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CreateSalesCommissionLines(SalesLine_PT);
 
             else
+#pragma warning disable AL0432
                 OnCaseChangedFieldNameElse_UpdateSalesCommissionLines(ChangedFieldName, SalesLine_PT);
+#pragma warning restore AL0432
         end;
     end;
 
@@ -1010,8 +1036,10 @@ codeunit 5079326 "BET FN Commission Mgt"
                     DocumentCommissionLine_LT."Document No." := PurchaseLine_PT."Document No.";
                     DocumentCommissionLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
                     DocumentCommissionLine_LT."Agent No." := AgentsAssigned_LT."Sub Agent No.";
+#pragma warning disable AL0432
                     DocumentCommissionLine_LT."Commission Code 20" := AgentsAssigned_LT."Commission Code (Sub Agent)";
                     DocumentCommissionLine_LT."Commission %" := AgentsAssigned_LT."Commission % (Sub Agent)";
+#pragma warning restore AL0432
                     DocumentCommissionLine_LT."Original Commission Code 20" := DocumentCommissionLine_LT."Commission Code 20";
                     DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
                     DocumentCommissionLine_LT."Main Agent" := false;
@@ -1336,7 +1364,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Colour := SalesInvLine_PT."BET FN Colour";
                 CommissionEntry_LT."Order Season" := SalesInvLine_PT."BET FN Order Season";
 
+#pragma warning disable AL0432
                 OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesInv(CommissionEntry_LT, DocumentCommissionLine_LT, SalesInvLine_PT, SalesInvHeader_PT, SalesLine_PT);
+#pragma warning restore AL0432
 
                 CommissionEntry_LT.Insert(true);
 
@@ -1422,7 +1452,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.Colour := SalesCrMemoLine_PT."BET FN Colour";
                 CommissionEntry_LT."Order Season" := SalesCrMemoLine_PT."BET FN Order Season";
 
+#pragma warning disable AL0432
                 OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesCrMemo(CommissionEntry_LT, DocumentCommissionLine_LT, SalesCrMemoLine_PT, SalesCrMemoHeader_PT, SalesLine_PT);
+#pragma warning restore AL0432
 
                 CommissionEntry_LT.Insert(true);
 
@@ -1535,7 +1567,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
                 CommissionEntry_LT.Init();
                 CommissionEntry_LT."Entry No." := 0;
-                CommissionEntry_LT."Document Type" := CommissionEntry_LT."Document Type"::"Sales Credit Memo";
+                CommissionEntry_LT."Document Type" := CommissionEntry_LT."Document Type"::"Purchase Credit Memo";
                 CommissionEntry_LT."Document No." := PurchCrMemoLine_PT."Document No.";
                 CommissionEntry_LT."Document Line No." := PurchCrMemoLine_PT."Line No.";
                 //CommissionEntry_LT."Sell-To Customer No." := PurchCrMemoLine_PT."Sell-to Customer No.";
@@ -1750,7 +1782,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
 
+#pragma warning disable AL0432
         OnBeforeCommissionLineCalcSums_CreatePurchInvFromComDoc(CommissionLine_LT, CommCalculationHeader_PT);
+#pragma warning restore AL0432
 
         CommissionLine_LT.CalcSums("Commission (Agent)");
         if CommissionLine_LT."Commission (Agent)" <= 0 then
@@ -1782,7 +1816,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         PurchaseHeader_LT.Validate("Currency Code", CommCalculationHeader_PT."Currency Code (Agent)");
         PurchaseHeader_LT."BET FN Created From Commission" := true;
 
+#pragma warning disable AL0432
         OnBeforeModifyPurchasHeader_CreatePurchInvFromComDoc(PurchaseHeader_LT, CommCalculationHeader_PT);
+#pragma warning restore AL0432
 
         PurchaseHeader_LT.Modify();
 
@@ -1804,7 +1840,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                 PurchaseLine_LT.Validate("Direct Unit Cost", CommissionLine_LT."Commission (Agent)");
             PurchaseLine_LT.Description := Format(CommissionFromTxt + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
 
+#pragma warning disable AL0432
             OnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(PurchaseLine_LT, CommissionLine_LT);
+#pragma warning restore AL0432
 
             PurchaseLine_LT.Modify();
 
@@ -1831,7 +1869,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommCalculationHeader_PT.Modify();
 
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader_PT, PurchaseHeader_LT, IsHandled);
+#pragma warning restore AL0432
         if not IsHandled then begin
             Clear(ReleasePurchDoc_LC);
             ReleasePurchDoc_LC.PerformManualRelease(PurchaseHeader_LT);
@@ -1862,7 +1902,6 @@ codeunit 5079326 "BET FN Commission Mgt"
         AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.', Comment = '%1 %2';
         CreatePurchaseInvoiceQst: Label 'Would you like to create a purchase invoice from commission document?';
         CreateSalesCreditMemoQst: Label 'Would you like to create a sale credit memo from commission document?';
-        // InvoiceAmountZeroErr: Label 'Amount for invoice has to be more than zero.';
         NoCommissionLinesCapturedErr: Label 'There are no commission lines captured.';
     begin
         Agent_LT.Get(CommissionHeader_PT."Agent No.");
@@ -2045,7 +2084,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                                                          TempDocumentCommissionLine_LTT."Agent No.") then begin
 
                     IsHandled := false;
+#pragma warning disable AL0432
                     OnBufferDocumentCommissionLineWasNotThere(TempDocumentCommissionLine_LTT, OldSalesLine_PT, NewSalesLine_PT, IsHandled);
+#pragma warning restore AL0432
                     if not IsHandled then begin
                         // create new line from buffer
                         DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
@@ -2053,7 +2094,9 @@ codeunit 5079326 "BET FN Commission Mgt"
                         DocumentCommissionLine_LT.Insert();
                     end;
                 end else
+#pragma warning disable AL0432
                     OnBufferDocumentCommissionLineIsAlreadyThere(DocumentCommissionLine_LT, TempDocumentCommissionLine_LTT, OldSalesLine_PT, NewSalesLine_PT);
+#pragma warning restore AL0432
             until TempDocumentCommissionLine_LTT.Next() = 0;
     end;
 
@@ -2128,7 +2171,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeCreateSalesCommissionLinesFromModify(SalesLine, RunTrigger, IsHandled);
+#pragma warning restore AL0432
         if IsHandled then
             exit;
 
@@ -2151,12 +2196,16 @@ codeunit 5079326 "BET FN Commission Mgt"
     /// Sends the commission calculation report to the representative's assigned account.
     /// </summary>
     /// <param name="CommissionHeader">The commission calculation to send.</param>
+    [Obsolete('Use Commission Email Mgt.SendCommissionCalculationByEmail in the BE-terna Fashion Commission app. Removed in 31.0.', '29.0')]
     internal procedure SendCommissionCalculationByEmail(CommissionHeader: Record "BET FN Commission Calcu Hdr")
     begin
+#pragma warning disable AL0432
         ConfirmCommissionEmailPrivacyNotice();
+#pragma warning restore AL0432
         OpenCommissionCalculationEmailDialog(CommissionHeader);
     end;
 
+    [Obsolete('Privacy approval is included in Commission Email Mgt.SendCommissionCalculationByEmail in the BE-terna Fashion Commission app. Removed in 31.0.', '29.0')]
     internal procedure ConfirmCommissionEmailPrivacyNotice()
     var
         PrivacyNotice: Codeunit "Privacy Notice";
@@ -2186,9 +2235,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         AttachmentStream: InStream;
     begin
         CommissionHeader.SetRecFilter();
+#pragma warning disable AL0432
         BETFNEmailDocumentMgt.GetSourceMailData(
             CommissionHeader, SourceRecord, CustomerNo, VendorNo, IsVendor, EmailAddressForBody,
             ReportSelectionUsage, SendToAddress, EmailSubject, FileName);
+#pragma warning restore AL0432
         BETFNEmailDocumentMgt.PrepareSourceEmailContent(
             CommissionHeader, SourceRecord, ReportSelectionUsage, CustomerNo, VendorNo, IsVendor,
             EmailAddressForBody, TempReportSelections, AttachmentBlob, BodyBlob, BodyText);
@@ -2209,16 +2260,19 @@ codeunit 5079326 "BET FN Commission Mgt"
         if not TempPrivacyNotice.Insert() then;
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Commission Calculator Default" or implement "I Commission Calculator" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindCommission_CalcCommissionFromCommEntry(BETFNCommissionEntry: Record "BET FN Commission Entry"; var BETFNCommissionCalcuLn: Record "BET FN Commission Calcu Ln"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Commission Doc Mgr Default" or implement "I Commission Document Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader: Record "BET FN Commission Calcu Hdr";
                                                                          PurchaseHeader: Record "Purchase Header";
@@ -2226,6 +2280,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Comm Entry Poster Default" or implement "I Commission Entry Poster" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesCrMemo(var CommissionEntry: Record "BET FN Commission Entry";
                                                                                    DocumentCommissionLine: Record "BET FN Document Commission Ln";
@@ -2235,6 +2290,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Comm Entry Poster Default" or implement "I Commission Entry Poster" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesInv(var CommissionEntry: Record "BET FN Commission Entry";
                                                                                 DocumentCommissionLine: Record "BET FN Document Commission Ln";
@@ -2244,30 +2300,35 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Commission Doc Mgr Default" or implement "I Commission Document Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCommissionLineCalcSums_CreatePurchInvFromComDoc(var CommissionLine: Record "BET FN Commission Calcu Ln";
                                                                             var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Commission Doc Mgr Default" or implement "I Commission Document Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchasHeader_CreatePurchInvFromComDoc(var PurchaseHeader: Record "Purchase Header";
                                                                          var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Commission Doc Mgr Default" or implement "I Commission Document Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line";
                                                                      var CommissionLine: Record "BET FN Commission Calcu Ln")
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnCaseChangedFieldNameElse_UpdateSalesCommissionLines(ChangedFieldName: Text[100];
                                                                           SalesLine_PT: Record "Sales Line")
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDocumentCommissionLineInsert_CreateSalesCommissionLines(var DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
                                                                                     var SalesLine_PT: Record "Sales Line";
@@ -2275,6 +2336,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Use the identical event on "Commission Calculator Default" or implement "I Commission Calculator" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcCommission_CalcCommissionFromDocComLine(var DocCommissionLine: Record "BET FN Document Commission Ln";
                                                          DocAmt: Decimal;
@@ -2285,24 +2347,132 @@ codeunit 5079326 "BET FN Commission Mgt"
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalculateCommission_CalculateSalesCommissionLines(var DocCommissionLine: Record "BET FN Document Commission Ln"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesCommissionLinesFromModify(var SalesLine: Record "Sales Line"; RunTrigger: Boolean; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBufferDocumentCommissionLineWasNotThere(var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
+    [Obsolete('Only fired in Legacy mode (Line Mgr Ext. Mode = LegacyEvents). Implement "I Commission Line Mgr" instead. Removed in 31.0.', '29.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBufferDocumentCommissionLineIsAlreadyThere(DocumentCommissionLine: Record "BET FN Document Commission Ln"; var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line")
     begin
     end;
 
+    procedure RaiseOnBeforeCreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+#pragma warning disable AL0432
+        OnBeforeCreateSalesCommissionLines(SalesLine_PT, IsHandled);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeDocumentCommissionLineInsert_CreateSalesCommLines(var DocumentCommissionLine_LT: Record "BET FN Document Commission Ln"; var SalesLine_PT: Record "Sales Line"; Agent_LT: Record "BET FN Agent")
+    begin
+#pragma warning disable AL0432
+        OnBeforeDocumentCommissionLineInsert_CreateSalesCommissionLines(DocumentCommissionLine_LT, SalesLine_PT, Agent_LT);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnAfterCalculateCommission_CalcSalesCommLines(var DocCommissionLine: Record "BET FN Document Commission Ln"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line")
+    begin
+#pragma warning disable AL0432
+        OnAfterCalculateCommission_CalculateSalesCommissionLines(DocCommissionLine, SalesHeader, SalesLine);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnCaseChangedFieldNameElse_UpdateSalesCommLines(ChangedFieldName: Text[100]; SalesLine_PT: Record "Sales Line")
+    begin
+#pragma warning disable AL0432
+        OnCaseChangedFieldNameElse_UpdateSalesCommissionLines(ChangedFieldName, SalesLine_PT);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeCreateSalesCommissionLinesFromModify(var SalesLine: Record "Sales Line"; RunTrigger: Boolean; var IsHandled: Boolean)
+    begin
+#pragma warning disable AL0432
+        OnBeforeCreateSalesCommissionLinesFromModify(SalesLine, RunTrigger, IsHandled);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBufferDocCommLineWasNotThere(var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+#pragma warning disable AL0432
+        OnBufferDocumentCommissionLineWasNotThere(TempDocumentCommissionLine, OldSalesLine, NewSalesLine, IsHandled);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBufferDocCommLineIsAlreadyThere(DocumentCommissionLine: Record "BET FN Document Commission Ln"; var TempDocumentCommissionLine: Record "BET FN Document Commission Ln" temporary; OldSalesLine: Record "Sales Line"; NewSalesLine: Record "Sales Line")
+    begin
+#pragma warning disable AL0432
+        OnBufferDocumentCommissionLineIsAlreadyThere(DocumentCommissionLine, TempDocumentCommissionLine, OldSalesLine, NewSalesLine);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeCalcCommission_CalcCommissionFromDocComLine(var DocCommissionLine: Record "BET FN Document Commission Ln"; DocAmt: Decimal; DocAmtVAT: Decimal; DocDiscPercent: Decimal; var IsHandled: Boolean; var IsHandledExitValue: Decimal)
+    begin
+#pragma warning disable AL0432
+        OnBeforeCalcCommission_CalcCommissionFromDocComLine(DocCommissionLine, DocAmt, DocAmtVAT, DocDiscPercent, IsHandled, IsHandledExitValue);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeFindCommission_CalcCommissionFromCommEntry(BETFNCommissionEntry: Record "BET FN Commission Entry"; var BETFNCommissionCalcuLn: Record "BET FN Commission Calcu Ln"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal; var IsHandled: Boolean)
+    begin
+#pragma warning disable AL0432
+        OnBeforeFindCommission_CalcCommissionFromCommEntry(BETFNCommissionEntry, BETFNCommissionCalcuLn, DocAmtinclVAT_LCY_P, DocAmtLCY_P, IsHandled);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeInsertCommissionEntry_CreateCommEntrySalesInv(var CommissionEntry: Record "BET FN Commission Entry"; DocumentCommissionLine: Record "BET FN Document Commission Ln"; SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
+    begin
+#pragma warning disable AL0432
+        OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesInv(CommissionEntry, DocumentCommissionLine, SalesInvLine, SalesInvHeader, SalesLine);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeInsertCommissionEntry_CreateCommEntrySalesCrMemo(var CommissionEntry: Record "BET FN Commission Entry"; DocumentCommissionLine: Record "BET FN Document Commission Ln"; SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
+    begin
+#pragma warning disable AL0432
+        OnBeforeInsertCommissionEntry_CreateCommissionEntrySalesCrMemo(CommissionEntry, DocumentCommissionLine, SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeCommissionLineCalcSums_CreatePurchInvFromComDoc(var CommissionLine: Record "BET FN Commission Calcu Ln"; var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
+    begin
+#pragma warning disable AL0432
+        OnBeforeCommissionLineCalcSums_CreatePurchInvFromComDoc(CommissionLine, CommCalculationHeader);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeModifyPurchasHeader_CreatePurchInvFromComDoc(var PurchaseHeader: Record "Purchase Header"; var CommCalculationHeader: Record "BET FN Commission Calcu Hdr")
+    begin
+#pragma warning disable AL0432
+        OnBeforeModifyPurchasHeader_CreatePurchInvFromComDoc(PurchaseHeader, CommCalculationHeader);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(var PurchaseLine: Record "Purchase Line"; var CommissionLine: Record "BET FN Commission Calcu Ln")
+    begin
+#pragma warning disable AL0432
+        OnBeforeModifyPurchaseLn_CreatePurchInvFromComDoc(PurchaseLine, CommissionLine);
+#pragma warning restore AL0432
+    end;
+
+    procedure RaiseOnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader: Record "BET FN Commission Calcu Hdr"; PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+#pragma warning disable AL0432
+        OnBeforeReleasePurchInvoice_CreatePurchInvFromComDoc(CommCalculationHeader, PurchaseHeader, IsHandled);
+#pragma warning restore AL0432
+    end;
 }

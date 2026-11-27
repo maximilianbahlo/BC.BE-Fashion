@@ -119,6 +119,18 @@
 			"path": "FashionModule/BE-terna-Fashion-Item-Correction/Test"
 		},
 		{
+			"name": "BE-Fashion-Commission",
+			"path": "FashionModule/BE-terna-Fashion-Commission/App"
+		},
+		{
+			"name": "BE-Fashion-Commission-Test",
+			"path": "FashionModule/BE-terna-Fashion-Commission/Test"
+		},
+		{
+			"name": "BE-Fashion-Commission-Demo",
+			"path": "FashionModule/BE-terna-Fashion-Commission/Demo"
+		},
+		{
 			"name": "scripts",
 			"path": "scripts"
 		}

@@ -161,7 +161,9 @@ query 5407542 "BET FN Sales Order Statistic"
                 column(Location_Code; "Location Code")
                 {
                 }
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Only reference SalesOrderStatistic.Table.al is marked obsolete. No migration of this function yet.
                 column(Agent_No; "BET FN Agent No")
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Only reference SalesOrderStatistic.Table.al is marked obsolete. No migration of this function yet.
                 {
                 }
                 column(Cancel_Reason_Code; "BET FN Cancel Reason Code")

@@ -34,6 +34,8 @@
   "projects": [
     "build/projects/FashionSource",
     "build/projects/FashionDemo",
+    "build/projects/FashionModule-Commission",
+    "build/projects/FashionModule-CommissionDemo",
     "build/projects/FashionModule-EDI",
     "build/projects/FashionModule-ItemCorrection",
     "build/projects/FashionModule-NumberSeriesManagement",

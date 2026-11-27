@@ -39,11 +39,11 @@ table 5079237 "BET FN Agents Assigned"
                     Agent_LT.TestField("No. of Sub Agents", 0);
                     if "Main Agent No." = "Sub Agent No." then
                         Error(NoCannotBeTheSameErr, FieldCaption("Main Agent No."), FieldCaption("Sub Agent No."));
-                    "Commission Code (Sub Agent)" := CopyStr(Agent_LT."Commission Code", 1, MaxStrLen("Commission Code (Sub Agent)"));
-                    "Commission % (Sub Agent)" := Agent_LT."Commission %";
                 end else begin
+#pragma warning disable AL0432
                     "Commission Code (Sub Agent)" := '';
                     "Commission % (Sub Agent)" := 0;
+#pragma warning restore AL0432
                 end;
             end;
         }
@@ -56,22 +56,27 @@ table 5079237 "BET FN Agents Assigned"
             FieldClass = FlowField;
             ToolTip = 'Specifies the Name (Sub Agent).';
         }
-#pragma warning disable AS0086
-
         field(4; "Commission Code (Sub Agent)"; Code[20])
         {
             Caption = 'Commission Code (Sub Agent)';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to "BETFN Comm Code (Sub Agent)" in the BE-terna Fashion Commission extension of "BET FN Agents Assigned" (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
+#pragma warning restore AL0432
             ToolTip = 'Specifies the Commission Code (Sub Agent).';
             trigger OnValidate()
             begin
                 "Commission % (Sub Agent)" := 0;
             end;
         }
-#pragma warning restore AS0086
         field(5; "Commission % (Sub Agent)"; Decimal)
         {
             Caption = 'Commission % (Sub Agent)';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to "BETFN Comm Rate (Sub Agent)" in the BE-terna Fashion Commission extension of "BET FN Agents Assigned" (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
             ToolTip = 'Specifies the Commission % (Sub Agent).';
             trigger OnValidate()
             begin

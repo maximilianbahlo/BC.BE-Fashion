@@ -1,6 +1,6 @@
 ﻿/// <summary>
 /// Codeunit contains event subscribers for table 36 "Sales Header".
-/// Modules: [cronus-object-functions] [commission] [intercompany] [transfer-customer] [customer-block] [value-added-services]
+/// Modules: [cronus-object-functions] [intercompany] [transfer-customer] [customer-block] [value-added-services]
 /// </summary>
 codeunit 5407803 "BET FN T36SalesHeaderEH"
 {
@@ -43,17 +43,12 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterDeleteEvent, '', false, false)]
     local procedure SalesHeader_OnAfterDeleteEvent(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         BETFNICDSDeletePurchase: Codeunit "BET FN ICDS Delete Purchase";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
-            // [commission] Set "commission calculation header" status to closed.
-            if (Rec."Document Type" = Rec."Document Type"::"Credit Memo") then
-                CommissionMgt_LC.ResetCommissionHeaderClosed(2, Rec."No.");
-
             // [intercompany] Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird.
             ICPostingMgt_LC.SendICSalesOrderOnSalesHeaderDelete(Rec);
 
@@ -282,33 +277,6 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         // [cronus-object-functions] Skip credit limit check for temporary records (FN price finding uses temporary sales header).
         if SalesHeader.IsTemporary() then
             SalesHeaderFunctions_LC.SkipCheckCreditLimit(SalesHeader, IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterInsertTempSalesLine, '', false, false)]
-    local procedure SalesHeader_OnAfterInsertTempSalesLine(SalesLine: Record "Sales Line")
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Fill document commission line buffer.
-        CommissionMgt_LC.SaveSalesLineCommissionLinesInBuffer(SalesLine);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterRecreateSalesLine, '', false, false)]
-    local procedure SalesHeader_OnAfterRecreateSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
-    var
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Rewrite document commission line for new renumbered sales line from document commission line buffer.
-        CommissionMgt_LC.RewriteSalesLineCommissionLinesFromBuffer(TempSalesLine, SalesLine);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeRecreateSalesLinesHandler, '', false, false)]
-    local procedure SalesHeader_OnBeforeRecreateSalesLinesHandler()
-    var
-        DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
-    begin
-        // [commission] Clear single instance buffer before RecreateSalesLines().
-        DocCommissionLineBuffer_LC.ClearBuffer();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, "Sell-to Customer No.", false, false)]

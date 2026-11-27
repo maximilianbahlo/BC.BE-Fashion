@@ -245,10 +245,12 @@ page 5407626 "BET FN Customer Struct List"
                 field("Agent No."; Rec."Agent No.")
                 {
                     StyleExpr = StyleExpression_G;
+                    Visible = false;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
                     StyleExpr = StyleExpression_G;
+                    Visible = false;
                 }
                 field("Basic Gen. Bus. Posting Group"; Rec."Basic Gen. Bus. Posting Group")
                 {

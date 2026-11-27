@@ -1,6 +1,6 @@
 ﻿/// <summary>
 /// Codeunit contains event subscribers for table 111 "Sales Shipment Line".
-/// Modules: [cronus-object-functions] [commission] 
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407831 "BET FN T111SalesShipmentLineEH"
 {
@@ -33,12 +33,8 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     local procedure SalesShipmentLine_OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";
     begin
-        // [commission] Copy commission.
-        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine, SalesLine);
-
         // [cronus-object-functions] Copy sales comment lines.
         SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::Order, SalesLine."Document Type", SalesShipmentLine."Order No.",
                                         SalesLine."Document No.", SalesShipmentLine."Order Line No.", SalesLine."Line No.");

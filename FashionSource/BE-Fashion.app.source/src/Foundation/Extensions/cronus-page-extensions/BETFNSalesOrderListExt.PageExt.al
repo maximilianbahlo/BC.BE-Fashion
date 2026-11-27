@@ -194,13 +194,19 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 ToolTip = 'Create new Commission lines. Existing Lines would be deleted.';
                 Image = RefreshLines;
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
                 trigger OnAction()
                 var
                     SalesHeader: Record "Sales Header";
                     BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
                 begin
                     CurrPage.SetSelectionFilter(SalesHeader);
+#pragma warning disable AL0432
                     BETFNSalesHeaderFunctions.UpdateCommissionFromSalesOrderList(SalesHeader, true);
+#pragma warning restore AL0432
                 end;
             }
             action("BET FN Cancel Remaining Qty.")

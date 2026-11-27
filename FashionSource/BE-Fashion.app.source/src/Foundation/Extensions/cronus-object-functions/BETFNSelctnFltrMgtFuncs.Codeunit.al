@@ -222,7 +222,9 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
     /// <param name="Agent_PT">VAR Record "BET FN Agent".</param>
     /// <returns>Return value of type Text.</returns>
     [Obsolete('#47783. Pending removal - Will be removed - Use function GetSelectionFilter instead', '27.3')]
+#pragma warning disable AL0432
     procedure GetSelectionFilterForAgent_FN(var Agent_PT: Record "BET FN Agent"): Text
+#pragma warning restore AL0432
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
         RecRef: RecordRef;

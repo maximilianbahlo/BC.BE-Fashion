@@ -184,7 +184,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             ToolTip = 'Specifies if Order Type (Variable) is used.';
                             Visible = false;
                             ObsoleteState = Pending;
-                            ObsoleteReason = '#34316 Pending removal - field has no function anymore';
+                            ObsoleteReason = '#34316 Pending removal - field has no function anymore (will be removed in 31.0)';
                             ObsoleteTag = '29.0';
                         }
                         field("Check PO Exp. Rec. Date"; this.CheckPOExpRecDate)

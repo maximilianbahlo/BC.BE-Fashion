@@ -198,6 +198,9 @@ table 5079255 "BET FN Supplier Condition"
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
             ToolTip = 'Specifies the Agent No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36047 Pending removal - agent is no longer used on supplier conditions (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
             trigger OnValidate()
             begin
                 GetCurrency();

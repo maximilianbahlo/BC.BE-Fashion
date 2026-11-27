@@ -103,7 +103,7 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(18; Agent; Code[20])
         {
             Caption = 'Agent';
-            TableRelation = "Salesperson/Purchaser";
+            TableRelation = "BET FN Agent";
             ToolTip = 'Specifies the Agent.';
         }
         field(19; "Item Category"; Code[20])

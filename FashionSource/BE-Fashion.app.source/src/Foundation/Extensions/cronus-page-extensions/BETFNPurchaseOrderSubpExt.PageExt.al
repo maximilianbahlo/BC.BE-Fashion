@@ -400,6 +400,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
         addafter("Item Tracking Lines")
         {
+#pragma warning disable AL0432
             action("BET FN DocCommissionLines")
             {
                 AccessByPermission = tabledata "BET FN Commission" = r;
@@ -413,7 +414,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                                   "Document No." = field("Document No."),
                                   "Document Line No." = field("Line No.");
                 RunPageMode = View;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
         }
 
         addlast("&Line")

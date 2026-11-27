@@ -273,6 +273,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 RunObject = page "Sales Credit Memos";
                 ToolTip = 'Sales Credit Memos';
             }
+#pragma warning disable AL0432
             action("Commission Calculation List")
             {
                 AccessByPermission = tabledata "BET FN Commission" = r;
@@ -280,7 +281,12 @@ page 5232601 "BET FN Sales Agent Role Center"
                 Caption = 'Commission Calculations';
                 RunObject = page "BET FN Commission Calcu Lt";
                 ToolTip = 'Commission Calculations';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
             action("Correction Document List")
             {
                 AccessByPermission = tabledata "BET FN Order Correction Header" = r;
@@ -414,6 +420,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Visible = false;
                     ToolTip = 'Salespeople/Purchasers';
                 }
+#pragma warning disable AL0432
                 action(Commission)
                 {
                     AccessByPermission = tabledata "BET FN Commission" = r;
@@ -421,6 +428,10 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Commission';
                     RunObject = page "BET FN Commission List";
                     ToolTip = 'Commission';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
                 action(Agent)
                 {
@@ -429,7 +440,12 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Agent';
                     RunObject = page "BET FN Agent List";
                     ToolTip = 'Agent';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
                 }
+#pragma warning restore AL0432
                 action("Customer Groups")
                 {
                     AccessByPermission = tabledata "BET FN Customer Group" = r;

@@ -332,18 +332,28 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
+#pragma warning restore AL0432
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to Commission extension. Replaced by field 5595063 "BETFN Commission Code" in tableextension 5595133 "Purch. Inv. Line Commission" (app BE-terna Fashion Commission) (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079363; "BET FN No Of Commission Lines"; Integer)
         {
 
             BlankZero = true;
+#pragma warning disable AL0432
             CalcFormula = count("BET FN Posted Document Comm Ln" where(Type = const(Purchase),
                                                                      "Posted Document No." = field("Document No."),
                                                                      "Posted Document Line No." = field("Line No.")));
+#pragma warning restore AL0432
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to Commission extension. Replaced by field 5595064 "BETFN No. of Commission Lines" in tableextension 5595133 "Purch. Inv. Line Commission" (app BE-terna Fashion Commission) (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         #endregion [commission]
         field(5079366; "BET FN Order Type Fix"; Option)

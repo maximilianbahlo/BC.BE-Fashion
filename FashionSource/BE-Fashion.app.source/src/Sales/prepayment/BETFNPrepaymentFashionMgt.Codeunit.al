@@ -52,7 +52,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         ApprovalsMgmt_LC: Codeunit "Approvals Mgmt.";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
         SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
@@ -173,10 +172,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                     //Zeilenbemerkungen mitnehmen
                     CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(SalesLine_LT."Document No.", SalesLine_LT."Line No.", SalesLine_LT."Document Type",
                                                             SalesLine2_LT."Document No.", SalesLine2_LT."Line No.", SalesLine2_LT."Document Type");
-
-                    //Vertreterkonditionen mitnehmen
-                    CommissionMgt_LC.DeleteSalesDocCommissionLines(SalesLine2_LT);
-                    CommissionMgt_LC.CopySalesDocCommToDocComm(SalesLine_LT, SalesLine2_LT);
 
                     //Konditionen auf abgetragener SalesLine behalten
                     OnBeforeUpdateOriginSalesLine(SalesLine_LT, SalesLine2_LT, WarehouseShipmentLine_LT, WarehouseShipmentHeader_PT, SalesHeader_LT);

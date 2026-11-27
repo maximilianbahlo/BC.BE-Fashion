@@ -115,7 +115,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             ToolTip = 'Specifies the EAN Code.';
             ObsoleteState = Removed;
             ObsoleteReason = '#38558: replaced by BET FN GTIN Code. Switch to the new field immediately.';
-            ObsoleteTag = '26.3';            
+            ObsoleteTag = '26.3';
         }
         field(5079221; "BET FN GTIN Code"; Code[50])
         {

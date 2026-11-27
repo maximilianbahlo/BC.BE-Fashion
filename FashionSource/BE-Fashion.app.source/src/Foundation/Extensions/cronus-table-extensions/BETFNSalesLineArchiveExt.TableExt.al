@@ -290,21 +290,31 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
+#pragma warning restore AL0432
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36047. Replaced by BETFN Commission Code (ID 5595063) in BE-terna Fashion Commission (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079368; "BET FN No Of Commission Lines"; Integer)
         {
 
             BlankZero = true;
+#pragma warning disable AL0432
             CalcFormula = count("BET FN Document Comm Ln Arch" where(Type = const(Sale),
                                                                      "Document Type" = field("Document Type"),
                                                                      "Document No." = field("Document No."),
                                                                      "Document Line No." = field("Line No."),
                                                                      "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
                                                                      "Version No." = field("Version No.")));
+#pragma warning restore AL0432
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#36047. Replaced by BETFN No. of Commission Lines (ID 5595064) in BE-terna Fashion Commission (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         #endregion [commission]
         field(5079376; "BET FN Order Date"; Date)
@@ -652,8 +662,6 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
 
     keys
     {
-
-
         key("BET FN Key7"; "BET FN Last Archived Version", "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Order Date", "BET FN Division", "BET FN Order Type Fix", "BET FN Agent No", "BET FN Cancel Date", "BET FN Canceled")
         {
             IncludedFields = "BET FN Amount LCY", "BET FN Canceled Amount LCY", "BET FN Canceled Quantity";

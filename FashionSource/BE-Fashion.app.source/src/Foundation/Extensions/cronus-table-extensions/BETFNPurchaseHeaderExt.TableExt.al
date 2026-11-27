@@ -232,7 +232,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             trigger OnValidate()
             begin
                 TestStatusOpen();
-                UpdatePurchLines(CopyStr(FieldCaption("BET FN Agent No"), 1, 100), CurrFieldNo <> 0);
+                UpdatePurchLinesByFieldNo(FieldNo("BET FN Agent No"), CurrFieldNo <> 0);
             end;
         }
         #endregion [commission]

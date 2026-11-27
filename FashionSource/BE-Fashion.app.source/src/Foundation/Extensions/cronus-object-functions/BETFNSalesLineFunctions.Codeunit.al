@@ -6,7 +6,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
 {
     Access = Public;
     Permissions = tabledata "BET FN Colours Assigned" = r,
+#pragma warning disable AL0432
         tabledata "BET FN Document Commission Ln" = rm,
+#pragma warning restore AL0432
         tabledata "BET FN Fashion Setup" = r,
         tabledata "BET FN Lot Detail Line" = r,
         tabledata "BET FN Lot Header" = r,
@@ -34,12 +36,14 @@ codeunit 5079401 "BET FN Sales Line Functions"
         // Copy FN fields from header to line
         SalesLine."BET FN Order Date" := SalesHeader."Order Date";
         SalesLine."BET FN Order Season" := SalesHeader."BET FN Order Season";
-        SalesLine."BET FN Agent No" := SalesHeader."BET FN Agent No";
         SalesLine."BET FN Option Order" := SalesHeader."BET FN Option Order";
         SalesLine."BET FN Option Order End Date" := SalesHeader."BET FN Option Order End Date";
         SalesLine."BET FN Customer Type" := SalesHeader."BET FN Customer Type";
         SalesLine."BET FN Business Type" := SalesHeader."BET FN Business Type";
         SalesLine."BET FN Order Type Variable" := SalesHeader."BET FN Order Type Variable";
+#pragma warning disable PC0037 // copied value, TableRelation re-check not wanted
+        SalesLine."BET FN Agent No" := SalesHeader."BET FN Agent No";
+#pragma warning restore PC0037
         SalesLine."BET FN Status" := SalesHeader.Status;
         SalesLine."BET FN Priority" := SalesHeader."BET FN Priority";
         SalesLine."BET FN Ship To Code" := SalesHeader."Ship-to Code";
@@ -600,9 +604,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
     /// <param name="SalesLine_PT">Record "Sales Line".</param>
     /// <param name="NewCommis_P">Decimal.</param>
     /// <returns>Return variable Changed_L of type Boolean.</returns>
+    [Obsolete('#36047 Pending removal - Moved to new Commission Module App (will be removed in 31.0)', '29.0')]
     procedure ProvManualChange_FN(SalesLine_PT: Record "Sales Line"; NewCommis_P: Decimal) Changed_L: Boolean
     var
+#pragma warning disable AL0432
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
+#pragma warning restore AL0432
         SalesHeader_LT: Record "Sales Header";
     begin
         // Orig: TAB37 Sales Line SF 04.05.15

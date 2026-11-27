@@ -121,6 +121,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 {
                     AccessByPermission = tabledata "BET FN Agent" = r;
                     ApplicationArea = All;
+                    Visible = false;
                 }
                 field("BET FN Customer Type"; Rec."BET FN Customer Type")
                 {

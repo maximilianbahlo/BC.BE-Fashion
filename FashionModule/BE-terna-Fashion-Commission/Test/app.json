@@ -1,0 +1,71 @@
+{
+    "id": "41aef591-16b7-4d44-9b63-e6eb3e6c9053",
+    "name": "BE-terna Fashion CommissionTest",
+    "publisher": "BE-terna",
+    "version": "29.0.0.0",
+    "brief": "BE-terna Fashion Commission",
+    "description": "This extension provides commission functionality for the BE-terna Fashion solution.",
+    "privacyStatement": "https://www.be-terna.com/legal",
+    "EULA": "https://www.be-terna.com/eula",
+    "help": "https://bc.help.be-terna.com/",
+    "url": "https://www.be-terna.com/be-fashion/",
+    "contextSensitiveHelpUrl": "https://bc.help.be-terna.com/",
+    "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=d06755f4-271d-4fd3-ab55-934b4f4288c0",
+    "logo": ".resource/logo.png",
+    "target": "Cloud",
+    "dependencies": [
+        {
+            "id": "afb613c7-222e-44ca-a9a3-964dcfafa796",
+            "name": "BE-terna Core",
+            "publisher": "BE-terna",
+            "version": "29.0.0.0"
+        },
+        {
+            "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+            "name": "BE-terna Fashion",
+            "publisher": "BE-terna",
+            "version": "29.0.0.0"
+        },
+        {
+            "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
+            "publisher": "Microsoft",
+            "name": "Library Variable Storage",
+            "version": "29.0.0.0"
+        },
+        {
+            "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+            "publisher": "Microsoft",
+            "name": "Tests-TestLibraries",
+            "version": "29.0.0.0"
+        },
+        {
+            "id": "36883a38-7292-4d65-b0ce-9c3b34aba01d",
+            "name": "BE-terna Fashion Commission",
+            "publisher": "Be-terna",
+            "version": "29.0.0.0"
+        }
+    ],
+    "screenshots": [],
+    "platform": "29.0.0.0",
+    "application": "29.0.0.0",
+    "runtime": "18.0",
+    "supportedLocales": [
+        "en-US",
+        "de-DE"
+    ],
+    "idRanges": [
+        {
+            "from": 91031,
+            "to": 91130
+        }
+    ],
+    "features": [
+        "NoImplicitWith",
+        "TranslationFile"
+    ],
+    "resourceExposurePolicy": {
+        "allowDebugging": true,
+        "allowDownloadingSource": false,
+        "includeSourceInSymbolFile": false
+    }
+}

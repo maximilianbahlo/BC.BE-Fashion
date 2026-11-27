@@ -59,6 +59,7 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
 
         addafter("Item &Tracking Lines")
         {
+#pragma warning disable AL0432
             action("BET FN DocCommissionLines")
             {
                 ApplicationArea = All;
@@ -71,7 +72,12 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
                                   "Document No." = field("Document No."),
                                   "Document Line No." = field("Line No.");
                 RunPageMode = View;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
         }
     }
 }

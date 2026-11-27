@@ -70,5 +70,8 @@ enum 5079235 "BET FN Email Doc. Entry Type"
     value(7; "Commission Calculation")
     {
         Caption = 'Commission Calculation';
+        ObsoleteState = Pending;
+        ObsoleteReason = 'For manual email use Commission Email Mgt.SendCommissionCalculationByEmail in the BE-terna Fashion Commission app. Historical entries require a separate migration before removal in 31.0.';
+        ObsoleteTag = '29.0';
     }
 }

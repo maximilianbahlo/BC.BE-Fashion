@@ -100,6 +100,49 @@ codeunit 92003 "Sales Documents ITest"
     end;
 
     [Test]
+    procedure SalesAgentPropagatesFromCustomerThroughHeaderToLine()
+    var
+        Agent: Record "BET FN Agent";
+        NewAgent: Record "BET FN Agent";
+        Customer: Record Customer;
+        Item: Record Item;
+        OrderType: Record "BET FN Order Type";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+    begin
+        Initialize();
+        Agent.Code := CopyStr(LibraryUtility.GenerateRandomCode(Agent.FieldNo(Code), Database::"BET FN Agent"), 1, MaxStrLen(Agent.Code));
+        Agent.Insert(true);
+        NewAgent.Code := CopyStr(LibraryUtility.GenerateRandomCode(NewAgent.FieldNo(Code), Database::"BET FN Agent"), 1, MaxStrLen(NewAgent.Code));
+        NewAgent.Insert(true);
+        LibrarySales.CreateCustomer(Customer);
+        Customer.Validate("BET FN Agent No", Agent.Code);
+        Customer.Modify(true);
+
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
+        SalesHeader.SetHideValidationDialog(true);
+        SalesHeader.TestField("BET FN Agent No", Agent.Code);
+        SalesFactory.CreateOrderType(OrderType, false, false);
+        SalesHeader.Validate("BET FN Order Type Variable", OrderType.Code);
+        SalesHeader.Modify(true);
+        LibraryInventory.CreateItem(Item);
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine.TestField("BET FN Agent No", Agent.Code);
+
+        SalesHeader.Validate("BET FN Agent No", NewAgent.Code);
+        SalesHeader.Modify(true);
+
+        SalesLine.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
+        SalesLine.TestField("BET FN Agent No", NewAgent.Code);
+
+        SalesHeader.Validate("BET FN Agent No", '');
+        SalesHeader.Modify(true);
+
+        SalesLine.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
+        SalesLine.TestField("BET FN Agent No", NewAgent.Code);
+    end;
+
+    [Test]
     procedure SalesOrderDeletion()
     var
         SalesHeaderArchive: Record "Sales Header Archive";
@@ -1053,389 +1096,6 @@ codeunit 92003 "Sales Documents ITest"
         LibraryWarehouse.CreateBinContent(BinContent, Bin."Location Code", '', Bin.Code, ItemNo, '', UnitOfMeasure);
         BinContent.Validate(Default, IsDefault);
         BinContent.Modify(true);
-    end;
-
-    [Test]
-    procedure SalesOrderCreationWithCommission()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        NoOfDocComLines: Decimal;
-        NoOfSalesLines: Decimal;
-    begin
-        // [FEATURE] [Sales] [commission]
-        // [SCENARIO] Create fashion sales order with agent and commission lines
-
-        // [GIVEN] Setup FN demonstration data..
-        Initialize();
-
-        // [GIVEN] Create sales order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesHeader.Modify();
-
-        // [WHEN] Release sales order
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-
-        // [THEN] commission lines created and calculated.
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        repeat
-            SalesLine.TestField("BET FN Agent No", SalesHeader."BET FN Agent No");
-
-            // check existence (on sales line insert)
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
-            BETFNDocumentCommissionLn.FindFirst();
-            BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-            BETFNDocumentCommissionLn.TestField("Commission Code 20", BETFNAgent."Commission Code");
-            BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent."Commission %");
-            BETFNDocumentCommissionLn.TestField("Original Commission Code 20", BETFNDocumentCommissionLn."Commission Code 20");
-            BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
-            BETFNDocumentCommissionLn.TestField("Main Agent", true);
-
-            // check calculation (on release)
-            BETFNDocumentCommissionLn.TestField(Amount, SalesLine.Amount);
-            BETFNDocumentCommissionLn.TestField("Amount Including VAT", SalesLine."Amount Including VAT");
-            BETFNDocumentCommissionLn.TestField("Discount %", SalesLine."Line Discount %");
-
-        until SalesLine.Next() = 0;
-
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
-        NoOfSalesLines := SalesLine.Count();
-        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
-
-        // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(true);
-    end;
-
-    [Test]
-    procedure SalesOrderCreationWithCommissionAndReopenSO()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-    begin
-        // [FEATURE] [Sales] [commission]
-        // [SCENARIO] Create fashion sales order with agent and commission lines. Reopen sales order to delete commission lines.
-
-        // [GIVEN] Setup FN demonstration data..
-        Initialize();
-
-        // [GIVEN] Create sales order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesHeader.Modify();
-
-        // [GIVEN] Release sales order
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-
-        // [WHEN] Reopen sales order
-        LibrarySales.ReopenSalesDocument(SalesHeader);
-
-        // [THEN] Comm. lines values must be resetted
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        repeat
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
-            BETFNDocumentCommissionLn.FindSet();
-            repeat
-                BETFNDocumentCommissionLn.TestField(Amount, 0);
-                BETFNDocumentCommissionLn.TestField("Amount Including VAT", 0);
-                BETFNDocumentCommissionLn.TestField("Discount Amount", 0);
-                BETFNDocumentCommissionLn.TestField("Currency Code", '');
-                BETFNDocumentCommissionLn.TestField("Posting Date", 0D);
-                BETFNDocumentCommissionLn.TestField("Calculated Commission %", 0);
-                BETFNDocumentCommissionLn.TestField("Commission Amount", 0);
-                BETFNDocumentCommissionLn.TestField("Base Amount", 0);
-                BETFNDocumentCommissionLn.TestField(Status, BETFNDocumentCommissionLn.Status::Open);
-            until BETFNDocumentCommissionLn.Next() = 0;
-        until SalesLine.Next() = 0;
-
-        // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(true);
-    end;
-
-    [Test]
-    procedure SalesOrderCreationWithCommissionAndRecreateSalesLines()
-    var
-        Customer: Record Customer;
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesLine2: Record "Sales Line";
-        Location: Record Location;
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        NoOfSalesLines: Decimal;
-        NoOfDocComLines: Decimal;
-    begin
-        // [FEATURE] [Sales] [commission]
-        // [SCENARIO] Create fashion sales order with commission lines. Trigger RecreateSalesLines() an check newly created commission lines.
-
-        // [GIVEN] Setup FN demonstration data
-        Initialize();
-
-        // [GIVEN] Create sales order with agent.
-        // Create location
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
-
-        // [GIVEN] Renumber sales line line nos (simulate AutoSplitKey).
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        repeat
-            SalesLine2 := SalesLine;
-            SalesLine2."Line No." := SalesLine."Line No." / 2;
-            SalesLine2.Insert(true);
-            SalesLine.Delete();
-        until SalesLine.Next() = 0;
-
-        NoOfSalesLines := SalesLine.Count();
-
-        // validate agent no. to trigger commission line creation
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesHeader.Modify();
-
-        // [WHEN] Trigger RecreateSalesLines() by validating new customer no.
-        SalesHeader.SetHideValidationDialog(true);
-        Customer.Get(SalesScenario.CreateCustomerNo());
-        Customer.Validate("BET FN Agent No", BETFNAgent.Code);
-        Customer.Modify();
-        SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
-        SalesHeader.Modify();
-
-        // [THEN] Commission lines must be created for new sales line line nos.
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        repeat
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
-            BETFNDocumentCommissionLn.FindFirst();
-        until SalesLine.Next() = 0;
-
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
-        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
-
-        // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(true);
-    end;
-
-    [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
-    procedure SalesOrderChangeAgent()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        BETFNAgent: Record "BET FN Agent";
-        BETFNAgent2: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        NoOfSalesLines: Decimal;
-        NoOfDocComLines: Decimal;
-    begin
-        // [FEATURE] [Sales] [commission]
-        // [SCENARIO] Create fashion sales order with commission lines. Change agent and check if prov lines for new agent have been created.
-
-        Initialize();
-
-        // [GIVEN] Create sales order with agent.
-        Location.Get(GetDefaultSimpleLocationCode());
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesHeader.Modify();
-
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibrarySales.ReopenSalesDocument(SalesHeader);
-
-        // [WHEN] Change agent
-        SalesScenario.CreateAgent(BETFNAgent2);
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent2.Code);
-        SalesHeader.Modify();
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        NoOfSalesLines := SalesLine.Count();
-        repeat
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
-            BETFNDocumentCommissionLn.FindFirst();
-            BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-            BETFNDocumentCommissionLn.TestField("Commission Code 20", BETFNAgent2."Commission Code");
-            BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent2."Commission %");
-            BETFNDocumentCommissionLn.TestField("Original Commission Code 20", BETFNDocumentCommissionLn."Commission Code 20");
-            BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
-            BETFNDocumentCommissionLn.TestField("Main Agent", true);
-        until SalesLine.Next() = 0;
-
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
-        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
-
-        // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(true);
-    end;
-
-    [Test]
-    procedure SalesOrderCreationWithCommissionAndLineUpdates()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        BETFNAgent: Record "BET FN Agent";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-    begin
-        // [FEATURE] [Sales] [commission]
-        // [SCENARIO] Create fashion sales order with agent and commission lines. Change sales line data to see if com. lines get updated.
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create sales order with agent.
-        // Create location.
-        Location.Get(GetDefaultSimpleLocationCode());
-        // Create agent
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesHeader.Modify();
-
-        // [WHEN] Change agent on first sales line.
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindFirst();
-        Clear(BETFNAgent);
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesLine.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesLine.Modify();
-
-        // [THEN] commission line must be updated with new agent.
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
-        BETFNDocumentCommissionLn.FindFirst();
-        BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-        BETFNDocumentCommissionLn.TestField("Commission Code 20", BETFNAgent."Commission Code");
-        BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent."Commission %");
-        BETFNDocumentCommissionLn.TestField("Original Commission Code 20", BETFNDocumentCommissionLn."Commission Code 20");
-        BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
-        BETFNDocumentCommissionLn.TestField("Main Agent", true);
-    end;
-
-    [Test]
-    procedure SalesOrderCreationWithCommissionAndUpdateCommissionCode()
-    var
-        BETFNAgent: Record "BET FN Agent";
-        BETFNCommission: Record "BET FN Commission";
-        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-        Location: Record Location;
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        NoOfDocComLines: Decimal;
-        NoOfSalesLines: Decimal;
-    begin
-        // [FEATURE] [Sales] [commission]
-        // [SCENARIO] Create fashion sales order with agent and commission lines. Update commission code and check if prov lines have been updated.
-
-        Initialize();
-
-        // [GIVEN] Create sales order with commission lines.
-        Location.Get(GetDefaultSimpleLocationCode());
-        SalesScenario.CreateAgent(BETFNAgent);
-        SalesScenario.CreateSingleLineSalesOrder(SalesHeader, Location.Code, false, '');
-        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
-        SalesHeader.Modify();
-
-        // [WHEN] Release sales order
-        LibrarySales.ReleaseSalesDocument(SalesHeader);
-        LibrarySales.ReopenSalesDocument(SalesHeader);
-
-        // [WHEN] change commission code.
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        repeat
-            Clear(BETFNCommission);
-            SalesScenario.CreateCommission(BETFNCommission);
-            SalesLine.Validate("BET FN Commission Code", BETFNCommission.Code);
-            SalesLine.Modify(true);
-        until SalesLine.Next() = 0;
-
-        // [THEN] commission line must be updated with new commission code.
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        repeat
-            SalesLine.TestField("BET FN Agent No", SalesHeader."BET FN Agent No");
-
-            // check existence (on sales line insert)
-            BETFNDocumentCommissionLn.Reset();
-            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
-            BETFNDocumentCommissionLn.FindFirst();
-            BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
-            BETFNDocumentCommissionLn.TestField("Commission Code 20", SalesLine."BET FN Commission Code");
-            BETFNDocumentCommissionLn.TestField("Commission %", 0);
-            BETFNDocumentCommissionLn.TestField("Manual Commission", true);
-        until SalesLine.Next() = 0;
-
-        BETFNDocumentCommissionLn.Reset();
-        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
-        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
-        NoOfDocComLines := BETFNDocumentCommissionLn.Count();
-        NoOfSalesLines := SalesLine.Count();
-        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
-
-        // Tear Down: Cleanup of Setup Done.
-        LibrarySales.SetStockoutWarning(true);
     end;
 
     [Test]

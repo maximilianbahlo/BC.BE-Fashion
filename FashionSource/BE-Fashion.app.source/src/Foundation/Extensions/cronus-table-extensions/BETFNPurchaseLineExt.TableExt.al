@@ -677,42 +677,36 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Agent No.';
             ToolTip = 'Specifies the Agent No.';
             TableRelation = "BET FN Agent";
-
-            trigger OnValidate()
-            var
-                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-            begin
-                Clear(BETFNCommissionMgt);
-                BETFNCommissionMgt.CreatePurchaseCommissionLines(Rec);
-            end;
         }
         field(5079362; "BET FN Commission Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
             ToolTip = 'Specifies the Commission Code.';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
-
-            trigger OnValidate()
-            var
-                BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-            begin
-                Clear(BETFNCommissionMgt);
-                BETFNCommissionMgt.UpdatePurchaseCommissionLines(CopyStr(FieldCaption("BET FN Commission Code"), 1, 100), Rec);  // [commission]
-            end;
+#pragma warning restore AL0432
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to Commission extension. Replaced by field 5595063 "BETFN Commission Code" in tableextension 5595130 "Purchase Line Commission" (app BE-terna Fashion Commission) (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         field(5079363; "BET FN No Of Commission Lines"; Integer)
         {
 
             BlankZero = true;
+#pragma warning disable AL0432
             CalcFormula = count("BET FN Document Commission Ln" where(Type = const(Purchase),
                 "Document Type" = field("Document Type"),
                 "Document No." = field("Document No."),
                 "Document Line No." = field("Line No.")));
+#pragma warning restore AL0432
             Caption = 'No. of Commission Lines';
             ToolTip = 'Specifies the number of Commission Lines.';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to Commission extension. Replaced by field 5595064 "BETFN No. of Commission Lines" in tableextension 5595130 "Purchase Line Commission" (app BE-terna Fashion Commission) (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         #endregion [commission]
         field(5079366; "BET FN Order Type Fix"; Option)

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 37 "Sales Line".
-/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [consignment] [price-calculation] [value-added-services]
+/// Modules: [cronus-object-functions] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [consignment] [price-calculation] [value-added-services]
 /// </summary>
 codeunit 5407826 "BET FN T37SalesLineEH"
 {
@@ -10,14 +10,10 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     local procedure SalesLine_OnAfterInsertEvent(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // [commission] Create sales commission lines for sales line.
-                CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-
                 // [adv-text] Adv Text Mgt insert.
                 FashionExtendedTextMgt_LC.TraceSalesLineOnInsert(Rec);
 
@@ -58,16 +54,12 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         SalesHeader: Record "Sales Header";
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
         BETFNLotMgt: Codeunit "BET FN Lot Mgt";
         BETFNSubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
         BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
         BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
-            // [commission] Delete sales commission lines for sales line.
-            BETFNCommissionMgt.DeleteSalesDocCommissionLines(Rec);
-
             // [general-sales] Substitute orders: clear linked sales line.
             BETFNSubstituteOrderMgt.ProcessSubstituteOrder(Rec, SalesHeader, true, true);
 
@@ -470,15 +462,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
     begin
         BETFNSalesLineFunctions.OnCreateDimFromDefaultDimOnBeforeCreateDim_FN(SalesHeader, SalesLine, ShouldCreateDim);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterModifyEvent, '', false, false)]
-    local procedure SalesLine_OnAfterModifyEvent(var Rec: Record "Sales Line"; RunTrigger: Boolean)
-    var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-    begin
-        if RunTrigger and not Rec.IsTemporary() then
-            BETFNCommissionMgt.CreateSalesCommissionLinesFromModify(Rec, RunTrigger);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeInsertEvent, '', false, false)]

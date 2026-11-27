@@ -512,7 +512,10 @@ report 5407611 "BET FN Sales Analysis Dynamic"
 
     local procedure GetLookupText(LookupFrom: Enum "BET FN Filter Types") LookupText: Text
     var
+#pragma warning disable AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
         AgentList: Page "BET FN Agent List";
+
+#pragma warning restore AL0432 // Agent will be moved to Commission module in future. Object in X_TOCHECK. No migration of this function yet.
         BrandsList: Page "BET FN Brands List";
         MainWaregroup: Page "BET FN Main Waregroup";
         CustomerList: Page "Customer List";

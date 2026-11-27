@@ -12,16 +12,11 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure PurchaseLine_OnAfterInsertEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         if not Rec.IsTemporary() then
-            if RunTrigger then begin
-                // [commission] Create sales commission lines for purchase line.
-                CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
-
+            if RunTrigger then
                 // [adv-text] Adv Text Mgt insert.
                 FashionExtendedTextMgt_LC.TracePurchaseLineOnInsert(Rec);
-            end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]
@@ -56,7 +51,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure PurchaseLine_OnAfterDeleteEvent(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNLotMgt: Codeunit "BET FN Lot Mgt";
         BETFNPurchaseComponentMgt: Codeunit "BET FN Purchase Component Mgt";
@@ -64,9 +58,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         BETFNCancelMgt: Codeunit "BET FN Cancel Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
-            // [commission] Delete sales commission lines for purchase line.
-            BETFNCommissionMgt.DeletePurchaseDocCommissionLines(Rec);
-
             // [component-providing] Create or update Purchase Component Line.
             BETFNPurchaseComponentMgt.DeleteProductionCompLine(Rec, RunTrigger, RunTrigger);
 

@@ -178,6 +178,58 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     end;
 
+    /// <summary>
+    /// RecreateCommissionLines_FN.
+    /// </summary>
+    /// <param name="OldPurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="NewLineNo_P">Integer.</param>
+    /// <param name="ToTemp_P">Boolean.</param>
+    [Obsolete('#36297 Pending removal - Use RewritePurchLineCommissionLinesFromBuffer in "BET FN Commission Mgt" instead.', '26.3')]
+    procedure RecreateCommissionLines_FN(OldPurchaseLine_PT: Record "Purchase Line"; NewLineNo_P: Integer; ToTemp_P: Boolean)
+    var
+#pragma warning disable AL0432
+        DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        TempDocCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
+#pragma warning restore AL0432
+    begin
+        // Übernommen aus TAB38 "Purchase Header"
+        // [commission]
+        if ToTemp_P then begin
+            TempDocCommissionLine_LTT.Reset();
+            TempDocCommissionLine_LTT.DeleteAll();
+
+            DocumentCommissionLine_LT.Reset();
+            DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Purchase);
+            DocumentCommissionLine_LT.SetRange("Document Type", OldPurchaseLine_PT."Document Type");
+            DocumentCommissionLine_LT.SetRange("Document No.", OldPurchaseLine_PT."Document No.");
+            DocumentCommissionLine_LT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
+
+            if DocumentCommissionLine_LT.FindSet(true) then begin
+                repeat
+                    TempDocCommissionLine_LTT := DocumentCommissionLine_LT;
+                    TempDocCommissionLine_LTT.Insert();
+                until DocumentCommissionLine_LT.Next() = 0;
+
+                DocumentCommissionLine_LT.DeleteAll();
+            end;
+        end else begin
+            TempDocCommissionLine_LTT.Reset();
+            TempDocCommissionLine_LTT.SetRange(Type, TempDocCommissionLine_LTT.Type::Purchase);
+            TempDocCommissionLine_LTT.SetRange("Document Type", OldPurchaseLine_PT."Document Type");
+            TempDocCommissionLine_LTT.SetRange("Document No.", OldPurchaseLine_PT."Document No.");
+            TempDocCommissionLine_LTT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
+
+            if TempDocCommissionLine_LTT.Find('-') then
+                repeat
+                    DocumentCommissionLine_LT := TempDocCommissionLine_LTT;
+                    DocumentCommissionLine_LT."Document Line No." := NewLineNo_P;
+                    DocumentCommissionLine_LT.Insert();
+                until TempDocCommissionLine_LTT.Next() = 0;
+
+            TempDocCommissionLine_LTT.DeleteAll();
+        end;
+    end;
+
     local procedure CalcDueDateStartingDate_FN(PurchaseHeader_PT: Record "Purchase Header") DueDateCalcStartingDate_L: Date
     begin
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().

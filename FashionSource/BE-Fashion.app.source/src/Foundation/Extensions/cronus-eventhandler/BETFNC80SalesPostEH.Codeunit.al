@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for code-unit 80 "Sales-Post".
-/// Modules: [customer-block] [edi] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany] [consignment]
+/// Modules: [customer-block] [edi] [transfer-customer] [general-whs] [freight-costs] [intercompany] [consignment]
 /// </summary>
 codeunit 5407797 "BET FN C80SalesPostEH"
 {
@@ -82,24 +82,6 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNWhseFreightCostMgt.UpdateInvQtyInPostedWhseAdditionalCosts(SalesInvLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesInvLineInsert, '', false, false)]
-    local procedure SalesPost_OnAfterSalesInvLineInsert(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
-    var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Create commission entries for sales invoice.
-        BETFNCommissionMgt.CreateCommissionEntrySalesInv(SalesInvLine, SalesInvHeader, SalesLine);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesCrMemoHeaderInsert, '', false, false)]
-    local procedure SalesPost_OnAfterSalesCrMemoHeaderInsert(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesHeader: Record "Sales Header")
-    var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] When posting a commission credit memo, mark the commission entry item as posted.
-        BETFNCommissionMgt.SetSalesCommissionHeaderPosted(SalesCrMemoHeader, SalesHeader);
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeSalesCrMemoLineInsert, '', false, false)]
     local procedure SalesPost_OnBeforeSalesCrMemoLineInsert(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
     var
@@ -107,15 +89,6 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     begin
         // [cronus-object-functions] Fill FN fields in Sales Invoice Line.
         BETFNSalesPostFunctions.BeforeInsertCrMemoLineFromSalesLine_FN(SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesCrMemoLineInsert, '', false, false)]
-    local procedure SalesPost_OnAfterSalesCrMemoLineInsert(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
-    var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-    begin
-        // [commission] Create commission entries for sales credit memo.
-        BETFNCommissionMgt.CreateCommissionEntrySalesCrMemo(SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforeSalesShptHeaderInsert, '', false, false)]

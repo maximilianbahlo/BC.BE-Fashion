@@ -277,7 +277,12 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
+#pragma warning disable AL0432
             TableRelation = "BET FN Commission";
+#pragma warning restore AL0432
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Moved to Commission extension. Replaced by field 5595063 "BETFN Commission Code" in tableextension 5595135 "Return Receipt Line Commission" (app BE-terna Fashion Commission) (will be removed in 31.0)';
+            ObsoleteTag = '29.0';
         }
         #endregion [commission]
         field(5079376; "BET FN Order Date"; Date)

@@ -29,9 +29,17 @@ page 5232633 "BET FN Agents Assigned List"
                 }
                 field("Commission Code (Sub Agent)"; Rec."Commission Code (Sub Agent)")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Moved to "BETFN Comm Code (Sub Agent)" in the BE-terna Fashion Commission extension of "BET FN Agents Assigned" (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
+                    Visible = false;
                 }
                 field("Commission % (Sub Agent)"; Rec."Commission % (Sub Agent)")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Moved to "BETFN Comm Rate (Sub Agent)" in the BE-terna Fashion Commission extension of "BET FN Agents Assigned" (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
+                    Visible = false;
                 }
             }
         }

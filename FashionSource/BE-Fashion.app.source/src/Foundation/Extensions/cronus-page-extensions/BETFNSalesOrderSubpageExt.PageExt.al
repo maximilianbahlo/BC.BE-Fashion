@@ -21,14 +21,6 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         }
 
         moveafter("No."; Description)
-
-        modify("Item Reference No.")
-        {
-            trigger OnBeforeValidate()
-            begin
-                ItemReferenceNoOnAfterValidate();
-            end;
-        }
         addafter("Variant Code")
         {
             field("BET FN Colour"; Rec."BET FN Colour")
@@ -173,14 +165,24 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
             }
+#pragma warning disable AL0432
             field("BET FN Commission Code"; Rec."BET FN Commission Code")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
             field("BET FN No Of Commission Lines"; Rec."BET FN No Of Commission Lines")
             {
                 ApplicationArea = All;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
         }
     }
 
@@ -299,13 +301,19 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     Caption = 'Change Commission %';
                     ToolTip = 'Change Commission %';
                     Image = Percentage;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                    ObsoleteTag = '29.0';
 
                     trigger OnAction()
                     begin
                         // [licensing]
                         BETFNLicenseCheckMgt.CheckLicense();
 
+#pragma warning disable AL0432
                         BETFNChangeCommission();
+#pragma warning restore AL0432
                     end;
                 }
                 action("BET FN Change Warehouse Shipment Dates")
@@ -368,6 +376,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         }
         addafter(SelectItemSubstitution)
         {
+#pragma warning disable AL0432
             action("BET FN DocCommissionLines")
             {
                 AccessByPermission = tabledata "BET FN Commission" = r;
@@ -381,7 +390,12 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                                     "Document No." = field("Document No."),
                                     "Document Line No." = field("Line No.");
                 RunPageMode = View;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
             }
+#pragma warning restore AL0432
             action("BET FN Value Added Service")
             {
                 AccessByPermission = tabledata "BET FN Value Added Serv. Ass." = r;
@@ -424,21 +438,10 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         LotFieldsVisible := BETFNFashionCheckMgt.GetLotVisibility(Page::"Sales Order Subform");
     end;
 
-
-    local procedure ItemReferenceNoOnAfterValidate()
-    var
-        BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
-    begin
-        if Rec."BET FN Agent No" <> '' then begin
-            CurrPage.SaveRecord();
-            Clear(BETFNCommissionMgt);
-            BETFNCommissionMgt.CreateSalesCommissionLines(Rec);
-        end;
-    end;
-
     /// <summary>
     /// BETFNChangeCommission.
     /// </summary>
+    [Obsolete('#36047 Pending removal - moved to BE-terna Fashion Commission app (will be removed in 31.0)', '29.0')]
     procedure BETFNChangeCommission()
     var
         SalesLine: Record "Sales Line";
@@ -458,24 +461,14 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         if SalesLine.FindSet() then
             repeat
+#pragma warning disable AL0432
                 if BETFNSalesLineFunctions.ProvManualChange_FN(SalesLine, CommissionValue) then
+#pragma warning restore AL0432
                     changed += 1
                 else
                     Skipped += 1;
             until SalesLine.Next() = 0;
         Message(FinishMsg, CommissionValue, changed, Skipped);
-    end;
-
-    /// <summary>
-    /// BETFNChangeWhseShipmentDate.
-    /// </summary>
-    procedure BETFNChangeWhseShipmentDate()
-    var
-        SalesLine: Record "Sales Line";
-        BetFnSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
-    begin
-        CurrPage.SetSelectionFilter(SalesLine);
-        BetFnSalesLineFunctions.BETFNChangeWhseShipmentDate(SalesLine, Rec."BET FN Order Type Variable");
     end;
 
     local procedure InputDialog(LabelCaption: Text) RetVal: Text
@@ -491,6 +484,18 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
         RetVal := BETFNStandardDialog.GetValueText();
 
+    end;
+
+    /// <summary>
+    /// BETFNChangeWhseShipmentDate.
+    /// </summary>
+    procedure BETFNChangeWhseShipmentDate()
+    var
+        SalesLine: Record "Sales Line";
+        BetFnSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+    begin
+        CurrPage.SetSelectionFilter(SalesLine);
+        BetFnSalesLineFunctions.BETFNChangeWhseShipmentDate(SalesLine, Rec."BET FN Order Type Variable");
     end;
 
     /// <summary>

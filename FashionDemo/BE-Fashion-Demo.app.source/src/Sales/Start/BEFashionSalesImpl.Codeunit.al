@@ -15,6 +15,7 @@ codeunit 5241255 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
 
     procedure GetDependencies() Dependencies: List of [Enum "Contoso Demo Data Module"]
     begin
+        Dependencies.Add(Enum::"Contoso Demo Data Module"::Finance);
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Core");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Warehouse");
         Dependencies.Add(Enum::"Contoso Demo Data Module"::"BET FN Fashion Inventory");
@@ -39,7 +40,6 @@ codeunit 5241255 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
     procedure CreateMasterData()
     var
         CreateAgents: Codeunit "Create Agent";
-        CreateCommission: Codeunit "Create Commission";
         CreateCustBlockRsn: Codeunit "Create Cust Block Rsn";
         CreateCustomer: Codeunit "Create Fashion Customer";
         CreateSalesBonus: Codeunit "Create Sales Bonus";
@@ -47,7 +47,6 @@ codeunit 5241255 "BE-Fashion Sales Impl" implements "Contoso Demo Data Module"
         CreateVAS: Codeunit "Add VAS";
 
     begin
-        CreateCommission.Run();
         CreateAgents.Run();
         CreateCustomer.Run();
         CreateCustBlockRsn.Run();

@@ -9,11 +9,6 @@ codeunit 5079291 "BET FN Checklist Mgt"
 
     var
         ManualSetupCategory: Enum "Manual Setup Category";
-        CommissionSetupDescriptionTxt: Label 'Make general commission settings.';
-        CommissionSetupKeywordsTxt: Label 'Commission';
-
-        CommissionSetupShortTitleTxt: Label 'Commission';
-        CommissionSetupTitleTxt: Label 'Commission Setup';
         ControlLineCoDescriptionTxt: Label 'Make general control lines settings.';
         ControlLineCoKeywordsTxt: Label 'Control Lines';
 
@@ -108,10 +103,6 @@ codeunit 5079291 "BET FN Checklist Mgt"
         // User Chart Period Setup - has no page
         //     GuidedExperience.InsertManualSetup(CompanyTitleTxt, CompanyShortTitleTxt, CompanyDescriptionTxt, 3, ObjectType::Page,
         //   Page::, ManualSetupCategory::"BE-Fashion", CompanyKeywordsTxt);
-
-        // Commission Setup
-        GuidedExperience.InsertManualSetup(CommissionSetupTitleTxt, CommissionSetupShortTitleTxt, CommissionSetupDescriptionTxt, 3, ObjectType::Page,
-      Page::"BET FN Commission Setup", ManualSetupCategory::"BET FN BE-Fashion", CommissionSetupKeywordsTxt);
 
         // Providing Setup
         GuidedExperience.InsertManualSetup(ProvidingSetupTitleTxt, ProvidingSetupShortTitleTxt, ProvidingSetupDescriptionTxt, 3, ObjectType::Page,

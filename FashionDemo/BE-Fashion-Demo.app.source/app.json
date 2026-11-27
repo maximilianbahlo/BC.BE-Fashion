@@ -32,6 +32,13 @@
       "version": "29.0.0.0"
     }
   ],
+  "internalsVisibleTo": [
+    {
+      "id": "e7044477-06c3-4866-be7d-0339a4821332",
+      "name": "BE-terna Fashion Commission Demo",
+      "publisher": "BE-terna"
+    }
+  ],
   "screenshots": [],
   "platform": "29.0.0.0",
   "application": "29.0.0.0",

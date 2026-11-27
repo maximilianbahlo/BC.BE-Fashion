@@ -1064,6 +1064,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     CurrPage.Update(false);
                 end;
             }
+#pragma warning disable AA0194
             action("BET FN UpdateCommission")
             {
                 AccessByPermission = tabledata "BET FN Commission Line 2" = rim;
@@ -1071,13 +1072,18 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 ToolTip = 'Create new Commission lines. Existing Lines would be deleted.';
                 Image = RefreshLines;
                 ApplicationArea = All;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#36047. Pending removal - moved to separate app (will be removed in 31.0)';
+                ObsoleteTag = '29.0';
+
                 trigger OnAction()
                 var
-                    BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                // BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
                 begin
-                    BETFNSalesHeaderFunctions.UpdateCommissionFromSalesOrder(Rec, true);
+                    // BETFNSalesHeaderFunctions.UpdateCommissionFromSalesOrder(Rec, true);
                 end;
             }
+#pragma warning restore AA0194
         }
         addlast(Category_Process)
         {

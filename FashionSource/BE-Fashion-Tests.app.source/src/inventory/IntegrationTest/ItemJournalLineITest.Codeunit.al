@@ -41,6 +41,30 @@ codeunit 92030 "Item Journal Line ITest"
 
 
     [Test]
+    procedure SalesLineCopyPreservesCoreAgent()
+    var
+        Agent: Record "BET FN Agent";
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        SalesLine: Record "Sales Line";
+        LibraryUtility: Codeunit "Library - Utility";
+    begin
+        Initialize();
+        Agent.Code := CopyStr(LibraryUtility.GenerateRandomCode(Agent.FieldNo(Code), Database::"BET FN Agent"), 1, MaxStrLen(Agent.Code));
+        Agent.Insert(true);
+        LibraryInventory.CreateItem(Item);
+#pragma warning disable PC0037
+        SalesLine.Type := SalesLine.Type::Item;
+        SalesLine."No." := Item."No.";
+        SalesLine."BET FN Agent No" := Agent.Code;
+#pragma warning restore PC0037
+
+        ItemJournalLine.CopyFromSalesLine(SalesLine);
+
+        ItemJournalLine.TestField("BET FN Agent No", Agent.Code);
+    end;
+
+    [Test]
     procedure CheckDirectUnitCostInItemJnlLineV16()
     var
         Item: Record Item;
