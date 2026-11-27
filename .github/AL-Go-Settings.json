@@ -34,13 +34,13 @@
   "projects": [
     "build/projects/FashionSource",
     "build/projects/FashionDemo",
-    "build/projects/FashionModule-Commission",
-    "build/projects/FashionModule-CommissionDemo",
-    "build/projects/FashionModule-EDI",
-    "build/projects/FashionModule-ItemCorrection",
-    "build/projects/FashionModule-NumberSeriesManagement",
-    "build/projects/FashionModule-PurchaseMatrix",
-    "build/projects/FashionModule-WAIRConnector"
+    "build/projects/Commission",
+    "build/projects/CommissionDemo",
+    "build/projects/EDI",
+    "build/projects/ItemCorrection",
+    "build/projects/NumberSeries",
+    "build/projects/PurchaseMatrix",
+    "build/projects/WAIRConnector"
   ],
   "deployToFashion-Dev": {
     "EnvironmentName": "Fashion-Dev",

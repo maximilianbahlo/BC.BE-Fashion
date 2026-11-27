@@ -35,7 +35,7 @@ try {
     $testCurrentSettingsPath = Join-Path $temporaryRoot '.github/Test Current.settings.json'
     $testCurrentSettings = Get-Content -Raw -Encoding UTF8 -LiteralPath $testCurrentSettingsPath | ConvertFrom-Json
     $originalTestCurrentArtifact = [string]$testCurrentSettings.artifact
-    $projectSettingsPath = Join-Path $temporaryRoot 'build/projects/FashionModule-ItemCorrection/.AL-Go/settings.json'
+    $projectSettingsPath = Join-Path $temporaryRoot 'build/projects/FashionDemo/.AL-Go/settings.json'
     $projectSettingsText = Get-Content -Raw -Encoding UTF8 -LiteralPath $projectSettingsPath
     $projectSettings = $projectSettingsText | ConvertFrom-Json
     if ($projectSettings.PSObject.Properties.Name -contains 'repoVersion') {

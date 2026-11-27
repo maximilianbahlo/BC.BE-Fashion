@@ -51,14 +51,14 @@ The repository uses AL-Go `versioningStrategy` `16`. This keeps Major and Minor 
 
 ```mermaid
 flowchart TB
-  Repo["BC.BE-Fashion Repository"] --> ALGo["AL-Go projects in build/projects: FashionSource, FashionDemo, FashionModule-*"]
+  Repo["BC.BE-Fashion Repository"] --> ALGo["AL-Go projects in build/projects: FashionSource, FashionDemo, and module folders"]
   ALGo --> FS["FashionSource: core BE-terna Fashion app and BE-terna Fashion Tests"]
   FS --> FD["FashionDemo: demo dataset app, depends on BE-terna Fashion, doNotPublishApps=true"]
   FS --> FM["FashionModule-Commission, -EDI, -ItemCorrection, -PurchaseMatrix, -WAIRConnector: one standalone module app plus test app each, depends on BE-terna Fashion"]
   ALGo --> FMN["FashionModule-NumberSeriesManagement: standalone module app plus test app, no Fashion dependency"]
 ```
 
-Each AL-Go project (`build/projects/<Project>/.AL-Go/settings.json`) is one AppSource offer with its own `deliverToAppSource` setting. The source folders stay in place; `appFolders`, `testFolders`, and `mainAppFolder` reference them via `../../../`. Use the `projects` input of the Publish To AppSource workflow to deliver a single module or all projects.
+Each AL-Go project (`build/projects/<Project>/.AL-Go/settings.json`) is one AppSource offer with its own `deliverToAppSource` setting. Module project folders use short names such as `Commission` and `NumberSeries`; their AL-Go display names remain unchanged. The source folders stay in place; `appFolders`, `testFolders`, and `mainAppFolder` reference them via `../../../`. Use the `projects` input of the Publish To AppSource workflow to deliver a single module or all projects.
 
 The custom AL-Go overrides `PipelineInitialize.ps1` and `InstallMissingDependencies.ps1` have a single implementation in `build/scripts/`. Each project's `.AL-Go` folder only contains a wrapper that forwards `$parameters` to it, so changes are made once in `build/scripts/`. `cloudDevEnv.ps1` and `localDevEnv.ps1` remain per project because they are AL-Go system files maintained by Update AL-Go System Files.
 
