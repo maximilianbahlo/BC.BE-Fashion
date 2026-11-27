@@ -705,4 +705,14 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             FieldCount := 0;
         exit(FieldCount + 10000);  // Add 10000 to the last Line No.
     end;
+
+    internal procedure SetPostWithemptGenBusPosGrallo(PostWithemptGenBusPosGrallo: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup" temporary)
+    begin
+        BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" := PostWithemptGenBusPosGrallo;
+    end;
+
+    internal procedure SetPostWithEmptVATBusPosGrAllowed(PostWithEmptVATBusPosGrAllowed: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup" temporary)
+    begin
+        BETFNFashionSetup."PostWithEmptVATBusPosGrAllowed" := PostWithEmptVATBusPosGrAllowed;
+    end;
 }

@@ -131,6 +131,31 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         }
                     }
                 }
+                group("Posting Settings")
+                {
+                    Caption = 'Would you like to allow posting without a General Business Posting Group?';
+                    InstructionalText = 'If not allowed, a General Business Posting Group must be set on posting documents and posting setups.';
+
+                    field("PostWithemptGen.Bus.PosGr.allo"; this.PostWithemptGenBusPosGrallo)
+                    {
+                        Caption = 'Posting with empty Gen. Bus. Posting Gr. allowed';
+                        ToolTip = 'Specifies if posting with an empty General Business Posting Group is allowed.';
+                        trigger OnValidate()
+                        begin
+                            this.BETFNFashionSetupWizardCodeunit.SetPostWithemptGenBusPosGrallo(this.PostWithemptGenBusPosGrallo, Rec);
+                        end;
+                    }
+
+                    field(PostWithEmptVATBusPosGrAllowed; this.PostWithEmptVATBusPosGrAllowed)
+                    {
+                        Caption = 'Posting with empty VAT Bus. Posting Gr. allowed';
+                        ToolTip = 'Specifies if posting with an empty VAT Business Posting Group is allowed.';
+                        trigger OnValidate()
+                        begin
+                            this.BETFNFashionSetupWizardCodeunit.SetPostWithEmptVATBusPosGrAllowed(this.PostWithEmptVATBusPosGrAllowed, Rec);
+                        end;
+                    }
+                }
             }
 
             group(Step2)
@@ -572,6 +597,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
         UseItemHierarchy: Boolean;
         UseOrderTypePurchase: Boolean;
         UseOrderTypeSales: Boolean;
+        PostWithemptGenBusPosGrallo: Boolean;
+        PostWithEmptVATBusPosGrAllowed: Boolean;
         QuitQst: Label 'Do you want to exit and lose all progress?';
         Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Step6RetentionPolicy,Step7InventorySetup,Final;
 
