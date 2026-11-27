@@ -19019,7 +19019,7 @@
         </trans-unit>
         <trans-unit id="Table 4136073657 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Adv Txt Mgt Tab Cat - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -20531,7 +20531,7 @@
         </trans-unit>
         <trans-unit id="Table 411233684 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advanced Text Mgt Hdr - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -33341,7 +33341,7 @@
         </trans-unit>
         <trans-unit id="Table 2665314492 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Contact Statistic View - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -44087,7 +44087,7 @@
         </trans-unit>
         <trans-unit id="Table 4265136149 - Field 1753214751 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field Source Type - Property Caption</note>
         </trans-unit>
@@ -49985,7 +49985,7 @@
         </trans-unit>
         <trans-unit id="Table 1115446115 - Field 76420432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table No.</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Src Tabs - Field Source Table No. - Property Caption</note>
         </trans-unit>
@@ -50159,7 +50159,7 @@
         </trans-unit>
         <trans-unit id="Table 1911337900 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Doc Typ Assgd - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -50381,7 +50381,7 @@
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -50531,7 +50531,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2583656447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allow Assembly Del. Before</source>
-          <target>Löschen von FA zulassen vor</target>
+          <target state="translated">Löschen von geb. Montageaufträgen zulassen vor</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Allow Assembly Del. Before - Property Caption</note>
         </trans-unit>
@@ -92231,7 +92231,7 @@
         </trans-unit>
         <trans-unit id="Table 1070760040 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN MDE Process - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -131975,7 +131975,7 @@
         </trans-unit>
         <trans-unit id="Table 2403248914 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Print Matrix Container - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -151739,13 +151739,13 @@
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 76420432 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Source Table No. field.</source>
-          <target>Gibt 'Herkunftsstabelle' an.</target>
+          <target state="translated">Gibt 'Herkunftstabelle' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Source Table No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3652086203 - Field 76420432 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table No.</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Source Table - Field Source Table No. - Property Caption</note>
         </trans-unit>
@@ -157541,13 +157541,13 @@
         </trans-unit>
         <trans-unit id="Table 3612216965 - Field 646284093 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Source Table.</source>
-          <target>Gibt 'Herkunftsstabelle' an.</target>
+          <target state="translated">Gibt 'Herkunftstabelle' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Serv. Ass. - Field Source Table - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3612216965 - Field 646284093 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Value Added Serv. Ass. - Field Source Table - Property Caption</note>
         </trans-unit>
@@ -185469,6 +185469,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Co&amp;lours - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1534843588 - Action 2139290322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View the season colours for the selected colour.</source>
+          <target state="translated">Zeige alle Saisonfarben für die ausgewählte Farbe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Season Colours - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1534843588 - Action 2139290322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colours</source>
+          <target state="translated">Saisonfarben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colours - Action Season Colours - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1534843588 - Action 276362297 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Colours</source>
           <target>Kreditorenfarben</target>
@@ -198758,6 +198770,42 @@
           <target>Fashion Artikelvarianten nutzen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Use FN Item Variants - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1997137391 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If not allowed, a General Business Posting Group must be set on posting documents and posting setups.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Posting Settings - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1997137391 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to allow posting without a General Business Posting Group?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Posting Settings - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 3185497009 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if posting with an empty General Business Posting Group is allowed.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control PostWithemptGen.Bus.PosGr.allo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 3185497009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting with empty Gen. Bus. Posting Gr. allowed</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control PostWithemptGen.Bus.PosGr.allo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 832881852 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if posting with an empty VAT Business Posting Group is allowed.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control PostWithEmptVATBusPosGrAllowed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 832881852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting with empty VAT Bus. Posting Gr. allowed</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control PostWithEmptVATBusPosGrAllowed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3446416277 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Step 2: Purchase</source>
@@ -245621,7 +245669,7 @@
         </trans-unit>
         <trans-unit id="Page 1072307453 - Control 381010717 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Source Table</source>
-          <target>Herkunftsstabelle</target>
+          <target state="translated">Herkunftstabelle</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Source Tabs - Control SourceTable_G - Property Caption</note>
         </trans-unit>
@@ -249944,6 +249992,18 @@
           <target>Gibt 'Code' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 833446146 - Action 2139290322 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View the season colours for the selected season.</source>
+          <target state="translated">Zeige alle Saisonfarben für die ausgewählte Saison an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season - Action Season Colours - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 833446146 - Action 2139290322 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Season Colours</source>
+          <target state="translated">Saisonfarben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Season - Action Season Colours - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1433619135 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Season Colours</source>
@@ -302063,7 +302123,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3207445055 - Field 958166913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Source Table No.</source>
-          <target>Herkunftsstabellennr.</target>
+          <target state="translated">Herkunftstabellennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Source Table No. - Property Caption</note>
         </trans-unit>
@@ -304877,7 +304937,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 958166913 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Source Table No.</source>
-          <target>Herkunftsstabellennr.</target>
+          <target state="translated">Herkunftstabellennr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Source Table No. - Property Caption</note>
         </trans-unit>
@@ -310577,13 +310637,13 @@
         </trans-unit>
         <trans-unit id="Enum 3657749864 - EnumValue 2054406179 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer and Order sorted by Max Shipment Amount</source>
-          <target>Kunde und Bestellung sortiert nach maximalem Versandbetrag</target>
+          <target state="translated">Debitor und Auftrag sortiert nach maximalem Versandbetrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Allocation Sequence - EnumValue Customer and Order sorted by Max Shipment Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3657749864 - EnumValue 4058609247 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order sorted by Priority and Order Date</source>
-          <target>Bestellung sortiert nach Priorität und Bestelldatum</target>
+          <target state="translated">Auftrag sortiert nach Priorität und Auftragsdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Allocation Sequence - EnumValue Order sorted by Priority and Order Date - Property Caption</note>
         </trans-unit>
