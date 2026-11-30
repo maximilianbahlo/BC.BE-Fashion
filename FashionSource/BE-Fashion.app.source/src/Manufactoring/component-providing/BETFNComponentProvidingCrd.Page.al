@@ -37,6 +37,10 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                 }
+                field("Get Document Header"; Rec."Get Document Header")
+                {
+                    ApplicationArea = All;
+                }
                 field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;

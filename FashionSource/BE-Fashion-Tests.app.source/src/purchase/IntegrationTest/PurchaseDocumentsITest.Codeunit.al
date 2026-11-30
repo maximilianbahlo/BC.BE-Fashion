@@ -55,12 +55,295 @@ codeunit 92005 "Purchase Documents ITest"
         DefaultReceiveLocationCode: Code[10];
         DefaultBinMandatoryReceiveLocationCode: Code[10];
         OriginalPurchRespCenterFilter: Code[10];
+        SelectedComponentOrderNo: Code[20];
+        OtherComponentOrderNo: Code[20];
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1,%2,%3';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
 
     trigger OnRun()
     begin
+    end;
+
+    /// <summary>Task 49891: An order appears once and supplies only its eligible component lines.</summary>
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    [HandlerFunctions('SelectComponentPurchaseOrder')]
+    procedure GetComponentsByOrderUsesOnlyEligibleLines()
+    var
+        ProvidingHeader: Record "BET FN Component Providing Hdr";
+        RegisteredProvidingHeader: Record "BET FN Component Providing Hdr";
+        ProvidingSetup: Record "BET FN Providing Setup";
+        PurchaseOrder: Record "Purchase Header";
+        OtherOrder: Record "Purchase Header";
+        IneligibleOrder: Record "Purchase Header";
+        ItemVariant: Record "Item Variant";
+        ComponentLocation: Record Location;
+        ProvidingLine: Record "BET FN Component Providing Ln";
+        ProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+    begin
+        CreateComponentSelectionFixture(ProvidingHeader, PurchaseOrder, ItemVariant, ComponentLocation);
+        ProvidingHeader.Validate("Get Document Header", true);
+        ProvidingHeader.Modify(false);
+        LibraryPurchase.CreatePurchHeader(OtherOrder, OtherOrder."Document Type"::Order, ProvidingHeader."Vendor No.");
+        LibraryPurchase.CreatePurchHeader(IneligibleOrder, IneligibleOrder."Document Type"::Order, ProvidingHeader."Vendor No.");
+        ProvidingSetup.Get();
+        ProvidingSetup.Validate("Enable Ext. Comp. Prov. Logic", true);
+        ProvidingSetup.Modify(false);
+        RegisteredProvidingHeader.Validate("No.", LibraryUtility.GenerateRandomCode(RegisteredProvidingHeader.FieldNo("No."), Database::"BET FN Component Providing Hdr"));
+        RegisteredProvidingHeader.Validate("Providing Registered", true);
+        RegisteredProvidingHeader.Insert(false);
+
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 10000, WorkDate(), 2, false);
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 20000, WorkDate(), 8, false);
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 30000, WorkDate(), 13, true);
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 40000, WorkDate() + 1, 17, false);
+        CreateComponentCandidate(OtherOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 10000, WorkDate(), 19, false);
+        CreateComponentCandidate(IneligibleOrder, ItemVariant, ComponentLocation.Code, ComponentLocation.Code, 10000, WorkDate(), 23, false);
+        CreateComponentCandidate(IneligibleOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 20000, WorkDate(), 7, false);
+        CreateRegisteredComponentTransfer(RegisteredProvidingHeader."No.", PurchaseOrder."No.", 20000, 20000, 5);
+        CreateRegisteredComponentTransfer(RegisteredProvidingHeader."No.", IneligibleOrder."No.", 20000, 30000, 7);
+        SelectedComponentOrderNo := PurchaseOrder."No.";
+        OtherComponentOrderNo := OtherOrder."No.";
+
+        ProvidingMgt.CreateComponentProvidingLinesFromPurchaseOrder(ProvidingHeader);
+
+        ProvidingLine.SetRange("Document No.", ProvidingHeader."No.");
+        Assert.AreEqual(1, ProvidingLine.Count(), 'Group the selected components into one providing line.');
+        Assert.IsTrue(ProvidingLine.FindFirst(), 'The providing line must exist.');
+        ProvidingLine.TestField("Quantity Reqiured (Base)", 5);
+        AssertComponentDetailCount(ProvidingHeader."No.", 2);
+        AssertProvidedComponent(ProvidingHeader."No.", PurchaseOrder."No.", 10000, 2);
+        AssertProvidedComponent(ProvidingHeader."No.", PurchaseOrder."No.", 20000, 3);
+    end;
+
+    /// <summary>Task 49891: The default lookup still accepts a single component line.</summary>
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    [HandlerFunctions('SelectFirstPurchaseComponent')]
+    procedure GetComponentsByLinePreservesSingleSelection()
+    var
+        ProvidingHeader: Record "BET FN Component Providing Hdr";
+        PurchaseOrder: Record "Purchase Header";
+        ItemVariant: Record "Item Variant";
+        ComponentLocation: Record Location;
+        ProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+    begin
+        CreateComponentSelectionFixture(ProvidingHeader, PurchaseOrder, ItemVariant, ComponentLocation);
+        ProvidingHeader.TestField("Get Document Header", false);
+        ProvidingHeader.Validate("Purchase Order No.", PurchaseOrder."No.");
+        ProvidingHeader.Modify(false);
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 10000, WorkDate(), 2, false);
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 20000, WorkDate(), 3, false);
+
+        ProvidingMgt.CreateComponentProvidingLinesFromPurchaseOrder(ProvidingHeader);
+
+        AssertComponentDetailCount(ProvidingHeader."No.", 1);
+        AssertProvidedComponent(ProvidingHeader."No.", PurchaseOrder."No.", 10000, 2);
+    end;
+
+    /// <summary>Task 49891: The card saves the option, but cancelling the order lookup does not assign components.</summary>
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    [HandlerFunctions('CancelComponentPurchaseOrder')]
+    procedure CancelGetComponentsByOrderDoesNotAssignLines()
+    var
+        ProvidingHeader: Record "BET FN Component Providing Hdr";
+        PurchaseOrder: Record "Purchase Header";
+        OtherOrder: Record "Purchase Header";
+        ItemVariant: Record "Item Variant";
+        ComponentLocation: Record Location;
+        ComponentLine: Record "BET FN Purchase Component Line";
+        ProvidingCard: TestPage "BET FN Component Providing Crd";
+    begin
+        CreateComponentSelectionFixture(ProvidingHeader, PurchaseOrder, ItemVariant, ComponentLocation);
+        ProvidingHeader.Validate("Purchase Order No.", PurchaseOrder."No.");
+        ProvidingHeader.Modify(false);
+        LibraryPurchase.CreatePurchHeader(OtherOrder, OtherOrder."Document Type"::Order, ProvidingHeader."Vendor No.");
+        CreateComponentCandidate(PurchaseOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 10000, WorkDate(), 2, false);
+        CreateComponentCandidate(OtherOrder, ItemVariant, ComponentLocation.Code, ProvidingHeader."Vendor Component Location Code", 10000, WorkDate(), 3, false);
+        SelectedComponentOrderNo := PurchaseOrder."No.";
+
+        ProvidingCard.OpenEdit();
+        ProvidingCard.GoToRecord(ProvidingHeader);
+        ProvidingCard."Get Document Header".SetValue(true);
+        ProvidingCard.GetLines.Invoke();
+        ProvidingCard.Close();
+
+        Assert.IsTrue(ProvidingHeader.Get(ProvidingHeader."No."), 'Reload the same providing document.');
+        ProvidingHeader.TestField("Get Document Header", true);
+        AssertComponentDetailCount(ProvidingHeader."No.", 0);
+        Assert.IsTrue(ComponentLine.Get(PurchaseOrder."Document Type", PurchaseOrder."No.", 10000, 10000), 'The original purchase component must still exist.');
+        ComponentLine.TestField("In Providing Document", false);
+    end;
+
+    /// <summary>Task 49891: No eligible orders is a no-op and registration still prevents retrieval.</summary>
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure GetComponentsByOrderWithNoCandidateOrRegistered()
+    var
+        ProvidingHeader: Record "BET FN Component Providing Hdr";
+        PurchaseOrder: Record "Purchase Header";
+        ItemVariant: Record "Item Variant";
+        ComponentLocation: Record Location;
+        ProvidingMgt: Codeunit "BET FN Component Providing Mgt";
+    begin
+        CreateComponentSelectionFixture(ProvidingHeader, PurchaseOrder, ItemVariant, ComponentLocation);
+        ProvidingHeader.Validate("Get Document Header", true);
+        ProvidingHeader.Validate("Purchase Order No.", PurchaseOrder."No.");
+        ProvidingHeader.Modify(false);
+
+        ProvidingMgt.CreateComponentProvidingLinesFromPurchaseOrder(ProvidingHeader);
+
+        AssertComponentDetailCount(ProvidingHeader."No.", 0);
+        ProvidingHeader.Validate("Weekly Planning", true);
+        asserterror ProvidingMgt.CreateComponentProvidingLinesFromPurchaseOrder(ProvidingHeader);
+        Assert.ExpectedError(ProvidingHeader.FieldCaption("Purchase Order No."));
+
+        Clear(ProvidingHeader);
+        CreateComponentSelectionFixture(ProvidingHeader, PurchaseOrder, ItemVariant, ComponentLocation);
+        ProvidingHeader.Validate("Get Document Header", true);
+        ProvidingHeader.Validate("Purchase Order No.", PurchaseOrder."No.");
+        ProvidingHeader.Validate("Providing Registered", true);
+        ProvidingHeader.Modify(false);
+        asserterror ProvidingMgt.CreateComponentProvidingLinesFromPurchaseOrder(ProvidingHeader);
+        Assert.ExpectedErrorCode('TestField');
+    end;
+
+    [ModalPageHandler]
+    procedure SelectComponentPurchaseOrder(var OrderLookup: TestPage "BET FN Get Comp Purch Orders")
+    var
+        SelectedOrderIsFirst: Boolean;
+    begin
+        Assert.IsTrue(OrderLookup.First(), 'The lookup must contain eligible orders.');
+        SelectedOrderIsFirst := OrderLookup."No.".Value() = SelectedComponentOrderNo;
+        if not SelectedOrderIsFirst then
+            OrderLookup."No.".AssertEquals(OtherComponentOrderNo);
+        Assert.IsTrue(OrderLookup.Next(), 'Both eligible orders must be listed.');
+        if SelectedOrderIsFirst then
+            OrderLookup."No.".AssertEquals(OtherComponentOrderNo)
+        else
+            OrderLookup."No.".AssertEquals(SelectedComponentOrderNo);
+        Assert.IsFalse(OrderLookup.Next(), 'Do not show duplicate or ineligible orders.');
+
+        Assert.IsTrue(OrderLookup.First(), 'Return to the first order.');
+        if not SelectedOrderIsFirst then
+            Assert.IsTrue(OrderLookup.Next(), 'Select the order with two eligible components.');
+        OrderLookup.OK().Invoke();
+    end;
+
+    [ModalPageHandler]
+    procedure SelectFirstPurchaseComponent(var ComponentLookup: TestPage "BET FN Get Purchase Comp Lns")
+    begin
+        Assert.IsTrue(ComponentLookup.First(), 'The first component must be available.');
+        ComponentLookup."Outstanding Quantity".AssertEquals(2);
+        ComponentLookup.OK().Invoke();
+    end;
+
+    [ModalPageHandler]
+    procedure CancelComponentPurchaseOrder(var OrderLookup: TestPage "BET FN Get Comp Purch Orders")
+    begin
+        Assert.IsTrue(OrderLookup.First(), 'An eligible order must be available before cancelling.');
+        OrderLookup."No.".AssertEquals(SelectedComponentOrderNo);
+        Assert.IsFalse(OrderLookup.Next(), 'Only the order specified on the providing document may be selected.');
+        OrderLookup.Cancel().Invoke();
+    end;
+
+    local procedure CreateComponentSelectionFixture(var ProvidingHeader: Record "BET FN Component Providing Hdr"; var PurchaseOrder: Record "Purchase Header"; var ItemVariant: Record "Item Variant"; var ComponentLocation: Record Location)
+    var
+        ProvidingSetup: Record "BET FN Providing Setup";
+        Item: Record Item;
+        Colour: Record "BET FN Colour";
+        AssignedColour: Record "BET FN Colours Assigned";
+        Vendor: Record Vendor;
+        VendorLocation: Record Location;
+    begin
+        if not ProvidingSetup.Get() then
+            ProvidingSetup.Insert(false);
+        ProvidingSetup.Validate("Component Providing Nos.", '');
+        ProvidingSetup.Modify(false);
+
+        LibraryInventory.CreateItemWithoutVAT(Item);
+        Item.Validate("BET FN Providing Unit Of Meas", Item."Base Unit of Measure");
+        Item.Modify(true);
+        InventoryScenario.CreateColour(Colour);
+        InventoryScenario.CreateAssignedColour(AssignedColour, Item, Colour);
+        LibraryInventory.CreateItemVariant(ItemVariant, Item."No.");
+        ItemVariant.Validate("BET FN Colour", Colour.Code);
+        ItemVariant.Modify(true);
+
+        LibraryWarehouse.CreateLocationWMS(ComponentLocation, false, false, false, false, false);
+        LibraryWarehouse.CreateLocationWMS(VendorLocation, false, false, false, false, false);
+        LibraryPurchase.CreateVendor(Vendor);
+        Vendor.Validate("BET FN Prodctn Comp Loc Code", VendorLocation.Code);
+        Vendor.Modify(true);
+        LibraryPurchase.CreatePurchHeader(PurchaseOrder, PurchaseOrder."Document Type"::Order, Vendor."No.");
+
+        ProvidingHeader.Validate("No.", LibraryUtility.GenerateRandomCode(ProvidingHeader.FieldNo("No."), Database::"BET FN Component Providing Hdr"));
+        ProvidingHeader.Validate("Vendor No.", Vendor."No.");
+        ProvidingHeader.Validate("Providing Date Filter", WorkDate());
+        ProvidingHeader.Insert(false);
+    end;
+
+    local procedure CreateComponentCandidate(PurchaseOrder: Record "Purchase Header"; ItemVariant: Record "Item Variant"; ComponentLocationCode: Code[10]; VendorLocationCode: Code[10]; OrderLineNo: Integer; ProvidingDate: Date; QuantityBase: Decimal; AlreadyAssigned: Boolean)
+    var
+        ComponentLine: Record "BET FN Purchase Component Line";
+        Item: Record Item;
+    begin
+        Item.Get(ItemVariant."Item No.");
+        ComponentLine."Document Type" := PurchaseOrder."Document Type";
+        ComponentLine."Document No." := PurchaseOrder."No.";
+        ComponentLine."Document Line No." := OrderLineNo;
+        ComponentLine."Line No." := 10000;
+        ComponentLine."Item No." := Item."No.";
+        ComponentLine."Variant Code" := ItemVariant.Code;
+        ComponentLine."Unit of Measure Code" := Item."Base Unit of Measure";
+        ComponentLine."Qty. per Unit of Measure" := 1;
+        ComponentLine."Outstanding Quantity (Base)" := QuantityBase;
+        ComponentLine."Providing Date" := ProvidingDate;
+        ComponentLine."Component Location Code" := ComponentLocationCode;
+        ComponentLine."Vendor Component Location Code" := VendorLocationCode;
+        ComponentLine."In Providing Document" := AlreadyAssigned;
+        ComponentLine.Insert(false);
+    end;
+
+    local procedure CreateRegisteredComponentTransfer(ProvidingNo: Code[20]; PurchaseOrderNo: Code[20]; OrderLineNo: Integer; DetailLineNo: Integer; PlannedQty: Decimal)
+    var
+        ProvidingDetail: Record "BET FN Component Prov Dtl Ln";
+    begin
+        ProvidingDetail.Validate("Document No.", ProvidingNo);
+        ProvidingDetail.Validate("Document Line No.", 10000);
+        ProvidingDetail.Validate("Line No.", DetailLineNo);
+        ProvidingDetail.Validate("Purch. Comp. Document Type", ProvidingDetail."Purch. Comp. Document Type"::Order);
+        ProvidingDetail.Validate("Purch. Comp. Document No.", PurchaseOrderNo);
+        ProvidingDetail.Validate("Purch. Comp. Document Line No.", OrderLineNo);
+        ProvidingDetail.Validate("Purch. Comp. Line No.", 10000);
+        ProvidingDetail.Validate("Transfer Qty. Planned", PlannedQty);
+        ProvidingDetail.Insert(false);
+    end;
+
+    local procedure AssertComponentDetailCount(ProvidingNo: Code[20]; ExpectedCount: Integer)
+    var
+        ProvidingDetail: Record "BET FN Component Prov Dtl Ln";
+    begin
+        ProvidingDetail.SetRange("Document No.", ProvidingNo);
+        Assert.AreEqual(ExpectedCount, ProvidingDetail.Count(), 'Check the number of components assigned to this document.');
+    end;
+
+    local procedure AssertProvidedComponent(ProvidingNo: Code[20]; PurchaseOrderNo: Code[20]; OrderLineNo: Integer; ExpectedQuantity: Decimal)
+    var
+        ProvidingDetail: Record "BET FN Component Prov Dtl Ln";
+        ComponentLine: Record "BET FN Purchase Component Line";
+    begin
+        ProvidingDetail.SetRange("Document No.", ProvidingNo);
+        ProvidingDetail.SetRange("Purch. Comp. Document Type", ProvidingDetail."Purch. Comp. Document Type"::Order);
+        ProvidingDetail.SetRange("Purch. Comp. Document No.", PurchaseOrderNo);
+        ProvidingDetail.SetRange("Purch. Comp. Document Line No.", OrderLineNo);
+        ProvidingDetail.SetRange("Purch. Comp. Line No.", 10000);
+        Assert.IsTrue(ProvidingDetail.FindFirst(), 'The selected purchase component must be linked to the providing document.');
+        ProvidingDetail.TestField("Quantity Provided", ExpectedQuantity);
+        Assert.IsTrue(ComponentLine.Get(ComponentLine."Document Type"::Order, PurchaseOrderNo, OrderLineNo, 10000), 'The linked purchase component must still exist.');
+        ComponentLine.TestField("In Providing Document", true);
     end;
 
     /// <summary>Missing cached purchase locations are recreated with their original warehouse requirements.</summary>

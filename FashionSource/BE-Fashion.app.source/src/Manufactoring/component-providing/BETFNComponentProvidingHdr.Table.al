@@ -150,6 +150,11 @@ table 5407832 "BET FN Component Providing Hdr"
             Caption = 'Canceled';
             ToolTip = 'Specifies if the providing is canceled.';
         }
+        field(205; "Get Document Header"; Boolean)
+        {
+            Caption = 'Get Document Header';
+            ToolTip = 'Specifies whether the Get Components action shows purchase orders instead of component lines.';
+        }
 
     }
 

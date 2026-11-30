@@ -121,16 +121,21 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             PurchaseComponentLine_LT.FilterGroup(0);
             FillTempPurchaseComponentLinesForSelection(ComponentProvidingHeader_PT, PurchaseComponentLine_LT, TEMPPurchaseComponentLineForSelection_LTT);
 
-            Clear(GetPurchaseComponentLines_LP);
-            GetPurchaseComponentLines_LP.SetTempPurchaseComponentLines(TEMPPurchaseComponentLineForSelection_LTT);
-            GetPurchaseComponentLines_LP.LookupMode(true);
-            if GetPurchaseComponentLines_LP.RunModal() <> Action::LookupOK then
-                exit;
+            if ComponentProvidingHeader_PT."Get Document Header" then begin
+                if not SelectPurchaseOrderComponents(TEMPPurchaseComponentLineForSelection_LTT, TEMPPurchaseComponentLine_LTT) then
+                    exit;
+            end else begin
+                Clear(GetPurchaseComponentLines_LP);
+                GetPurchaseComponentLines_LP.SetTempPurchaseComponentLines(TEMPPurchaseComponentLineForSelection_LTT);
+                GetPurchaseComponentLines_LP.LookupMode(true);
+                if GetPurchaseComponentLines_LP.RunModal() <> Action::LookupOK then
+                    exit;
 
-            TEMPPurchaseComponentLine_LTT.Reset();
-            TEMPPurchaseComponentLine_LTT.DeleteAll();
+                TEMPPurchaseComponentLine_LTT.Reset();
+                TEMPPurchaseComponentLine_LTT.DeleteAll();
 
-            GetPurchaseComponentLines_LP.GetTemporayTable(TEMPPurchaseComponentLine_LTT);
+                GetPurchaseComponentLines_LP.GetTemporayTable(TEMPPurchaseComponentLine_LTT);
+            end;
         end;
 
         TEMPPurchaseComponentLine_LTT.Reset();
@@ -228,6 +233,46 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
         //### Berechnung der Bestände und Vorbelegung der Mengen
         UpdateInventory(ComponentProvidingHeader_PT, false, false);
+    end;
+
+    local procedure SelectPurchaseOrderComponents(var TempComponentForSelection: Record "BET FN Purchase Component Line" temporary; var TempSelectedComponent: Record "BET FN Purchase Component Line" temporary): Boolean
+    var
+        PurchaseHeader: Record "Purchase Header";
+        TempPurchaseOrder: Record "Purchase Header" temporary;
+        TempSelectedPurchaseOrder: Record "Purchase Header" temporary;
+        GetCompPurchOrders: Page "BET FN Get Comp Purch Orders";
+    begin
+        TempComponentForSelection.SetRange("Document Type", TempComponentForSelection."Document Type"::Order);
+        if TempComponentForSelection.FindSet() then
+            repeat
+                if not TempPurchaseOrder.Get(TempComponentForSelection."Document Type", TempComponentForSelection."Document No.") then
+                    if PurchaseHeader.Get(TempComponentForSelection."Document Type", TempComponentForSelection."Document No.") then begin
+                        TempPurchaseOrder := PurchaseHeader;
+                        TempPurchaseOrder.Insert(false);
+                    end;
+            until TempComponentForSelection.Next() = 0;
+
+        if TempPurchaseOrder.IsEmpty() then
+            exit(false);
+
+        GetCompPurchOrders.SetPurchaseOrders(TempPurchaseOrder);
+        GetCompPurchOrders.LookupMode(true);
+        if GetCompPurchOrders.RunModal() <> Action::LookupOK then
+            exit(false);
+
+        GetCompPurchOrders.GetSelectedPurchaseOrders(TempSelectedPurchaseOrder);
+        if TempSelectedPurchaseOrder.FindSet() then
+            repeat
+                TempComponentForSelection.SetRange("Document Type", TempSelectedPurchaseOrder."Document Type");
+                TempComponentForSelection.SetRange("Document No.", TempSelectedPurchaseOrder."No.");
+                if TempComponentForSelection.FindSet() then
+                    repeat
+                        TempSelectedComponent := TempComponentForSelection;
+                        TempSelectedComponent.Insert(false);
+                    until TempComponentForSelection.Next() = 0;
+            until TempSelectedPurchaseOrder.Next() = 0;
+
+        exit(not TempSelectedComponent.IsEmpty());
     end;
 
     local procedure FillTempPurchaseComponentLinesForSelection(ComponentProvidingHeader: Record "BET FN Component Providing Hdr"; var PurchaseComponentLine: Record "BET FN Purchase Component Line"; var TEMPPurchaseComponentLine: Record "BET FN Purchase Component Line" temporary)
