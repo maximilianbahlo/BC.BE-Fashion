@@ -1,7 +1,7 @@
 {
-  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.1/.Modules/settings.schema.json",
   "type": "AppSource App",
-  "templateSha": "ec2cf5036cb6ffe19c9717f4f9065188e76eb04c",
+  "templateSha": "cc3f6cac2f5ae263ddd13d080c048b320b62ee59",
   "templateUrl": "https://github.com/BE-terna-OneBC/BE-terna-AL-Go-Template@main",
   "artifact": "bcartifacts/Sandbox/29.1.57326.58076/de/latest",
   "repoVersion": "29.1",

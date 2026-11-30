@@ -1,7 +1,7 @@
 {
+  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.1/.Modules/settings.schema.json",
   "skipUpgrade": true,
   "doNotPublishApps": true,
-  "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.0/.Modules/settings.schema.json",
   "country": "de",
   "projectName": "FashionModule-WAIRConnector",
   "enableAppSourceCop": false,
