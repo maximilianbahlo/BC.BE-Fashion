@@ -100,6 +100,14 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
     //         CurrPage.SaveRecord();
     // end;
 
+    /// <summary>Shows the scanned sales line on the subpage.</summary>
+    /// <param name="SalesLine">The scanned sales line.</param>
+    internal procedure BETFNShowScannedLine(SalesLine: Record "Sales Line")
+    begin
+        CurrPage.SetRecord(SalesLine);
+        CurrPage.Update(false);
+    end;
+
     /// <summary>
     /// BETFNFindLastRecord.
     /// </summary>

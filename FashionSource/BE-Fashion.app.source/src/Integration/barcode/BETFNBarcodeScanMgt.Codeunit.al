@@ -24,8 +24,20 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     procedure InsertEANFromBarcodeToSalesLine(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     var
+        SalesLine: Record "Sales Line";
+    begin
+        InsertEANFromBarcodeToSalesLine(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P, SalesLine);
+    end;
+
+    /// <summary>Processes the scan and returns the affected sales line, including its key if deleted.</summary>
+    /// <param name="Barcode_P">The scanned barcode, cleared after processing.</param>
+    /// <param name="SalesHeader_PT">The sales document receiving the scan.</param>
+    /// <param name="IsCancel_P">Whether to cancel a previous scan.</param>
+    /// <param name="ReturnReason_P">The return reason for the sales line.</param>
+    /// <param name="SalesLine_PT">The affected sales line.</param>
+    procedure InsertEANFromBarcodeToSalesLine(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10]; var SalesLine_PT: Record "Sales Line")
+    var
         IdentCard_LT: Record "BET FN Identification Card";
-        SalesLine_LT: Record "Sales Line";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
         VariantCode_L: Code[10];
@@ -36,6 +48,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
     begin
+        Clear(SalesLine_PT);
         SalesHeader_PT.TestStatusOpen();
 
         IsHandled := false;
@@ -51,124 +64,149 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 Error(NoMasterDataFoundErr, Barcode_P);
         end;
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("Document No.", Type, "No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        SalesLine_LT.SetRange("No.", ItemNo_L);
-        SalesLine_LT.SetRange("Variant Code", VariantCode_L);
-        SalesLine_LT.SetRange("Return Reason Code", ReturnReason_P);
+        SalesLine_PT.Reset();
+        SalesLine_PT.SetCurrentKey("Document No.", Type, "No.");
+        SalesLine_PT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_PT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine_PT.SetRange(Type, SalesLine_PT.Type::Item);
+        SalesLine_PT.SetRange("No.", ItemNo_L);
+        SalesLine_PT.SetRange("Variant Code", VariantCode_L);
+        SalesLine_PT.SetRange("Return Reason Code", ReturnReason_P);
 
         case SalesHeader_PT."Document Type" of
             SalesHeader_PT."Document Type"::Invoice:
                 begin
-                    SalesLine_LT.SetRange("Shipment No.", '');
-                    SalesLine_LT.SetRange("Shipment Line No.", 0);
+                    SalesLine_PT.SetRange("Shipment No.", '');
+                    SalesLine_PT.SetRange("Shipment Line No.", 0);
                 end;
             SalesHeader_PT."Document Type"::"Credit Memo":
                 begin
-                    SalesLine_LT.SetRange("Return Receipt No.", '');
-                    SalesLine_LT.SetRange("Return Receipt Line No.", 0);
+                    SalesLine_PT.SetRange("Return Receipt No.", '');
+                    SalesLine_PT.SetRange("Return Receipt Line No.", 0);
                 end;
         end;
-        OnAfterFilterSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
-        SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
+        OnAfterFilterSalesLine(SalesLine_PT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+        SalesLine_PT.ReadIsolation(SalesLine_PT.ReadIsolation::UpdLock);
 
-        if SalesLine_LT.FindFirst() then begin
+        if SalesLine_PT.FindFirst() then begin
             if not IsCancel_P then begin
                 if not OpenMatrix_G then
-                    SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity + 1);
+                    SalesLine_PT.Validate(Quantity, SalesLine_PT.Quantity + 1);
             end else begin
                 if (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
-                    IdentNoMgt_LC.ReduceReservationEntry(SalesLine_LT, IdentCard_LT);
+                    IdentNoMgt_LC.ReduceReservationEntry(SalesLine_PT, IdentCard_LT);
                 end;
-                if SalesLine_LT.Quantity > 0 then
-                    SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity - 1)
+                if SalesLine_PT.Quantity > 0 then
+                    SalesLine_PT.Validate(Quantity, SalesLine_PT.Quantity - 1)
                 else
                     Error(CancellationNotPossibleErr);
             end;
-            SalesLine_LT.Modify();
+            SalesLine_PT.Modify();
 
-            if SalesLine_LT.Quantity = 0 then
-                SalesLine_LT.Delete(true);
+            if SalesLine_PT.Quantity = 0 then
+                SalesLine_PT.Delete(true);
 
-            if (SalesLine_LT."No." <> '') and OpenMatrix_G then begin
+            if (SalesLine_PT."No." <> '') and OpenMatrix_G then begin
                 Commit(); // preserve sales line before opening matrix
-                if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
+                if SlsLineMatrix_LP.SetSalesLine(SalesLine_PT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
-            OnAfterUpdatedSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+            OnAfterUpdatedSalesLine(SalesLine_PT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
         end else begin
             if IsCancel_P then
                 Error(CancellationNotPossibleErr);
 
-            SalesLine_LT.Reset();
-            SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-            SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+            SalesLine_PT.Reset();
+            SalesLine_PT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            SalesLine_PT.SetRange("Document Type", SalesHeader_PT."Document Type");
+            SalesLine_PT.SetRange("Document No.", SalesHeader_PT."No.");
 
-            SalesLine_LT.ReadIsolation(SalesLine_LT.ReadIsolation::UpdLock);
+            SalesLine_PT.ReadIsolation(SalesLine_PT.ReadIsolation::UpdLock);
 
-            if SalesLine_LT.FindLast() then
-                NextLineNo_L := SalesLine_LT."Line No." + 10000
+            if SalesLine_PT.FindLast() then
+                NextLineNo_L := SalesLine_PT."Line No." + 10000
             else
                 NextLineNo_L := 10000;
 
-            SalesLine_LT.Init();
-            SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
-            SalesLine_LT."Document No." := SalesHeader_PT."No.";
-            SalesLine_LT."Line No." := NextLineNo_L;
+            SalesLine_PT.Init();
+            SalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
+            SalesLine_PT."Document No." := SalesHeader_PT."No.";
+            SalesLine_PT."Line No." := NextLineNo_L;
 
-            SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
-            SalesLine_LT.Validate("No.", ItemNo_L);
-            SalesLine_LT.Validate("Variant Code", VariantCode_L);
+            SalesLine_PT.Validate(Type, SalesLine_PT.Type::Item);
+            SalesLine_PT.Validate("No.", ItemNo_L);
+            SalesLine_PT.Validate("Variant Code", VariantCode_L);
 
             if BETFNBarcodeScanSource = BETFNBarcodeScanSource::GTIN then
-                SalesLine_LT."BET FN GTIN Code" := Barcode_P;
+                SalesLine_PT."BET FN GTIN Code" := Barcode_P;
 
             if not OpenMatrix_G then
-                SalesLine_LT.Validate(Quantity, 1);
+                SalesLine_PT.Validate(Quantity, 1);
 
             if ReturnReason_P <> '' then
-                SalesLine_LT.Validate("Return Reason Code", ReturnReason_P);
+                SalesLine_PT.Validate("Return Reason Code", ReturnReason_P);
 
-            SalesLine_LT.Insert(true);
+            SalesLine_PT.Insert(true);
 
-            OnAfterInsertedSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+            OnAfterInsertedSalesLine(SalesLine_PT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
 
             if OpenMatrix_G then begin
                 Commit(); // preserve sales line before opening matrix
-                if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
+                if SlsLineMatrix_LP.SetSalesLine(SalesLine_PT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
         end;
 
         if not OpenMatrix_G and (BETFNBarcodeScanSource = BETFNBarcodeScanSource::"Identification Card") then
-            if (SalesLine_LT.Quantity <> 0) and not IsCancel_P then begin
+            if (SalesLine_PT.Quantity <> 0) and not IsCancel_P then begin
                 IdentCard_LT.Get(Barcode_P);
-                IdentNoMgt_LC.InsertReservationEntry(SalesLine_LT, IdentCard_LT, 1);
+                IdentNoMgt_LC.InsertReservationEntry(SalesLine_PT, IdentCard_LT, 1);
             end;
 
-        OnAfterEANFromBarcodeToSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+        OnAfterEANFromBarcodeToSalesLine(SalesLine_PT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
         Barcode_P := '';
     end;
 
     procedure InsertSalesLineFromScanfield(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
+    var
+        SalesLine: Record "Sales Line";
     begin
+        InsertSalesLineFromScanfield(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P, SalesLine);
+    end;
+
+    /// <summary>Processes a nonempty scan and returns the affected sales line.</summary>
+    /// <param name="Barcode_P">The scanned barcode, cleared after processing.</param>
+    /// <param name="SalesHeader_PT">The sales document receiving the scan.</param>
+    /// <param name="IsCancel_P">Whether to cancel a previous scan.</param>
+    /// <param name="ReturnReason_P">The return reason for the sales line.</param>
+    /// <param name="SalesLine">The affected sales line, or an empty record for an empty scan.</param>
+    procedure InsertSalesLineFromScanfield(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10]; var SalesLine: Record "Sales Line")
+    begin
+        Clear(SalesLine);
         if Barcode_P = '' then
             exit;
 
         SalesHeader_PT.TestStatusOpen();
 
-        InsertEANFromBarcodeToSalesLine(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P);
+        InsertEANFromBarcodeToSalesLine(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P, SalesLine);
     end;
 
     procedure InsertEANFromBarcodeToTransLine(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
     var
+        TransferLine: Record "Transfer Line";
+    begin
+        InsertEANFromBarcodeToTransLine(Barcode_P, TransferHeader_PT, IsCancel_P, TransferLine);
+    end;
+
+    /// <summary>Processes the scan and returns the affected transfer line, including its key if deleted.</summary>
+    /// <param name="Barcode_P">The scanned barcode, cleared after processing.</param>
+    /// <param name="TransferHeader_PT">The transfer document receiving the scan.</param>
+    /// <param name="IsCancel_P">Whether to cancel a previous scan.</param>
+    /// <param name="TransferLine_LT">The affected transfer line.</param>
+    procedure InsertEANFromBarcodeToTransLine(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean; var TransferLine_LT: Record "Transfer Line")
+    var
         IdentCard_LT: Record "BET FN Identification Card";
-        TransferLine_LT: Record "Transfer Line";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
         BETFNPullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
         VariantCode_L: Code[10];
@@ -179,6 +217,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
     begin
+        Clear(TransferLine_LT);
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
 
         IsHandled := false;
@@ -276,13 +315,26 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     end;
 
     procedure InsertTransLineFromScanfield(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
+    var
+        TransferLine: Record "Transfer Line";
     begin
+        InsertTransLineFromScanfield(Barcode_P, TransferHeader_PT, IsCancel_P, TransferLine);
+    end;
+
+    /// <summary>Processes a nonempty scan and returns the affected transfer line.</summary>
+    /// <param name="Barcode_P">The scanned barcode, cleared after processing.</param>
+    /// <param name="TransferHeader_PT">The transfer document receiving the scan.</param>
+    /// <param name="IsCancel_P">Whether to cancel a previous scan.</param>
+    /// <param name="TransferLine">The affected transfer line, or an empty record for an empty scan.</param>
+    procedure InsertTransLineFromScanfield(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean; var TransferLine: Record "Transfer Line")
+    begin
+        Clear(TransferLine);
         if Barcode_P = '' then
             exit;
 
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
 
-        InsertEANFromBarcodeToTransLine(Barcode_P, TransferHeader_PT, IsCancel_P);
+        InsertEANFromBarcodeToTransLine(Barcode_P, TransferHeader_PT, IsCancel_P, TransferLine);
     end;
 
     procedure InsertEANFromBarcodeToPurch(var Barcode_P: Code[20]; PurchHeader_PT: Record "Purchase Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])

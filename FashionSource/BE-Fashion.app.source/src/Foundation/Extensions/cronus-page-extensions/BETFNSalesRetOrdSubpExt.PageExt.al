@@ -344,6 +344,14 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
         CurrPage.SetSelectionFilter(SalesLine_PT);
     end;
 
+    /// <summary>Shows the scanned sales line on the subpage.</summary>
+    /// <param name="SalesLine">The scanned sales line.</param>
+    internal procedure BETFNShowScannedLine(SalesLine: Record "Sales Line")
+    begin
+        CurrPage.SetRecord(SalesLine);
+        CurrPage.Update(false);
+    end;
+
     /// <summary>
     /// BETFNFindLastRecord.
     /// </summary>

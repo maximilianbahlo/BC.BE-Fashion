@@ -174,6 +174,14 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
     }
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+    /// <summary>Shows the scanned transfer line on the subpage.</summary>
+    /// <param name="TransferLine">The scanned transfer line.</param>
+    internal procedure BETFNShowScannedLine(TransferLine: Record "Transfer Line")
+    begin
+        CurrPage.SetRecord(TransferLine);
+        CurrPage.Update(false);
+    end;
+
     /// <summary>
     /// BETFNFindLastRecord.
     /// </summary>

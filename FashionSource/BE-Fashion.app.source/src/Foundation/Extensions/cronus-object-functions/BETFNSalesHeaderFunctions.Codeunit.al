@@ -163,6 +163,25 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit(Format(PageStyle::Standard));
     end;
 
+    /// <summary>Returns the scanned sales line if it should be shown and still exists on the document.</summary>
+    /// <param name="SalesHeader">The document containing the scanned line.</param>
+    /// <param name="SalesLine">The scanned line, refreshed if it can be shown.</param>
+    /// <returns>True if the scanned line should be shown.</returns>
+    internal procedure GetScannedSalesLineToFocus(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        SalesLine.Reset();
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup."Focus Scanned Line" or (SalesLine."Line No." = 0) or
+           (SalesLine."Document Type" <> SalesHeader."Document Type") or (SalesLine."Document No." <> SalesHeader."No.")
+        then
+            exit(false);
+
+        exit(SalesLine.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No."));
+    end;
+
     procedure GetLastScanInformation(SalesHeader: Record "Sales Header"; GTIN: Code[50]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastGTIN: Code[50]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";

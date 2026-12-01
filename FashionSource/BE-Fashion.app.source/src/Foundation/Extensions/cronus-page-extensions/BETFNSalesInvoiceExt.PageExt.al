@@ -129,7 +129,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                         Rec.Modify(true);
                         Barcode_L := CopyStr(Barcode_G, 1, MaxStrLen(Barcode_L));
 
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, '');
+                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, '', SalesLine_LT);
 
                         SalesHeaderFunctions_LC.GetLastScanInformation(Rec, Barcode_L,
                                                   LastScanItemNo_G,
@@ -144,9 +144,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
 
                         Clear(Barcode_G);
                         Cancel_G := false;
-
-                        CurrPage.Update(false);
-                        CurrPage.SalesLines.Page.BETFNFindLastRecord();
+                        UpdateScannedLinePosition(SalesLine_LT);
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
@@ -296,4 +294,15 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
         QtyTotalScanned_G: Decimal;
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[50];
+
+    local procedure UpdateScannedLinePosition(SalesLine: Record "Sales Line")
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        CurrPage.Update(false);
+        if BETFNSalesHeaderFunctions.GetScannedSalesLineToFocus(Rec, SalesLine) then
+            CurrPage.SalesLines.Page.BETFNShowScannedLine(SalesLine)
+        else
+            CurrPage.SalesLines.Page.BETFNFindLastRecord();
+    end;
 }

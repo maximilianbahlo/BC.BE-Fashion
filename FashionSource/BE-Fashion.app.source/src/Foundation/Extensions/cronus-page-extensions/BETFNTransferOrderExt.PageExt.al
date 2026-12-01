@@ -462,8 +462,10 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         BETFNInsertTransLineRunner.SetParameters(Barcode_L, Rec, Cancel_G);
         if not BETFNInsertTransLineRunner.Run() then
             PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText())
-        else
+        else begin
+            BETFNInsertTransLineRunner.GetScannedLine(TransferLine_LT);
             PlaySound(Enum::"BET ADD AudioType"::Success, '');
+        end;
 
         Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
@@ -478,9 +480,19 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                                            QtyTotalScanned_G);
 
         Cancel_G := false;
-        CurrPage.Update(false);
-        CurrPage.TransferLines.Page.BETFNFindLastRecord();
+        UpdateScannedLinePosition(TransferLine_LT);
         CurrPage.BETFNScanField.Focus();
+    end;
+
+    local procedure UpdateScannedLinePosition(TransferLine: Record "Transfer Line")
+    var
+        BETFNTransferHeaderFunctions: Codeunit "BET FN Transfer Header Funcs";
+    begin
+        CurrPage.Update(false);
+        if BETFNTransferHeaderFunctions.GetScannedTransferLineToFocus(Rec, TransferLine) then
+            CurrPage.TransferLines.Page.BETFNShowScannedLine(TransferLine)
+        else
+            CurrPage.TransferLines.Page.BETFNFindLastRecord();
     end;
 
     /// <summary>

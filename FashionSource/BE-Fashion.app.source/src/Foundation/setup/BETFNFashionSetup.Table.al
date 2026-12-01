@@ -1522,6 +1522,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Disable Credit Memo with Orders';
             ToolTip = 'Specifies whether return postings with credit memos will be done with BC standard functionality to reset orders or the update will be skipped.';
         }
+        field(157; "Focus Scanned Line"; Boolean)
+        {
+            Caption = 'Focus Scanned Line';
+            ToolTip = 'Specifies whether document lines show the line affected by a barcode scan instead of the last line.';
+        }
     }
 
     keys

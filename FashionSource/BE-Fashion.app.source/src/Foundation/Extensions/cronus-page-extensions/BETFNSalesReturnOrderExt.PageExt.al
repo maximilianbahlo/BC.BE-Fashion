@@ -116,7 +116,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         Rec.Modify(true);
                         Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, ReturnReason_G);
+                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, ReturnReason_G, SalesLine_LT);
 
                         Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
@@ -132,8 +132,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
                         Cancel_G := false;
 
-                        CurrPage.Update(false);
-                        CurrPage.SalesLines.Page.BETFNFindLastRecord();
+                        UpdateScannedLinePosition(SalesLine_LT);
                         CurrPage.BETFNScanField.Focus();
                     end;
                 }
@@ -464,6 +463,17 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[50];
         ReturnReasonText_G: Text[100];
+
+    local procedure UpdateScannedLinePosition(SalesLine: Record "Sales Line")
+    var
+        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        CurrPage.Update(false);
+        if BETFNSalesHeaderFunctions.GetScannedSalesLineToFocus(Rec, SalesLine) then
+            CurrPage.SalesLines.Page.BETFNShowScannedLine(SalesLine)
+        else
+            CurrPage.SalesLines.Page.BETFNFindLastRecord();
+    end;
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var

@@ -166,7 +166,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                         Rec.Modify(true);
                         Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
-                        BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G);
+                        BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G, TransferLine_LT);
 
                         Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
@@ -181,8 +181,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                                                    QtyTotalScanned_G);
 
                         Cancel_G := false;
-                        CurrPage.Update(false);
-                        CurrPage.TransferLines.Page.BETFNFindLastRecord();
+                        UpdateScannedLinePosition(TransferLine_LT);
                         CurrPage.BETFNScanField.Focus();
                     end;
                 }
@@ -737,6 +736,17 @@ page 5407574 "BET FN Mobile Transfer Order"
 
     protected var
         EnableTransferFields: Boolean;
+
+    local procedure UpdateScannedLinePosition(TransferLine: Record "Transfer Line")
+    var
+        BETFNTransferHeaderFunctions: Codeunit "BET FN Transfer Header Funcs";
+    begin
+        CurrPage.Update(false);
+        if BETFNTransferHeaderFunctions.GetScannedTransferLineToFocus(Rec, TransferLine) then
+            CurrPage.TransferLines.Page.BETFNShowScannedLine(TransferLine)
+        else
+            CurrPage.TransferLines.Page.BETFNFindLastRecord();
+    end;
 
     local procedure SetDocNoVisible()
     var

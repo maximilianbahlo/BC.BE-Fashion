@@ -126,6 +126,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Show Lot Fields in Documents"; Rec."Show Lot Fields in Documents")
                 {
                 }
+                field("Focus Scanned Line"; Rec."Focus Scanned Line")
+                {
+                }
             }
             group(Availability)
             {
