@@ -688,10 +688,18 @@ codeunit 5232633 "Fashion Availability Calc" implements "I Availability Calculat
     /// <param name="ProductPlanningEntryNo"></param>
     local procedure GetProductPlanning(SalesLine: Record "Sales Line"; DateForOverduePositiveAdjustments: Date; var PlanAvailabilityDate: Date; var ProductPlanningEntryNo: Integer)
     var
+        Item: Record Item;
         ProductDeliveryPlan: Record "Product Delivery Planning";
-        ProdDelivPlanningMgt: Codeunit "Prod Deliv Planning Mgt";
         AvailabilityDocumentHelper: Codeunit "Availability Document Helper";
+        ProdDelivPlanningMgt: Codeunit "Prod Deliv Planning Mgt";
     begin
+        if (SalesLine."No." <> '') and ((SalesLine."Item Category Code" = '') or (SalesLine."BET FN Division" = '')) then begin
+            Item.Get(SalesLine."No.");
+            SalesLine."Item Category Code" := Item."Item Category Code";
+            SalesLine."BET FN Division" := Item."BET FN Division";
+            SalesLine."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
+        end;
+
         // Use new flexible Search Priority logic (Season-based search is obsolete)
         // Note: ICDS Company Name cross-company logic not yet implemented in new system
         AvailabilityDocumentHelper.SetCurrentCompany(SalesLine);
