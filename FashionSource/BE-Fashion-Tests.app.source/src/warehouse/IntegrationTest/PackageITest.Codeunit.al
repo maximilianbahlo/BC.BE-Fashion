@@ -122,6 +122,43 @@ codeunit 92018 "Package ITest"
         Assert.RecordIsNotEmpty(BETFNPackageHeaderArchive);
     end;
 
+    [Test]
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure PackageScanAddsAndCancelsPackage()
+    var
+        Location: Record Location;
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        BETFNPackageScanHeader: Record "BET FN Package Scan Header";
+        BETFNPackageScanLine: Record "BET FN Package Scan Line";
+        TempScanDocumentBuffer: Record "BET FN Scan Document Buffer";
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+    begin
+        LibraryWarehouse.CreateLocation(Location);
+        BETFNPackageHeaderArchive."No." := CopyStr(DelChr(Format(CreateGuid()), '=', '{}-'), 1, MaxStrLen(BETFNPackageHeaderArchive."No."));
+        BETFNPackageHeaderArchive."BET FN Receiving Location Code" := Location.Code;
+        BETFNPackageHeaderArchive.Insert(false);
+
+        BETFNPackageScanHeader."No." := BETFNPackageHeaderArchive."No.";
+        BETFNPackageScanHeader."Document Type" := BETFNPackageScanHeader."Document Type"::Receive;
+        BETFNPackageScanHeader.Insert(false);
+
+        TempScanDocumentBuffer."Scan Input" := BETFNPackageHeaderArchive."No.";
+        TempScanDocumentBuffer.Barcode := BETFNPackageHeaderArchive."No.";
+        BETFNPackageScanMgt.ProcessPackageScan(BETFNPackageScanHeader, TempScanDocumentBuffer);
+
+        BETFNPackageScanHeader.TestField("Location Code", Location.Code);
+        BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
+        BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
+        Assert.AreEqual(1, BETFNPackageScanLine.Count(), 'The scan must add exactly one package line.');
+        Assert.IsTrue(BETFNPackageScanLine.FindFirst(), 'The scanned package line must exist.');
+        BETFNPackageScanLine.TestField("Package No.", BETFNPackageHeaderArchive."No.");
+
+        TempScanDocumentBuffer.Cancel := true;
+        BETFNPackageScanMgt.ProcessPackageScan(BETFNPackageScanHeader, TempScanDocumentBuffer);
+
+        Assert.RecordIsEmpty(BETFNPackageScanLine);
+    end;
+
     #region handlers
 
     [MessageHandler]

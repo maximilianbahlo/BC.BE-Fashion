@@ -14,6 +14,7 @@ using Microsoft.Pricing.Asset;
 using Microsoft.Sales.Document;
 using BeTerna.Fashion.Test.LazySetup;
 using BeTerna.Fashion.Test.Sales;
+using BeTerna.Fashion.Test.Warehouse;
 using Microsoft.Sales.Setup;
 using Microsoft.Finance.GeneralLedger.Setup;
 /// <summary>
@@ -22,6 +23,7 @@ using Microsoft.Finance.GeneralLedger.Setup;
 codeunit 92030 "Item Journal Line ITest"
 {
     Access = Internal;
+    EventSubscriberInstance = Manual;
     Subtype = Test;
     TestPermissions = Disabled;
     TestType = IntegrationTest;
@@ -39,6 +41,66 @@ codeunit 92030 "Item Journal Line ITest"
         DefaultSimpleLocationCode: Code[10];
         isInitialized: Boolean;
 
+
+    /// <summary>
+    /// REQ 43221: An item journal scan and its cancellation update the selected batch and notify subscribers after processing.
+    /// </summary>
+    [Test]
+    procedure ItemJournalScanProcessesBufferedInput()
+    var
+        Item: Record Item;
+        ItemJournalBatch: Record "Item Journal Batch";
+        ItemJournalLine: Record "Item Journal Line";
+        ItemJournalTemplate: Record "Item Journal Template";
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        TempScanDocumentBuffer: Record "BET FN Scan Document Buffer";
+        BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+        ItemJournalScanSubscriber: Codeunit "Item Journal Line ITest";
+        LazySetupFixture: Codeunit LazySetupFixture;
+        MDEItemFactory: Codeunit MDEItemFactory;
+        Barcode: Code[20];
+        EntryType: Integer;
+    begin
+        LazySetupFixture.Run();
+        Barcode := MDEItemFactory.CreateItemWithVariantAndGTIN(Item, ItemVariant);
+        LibraryInventory.CreateItemJournalTemplate(ItemJournalTemplate);
+        LibraryInventory.CreateItemJournalBatch(ItemJournalBatch, ItemJournalTemplate.Name);
+        LibraryWarehouse.CreateLocation(Location);
+        LibraryInventory.UpdateInventoryPostingSetup(Location, Item."Inventory Posting Group");
+
+        ItemJournalLine."Journal Template Name" := ItemJournalTemplate.Name;
+        ItemJournalLine."Journal Batch Name" := ItemJournalBatch.Name;
+        ItemJournalLine.SetRange("Journal Template Name", ItemJournalTemplate.Name);
+        ItemJournalLine.SetRange("Journal Batch Name", ItemJournalBatch.Name);
+        ItemJournalLine."Entry Type" := ItemJournalLine."Entry Type"::"Positive Adjmt.";
+        EntryType := ItemJournalLine."Entry Type".AsInteger();
+        TempScanDocumentBuffer."Scan Input" := Barcode;
+        BindSubscription(ItemJournalScanSubscriber);
+
+        BETFNBarcodeScanMgt.ProcessItemJournalScan(ItemJournalLine, '', WorkDate(), 'SCAN', EntryType, TempScanDocumentBuffer);
+        Assert.IsTrue(ItemJournalLine.IsEmpty(), 'A scan without a location must not create a journal line.');
+        TempScanDocumentBuffer.TestField("Last Item Description", '');
+
+        BETFNBarcodeScanMgt.ProcessItemJournalScan(ItemJournalLine, Location.Code, WorkDate(), 'SCAN', EntryType, TempScanDocumentBuffer);
+        Assert.IsTrue(ItemJournalLine.FindFirst(), 'The scan must create a journal line in the selected batch.');
+        ItemJournalLine.TestField("Item No.", Item."No.");
+        ItemJournalLine.TestField("Variant Code", ItemVariant.Code);
+        ItemJournalLine.TestField("Location Code", Location.Code);
+        ItemJournalLine.TestField("Document No.", 'SCAN');
+        ItemJournalLine.TestField("Posting Date", WorkDate());
+        ItemJournalLine.TestField("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
+        ItemJournalLine.TestField(Quantity, 1);
+        TempScanDocumentBuffer.TestField(Barcode, Barcode);
+        TempScanDocumentBuffer.TestField("Last Barcode", '');
+        TempScanDocumentBuffer.TestField("Last Item Description", ItemJournalBatch.Name);
+
+        TempScanDocumentBuffer.Cancel := true;
+        BETFNBarcodeScanMgt.ProcessItemJournalScan(ItemJournalLine, Location.Code, WorkDate(), 'SCAN', EntryType, TempScanDocumentBuffer);
+        Assert.IsTrue(ItemJournalLine.IsEmpty(), 'Cancelling the only scanned unit must remove the journal line.');
+        TempScanDocumentBuffer.TestField("Last Item Description", ItemJournalBatch.Name);
+        UnbindSubscription(ItemJournalScanSubscriber);
+    end;
 
     [Test]
     procedure SalesLineCopyPreservesCoreAgent()
@@ -620,6 +682,12 @@ codeunit 92030 "Item Journal Line ITest"
     end;
 
     #region handlers
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Barcode Scan Mgt", 'OnAfterProcessItemJournalScan', '', false, false)]
+    local procedure SetItemJournalScanDescription(ItemJournalLine: Record "Item Journal Line"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        TempScanDocumentBuffer."Last Item Description" := ItemJournalLine."Journal Batch Name";
+    end;
+
     [ConfirmHandler]
     procedure ConfirmHandler(_Question: Text[1024]; var Reply: Boolean)
     begin

@@ -270,40 +270,29 @@ page 5232591 "BET FN Item Request"
                     trigger OnValidate(Value: Text)
                     var
                         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+                        TempScanDocumentBuffer: Record "BET FN Scan Document Buffer";
                         BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
-                        Barcode: Code[20];
-                        LastScanColourText: Text[50];
+                        LookupBarcode: Code[20];
                     begin
                         BETFNItemRequestSetup.Get();
-                        if BETFNItemRequestSetup."Open Matrix for Scan" then begin
+                        if BETFNItemRequestSetup."Open Matrix for Scan" then
                             Rec.Canceled := false;
-                            OpenMatrix := true;
-                        end else
-                            OpenMatrix := false;
 
                         Rec.Modify(true);
-                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
+                        LookupBarcode := CopyStr(Value, 1, MaxStrLen(LookupBarcode));
+                        TempScanDocumentBuffer := TempScanDocumentBufferG;
+                        TempScanDocumentBuffer."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempScanDocumentBuffer."Scan Input"));
+                        TempScanDocumentBuffer.Barcode := LookupBarcode;
+                        TempScanDocumentBuffer.Cancel := Rec.Canceled;
+                        TempScanDocumentBuffer."Open Matrix" := BETFNItemRequestSetup."Open Matrix for Scan";
 
-                        BETFNItemRequestMgt.SetOpenMatrix(OpenMatrix);
-                        BETFNItemRequestMgt.CreateItemRequestFromScanfield(Barcode, Rec, Rec.Canceled);
-
-                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
-
-                        BETFNItemRequestMgt.GetLastScanInformation(Rec, Barcode,
-                                                  Rec."Item No.",
-#pragma warning disable AA0139
-                                                  Rec."Item Description",
-#pragma warning restore AA0139,
-                                                  Rec.Size,
-                                                  Rec."Size Run",
-                                                  Rec.Colour,
-                                                  LastScanColourText,
-                                                  LastEAN,
-                                                  QtyScannedLastSKU,
-                                                  QtyTotalScanned);
+                        BETFNItemRequestMgt.ProcessItemRequestScan(Rec, TempScanDocumentBuffer);
+                        BETFNItemRequestMgt.GetLastScanInformation(Rec, LookupBarcode, TempScanDocumentBuffer);
 
                         Rec.Canceled := false;
                         Rec.Modify();
+                        TempScanDocumentBuffer.Cancel := false;
+                        TempScanDocumentBufferG := TempScanDocumentBuffer;
                         CurrPage.Update(false);
                     end;
                 }
@@ -335,14 +324,14 @@ page 5232591 "BET FN Item Request"
                     Visible = false;
                 }
 
-                field("BET FNLastEAN"; LastEAN)
+                field("BET FNLastEAN"; TempScanDocumentBufferG."Last Barcode")
                 {
                     ToolTip = 'Specifies the EAN of the scanned item.';
                     Caption = 'Barcode';
                     Editable = false;
                     Importance = Additional;
                 }
-                field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU)
+                field("BET FN QtyScannedLastSKU"; TempScanDocumentBufferG."Last Variant Quantity")
                 {
                     ToolTip = 'Specifies the quantity of the scanned item.';
                     BlankZero = true;
@@ -351,7 +340,7 @@ page 5232591 "BET FN Item Request"
                     Editable = false;
                     Importance = Additional;
                 }
-                field("BET FN QtyTotalScanned"; QtyTotalScanned)
+                field("BET FN QtyTotalScanned"; TempScanDocumentBufferG."Total Quantity")
                 {
                     ToolTip = 'Specifies the total scanned quantity.';
                     BlankZero = true;
@@ -677,11 +666,26 @@ page 5232591 "BET FN Item Request"
 
     trigger OnAfterGetCurrRecord()
     begin
+        if ScanDocumentId <> Rec.RecordId() then begin
+            Clear(TempScanDocumentBufferG);
+            ScanDocumentId := Rec.RecordId();
+        end;
+
         SetMandatoryForContactFields();
         StatusStyleTxt := Rec.GetStatusStyleText();
     end;
 
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        Clear(TempScanDocumentBufferG);
+        ScanDocumentId := Rec.RecordId();
+    end;
+
+    protected var
+        TempScanDocumentBufferG: Record "BET FN Scan Document Buffer";
+
     var
+        ScanDocumentId: RecordId;
         AddressIsMandatory: Boolean;
         ArchiveIsActive: Boolean;
         CityIsMandatory: Boolean;
@@ -691,16 +695,12 @@ page 5232591 "BET FN Item Request"
         ContactFieldsEditable: Boolean;
         CountryRegionIsMandatory: Boolean;
         EMailIsMandatory: Boolean;
-        OpenMatrix: Boolean;
 
         OptionalContactFieldsVisible: Boolean;
         PhoneNoIsMandatory: Boolean;
         PostCodeIsMandatory: Boolean;
         SalespersonIsMandatory: Boolean;
         TabletClientUsed: Boolean;
-        LastEAN: Code[20];
-        QtyScannedLastSKU: Decimal;
-        QtyTotalScanned: Decimal;
 
         EmailInvalidErr: Label 'Email address is not valid.';
         PhoneInvalidErr: Label 'Phone number is not valid.';

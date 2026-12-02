@@ -57,6 +57,14 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         end;
     end;
 
+    internal procedure ProcessPackageScan(var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        OnBeforeProcessPackageScan(BETFNPackageScanHeader, TempScanDocumentBuffer);
+        CallInsertFromScanfield(TempScanDocumentBuffer.Barcode, BETFNPackageScanHeader, TempScanDocumentBuffer.Cancel);
+        if TempScanDocumentBuffer.Barcode <> '' then
+            OnAfterProcessPackageScan(BETFNPackageScanHeader, TempScanDocumentBuffer);
+    end;
+
     /// <summary>
     /// Inserts a scanned package as a new line of the Package Scan Header or removes an already scanned package.
     /// </summary>
@@ -559,4 +567,13 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessPackageScan(BETFNPackageScanHeader: Record "BET FN Package Scan Header"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessPackageScan(BETFNPackageScanHeader: Record "BET FN Package Scan Header"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+    end;
 }

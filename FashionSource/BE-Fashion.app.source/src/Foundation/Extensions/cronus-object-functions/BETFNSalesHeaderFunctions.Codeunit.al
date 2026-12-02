@@ -238,6 +238,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
         QtyTotalScanned := SalesLine.Quantity;
     end;
 
+    internal procedure GetLastScanInformation(SalesHeader: Record "Sales Header"; GTIN: Code[50]; var SalesScanBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        GetLastScanInformation(SalesHeader, GTIN, SalesScanBuffer."Last Item No.", SalesScanBuffer."Last Item Description",
+            SalesScanBuffer."Last Size", SalesScanBuffer."Last Colour", SalesScanBuffer."Last Colour Text",
+            SalesScanBuffer."Last Barcode", SalesScanBuffer."Last Variant Quantity", SalesScanBuffer."Total Quantity");
+    end;
+
     /// <summary>
     /// InsertSalesLineFromItemNo2_FN.
     /// </summary>
@@ -1385,6 +1392,21 @@ codeunit 5079400 "BET FN Sales Header Functions"
             exit(false);
         end;
 
+        exit(true);
+    end;
+
+    internal procedure HandleScanFieldValidate(var SalesHeader: Record "Sales Header"; var SalesScanBuffer: Record "BET FN Scan Document Buffer"; var ErrorText: Text): Boolean
+    var
+        BETFNInsertSalesLineRunner: Codeunit "BET FN Insert SalesLine Runner";
+    begin
+        BETFNInsertSalesLineRunner.SetSalesScanParameters(SalesHeader, SalesScanBuffer);
+
+        if not BETFNInsertSalesLineRunner.Run() then begin
+            ErrorText := GetLastErrorText();
+            exit(false);
+        end;
+
+        BETFNInsertSalesLineRunner.GetSalesScanResult(SalesScanBuffer);
         exit(true);
     end;
 

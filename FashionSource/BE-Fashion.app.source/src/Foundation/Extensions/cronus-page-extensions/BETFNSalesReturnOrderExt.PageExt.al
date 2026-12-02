@@ -107,28 +107,23 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     trigger OnValidate(Value: Text)
                     var
                         SalesLine_LT: Record "Sales Line";
+                        TempSalesScanBuffer: Record "BET FN Scan Document Buffer";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-                        Barcode_L: Code[20];
+                        LookupBarcode: Code[20];
                     begin
-                        Clear(SalesLine_LT);
-
                         Rec.Modify(true);
-                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
+                        LookupBarcode := CopyStr(Value, 1, MaxStrLen(LookupBarcode));
+                        TempSalesScanBuffer := TempSalesScanBufferG;
+                        TempSalesScanBuffer."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempSalesScanBuffer."Scan Input"));
+                        TempSalesScanBuffer.Barcode := LookupBarcode;
+                        TempSalesScanBuffer.Cancel := Cancel_G;
+                        TempSalesScanBuffer."Return Reason Code" := ReturnReason_G;
+                        TempSalesScanBuffer."Open Matrix" := false;
 
-                        BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, ReturnReason_G, SalesLine_LT);
-
-                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
-
-                        SalesHeaderFunctions_LC.GetLastScanInformation(Rec, Barcode_L,
-                                                                          LastScanItemNo_G,
-                                                                          LastScanItemDescription_G,
-                                                                          LastScanSize_G,
-                                                                          LastScanColour_G,
-                                                                          LastScanColourText_G,
-                                                                          LastEAN_G,
-                                                                          QtyScannedLastSKU_G,
-                                                                          QtyTotalScanned_G);
+                        BarcodeScanMgt_LC.ProcessSalesScan(Rec, TempSalesScanBuffer, SalesLine_LT);
+                        SalesHeaderFunctions_LC.GetLastScanInformation(Rec, LookupBarcode, TempSalesScanBuffer);
+                        TempSalesScanBufferG := TempSalesScanBuffer;
 
                         Cancel_G := false;
 
@@ -179,42 +174,42 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 {
                     Caption = 'Information';
                     Editable = false;
-                    field("BET FN LastScanItemNo"; LastScanItemNo_G)
+                    field("BET FN LastScanItemNo"; TempSalesScanBufferG."Last Item No.")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
-                    field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
+                    field("BET FN LastScanItemDescription"; TempSalesScanBufferG."Last Item Description")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
-                    field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
+                    field("BET FN LastScanColour"; TempSalesScanBufferG."Last Colour" + '  ' + TempSalesScanBufferG."Last Colour Text")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
-                    field("BET FN LastScanSize"; LastScanSize_G)
+                    field("BET FN LastScanSize"; TempSalesScanBufferG."Last Size")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
-                    field("BET FN LastEAN"; LastEAN_G)
+                    field("BET FN LastEAN"; TempSalesScanBufferG."Last Barcode")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the EAN of the scanned item.';
                         Caption = 'EAN';
                         Editable = false;
                     }
-                    field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
+                    field("BET FN QtyScannedLastSKU"; TempSalesScanBufferG."Last Variant Quantity")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the quantity of the scanned item.';
@@ -223,7 +218,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
-                    field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
+                    field("BET FN QtyTotalScanned"; TempSalesScanBufferG."Total Quantity")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the total scanned quantity.';
@@ -442,26 +437,33 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
     trigger OnAfterGetCurrRecord()
     begin
+        if ScanDocumentId <> Rec.RecordId() then begin
+            Clear(TempSalesScanBufferG);
+            ScanDocumentId := Rec.RecordId();
+        end;
+
         CurrPage."BET FN ICDS Return Factbox".Page.SetSourceRecord(Rec);
     end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        Clear(TempSalesScanBufferG);
+        ScanDocumentId := Rec.RecordId();
+    end;
+
+    var
+        TempSalesScanBufferG: Record "BET FN Scan Document Buffer";
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        ScanDocumentId: RecordId;
         Cancel_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;
         UseAssignedColours: Boolean;
-        LastScanSize_G: Code[10];
         ReturnReason_G: Code[10];
         ItemNo2_G: Code[20];
-        LastEAN_G: Code[50];
-        LastScanItemNo_G: Code[20];
-        LastScanColour_G: Code[35];
-        QtyScannedLastSKU_G: Decimal;
-        QtyTotalScanned_G: Decimal;
-        LastScanColourText_G: Text[50];
-        LastScanItemDescription_G: Text[50];
         ReturnReasonText_G: Text[100];
 
     local procedure UpdateScannedLinePosition(SalesLine: Record "Sales Line")

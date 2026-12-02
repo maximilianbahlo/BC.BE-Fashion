@@ -33,19 +33,22 @@ page 5232575 "BET FN Package Scan"
 
                     trigger OnValidate(Value: Text)
                     var
+                        TempScanDocumentBuffer: Record "BET FN Scan Document Buffer";
                         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
-                        ScannedNo: Code[20];
                     begin
                         Rec.Modify(true);
-                        ScannedNo := CopyStr(Value, 1, 20);
+                        TempScanDocumentBuffer := TempScanDocumentBufferG;
+                        TempScanDocumentBuffer."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempScanDocumentBuffer."Scan Input"));
+                        TempScanDocumentBuffer.Barcode := CopyStr(Value, 1, MaxStrLen(TempScanDocumentBuffer.Barcode));
 
-                        BETFNPackageScanMgt.CallInsertFromScanfield(ScannedNo, Rec, Cancel);
+                        BETFNPackageScanMgt.ProcessPackageScan(Rec, TempScanDocumentBuffer);
 
-                        Cancel := false;
+                        TempScanDocumentBuffer.Cancel := false;
+                        TempScanDocumentBufferG := TempScanDocumentBuffer;
                         CurrPage.Update(false);
                     end;
                 }
-                field(Cancel; Cancel)
+                field(Cancel; TempScanDocumentBufferG.Cancel)
                 {
                     Caption = 'Cancel';
                     ToolTip = 'Specifies if the next scanned package will be cancelled.';
@@ -110,6 +113,14 @@ page 5232575 "BET FN Package Scan"
         CurrPage.Packages.Page.SetVisibility(Rec."Document Type");
     end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        if ScanDocumentId <> Rec.RecordId() then begin
+            Clear(TempScanDocumentBufferG);
+            ScanDocumentId := Rec.RecordId();
+        end;
+    end;
+
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
@@ -117,8 +128,11 @@ page 5232575 "BET FN Package Scan"
         exit(BETFNPackageScanMgt.CloseScanPage(Rec, MinimizedView));
     end;
 
+    protected var
+        TempScanDocumentBufferG: Record "BET FN Scan Document Buffer";
+
     var
-        Cancel: Boolean;
+        ScanDocumentId: RecordId;
         MinimizedView: Boolean;
 
     procedure SetMinimizedView(NewMinimizedView: Boolean)

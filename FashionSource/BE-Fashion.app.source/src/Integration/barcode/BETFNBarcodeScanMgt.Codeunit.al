@@ -192,6 +192,27 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         InsertEANFromBarcodeToSalesLine(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P, SalesLine);
     end;
 
+    /// <summary>
+    /// Processes a sales scan using an extensible temporary buffer. The working barcode is cleared by successful line processing.
+    /// </summary>
+    /// <param name="SalesHeader">The document to scan into.</param>
+    /// <param name="TempSalesScanBuffer">The scan input, options and project fields to pass through processing.</param>
+    /// <param name="SalesLine">The affected sales line, or an empty record for an empty scan.</param>
+    procedure ProcessSalesScan(SalesHeader: Record "Sales Header"; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer"; var SalesLine: Record "Sales Line")
+    var
+        BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+    begin
+        OnBeforeProcessSalesScan(SalesHeader, TempSalesScanBuffer);
+        if TempSalesScanBuffer.Barcode = '' then begin
+            Clear(SalesLine);
+            exit;
+        end;
+
+        BarcodeScanMgt.SetOpenMatrix(TempSalesScanBuffer."Open Matrix");
+        BarcodeScanMgt.InsertSalesLineFromScanfield(TempSalesScanBuffer.Barcode, SalesHeader, TempSalesScanBuffer.Cancel, TempSalesScanBuffer."Return Reason Code", SalesLine);
+        OnAfterProcessSalesScan(SalesHeader, TempSalesScanBuffer);
+    end;
+
     procedure InsertEANFromBarcodeToTransLine(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
     var
         TransferLine: Record "Transfer Line";
@@ -820,7 +841,25 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         exit("BET FN Barcode Scan Source"::" ");
     end;
 
+    internal procedure ProcessItemJournalScan(var ItemJournalLine: Record "Item Journal Line"; LocationCode: Code[10]; PostingDate: Date; DocumentNo: Code[20]; EntryType: Option; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        TempScanDocumentBuffer.Barcode := CopyStr(TempScanDocumentBuffer."Scan Input", 1, MaxStrLen(TempScanDocumentBuffer.Barcode));
+        OnBeforeProcessItemJournalScan(ItemJournalLine, TempScanDocumentBuffer);
+        if HandleItemJournalBarcodeScan(TempScanDocumentBuffer.Barcode, TempScanDocumentBuffer.Cancel, LocationCode, PostingDate, DocumentNo, EntryType, ItemJournalLine,
+            TempScanDocumentBuffer."Last Item No.", TempScanDocumentBuffer."Last Item Description", TempScanDocumentBuffer."Last Size",
+            TempScanDocumentBuffer."Last Colour", TempScanDocumentBuffer."Last Colour Text", TempScanDocumentBuffer."Last Barcode",
+            TempScanDocumentBuffer."Last Variant Quantity", TempScanDocumentBuffer."Total Quantity")
+        then
+            OnAfterProcessItemJournalScan(ItemJournalLine, TempScanDocumentBuffer);
+    end;
+
     procedure HandleBarcodeScan(Barcode: Code[50]; Cancel: Boolean; LocationCode: Code[10]; PostingDate: Date; DocumentNo: Code[20]; EntryType: Option; var ItemJnlLine: Record "Item Journal Line"; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[50]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
+    begin
+        HandleItemJournalBarcodeScan(Barcode, Cancel, LocationCode, PostingDate, DocumentNo, EntryType, ItemJnlLine,
+            LastScanItemNo, LastScanItemDescription, LastScanSize, LastScanColour, LastScanColourText, LastEAN, QtyScannedLastSKU, QtyTotalScanned);
+    end;
+
+    local procedure HandleItemJournalBarcodeScan(Barcode: Code[50]; Cancel: Boolean; LocationCode: Code[10]; PostingDate: Date; DocumentNo: Code[20]; EntryType: Option; var ItemJnlLine: Record "Item Journal Line"; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[50]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal): Boolean
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         IdentCard_LT: Record "BET FN Identification Card";
@@ -839,16 +878,16 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         Clear(LastEAN);
 
         if Barcode = '' then
-            exit;
+            exit(false);
 
         if LocationCode = '' then
-            exit;
+            exit(false);
 
         if PostingDate = 0D then
-            exit;
+            exit(false);
 
         if DocumentNo = '' then
-            exit;
+            exit(false);
 
         Clear(ItemJournalLine_LT);
 
@@ -857,7 +896,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         BETFNBarcodeScanSource := CheckBarcodeEx(Barcode_L, ItemNo_L, VariantCode_L);
         if BETFNBarcodeScanSource = BETFNBarcodeScanSource::" " then
-            exit;
+            exit(true);
 
         case BETFNBarcodeScanSource of
             BETFNBarcodeScanSource::GTIN, BETFNBarcodeScanSource::"Item Identifier", BETFNBarcodeScanSource::"Item Reference":
@@ -897,6 +936,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         ItemJournalLine_LT.SetRange("Variant Code");
         ItemJournalLine_LT.CalcSums(Quantity);
         QtyTotalScanned := ItemJournalLine_LT.Quantity;
+        exit(true);
     end;
 
     [IntegrationEvent(false, false)]
@@ -991,6 +1031,26 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertNewTransferLine(var TransferHeader_PT: Record "Transfer Header"; var TransferLine_LT: Record "Transfer Line"; var Barcode_P: Code[20]; IsCancel_P: Boolean; ItemNo_L: Code[20]; VariantCode_L: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessSalesScan(SalesHeader: Record "Sales Header"; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessSalesScan(SalesHeader: Record "Sales Header"; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessItemJournalScan(ItemJournalLine: Record "Item Journal Line"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessItemJournalScan(ItemJournalLine: Record "Item Journal Line"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
     begin
     end;
 }

@@ -107,6 +107,17 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     // -------------------------------------- Item Scanning --------------------------------------
 
+    internal procedure ProcessItemRequestScan(BETFNItemRequestHeader: Record "BET FN Item Request Header"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        OnBeforeProcessItemRequestScan(BETFNItemRequestHeader, TempScanDocumentBuffer);
+        if TempScanDocumentBuffer.Barcode = '' then
+            exit;
+
+        SetOpenMatrix(TempScanDocumentBuffer."Open Matrix");
+        CreateItemRequestFromScanfield(TempScanDocumentBuffer.Barcode, BETFNItemRequestHeader, TempScanDocumentBuffer.Cancel);
+        OnAfterProcessItemRequestScan(BETFNItemRequestHeader, TempScanDocumentBuffer);
+    end;
+
     procedure CreateItemRequestFromScanfield(var Barcode: Code[20]; BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsCancel: Boolean)
     begin
         if Barcode = '' then
@@ -300,6 +311,26 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine.CalcSums(Quantity);
         QtyTotalScanned := BETFNItemRequestLine.Quantity;
     end;
+
+    internal procedure GetLastScanInformation(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; EANCode: Code[20]; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    var
+        LastEAN: Code[20];
+    begin
+        LastEAN := CopyStr(TempScanDocumentBuffer."Last Barcode", 1, MaxStrLen(LastEAN));
+        GetLastScanInformation(BETFNItemRequestHeader, EANCode, BETFNItemRequestHeader."Item No.",
+#pragma warning disable AA0139
+            BETFNItemRequestHeader."Item Description",
+#pragma warning restore AA0139
+            BETFNItemRequestHeader.Size, BETFNItemRequestHeader."Size Run", BETFNItemRequestHeader.Colour,
+            TempScanDocumentBuffer."Last Colour Text", LastEAN, TempScanDocumentBuffer."Last Variant Quantity", TempScanDocumentBuffer."Total Quantity");
+
+        TempScanDocumentBuffer."Last Item No." := BETFNItemRequestHeader."Item No.";
+        TempScanDocumentBuffer."Last Item Description" := CopyStr(BETFNItemRequestHeader."Item Description", 1, MaxStrLen(TempScanDocumentBuffer."Last Item Description"));
+        TempScanDocumentBuffer."Last Size" := BETFNItemRequestHeader.Size;
+        TempScanDocumentBuffer."Last Colour" := BETFNItemRequestHeader.Colour;
+        TempScanDocumentBuffer."Last Barcode" := LastEAN;
+    end;
+
     // -------------------------------------- Archive Mgt. --------------------------------------
 
     /// <summary>
@@ -606,5 +637,15 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 NextLineNo += 10000;
             // BETFNItemRequestLine.Delete(true);
             until BETFNItemRequestLine.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessItemRequestScan(BETFNItemRequestHeader: Record "BET FN Item Request Header"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessItemRequestScan(BETFNItemRequestHeader: Record "BET FN Item Request Header"; var TempScanDocumentBuffer: Record "BET FN Scan Document Buffer")
+    begin
     end;
 }

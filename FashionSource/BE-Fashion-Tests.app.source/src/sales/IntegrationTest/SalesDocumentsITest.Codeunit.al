@@ -10,6 +10,7 @@ using Microsoft.Sales.Setup;
 using Microsoft.Sales.History;
 using Microsoft.Warehouse.History;
 using Microsoft.Foundation.NoSeries;
+using Microsoft.Foundation.AuditCodes;
 using Microsoft.Inventory.Ledger;
 using Microsoft.Warehouse.Ledger;
 using Microsoft.Warehouse.Structure;
@@ -35,6 +36,7 @@ codeunit 92003 "Sales Documents ITest"
 {
     Access = Internal;
     Subtype = Test;
+    EventSubscriberInstance = Manual;
     TestPermissions = Disabled;
     TestType = IntegrationTest;
 
@@ -57,6 +59,9 @@ codeunit 92003 "Sales Documents ITest"
         WarehouseHelper: Codeunit "WarehouseHelper";
         DefaultSimpleLocationCode: Code[10];
         DefaultShipmentLocationCode: Code[10];
+        BeforeSalesScanCalls: Integer;
+        AfterSalesScanCalls: Integer;
+        LegacySalesScanCalls: Integer;
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -64,6 +69,212 @@ codeunit 92003 "Sales Documents ITest"
 
     trigger OnRun()
     begin
+    end;
+
+    /// <summary>
+    /// REQ 43221: The legacy order runner reports an unknown barcode without adding a line.
+    /// </summary>
+    [Test]
+    procedure LegacySalesOrderScanReportsUnknownBarcode()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        Barcode: Code[20];
+        ErrorText: Text;
+    begin
+        CreateSalesScanDocument(SalesHeader, SalesHeader."Document Type"::Order);
+        Barcode := CopyStr(LibraryUtility.GenerateGUID(), 1, MaxStrLen(Barcode));
+        Commit();
+
+        Assert.IsFalse(SalesHeaderFunctions.HandleScanFieldValidate(Barcode, SalesHeader, false, false, ErrorText), 'An unknown barcode must fail.');
+        Assert.IsTrue(StrPos(ErrorText, Barcode) > 0, ErrorText);
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        Assert.IsTrue(SalesLine.IsEmpty(), 'The failed scan must not insert a sales line.');
+    end;
+
+    /// <summary>
+    /// REQ 43221: An order scan roundtrips scan input only on success and preserves the existing quantity rules.
+    /// </summary>
+    [Test]
+    procedure SalesOrderScanRoundTripsBuffer()
+    var
+        SalesHeader: Record "Sales Header";
+        ManualSalesLine: Record "Sales Line";
+        Item: Record Item;
+        ManualItem: Record Item;
+        ItemVariant: Record "Item Variant";
+        ColoursAssigned: Record "BET FN Colours Assigned";
+        TempSalesScanBuffer: Record "BET FN Scan Document Buffer";
+        MDEItemFactory: Codeunit MDEItemFactory;
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        ScanProbe: Codeunit "Sales Documents ITest";
+        Barcode: Code[20];
+        UnknownBarcode: Code[20];
+        ErrorText: Text;
+    begin
+        CreateSalesScanDocument(SalesHeader, SalesHeader."Document Type"::Order);
+        Barcode := MDEItemFactory.CreateItemWithVariantAndGTIN(Item, ItemVariant);
+        LibraryInventory.CreateItem(ManualItem);
+        LibrarySales.CreateSalesLine(ManualSalesLine, SalesHeader, ManualSalesLine.Type::Item, ManualItem."No.", 3);
+        TempSalesScanBuffer.Insert(false);
+        BindSubscription(ScanProbe);
+
+        RunSalesOrderScan(SalesHeader, Barcode, false, TempSalesScanBuffer);
+        TempSalesScanBuffer.TestField("Scan Input", Barcode + '/BEFORE/AFTER');
+        TempSalesScanBuffer.TestField("Last Item No.", Item."No.");
+        TempSalesScanBuffer.TestField("Last Item Description", CopyStr(ItemVariant.Description, 1, MaxStrLen(TempSalesScanBuffer."Last Item Description")));
+        TempSalesScanBuffer.TestField("Last Size", ItemVariant."BET FN Size");
+        TempSalesScanBuffer.TestField("Last Colour", ItemVariant."BET FN Colour");
+        Assert.IsTrue(ColoursAssigned.Get(Item."No.", ItemVariant."BET FN Colour"), 'The fixture must have an assigned colour.');
+        TempSalesScanBuffer.TestField("Last Colour Text", ColoursAssigned."Colour Description");
+        TempSalesScanBuffer.TestField("Last Barcode", Barcode);
+        VerifySalesScanQuantities(SalesHeader, ItemVariant, TempSalesScanBuffer, 1, 4);
+
+        UnknownBarcode := CopyStr(LibraryUtility.GenerateGUID(), 1, MaxStrLen(UnknownBarcode));
+        TempSalesScanBuffer.Barcode := UnknownBarcode;
+        Assert.IsFalse(RunSalesScanInSeparateTransaction(SalesHeader, TempSalesScanBuffer, ErrorText), 'An unknown barcode must fail.');
+        Assert.IsTrue(StrPos(ErrorText, UnknownBarcode) > 0, ErrorText);
+        SalesHeaderFunctions.GetLastScanInformation(SalesHeader, UnknownBarcode, TempSalesScanBuffer);
+        TempSalesScanBuffer.TestField("Scan Input", Barcode + '/BEFORE/AFTER');
+        TempSalesScanBuffer.TestField("Last Barcode", Barcode);
+        VerifySalesScanQuantities(SalesHeader, ItemVariant, TempSalesScanBuffer, 1, 4);
+        ScanProbe.VerifySalesScanCalls(2, 1);
+
+        RunSalesOrderScan(SalesHeader, Barcode, false, TempSalesScanBuffer);
+        VerifySalesScanQuantities(SalesHeader, ItemVariant, TempSalesScanBuffer, 2, 5);
+        RunSalesOrderScan(SalesHeader, Barcode, true, TempSalesScanBuffer);
+        VerifySalesScanQuantities(SalesHeader, ItemVariant, TempSalesScanBuffer, 1, 4);
+        RunSalesOrderScan(SalesHeader, Barcode, true, TempSalesScanBuffer);
+        VerifySalesScanQuantities(SalesHeader, ItemVariant, TempSalesScanBuffer, 0, 3);
+
+        Clear(TempSalesScanBuffer.Barcode);
+        Assert.IsTrue(RunSalesScanInSeparateTransaction(SalesHeader, TempSalesScanBuffer, ErrorText), ErrorText);
+        ScanProbe.VerifySalesScanCalls(6, 4);
+        UnbindSubscription(ScanProbe);
+    end;
+
+    [Test]
+    procedure SalesReturnOrderScanKeepsReturnReasonsSeparate()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ScannedSalesLine: Record "Sales Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ReturnReason: Record "Return Reason";
+        OtherReturnReason: Record "Return Reason";
+        TempSalesScanBuffer: Record "BET FN Scan Document Buffer";
+        BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+        LibraryERM: Codeunit "Library - ERM";
+        MDEItemFactory: Codeunit MDEItemFactory;
+        Barcode: Code[20];
+    begin
+        CreateSalesScanDocument(SalesHeader, SalesHeader."Document Type"::"Return Order");
+        Barcode := MDEItemFactory.CreateItemWithVariantAndGTIN(Item, ItemVariant);
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
+        LibraryERM.CreateReturnReasonCode(OtherReturnReason);
+
+        TempSalesScanBuffer.Barcode := Barcode;
+        TempSalesScanBuffer."Return Reason Code" := ReturnReason.Code;
+        BarcodeScanMgt.ProcessSalesScan(SalesHeader, TempSalesScanBuffer, ScannedSalesLine);
+        TempSalesScanBuffer.Barcode := Barcode;
+        TempSalesScanBuffer."Return Reason Code" := OtherReturnReason.Code;
+        BarcodeScanMgt.ProcessSalesScan(SalesHeader, TempSalesScanBuffer, ScannedSalesLine);
+
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        Assert.AreEqual(2, SalesLine.Count(), 'A different return reason must create a separate line.');
+        SalesLine.SetRange("Return Reason Code", OtherReturnReason.Code);
+        Assert.IsTrue(SalesLine.FindFirst(), 'The second return reason must be on the second scan line.');
+        SalesLine.TestField("No.", Item."No.");
+        SalesLine.TestField("Variant Code", ItemVariant.Code);
+        SalesLine.TestField(Quantity, 1);
+
+        TempSalesScanBuffer.Barcode := Barcode;
+        TempSalesScanBuffer."Return Reason Code" := ReturnReason.Code;
+        BarcodeScanMgt.ProcessSalesScan(SalesHeader, TempSalesScanBuffer, ScannedSalesLine);
+        Assert.IsTrue(ScannedSalesLine."Line No." < SalesLine."Line No.", 'The scan must return the earlier matching sales line.');
+        ScannedSalesLine.TestField("Document No.", SalesHeader."No.");
+        ScannedSalesLine.TestField("Return Reason Code", ReturnReason.Code);
+        ScannedSalesLine.TestField(Quantity, 2);
+
+        TempSalesScanBuffer.Barcode := Barcode;
+        TempSalesScanBuffer.Cancel := true;
+        TempSalesScanBuffer."Return Reason Code" := OtherReturnReason.Code;
+        BarcodeScanMgt.ProcessSalesScan(SalesHeader, TempSalesScanBuffer, ScannedSalesLine);
+        ScannedSalesLine.TestField("Line No.", SalesLine."Line No.");
+
+        Assert.IsTrue(SalesLine.IsEmpty(), 'Cancelling must remove the selected return reason line.');
+        SalesLine.SetRange("Return Reason Code", ReturnReason.Code);
+        Assert.IsTrue(SalesLine.FindFirst(), 'The other return reason line must remain.');
+        SalesLine.TestField("No.", Item."No.");
+        SalesLine.TestField("Variant Code", ItemVariant.Code);
+        SalesLine.TestField(Quantity, 2);
+
+        BarcodeScanMgt.ProcessSalesScan(SalesHeader, TempSalesScanBuffer, ScannedSalesLine);
+        ScannedSalesLine.TestField("Line No.", 0);
+    end;
+
+    [Test]
+    procedure SalesCreditMemoScanKeepsReturnReceiptLineSeparate()
+    var
+        SalesHeader: Record "Sales Header";
+        OtherSalesHeader: Record "Sales Header";
+        LinkedSalesLine: Record "Sales Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        MDEItemFactory: Codeunit MDEItemFactory;
+        SalesCreditMemo: TestPage "Sales Credit Memo";
+        Barcode: Code[20];
+    begin
+        CreateSalesScanDocument(SalesHeader, SalesHeader."Document Type"::"Credit Memo");
+        CreateSalesScanDocument(OtherSalesHeader, SalesHeader."Document Type");
+        Barcode := MDEItemFactory.CreateItemWithVariantAndGTIN(Item, ItemVariant);
+        CreateSalesScanLineWithPostedSource(SalesHeader, ItemVariant, LinkedSalesLine);
+
+        SalesCreditMemo.OpenEdit();
+        SalesCreditMemo.GoToRecord(SalesHeader);
+        SalesCreditMemo."BET FN ScanField".SetValue(Barcode);
+        Assert.AreEqual(Barcode, SalesCreditMemo."BET FN LastEAN".Value(), 'The credit memo must use the original barcode for its display.');
+        Assert.AreEqual(Item."No.", SalesCreditMemo."BET FN LastScanItemNo".Value(), 'The display must stay populated after refreshing the credit memo.');
+        Assert.AreEqual('', SalesCreditMemo."BET FN ScanField".Value(), 'The scan input must reset after processing.');
+
+        SalesCreditMemo.GoToRecord(OtherSalesHeader);
+        Assert.AreEqual('', SalesCreditMemo."BET FN LastEAN".Value(), 'The next credit memo must start with a blank scan display.');
+        SalesCreditMemo.Close();
+
+        VerifySalesScanKeptPostedSourceLine(LinkedSalesLine);
+    end;
+
+    /// <summary>
+    /// REQ 43221: The invoice scan adds the line but leaves the display blank.
+    /// </summary>
+    [Test]
+    procedure SalesInvoiceScanKeepsExistingBlankLookup()
+    var
+        SalesHeader: Record "Sales Header";
+        LinkedSalesLine: Record "Sales Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        MDEItemFactory: Codeunit MDEItemFactory;
+        SalesInvoice: TestPage "Sales Invoice";
+        Barcode: Code[20];
+    begin
+        CreateSalesScanDocument(SalesHeader, SalesHeader."Document Type"::Invoice);
+        Barcode := MDEItemFactory.CreateItemWithVariantAndGTIN(Item, ItemVariant);
+        CreateSalesScanLineWithPostedSource(SalesHeader, ItemVariant, LinkedSalesLine);
+
+        SalesInvoice.OpenEdit();
+        SalesInvoice.GoToRecord(SalesHeader);
+        SalesInvoice."BET FN ScanField".SetValue(Barcode);
+        Assert.AreEqual('', SalesInvoice."BET FN LastEAN".Value(), 'The invoice looks up the cleared work barcode.');
+        Assert.AreEqual('', SalesInvoice."BET FN LastScanItemNo".Value(), 'The invoice must not derive an item display from the original scan.');
+        Assert.AreEqual('', SalesInvoice."BET FN ScanField".Value(), 'The scan input must reset after processing.');
+        SalesInvoice.Close();
+
+        VerifySalesScanKeptPostedSourceLine(LinkedSalesLine);
     end;
 
     [Test]
@@ -3354,6 +3565,140 @@ codeunit 92003 "Sales Documents ITest"
     end;
 
     #endregion handlers
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Barcode Scan Mgt", OnBeforeProcessSalesScan, '', false, false)]
+    local procedure CaptureBeforeSalesScan(SalesHeader: Record "Sales Header"; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        SalesHeader.TestField("Document Type", SalesHeader."Document Type"::Order);
+        Assert.IsTrue(TempSalesScanBuffer.IsEmpty(), 'The runner must not share the temporary table with the caller.');
+        BeforeSalesScanCalls += 1;
+        TempSalesScanBuffer."Scan Input" := CopyStr(TempSalesScanBuffer."Scan Input" + '/BEFORE', 1, MaxStrLen(TempSalesScanBuffer."Scan Input"));
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Barcode Scan Mgt", OnAfterProcessSalesScan, '', false, false)]
+    local procedure CaptureAfterSalesScan(SalesHeader: Record "Sales Header"; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer")
+    begin
+        SalesHeader.TestField("Document Type", SalesHeader."Document Type"::Order);
+        AfterSalesScanCalls += 1;
+        Assert.AreEqual(AfterSalesScanCalls, LegacySalesScanCalls, 'The legacy publisher must run exactly once before the new after event.');
+        TempSalesScanBuffer.TestField(Barcode, '');
+        TempSalesScanBuffer."Scan Input" := CopyStr(TempSalesScanBuffer."Scan Input" + '/AFTER', 1, MaxStrLen(TempSalesScanBuffer."Scan Input"));
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Barcode Scan Mgt", OnAfterEANFromBarcodeToSalesLine, '', false, false)]
+    local procedure CaptureLegacySalesScan(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var ReturnReason: Code[10])
+    begin
+        SalesLine.TestField("Document No.", SalesHeader."No.");
+        SalesLine.TestField("No.", ItemNo);
+        SalesLine.TestField("Variant Code", VariantCode);
+        SalesLine.TestField("Return Reason Code", ReturnReason);
+        Assert.AreNotEqual('', Barcode, 'The legacy publisher must still receive a barcode.');
+        LegacySalesScanCalls += 1;
+    end;
+
+    procedure VerifySalesScanCalls(ExpectedBeforeCalls: Integer; ExpectedAfterCalls: Integer)
+    begin
+        Assert.AreEqual(ExpectedBeforeCalls, BeforeSalesScanCalls, 'Unexpected number of before events.');
+        Assert.AreEqual(ExpectedAfterCalls, AfterSalesScanCalls, 'Unexpected number of after events.');
+        Assert.AreEqual(ExpectedAfterCalls, LegacySalesScanCalls, 'Unexpected number of legacy events.');
+    end;
+
+    local procedure RunSalesOrderScan(var SalesHeader: Record "Sales Header"; Barcode: Code[20]; Cancel: Boolean; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer")
+    var
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        ErrorText: Text;
+    begin
+        TempSalesScanBuffer."Scan Input" := Barcode;
+        TempSalesScanBuffer.Barcode := Barcode;
+        TempSalesScanBuffer.Cancel := Cancel;
+        Assert.IsTrue(RunSalesScanInSeparateTransaction(SalesHeader, TempSalesScanBuffer, ErrorText), ErrorText);
+        SalesHeaderFunctions.GetLastScanInformation(SalesHeader, Barcode, TempSalesScanBuffer);
+    end;
+
+    local procedure RunSalesScanInSeparateTransaction(var SalesHeader: Record "Sales Header"; var TempSalesScanBuffer: Record "BET FN Scan Document Buffer"; var ErrorText: Text): Boolean
+    var
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        Commit();
+        exit(SalesHeaderFunctions.HandleScanFieldValidate(SalesHeader, TempSalesScanBuffer, ErrorText));
+    end;
+
+    local procedure VerifySalesScanQuantities(SalesHeader: Record "Sales Header"; ItemVariant: Record "Item Variant"; TempSalesScanBuffer: Record "BET FN Scan Document Buffer"; VariantQuantity: Decimal; TotalQuantity: Decimal)
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.SetRange("No.", ItemVariant."Item No.");
+        SalesLine.SetRange("Variant Code", ItemVariant.Code);
+        SalesLine.CalcSums(Quantity);
+        SalesLine.TestField(Quantity, VariantQuantity);
+        if VariantQuantity = 0 then
+            Assert.IsTrue(SalesLine.IsEmpty(), 'Cancelling the last unit must remove the scanned line.');
+
+        SalesLine.SetRange("No.");
+        SalesLine.SetRange("Variant Code");
+        SalesLine.CalcSums(Quantity);
+        SalesLine.TestField(Quantity, TotalQuantity);
+        TempSalesScanBuffer.TestField("Last Variant Quantity", VariantQuantity);
+        TempSalesScanBuffer.TestField("Total Quantity", TotalQuantity);
+    end;
+
+    local procedure CreateSalesScanDocument(var SalesHeader: Record "Sales Header"; DocumentType: Enum "Sales Document Type")
+    var
+        OrderType: Record "BET FN Order Type";
+    begin
+        Initialize();
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, DocumentType, SalesScenario.CreateCustomerNo());
+        SalesFactory.CreateOrderType(OrderType, false, false);
+        SalesHeader.Validate("BET FN Order Type Variable", OrderType.Code);
+        SalesHeader.Validate("Location Code", GetDefaultSimpleLocationCode());
+        SalesHeader.Modify(true);
+    end;
+
+    local procedure CreateSalesScanLineWithPostedSource(SalesHeader: Record "Sales Header"; ItemVariant: Record "Item Variant"; var SalesLine: Record "Sales Line")
+    begin
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, ItemVariant."Item No.", 0);
+        SalesLine.Validate("Variant Code", ItemVariant.Code);
+        SalesLine.Validate(Quantity, 2);
+
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Invoice:
+                begin
+                    SalesLine."Shipment No." := 'SCAN-TEST-SHIPMENT';
+                    SalesLine."Shipment Line No." := 10000;
+                end;
+            SalesHeader."Document Type"::"Credit Memo":
+                begin
+                    SalesLine."Return Receipt No." := 'SCAN-TEST-RETURN';
+                    SalesLine."Return Receipt Line No." := 10000;
+                end;
+        end;
+        SalesLine.Modify(false);
+    end;
+
+    local procedure VerifySalesScanKeptPostedSourceLine(LinkedSalesLine: Record "Sales Line")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        Assert.IsTrue(SalesLine.Get(LinkedSalesLine."Document Type", LinkedSalesLine."Document No.", LinkedSalesLine."Line No."), 'The existing line must remain.');
+        SalesLine.TestField(Quantity, LinkedSalesLine.Quantity);
+        SalesLine.TestField("Shipment No.", LinkedSalesLine."Shipment No.");
+        SalesLine.TestField("Return Receipt No.", LinkedSalesLine."Return Receipt No.");
+
+        SalesLine.SetRange("Document Type", LinkedSalesLine."Document Type");
+        SalesLine.SetRange("Document No.", LinkedSalesLine."Document No.");
+        SalesLine.SetFilter("Line No.", '<>%1', LinkedSalesLine."Line No.");
+        Assert.AreEqual(1, SalesLine.Count(), 'The scan must create one separate line.');
+        Assert.IsTrue(SalesLine.FindFirst(), 'The scan line must exist.');
+        SalesLine.TestField("No.", LinkedSalesLine."No.");
+        SalesLine.TestField("Variant Code", LinkedSalesLine."Variant Code");
+        SalesLine.TestField("Shipment No.", '');
+        SalesLine.TestField("Return Receipt No.", '');
+        SalesLine.TestField(Quantity, 1);
+    end;
 
     local procedure Initialize()
     var

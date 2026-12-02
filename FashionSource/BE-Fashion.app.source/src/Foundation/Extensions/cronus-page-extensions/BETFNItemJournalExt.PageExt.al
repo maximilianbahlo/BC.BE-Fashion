@@ -102,7 +102,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                     Caption = 'Location Code';
                     TableRelation = Location;
                 }
-                field("BET FN ScanField"; Barcode_G)
+                field("BET FN ScanField"; TempScanDocumentBuffer."Scan Input")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Scanfield.';
@@ -112,13 +112,14 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                     var
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     begin
-                        BarcodeScanMgt_LC.HandleBarcodeScan(Barcode_G, Cancel_G, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, Rec, LastScanItemNo_G, LastScanItemDescription_G, LastScanSize_G, LastScanColour_G, LastScanColourText_G, LastEAN_G, QtyScannedLastSKU_G, QtyTotalScanned_G);
-                        Clear(Barcode_G);
-                        Cancel_G := false;
+                        BarcodeScanMgt_LC.ProcessItemJournalScan(Rec, LocationCode_G, PostingDate_G, DocumentNo_G, EntryType_G, TempScanDocumentBuffer);
+                        Clear(TempScanDocumentBuffer."Scan Input");
+                        Clear(TempScanDocumentBuffer.Barcode);
+                        TempScanDocumentBuffer.Cancel := false;
                         CurrPage.Update(false);
                     end;
                 }
-                field("BET FN Cancel"; Cancel_G)
+                field("BET FN Cancel"; TempScanDocumentBuffer.Cancel)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if item is cancelled.';
@@ -127,42 +128,42 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                 group("BET FN Information")
                 {
                     Caption = 'Information';
-                    field("BET FN LastScanItemNo"; LastScanItemNo_G)
+                    field("BET FN LastScanItemNo"; TempScanDocumentBuffer."Last Item No.")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
-                    field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
+                    field("BET FN LastScanItemDescription"; TempScanDocumentBuffer."Last Item Description")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Item Description.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
-                    field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
+                    field("BET FN LastScanColour"; TempScanDocumentBuffer."Last Colour" + '  ' + TempScanDocumentBuffer."Last Colour Text")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Colour.';
                         Caption = 'Colour';
                         Editable = false;
                     }
-                    field("BET FN LastScanSize"; LastScanSize_G)
+                    field("BET FN LastScanSize"; TempScanDocumentBuffer."Last Size")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Size.';
                         Caption = 'Size';
                         Editable = false;
                     }
-                    field("BET FN LastEAN"; LastEAN_G)
+                    field("BET FN LastEAN"; TempScanDocumentBuffer."Last Barcode")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the EAN.';
                         Caption = 'Barcode';
                         Editable = false;
                     }
-                    field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
+                    field("BET FN QtyScannedLastSKU"; TempScanDocumentBuffer."Last Variant Quantity")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the quantity.';
@@ -171,7 +172,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
-                    field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
+                    field("BET FN QtyTotalScanned"; TempScanDocumentBuffer."Total Quantity")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the total scanned quantity.';
@@ -192,31 +193,16 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
         Clear(PostingDate_G);
         Clear(DocumentNo_G);
         Clear(EntryType_G);
-        Clear(LastScanItemNo_G);
-        Clear(LastScanItemDescription_G);
-        Clear(LastScanSize_G);
-        Clear(LastScanColour_G);
-        Clear(LastScanColourText_G);
-        Clear(LastEAN_G);
-        Clear(QtyScannedLastSKU_G);
-        Clear(QtyTotalScanned_G);
-        Clear(Barcode_G);
+        Clear(TempScanDocumentBuffer);
     end;
 
     var
-        Cancel_G: Boolean;
         ShowScanFields_G: Boolean;
-        LastScanSize_G: Code[10];
         LocationCode_G: Code[10];
-        Barcode_G: Code[50];
         DocumentNo_G: Code[20];
-        LastEAN_G: Code[50];
-        LastScanItemNo_G: Code[20];
-        LastScanColour_G: Code[35];
         PostingDate_G: Date;
-        QtyScannedLastSKU_G: Decimal;
-        QtyTotalScanned_G: Decimal;
         EntryType_G: Option;
-        LastScanColourText_G: Text[50];
-        LastScanItemDescription_G: Text[50];
+
+    var
+        TempScanDocumentBuffer: Record "BET FN Scan Document Buffer";
 }

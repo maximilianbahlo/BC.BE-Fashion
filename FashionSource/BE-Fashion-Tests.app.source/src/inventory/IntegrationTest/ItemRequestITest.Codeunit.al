@@ -3,9 +3,12 @@ namespace BeTerna.Fashion.Test.Inventory;
 using System.Threading;
 using Microsoft.Sales.Pricing;
 using Microsoft.Inventory.Transfer;
+using Microsoft.Inventory.Item;
 using BeTerna.Fashion.Test.LazySetup;
 using BeTerna.Fashion.Test.Sales;
+using BeTerna.Fashion.Test.Warehouse;
 using Microsoft.Pricing.Calculation;
+using System.TestLibraries.Utilities;
 //[FEATURE] [item-request]
 codeunit 92032 "Item Request ITest"
 {
@@ -39,6 +42,58 @@ codeunit 92032 "Item Request ITest"
 
         // [THEN] Verify Item Request created.
         ItemRequest.VerifyItemRequestFields(BETFNItemRequestHeader, BETFNItemRequestStatus::Open);
+    end;
+
+    [Test]
+    procedure ItemRequestScanUpdatesDisplayAndCancelsLine()
+    var
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        TempScanDocumentBuffer: Record "BET FN Scan Document Buffer";
+        Assert: Codeunit Assert;
+        BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+        MDEItemFactory: Codeunit MDEItemFactory;
+        ItemRequestCreated: Boolean;
+        Barcode: Code[20];
+        OriginalTotalQuantity: Decimal;
+    begin
+        Initialize();
+        ItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, ItemRequestCreated);
+        Barcode := MDEItemFactory.CreateItemWithVariantAndGTIN(Item, ItemVariant);
+
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+        BETFNItemRequestLine.SetRange(Type, BETFNItemRequestLine.Type::Item);
+        BETFNItemRequestLine.CalcSums(Quantity);
+        OriginalTotalQuantity := BETFNItemRequestLine.Quantity;
+
+        TempScanDocumentBuffer."Scan Input" := Barcode;
+        TempScanDocumentBuffer.Barcode := Barcode;
+        BETFNItemRequestMgt.ProcessItemRequestScan(BETFNItemRequestHeader, TempScanDocumentBuffer);
+        BETFNItemRequestMgt.GetLastScanInformation(BETFNItemRequestHeader, Barcode, TempScanDocumentBuffer);
+
+        BETFNItemRequestHeader.TestField("Item No.", Item."No.");
+        BETFNItemRequestHeader.TestField(Size, ItemVariant."BET FN Size");
+        BETFNItemRequestHeader.TestField(Colour, ItemVariant."BET FN Colour");
+        TempScanDocumentBuffer.TestField("Last Item No.", Item."No.");
+        TempScanDocumentBuffer.TestField("Last Barcode", Barcode);
+        TempScanDocumentBuffer.TestField("Last Variant Quantity", 1);
+        TempScanDocumentBuffer.TestField("Total Quantity", OriginalTotalQuantity + 1);
+
+        BETFNItemRequestLine.SetRange("Item No.", Item."No.");
+        BETFNItemRequestLine.SetRange("Variant Code", ItemVariant.Code);
+        Assert.IsTrue(BETFNItemRequestLine.FindFirst(), 'The scan must create a line for the selected variant.');
+        BETFNItemRequestLine.TestField(Quantity, 1);
+
+        TempScanDocumentBuffer.Barcode := Barcode;
+        TempScanDocumentBuffer.Cancel := true;
+        BETFNItemRequestMgt.ProcessItemRequestScan(BETFNItemRequestHeader, TempScanDocumentBuffer);
+        BETFNItemRequestMgt.GetLastScanInformation(BETFNItemRequestHeader, Barcode, TempScanDocumentBuffer);
+
+        Assert.IsTrue(BETFNItemRequestLine.IsEmpty(), 'Cancelling the last unit must remove the scanned line.');
+        TempScanDocumentBuffer.TestField("Last Variant Quantity", 0);
+        TempScanDocumentBuffer.TestField("Total Quantity", OriginalTotalQuantity);
     end;
 
     [Test]
