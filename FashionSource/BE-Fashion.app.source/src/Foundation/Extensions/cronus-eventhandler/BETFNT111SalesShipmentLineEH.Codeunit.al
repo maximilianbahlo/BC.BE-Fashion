@@ -30,7 +30,7 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnAfterInsertInvLineFromShptLine, '', false, false)]
-    local procedure SalesShipmentLine_OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line")
+    local procedure SalesShipmentLine_OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";

@@ -18,7 +18,7 @@ table 5595062 "Commission"
     Extensible = true;
     AllowInCustomizations = AsReadOnly;
     DataPerCompany = true;
-    Permissions = tabledata CommissionLine = d;
+    Permissions = tabledata CommissionLine = rd;
 
     fields
     {

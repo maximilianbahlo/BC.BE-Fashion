@@ -48,7 +48,8 @@ page 5595080 CommissionSetup
     begin
         BETFNLicenseCheckMgt.CheckLicense();
 
-        if not Rec.Get() then Rec.Insert(false);
+        if not Rec.Get() then
+            Rec.Insert(false);
     end;
 
     trigger OnModifyRecord(): Boolean

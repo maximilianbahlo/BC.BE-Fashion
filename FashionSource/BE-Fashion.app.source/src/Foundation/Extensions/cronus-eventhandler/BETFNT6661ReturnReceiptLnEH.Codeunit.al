@@ -34,7 +34,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", OnAftertInsertInvLineFromRetRcptLine, '', false, false)]
-    local procedure ReturnReceiptLine_OnAftertInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; var SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
+    local procedure ReturnReceiptLine_OnAftertInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";

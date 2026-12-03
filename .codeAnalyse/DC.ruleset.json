@@ -21,6 +21,11 @@
             "id": "DC0009",
             "action": "None",
             "justification": "[modified from Info] Integration events and business events are part of the exposed API and must be explicitly documented to justify their availability. XML documentation comments communicate intent, usage, and guarantees to consumers of the extension."
+        },
+        {
+            "id": "DC0011",
+            "action": "None",
+            "justification": "[modified from Info] Add a comment explaining why this warning is disabled."
         }
     ]
 }

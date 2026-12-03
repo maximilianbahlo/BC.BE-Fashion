@@ -1747,9 +1747,12 @@ codeunit 5594111 "BET FN Restacking Mgt."
             if VariantCode_P <> '' then
                 InventoryPerLocation_LQ.SetRange(Variant_Code_QF, VariantCode_P)
             else begin
-                if ColourCode_P <> '' then InventoryPerLocation_LQ.SetRange(Colour_QF, ColourCode_P);
-                if SizeRun_P <> '' then InventoryPerLocation_LQ.SetRange(Size_Run_QF, SizeRun_P);
-                if Size_P <> '' then InventoryPerLocation_LQ.SetRange(Size_QF, Size_P);
+                if ColourCode_P <> '' then
+                    InventoryPerLocation_LQ.SetRange(Colour_QF, ColourCode_P);
+                if SizeRun_P <> '' then
+                    InventoryPerLocation_LQ.SetRange(Size_Run_QF, SizeRun_P);
+                if Size_P <> '' then
+                    InventoryPerLocation_LQ.SetRange(Size_QF, Size_P);
             end;
 
             InventoryPerLocation_LQ.SetFilter(Location_Code_QF, LocationFilter_P);
@@ -1780,9 +1783,12 @@ codeunit 5594111 "BET FN Restacking Mgt."
             if VariantCode_P <> '' then
                 ValueEntry_LT.SetRange(ValueEntry_LT."Variant Code", VariantCode_P)
             else begin
-                if ColourCode_P <> '' then ValueEntry_LT.SetRange(ValueEntry_LT."BET FN Colour", ColourCode_P);
-                if SizeRun_P <> '' then ValueEntry_LT.SetRange(ValueEntry_LT."BET FN Size Run", SizeRun_P);
-                if Size_P <> '' then ValueEntry_LT.SetRange(ValueEntry_LT."BET FN Size", Size_P);
+                if ColourCode_P <> '' then
+                    ValueEntry_LT.SetRange(ValueEntry_LT."BET FN Colour", ColourCode_P);
+                if SizeRun_P <> '' then
+                    ValueEntry_LT.SetRange(ValueEntry_LT."BET FN Size Run", SizeRun_P);
+                if Size_P <> '' then
+                    ValueEntry_LT.SetRange(ValueEntry_LT."BET FN Size", Size_P);
             end;
             ValueEntry_LT.SetFilter(ValueEntry_LT."Location Code", LocationFilter_P);
 

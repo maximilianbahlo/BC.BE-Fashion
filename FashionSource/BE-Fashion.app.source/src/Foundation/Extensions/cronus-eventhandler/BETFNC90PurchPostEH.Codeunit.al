@@ -47,7 +47,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchInvLineInsert, '', false, false)]
-    local procedure PurchPost_OnAfterPurchInvLineInsert(var PurchInvLine: Record "Purch. Inv. Line"; PurchInvHeader: Record "Purch. Inv. Header"; PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
+    local procedure PurchPost_OnAfterPurchInvLineInsert(var PurchInvLine: Record "Purch. Inv. Line"; PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     var
         BETFNConsignmentCleanup: Codeunit "BET FN Consignment Cleanup";
     begin
@@ -55,7 +55,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnAfterPurchCrMemoLineInsert, '', false, false)]
-    local procedure PurchPost_OnAfterPurchCrMemoLineInsert(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header")
+    local procedure PurchPost_OnAfterPurchCrMemoLineInsert(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header")
     var
         BETFNConsignmentCleanup: Codeunit "BET FN Consignment Cleanup";
     begin
