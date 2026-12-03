@@ -437,6 +437,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         Customer_LT: Record Customer;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
+        IsHandled: Boolean;
+        Result: Boolean;
         DateBuffer_L: Date;
         DecimalBuffer_L: Decimal;
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
@@ -444,6 +446,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         PostingDateNotAllowedErr: Label 'Posting Date not allowed';
         ErrorText_L: Text;
     begin
+        IsHandled := false;
+        OnBeforeCheckINSLSRPTLine(INSLSRPTHeader_PT, INSLSRPTLine_PT, CheckedCustomer_PTT, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
 
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.");
         EDIErrorCodesSetup_LT.Get();
@@ -1838,6 +1844,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetConstKeyVariables(var ConstKeyInformation: Text[6]; var ConstKeyHeader: Text[6]; var ConstKeyLine: Text[6])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckINSLSRPTLine(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 
