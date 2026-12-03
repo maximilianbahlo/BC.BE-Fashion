@@ -155,9 +155,17 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
                     Caption = 'Allocatable Amount (LCY) %';
                     ExtendedDatatype = Ratio;
                 }
+                field("Completely Allocated"; Rec."Completely Allocated")
+                {
+                    Editable = false;
+                }
                 field("Not complete Allocated"; Rec."Not complete Allocated")
                 {
                     Editable = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by Complete Allocated.';
+                    ObsoleteTag = '29.0';
+                    Visible = false;
                 }
                 field("Not Allocable Quantity"; Rec."Not Allocable Quantity")
                 {
@@ -471,4 +479,3 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
             MaxShipmentAmountLCYEmphasize := false;
     end;
 }
-

@@ -111,6 +111,9 @@ table 5232718 "BET FN Picking Proposal Presel"
             Caption = 'Not complete Allocated';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Complete Allocated.';
+            ObsoleteTag = '29.0';
             ToolTip = 'Specifies the Not complete Allocated.';
         }
         field(21; "Shipping Advice"; Option)
@@ -159,7 +162,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(50; Allocated; Boolean)
         {
             Caption = 'Allocation Proposal';
-            ToolTip = 'Indicates whether the "Allocation Proposal" function has already been executed for this line. To verify whether quantities have actually been allocated, check the "Allocable Quantity", "Not Allocable Quantity" and "Not complete Allocated" fields';
+            ToolTip = 'Indicates whether the "Allocation Proposal" function has already been executed for this line. To verify whether quantities have actually been allocated, check the "Allocable Quantity", "Not Allocable Quantity" and "Completely Allocated" fields';
         }
         field(51; "Whs. Shipment created"; Boolean)
         {
@@ -378,6 +381,12 @@ table 5232718 "BET FN Picking Proposal Presel"
             FieldClass = FlowFilter;
             ToolTip = 'Specifies the Threshold Value Filter.';
         }
+        field(218; "Completely Allocated"; Boolean)
+        {
+            Caption = 'Completely Allocated';
+            Editable = false;
+            ToolTip = 'Indicates whether the allocable quantity is greater than zero and no quantity remains not allocable.';
+        }
     }
 
     keys
@@ -434,4 +443,3 @@ table 5232718 "BET FN Picking Proposal Presel"
             end;
     end;
 }
-

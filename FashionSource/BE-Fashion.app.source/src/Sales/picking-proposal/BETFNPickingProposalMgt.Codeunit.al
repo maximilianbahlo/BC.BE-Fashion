@@ -1751,6 +1751,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPreselection_LT."Allocable Quantity" := 0;
                     PickingProposalPreselection_LT."Not Allocable Amount (LCY)" := 0;
                     PickingProposalPreselection_LT."Not Allocable Quantity" := 0;
+                    UpdateCompleteAllocated(PickingProposalPreselection_LT);
 
                     PickingProposalPreselection_LT.Modify();
                 until PickingProposalPreselection_LT.Next() = 0;
@@ -2532,6 +2533,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         BETFNPickingProposalPresel."Allocable Quantity" := BETFNPickingProposalLine.Quantity;
         BETFNPickingProposalPresel."Not Allocable Amount (LCY)" := BETFNPickingProposalLine."Amount (LCY) not allocated";
         BETFNPickingProposalPresel."Not Allocable Quantity" := BETFNPickingProposalLine."Qty. not allocated";
+        UpdateCompleteAllocated(BETFNPickingProposalPresel);
     end;
 
     local procedure CalculateSumFieldsLineTypeCustomer(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel")
@@ -2555,6 +2557,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         BETFNPickingProposalPresel."Allocable Quantity" := BETFNPickingProposalPreselOrder."Allocable Quantity";
         BETFNPickingProposalPresel."Not Allocable Amount (LCY)" := BETFNPickingProposalPreselOrder."Not Allocable Amount (LCY)";
         BETFNPickingProposalPresel."Not Allocable Quantity" := BETFNPickingProposalPreselOrder."Not Allocable Quantity";
+        UpdateCompleteAllocated(BETFNPickingProposalPresel);
     end;
 
     procedure UpdatePreselectionSumFieldsFromPickingProposalLine(BETFNPickingProposalLine: Record "BET FN Picking Proposal Line")
@@ -2579,6 +2582,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 BETFNPickingProposalPresel."Allocable Quantity" += (BETFNPickingProposalLine.Quantity - xRecBETFNPickingProposalLine.Quantity);
                 BETFNPickingProposalPresel."Not Allocable Amount (LCY)" += (BETFNPickingProposalLine."Amount (LCY) not allocated" - xRecBETFNPickingProposalLine."Amount (LCY) not allocated");
                 BETFNPickingProposalPresel."Not Allocable Quantity" += (BETFNPickingProposalLine."Qty. not allocated" - xRecBETFNPickingProposalLine."Qty. not allocated");
+                UpdateCompleteAllocated(BETFNPickingProposalPresel);
                 BETFNPickingProposalPresel.Modify();
             until BETFNPickingProposalPresel.Next() = 0;
 
@@ -2593,8 +2597,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 BETFNPickingProposalPresel."Allocable Quantity" += (BETFNPickingProposalLine.Quantity - xRecBETFNPickingProposalLine.Quantity);
                 BETFNPickingProposalPresel."Not Allocable Amount (LCY)" += (BETFNPickingProposalLine."Amount (LCY) not allocated" - xRecBETFNPickingProposalLine."Amount (LCY) not allocated");
                 BETFNPickingProposalPresel."Not Allocable Quantity" += (BETFNPickingProposalLine."Qty. not allocated" - xRecBETFNPickingProposalLine."Qty. not allocated");
+                UpdateCompleteAllocated(BETFNPickingProposalPresel);
                 BETFNPickingProposalPresel.Modify();
             until BETFNPickingProposalPresel.Next() = 0;
+    end;
+
+    local procedure UpdateCompleteAllocated(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel")
+    begin
+        BETFNPickingProposalPresel."Completely Allocated" :=
+            (BETFNPickingProposalPresel."Allocable Quantity" <> 0) and
+            (BETFNPickingProposalPresel."Not Allocable Quantity" = 0);
     end;
 
     procedure SetSkipAskConfirm(SkipAskConfirm_P: Boolean)
