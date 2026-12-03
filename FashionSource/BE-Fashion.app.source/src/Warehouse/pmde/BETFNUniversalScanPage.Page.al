@@ -28,17 +28,51 @@ page 5232598 "BET FN Universal Scan Page"
                     ValidateButton();
                 end;
             }
-            usercontrol(BETFNScanField; "BET ADD ScanField")
+            usercontrol(BETFNBarcodeScanner; BarcodeScannerProviderAddIn)
             {
-                trigger OnReady()
+                Visible = NativeBarcodeScannerEnabled;
+
+                trigger ControlAddInReady(IsSupported: Boolean)
                 begin
-                    InitializeScanField();
+                    if not NativeBarcodeScannerEnabled then
+                        exit;
+
+                    if IsSupported then
+                        CurrPage.BETFNBarcodeScanner.RequestBarcodeScannerAsync(
+                            'com.businesscentral.barcode.receive_barcode', 'com.businesscentral.barcode.receive_category',
+                            'com.symbol.datawedge.data_string', 'com.symbol.datawedge.label_type');
+
+                    if ShowLegacyScanField = not IsSupported then
+                        exit;
+
+                    ShowLegacyScanField := not IsSupported;
+                    CurrPage.Update(false);
                 end;
 
-                trigger OnValidate(Value: Text)
+                trigger BarcodeReceived(Barcode: Text; Format: Text)
                 begin
-                    ValidateScanField(Value);
+                    if NativeBarcodeScannerEnabled and not ShowLegacyScanField then
+                        ValidateScanField(Barcode);
                 end;
+            }
+            group(ScanFieldFallback)
+            {
+                ShowCaption = false;
+                Visible = ShowLegacyScanField;
+
+                usercontrol(BETFNScanField; "BET ADD ScanField")
+                {
+                    trigger OnReady()
+                    begin
+                        InitializeScanField();
+                    end;
+
+                    trigger OnValidate(Value: Text)
+                    begin
+                        if ShowLegacyScanField then
+                            ValidateScanField(Value);
+                    end;
+                }
             }
 
             field("MDEProcess_GTT.Quantity"; Rec.Quantity)
@@ -212,6 +246,9 @@ page 5232598 "BET FN Universal Scan Page"
         ProcessDefinition: Interface BETFNScanProcessDefinition;
         ProcessType: Enum "BET FN Universal Scan Process";
         DeactivateScan: Boolean;
+        NativeBarcodeScannerEnabled: Boolean;
+        ShowLegacyScanField: Boolean;
+        ScanFieldCaption: Text;
         QuantityFieldVisible: Boolean;
         ShowBinContentVisible: Boolean;
         PictureVisible: Boolean;
@@ -229,12 +266,20 @@ page 5232598 "BET FN Universal Scan Page"
         DisplayField8Visible: Boolean;
 
     trigger OnOpenPage()
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
+        BETFNBEWarehouseSetup.SetLoadFields("Use Native Barcode Scanner");
+        if BETFNBEWarehouseSetup.Get() then
+            NativeBarcodeScannerEnabled := BETFNBEWarehouseSetup."Use Native Barcode Scanner";
+        ShowLegacyScanField := true;
+
         Rec.Init();
         Rec.Insert();
         ProcessDefinition := ProcessType;
         CurrPage.Caption(Format(ProcessType));
         SetDisplayFieldCaptions();
+        ScanFieldCaption := ProcessDefinition.GetScanFieldCaption(Rec);
         SetDisplayFieldValues();
         SetDisplayFieldVisibility();
         QuantityFieldVisible := ProcessDefinition.IsFieldRelevant(Rec.FieldNo(Quantity));
@@ -306,7 +351,10 @@ page 5232598 "BET FN Universal Scan Page"
 
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(ProcessDefinition.GetScanFieldCaption(Rec));
+        if not ShowLegacyScanField then
+            exit;
+
+        CurrPage.BETFNScanField.Caption(ScanFieldCaption);
         CurrPage.BETFNScanField.Create();
         CurrPage.BETFNScanField.Focus();
     end;
@@ -344,7 +392,8 @@ page 5232598 "BET FN Universal Scan Page"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.BETFNScanField.Value('');
+        if ShowLegacyScanField then
+            CurrPage.BETFNScanField.Value('');
     end;
 
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
@@ -362,12 +411,15 @@ page 5232598 "BET FN Universal Scan Page"
 
     local procedure UpdateXpansionControlls()
     begin
-        CurrPage.BETFNScanField.Caption(ProcessDefinition.GetScanFieldCaption(Rec));
+        ScanFieldCaption := ProcessDefinition.GetScanFieldCaption(Rec);
+        if ShowLegacyScanField then
+            CurrPage.BETFNScanField.Caption(ScanFieldCaption);
         CurrPage.BETFNButton.Text(ProcessDefinition.GetButtonCaption(Rec));
         CurrPage.BETFNButton.Visible(ProcessDefinition.IsButtonRelevant(Rec));
         CurrPage.BETFNToggleSwitch.State(Rec."Is Cancel");
         SetDisplayFieldValues();
-        CurrPage.BETFNScanField.Focus();
+        if ShowLegacyScanField then
+            CurrPage.BETFNScanField.Focus();
     end;
 
     local procedure SetScanFactor()

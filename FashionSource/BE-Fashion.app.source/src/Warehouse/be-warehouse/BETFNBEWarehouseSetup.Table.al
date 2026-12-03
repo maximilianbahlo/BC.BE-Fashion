@@ -394,6 +394,12 @@ table 5232650 "BET FN BE Warehouse Setup"
             ToolTip = 'Specifies whether the Universal Scan Page will be used for scanning.';
             InitValue = false;
         }
+        field(611; "Use Native Barcode Scanner"; Boolean)
+        {
+            Caption = 'Use Native Barcode Scanner';
+            ToolTip = 'Specifies whether the Universal Scan Page uses the native barcode scanner when supported. Otherwise, the BE-Xpansion scan field is used.';
+            InitValue = false;
+        }
         #endregion [pmde]
     }
 

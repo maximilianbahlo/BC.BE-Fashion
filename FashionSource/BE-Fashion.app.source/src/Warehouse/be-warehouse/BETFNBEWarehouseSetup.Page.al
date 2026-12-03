@@ -106,6 +106,9 @@ page 5232650 "BET FN BE Warehouse Setup"
                     field("Use Universal Scan Page"; Rec."Use Universal Scan Page")
                     {
                     }
+                    field("Use Native Barcode Scanner"; Rec."Use Native Barcode Scanner")
+                    {
+                    }
                     field("MDE Error as Confirm"; Rec."MDE Error as Confirm")
                     {
                     }
