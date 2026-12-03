@@ -484,15 +484,19 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         INORDRSPLine_PT."Item No. (internal)" := ItemReference."Item No.";
         INORDRSPLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
 
-        //Holen der Lagerortinformationen....
-        EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_PT."GLN Branch", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
-        if ErrorText_L <> '' then begin
-            INORDRSPLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INORDRSPLine_PT.FieldCaption("GLN Branch"));
-        end;
+        IsHandled := false;
+        this.OnCheckINORDRSPLine_OnBeforeGetIntPartForLoc(INORDRSPLine_PT, IsHandled);
+        if not IsHandled then begin
+            //Holen der Lagerortinformationen....
+            EDIMgt_LC.GetInternalParticipantNo4(INORDRSPLine_PT."GLN Branch", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
+            if ErrorText_L <> '' then begin
+                INORDRSPLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INORDRSPLine_PT.FieldCaption("GLN Branch"));
+            end;
 
-        INORDRSPLine_PT."Location Code" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(INORDRSPLine_PT."Location Code"));
+            INORDRSPLine_PT."Location Code" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(INORDRSPLine_PT."Location Code"));
+        end;
 
         //"Lieferdatum von" berechnen....
         DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDRSPLine_PT."Shipment Date from");
@@ -1342,6 +1346,11 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckINORDRSPLine_OnBeforeItemReferenceLookup(var BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header"; var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINORDRSPLine_OnBeforeGetIntPartForLoc(var BETFNINORDRSPLine: Record "BET FN IN ORDRSP Line"; var IsHandled: Boolean)
     begin
     end;
 
