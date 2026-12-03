@@ -215,6 +215,19 @@ page 5232598 "BET FN Universal Scan Page"
                     ProcessDefinition.ExecuteAction(4, Rec);
                 end;
             }
+            action(Shortfall)
+            {
+                Caption = 'Cancel Remaining Quantity';
+                ToolTip = 'Cancel the outstanding put-away quantity as an inventory difference.';
+                Visible = ShortfallVisible;
+                Image = Cancel;
+
+                trigger OnAction()
+                begin
+                    ProcessDefinition.ExecuteAction(5, Rec);
+                    UpdateXpansionControlls();
+                end;
+            }
         }
         area(Promoted)
         {
@@ -237,6 +250,9 @@ page 5232598 "BET FN Universal Scan Page"
                 actionref(Statistics_Promoted; Statistics)
                 {
                 }
+                actionref(Shortfall_Promoted; Shortfall)
+                {
+                }
             }
         }
     }
@@ -254,6 +270,7 @@ page 5232598 "BET FN Universal Scan Page"
         PictureVisible: Boolean;
         ChangeLocationVisible: Boolean;
         StatisticsVisible: Boolean;
+        ShortfallVisible: Boolean;
         DisplayFieldCaptionArray: array[8] of Text;
         DisplayFieldValueArray: array[8] of Text;
         DisplayField1Visible: Boolean;
@@ -325,6 +342,7 @@ page 5232598 "BET FN Universal Scan Page"
         PictureVisible := ProcessDefinition.IsActionRelevant(2);
         ChangeLocationVisible := ProcessDefinition.IsActionRelevant(3);
         StatisticsVisible := ProcessDefinition.IsActionRelevant(4);
+        ShortfallVisible := ProcessDefinition.IsActionRelevant(5);
     end;
 
     local procedure InitializeButton()

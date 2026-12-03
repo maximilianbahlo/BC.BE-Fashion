@@ -49,4 +49,28 @@ pageextension 5079279 "BET FN Whse. Put-away Sub." extends "Whse. Put-away Subfo
             }
         }
     }
+
+    actions
+    {
+        addlast(processing)
+        {
+            action("BET FN CancelPutAwayRemainingQty")
+            {
+                ApplicationArea = All;
+                Caption = 'Cancel Remaining Quantity';
+                Image = Cancel;
+                ToolTip = 'Cancel the outstanding quantity as an inventory difference and move it to the adjustment bin.';
+
+                trigger OnAction()
+                var
+                    WarehouseActivityLine: Record "Warehouse Activity Line";
+                    BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
+                begin
+                    CurrPage.SetSelectionFilter(WarehouseActivityLine);
+                    BETFNMDEPickWhseMgt.ProcessPutAwayShortfall(WarehouseActivityLine);
+                    CurrPage.Update(false);
+                end;
+            }
+        }
+    }
 }

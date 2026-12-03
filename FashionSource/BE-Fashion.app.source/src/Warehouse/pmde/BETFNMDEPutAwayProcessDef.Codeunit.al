@@ -5,6 +5,7 @@ codeunit 5138694 "BET FN MDE PutAway Process Def" implements BETFNScanProcessDef
 
     var
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         LocationCaptionLbl: Label 'Location Code';
         BarcodeCaptionLbl: Label 'Barcode';
@@ -95,7 +96,7 @@ codeunit 5138694 "BET FN MDE PutAway Process Def" implements BETFNScanProcessDef
 
     procedure IsActionRelevant(ActionNo: Integer): Boolean
     begin
-        exit(ActionNo in [1, 2, 3]);
+        exit(ActionNo in [1, 2, 3, 5]);
     end;
 
     procedure ExecuteAction(ActionNo: Integer; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
@@ -107,6 +108,8 @@ codeunit 5138694 "BET FN MDE PutAway Process Def" implements BETFNScanProcessDef
                 ShowPicture(TempBETFNMDEProcess);
             3:
                 ChangeLocation(TempBETFNMDEProcess);
+            5:
+                BETFNMDEPickWhseMgt.ProcessPutAwayShortfallForMDE(TempBETFNMDEProcess);
         end;
     end;
 

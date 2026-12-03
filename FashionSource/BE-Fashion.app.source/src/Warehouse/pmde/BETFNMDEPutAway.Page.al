@@ -193,6 +193,18 @@ page 5407676 "BET FN MDE Put Away"
                     BETFNMDEPicturePreview.RunModal();
                 end;
             }
+            action(Shortfall)
+            {
+                Caption = 'Cancel Remaining Quantity';
+                ToolTip = 'Cancel the outstanding put-away quantity as an inventory difference.';
+                Image = Cancel;
+
+                trigger OnAction()
+                begin
+                    BETFNMDEPickWhseMgt.ProcessPutAwayShortfallForMDE(TempBETFNMDEProcess);
+                    UpdateXpansionControlls();
+                end;
+            }
         }
         area(Promoted)
         {
@@ -235,6 +247,7 @@ page 5407676 "BET FN MDE Put Away"
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
         DeactivateScan: Boolean;
         ActivatePutAwayLbl: Label 'Select Put-Away';

@@ -24,6 +24,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEPostDocumentsGlobal: Codeunit "BET FN MDE Post Documents";
 
     trigger OnRun()
     var
@@ -776,6 +777,215 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BETFNMDEPostDocuments.FillWarehouseJournalLineFromBinContent(BinContent, WarehouseJournalLine, BinContent."Bin Code", Location."Adjustment Bin Code");
         WarehouseJournalLine.Validate("Entry Type", WarehouseJournalLine."Entry Type"::Movement);
         WarehouseJournalLine."Whse. Document No." := 'Stock-Out';
+        WarehouseJournalLine."User ID" := BETFNHelpersGeneral.ReturnUserId();
+        WhseJnlRegisterLine.Run(WarehouseJournalLine);
+    end;
+
+    procedure ProcessPutAwayShortfall(var WarehouseActivityLine: Record "Warehouse Activity Line")
+    var
+        TempSelectedWarehouseActivityLine: Record "Warehouse Activity Line" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
+        TotalQuantity: Decimal;
+        SelectedLineCount: Integer;
+        ConfirmPutAwayShortfallQst: Label 'Do you want to cancel outstanding quantity %1 on %2 selected put-away line(s)?', Comment = '%1 = total quantity, %2 = selected line count';
+        NoSelectedLinesErr: Label 'Select at least one put-away line.';
+        PlaceLineOnlyErr: Label 'Only put-away place lines can be selected.';
+        NoOutstandingQtyErr: Label 'The selected put-away line has no outstanding quantity.';
+    begin
+        if not WarehouseActivityLine.FindSet() then
+            Error(NoSelectedLinesErr);
+
+        repeat
+            if WarehouseActivityLine."Activity Type" <> WarehouseActivityLine."Activity Type"::"Put-away" then
+                Error(PlaceLineOnlyErr);
+            if WarehouseActivityLine."Action Type" <> WarehouseActivityLine."Action Type"::Place then
+                Error(PlaceLineOnlyErr);
+            if WarehouseActivityLine."Qty. Outstanding" <= 0 then
+                Error(NoOutstandingQtyErr);
+
+            TempSelectedWarehouseActivityLine := WarehouseActivityLine;
+            TempSelectedWarehouseActivityLine.Insert();
+            SelectedLineCount += 1;
+            TotalQuantity += WarehouseActivityLine."Qty. Outstanding";
+        until WarehouseActivityLine.Next() = 0;
+
+        if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmPutAwayShortfallQst, TotalQuantity, SelectedLineCount), false) then
+            exit;
+
+        if TempSelectedWarehouseActivityLine.FindSet() then
+            repeat
+                WarehouseActivityLine.Get(TempSelectedWarehouseActivityLine."Activity Type", TempSelectedWarehouseActivityLine."No.", TempSelectedWarehouseActivityLine."Line No.");
+                ProcessPutAwayShortfallLine(WarehouseActivityLine);
+            until TempSelectedWarehouseActivityLine.Next() = 0;
+    end;
+
+    procedure ProcessPutAwayShortfallForMDE(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    var
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        ConfirmManagement: Codeunit "Confirm Management";
+        ConfirmPutAwayShortfallQst: Label 'Do you want to cancel outstanding quantity %1 for item %2 on bin %3?', Comment = '%1 = quantity, %2 = item no., %3 = bin code';
+        NoPutAwayDocumentErr: Label 'A put-away document must be selected before the remaining quantity can be cancelled.';
+        NoPutAwayLineErr: Label 'No outstanding put-away line found for item %1, variant %2.', Comment = '%1 = item no., %2 = variant code';
+        NoTargetBinErr: Label 'No proposed target bin is available for the scanned item.';
+        MissingQuantityErr: Label 'Enter a quantity before cancelling the remaining quantity.';
+        TargetBinCode: Code[20];
+        LocationCode: Code[10];
+        RemainingQuantity: Decimal;
+    begin
+        if TempBETFNMDEProcess."Source Document No." <> '' then begin
+            WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::"Put-away", TempBETFNMDEProcess."Source Document No.");
+            WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
+            WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
+            WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Place);
+            WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
+            WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
+            WarehouseActivityLine.SetFilter("Qty. Outstanding", '>%1', 0);
+
+            if TempBETFNMDEProcess."Next Source Document Line No." <> 0 then
+                WarehouseActivityLine.SetRange("Line No.", TempBETFNMDEProcess."Next Source Document Line No.");
+            if not WarehouseActivityLine.FindFirst() then begin
+                WarehouseActivityLine.SetRange("Line No.");
+                if not WarehouseActivityLine.FindFirst() then
+                    Error(NoPutAwayLineErr, TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
+            end;
+
+            RemainingQuantity := WarehouseActivityLine."Qty. Outstanding";
+            if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmPutAwayShortfallQst, RemainingQuantity, WarehouseActivityLine."Item No.", WarehouseActivityLine."Bin Code"), false) then
+                exit;
+
+            ProcessPutAwayShortfallLine(WarehouseActivityLine);
+            TempBETFNMDEProcess."Scan State" := 0;
+            TempBETFNMDEProcess.Barcode := '';
+            TempBETFNMDEProcess."Bin Code" := '';
+            TempBETFNMDEProcess.Quantity := 1;
+            if not WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::"Put-away", TempBETFNMDEProcess."Source Document No.") then
+                TempBETFNMDEProcess."Source Document No." := '';
+            BETFNMDEPostDocumentsGlobal.WriteNextItemToPutAwayOnMDEProcessContainer(TempBETFNMDEProcess);
+            exit;
+        end;
+
+        if TempBETFNMDEProcess."Item No." = '' then
+            Error(NoPutAwayDocumentErr);
+        if TempBETFNMDEProcess.Quantity <= 0 then
+            Error(MissingQuantityErr);
+
+        TargetBinCode := TempBETFNMDEProcess."First Bin allready ass.";
+        if TargetBinCode = '' then
+            Error(NoTargetBinErr);
+
+        if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmPutAwayShortfallQst, TempBETFNMDEProcess.Quantity, TempBETFNMDEProcess."Item No.", TargetBinCode), false) then
+            exit;
+
+        RemainingQuantity := TempBETFNMDEProcess.Quantity;
+        TempBETFNMDEProcess."Bin Code" := TargetBinCode;
+        BETFNMDEPostDocumentsGlobal.RegisterBinMovement(TempBETFNMDEProcess);
+        LocationCode := CopyStr(TempBETFNMDEProcess."Location Code", 1, MaxStrLen(LocationCode));
+        MoveQuantityToAdjustmentBin(LocationCode, TargetBinCode, TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code", RemainingQuantity);
+        TempBETFNMDEProcess."Scan State" := 0;
+        TempBETFNMDEProcess.Barcode := '';
+        TempBETFNMDEProcess."Bin Code" := '';
+        TempBETFNMDEProcess.Quantity := 1;
+    end;
+
+    local procedure ProcessPutAwayShortfallLine(var WarehouseActivityLine: Record "Warehouse Activity Line")
+    var
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        TakeLine: Record "Warehouse Activity Line";
+        RegistrationLine: Record "Warehouse Activity Line";
+        RemainingQuantity: Decimal;
+        QuantityToHandle: Decimal;
+        RegisterErr: Label 'The put-away line could not be registered: %1.', Comment = '%1 = registration error';
+        SelectedPlaceLineNotExistsErr: Label 'The selected place line no longer exists.';
+        NoMatchingOpenTakeLineErr: Label 'No matching open take line was found.';
+        OpenTakeQuantityNotCoverPlaceErr: Label 'The open take quantity does not cover the place quantity.';
+        NoMatchingPlaceLineErr: Label 'No matching place line was found.';
+    begin
+        if not WarehouseActivityLine.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.", WarehouseActivityLine."Line No.") then
+            Error(RegisterErr, SelectedPlaceLineNotExistsErr);
+        if not WarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.") then
+            Error(RegisterErr, SelectedPlaceLineNotExistsErr);
+        ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader);
+        if not WarehouseActivityLine.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.", WarehouseActivityLine."Line No.") then
+            Error(RegisterErr, SelectedPlaceLineNotExistsErr);
+        RemainingQuantity := WarehouseActivityLine."Qty. Outstanding";
+
+        TakeLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type");
+        TakeLine.SetRange("No.", WarehouseActivityLine."No.");
+        TakeLine.SetRange("Action Type", TakeLine."Action Type"::Take);
+        TakeLine.SetRange("Whse. Document Line No.", WarehouseActivityLine."Whse. Document Line No.");
+        TakeLine.SetRange("Item No.", WarehouseActivityLine."Item No.");
+        TakeLine.SetRange("Variant Code", WarehouseActivityLine."Variant Code");
+        TakeLine.SetFilter("Qty. Outstanding", '>%1', 0);
+        if not TakeLine.FindSet(true) then
+            Error(RegisterErr, NoMatchingOpenTakeLineErr);
+
+        repeat
+            QuantityToHandle := TakeLine."Qty. Outstanding";
+            if QuantityToHandle > RemainingQuantity then
+                QuantityToHandle := RemainingQuantity;
+            TakeLine.Validate("Qty. to Handle", QuantityToHandle);
+            TakeLine.Modify(true);
+            RemainingQuantity -= QuantityToHandle;
+        until (TakeLine.Next() = 0) or (RemainingQuantity = 0);
+
+        if RemainingQuantity <> 0 then
+            Error(RegisterErr, OpenTakeQuantityNotCoverPlaceErr);
+
+        WarehouseActivityLine.Validate("Qty. to Handle", WarehouseActivityLine."Qty. Outstanding");
+        WarehouseActivityLine.Modify(true);
+
+        RegistrationLine.SetRange("Activity Type", WarehouseActivityLine."Activity Type");
+        RegistrationLine.SetRange("No.", WarehouseActivityLine."No.");
+        RegistrationLine.SetRange("Whse. Document Line No.", WarehouseActivityLine."Whse. Document Line No.");
+        RegistrationLine.SetRange("Item No.", WarehouseActivityLine."Item No.");
+        RegistrationLine.SetRange("Variant Code", WarehouseActivityLine."Variant Code");
+        RegistrationLine.SetRange("Action Type", RegistrationLine."Action Type"::Place);
+        if not RegistrationLine.FindFirst() then
+            Error(RegisterErr, NoMatchingPlaceLineErr);
+        RegistrationLine.SetRange("Action Type");
+        BETFNMDEPostDocumentsGlobal.RegisterPutAwayDocumentLine(RegistrationLine, false);
+
+        MoveQuantityToAdjustmentBin(WarehouseActivityLine."Location Code", WarehouseActivityLine."Bin Code", WarehouseActivityLine."Item No.", WarehouseActivityLine."Variant Code", WarehouseActivityLine."Qty. Outstanding");
+    end;
+
+    procedure MoveQuantityToAdjustmentBin(LocationCode: Code[10]; FromBinCode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; Quantity: Decimal)
+    var
+        BinContent: Record "Bin Content";
+        Location: Record Location;
+        WarehouseJournalLine: Record "Warehouse Journal Line";
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
+        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
+        InsufficientQuantityErr: Label 'Insufficient quantity on bin %1 for item %2, variant %3.', Comment = '%1 = bin, %2 = item, %3 = variant';
+        PutAwayShortfallTxt: Label 'Put-away shortfall';
+    begin
+        if Quantity <= 0 then
+            exit;
+
+        BinContent.SetRange("Location Code", LocationCode);
+        BinContent.SetRange("Bin Code", FromBinCode);
+        BinContent.SetRange("Item No.", ItemNo);
+        BinContent.SetRange("Variant Code", VariantCode);
+        if not BinContent.FindFirst() then
+            Error(InsufficientQuantityErr, FromBinCode, ItemNo, VariantCode);
+        BinContent.CalcFields(Quantity);
+        if BinContent.Quantity < Quantity then
+            Error(InsufficientQuantityErr, FromBinCode, ItemNo, VariantCode);
+
+        Location.Get(LocationCode);
+        Location.TestField("Adjustment Bin Code");
+
+        TempBETFNMDEProcess.Init();
+        TempBETFNMDEProcess."Process Type" := TempBETFNMDEProcess."Process Type"::"Put-away from Receipt";
+        TempBETFNMDEProcess."Location Code" := LocationCode;
+        TempBETFNMDEProcess."Item No." := ItemNo;
+        TempBETFNMDEProcess."Variant Code" := VariantCode;
+        TempBETFNMDEProcess.Quantity := Quantity;
+        BETFNMDEPostDocuments.FillWarehouseJournalLineFromMDEProcess(WarehouseJournalLine, TempBETFNMDEProcess, FromBinCode, Location."Adjustment Bin Code");
+        WarehouseJournalLine.Validate("Entry Type", WarehouseJournalLine."Entry Type"::Movement);
+        WarehouseJournalLine."Whse. Document No." :=
+            CopyStr(Format(PutAwayShortfallTxt), 1, MaxStrLen(WarehouseJournalLine."Whse. Document No."));
         WarehouseJournalLine."User ID" := BETFNHelpersGeneral.ReturnUserId();
         WhseJnlRegisterLine.Run(WarehouseJournalLine);
     end;
@@ -2296,4 +2506,3 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     #endregion Eventpublisher
 }
-

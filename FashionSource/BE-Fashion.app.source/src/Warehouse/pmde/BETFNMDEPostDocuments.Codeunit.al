@@ -1678,11 +1678,19 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WhseActivityRegister.ShowHideDialog(ShowHideDialog);
         WhseActivityRegister.SetSuppressCommit(true);
         WhseActivityRegister.Run(WarehouseActivityLine);
-
         if GetLastErrorText() <> '' then
             exit(false);
 
         exit(true);
+    end;
+
+    procedure RegisterPutAwayDocumentLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; ShowHideDialog: Boolean)
+    var
+        WhseActivityRegister: Codeunit "Whse.-Activity-Register";
+    begin
+        WhseActivityRegister.ShowHideDialog(ShowHideDialog);
+        WhseActivityRegister.SetSuppressCommit(true);
+        WhseActivityRegister.Run(WarehouseActivityLine);
     end;
 
     #endregion Register
