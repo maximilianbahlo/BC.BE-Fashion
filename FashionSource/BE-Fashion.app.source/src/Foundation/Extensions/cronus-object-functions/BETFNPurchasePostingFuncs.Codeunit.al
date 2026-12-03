@@ -12,6 +12,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         tabledata "Location" = r,
         tabledata "Purch. Inv. Header" = r,
         tabledata "Purch. Inv. Line" = r,
+        tabledata "Purchases & Payables Setup" = r,
         tabledata "Purch. Rcpt. Header" = rm,
         tabledata "Purch. Rcpt. Line" = r,
         tabledata "Purchase Header" = im,
@@ -127,69 +128,78 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// <summary>
     /// CreateAndPostCrMemo_FN.
     /// </summary>
-    /// <param name="PurchInvHeaderNo_P">Code[20].</param>
-    procedure CreateAndPostCrMemo_FN(PurchInvHeaderNo_P: Code[20])
+    /// <param name="PurchInvHeaderNo">Code[20].</param>
+    procedure CreateAndPostCrMemo_FN(PurchInvHeaderNo: Code[20])
     var
-        GLAccount_LT: Record "G/L Account";
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
-        PurchInvLine_LT: Record "Purch. Inv. Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        NextLineNo_L: Integer;
+        GLAccount: Record "G/L Account";
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchInvLine: Record "Purch. Inv. Line";
+        PurchSetup: Record "Purchases & Payables Setup";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchPost: Codeunit "Purch.-Post";
+        IsCounterDifference: Boolean;
+        NextLineNo: Integer;
     begin
         // Einkaufsgutschrift bei Buchung einer Einkaufsrechnung errichten, falls "Errichte Gutschrift" am Sachkonto definiert ist
-        if PurchInvHeaderNo_P <> '' then
-            PurchInvHeader_LT.Get(PurchInvHeaderNo_P)
+        if PurchInvHeaderNo <> '' then
+            PurchInvHeader.Get(PurchInvHeaderNo)
         else
             exit;
 
-        NextLineNo_L := 10000;
+        PurchSetup.Get();
+        NextLineNo := 10000;
 
-        PurchInvLine_LT.Reset();
-        PurchInvLine_LT.SetRange("Document No.", PurchInvHeader_LT."No.");
-        PurchInvLine_LT.SetRange(Type, PurchInvLine_LT.Type::"G/L Account");
-        PurchInvLine_LT.SetFilter(Quantity, '>%1', 0);
-        if PurchInvLine_LT.FindSet() then
+        PurchInvLine.Reset();
+        PurchInvLine.SetRange("Document No.", PurchInvHeader."No.");
+        PurchInvLine.SetRange(Type, PurchInvLine.Type::"G/L Account");
+        PurchInvLine.SetFilter(Quantity, '>%1', 0);
+        if PurchInvLine.FindSet() then
             repeat
-                GLAccount_LT.Get(PurchInvLine_LT."No.");
-                if GLAccount_LT."BET FN Create Credit Memo" then begin
-                    // Einkaufsgutschrift Kopf
-                    if PurchaseHeader_LT."No." = '' then begin
-                        PurchaseHeader_LT.Init();
-                        PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::"Credit Memo";
-                        PurchaseHeader_LT."No." := '';
-                        PurchaseHeader_LT.Insert(true);
+                GLAccount.Get(PurchInvLine."No.");
+                if GLAccount."BET FN Create Credit Memo" then begin
+                    if PurchInvLine."No." = PurchSetup."BET FN Counter Diff. GL Acc." then
+                        IsCounterDifference := true;
 
-                        PurchaseHeader_LT.Validate("Buy-from Vendor No.", PurchInvHeader_LT."Buy-from Vendor No.");
-                        PurchaseHeader_LT."Vendor Cr. Memo No." := CopyStr('K-' + PurchInvHeader_LT."Vendor Invoice No.", 1, MaxStrLen(PurchaseHeader_LT."Vendor Cr. Memo No."));
-                        PurchaseHeader_LT."BET FN Source Type" := Database::"Purch. Inv. Header";
-                        PurchaseHeader_LT."BET FN Source Subtype" := 0;
-                        PurchaseHeader_LT."BET FN Source No" := PurchInvHeader_LT."No.";
-                        OnBeforeModifyPurchHdr_CreateAndPostCrMemo_FN(PurchaseHeader_LT, PurchInvHeader_LT);
-                        PurchaseHeader_LT.Modify();
+                    // Einkaufsgutschrift Kopf
+                    if PurchaseHeader."No." = '' then begin
+                        PurchaseHeader.Init();
+                        PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::"Credit Memo";
+                        PurchaseHeader."No." := '';
+                        PurchaseHeader.Insert(true);
+
+                        PurchaseHeader.Validate("Buy-from Vendor No.", PurchInvHeader."Buy-from Vendor No.");
+                        PurchaseHeader."Vendor Cr. Memo No." := CopyStr('K-' + PurchInvHeader."Vendor Invoice No.", 1, MaxStrLen(PurchaseHeader."Vendor Cr. Memo No."));
+                        PurchaseHeader."BET FN Source Type" := Database::"Purch. Inv. Header";
+                        PurchaseHeader."BET FN Source Subtype" := 0;
+                        PurchaseHeader."BET FN Source No" := PurchInvHeader."No.";
+                        OnBeforeModifyPurchHdr_CreateAndPostCrMemo_FN(PurchaseHeader, PurchInvHeader);
+                        PurchaseHeader.Modify();
                     end;
 
                     // Einkaufsgutschrift Zeilen
-                    PurchaseLine_LT.Init();
-                    PurchaseLine_LT."Document Type" := PurchaseHeader_LT."Document Type";
-                    PurchaseLine_LT."Document No." := PurchaseHeader_LT."No.";
-                    PurchaseLine_LT."Line No." := NextLineNo_L;
-                    NextLineNo_L := NextLineNo_L + 10000;
+                    PurchaseLine.Init();
+                    PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                    PurchaseLine."Document No." := PurchaseHeader."No.";
+                    PurchaseLine."Line No." := NextLineNo;
+                    NextLineNo := NextLineNo + 10000;
 
-                    PurchaseLine_LT.Validate(Type, PurchInvLine_LT.Type);
-                    PurchaseLine_LT.Validate("No.", PurchInvLine_LT."No.");
-                    PurchaseLine_LT.Validate(Quantity, PurchInvLine_LT.Quantity);
-                    PurchaseLine_LT.Validate("Direct Unit Cost", PurchInvLine_LT."Direct Unit Cost");
-                    PurchaseLine_LT."BET FN Source Type" := Database::"Purch. Inv. Line";
-                    PurchaseLine_LT."BET FN Source Subtype" := 0;
-                    PurchaseLine_LT."BET FN Source No" := PurchInvLine_LT."Document No.";
-                    PurchaseLine_LT."BET FN Source Line No" := PurchInvLine_LT."Line No.";
-                    PurchaseLine_LT.Insert(true);
+                    PurchaseLine.Validate(Type, PurchInvLine.Type);
+                    PurchaseLine.Validate("No.", PurchInvLine."No.");
+                    PurchaseLine.Validate(Quantity, PurchInvLine.Quantity);
+                    PurchaseLine.Validate("Direct Unit Cost", PurchInvLine."Direct Unit Cost");
+                    PurchaseLine."BET FN Source Type" := Database::"Purch. Inv. Line";
+                    PurchaseLine."BET FN Source Subtype" := 0;
+                    PurchaseLine."BET FN Source No" := PurchInvLine."Document No.";
+                    PurchaseLine."BET FN Source Line No" := PurchInvLine."Line No.";
+                    PurchaseLine.Insert(true);
                 end;
-            until PurchInvLine_LT.Next() = 0;
+            until PurchInvLine.Next() = 0;
 
-        // PurchPost_LC.SetSuppressCommit(true);
-        // PurchPostPrint_LC.Run(PurchaseHeader_LT);
+        if IsCounterDifference and PurchSetup."BET FN Post Cntr. Cr. Memo" and (PurchaseHeader."No." <> '') then begin
+            PurchPost.SetSuppressCommit(true);
+            PurchPost.Run(PurchaseHeader);
+        end;
     end;
 
     /// <summary>

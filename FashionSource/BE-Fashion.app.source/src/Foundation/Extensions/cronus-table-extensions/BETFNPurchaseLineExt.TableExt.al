@@ -6,6 +6,20 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 {
     fields
     {
+        field(5079400; "BET FN Auto Doc. Diff."; Boolean)
+        {
+            DataClassification = SystemMetadata;
+            Caption = 'Automatic Document Difference';
+            ToolTip = 'Specifies that this purchase line was created automatically to balance a document amount difference.';
+            AllowInCustomizations = AsReadOnly;
+        }
+        field(5079401; "BET FN Manual Doc. Diff."; Boolean)
+        {
+            DataClassification = SystemMetadata;
+            Caption = 'Manual Document Difference';
+            ToolTip = 'Specifies that this purchase line was created manually to balance a document amount difference.';
+            AllowInCustomizations = AsReadOnly;
+        }
         field(5079202; "BET FN Amount LCY"; Decimal)
         {
             DataClassification = CustomerContent;

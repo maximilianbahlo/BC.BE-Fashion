@@ -44,6 +44,24 @@ tableextension 5079235 "BET FN EDI PurchHeader Ext" extends "Purchase Header"
             ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
             ObsoleteTag = '28.0';
         }
+        field(5407721; "BET FN Doc. Amount Incl. VAT D"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = "Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Doc. Amount Incl. VAT Diff.';
+            ToolTip = 'Specifies the difference between the document amount including VAT and the amount including VAT of the purchase lines.';
+            AllowInCustomizations = AsReadOnly;
+        }
+        field(5407722; "BET FN Doc. Amount VAT D"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = "Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Doc. Amount VAT Diff.';
+            ToolTip = 'Specifies the difference between the document amount VAT and the VAT amount of the purchase lines.';
+            AllowInCustomizations = AsReadOnly;
+        }
         field(5407704; "BET FN Released User"; Code[50])
         {
             DataClassification = CustomerContent;

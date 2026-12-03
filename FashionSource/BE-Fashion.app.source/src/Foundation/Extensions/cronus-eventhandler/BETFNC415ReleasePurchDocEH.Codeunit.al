@@ -36,9 +36,13 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     var
         EdiExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
+        PurchaseDocDiffMgt: Codeunit "BET FN Purchase Doc. Diff. Mgt";
         ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
     begin
         OnAfterOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode, LinesWereModified);
+
+        // [purchase-document-difference] Include automatic balancing lines in posting preview.
+        PurchaseDocDiffMgt.ApplyAutomaticDifference(PurchaseHeader, LinesWereModified);
 
         if not PreviewMode then begin
             // [edi] Als EDI senden.
@@ -57,10 +61,17 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnAfterReopenPurchaseDoc, '', false, false)]
     local procedure ReleasePurchaseDocument_OnAfterReopenPurchaseDoc(var PurchaseHeader: Record "Purchase Header")
     var
+        PurchaseDocDiffMgt: Codeunit "BET FN Purchase Doc. Diff. Mgt";
         ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
     begin
+        // [purchase-document-difference] Remove only generated difference lines before the document is edited again.
+        PurchaseDocDiffMgt.RemoveGeneratedDifferenceLines(PurchaseHeader);
+
         // [cronus-object-functions] Status auf Purchase Lines setzen.
         ReleasePurchDocumentFcts_LC.SetStatusOnPurchLinesOnReopen_FN(PurchaseHeader);
+
+        BETFNDocTotalCheckMgt.ClearDocTotalDifferences(PurchaseHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnAfterCheck, '', false, false)]
@@ -106,6 +117,14 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         // [ic-drop-shipping] Changes should only be possible in source sales order
         if not PreviewMode then
             BETFNICDSPurchaseMgt.CheckAllowPurchaseManualReOpen(PurchaseHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnBeforeModifyHeader, '', false, false)]
+    local procedure ReleasePurchaseDocument_OnCodeOnBeforeModifyHeader(var PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
+    begin
+        BETFNDocTotalCheckMgt.CalcDocTotalDifferences(PurchaseHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnCodeOnAfterPurchLineSetFilters, '', false, false)]

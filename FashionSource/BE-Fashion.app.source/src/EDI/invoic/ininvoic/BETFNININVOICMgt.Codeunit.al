@@ -1791,6 +1791,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         TempPurchaseLine: Record "Purchase Line" temporary;
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
         ININVOICELineAmount_L: Decimal;
         ININVOICELineDiscountAmount_L: Decimal;
         LineAmount_L: Decimal;
@@ -1897,7 +1898,21 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 #pragma warning disable AL0432
         PurchaseHeader_LT."BET FN Check Total Document" := ININVOICHeader_PT."Payable Amount (int.)";
 #pragma warning restore AL0432
+        if BETFNDocTotalCheckMgt.IsDocTotalCheckActive(PurchaseHeader_LT) then begin
+            PurchaseHeader_LT."Doc. Amount Incl. VAT" := ININVOICHeader_PT."Payable Amount (int.)";
+            PurchaseHeader_LT."Doc. Amount VAT" := GetDocAmountVAT(ININVOICHeader_PT);
+        end;
         PurchaseHeader_LT.Modify();
+    end;
+
+    local procedure GetDocAmountVAT(ININVOICHeader: Record "BET FN IN INVOIC Header"): Decimal
+    var
+        EDIMgt: Codeunit "BET FN EDI Mgt";
+        VATAmount: Decimal;
+    begin
+        if Evaluate(VATAmount, EDIMgt.ConvertEDIPrice(ININVOICHeader."VAT Amount Sum", 0)) then
+            exit(VATAmount);
+        exit(0);
     end;
 
     procedure SetFilterForPurchLine2(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var ININVOICLine: Record "BET FN IN INVOIC Line"; QtyBuffer_P: Decimal): Boolean
@@ -2025,6 +2040,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     var
         PurchaseHeader_LT: Record "Purchase Header";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
     begin
         PurchaseHeader_PT.Reset();
         if PurchaseHeader_PT.FindSet() then
@@ -2037,6 +2053,12 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 if PurchaseHeader_LT."BET FN Check Total Document" = 0 then
                     PurchaseHeader_LT."BET FN Check Total Document" := ININVOICHeader_PT."Payable Amount (int.)";
 #pragma warning restore AL0432
+                if BETFNDocTotalCheckMgt.IsDocTotalCheckActive(PurchaseHeader_LT) then begin
+                    if PurchaseHeader_LT."Doc. Amount Incl. VAT" = 0 then
+                        PurchaseHeader_LT."Doc. Amount Incl. VAT" := ININVOICHeader_PT."Payable Amount (int.)";
+                    if PurchaseHeader_LT."Doc. Amount VAT" = 0 then
+                        PurchaseHeader_LT."Doc. Amount VAT" := GetDocAmountVAT(ININVOICHeader_PT);
+                end;
 
                 PurchaseHeader_LT.Modify();
                 PurchaseHeader_LT.SetRecFilter();
@@ -2060,6 +2082,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         PurchaseHeader_LT: Record "Purchase Header";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
     begin
         // MR CZ 21.07.15
         EDIPartner_LT.Get(ININVOICHeader_PT."EDI Partner Code");
@@ -2073,10 +2096,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             repeat
                 PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
 
-                // Prüfen ob es Rechnungsdifferenzen gibt ...
-#pragma warning disable AL0432
-                if PurchaseHeader_LT."BET FN Invoice Amount Diff" = 0 then begin
-#pragma warning restore AL0432
+                // Nur wenn die Belegprüfung laut BC-Einrichtung für diese Belegart aktiv ist, muss die Differenz 0 sein.
+                if (not BETFNDocTotalCheckMgt.IsDocTotalCheckActive(PurchaseHeader_LT)) or
+                   ((PurchaseHeader_LT."BET FN Doc. Amount Incl. VAT D" = 0) and (PurchaseHeader_LT."BET FN Doc. Amount VAT D" = 0)) then begin
                     PurchaseHeader_LT.Invoice := true;
                     Clear(BETFNPurchasePostingFuncs);
                     BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_LT);

@@ -11,11 +11,41 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
             Importance = Standard;
         }
 
+        modify(DocAmount)
+        {
+            Editable = Rec.Status = Rec.Status::Open;
+            Visible = ShowDocTotalDiff;
+        }
+
+        modify(DocAmountVAT)
+        {
+            Editable = Rec.Status = Rec.Status::Open;
+            Visible = ShowDocTotalDiff;
+            Importance = Additional;
+        }
+
         addafter("Payment Terms Code")
         {
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
+            }
+        }
+
+        addafter(DocAmountVAT)
+        {
+            field("BET FN Doc. Amount Incl. VAT D"; Rec."BET FN Doc. Amount Incl. VAT D")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Visible = ShowDocTotalDiff;
+            }
+            field("BET FN Doc. Amount VAT D"; Rec."BET FN Doc. Amount VAT D")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Importance = Additional;
+                Visible = ShowDocTotalDiff;
             }
         }
 
@@ -156,8 +186,10 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        ShowDocTotalDiff := BETFNDocTotalCheckMgt.IsDocTotalDiffVisible(Enum::"Purchase Document Type"::"Credit Memo");
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
         else
@@ -168,5 +200,6 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Cancel_G: Boolean;
         UseAssignedColours: Boolean;
+        ShowDocTotalDiff: Boolean;
         Barcode_G: Code[20];
 }

@@ -11,6 +11,19 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             Importance = Standard;
         }
 
+        modify(DocAmount)
+        {
+            Editable = Rec.Status = Rec.Status::Open;
+            Visible = ShowDocTotalDiff;
+        }
+
+        modify(DocAmountVAT)
+        {
+            Editable = Rec.Status = Rec.Status::Open;
+            Visible = ShowDocTotalDiff;
+            Importance = Additional;
+        }
+
         addafter("Responsibility Center")
         {
             field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
@@ -29,6 +42,7 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Caption = 'Invoice Amount incl. VAT (Document)';
                 Style = Strong;
                 StyleExpr = true;
+                Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
                 ObsoleteTag = '28.0';
@@ -37,9 +51,27 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             {
                 ApplicationArea = All;
                 Editable = false;
+                Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#42493 Pending removal - Use Check Doc. Total Amounts in Purch. Payables Setup. Will be removed in version 30.0.';
                 ObsoleteTag = '28.0';
+            }
+        }
+
+        addafter(DocAmountVAT)
+        {
+            field("BET FN Doc. Amount Incl. VAT D"; Rec."BET FN Doc. Amount Incl. VAT D")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Visible = ShowDocTotalDiff;
+            }
+            field("BET FN Doc. Amount VAT D"; Rec."BET FN Doc. Amount VAT D")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                Importance = Additional;
+                Visible = ShowDocTotalDiff;
             }
         }
 
@@ -269,6 +301,21 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                     ExtendedDocumentStatistic_LP.Run();
                 end;
             }
+            action("BET FN Counter Diff.")
+            {
+                ApplicationArea = All;
+                Caption = 'Enter Difference with Counter Document';
+                ToolTip = 'Add the outstanding positive document amount difference using the configured counter-document G/L account.';
+                Image = Apply;
+
+                trigger OnAction()
+                var
+                    PurchaseDocDiffMgt: Codeunit "BET FN Purchase Doc. Diff. Mgt";
+                begin
+                    PurchaseDocDiffMgt.AddCounterDocumentDifference(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
         }
         addlast(Category_Process)
         {
@@ -296,14 +343,19 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
             {
             }
+            actionref("BET FN Counter Diff._Promoted"; "BET FN Counter Diff.")
+            {
+            }
         }
     }
 
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        ShowDocTotalDiff := BETFNDocTotalCheckMgt.IsDocTotalDiffVisible(Enum::"Purchase Document Type"::Invoice);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
         else
@@ -313,4 +365,5 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         UseAssignedColours: Boolean;
+        ShowDocTotalDiff: Boolean;
 }

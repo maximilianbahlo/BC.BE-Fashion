@@ -137,6 +137,19 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC.CheckPurchaseType(PurchHeader);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeCheckDocumentTotalAmounts, '', false, false)]
+    local procedure PurchPost_OnBeforeCheckDocumentTotalAmounts(PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    var
+        BETFNDocTotalCheckMgt: Codeunit "BET FN Doc. Total Check Mgt";
+    begin
+        // [cronus-object-functions] Gesamtbeträge nur für die eingestellten Belegarten prüfen.
+        if IsHandled then
+            exit;
+
+        if not BETFNDocTotalCheckMgt.IsDocTotalCheckActive(PurchHeader) then
+            IsHandled := true;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePurchInvLineInsert, '', false, false)]
     local procedure PurchPost_OnBeforePurchInvLineInsert(var PurchInvLine: Record "Purch. Inv. Line")
     var
