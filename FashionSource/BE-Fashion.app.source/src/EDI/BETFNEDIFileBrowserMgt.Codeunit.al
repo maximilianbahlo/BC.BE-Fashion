@@ -119,7 +119,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
         ErrorText: Text;
-        StringBuffer: Text[250];
         Line: Text;
         IsHandledCheckForCurrentCompany: Boolean;
     begin
@@ -139,12 +138,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
                 BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
 
-                if BETFNEDIFileBrowser."Message Name" in
-                  [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
-                then begin
-                    StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
-                    StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
-                end;
+                SkipEDIHeaderTokens(BETFNEDIFileBrowser, BETFNEDISetup, Line);
 
                 BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
                 BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
@@ -234,6 +228,34 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Skips the two EDI tokens before the receiver and sender identifiers for supported message types.
+    /// </summary>
+    /// <remarks>
+    /// The BE-terna InHouse format incorrectly added 2 fields before receiver and sender  in SLSRPT messages.
+    /// This differs from the BTE format, so this handling is not compatible with BTE-compliant IN SLSRPT messages.
+    /// </remarks>
+    /// <param name="BETFNEDIFileBrowser">File browser record containing the message name.</param>
+    /// <param name="BETFNEDISetup">EDI setup containing the message names and separator.</param>
+    /// <param name="Line">EDI line to advance past the tokens.</param>
+    local procedure SkipEDIHeaderTokens(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser"; BETFNEDISetup: Record "BET FN EDI Setup"; var Line: Text)
+    var
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
+        StringBuffer: Text[250];
+    begin
+        OnBeforeSkipEDIHeaderTokens(BETFNEDIFileBrowser, BETFNEDISetup, Line, IsHandled);
+        if IsHandled then
+            exit;
+
+        if BETFNEDIFileBrowser."Message Name" in
+          [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
+        then begin
+            StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
+            StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnGetFileInformationOnAfterReadFileImpList(var ImportFileList: List of [Text])
     begin
@@ -241,6 +263,11 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnInitFileImportFromBrowserElseCaseEx(MessageName: Text; FileName: Text; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSkipEDIHeaderTokens(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser"; BETFNEDISetup: Record "BET FN EDI Setup"; var Line: Text; var IsHandled: Boolean)
     begin
     end;
 
