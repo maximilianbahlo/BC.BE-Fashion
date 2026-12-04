@@ -20,6 +20,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         {
             DataClassification = CustomerContent;
             Caption = 'Customer No.';
+            AllowInCustomizations = AsReadOnly;
             TableRelation = Customer;
             ToolTip = 'Specifies the customer no..';
         }
@@ -46,6 +47,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         {
             DataClassification = CustomerContent;
             Caption = 'Default Shop';
+            AllowInCustomizations = AsReadOnly;
             TableRelation = Location where("BET FN Shop" = const(true));
             ToolTip = 'Specifies the default shop of that contact.';
         }
