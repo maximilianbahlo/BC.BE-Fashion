@@ -4,7 +4,7 @@
 /// </summary>
 namespace BeTerna.Fashion.CRM;
 
-table 5079434 "Title"
+table 5232628 "Title"
 {
     Caption = 'Title';
     DrillDownPageId = "Titles";
