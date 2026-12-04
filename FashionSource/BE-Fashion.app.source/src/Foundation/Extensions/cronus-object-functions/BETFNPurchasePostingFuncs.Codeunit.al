@@ -504,15 +504,17 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchaseLine_LT: Record "Purchase Line";
     begin
         // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
-        PurchRcptLine_PT."BET FN Warehouse Receipt No" := PostedWhseRcptLine."Whse. Receipt No.";
+        if (PurchLine_PT.Type = PurchLine_PT.Type::Item) and (PurchLine_PT."Qty. to Receive" <> 0) then begin
+            PurchRcptLine_PT."BET FN Warehouse Receipt No" := PostedWhseRcptLine."Whse. Receipt No.";
+            PurchRcptLine_PT."BET FN Posted Whse Rcpt No" := PostedWhseRcptLine."No.";
+            PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
+            if not PurchRcptHeader."BET FN IC Drop Shipping" then begin
+                PurchRcptLine_PT."BET FN Shipment No" := PostedWhseRcptLine."BET FN Shipment No";
+                PurchRcptLine_PT."BET FN Shipment Line No" := PostedWhseRcptLine."BET FN Shipment Line No";
+            end;
+        end;
         PurchRcptLine_PT."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
         PurchRcptLine_PT."BET FN Vendor Shipment No" := PurchRcptHeader."Vendor Shipment No.";
-        PurchRcptLine_PT."BET FN Posted Whse Rcpt No" := PostedWhseRcptLine."No.";
-        PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
-        if not PurchRcptHeader."BET FN IC Drop Shipping" then begin
-            PurchRcptLine_PT."BET FN Shipment No" := PostedWhseRcptLine."BET FN Shipment No";
-            PurchRcptLine_PT."BET FN Shipment Line No" := PostedWhseRcptLine."BET FN Shipment Line No";
-        end;
 
         PurchRcptLine_PT."BET FN Amount LCY" := CalcAmountLCYPurchReceiptLine_FN(PurchLine_PT, PurchRcptLine_PT);
 
