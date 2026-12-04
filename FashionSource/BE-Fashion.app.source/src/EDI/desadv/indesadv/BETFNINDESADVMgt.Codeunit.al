@@ -526,15 +526,19 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT."Item No. (internal)" := ItemReference."Item No.";
         INDESADVLine_PT."Variant Code (internal)" := ItemReference."Variant Code";
 
-        //interne Teilnehmernummer...
-        EDIMgt_LC.GetInternalParticipantNo4(INDESADVLine_PT."GLN Consignee", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
-        if ErrorText_L <> '' then begin
-            INDESADVLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INDESADVLine_PT.FieldCaption("GLN Consignee"));
-        end;
+        IsHandled := false;
+        this.OnCheckINDESADVLine_OnBeforeGetIntPartForLoc(INDESADVLine_PT, IsHandled);
+        if not IsHandled then begin
+            //interne Teilnehmernummer...
+            EDIMgt_LC.GetInternalParticipantNo4(INDESADVLine_PT."GLN Consignee", Enum::"BET FN EDI Source Part. Type"::Location, InternalParticipantNo_L, ErrorText_L);
+            if ErrorText_L <> '' then begin
+                INDESADVLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INDESADVLine_PT.FieldCaption("GLN Consignee"));
+            end;
 
-        INDESADVLine_PT."Location Code (internal)" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(INDESADVLine_PT."Location Code (internal)"));
+            INDESADVLine_PT."Location Code (internal)" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(INDESADVLine_PT."Location Code (internal)"));
+        end;
 
         //Liefermenge DESADV...
         if (Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(INDESADVLine_PT."Delivery Qty")) and (DecimalBuffer_L > 0)) then
@@ -1676,6 +1680,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckINDESADVLine_OnBeforeItemReferenceLookup(var BETFNINDESADVHeader: Record "BET FN IN DESADV Header"; var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var ItemReference: Record "Item Reference"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINDESADVLine_OnBeforeGetIntPartForLoc(var BETFNINDESADVLine: Record "BET FN IN DESADV Line"; var IsHandled: Boolean)
     begin
     end;
 
