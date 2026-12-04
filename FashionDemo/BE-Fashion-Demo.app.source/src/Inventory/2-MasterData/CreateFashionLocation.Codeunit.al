@@ -24,7 +24,7 @@ codeunit 5594425 "Create Fashion Location"
         tabledata Location = rim,
         tabledata "Put-away Template Header" = ri,
         tabledata "Put-away Template Line" = ri,
-        tabledata "Transfer Route" = id,
+        tabledata "Transfer Route" = rid,
         tabledata Zone = ri;
 
     var

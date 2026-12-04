@@ -7,7 +7,7 @@
 #>
 Param([Hashtable] $parameters)
 
-$version = '1.3.1'
+$version = '1.4.1'
 $githubActions = $env:GITHUB_ACTIONS
 if ([string]::IsNullOrWhiteSpace($githubActions) -or $githubActions.Trim().ToLowerInvariant() -eq 'false') {
     Write-Host "Not running in GitHub Actions. Skipping ALCops analyzer install."
