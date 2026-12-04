@@ -320,7 +320,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OnBeforeCreateORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT, PurchaseLine_PT, EDIExportHandler_PT, IsHandled);
         if IsHandled then
             exit;
-        
+
         //Neue Funktion zu Erstellung von OUT ORDERS
 
         EDISetup_LT.Get();
@@ -406,9 +406,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     var
         OUTORDERSLine: Record "BET FN OUT ORDERS Line";
         EDIMgt: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
         ErrorText: Text;
         ConstKeyLine: Text[6];
     begin
+        IsHandled := false;
+        OnBeforeCreateORDERSLineFromPurchLine2(OUTORDERSHeader, NextLineNo, PurchaseLine, PurchaseHeader, OUTORDERSLine, IsHandled);
+        if IsHandled then
+            exit;
+
         //Neue Funktion zu Erstellung von OUT ORDERS
         ConstKeyLine := 'POSORD';
 
@@ -445,12 +451,19 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         ItemReference: Record "Item Reference";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
+        Result: Boolean;
         xLocationCode_L: Code[10];
         PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
         PurchaseLinesNotFoundErr: Label 'Purchase Lines could not be found';
         GTINCodeMissingErr: Label 'GTIN Code is missing for Purchase Line';
         ErrorText_L: Text;
     begin
+        IsHandled := false;
+        OnBeforeCheckEDIInformation(EDIExportHandler_PT, PurchaseHeader_PT, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
         EDIErrorCodesSetup_LT.Get();
@@ -548,6 +561,16 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEDIInformation(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; PurchaseHeader: Record "Purchase Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateORDERSLineFromPurchLine2(BETFNOUTORDERSHeader: Record "BET FN OUT ORDERS Header"; NextLineNo: Integer; PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; var BETFNOUTORDERSLine: Record "BET FN OUT ORDERS Line"; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
