@@ -1,6 +1,6 @@
 {
-    "name": "DC",
-    "description": "Ruleset for DC (https://alcops.dev/docs/analyzers/documentationcop/)",
+    "name": "DocumentationCop",
+    "description": "Ruleset for DocumentationCop (https://alcops.dev/docs/analyzers/documentationcop/)",
     "rules": [
         {
             "id": "DC0004",

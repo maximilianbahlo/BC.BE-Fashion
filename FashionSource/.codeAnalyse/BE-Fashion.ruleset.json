@@ -5,23 +5,23 @@
     "includedRuleSets": [
         {
             "action": "Default",
-            "path": "./AA.ruleset.json"
+            "path": "./CodeCop.ruleset.json"
         },
         {
             "action": "Default",
-            "path": "./AC.ruleset.json"
+            "path": "./ApplicationCop.ruleset.json"
         },
         {
             "action": "Default",
-            "path": "./DC.ruleset.json"
+            "path": "./DocumentationCop.ruleset.json"
         },
         {
             "action": "Default",
-            "path": "./LC.ruleset.json"
+            "path": "./LinterCop.ruleset.json"
         },
         {
             "action": "Default",
-            "path": "./PC.ruleset.json"
+            "path": "./PlatformCop.ruleset.json"
         }
     ]
 }

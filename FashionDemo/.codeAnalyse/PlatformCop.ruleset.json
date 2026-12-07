@@ -1,6 +1,6 @@
 {
-    "name": "PC",
-    "description": "Ruleset for PC (https://alcops.dev/docs/analyzers/platformcop/)",
+    "name": "PlatformCop",
+    "description": "Ruleset for PlatformCop (https://alcops.dev/docs/analyzers/platformcop/)",
     "rules": [
         {
             "id": "PC0018",

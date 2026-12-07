@@ -1,4 +1,16 @@
 {
-  "name": "UICop",
-  "rules": []
+    "name": "UICop",
+    "description": "Ruleset for UICop (https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/analyzers/uicop)",
+    "rules": [
+        {
+            "id": "AW0005",
+            "action": "Warning",
+            "justification": "[modified from info] Actions should use the Image property."
+        },
+        {
+            "id": "AW0006",
+            "action": "Warning",
+            "justification": "[modified from info] Pages and reports should use the UsageCategory and ApplicationArea properties to be searchable."
+        }
+    ]
 }

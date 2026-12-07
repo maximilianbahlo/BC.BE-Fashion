@@ -38,7 +38,6 @@
     "filesToInclude": [
       { "sourceFolder": "scripts/Checks", "filter": "*.ps1" },
       { "sourceFolder": "build/scripts", "filter": "*.ps1" },
-      { "sourceFolder": ".codeAnalyse", "filter": "*.json" },
       { "sourceFolder": ".github", "filter": "release.yml" },
       { "sourceFolder": ".github", "filter": "labels.yml" },
       { "sourceFolder": ".github", "filter": "bcquality.config.yaml" },

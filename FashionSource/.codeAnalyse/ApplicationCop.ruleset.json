@@ -1,6 +1,6 @@
 {
-    "name": "AC",
-    "description": "Ruleset for AC (https://alcops.dev/docs/analyzers/applicationcop/)",
+    "name": "ApplicationCop",
+    "description": "Ruleset for ApplicationCop (https://alcops.dev/docs/analyzers/applicationcop/)",
     "rules": [
         {
             "id": "AC0001",

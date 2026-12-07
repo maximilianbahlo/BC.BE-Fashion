@@ -2,49 +2,86 @@ name: BC PR Review
 
 on:
   workflow_run:
-    workflows:
-      - PR Review Intake
-    types:
-      - completed
+    workflows: [PR Review Intake]
+    types: [completed]
 
-permissions:
-  actions: read
-  contents: read
-  pull-requests: write
-  issues: write
-  copilot-requests: write
+permissions: {}
 
 concurrency:
   group: bc-pr-review-${{ github.event.workflow_run.id }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  gate:
-    if: github.event.workflow_run.conclusion == 'success'
+  prepare:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.path == '.github/workflows/pr-review-intake.yml'
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: read
     outputs:
-      should_run: ${{ steps.intake.outputs.should_run }}
+      pr_number: ${{ steps.resolve.outputs.pr_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+      base_ref: ${{ steps.resolve.outputs.base_ref }}
     steps:
-      - name: Check intake job result
-        id: intake
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          CONCLUSION=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" \
-            --jq '[.jobs[] | select(.name == "intake") | .steps[]? | select(.name | startswith("Accept BCQuality review for PR #"))][0].conclusion // ""')
-          if [[ "$CONCLUSION" == "success" ]]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Download metadata from the triggering intake
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bc-pr-review-metadata-${{ github.event.workflow_run.run_attempt }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/bc-pr-review
+
+      - name: Resolve the open PR at the intake commit
+        id: resolve
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('node:fs/promises');
+            const path = require('node:path');
+            const file = path.join(process.env.RUNNER_TEMP, 'bc-pr-review', 'event.json');
+            const eventPR = JSON.parse(await fs.readFile(file, 'utf8')).pull_request;
+            if (eventPR?.draft === true) return core.notice('Skipped: PR was a draft at intake.');
+            const number = eventPR?.number;
+            if (!Number.isSafeInteger(number) || number < 1) throw new Error('Invalid PR number in intake metadata.');
+
+            // Bind the artifact's PR number to GitHub's run and live PR data.
+            const run = context.payload.workflow_run;
+            const linked = run.pull_requests ?? [];
+            if (linked.length && !linked.some(pr => pr.number === number)) {
+              throw new Error('PR number does not belong to the triggering intake.');
+            }
+            const head = run.head_repository;
+            if (!head || !run.head_branch || !run.head_sha) return core.notice('Skipped: intake head is unavailable.');
+            const candidates = await github.paginate(github.rest.pulls.list, {
+              ...context.repo, state: 'open', head: `${head.full_name.split('/')[0]}:${run.head_branch}`, per_page: 100
+            });
+            const matches = candidates.filter(pr => pr.head.repo?.id === head.id &&
+              pr.head.ref === run.head_branch && pr.head.sha === run.head_sha);
+            if (!linked.length && matches.length > 1) throw new Error('Intake matches multiple open PRs.');
+            const pr = matches.find(pr => pr.number === number);
+            if (!pr) return core.notice('Skipped: PR is closed or its head has changed.');
+            if (pr.base.repo.id !== context.payload.repository.id || pr.base.ref !== 'main') {
+              return core.notice('Skipped: PR no longer targets main in this repository.');
+            }
+            if (pr.draft) return core.notice('Skipped: PR is a draft.');
+
+            core.setOutput('pr_number', String(pr.number));
+            core.setOutput('head_sha', pr.head.sha);
+            core.setOutput('base_ref', pr.base.ref);
 
   review:
-    needs: gate
-    if: github.event.workflow_run.conclusion == 'success' && needs.gate.outputs.should_run == 'true'
+    needs: prepare
+    if: needs.prepare.outputs.head_sha != ''
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      copilot-requests: write
     uses: microsoft/BC-ALAgents/.github/workflows/review.yml@9607dea1c84fcf660983a5e3791dece1fb2f1623
     with:
+      pr_number: ${{ needs.prepare.outputs.pr_number }}
+      head_sha: ${{ needs.prepare.outputs.head_sha }}
+      base_ref: ${{ needs.prepare.outputs.base_ref }}
       target_repo: ${{ github.repository }}
       engine_ref: 9607dea1c84fcf660983a5e3791dece1fb2f1623
       copilot_cli_version: '1.0.88'

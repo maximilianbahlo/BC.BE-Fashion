@@ -1,6 +1,6 @@
 {
-    "name": "AL",
-    "description": "Ruleset for AL",
+    "name": "Compiler",
+    "description": "Ruleset for Compiler",
     "rules": [
         {
             "id": "AL0920",

@@ -1,6 +1,6 @@
 {
-    "name": "LC",
-    "description": "Ruleset for LC (https://alcops.dev/docs/analyzers/lintercop/)",
+    "name": "LinterCop",
+    "description": "Ruleset for LinterCop (https://alcops.dev/docs/analyzers/lintercop/)",
     "rules": [
         {
             "id": "LC0003",

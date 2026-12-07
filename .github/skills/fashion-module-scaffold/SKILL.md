@@ -40,9 +40,9 @@ Do **not** add anything to `FashionModule/.AL-Go/settings.json` — it auto-disc
 3. **Let the User pick a free object ID range for both App and Test.**
 4. **Create `App/app.json`** — copy the sibling's structure with these substitutions: new `id`, `name` = `"BE-terna Fashion <Name>"`, `brief`/`description` for the new domain, new `idRanges`, `internalsVisibleTo` pointing at the new Test app id/name, same `dependencies` (BE-terna Fashion app, id `9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a`, version matching current repo version), same `applicationInsightsConnectionString`, `logo`, `platform`/`application`/`runtime`, `supportedLocales`, `features`.
 5. **Create `App/AppSourceCop.json`** — identical `mandatoryAffixes` (`"BET FN"`, `"BETFN"`) and `supportedCountries` (`DE`, `AT`, `CH`) as siblings.
-6. **Create `App/.vscode/settings.json`** — `{"al.ruleSetPath": "../../../.rulesets/FashionModule.ruleset.json"}` (3 levels up from `App/.vscode`).
+6. **Create `App/.vscode/settings.json`** — `{"al.ruleSetPath": "../../../.codeAnalyse/FashionModule.ruleset.json"}` (relative to the App project folder).
 7. **Create `Test/app.json`** — new Test `id`/`name` (`BE-terna-Fashion-<Name>-Test`), dependencies on `Library Variable Storage` (`5095f467-0a01-4b99-99d1-9ff1237d286f`), `Tests-TestLibraries` (`5d86850b-0d76-4eca-bd7b-951ad998e997`), and the new App itself; new Test `idRanges`.
-8. **Create `Test/.vscode/settings.json`** — `al.ruleSetPath` = `../../.rulesets/FashionModule.ruleset.json` (2 levels up from `Test/.vscode` — intentionally one fewer `..` than the App side; this matches the existing, if slightly inconsistent, convention across all sibling modules) **plus** the `al.codeAnalyzers` array (`${CodeCop}`, `${UICop}`, and the `ALCops.*.dll` set — copy verbatim from a sibling Test project).
+8. **Create `Test/.vscode/settings.json`** — `al.ruleSetPath` = `../../../.codeAnalyse/FashionModule.ruleset.json` (relative to the Test project folder) **plus** the `al.codeAnalyzers` array (`${CodeCop}`, `${UICop}`, and the `ALCops.*.dll` set — copy verbatim from a sibling Test project).
 9. **Copy `.resource/logo.png`** (binary) into both `App/.resource/` and `Test/.resource/` via `Copy-Item` in a terminal — do not attempt to recreate a binary PNG with a text-file tool.
 10. **Add placeholder AL objects** at the start of the new ranges: the default AL-Go template page extension (`pageextension <AppRangeStart> "CustomerList Ext" extends "Customer List"` with the standard "Welcome to your new AL extension" notification) in `App/`, and `codeunit <TestRangeStart> "HelloWorld Test"` (`Subtype = Test;`, one empty `[Test]` procedure) in `Test/`.
 11. **Namespaces**: `BeTerna.Fashion.<Name>` for the App, `BeTerna.Fashion.<Name>.Test` for the Test project.
@@ -57,7 +57,7 @@ Do **not** add anything to `FashionModule/.AL-Go/settings.json` — it auto-disc
 | mandatoryAffixes | `BET FN`, `BETFN` |
 | supportedCountries | `DE`, `AT`, `CH` |
 | supportedLocales | `en-US`, `de-DE` |
-| Ruleset | `FashionModule.ruleset.json` (shared at `FashionModule/.rulesets/`) |
+| Ruleset | `FashionModule.ruleset.json` (shared at `.codeAnalyse/`) |
 | AL-Go project discovery | automatic via `FashionModule/.AL-Go/settings.json` `appFolders`/`testFolders` globs — no manual registration needed |
 
 ## Non-goals

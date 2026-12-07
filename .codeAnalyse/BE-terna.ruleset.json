@@ -2,6 +2,7 @@
   "name": "BE-terna",
   "includedRuleSets": [
     { "path": "./CodeCop.ruleset.json", "action": "Default" },
+    { "path": "./Compiler.ruleset.json", "action": "Default" },
     { "path": "./AppSourceCop.ruleset.json", "action": "Default" },
     { "path": "./UICop.ruleset.json", "action": "Default" },
     { "path": "./ApplicationCop.ruleset.json", "action": "Default" },

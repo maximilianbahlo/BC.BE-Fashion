@@ -5,39 +5,7 @@
     "includedRuleSets": [
         {
             "action": "Default",
-            "path": "./AA.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./AC.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./AL.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./AS.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./AW.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./DC.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./FC.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./LC.ruleset.json"
-        },
-        {
-            "action": "Default",
-            "path": "./PC.ruleset.json"
+            "path": "./BE-terna.ruleset.json"
         }
     ]
 }

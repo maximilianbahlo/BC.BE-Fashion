@@ -1,4 +1,31 @@
 {
-  "name": "DocumentationCop",
-  "rules": []
+    "name": "DocumentationCop",
+    "description": "Ruleset for DocumentationCop (https://alcops.dev/docs/analyzers/documentationcop/)",
+    "rules": [
+        {
+            "id": "DC0004",
+            "action": "None",
+            "justification": "[modified from Info] Public procedures are part of the exposed API and must be explicitly documented to justify their availability. XML documentation comments communicate intent, usage, and guarantees to consumers of the extension."
+        },
+        {
+            "id": "DC0005",
+            "action": "Warning",
+            "justification": "[modified from Info] XML documentation must match procedure signature"
+        },
+        {
+            "id": "DC0007",
+            "action": "None",
+            "justification": "[modified from Info] Public objects are part of the exposed API and must be explicitly documented to justify their availability. XML documentation comments communicate intent, usage, and guarantees to consumers of the extension."
+        },
+        {
+            "id": "DC0009",
+            "action": "None",
+            "justification": "[modified from Info] Integration events and business events are part of the exposed API and must be explicitly documented to justify their availability. XML documentation comments communicate intent, usage, and guarantees to consumers of the extension."
+        },
+        {
+            "id": "DC0011",
+            "action": "None",
+            "justification": "[modified from Info] Add a comment explaining why this warning is disabled."
+        }
+    ]
 }

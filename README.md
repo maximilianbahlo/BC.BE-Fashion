@@ -90,15 +90,15 @@ flowchart LR
 ```mermaid
 flowchart TB
   ProjectSettings["build/projects/*/.AL-Go/settings.json"] --> RootAggregator["rulesetFile points to a root aggregator: ../../../.codeAnalyse/FashionSource.ruleset.json, ../../../.codeAnalyse/FashionDemo.ruleset.json, or ../../../.codeAnalyse/FashionModule.ruleset.json"]
-  RootAggregator --> Common["Root shared rules: .codeAnalyse/BE-Fashion.common.ruleset.json with AA, AC, AS, AW, DC, FC, LC, PC"]
-  RootAggregator --> ProjectLocal["Project-local rules: Fashion*/.codeAnalyse/BE-Fashion.ruleset.json with project-specific rules"]
+  RootAggregator --> Common["Shared rules: .codeAnalyse/BE-Fashion.common.ruleset.json includes the root compiler and analyzer rulesets through BE-terna.ruleset.json"]
+  RootAggregator --> ProjectLocal["Project-specific analyzer rules: FashionSource/.codeAnalyse, FashionDemo/.codeAnalyse, or FashionModule/.codeAnalyse"]
   Common --> SharedImpact["Changes affect all projects that include the common aggregator"]
   ProjectLocal --> LocalImpact["Changes affect only the owning project"]
 ```
 
-In short: `FashionSource` is the base layer; changes there cascade to demo and module apps. PR builds are faster, but they are not limited to only the directly changed app because dependent apps are included. Full CI/CD is more conservative and is the authoritative check for releases, artifacts, and deployments. Shared analyzer rules belong in the root ruleset; project-specific changes belong in the matching `Fashion*/.codeAnalyse` folder.
+In short: `FashionSource` is the base layer; changes there cascade to demo and module apps. PR builds are faster, but they are not limited to only the directly changed app because dependent apps are included. Full CI/CD is more conservative and is the authoritative check for releases, artifacts, and deployments. Shared Fashion rules belong in `.codeAnalyse/`. Project-specific rules belong in the matching `Fashion*/.codeAnalyse/` directory.
 
-The `.codeAnalyse` directory also contains template-managed BE-terna analyzer rules. Fashion's existing rule settings remain in separate files (`BE-Fashion.common.ruleset.json`, the `Fashion*.ruleset.json` aggregators, and their referenced rule files), so template updates do not overwrite Fashion-specific settings. Changes to root or project-specific `.codeAnalyse` rules trigger a full build.
+Fashion owns the rulesets in `.codeAnalyse/`. The BE-terna template provides examples for those files. Changes to shared or project-specific rulesets trigger a full build.
 
 ### NuGet Dependency Compatibility
 
