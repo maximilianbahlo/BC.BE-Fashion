@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Foundation.Extensions.CronusPageExtensions;
 
+using BeTerna.Fashion.Purchase.GetReceiptLines;
 using Microsoft.Purchases.History;
 using Microsoft.Purchases.Setup;
 
@@ -26,6 +27,7 @@ pageextension 5407702 "BET FN Get Receipt Lines Ext" extends "Get Receipt Lines"
 
                     trigger OnValidate()
                     begin
+                        BETFNGetRcptLinesSubs.SetShowOnlyReceiptHeaders(ShowOnlyReceiptHeaders);
                         MarkOrUnmarkRecordsForReceiptView();
                         CurrPage.Update(false);
                     end;
@@ -121,6 +123,7 @@ pageextension 5407702 "BET FN Get Receipt Lines Ext" extends "Get Receipt Lines"
                 Caption = 'Receipt Total Qty';
                 Visible = ShowOnlyReceiptHeaders;
                 Editable = false;
+                DecimalPlaces = 0:5;
                 ToolTip = 'Total quantity of items in this warehouse receipt.';
             }
             field("BET FN Receipt Total Qty Invoiced"; ReceiptTotalQtyInvoiced)
@@ -129,6 +132,7 @@ pageextension 5407702 "BET FN Get Receipt Lines Ext" extends "Get Receipt Lines"
                 Caption = 'Receipt Total Qty Invoiced';
                 Visible = ShowOnlyReceiptHeaders;
                 Editable = false;
+                DecimalPlaces = 0:5;
                 ToolTip = 'Total quantity invoiced for this warehouse receipt.';
             }
             field("BET FN Receipt Total Qty Received Not Invoiced"; ReceiptTotalQtyReceivedNotInvoiced)
@@ -137,6 +141,7 @@ pageextension 5407702 "BET FN Get Receipt Lines Ext" extends "Get Receipt Lines"
                 Caption = 'Receipt Total Qty Received Not Invoiced';
                 Visible = ShowOnlyReceiptHeaders;
                 Editable = false;
+                DecimalPlaces = 0:5;
                 ToolTip = 'Total quantity received but not invoiced for this warehouse receipt.';
             }
         }
@@ -145,8 +150,9 @@ pageextension 5407702 "BET FN Get Receipt Lines Ext" extends "Get Receipt Lines"
     trigger OnOpenPage()
     begin
         ShowOnlyReceiptHeaders := PurchasesPayablesSetup.Get() and PurchasesPayablesSetup."BET FN Get Rcpt L. Only Header";
+        BETFNGetRcptLinesSubs.SetShowOnlyReceiptHeaders(ShowOnlyReceiptHeaders);
 
-        if ShowOnlyReceiptHeaders then begin
+       if ShowOnlyReceiptHeaders then begin
             MarkRecordsForReceiptView();
             if Rec.FindFirst() then
                 CalcTotals();
@@ -280,6 +286,7 @@ pageextension 5407702 "BET FN Get Receipt Lines Ext" extends "Get Receipt Lines"
 
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        BETFNGetRcptLinesSubs: Codeunit "BET FN Get Rcpt Lines Subs";
         ShowOnlyReceiptHeaders: Boolean;
         ReceiptTotalQty: Decimal;
         ReceiptTotalQtyInvoiced: Decimal;

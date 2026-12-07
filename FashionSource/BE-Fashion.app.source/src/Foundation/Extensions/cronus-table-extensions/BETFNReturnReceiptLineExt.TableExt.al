@@ -43,6 +43,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
+            ToolTip = 'Specifies the size run code.';
             TableRelation = if (Type = const(Item),
                                 "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else
@@ -53,6 +54,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
+            ToolTip = 'Specifies the size code.';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
@@ -65,6 +67,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
+            ToolTip = 'Specifies the colour code of the item.';
             TableRelation = if (Type = const(Item),
                                 "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
@@ -420,6 +423,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the description of the colour.';
             Editable = false;
         }
         field(5079402; "BET FN Comment"; Boolean)

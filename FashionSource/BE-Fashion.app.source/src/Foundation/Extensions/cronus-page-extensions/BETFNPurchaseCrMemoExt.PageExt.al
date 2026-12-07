@@ -120,12 +120,19 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 Caption = 'Get Return Shipments';
                 ToolTip = 'Get Return Shipments';
                 Image = GetOrder;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#51015 Pending removal - Will be removed in 32.0 (Use Function GetReceiptLines on Page 98 "Purch. Cr. Memo Subform" instead. Replaced standard.)';
+                ObsoleteTag = '30.0';
+
 
                 trigger OnAction()
                 var
                     PurchaseCreditMemoFunctions_LC: Codeunit "BET FN Purchase Cr Memo Funcs";
                 begin
+#pragma warning disable AL0432
                     PurchaseCreditMemoFunctions_LC.GetReturnShipmentHeaders(Rec);
+#pragma warning restore AL0432
                     CurrPage.Update(false);
                 end;
             }
@@ -165,7 +172,9 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
         }
         addlast(Category_Process)
         {
+#pragma warning disable AL0432
             actionref("BET FN Get Return Shipments_Promoted"; "BET FN Get Return Shipments")
+#pragma warning restore AL0432
             {
             }
             actionref("BET FN Get OUT SLSRPT Entries_Promoted"; "BET FN Get OUT SLSRPT Entries")

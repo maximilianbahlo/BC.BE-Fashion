@@ -18,7 +18,7 @@ page 5232564 "BET FN Get Purchase Receipts"
     SourceTable = "Purch. Rcpt. Header";
     Extensible = true;
     ObsoleteState = Pending;
-    ObsoleteReason = 'AB#49900 Pending removal - Only used by obsoleted action "BET FN Get Receipts" (#47492), replaced by standard functionality.';
+    ObsoleteReason = 'AB#49900 Pending removal - Only used by obsoleted action "BET FN Get Return Shipments", replaced by standard functionality.';
     ObsoleteTag = '28.4';
 
     layout

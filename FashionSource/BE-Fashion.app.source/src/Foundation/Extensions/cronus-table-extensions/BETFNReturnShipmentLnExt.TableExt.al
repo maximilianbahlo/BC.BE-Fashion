@@ -123,6 +123,7 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
+            ToolTip = 'Warehouse receipt number associated with this return shipment line.';
             Editable = false;
         }
         field(5079227; "BET FN Advertised Quantity"; Decimal)
@@ -356,6 +357,7 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Due Date';
+            ToolTip = 'Specifies the due date of the return shipment line.';
         }
         field(5079382; "BET FN Purchase Type"; Option)
         {

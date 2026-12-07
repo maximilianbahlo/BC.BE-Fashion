@@ -18,6 +18,10 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
         tabledata "Return Shipment Line" = r;
     InsertAllowed = false;
     DeleteAllowed = false;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'AB#51015 Pending removal - Only used by obsoleted action "BET FN Get Return Shipments", replaced by standard functionality.';
+    ObsoleteTag = '30.0';
+
 
     layout
     {

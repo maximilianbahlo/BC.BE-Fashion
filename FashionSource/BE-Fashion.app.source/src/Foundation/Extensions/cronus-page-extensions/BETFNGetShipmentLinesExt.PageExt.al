@@ -1,6 +1,7 @@
 namespace BeTerna.Fashion.Foundation.Extensions.CronusPageExtensions;
 
 using Microsoft.Sales.History;
+using BeTerna.Fashion.Sales.GetShipmentLines;
 using Microsoft.Sales.Setup;
 pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Lines"
 {
@@ -26,6 +27,7 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
 
                     trigger OnValidate()
                     begin
+                        BETFNGetShptLinesSubs.SetShowOnlyShipmentHeaders(ShowOnlyShipmentHeaders);
                         MarkOrUnmarkRecordsForShipmentView();
                         CurrPage.Update(false);
                     end;
@@ -111,6 +113,7 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
                 Caption = 'Shipment Total Qty';
                 Visible = ShowOnlyShipmentHeaders;
                 Editable = false;
+                DecimalPlaces = 0 : 5;
                 ToolTip = 'Total quantity of items in this posted shipment.';
             }
             field("BET FN Shipment Total Qty Invoiced"; ShipmentTotalQtyInvoiced)
@@ -119,6 +122,7 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
                 Caption = 'Shipment Total Qty Invoiced';
                 Visible = ShowOnlyShipmentHeaders;
                 Editable = false;
+                DecimalPlaces = 0 : 5;
                 ToolTip = 'Total quantity invoiced for this posted shipment.';
             }
             field("BET FN Shipment Total Qty Shpt. Not Invd."; ShipmentTotalQtyShippedNotInvoiced)
@@ -127,6 +131,7 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
                 Caption = 'Shipment Total Qty Shipped Not Invoiced';
                 Visible = ShowOnlyShipmentHeaders;
                 Editable = false;
+                DecimalPlaces = 0 : 5;
                 ToolTip = 'Total quantity shipped but not invoiced for this posted shipment.';
             }
         }
@@ -135,6 +140,7 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
     trigger OnOpenPage()
     begin
         ShowOnlyShipmentHeaders := SalesReceivablesSetup.Get() and SalesReceivablesSetup."BET FN Get Shpt L. Only Header";
+                        BETFNGetShptLinesSubs.SetShowOnlyShipmentHeaders(ShowOnlyShipmentHeaders);
 
         if ShowOnlyShipmentHeaders then begin
             MarkRecordsForShipmentView();
@@ -196,20 +202,20 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
 
     local procedure CalcTotals()
     var
-        SalesShptLine: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
         ShipmentTotalQty := 0;
         ShipmentTotalQtyInvoiced := 0;
         ShipmentTotalQtyShippedNotInvoiced := 0;
 
         if Rec."Document No." <> '' then begin
-            SalesShptLine.Reset();
-            SalesShptLine.SetRange("Document No.", Rec."Document No.");
-            SalesShptLine.CalcSums("Quantity", "Quantity Invoiced", "Qty. Shipped Not Invoiced");
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("Document No.", Rec."Document No.");
+            SalesShipmentLine.CalcSums("Quantity", "Quantity Invoiced", "Qty. Shipped Not Invoiced");
 
-            ShipmentTotalQty := SalesShptLine.Quantity;
-            ShipmentTotalQtyInvoiced := SalesShptLine."Quantity Invoiced";
-            ShipmentTotalQtyShippedNotInvoiced := SalesShptLine."Qty. Shipped Not Invoiced";
+            ShipmentTotalQty := SalesShipmentLine.Quantity;
+            ShipmentTotalQtyInvoiced := SalesShipmentLine."Quantity Invoiced";
+            ShipmentTotalQtyShippedNotInvoiced := SalesShipmentLine."Qty. Shipped Not Invoiced";
         end;
     end;
 
@@ -269,6 +275,7 @@ pageextension 5407703 "BET FN Get Shipment Lines Ext" extends "Get Shipment Line
 
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        BETFNGetShptLinesSubs: Codeunit "BET FN Get Shpt Lines Subs";
         ShowOnlyShipmentHeaders: Boolean;
         ShipmentTotalQty: Decimal;
         ShipmentTotalQtyInvoiced: Decimal;
