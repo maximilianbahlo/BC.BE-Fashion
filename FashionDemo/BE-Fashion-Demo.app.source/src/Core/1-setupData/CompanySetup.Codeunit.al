@@ -1,5 +1,6 @@
 namespace BeTerna.Fashion.Demo.Core;
 
+using BeTerna.Fashion.Demo.Tool;
 using Microsoft.Foundation.Company;
 using Microsoft.Pricing.Calculation;
 using Microsoft.Purchases.Setup;
@@ -52,6 +53,7 @@ codeunit 5241197 "Company Setup"
         SetNoPostingWithEmptyGenBusPostingGroup();
         SetDocumentDefaultLineTypeOnSalesReceivablesSetup();
         SetDocumentDefaultLineTypeOnPurchasePayablesSetup();
+        SetGenBusPostingGroupTrOnFashionSetup();
     end;
 
     local procedure EnsureFashionSetupExists()
@@ -276,6 +278,16 @@ codeunit 5241197 "Company Setup"
         if PurchasePayablesSetup.Get() then begin
             PurchasePayablesSetup.Validate("Document Default Line Type", PurchasePayablesSetup."Document Default Line Type"::Item);
             PurchasePayablesSetup.Modify(true);
+        end;
+    end;
+
+    local procedure SetGenBusPostingGroupTrOnFashionSetup()
+    var
+        SharedLabelProvider: Codeunit "Shared Label Provider";
+    begin
+        if FashionSetup.Get() then begin
+            FashionSetup.Validate("Gen. Bus. Posting Group Tr.", SharedLabelProvider.GetInlandLbl());
+            FashionSetup.Modify(true);
         end;
     end;
 
