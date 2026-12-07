@@ -896,7 +896,7 @@ codeunit 5594425 "Create Fashion Location"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.GetCronousLocationCodes().Contains(Rec.Code) then
+        if not DemoToolHelper.GetFashionDemoLocationCodes().Contains(Rec.Code) then
             Rec."BET FN No Check Unit Cost Nec" := true; //To avoid issues with demo data, because wants a value in NoCheckUnitCostNec otherwise
     end;
 }

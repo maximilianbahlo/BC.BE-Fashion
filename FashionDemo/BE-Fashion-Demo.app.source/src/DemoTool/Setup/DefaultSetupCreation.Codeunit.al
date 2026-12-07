@@ -34,17 +34,16 @@ codeunit 5241212 "Default Setup Creation"
     var
         Location: Record Location;
         DemoToolHelper: Codeunit "Demo Tool Helper";
-        MicrosoftLocations: List of [Code[10]];
-        LocationCode: Code[10];
+        FashionLocations: List of [Code[10]];
     begin
-        MicrosoftLocations := DemoToolHelper.GetCronousLocationCodes();
+        FashionLocations := DemoToolHelper.GetFashionDemoLocationCodes();
 
-        foreach LocationCode in MicrosoftLocations do begin
-            if not Location.Get(LocationCode) then
-                continue;
-
-            Location.Validate("BET FN No Check Unit Cost Nec", true);
-            Location.Modify(true);
-        end;
+        if Location.FindSet(true) then
+            repeat
+                if not FashionLocations.Contains(Location.Code) then begin
+                    Location.Validate("BET FN No Check Unit Cost Nec", true);
+                    Location.Modify(true);
+                end;
+            until Location.Next() = 0;
     end;
 }

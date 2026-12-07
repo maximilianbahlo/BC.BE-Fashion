@@ -162,7 +162,7 @@ codeunit 5594426 "Create Inventory for Item"
         if LocationGlobal.FindSet() then
             repeat
                 // Only create inventory for Fashion-specific locations (exclude standard locations like BLAU, GELB, GRÜN, ROT, WEISS, etc.)
-                if not (DemoToolHelper.GetCronousLocationCodes().Contains(LocationGlobal.Code)) then begin
+                if (DemoToolHelper.GetFashionDemoLocationCodes().Contains(LocationGlobal.Code)) then begin
                     // On first inventory posting, ensure Fashion Setup is committed
                     if IsFirstInventoryPosting then
                         IsFirstInventoryPosting := false;

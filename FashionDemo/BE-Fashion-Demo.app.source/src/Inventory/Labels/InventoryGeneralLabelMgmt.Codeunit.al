@@ -423,7 +423,7 @@ codeunit 5399153 "Inventory General Label Mgmt"
         StickOnSmallLbl: Label 'StickOnSmall', MaxLength = 20;
         StyleLbl: Label 'Style', MaxLength = 10;
         TieScarfLbl: Label 'Tie Scarf', MaxLength = 20;
-        TransitPrefixLbl: Label 'GetTransitPrefix', MaxLength = 20;
+        TransitPrefixLbl: Label 'Transit', MaxLength = 20;
         VendorInvoiceNo5678Tok: Label '5678', Locked = true, MaxLength = 20;
         VendorShipmentNo1234Tok: Label '1234', Locked = true, MaxLength = 20;
         WebShopLbl: Label 'WebShop', MaxLength = 10;
