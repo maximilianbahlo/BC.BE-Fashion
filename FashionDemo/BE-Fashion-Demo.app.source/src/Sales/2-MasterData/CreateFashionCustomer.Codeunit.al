@@ -903,6 +903,15 @@ codeunit 5241266 "Create Fashion Customer"
         exit(FashionCustomerGlobal."No.")
     end;
 
+    // Not called in OnRun: created by the Intercompany module for the IC warehouse company.
+    procedure CreateCustomerICFashionSales(): Code[20]
+    begin
+        Clear(FashionCustomerGlobal);
+        InsertStandardData(FashionCustomerGlobal, CustomerNameLabels.GetCustomerNameICFashionSalesLbl(), AllAddressLabels.GetAddressGutenbergstrasse5Tok(), AllAddressLabels.GetPostCodeNum20457Tok(), AllAddressLabels.GetCityHamburgLbl(), CreateShipmentMethod.CreateCostAndFreightShipmentMethod(), '', '', CountryRegion.CreateGermany(), LocationModule.CreateLocationCentralWarehouseWholesale(), '', '', '', '', CustomerLabels.GetLanguageCodeDEUTok(), '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '', '', '');
+        InsertFashionData(FashionCustomerGlobal, FashionCustomerGlobal."No.", '', '', '', Enum::"BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', false);
+        exit(FashionCustomerGlobal."No.")
+    end;
+
     procedure CreateCustomerVAS01(): Code[20]
     begin
         Clear(FashionCustomerGlobal);

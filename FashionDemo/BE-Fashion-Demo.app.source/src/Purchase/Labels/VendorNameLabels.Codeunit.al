@@ -28,6 +28,8 @@ codeunit 5241244 "Vendor Name Labels"
         FashionAGLbl: Label 'Fashion AG', MaxLength = 100;
         FashionEmpireGmbHLbl: Label 'Fashion Empire GmbH', MaxLength = 100;
         FashionEmpireKGLbl: Label 'Fashion Empire KG', MaxLength = 100;
+        FashionGmbHLbl: Label 'Fashion GmbH', MaxLength = 100;
+        ICFashionWarehouseLbl: Label 'IC Fashion Warehouse', MaxLength = 100;
         FashionistaBoutiqueKGLbl: Label 'Fashionista Boutique KG', MaxLength = 100;
         FashionistaAGLbl: Label 'Fashionista AG', MaxLength = 100;
         FashionistaCollectionGmbHLbl: Label 'Fashionista Collection GmbH', MaxLength = 100;
@@ -170,6 +172,16 @@ codeunit 5241244 "Vendor Name Labels"
     procedure GetFashionEmpireKGLbl(): Text[100]
     begin
         exit(FashionEmpireKGLbl);
+    end;
+
+    procedure GetFashionGmbHLbl(): Text[100]
+    begin
+        exit(FashionGmbHLbl);
+    end;
+
+    procedure GetICFashionWarehouseLbl(): Text[100]
+    begin
+        exit(ICFashionWarehouseLbl);
     end;
 
     procedure GetFashionistaBoutiqueKGLbl(): Text[100]

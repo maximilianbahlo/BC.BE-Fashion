@@ -51,9 +51,23 @@ codeunit 5241215 "Demo Tool Helper"
             (DataCreationType = Enum::"Data Creation Type"::Minimal)
     end;
 
+    procedure GetDemoICRole(): Enum "Demo IC Role"
+    begin
+        GetFashionDemoDataSetup();
+        exit(FashionDemoDataSetup."Demo IC Role");
+    end;
+
+    // Empty for the first company of an IC pair; the partner company links itself when it is created.
+    procedure GetICPartnerCompanyName(): Text[30]
+    begin
+        GetFashionDemoDataSetup();
+        exit(FashionDemoDataSetup."IC Partner Company Name");
+    end;
+    
     procedure GetFashionDemoLocationCodes() LocationCodes: List of [Code[10]]
     var
         LabelMgmt: Codeunit "Inventory General Label Mgmt";
+
     begin
         // Uses the code tokens instead of the "Create Fashion Location" procedures, as those insert locations and
         // this function is called from Location.OnBeforeInsert.

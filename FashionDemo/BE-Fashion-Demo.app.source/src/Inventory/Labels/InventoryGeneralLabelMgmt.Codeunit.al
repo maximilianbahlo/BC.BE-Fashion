@@ -53,6 +53,7 @@ codeunit 5399153 "Inventory General Label Mgmt"
         Loc04Tok: Label '04', Locked = true, MaxLength = 10;
         Loc05Tok: Label '05', Locked = true, MaxLength = 10;
         Loc06Tok: Label '06', Locked = true, MaxLength = 10;
+        DIREKTTok: Label 'DIREKT', Locked = true, MaxLength = 10;
         Loc99Tok: Label '99', Locked = true, MaxLength = 10;
         Loc101Tok: Label '101', Locked = true, MaxLength = 10;
         Loc102Tok: Label '102', Locked = true, MaxLength = 10;
@@ -76,6 +77,7 @@ codeunit 5399153 "Inventory General Label Mgmt"
         QualityCheckWarehouseLbl: Label 'Location for Quality Check', MaxLength = 50;
         RawMaterialWarehouseLbl: Label 'RAW-MAT-WH', MaxLength = 50;
         ReturnsWarehouseLbl: Label 'RETURN-WH', MaxLength = 50;
+        DescDirectShipICWarehouseLbl: Label 'Direct Delivery IC Drop Shipment', MaxLength = 50;
         SampleWarehouseBinManagedLbl: Label 'SampleWarehouse', MaxLength = 50;
         SampleWarehouseFloatingGoodsLbl: Label 'SampleWarehouseFloatingGoods', MaxLength = 50;
         VendorWarehouseLbl: Label 'VendorWarehouse', MaxLength = 50;
@@ -650,6 +652,11 @@ codeunit 5399153 "Inventory General Label Mgmt"
         exit(Loc06Tok);
     end;
 
+    procedure GetDirektTok(): Code[10]
+    begin
+        exit(DIREKTTok);
+    end;
+
     procedure GetLoc99Tok(): Code[10]
     begin
         exit(Loc99Tok);
@@ -763,6 +770,11 @@ codeunit 5399153 "Inventory General Label Mgmt"
     procedure GetReturnsWarehouseLbl(): Text[50]
     begin
         exit(ReturnsWarehouseLbl);
+    end;
+
+    procedure GetDescDirectShipICWarehouseLbl(): Text[50]
+    begin
+        exit(DescDirectShipICWarehouseLbl);
     end;
 
     procedure GetSampleWarehouseBinManagedLbl(): Text[50]
