@@ -375,6 +375,13 @@ codeunit 5241270 "Create SizeRuns Assigned"
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 
+    procedure CreateSizeRunDGAssignedtoRockSapporoWithVAS(): Record "BET FN Size Runs Assigned"
+    begin
+        Clear(BETFNSizeRunsAssignedGlobal);
+        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunWomensSize34to56(), ItemModule.CreateRockSapporo_With_VAS(), 0);
+        exit(BETFNSizeRunsAssignedGlobal)
+    end;
+
     procedure CreateSizeRunDG2AssignedtoPantsSlimRift(): Record "BET FN Size Runs Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
@@ -1230,6 +1237,13 @@ codeunit 5241270 "Create SizeRuns Assigned"
     begin
         Clear(BETFNSizeRunsAssignedGlobal);
         CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunZipper(), ItemModule.CreateItemZipperCenterConicGrip(), 0);
+        exit(BETFNSizeRunsAssignedGlobal)
+    end;
+
+    procedure CreateSizeRunOneSizeAssignedtoPatchCouture(): Record "BET FN Size Runs Assigned"
+    begin
+        Clear(BETFNSizeRunsAssignedGlobal);
+        CreateSizeRunAssigned(BETFNSizeRunsAssignedGlobal, SizeRunModule.CreateSizeRunOneSize(), ItemModule.CreateItemPatchCouture(), 0);
         exit(BETFNSizeRunsAssignedGlobal)
     end;
 

@@ -14,6 +14,7 @@ codeunit 5399181 "Manufacturing Labels"
         ItemNotFoundErr: Label 'Item %1 was not found.', Comment = '%1 = Item No.';
         ManufacturingSetupNotFoundErr: Label 'Manufacturing Setup was not found.';
         ProductionBOMNotFoundErr: Label 'Production BOM %1 was not found.', Comment = '%1 = Production BOM No.';
+        ModelHasNoVariantsErr: Label 'Model %1 has no variants. The detail production BOM can only be created for models with variants.', Comment = '%1 = Item No.';
 
 
     //No series Code Getter
@@ -52,6 +53,11 @@ codeunit 5399181 "Manufacturing Labels"
     procedure ErrorProductionBOMNotFound(ProductionBOMNo: Code[20])
     begin
         Error(ProductionBOMNotFoundErr, ProductionBOMNo);
+    end;
+
+    procedure ErrorModelHasNoVariants(ItemNo: Code[20])
+    begin
+        Error(ModelHasNoVariantsErr, ItemNo);
     end;
 
 }

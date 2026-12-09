@@ -2549,6 +2549,59 @@ codeunit 5241262 "Create Colour"
         Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
     end;
 
+    procedure CreateColoursAssignedtoPatchCouture() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        CreateIngredientVariantColoursAssigned(ItemModule.CreateItemPatchCouture(), ColourList);
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoRunnersJacketMen() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemRunnersJacketMen(), CreateColourBlue());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemRunnersJacketMen(), CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoSkirtMirage() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSkirtMirage(), CreateColourRed());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateItemSkirtMirage(), CreateColourBlack());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
+    procedure CreateColoursAssignedtoRockSapporoWithVAS() Result: Dictionary of [Code[20], List of [Code[35]]]
+    var
+        ColourList: List of [Code[35]];
+    begin
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateRockSapporo_With_VAS(), CreateColourWhite());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Clear(BETFNColoursAssignedGlobal);
+        CreateColourAssigned(BETFNColoursAssignedGlobal, ItemModule.CreateRockSapporo_With_VAS(), CreateColourBeige());
+        ColourList.Add(BETFNColoursAssignedGlobal."Colour Code");
+
+        Result.Add(BETFNColoursAssignedGlobal."Item No.", ColourList);
+    end;
+
     procedure CreateColoursAssignedtoCupBraPetal() Result: Dictionary of [Code[20], List of [Code[35]]]
     var
         ColourList: List of [Code[35]];

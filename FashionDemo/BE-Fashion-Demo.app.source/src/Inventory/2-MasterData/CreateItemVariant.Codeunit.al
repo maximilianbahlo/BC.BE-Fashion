@@ -542,6 +542,18 @@ codeunit 5594424 "Create Item Variant"
         CreateItemVestKopenhagenCrestVariant1();
         CreateItemVestKopenhagenCrestVariant11();
         CreateItemVestKopenhagenCrestVariant12();
+        CreateItemFrehUpVervoVariant1();
+        CreateItemFrehUpVervoVariant2();
+        CreateItemFrehUpVervoVariant3();
+        CreateItemFrehUpVervoVariant4();
+        CreateItemFrehUpVervoVariant5();
+        CreateItemFrehUpVervoVariant6();
+        CreateItemFrehUpVervoVariant7();
+        CreateItemFrehUpVervoVariant8();
+        CreateItemFrehUpVervoVariant9();
+        CreateItemRunnersJacketMenVariants();
+        CreateItemSkirtMirageVariants();
+        CreateItemRockSapporoWithVASVariants();
 
         if DemoToolHelper.IsDataCreationTypeMinimal() then
             exit;
@@ -1173,15 +1185,6 @@ codeunit 5594424 "Create Item Variant"
         CreateItemCupBraPetalVariant97();
         CreateItemCupBraPetalVariant98();
         CreateItemCupBraPetalVariant99();
-        CreateItemFrehUpVervoVariant1();
-        CreateItemFrehUpVervoVariant2();
-        CreateItemFrehUpVervoVariant3();
-        CreateItemFrehUpVervoVariant4();
-        CreateItemFrehUpVervoVariant5();
-        CreateItemFrehUpVervoVariant6();
-        CreateItemFrehUpVervoVariant7();
-        CreateItemFrehUpVervoVariant8();
-        CreateItemFrehUpVervoVariant9();
         CreateItemSatinLook20VervoVariant1();
         CreateItemSatinLook20VervoVariant10();
         CreateItemSatinLook20VervoVariant11();
@@ -14713,6 +14716,65 @@ codeunit 5594424 "Create Item Variant"
     // Item: 70087
     // Item: 70088
     // Item: 700891
+    // Variants for the production models, required for the fashion production BOM matrices
+    procedure CreateItemRunnersJacketMenVariants()
+    var
+        ItemNo: Code[20];
+    begin
+        ItemNo := ItemModule.CreateItemRunnersJacketMen();
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode1Tok(), ItemNo, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateS(), 3, ColourModule.CreateColourBlue(), ColourModule.CreateStatisticColourBlue(), 1);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode2Tok(), ItemNo, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateM(), 4, ColourModule.CreateColourBlue(), ColourModule.CreateStatisticColourBlue(), 2);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode3Tok(), ItemNo, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateL(), 5, ColourModule.CreateColourBlue(), ColourModule.CreateStatisticColourBlue(), 3);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode4Tok(), ItemNo, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateS(), 3, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 4);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode5Tok(), ItemNo, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateM(), 4, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 5);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemNo, SizeRunModule.CreateSizeRunUnisexXxsToXxxl(), SizeModule.CreateL(), 5, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 6);
+    end;
+
+    procedure CreateItemSkirtMirageVariants()
+    var
+        ItemNo: Code[20];
+    begin
+        ItemNo := ItemModule.CreateItemSkirtMirage();
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode1Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize36(), 2, ColourModule.CreateColourRed(), ColourModule.CreateStatisticColourRed(), 1);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode2Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize38(), 3, ColourModule.CreateColourRed(), ColourModule.CreateStatisticColourRed(), 2);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode3Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize40(), 4, ColourModule.CreateColourRed(), ColourModule.CreateStatisticColourRed(), 3);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode4Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize36(), 2, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 4);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode5Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize38(), 3, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 5);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize40(), 4, ColourModule.CreateColourBlack(), ColourModule.CreateStatisticColourBlack(), 6);
+    end;
+
+    // Same sizes and colours as the skirt Sapporo Crest, which is used as component in the production BOM
+    procedure CreateItemRockSapporoWithVASVariants()
+    var
+        ItemNo: Code[20];
+    begin
+        ItemNo := ItemModule.CreateRockSapporo_With_VAS();
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode1Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize36(), 2, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 1);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode2Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize38(), 3, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 2);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode3Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize40(), 4, ColourModule.CreateColourWhite(), ColourModule.CreateStatisticColourWhite(), 3);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode4Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize36(), 2, ColourModule.CreateColourBeige(), ColourModule.CreateStatisticColourBeige(), 4);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode5Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize38(), 3, ColourModule.CreateColourBeige(), ColourModule.CreateStatisticColourBeige(), 5);
+        Clear(ItemVariantGlobal);
+        CreateItemVariant(ItemVariantGlobal, VariantCodeModule.GetVariantCode6Tok(), ItemNo, SizeRunModule.CreateSizeRunWomensSize34to56(), SizeModule.CreateSize40(), 4, ColourModule.CreateColourBeige(), ColourModule.CreateStatisticColourBeige(), 6);
+    end;
+
     internal procedure CreateItemVariant(var ItemVariant: Record "Item Variant"; Code: Code[10]; ItemNo: Code[20]; SizeRun: Code[10]; Size: Code[10]; SequenceSize: Integer; Colour: Code[35]; StatisticColorCode: Code[10]; Sequence: Integer)
     begin
         if ItemGlobal."No." <> ItemNo then

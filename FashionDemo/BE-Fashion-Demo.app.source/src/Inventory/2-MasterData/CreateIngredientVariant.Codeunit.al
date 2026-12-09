@@ -36,6 +36,7 @@ codeunit 5399185 "Create Ingredient Variant"
         CreateItemKragenfleeceVariants();
         CreateItemMetalButtonVariants();
         CreateItemZipperCenterConicGripVariants();
+        CreateItemPatchCoutureVariants();
     end;
 
     local procedure CreateIngredientsSizeRunsAssigned()
@@ -55,6 +56,7 @@ codeunit 5399185 "Create Ingredient Variant"
         SizeRunsAssigned.CreateSizeRunLengthAssignedtoKragenfleece();
         SizeRunsAssigned.CreateSizeRunOneSizeAssignedtoMetalButton();
         SizeRunsAssigned.CreateSizeRunZipperAssignedtoZipperCenterConicGrip();
+        SizeRunsAssigned.CreateSizeRunOneSizeAssignedtoPatchCouture();
     end;
 
     local procedure CreateIngredientsColoursAssigned()
@@ -74,6 +76,7 @@ codeunit 5399185 "Create Ingredient Variant"
         ColourModule.CreateColoursAssignedtoKragenfleece();
         ColourModule.CreateColoursAssignedtoMetalButton();
         ColourModule.CreateColoursAssignedtoZipperCenterConicGrip();
+        ColourModule.CreateColoursAssignedtoPatchCouture();
     end;
 
     local procedure CreateItemOuterFabricD51963CrestVariants()
@@ -149,6 +152,11 @@ codeunit 5399185 "Create Ingredient Variant"
     local procedure CreateItemZipperCenterConicGripVariants()
     begin
         CreateZipperIngredientVariants(FashionItem.CreateItemZipperCenterConicGrip());
+    end;
+
+    local procedure CreateItemPatchCoutureVariants()
+    begin
+        CreateOneSizeIngredientVariants(FashionItem.CreateItemPatchCouture());
     end;
 
     local procedure CreateLengthIngredientVariants(ItemNo: Code[20])

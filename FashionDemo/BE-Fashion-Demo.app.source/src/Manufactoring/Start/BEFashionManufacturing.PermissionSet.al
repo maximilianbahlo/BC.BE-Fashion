@@ -12,6 +12,12 @@ permissionset 5240882 "BE-Fashion Manufacturing"
 
     Permissions =
         tabledata Item = R,
+        tabledata "Item Variant" = R,
+        tabledata "BET FN Colours Assigned" = R,
+        tabledata "BET FN Fashion Setup" = RM,
+        tabledata "BET FN Prod BOM Colour Mtx" = RIM,
+        tabledata "BET FN Prod BOM Consump" = RIMD,
+        tabledata "BET FN Prod BOM Size Mtx" = RI,
         tabledata "Manufacturing Setup" = RIM,
         tabledata "BET FN Providing Setup" = RIM,
         tabledata "Production BOM Header" = RIM,

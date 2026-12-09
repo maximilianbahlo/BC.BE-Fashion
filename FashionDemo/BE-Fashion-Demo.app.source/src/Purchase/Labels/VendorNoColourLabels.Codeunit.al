@@ -175,6 +175,16 @@ codeunit 5241264 "Vendor No/Colour Labels"
         VendorItemTFD160129P1Tok: Label 'VendorItemTFD160129P1', Locked = true, MaxLength = 50;
         VendorItemTinaTok: Label 'VendorItemTina', Locked = true, MaxLength = 20;
         VendorItemTrJaTegernseeTok: Label 'VendorItemTrJaTegernsee', Locked = true, MaxLength = 30;
+        VendorItemD51963Tok: Label 'VendorItemD51963', Locked = true, MaxLength = 20;
+        VendorItemPY30Tok: Label 'VendorItemPY30', Locked = true, MaxLength = 20;
+        VendorItemPY50Tok: Label 'VendorItemPY50', Locked = true, MaxLength = 20;
+        VendorItemPY75Tok: Label 'VendorItemPY75', Locked = true, MaxLength = 20;
+        VendorItemZBE100Tok: Label 'VendorItemZBE100', Locked = true, MaxLength = 20;
+        VendorItemSL200Tok: Label 'VendorItemSL200', Locked = true, MaxLength = 20;
+        VendorItemCL300Tok: Label 'VendorItemCL300', Locked = true, MaxLength = 20;
+        VendorItemHT400Tok: Label 'VendorItemHT400', Locked = true, MaxLength = 20;
+        VendorItemZC500Tok: Label 'VendorItemZC500', Locked = true, MaxLength = 20;
+        VendorItemMB600Tok: Label 'VendorItemMB600', Locked = true, MaxLength = 20;
 
         // ========================================
         // SPECIAL LABELS
@@ -932,6 +942,56 @@ codeunit 5241264 "Vendor No/Colour Labels"
     procedure GetVendorItemG813Tok(): Code[20]
     begin
         exit(VendorItemG813Tok);
+    end;
+
+    procedure GetVendorItemD51963Tok(): Code[20]
+    begin
+        exit(VendorItemD51963Tok);
+    end;
+
+    procedure GetVendorItemPY30Tok(): Code[20]
+    begin
+        exit(VendorItemPY30Tok);
+    end;
+
+    procedure GetVendorItemPY50Tok(): Code[20]
+    begin
+        exit(VendorItemPY50Tok);
+    end;
+
+    procedure GetVendorItemPY75Tok(): Code[20]
+    begin
+        exit(VendorItemPY75Tok);
+    end;
+
+    procedure GetVendorItemZBE100Tok(): Code[20]
+    begin
+        exit(VendorItemZBE100Tok);
+    end;
+
+    procedure GetVendorItemSL200Tok(): Code[20]
+    begin
+        exit(VendorItemSL200Tok);
+    end;
+
+    procedure GetVendorItemCL300Tok(): Code[20]
+    begin
+        exit(VendorItemCL300Tok);
+    end;
+
+    procedure GetVendorItemHT400Tok(): Code[20]
+    begin
+        exit(VendorItemHT400Tok);
+    end;
+
+    procedure GetVendorItemZC500Tok(): Code[20]
+    begin
+        exit(VendorItemZC500Tok);
+    end;
+
+    procedure GetVendorItemMB600Tok(): Code[20]
+    begin
+        exit(VendorItemMB600Tok);
     end;
 
     procedure GetVendorItem1850Tok(): Code[20]

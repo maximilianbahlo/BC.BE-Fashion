@@ -137,6 +137,9 @@ codeunit 5594416 "Create Fashion Item"
         BETFDCreateColour.CreateColoursAssignedtoSatinLook20Vervo();
         BETFDCreateColour.CreateColoursAssignedtoPulloverDrapes();
         BETFDCreateColour.CreateColourAssignedtoSkirtPeggNebula();
+        BETFDCreateColour.CreateColoursAssignedtoRunnersJacketMen();
+        BETFDCreateColour.CreateColoursAssignedtoSkirtMirage();
+        BETFDCreateColour.CreateColoursAssignedtoRockSapporoWithVAS();
 
         // CreateSizeRunsAssigned Extended
         RunsAssigned.CreateSizeRunCupAAssignedtoBodyZest();
@@ -171,6 +174,7 @@ codeunit 5594416 "Create Fashion Item"
         RunsAssigned.CreateSizeRunDGAssignedtoDressWhimsy();
         RunsAssigned.CreateSizeRunDGAssignedtoSkirtRhapsody();
         RunsAssigned.CreateSizeRunDGAssignedtoSkirtMirage();
+        RunsAssigned.CreateSizeRunDGAssignedtoRockSapporoWithVAS();
         RunsAssigned.CreateSizeRunDG2AssignedtoPantsSlimRift();
         RunsAssigned.CreateSizeRunDSDAssignedtoPumpsStellar();
         RunsAssigned.CreateSizeRunHgAssignedtoMensSuitFlintZephyr();
