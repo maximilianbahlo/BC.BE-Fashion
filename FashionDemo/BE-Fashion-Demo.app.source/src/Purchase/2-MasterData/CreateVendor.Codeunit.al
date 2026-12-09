@@ -490,6 +490,21 @@ codeunit 5594486 "Create Vendor"
         exit(VendorGlobal."No.");
     end;
 
+    procedure CreateVendorFashionGmbH(): Code[20]
+    begin
+        Clear(VendorGlobal);
+        InsertData(VendorGlobal, VendorNameLabels.GetFashionGmbHLbl(), '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
+        exit(VendorGlobal."No.");
+    end;
+
+    // Not called in OnRun: created by the Intercompany module for the IC sales company.
+    procedure CreateVendorICFashionWarehouse(): Code[20]
+    begin
+        Clear(VendorGlobal);
+        InsertData(VendorGlobal, VendorNameLabels.GetICFashionWarehouseLbl(), AddressLabels.GetAddressGutenbergstrasse5Tok(), AddressLabels.GetPostCodeNum20457Tok(), AddressLabels.GetCityHamburgLbl(), '', '', '', CountryRegionModule.CreateGermany(), '', '', '', '', '', '', '', '', InventoryLabelMgmt.GetInlandLbl(), InventoryLabelMgmt.GetInlandLbl(), '');
+        exit(VendorGlobal."No.");
+    end;
+
     // EU Vendors
     procedure CreateVendorStyleImportExport(): Code[20]
     begin

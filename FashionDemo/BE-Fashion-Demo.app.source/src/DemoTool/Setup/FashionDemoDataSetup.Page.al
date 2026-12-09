@@ -38,6 +38,12 @@ page 5594404 "Fashion Demo Data Setup"
                 field("Enforce German Language"; Rec."Enforce German Language")
                 {
                 }
+                field("Demo IC Role"; Rec."Demo IC Role")
+                {
+                }
+                field("IC Partner Company Name"; Rec."IC Partner Company Name")
+                {
+                }
             }
         }
     }

@@ -23,6 +23,9 @@ codeunit 5241201 "Create Order Type"
         ImmediateOrderDescLbl: Label 'Immediate order';
         PreorderSalesLbl: Label 'PREORDER', MaxLength = 10;
         PreorderSalesDescLbl: Label 'Preorder Sales';
+        ICCodeTok: Label 'IC', Locked = true;
+        ICPurchaseLbl: Label 'Intercompany Purchase', MaxLength = 30;
+        ICSalesLbl: Label 'Intercompany Sales', MaxLength = 30;
 
     trigger OnRun()
     var
@@ -88,6 +91,22 @@ codeunit 5241201 "Create Order Type"
         Clear(BETFNOrderTypeGlobal);
         CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Sale, PreorderSalesLbl, PreorderSalesDescLbl, false, true);
         exit(BETFNOrderTypeGlobal.Code);
+    end;
+
+    // Not called in OnRun: created by the Intercompany module for the IC sales company.
+    procedure CreateICPurchaseOrder(): Code[10]
+    begin
+        Clear(BETFNOrderTypeGlobal);
+        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Purchase, ICCodeTok, ICPurchaseLbl, false, false);
+        exit(ICCodeTok);
+    end;
+
+    // Not called in OnRun: created by the Intercompany module for the IC warehouse company.
+    procedure CreateICSalesOrder(): Code[10]
+    begin
+        Clear(BETFNOrderTypeGlobal);
+        CreateOrderType(BETFNOrderTypeGlobal, BETFNOrderTypeGlobal.Type::Sale, ICCodeTok, ICSalesLbl, false, false);
+        exit(ICCodeTok);
     end;
 
     procedure UpdateFashionSetup()

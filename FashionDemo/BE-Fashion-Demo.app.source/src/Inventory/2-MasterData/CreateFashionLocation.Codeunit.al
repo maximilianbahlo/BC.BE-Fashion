@@ -274,6 +274,31 @@ codeunit 5594425 "Create Fashion Location"
         exit(LocationGlobal.Code);
     end;
 
+    procedure CreateLocationDirectWarehouse(): Code[10]
+    begin
+        UpdateFashionLocationSetup();
+        if not LocationGlobal.Get(LabelMgmt.GetDirektTok()) then begin
+            CreateLocation(LocationGlobal, LabelMgmt.GetDirektTok(), LabelMgmt.GetDescDirectShipICWarehouseLbl(), false, false, false, false, false);
+            CreateLocationInfo(LocationGlobal, AddressLabels.GetAddressGutenbergstrasse5Tok(), AddressLabels.GetPostCodeNum20457Tok(), AddressLabels.GetCityHamburgLbl(), CountryRegionModule.CreateGermany(), '', '', '');
+            LocationGlobal."BET FN Active" := true;
+            LocationGlobal."BET FN Description" := LabelMgmt.GetDescDirectShipICWarehouseLbl();
+            LocationGlobal.Validate("BET FN IC Drop Shipping", true);
+            LocationGlobal.Modify(false);
+        end;
+        exit(LocationGlobal.Code);
+    end;
+
+    procedure AssignAvailabilityLocationGroups(LocationCode: Code[10])
+    begin
+        if not LocationGlobal.Get(LocationCode) then
+            exit;
+
+        LocationGlobal."BET FN Available Loc Gr Purch" := CreateLocationGroupAvailablePurchase();
+        LocationGlobal."BET FN Available Loc Gr Sales" := CreateLocationGroupAvailableSales();
+        LocationGlobal."BET FN Available Loc Gr Invt" := CreateLocationGroupAvailableInventory();
+        LocationGlobal.Modify(false);
+    end;
+
     procedure CreateLocationComponentWarehouse(): Code[10]
     begin
         UpdateFashionLocationSetup();
@@ -896,7 +921,7 @@ codeunit 5594425 "Create Fashion Location"
     var
         DemoToolHelper: Codeunit "Demo Tool Helper";
     begin
-        if DemoToolHelper.GetCronousLocationCodes().Contains(Rec.Code) then
+        if not DemoToolHelper.GetFashionDemoLocationCodes().Contains(Rec.Code) then
             Rec."BET FN No Check Unit Cost Nec" := true; //To avoid issues with demo data, because wants a value in NoCheckUnitCostNec otherwise
     end;
 }

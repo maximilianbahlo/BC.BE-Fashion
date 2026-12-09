@@ -1,5 +1,7 @@
 namespace BeTerna.Fashion.Demo.Tool;
 
+using System.Environment;
+
 table 5594404 "Fashion Demo Data Setup"
 {
     Caption = 'Fashion Demo Data Setup';
@@ -53,6 +55,19 @@ table 5594404 "Fashion Demo Data Setup"
             ToolTip = 'Specifies whether default values were already applied automatically for this company.';
             Editable = false;
             AllowInCustomizations = AsReadOnly;
+        }
+        field(8; "Demo IC Role"; Enum "Demo IC Role")
+        {
+            Caption = 'Demo IC Role';
+            ToolTip = 'Specifies the intercompany role for the demo data setup.';
+            InitValue = "No Setup";
+        }
+        field(9; "IC Partner Company Name"; Text[30])
+        {
+            Caption = 'IC Partner Company Name';
+            ToolTip = 'Specifies the name of the intercompany partner company. For IC Sales this is the logistics company, for IC Warehouse the sales company. The partner company can be created later.';
+            TableRelation = Company.Name;
+            ValidateTableRelation = false;
         }
     }
 

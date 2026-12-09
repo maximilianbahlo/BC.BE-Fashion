@@ -62,6 +62,13 @@ codeunit 5241221 "Create Inventory Posting Setup"
         end;
     end;
 
+    procedure CreateInvtPostingSetupForLocation(LocationCode: Code[10])
+    var
+        InventoryPostingSetup: Record "Inventory Posting Setup";
+    begin
+        CreateInvtPostingSetupForLocation(InventoryPostingSetup, LocationCode);
+    end;
+
     local procedure CreateInvtPostingSetupForLocation(var InventoryPostingSetup: Record "Inventory Posting Setup"; LocationCode: Code[10])
     begin
         Clear(InventoryPostingSetup);

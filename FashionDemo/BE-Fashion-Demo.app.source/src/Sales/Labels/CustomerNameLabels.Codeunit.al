@@ -79,6 +79,7 @@ codeunit 5241253 "Customer Name Labels"
         CustomerNameSaarbrckenStyleLbl: Label 'Saarbrücken Style', MaxLength = 100;
         CustomerNameSiegerWernbacherKEGNLbl: Label 'Sieger Wernbacher KEG       N', MaxLength = 100;
         CustomerNameSilkSymphonyDesignsLbl: Label 'SilkSymphony Designs', MaxLength = 100;
+        CustomerNameICFashionSalesLbl: Label 'IC Fashion Sales', MaxLength = 100;
         CustomerNameSportSphereGmbHLbl: Label 'SportSphere GmbH', MaxLength = 100;
         CustomerNameStuttgartStyleLbl: Label 'Stuttgart Style', MaxLength = 100;
         CustomerNameStyleFiestaLbl: Label 'StyleFiesta', MaxLength = 100;
@@ -432,6 +433,11 @@ codeunit 5241253 "Customer Name Labels"
     procedure GetCustomerNameSilkSymphonyDesignsLbl(): Text[100]
     begin
         exit(CustomerNameSilkSymphonyDesignsLbl);
+    end;
+
+    procedure GetCustomerNameICFashionSalesLbl(): Text[100]
+    begin
+        exit(CustomerNameICFashionSalesLbl);
     end;
 
     procedure GetCustomerNameSportSphereGmbHLbl(): Text[100]
